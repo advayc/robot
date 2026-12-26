@@ -1,0 +1,512 @@
+{
+  "observations": [
+    {
+      "label": "baseline plain",
+      "sha256": "d291446c958056d29e9160d9e230ad77a13b2c3650ceb26eceef806a6ae22aa5",
+      "baseline": {
+        "markers": [
+          {
+            "color": "green",
+            "forward": 0.049218750000000006,
+            "left": 1.2599443855932202,
+            "range": 1.260905365259201,
+            "area": 59
+          },
+          {
+            "color": "blue",
+            "forward": 0.45390624999999984,
+            "left": -1.2995476973684212,
+            "range": 1.3765373592912866,
+            "area": 57
+          },
+          {
+            "color": "red",
+            "forward": 1.3823784722222223,
+            "left": 0,
+            "range": 1.3823784722222223,
+            "area": 54
+          }
+        ],
+        "uncertain": []
+      },
+      "learned": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": 1.3781249789753187,
+            "left": 1.0218973041098423e-7,
+            "range": 1.3781249789753225,
+            "area": 4
+          },
+          {
+            "color": "green",
+            "forward": 0.06427174093945705,
+            "left": 1.2482236949904848,
+            "range": 1.249877293744905,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.4593749090559524,
+            "left": -1.312499935459063,
+            "range": 1.3905687281289654,
+            "area": 4
+          }
+        ],
+        "uncertain": []
+      },
+      "combined": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": 1.3781249789753187,
+            "left": 1.0218973041098423e-7,
+            "range": 1.3781249789753225,
+            "area": 4
+          },
+          {
+            "color": "green",
+            "forward": 0.06427174093945705,
+            "left": 1.2482236949904848,
+            "range": 1.249877293744905,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.4593749090559524,
+            "left": -1.312499935459063,
+            "range": 1.3905687281289654,
+            "area": 4
+          }
+        ],
+        "uncertain": []
+      },
+      "display": "green 1.26 m · blue 1.38 m · red 1.38 m"
+    },
+    {
+      "label": "learned plain",
+      "sha256": "d291446c958056d29e9160d9e230ad77a13b2c3650ceb26eceef806a6ae22aa5",
+      "baseline": {
+        "markers": [
+          {
+            "color": "green",
+            "forward": 0.049218750000000006,
+            "left": 1.2599443855932202,
+            "range": 1.260905365259201,
+            "area": 59
+          },
+          {
+            "color": "blue",
+            "forward": 0.45390624999999984,
+            "left": -1.2995476973684212,
+            "range": 1.3765373592912866,
+            "area": 57
+          },
+          {
+            "color": "red",
+            "forward": 1.3823784722222223,
+            "left": 0,
+            "range": 1.3823784722222223,
+            "area": 54
+          }
+        ],
+        "uncertain": []
+      },
+      "learned": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": 1.3781249789753187,
+            "left": 1.0218973041098423e-7,
+            "range": 1.3781249789753225,
+            "area": 4
+          },
+          {
+            "color": "green",
+            "forward": 0.06427174093945705,
+            "left": 1.2482236949904848,
+            "range": 1.249877293744905,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.4593749090559524,
+            "left": -1.312499935459063,
+            "range": 1.3905687281289654,
+            "area": 4
+          }
+        ],
+        "uncertain": []
+      },
+      "combined": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": 1.3781249789753187,
+            "left": 1.0218973041098423e-7,
+            "range": 1.3781249789753225,
+            "area": 4
+          },
+          {
+            "color": "green",
+            "forward": 0.06427174093945705,
+            "left": 1.2482236949904848,
+            "range": 1.249877293744905,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.4593749090559524,
+            "left": -1.312499935459063,
+            "range": 1.3905687281289654,
+            "area": 4
+          }
+        ],
+        "uncertain": []
+      },
+      "display": "red 1.38 m · green 1.25 m · blue 1.39 m"
+    },
+    {
+      "label": "learned dim",
+      "sha256": "13c13c36965d5bbc3fd2cfea9894fa7de92f4f7f511defe2c82ee9129e2d470e",
+      "baseline": {
+        "markers": [
+          {
+            "color": "blue",
+            "forward": 0.45390624999999984,
+            "left": -1.2995476973684212,
+            "range": 1.3765373592912866,
+            "area": 57
+          }
+        ],
+        "uncertain": []
+      },
+      "learned": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": 1.3781156525099494,
+            "left": 0.0000030085337981211605,
+            "range": 1.3781156525132332,
+            "area": 4
+          },
+          {
+            "color": "green",
+            "forward": 0.06522801444684626,
+            "left": 1.2472509407993149,
+            "range": 1.2489554048057339,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.45937531489732725,
+            "left": -1.3125002532869807,
+            "range": 1.3905691621833869,
+            "area": 4
+          }
+        ],
+        "uncertain": []
+      },
+      "combined": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": 1.3781156525099494,
+            "left": 0.0000030085337981211605,
+            "range": 1.3781156525132332,
+            "area": 4
+          },
+          {
+            "color": "green",
+            "forward": 0.06522801444684626,
+            "left": 1.2472509407993149,
+            "range": 1.2489554048057339,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.45937531489732725,
+            "left": -1.3125002532869807,
+            "range": 1.3905691621833869,
+            "area": 4
+          }
+        ],
+        "uncertain": []
+      },
+      "display": "red 1.38 m · green 1.25 m · blue 1.39 m"
+    },
+    {
+      "label": "learned dim covered",
+      "sha256": "ee11f1948c5d19fe82c0b1aab81159acd66f48acaa72d9baa952006f8de7a9a0",
+      "baseline": {
+        "markers": [
+          {
+            "color": "blue",
+            "forward": 0.45390624999999984,
+            "left": -1.2995476973684212,
+            "range": 1.3765373592912866,
+            "area": 57
+          }
+        ],
+        "uncertain": []
+      },
+      "learned": {
+        "markers": [
+          {
+            "color": "blue",
+            "forward": 0.45937531489732725,
+            "left": -1.3125002532869807,
+            "range": 1.3905691621833869,
+            "area": 4
+          }
+        ],
+        "uncertain": [
+          "green"
+        ]
+      },
+      "combined": {
+        "markers": [
+          {
+            "color": "blue",
+            "forward": 0.45937531489732725,
+            "left": -1.3125002532869807,
+            "range": 1.3905691621833869,
+            "area": 4
+          }
+        ],
+        "uncertain": [
+          "green"
+        ]
+      },
+      "display": "blue 1.39 m · uncertain green"
+    },
+    {
+      "label": "learned clutter",
+      "sha256": "e5da0d5f89f1a87e46479f45e1a29d520fe5ef9bc5628029f054173968b915ef",
+      "baseline": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": -0.848871527777778,
+            "left": -0.6526041666666665,
+            "range": 1.0707357605975776,
+            "area": 54
+          },
+          {
+            "color": "blue",
+            "forward": 0.45390624999999984,
+            "left": -1.2995476973684212,
+            "range": 1.3765373592912866,
+            "area": 57
+          }
+        ],
+        "uncertain": []
+      },
+      "learned": {
+        "markers": [
+          {
+            "color": "green",
+            "forward": 0.06522801444684626,
+            "left": 1.2472509407993149,
+            "range": 1.2489554048057339,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.45937531489732725,
+            "left": -1.3125002532869807,
+            "range": 1.3905691621833869,
+            "area": 4
+          }
+        ],
+        "uncertain": [
+          "red"
+        ]
+      },
+      "combined": {
+        "markers": [
+          {
+            "color": "green",
+            "forward": 0.06522801444684626,
+            "left": 1.2472509407993149,
+            "range": 1.2489554048057339,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.45937531489732725,
+            "left": -1.3125002532869807,
+            "range": 1.3905691621833869,
+            "area": 4
+          }
+        ],
+        "uncertain": [
+          "red"
+        ]
+      },
+      "display": "green 1.25 m · blue 1.39 m · uncertain red"
+    },
+    {
+      "label": "baseline clutter",
+      "sha256": "e5da0d5f89f1a87e46479f45e1a29d520fe5ef9bc5628029f054173968b915ef",
+      "baseline": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": -0.848871527777778,
+            "left": -0.6526041666666665,
+            "range": 1.0707357605975776,
+            "area": 54
+          },
+          {
+            "color": "blue",
+            "forward": 0.45390624999999984,
+            "left": -1.2995476973684212,
+            "range": 1.3765373592912866,
+            "area": 57
+          }
+        ],
+        "uncertain": []
+      },
+      "learned": {
+        "markers": [
+          {
+            "color": "green",
+            "forward": 0.06522801444684626,
+            "left": 1.2472509407993149,
+            "range": 1.2489554048057339,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.45937531489732725,
+            "left": -1.3125002532869807,
+            "range": 1.3905691621833869,
+            "area": 4
+          }
+        ],
+        "uncertain": [
+          "red"
+        ]
+      },
+      "combined": {
+        "markers": [
+          {
+            "color": "green",
+            "forward": 0.06522801444684626,
+            "left": 1.2472509407993149,
+            "range": 1.2489554048057339,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.45937531489732725,
+            "left": -1.3125002532869807,
+            "range": 1.3905691621833869,
+            "area": 4
+          }
+        ],
+        "uncertain": [
+          "red"
+        ]
+      },
+      "display": "red 1.07 m · blue 1.38 m"
+    },
+    {
+      "label": "baseline plain restored",
+      "sha256": "d291446c958056d29e9160d9e230ad77a13b2c3650ceb26eceef806a6ae22aa5",
+      "baseline": {
+        "markers": [
+          {
+            "color": "green",
+            "forward": 0.049218750000000006,
+            "left": 1.2599443855932202,
+            "range": 1.260905365259201,
+            "area": 59
+          },
+          {
+            "color": "blue",
+            "forward": 0.45390624999999984,
+            "left": -1.2995476973684212,
+            "range": 1.3765373592912866,
+            "area": 57
+          },
+          {
+            "color": "red",
+            "forward": 1.3823784722222223,
+            "left": 0,
+            "range": 1.3823784722222223,
+            "area": 54
+          }
+        ],
+        "uncertain": []
+      },
+      "learned": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": 1.3781249789753187,
+            "left": 1.0218973041098423e-7,
+            "range": 1.3781249789753225,
+            "area": 4
+          },
+          {
+            "color": "green",
+            "forward": 0.06427174093945705,
+            "left": 1.2482236949904848,
+            "range": 1.249877293744905,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.4593749090559524,
+            "left": -1.312499935459063,
+            "range": 1.3905687281289654,
+            "area": 4
+          }
+        ],
+        "uncertain": []
+      },
+      "combined": {
+        "markers": [
+          {
+            "color": "red",
+            "forward": 1.3781249789753187,
+            "left": 1.0218973041098423e-7,
+            "range": 1.3781249789753225,
+            "area": 4
+          },
+          {
+            "color": "green",
+            "forward": 0.06427174093945705,
+            "left": 1.2482236949904848,
+            "range": 1.249877293744905,
+            "area": 4
+          },
+          {
+            "color": "blue",
+            "forward": 0.4593749090559524,
+            "left": -1.312499935459063,
+            "range": 1.3905687281289654,
+            "area": 4
+          }
+        ],
+        "uncertain": []
+      },
+      "display": "green 1.26 m · blue 1.38 m · red 1.38 m"
+    }
+  ],
+  "diagnosticMotionBlocked": true,
+  "confirmedCoveredRed": false,
+  "existingPlainBaselinePhysicalConditional": {
+    "time": 2.5,
+    "distance": 0.43,
+    "feedback": "Plan complete after 2.50 simulated seconds. Actual root displacement 0.43 m. forward for 1.00 s."
+  },
+  "mobileWidths": [
+    390,
+    320
+  ],
+  "axe": 0,
+  "errors": []
+}

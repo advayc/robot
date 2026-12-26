@@ -110,6 +110,20 @@
             ></canvas>
             <p id="learned-scene-reading">No frame yet</p>
             <p id="learned-scene-time">No RGB frame captured</p>
+            <label for="learned-grounder">Grounding engine</label>
+            <select id="learned-grounder" disabled>
+              <option value="baseline">Deterministic RGB baseline</option>
+              <option value="learned">Learned RGB locator · read-only</option>
+            </select>
+            <p id="learned-grounding-engine">Deterministic RGB baseline</p>
+            <p id="learned-model-status">Loading optional learned locator…</p>
+            <label for="learned-marker-challenge">Paint challenge</label>
+            <select id="learned-marker-challenge" disabled>
+              <option value="plain">Plain paint</option>
+              <option value="dim">Dim marker colors</option>
+              <option value="clutter">Dim + square distractor</option>
+            </select>
+
             <button class="button" id="learned-scene-read" type="button" disabled>Read scene</button>
             <label class="learned-cover"
               ><input id="learned-cover-red" type="checkbox" disabled /> Cover red marker (visual
@@ -118,7 +132,11 @@
             <p class="learned-sensor-note">
               Paint-marker layer only, not obstacle detection. The neutral cover creates actual RGB
               occlusion without adding a collision object. Color patches are visual floor references, not
-              movable objects.
+              movable objects. The optional learned locator reads the same actual RGB pixels, using
+              conservative ambiguity and baseline disagreement vetoes. It is a compact trained
+              planar-marker experiment, not a general VLM or hardware controller. Learned and non-plain
+              challenge modes permit queries and stop only, not language-driven motion or conditional
+              actions.
             </p>
           </div>
         </section>
@@ -159,6 +177,30 @@
             trained locomotion policy, not the compact-robot multimodal classifier and not a newly trained
             G1 vision-language-action model.
           </p>
+          <p>
+            <strong>Learned RGB diagnostic:</strong> trained on 320 native simulated camera images,
+            calibrated on 96, then frozen before 160 independent hidden camera scenes (480 color
+            decisions). The original RGB baseline got 249 correct, 62 abstentions, 28 incorrect visible
+            confirmations and 141 incorrect absences. Learned RGB got 353 correct, 126 abstentions, one
+            incorrect visible confirmation and no incorrect absences; the conservative combined gate got
+            351, 128, one and zero respectively. Among correctly localized visible targets, mean error was
+            1.11 cm for learned and 0.32 cm for baseline. The held-out false confirmation makes learned
+            motion and conditional execution unqualified. This is an explicitly read-only diagnostic
+            experiment on an isolated simulated paint layer.
+          </p>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-learned-rgb.svg"
+              width="1080"
+              height="648"
+              alt="Supervised planar RGB center and fragment networks trained on actual renders, compared against the baseline and rejected for action dispatch after one holdout false confirmation."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-learned-rgb.excalidraw"
+                >Editable learned RGB grounding diagram</a
+              >
+            </figcaption>
+          </figure>
           <figure class="learned-diagram">
             <img
               src="/media/diagrams/g1-grounded-language.svg"

@@ -266,3 +266,30 @@ html[data-theme='dark'] .learned-commands button[aria-pressed='true'] {
   border-color: var(--accent-ink, #f04b27);
   background: var(--surface, var(--page));
 }
+
+.learned-sensor > label:not(.learned-cover) {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0.75rem 0 0.2rem;
+}
+.learned-sensor > select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 2.5rem;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  border: 1px solid var(--strong-line);
+  border-radius: 7px;
+  padding: 0.4rem;
+}
+#learned-grounding-engine,
+#learned-model-status {
+  font: 500 0.72rem/1.45 var(--mono);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin: 0.35rem 0;
+}

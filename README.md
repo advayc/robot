@@ -24,7 +24,7 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 
 ## Site architecture and deployment
 
-The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/reciprocal`, `/arena/dodgeball`, `/arena/soccer`, `/arena/table-tennis`, `/arena/humanoid-badminton`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/reciprocal`, `/arena/dodgeball`, `/arena/soccer`, `/arena/table-tennis`, `/arena/humanoid-badminton`, `/arena/badminton-return`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
 
 Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel runs the same Next.js build and hosts only the generated `dist/` files. In `vercel.json`, `framework: null` selects static hosting (the Other preset); the Next.js server preset instead expects a server routes manifest, which is deliberately not part of the portable export. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
 
@@ -63,6 +63,18 @@ The same [official learned G1 page](https://robots.advay.ca/g1-locomotion) now a
 ![Bounded language and actual planar RGB feedback](public/media/diagrams/g1-grounded-language.svg)
 
 [Editable Excalidraw](public/media/diagrams/g1-grounded-language.excalidraw) · [Actual browser evidence and limits](docs/g1-grounded-language.md).
+
+The same G1 page now also offers an **experimental read-only trained RGB diagnostic**. Its frozen V1 locator/fragment MLPs use only actual camera pixels; on 160 independent rendered scenes (480 color decisions) combined inference produced 351 correct, 128 abstentions, one false visible and zero false absent. The real browser reproduced seven fresh displayed RGB images, regained some dim markers, rejected a covered marker and abstained on clutter. All language-driven movement and conditional requests in learned/nonplain-challenge modes are blocked before physics advances; the separate manually selected velocity demonstration remains independent of vision. Default plain deterministic vision and the original attributed learned gait remain unchanged, including its real 2.50 s conditional walking/standing test.
+
+![Frozen V1 RGB diagnostics and read-only guard](public/media/diagrams/g1-learned-rgb.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-learned-rgb.excalidraw) · [V1 heldout and real browser evidence](reports/visual-grounder/README.md).
+
+Separate V2 visibility-veto **research only** locked a new predeclared protocol and frozen model before generating an independent 192-render / 576-decision bank. The V2 gate yielded 395 correct, 181 abstentions and zero false visible/absent on that bank, versus prior combined 408 correct, 165 abstentions and three false visible. It met its locked coverage gates but traded accuracy/coverage for caution; it is not a guarantee beyond the bank. V2 cannot add or relocate a target and is not integrated into the live controls. No learned movement, learned language conditionals or general VLA claim.
+
+![Independent V2 visibility veto and measured tradeoff](public/media/diagrams/g1-visibility-v2.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-visibility-v2.excalidraw) · [Frozen V2 protocol and actual result](reports/visual-grounder-v2/RESULTS.md).
 
 ![G1 pose controller and measured feedback](public/media/diagrams/g1-pose.svg)
 
@@ -170,6 +182,14 @@ Further [native readiness research](docs/g1-badminton-learning.md) retains small
 ![Measured free racket physical grip](public/media/diagrams/g1-free-racket-grip.svg)
 
 [Editable Excalidraw](public/media/diagrams/g1-free-racket-grip.excalidraw) · [Curated actual research summary](reports/sports/badminton-learning/learning-summary.json).
+
+### Side-on free-racket humanoid return
+
+[Open the actual side-on free-racket practice](https://robots.advay.ca/arena/badminton-return). A measured physical side-on whole-body approach with seated free racket precedes an explicitly separate cold incoming feed. The unchanged official G1 velocity actor and bounded scripted strike use 14 articulated fingers, original force-limited joints, a genuinely free 88 g racket, actual cork/stringbed contacts and 5 g shuttle drag. At 0.5 ms solver resolution, independent native and actual WASM both achieved **9/12 legal active returns vs 0/12 matched passive**; 24/24 classifications agree, all retained grip and recovered, and max matching legal clearance discrepancy was 0.851 mm. Three heldout misses remain. Actual production Chromium passed the legal feed, no-score passive control, heldout miss, frozen-time pause/resume, mobile and accessibility gates. The live rendered headless run measured **0.31×**, not real-time; the worker preserves every 2,000 Hz tick and uses measured physical time. This is a narrow calibrated staged practice, not autonomous pickup, continuous rally, learned stroke or full game.
+
+![Side-on physical free-racket return and independent qualification](public/media/diagrams/g1-badminton-side-on-return.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-badminton-side-on-return.excalidraw) · [Exact physical, material and browser proof](docs/g1-badminton-side-on.md).
 
 ### Badminton return practice
 

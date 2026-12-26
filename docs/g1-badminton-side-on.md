@@ -1,0 +1,77 @@
+# G1 side-on badminton: a physical free-racket return
+
+This is a **narrow, calibrated staged training drill**, not a playable match, trained return policy or continuous rally. The source Unitree velocity actor, unchanged 98→29 joint interface, is used for whole-body stability/approach; the bounded stroke residual is a physical hand-tuned controller. The robot has the 14 source articulated finger joints and real force-limited servos. Its racket is an independent free body, with no equality, weld or prescribed trajectory.
+
+![Physical return and verification stages](../public/media/diagrams/g1-badminton-side-on-return.svg)
+[Editable Excalidraw](../public/media/diagrams/g1-badminton-side-on-return.excalidraw)
+
+## Stages
+
+1. Start from the declared side-on cold heading; after the actual grip is seated, close the physical source fingers. The source velocity actor walks sideways toward the net over seven seconds. Reject a grip or movement that fails physical support, drift, orientation or displacement gates. No racket pose is written during motion.
+2. Measure this moving-grip state. There is an explicit _new cold episode_ from that measured state with an incoming shuttle initialized on the far side in a steep crosscourt lob. This is not an uninterrupted feeder/approach sequence. The inverse flight computation is a **proposal only**, followed by real shuttle/robot MuJoCo integration and independent physical evaluation.
+3. Use actual live ONNX Runtime WASM actor inference at 50 Hz and force/position-limited residuals. The court net remains physically collidable with the robot, racket and shuttle. The shuttle is a 5 g mass with gravity, quadratic drag and center-of-pressure torque. The solver integrates at 0.5 ms; neither the racket nor shuttle is prescribed after cold initialization.
+4. Require actual first cork/stringbed contact, one impact episode, initial inbound crossing without net/contact contamination, outbound plane clearance of the entire shuttle envelope, legal opponent-court first landing and no prohibited net/body contacts. A separate diagnostic `MjData` snapshot computes relative normal velocities at the actual moving racket/shuttle contact points via point Jacobians. The relative impact must approach and rebound without numerical energy creation (normal COR ∈ [0, 1.000001], incoming shuttle speed ≤11.3 m/s). This tests the collision material; actuator work can still legitimately move the incoming shuttle.
+5. Require physically retained multi-region hand grip and actual upright recovery within original force limits. All named negative/failed trials remain in the report.
+
+## Material calibration
+
+The earlier 2 ms time-constant setting failed broader incoming speeds (no measured rebound at 8 and 12 m/s). The first-ranked 0.5 ms direct set 200000/240 failed a new 11 m/s case. The second-ranked direct 350000/320 set was tested on a **fresh independent bank**: 6/6 initial and 8/8 independent fixed-jig drops/launches qualified. Independent normal COR ≈0.437–0.492, including 2.8–11.2 m/s launch speeds and varied offsets. This is a simplified simulated material, not equipment certification. [Reference experimental drop restitution](https://journal.walisongo.ac.id/index.php/JNSMR/article/view/1639). All rejected material data and grid are included.
+
+## Measured independent trials
+
+Frozen seed 245617, 12 new small perturbations to grip position, angle and incoming position/velocity; each uses an actual measured moving grip and the same cold feed for active and no-residual passive controls. These are **narrow** perturbations, not broad game accuracy.
+
+| Gate | Native / actual WASM |
+| --- | --- |
+| Actual moving grips preceding trial | 12/12 native measurements |
+| Active cork→face strikes | 12/12 each |
+| Active legal returns | 9/12 each |
+| Passive legal returns | 0/12 each |
+| Real impact passivity, retained grip, recovery | 24/24 each |
+| Legal classification agreement | 24/24 |
+| Maximum matching clearance difference | 0.851 mm (<20 mm gate) |
+| Maximum normal COR difference | 0.00004365 (<0.02 gate) |
+| Maximum successful legal landing difference | 8.043 mm |
+
+Active misses are indices **3, 5, 10** (no qualified outgoing crossing). Later trajectories of missed shots may diverge significantly after other contacts; maximum landing difference across all cases is 0.495 m, which is retained rather than hidden. No browser frame rate, continuous gameplay or learned-return claims are made. See the [raw-data manifest](../reports/sports/badminton-learning/side-on/raw-manifest.json) and [parity summary](../reports/sports/badminton-learning/side-on/parity-summary.json). Model `548b0ba156d122a7874f09e089d95e9e49152a96ad0e5861b13e840a770b66f2`; exact licensed Unitree actor SHA `2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28`.
+
+## Reproduce
+
+From repo root, use native MuJoCo and NumPy plus Node project dependencies, the existing licensed source actor and articulated G1 model. Control output is native physics; the browser-compatible ONNX WASM actor runs the exact pinned network. The checked-in contract contains **only initial measured physical states, feed and controls**, not future output states.
+
+```sh
+python -m training.humanoid_badminton.calibrate_side_on_material --output /tmp/badminton-material-replay.json
+python -m training.humanoid_badminton.qualify_side_on_return \
+  --articulated-model reports/volleyball/receive-set/articulated-court.xml \
+  --articulated-report reports/volleyball/receive-set/articulated-compatibility.json \
+  --assets public/policies/unitree-g1 \
+  --material-report reports/sports/badminton-learning/side-on/material-qualified.json \
+  --calibration reports/sports/badminton-learning/side-on/selected-actual-development.json \
+  --output /tmp/badminton-side-on-native.json
+python -m training.humanoid_badminton.export_side_on_return \
+  --articulated-model reports/volleyball/receive-set/articulated-court.xml \
+  --articulated-report reports/volleyball/receive-set/articulated-compatibility.json \
+  --assets public/policies/unitree-g1 \
+  --material-report reports/sports/badminton-learning/side-on/material-qualified.json \
+  --native-report /tmp/badminton-side-on-native.json --outdir /tmp/badminton-side-on-replay
+node scripts/verify_side_on_badminton_wasm.mjs /tmp/badminton-side-on-replay public/policies/unitree-g1/velocity.onnx all
+python -m training.humanoid_badminton.compare_side_on_backends \
+  --native /tmp/badminton-side-on-native.json \
+  --wasm /tmp/badminton-side-on-replay/independent-wasm.json \
+  --output /tmp/badminton-side-on-parity.json
+```
+
+Development reference scripts `side_on_motion.py`, `side_on_propose.py`, `side_on_development.py` reconstruct the actual side-on movement, invert approximate drag to propose a feed, then use the exact shuttle solver and the physical strike solver to select a development case. They write intermediates under `/tmp`. The independent seed and heldout bank are not the selection data. The raw bank records all measurements and failures; gzip archives are lossless and identified by uncompressed SHA-256.
+
+### Actual verified production browser
+
+`/arena/badminton-return` is the separate candidate physical UI. It exposes all 13 measured incoming contexts (the calibration and the 12 independent feeds), active and matched passive controls, frozen-time pause/resume, actual contact/COR/net/grip/recovery telemetry, and a measured simulated/wall-time ratio. The 2,000 Hz physical worker never increases the timestep or skips solver ticks. It publishes measured transforms at the nearest 60 Hz solver sample. The sport-specific render uses the original licensed G1 body meshes, actual articulated finger/palm collision geometry, exact XML racket rim/face and shuttle cork/feather-envelope meshes. Court markings, stringbed and net cords are visual only, aligned to actual colliders.
+
+The shared incremental core reran the complete independent bank (24 complete `result` and trace objects identical to the original actual WASM verifier), plus nominal active/passive and held-out miss regression tests. Those sample callbacks are exactly 180 per 3 seconds/6,000 physical ticks. Standalone Node worker-core measured 1.170×, 1.039×, 1.042× simulated/wall ratios without rendering on the shared compute at test time; **not a browser speed claim**. See [worker-core proof](../reports/sports/badminton-learning/side-on/ui-core-summary.json). The exact frozen PR9 base plus this follow-on passed the actual Next production static export (21 pages) and Chromium offline acceptance. Nominal legal, matched passive non-score and independent miss index 3 were observed with actual 14 fingers, 2 palms, physical energy/grip/recovery and 3.00 seconds of solver time; pause/resume froze physical time exactly. 390px mobile no overflow and zero WCAG A/AA Axe violations. The shared headless SwiftShader rendered nominal measurement was **0.31× (slower)**, not live realtime. The actual measured browser screenshot and verification summary are retained in the report. No future episode output, expected score or policy trajectory is an input.
+
+```sh
+node --import tsx --test tests/side-on-badminton-core.test.ts
+node scripts/verify_side_on_badminton_ui_core.mjs /tmp/badminton-side-on-replay public/policies/unitree-g1/velocity.onnx all
+npm run build
+CHROMIUM_PATH=/path/to/chromium node tests/side-on-badminton-browser.mjs
+```

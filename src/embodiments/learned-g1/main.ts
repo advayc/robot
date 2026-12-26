@@ -9,6 +9,12 @@ import { OfficialG1View, loadOfficialVisual } from './view'
 import { parseInstruction } from './language'
 import { acceptInstruction, type LanguageRun, type GroundedPose } from './language-runner'
 import { readMarkers, SENSOR_SIZE, type SceneReading } from './marker-sensor'
+import {
+  loadGrounder,
+  conservativeLearnedReading,
+  enforceDiagnosticOnly,
+  type LearnedMarkerGrounder,
+} from './learned-marker-grounder'
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById('learned-' + id) as T
@@ -17,6 +23,11 @@ let world: OfficialG1World | undefined,
   view: OfficialG1View | undefined,
   chosen: VelocityCommand | undefined
 let languageRun: LanguageRun | undefined
+let learnedGrounder: LearnedMarkerGrounder | undefined
+let groundingMode: 'baseline' | 'learned' = 'baseline'
+let markerChallenge: 'plain' | 'dim' | 'clutter' = 'plain'
+const grounderSelect = el<HTMLSelectElement>('grounder')
+const challengeSelect = el<HTMLSelectElement>('marker-challenge')
 let running = false,
   faulted = false,
   paused = false,
@@ -40,6 +51,8 @@ function refresh() {
   btn('scene-read').disabled = !ready || faulted
   el<HTMLInputElement>('language-input').disabled = !ready || faulted
   el<HTMLInputElement>('cover-red').disabled = !ready || faulted
+  grounderSelect.disabled = !ready || faulted || running || !learnedGrounder
+  challengeSelect.disabled = !ready || faulted || running
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-velocity]')) {
     b.disabled = !ready || faulted || !!languageRun || world!.time >= 18
     b.setAttribute('aria-pressed', String(b.dataset.velocity === chosen?.id))
@@ -71,6 +84,9 @@ function reset() {
   view.resetCamera()
   el<HTMLInputElement>('cover-red').checked = false
   view.setRedOccluded(false)
+  challengeSelect.value = 'plain'
+  markerChallenge = 'plain'
+  view.setMarkerChallenge('plain')
   view.draw()
   readings()
   el('error').hidden = true
@@ -137,7 +153,17 @@ function currentPose(): GroundedPose {
 function observe(): SceneReading {
   if (!view) throw new Error('The RGB marker camera is not available.')
   const pixels = view.observeMarkers(),
-    reading = readMarkers(pixels)
+    baseline = readMarkers(pixels)
+  if (groundingMode === 'learned' && !learnedGrounder)
+    throw new Error('Learned RGB grounder unavailable. No learned observation selected.')
+  const reading =
+    groundingMode === 'learned'
+      ? conservativeLearnedReading(learnedGrounder!.read(pixels), baseline)
+      : baseline
+  el('grounding-engine').textContent =
+    groundingMode === 'learned'
+      ? 'Learned RGB locator + baseline veto · read-only'
+      : 'Deterministic RGB baseline'
   const canvas = el<HTMLCanvasElement>('sensor-preview')
   const ctx = canvas.getContext('2d')
   if (ctx) {
@@ -179,13 +205,18 @@ function submitLanguage(input: string) {
   if (!world || faulted) return
   try {
     const instruction = parseInstruction(input)
+    enforceDiagnosticOnly(instruction, groundingMode, markerChallenge)
     if (instruction.kind !== 'query' && instruction.kind !== 'stop' && running)
       throw new Error(
         'A motion is already running. Use “stop”, or finish/reset the current bounded session before starting another plan.',
       )
     const decision = acceptInstruction(instruction, observe, currentPose(), Math.max(0, 18 - world.time))
     if (decision.kind === 'answer') {
-      feedback(decision.text)
+      feedback(
+        (groundingMode === 'learned' || markerChallenge !== 'plain'
+          ? 'Diagnostic RGB reading only: '
+          : '') + decision.text,
+      )
       return
     }
     if (decision.kind === 'stop') {
@@ -212,6 +243,30 @@ el<HTMLFormElement>('language-form').addEventListener('submit', (e) => {
   submitLanguage(el<HTMLInputElement>('language-input').value)
 })
 btn('scene-read').addEventListener('click', () => submitLanguage('what can you see'))
+grounderSelect.addEventListener('change', () => {
+  if (!view || faulted || running) return
+  groundingMode = grounderSelect.value === 'learned' ? 'learned' : 'baseline'
+  try {
+    observe()
+    feedback('Marker grounder changed. Fresh RGB frame read.')
+  } catch (err) {
+    feedback(err instanceof Error ? err.message : String(err))
+  }
+})
+challengeSelect.addEventListener('change', () => {
+  if (!view || faulted || running) return
+  const v = challengeSelect.value
+  if (v !== 'plain' && v !== 'dim' && v !== 'clutter') return
+  markerChallenge = v
+  view.setMarkerChallenge(v)
+  try {
+    observe()
+    if (!languageRun) feedback('Paint challenge changed. Fresh RGB frame read.')
+  } catch (err) {
+    feedback(err instanceof Error ? err.message : String(err))
+  }
+  drawNeeded = true
+})
 el<HTMLInputElement>('cover-red').addEventListener('change', (e) => {
   if (!view || faulted) return
   const covered = (e.target as HTMLInputElement).checked
@@ -334,6 +389,15 @@ async function init() {
     const visual = await loadOfficialVisual(glb)
     world = new OfficialG1World(engine, new TextDecoder().decode(xml), manifest, infer)
     view = new OfficialG1View(el<HTMLCanvasElement>('canvas'), world, visual)
+    try {
+      learnedGrounder = await loadGrounder(await get('/policies/visual-grounder/marker-grounder.json'))
+      el('model-status').textContent = 'Learned locator ready · diagnostic queries only'
+    } catch {
+      learnedGrounder = undefined
+      el('model-status').textContent =
+        'Learned locator unavailable · deterministic baseline remains available'
+    }
+
     reset()
     requestAnimationFrame(frame)
   } catch (e) {
