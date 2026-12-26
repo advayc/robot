@@ -1,0 +1,51 @@
+{
+  "model": "g1-basketball-dribble.xml",
+  "engine": "MuJoCo 4.2.0",
+  "device": "cpu",
+  "ballRadiusM": 0.12,
+  "ballMassKg": 0.62,
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "runs": [
+    {
+      "dropUndersideM": 0.4,
+      "reboundUndersideM": 0.24099766189125466,
+      "effectiveCOR": 0.7762049695332649,
+      "meanFreeFlightAccelerationMps2": -9.810000000000022,
+      "maxFloorPenetrationM": 0.006921588190717587,
+      "contactObserved": true,
+      "noPositionWritesAfterReset": true
+    },
+    {
+      "dropUndersideM": 0.5,
+      "reboundUndersideM": 0.31570914377528353,
+      "effectiveCOR": 0.7946183282246685,
+      "meanFreeFlightAccelerationMps2": -9.81000000000003,
+      "maxFloorPenetrationM": 0.008216781432463474,
+      "contactObserved": true,
+      "noPositionWritesAfterReset": true
+    },
+    {
+      "dropUndersideM": 1.0,
+      "reboundUndersideM": 0.6063384063283406,
+      "effectiveCOR": 0.7786773441730154,
+      "meanFreeFlightAccelerationMps2": -9.81000000000003,
+      "maxFloorPenetrationM": 0.01104166592829306,
+      "contactObserved": true,
+      "noPositionWritesAfterReset": true
+    },
+    {
+      "dropUndersideM": 1.8,
+      "reboundUndersideM": 1.0473906025584871,
+      "effectiveCOR": 0.7628129968006893,
+      "meanFreeFlightAccelerationMps2": -9.80999999999999,
+      "maxFloorPenetrationM": 0.014013060603098357,
+      "contactObserved": true,
+      "noPositionWritesAfterReset": true
+    }
+  ],
+  "dropCalibrationPassed": true
+}

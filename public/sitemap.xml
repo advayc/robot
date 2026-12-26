@@ -4,10 +4,14 @@
   <url><loc>https://robots.advay.ca/about</loc></url>
   <url><loc>https://robots.advay.ca/learn</loc></url>
   <url><loc>https://robots.advay.ca/embodiments</loc></url>
+  <url><loc>https://robots.advay.ca/g1-locomotion</loc></url>
   <url><loc>https://robots.advay.ca/training</loc></url>
   <url><loc>https://robots.advay.ca/arena</loc></url>
   <url><loc>https://robots.advay.ca/flex</loc></url>
   <url><loc>https://robots.advay.ca/arena/badminton</loc></url>
   <url><loc>https://robots.advay.ca/arena/basketball</loc></url>
+  <url><loc>https://robots.advay.ca/arena/carry</loc></url>
+  <url><loc>https://robots.advay.ca/arena/humanoid-badminton</loc></url>
   <url><loc>https://robots.advay.ca/humanoid-defense</loc></url>
+  <url><loc>https://robots.advay.ca/humanoid-pass</loc></url>
 </urlset>

@@ -1,0 +1,144 @@
+@import '../../site/site.css';
+.learned-main {
+  padding: 2rem 0 4rem;
+  max-width: 1200px;
+}
+.learned-main h1 {
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin: 0.4rem 0;
+}
+.learned-main .lead {
+  max-width: 44rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+.learned-stage {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--page);
+}
+.learned-view {
+  position: relative;
+  height: clamp(375px, 49vw, 600px);
+  background: #e9edf1;
+}
+#learned-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.learned-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  pointer-events: none;
+}
+.learned-pill {
+  background: #18232ee8;
+  color: #edf2f7;
+  border-radius: 9px;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.25rem;
+  font: 500 0.75rem var(--mono);
+}
+.learned-pill strong {
+  font: 750 1rem var(--display);
+}
+.learned-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  font: 500 0.73rem var(--mono);
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.learned-toolbar {
+  padding: 1rem;
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.learned-toolbar .button {
+  min-height: 2.5rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+}
+.learned-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1;
+}
+.learned-commands button[aria-pressed='true'] {
+  border-color: #f04b27;
+  color: #a72f1a;
+  background: var(--page);
+}
+.learned-detail {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  margin-top: 2rem;
+  color: var(--muted);
+}
+.learned-detail h2 {
+  color: var(--ink);
+  font-size: 1.65rem;
+}
+#learned-error {
+  padding: 0 1rem;
+  color: #a33b20;
+}
+@media (max-width: 620px) {
+  .learned-overlay {
+    top: 0.5rem;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+  .learned-pill {
+    font-size: 0.66rem;
+    max-width: 52%;
+    padding: 0.5rem;
+  }
+  .learned-detail {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .learned-toolbar {
+    padding: 0.7rem;
+  }
+  .learned-commands {
+    flex-basis: 100%;
+  }
+}
+
+.learned-diagram {
+  margin: 1rem 0;
+}
+.learned-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.learned-diagram figcaption {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+html[data-theme='dark'] .learned-commands button[aria-pressed='true'] {
+  color: #ff9e82;
+}

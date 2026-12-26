@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+<title id="title">G1 supported two-step sequence</title>
+<desc id="desc">One physical reset, first supported step, measured recovery-state gate, second supported step without resetting the dynamic body, and final contact-confirmed recovery.</desc>
+<rect width="1080" height="560" fill="#fdfdfc"/>
+<text x="40" y="43.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">G1 / TWO CONSECUTIVE SCRIPTED STEPS</tspan>
+</text>
+<rect x="36" y="82" width="229" height="112" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="51" y="118.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">1. Single reset</tspan>
+</text>
+<text x="51" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">Official home</tspan>
+<tspan x="51" dy="23.94">3s physical settle</tspan>
+</text>
+<rect x="295" y="82" width="229" height="112" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="310" y="118.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="310" dy="0">2. First step</tspan>
+</text>
+<text x="310" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="310" dy="0">Weight shift · lift</tspan>
+<tspan x="310" dy="23.94">Plant and recover</tspan>
+</text>
+<rect x="554" y="82" width="229" height="112" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="569" y="118.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="569" dy="0">3. Boundary check</tspan>
+</text>
+<text x="569" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="569" dy="0">Actual feet, pose,</tspan>
+<tspan x="569" dy="23.94">velocity and controls</tspan>
+</text>
+<rect x="813" y="82" width="229" height="112" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="828" y="118.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="828" dy="0">4. Opposite step</tspan>
+</text>
+<text x="828" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="828" dy="0">Same free base</tspan>
+<tspan x="828" dy="23.94">No state reset</tspan>
+</text>
+<polyline points="265,139 295,139" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M286.22 143.79 L295 139 L286.22 134.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="524,139 554,139" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M545.22 143.79 L554 139 L545.22 134.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="783,139 813,139" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M804.22 143.79 L813 139 L804.22 134.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="668,194 668,233 540,233 540,274" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M535.21 265.22 L540 274 L544.79 265.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="190" y="274" width="700" height="124" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="205" y="310.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="205" dy="0">Original position servos + continuous MuJoCo state</tspan>
+</text>
+<text x="205" y="341.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="205" dy="0">29 actuators · 2 ms ticks · force, support, height and tilt checks</tspan>
+<tspan x="205" dy="23.94">17.46 s physical run, no root or joint-state injection</tspan>
+<tspan x="205" dy="23.94">Second step only starts after measured stable recovery</tspan>
+</text>
+<polyline points="540,398 540,435 274,435 274,459" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M269.21 450.22 L274 459 L278.79 450.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,435 815,435 815,459" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M810.21 450.22 L815 459 L819.79 450.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="459" width="468" height="94" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="55" y="495.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">Fail gate → stop and reset</tspan>
+</text>
+<text x="55" y="526.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">No unsupported second step</tspan>
+</text>
+<rect x="571" y="459" width="468" height="94" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="586" y="495.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="586" dy="0">Two-step recovery</tspan>
+</text>
+<text x="586" y="526.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="586" dy="0">~8.7 cm pelvis advance · 8/8 pads</tspan>
+</text>
+</svg>

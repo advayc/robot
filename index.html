@@ -647,6 +647,29 @@ Walk to the red marker, then wave.</textarea>
             <button type="button" id="g1-reset" disabled>Reset</button>
           </div>
           <p id="g1-error" role="alert" hidden></p>
+          <section class="g1-scripted-control" aria-label="Scripted supported steps">
+            <h3>Supported scripted steps</h3>
+            <p>
+              <a href="/g1-locomotion">Try official learned G1 walking →</a> (separate training-compatible
+              physics).
+            </p>
+            <p class="explain">
+              Test a real weight shift, foot lift, plant and recovery. One or two steps from reset; not a
+              learned walking policy.
+            </p>
+            <div class="g1-step-actions">
+              <label for="g1-step-side" class="visually-hidden">First swing foot</label>
+              <select id="g1-step-side" aria-label="First swing foot" disabled>
+                <option value="right">Right foot</option>
+                <option value="left">Left foot</option>
+              </select>
+              <button id="g1-step" type="button" disabled>Step forward (scripted)</button>
+              <button id="g1-step-twice" class="g1-two-step-button" type="button" disabled>
+                Two steps forward (scripted)
+              </button>
+            </div>
+            <p id="g1-step-info">Loading step plan…</p>
+          </section>
           <div class="go2-divider"></div>
           <h3>Live measurements</h3>
           <dl class="go2-readings">

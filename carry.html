@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot · Basketball possession</title>
+    <meta
+      name="description"
+      content="A real Unitree G1 holds and moves a regulation-size basketball during a physically supported free-base step in MuJoCo."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
+      <nav aria-label="Pages">
+        <a href="/">Simulator</a><a href="/learn" class="hide-small">Learn</a
+        ><a aria-current="page" href="/arena">Arena</a
+        ><a href="/training" class="hide-small">Training lab</a
+        ><a href="/flex" class="hide-small">Deformables</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap arena-main humanoid-arena carry-stage">
+      <div class="gym-intro">
+        <div>
+          <p class="eyebrow">Robot Arena · Basketball</p>
+          <h1>Hold. Step. Recover.</h1>
+          <p class="lead">
+            An articulated Unitree G1 balances a regulation-size basketball in its real hands, lifts one
+            foot, advances, and stabilizes without dropping the ball.
+          </p>
+        </div>
+        <span class="gym-tag">LIVE · 1× TARGET</span>
+      </div>
+      <nav class="arena-sports" aria-label="Choose sport">
+        <a href="/arena">Humanoid basketball</a
+        ><a aria-current="page" href="/arena/carry">Ball possession</a
+        ><a href="/arena/humanoid-badminton">G1 badminton research</a>
+        <a href="/arena/basketball">Shooting benchmark</a><a href="/arena/badminton">Badminton benchmark</a
+        ><a href="/humanoid-pass">Volleyball transfer</a
+        ><a href="/humanoid-defense">Paired contact drill</a>
+      </nav>
+      <section class="gym-stage" aria-label="Unitree G1 physical basketball possession step">
+        <div class="gym-view">
+          <canvas
+            id="gym-canvas"
+            tabindex="0"
+            aria-label="Actual G1 body and regulation basketball simulated at real-time speed. Drag to orbit or choose another camera."
+          ></canvas>
+          <div class="gym-overlay">
+            <div class="gym-player">
+              <strong>G1</strong><span>Possession control</span
+              ><span id="arena-status" role="status" data-state="loading">Loading physics…</span>
+            </div>
+            <dl class="gym-score" aria-label="Actual physical movement">
+              <div>
+                <dt>Ball travel</dt>
+                <dd id="carry-ball">0.0 cm</dd>
+              </div>
+              <div>
+                <dt>Swing foot</dt>
+                <dd id="carry-foot">0.0 cm</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="gym-bottom">
+            <div class="gym-readings" aria-label="Measured physics">
+              <span id="carry-hands">Hands · —</span><span id="carry-pads">Sole pads · —</span
+              ><span id="carry-grip">Dual contact · —</span><span id="carry-lift">Lift · —</span
+              ><span id="carry-tilt">Tilt · —</span><span id="carry-time">0.00 s</span
+              ><span id="carry-rate">1× target</span>
+            </div>
+            <div class="gym-camera" aria-label="Gym camera">
+              <button id="gym-camera-wide" type="button" aria-pressed="false">Wide</button
+              ><button id="gym-camera-court" type="button" aria-pressed="false">Court</button
+              ><button id="gym-camera-close" type="button" aria-pressed="true">Player</button
+              ><button id="gym-camera-side" type="button" aria-pressed="false">Side</button
+              ><button id="gym-camera-top" type="button" aria-pressed="false">Top</button>
+            </div>
+          </div>
+        </div>
+        <div class="gym-toolbar">
+          <div class="gym-actions">
+            <button class="button primary" type="button" id="carry-start" disabled>Step with ball</button
+            ><button class="button" type="button" id="carry-pause" disabled>Pause</button
+            ><button class="button" type="button" id="carry-reset" disabled>Reset</button>
+          </div>
+          <span class="carry-actual"
+            >Stage · <strong id="carry-stage">ready</strong> · 500 Hz physical solver</span
+          >
+        </div>
+        <p id="gym-error" role="alert" hidden></p>
+      </section>
+      <section class="gym-details">
+        <div>
+          <p class="eyebrow">The physical skill</p>
+          <h2>Real possession, not animation.</h2>
+        </div>
+        <div>
+          <p>
+            The 29 original force-limited position servos drive an untethered, free-base G1. Its actual
+            hand geometry contacts a free, 0.24 m diameter, 0.62 kg basketball. Gravity is −9.81 m/s²; the
+            full court is 28 × 15 m. Only the explicit initial cradle is reset; afterward, ball and body
+            movement come from MuJoCo. The 12.6-second controller includes weight shift, supported swing,
+            planting and recovery.
+          </p>
+          <p>
+            <strong>Measured nominal result:</strong> 6,300/6,300 solver ticks with both hands on the
+            ball, no ball-floor contact, 5.24 cm swing foot advance, 2.35 cm full sole clearance, 0.31 s
+            supported swing, 3.70 cm ball advance and 3.74 cm pelvis advance. All eight sole pads recover,
+            maximum actual force is 42.64% of the original actuator limit, and final root speed is 0.00022
+            m/s. Stance slip during swing is 4.08 mm; total post-plant stance movement is 30.4 mm.
+          </p>
+          <p>
+            <strong>Limits:</strong> exact native and WASM nominal results agree. Five of six small native
+            perturbation trials satisfy every strict gate; the 0.5 mm upward ball perturbation lost hand
+            contact for 6 ms before recovering. This is a finite scripted possession skill, not a legal
+            dribble, continuous learned walking, or a finished basketball game. The tested state is
+            required for repeatability.
+          </p>
+          <figure class="arena-diagram">
+            <img
+              src="/media/diagrams/g1-basketball-possession.svg"
+              width="1080"
+              height="570"
+              alt="Free-ball scenario reset, 29 bounded position servos, weight shift, physical swing contact, recovery and measured ball and sole control."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-basketball-possession.excalidraw"
+                >Editable Excalidraw controller diagram</a
+              >
+            </figcaption>
+          </figure>
+          <p><a href="/arena">Back to humanoid basketball practice</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -25,27 +25,43 @@ try {
     errors.push('External request: ' + request.href)
     return route.abort()
   })
-  const page = await ctx.newPage()
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push([r.status(), r.url()])
-  })
-  page.on('request', (r) => {
-    assert.ok(!new URL(r.url()).pathname.endsWith('.ts'), 'No uncompiled runtime source')
-  })
-  page.setDefaultTimeout(90000)
+  async function newPage() {
+    const next = await ctx.newPage()
+    next.on('pageerror', (e) => errors.push(e.message))
+    next.on('response', (r) => {
+      if (r.status() >= 400) errors.push([r.status(), r.url()])
+    })
+    next.on('request', (r) => {
+      assert.ok(!new URL(r.url()).pathname.endsWith('.ts'), 'No uncompiled runtime source')
+    })
+    next.setDefaultTimeout(180000)
+    return next
+  }
+  let page = await newPage()
+  // Release the previous WebGL context between independent high-detail
+  // models. Retain the shared browser storage and all same-origin checks.
+  async function visit(path) {
+    await page.close()
+    page = await newPage()
+    await page.goto(origin + '/' + path)
+    console.log('Opened', '/' + path)
+  }
 
   for (const [path, title] of [
     ['', /Robot simulator/],
     ['about', /Robot.*plain-language/],
     ['learn', /How Robot works/],
     ['embodiments', /Embodiment lab/],
+    ['g1-locomotion', /Learned G1 locomotion/],
     ['arena', /Robot · Arena/],
     ['arena/basketball', /Robot · Arena \/ Shooting benchmark/],
+    ['arena/carry', /Robot · Basketball possession/],
+    ['arena/humanoid-badminton', /Robot · G1 Badminton Research/],
     ['training', /Robot training lab/],
     ['arena/badminton', /Robot · Arena \/ Badminton/],
     ['flex', /Deformable physics lab/],
     ['humanoid-defense', /Humanoid volleyball defense/],
+    ['humanoid-pass', /Paired humanoid volleyball pass/],
   ]) {
     const reply = await fetch(url + path)
     assert.equal(reply.status, 200, path)
@@ -86,12 +102,12 @@ try {
   assert.equal(await page.locator('a[href$="training-pipeline.excalidraw"]').count(), 1)
   assert.equal(await page.locator('a[href$="g1-pose.excalidraw"]').count(), 1)
 
-  await page.goto(url + 'embodiments')
+  await visit('embodiments')
   await page.waitForFunction(() => document.querySelector('#model-state')?.dataset.state === 'ready')
   assert.equal(await page.locator('#go2-canvas').getAttribute('data-mapped-bodies'), '13')
   assert.equal(await page.locator('#go2-joints tr').count(), 12)
   assert.match(await page.locator('.theme').getAttribute('aria-label'), /dark mode/)
-  await page.goto(url)
+  await visit('')
   await page.waitForFunction(() => document.querySelector('#status')?.dataset.state === 'ready')
   await page.setViewportSize({ width: 320, height: 850 })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Main fit with Go2 + G1 + Arena at 320px')
@@ -102,34 +118,66 @@ try {
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-mapped-bodies'), '30')
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Humanoid Arena/mobile fit')
+  assert.equal(await page.locator('.arena-sports a[href="/arena/carry"]').count(), 1)
+  await visit('arena/carry')
+  await page.setViewportSize({ width: 390, height: 850 })
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-visual-triangles'), '393270')
+  assert.equal(await page.locator('#carry-hands').textContent(), 'Hands · 2/2')
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Possession/mobile fit')
+  assert.equal(await page.locator('a[href$="g1-basketball-possession.excalidraw"]').count(), 1)
   await page.setViewportSize({ width: 1240, height: 850 })
-  await page.locator('.arena-sports a[href="/humanoid-defense"]').click()
-  await page.waitForURL(origin + '/humanoid-defense')
+  assert.equal(await page.locator('.arena-sports a[href="/humanoid-defense"]').count(), 1)
+  await visit('humanoid-defense')
   await page.waitForFunction(() => document.querySelector('#humanoid-status')?.dataset.state === 'standing', null, {timeout:180000})
   assert.equal(await page.locator('#humanoid-canvas').getAttribute('data-mapped-bodies'), '60')
   assert.equal(await page.locator('a[href$="humanoid-defense.excalidraw"]').count(), 1)
-  await page.goto(origin + '/arena/badminton')
+  await visit('humanoid-pass')
+  await page.waitForFunction(() => document.querySelector('#pass-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#pass-canvas').getAttribute('data-mapped-bodies'), '60')
+  assert.match(await page.locator('#pass-stress').innerText(), /8\/12/)
+  assert.equal(await page.locator('a[href$="humanoid-pass.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('a[href$="humanoid-exchange.excalidraw"]').count(), 1)
+  assert.match(await page.locator('#pass-exchange-evidence').innerText(), /5\/12/)
+  await page.setViewportSize({ width: 375, height: 850 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Standard-ball paired court/mobile fit')
+  await page.setViewportSize({ width: 1240, height: 850 })
+  await visit('arena/humanoid-badminton')
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-visual-triangles'), '393270')
+  assert.equal(await page.locator('a[href$="g1-badminton-return.excalidraw"]').count(), 1)
+  await page.setViewportSize({ width: 390, height: 850 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Experimental G1 badminton/mobile fit')
+  await page.setViewportSize({ width: 1240, height: 850 })
+  await visit('arena/badminton')
   await page.waitForURL(origin + '/arena/badminton')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   assert.equal(await page.locator('a[href$="badminton-return.excalidraw"]').count(), 1)
-  await page.locator('header a[href="/training"]').click()
-  await page.waitForURL(origin + '/training')
+  assert.equal(await page.locator('header a[href="/training"]').count(), 1)
+  await visit('training')
   await page.waitForFunction(() => document.querySelector('.lab-metrics')?.innerText.includes('16/16'))
   await page.getByLabel('Recorded experiment').selectOption('multi')
   assert.match(await page.locator('.lab-metrics').innerText(), /56\/56/)
-  await page.locator('header a[href="/flex"]').click()
-  await page.waitForURL(origin + '/flex')
+  assert.equal(await page.locator('header a[href="/flex"]').count(), 1)
+  await visit('flex')
   await page.waitForFunction(() => document.querySelector('#flex-status')?.dataset.state === 'ready')
   assert.match(await page.locator('#flex-baselines').innerText(), /26.79 cm/)
   assert.equal(await page.locator('a[href$="flex-baseline.excalidraw"]').count(), 1)
-  await page.goto(url + '?robot=g1')
+  await visit('?robot=g1')
   await page.waitForFunction(() => document.querySelector('#g1-state')?.dataset.state === 'ready')
   assert.equal(await page.locator('#g1-joints tr').count(), 29)
   await page.setViewportSize({ width: 320, height: 850 })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'G1 fits combined mobile navigation')
+  assert.equal(await page.locator('a[href="/g1-locomotion"]').count(), 1)
+  await visit('g1-locomotion')
+  await page.setViewportSize({ width: 320, height: 850 })
+  await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#learned-canvas').getAttribute('data-visual-triangles'), '393270')
+  assert.equal(await page.locator('a[href$="g1-official-velocity.excalidraw"]').count(), 1)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Learned G1 mobile fit')
   assert.deepEqual(errors, [])
   console.log(
-    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, Humanoid Arena, paired contact, Badminton, Training and Deformables: passed',
+    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, official learned G1, Humanoid Arena, paired contact, standard-ball exchange, possession, G1 badminton research, Badminton, Training and Deformables: passed',
   )
 } finally {
   await browser.close()

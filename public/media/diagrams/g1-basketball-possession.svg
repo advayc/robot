@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="570" viewBox="0 0 1080 570" role="img" aria-labelledby="title desc">
+<title id="title">Basketball possession with articulated G1</title>
+<desc id="desc">Explicit scenario start, actual original force-limited servos, physical two-hand contact and regulation ball, supported swing, measured recovery, strict failure retained.</desc>
+<rect width="1080" height="570" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">G1 / BASKETBALL POSSESSION STEP</tspan>
+</text>
+<rect x="36" y="80" width="230" height="112" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="51" y="116.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">1. Cradle reset</tspan>
+</text>
+<text x="51" y="147.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">Free .62 kg ball</tspan>
+<tspan x="51" dy="23.94">24 cm diameter</tspan>
+</text>
+<rect x="296" y="80" width="230" height="112" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="311" y="116.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="311" dy="0">2. Weight shift</tspan>
+</text>
+<text x="311" y="147.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="311" dy="0">29 bounded servos</tspan>
+<tspan x="311" dy="23.94">Actual floor support</tspan>
+</text>
+<rect x="556" y="80" width="230" height="112" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="571" y="116.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="571" dy="0">3. Lift and plant</tspan>
+</text>
+<text x="571" y="147.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="571" dy="0">Real foot contacts</tspan>
+<tspan x="571" dy="23.94">Ball in both hands</tspan>
+</text>
+<rect x="816" y="80" width="230" height="112" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="831" y="116.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="831" dy="0">4. Recover</tspan>
+</text>
+<text x="831" y="147.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="831" dy="0">Original ankle trim</tspan>
+<tspan x="831" dy="23.94">All eight sole pads</tspan>
+</text>
+<polyline points="266,136 296,136" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M287.22 140.79 L296 136 L287.22 131.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="526,136 556,136" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M547.22 140.79 L556 136 L547.22 131.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="786,136 816,136" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M807.22 140.79 L816 136 L807.22 131.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="110" y="250" width="860" height="118" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="125" y="286.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="125" dy="0">Continuous MuJoCo dynamics</tspan>
+</text>
+<text x="125" y="317.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="125" dy="0">500 Hz · Earth gravity −9.81 m/s² · collision contact, no ball weld</tspan>
+<tspan x="125" dy="23.94">Only servo controls after explicit initial state; body and ball are physically free</tspan>
+</text>
+<polyline points="671,192 671,222 540,222 540,250" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M535.21 241.22 L540 250 L544.79 241.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,368 540,410 275,410 275,436" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270.21 427.22 L275 436 L279.79 427.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,410 809,410 809,436" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M804.21 427.22 L809 436 L813.79 427.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="436" width="472" height="100" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="55" y="472.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">Stop if physical gate fails</tspan>
+</text>
+<text x="55" y="503.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Contact or balance lost → reset</tspan>
+<tspan x="55" dy="23.94">5/6 strict small-perturbation trials</tspan>
+</text>
+<rect x="570" y="436" width="472" height="100" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="585" y="472.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="585" dy="0">Measured nominal recovery</tspan>
+</text>
+<text x="585" y="503.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="585" dy="0">6,300/6,300 dual contact ticks</tspan>
+<tspan x="585" dy="23.94">3.70 cm ball travel · 8/8 pads</tspan>
+</text>
+<text x="40" y="561.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="40" dy="0">Finite possession-control research, not a dribble or full game.</tspan>
+</text>
+</svg>

@@ -1,0 +1,5815 @@
+{
+  "schemaVersion": 1,
+  "modelSha256": "d5c5448cb31c4a64f322ce7eca610350cbb0ac0ee88e48cafe232c096c1f35e3",
+  "backend": "MuJoCo native CPU",
+  "calibratedCases": [
+    {
+      "case": {
+        "name": "Training serve A",
+        "speedMps": 8.7,
+        "heightMeters": 3.45,
+        "lateralMeters": -0.3,
+        "delaySeconds": 0.47,
+        "position": [
+          1.807999471580963,
+          -0.3,
+          3.4500919479492067
+        ],
+        "velocity": [
+          -8.7,
+          0.0,
+          -0.1
+        ],
+        "swingCtrl": [
+          -0.125,
+          0.0,
+          0.0,
+          0.25,
+          -0.125,
+          0.0,
+          -0.125,
+          0.0,
+          0.0,
+          0.25,
+          -0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          0.22,
+          0.0,
+          1.2,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          0.75,
+          1.9,
+          -1.5,
+          1.5,
+          0.0
+        ],
+        "shuttleQpos": [
+          1.807999471580963,
+          -0.3,
+          3.4500919479492067,
+          0.7111587353224346,
+          0.0,
+          0.7030314738150742,
+          -0.0
+        ],
+        "shuttleQvel": [
+          -8.7,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "result": {
+        "hit": true,
+        "active": true,
+        "net_hit": false,
+        "clearance": 0.17567251010088286,
+        "landing_x": 1.9501430063423113,
+        "landing_y": 0.6941267502658408,
+        "recovered": true,
+        "valid": true,
+        "score": true,
+        "max_tilt": 0.05604662847374196,
+        "min_root_height": 0.7832970093151311,
+        "final_height": 0.7842626504964078,
+        "final_tilt": 0.008397573566573101,
+        "final_speed": 0.04071379362126748,
+        "final_pads": 8,
+        "max_racket_speed": 1.2689659449274489,
+        "contact_time": 0.6640000000000005,
+        "hit_racket_speed": 1.2686204888410915,
+        "max_outbound_speed": 7.1414958400502595,
+        "minimum_gap": 0.025454399748095675,
+        "leg_command_delta": 0.05,
+        "measured_leg_delta": 0.05245726436784359,
+        "first_contact_pair": [
+          "shuttle_cork",
+          "racket_face"
+        ],
+        "crossing_time": 0.9980000000000008
+      }
+    },
+    {
+      "case": {
+        "name": "Training serve B",
+        "speedMps": 8.9,
+        "heightMeters": 3.42,
+        "lateralMeters": -0.3,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994950610656,
+          -0.3,
+          3.420089881966978
+        ],
+        "velocity": [
+          -8.9,
+          0.0,
+          -0.1
+        ],
+        "swingCtrl": [
+          -0.125,
+          0.0,
+          0.0,
+          0.25,
+          -0.125,
+          0.0,
+          -0.125,
+          0.0,
+          0.0,
+          0.25,
+          -0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          0.22,
+          0.0,
+          1.2,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          0.75,
+          1.9,
+          -1.5,
+          1.5,
+          0.0
+        ],
+        "shuttleQpos": [
+          1.8079994950610656,
+          -0.3,
+          3.420089881966978,
+          0.7110679453724107,
+          0.0,
+          0.7031233014655812,
+          -0.0
+        ],
+        "shuttleQvel": [
+          -8.9,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "result": {
+        "hit": true,
+        "active": true,
+        "net_hit": false,
+        "clearance": 0.2447262037683708,
+        "landing_x": 2.0959927374701284,
+        "landing_y": 0.6707992364709228,
+        "recovered": true,
+        "valid": true,
+        "score": true,
+        "max_tilt": 0.0561106297862639,
+        "min_root_height": 0.7832995924883487,
+        "final_height": 0.7842589277498851,
+        "final_tilt": 0.008179726246680617,
+        "final_speed": 0.040020035639609486,
+        "final_pads": 8,
+        "max_racket_speed": 1.2566200345884038,
+        "contact_time": 0.6500000000000005,
+        "hit_racket_speed": 1.2523289325327842,
+        "max_outbound_speed": 7.504778205366247,
+        "minimum_gap": 0.05407974805045056,
+        "leg_command_delta": 0.05,
+        "measured_leg_delta": 0.052746770051986525,
+        "first_contact_pair": [
+          "shuttle_cork",
+          "racket_face"
+        ],
+        "crossing_time": 0.9700000000000008
+      }
+    },
+    {
+      "case": {
+        "name": "Training serve C",
+        "speedMps": 9.1,
+        "heightMeters": 3.37,
+        "lateralMeters": -0.3,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995170102934,
+          -0.3,
+          3.370087906780333
+        ],
+        "velocity": [
+          -9.1,
+          0.0,
+          -0.1
+        ],
+        "swingCtrl": [
+          -0.125,
+          0.0,
+          0.0,
+          0.25,
+          -0.125,
+          0.0,
+          -0.125,
+          0.0,
+          0.0,
+          0.25,
+          -0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          0.22,
+          0.0,
+          1.2,
+          0.0,
+          0.0,
+          0.0,
+          -1.85,
+          0.0,
+          0.75,
+          1.9,
+          -1.5,
+          1.6,
+          -0.15
+        ],
+        "shuttleQpos": [
+          1.8079995170102934,
+          -0.3,
+          3.370087906780333,
+          0.7109811346096363,
+          0.0,
+          0.7032110822713149,
+          -0.0
+        ],
+        "shuttleQvel": [
+          -9.1,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "result": {
+        "hit": true,
+        "active": true,
+        "net_hit": false,
+        "clearance": 0.21773012619461624,
+        "landing_x": 2.025747756827618,
+        "landing_y": 0.641940672729573,
+        "recovered": true,
+        "valid": true,
+        "score": true,
+        "max_tilt": 0.062045426526853666,
+        "min_root_height": 0.78310833363688,
+        "final_height": 0.7842499949707984,
+        "final_tilt": 0.00777282607563755,
+        "final_speed": 0.05225205505422676,
+        "final_pads": 8,
+        "max_racket_speed": 1.3448977865968141,
+        "contact_time": 0.6380000000000005,
+        "hit_racket_speed": 1.2764464452414872,
+        "max_outbound_speed": 7.356489305049156,
+        "minimum_gap": 0.05412576146639986,
+        "leg_command_delta": 0.05,
+        "measured_leg_delta": 0.05437150523505324,
+        "first_contact_pair": [
+          "shuttle_cork",
+          "racket_face"
+        ],
+        "crossing_time": 0.9680000000000007
+      }
+    },
+    {
+      "case": {
+        "name": "Difficult serve",
+        "speedMps": 9.0,
+        "heightMeters": 2.9,
+        "lateralMeters": -0.65,
+        "delaySeconds": 0.42,
+        "position": [
+          1.8079995062185596,
+          -0.65,
+          2.9000888834024283
+        ],
+        "velocity": [
+          -9.0,
+          0.0,
+          -0.1
+        ],
+        "swingCtrl": [
+          -0.125,
+          0.0,
+          0.0,
+          0.25,
+          -0.125,
+          0.0,
+          -0.125,
+          0.0,
+          0.0,
+          0.25,
+          -0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          0.22,
+          0.0,
+          1.2,
+          0.0,
+          0.0,
+          0.0,
+          -2.0,
+          0.0,
+          0.75,
+          1.9,
+          -1.5,
+          1.5,
+          0.0
+        ],
+        "shuttleQpos": [
+          1.8079995062185596,
+          -0.65,
+          2.9000888834024283,
+          0.7110240591230212,
+          0.0,
+          0.7031676808188944,
+          -0.0
+        ],
+        "shuttleQvel": [
+          -9.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "result": {
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing_x": -2.8188970268471407,
+        "landing_y": -0.65,
+        "recovered": true,
+        "valid": true,
+        "score": false,
+        "max_tilt": 0.056399232708857994,
+        "min_root_height": 0.7833039731117097,
+        "final_height": 0.784250063511656,
+        "final_tilt": 0.007663766847595095,
+        "final_speed": 0.0383456124242006,
+        "final_pads": 8,
+        "max_racket_speed": 1.2366622820673507,
+        "contact_time": null,
+        "hit_racket_speed": null,
+        "max_outbound_speed": 0.0,
+        "minimum_gap": 0.461952891605326,
+        "leg_command_delta": 0.05,
+        "measured_leg_delta": 0.05362173764695444,
+        "first_contact_pair": null,
+        "crossing_time": null
+      }
+    }
+  ],
+  "stress": {
+    "seed": 2027,
+    "trials": 24,
+    "active": 17,
+    "legal": 2,
+    "recovered": 24,
+    "legalAndRecovered": 2,
+    "nearLegalAndRecovered": 2,
+    "broadLegalAndRecovered": 0,
+    "cases": [
+      {
+        "case": {
+          "name": "Near serve 1",
+          "speedMps": 8.70480327624346,
+          "heightMeters": 3.4490271821080403,
+          "lateralMeters": -0.31001950522539273,
+          "delaySeconds": 0.4677118034253924,
+          "position": [
+            1.8079994721639037,
+            -0.31001950522539273,
+            3.4491190793274265
+          ],
+          "velocity": [
+            -8.70480327624346,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": -0.9487671365091431,
+          "landing_x": 0.36861976038834643,
+          "landing_y": 0.40978061557423506,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05613158869964684,
+          "min_root_height": 0.7832960875408889,
+          "final_height": 0.7842613422731333,
+          "final_tilt": 0.008322962351334725,
+          "final_speed": 0.04059949794003979,
+          "final_pads": 8,
+          "max_racket_speed": 1.2675844003984338,
+          "contact_time": 0.6620000000000005,
+          "hit_racket_speed": 1.2671821953960738,
+          "max_outbound_speed": 4.453565312295919,
+          "minimum_gap": 0.022453446399670653,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05259367753290822,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": 1.2080000000000009
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 2",
+          "speedMps": 8.998740951457657,
+          "heightMeters": 3.3983814715420526,
+          "lateralMeters": -0.2950697197577921,
+          "delaySeconds": 0.4500755429125406,
+          "position": [
+            1.807999506080389,
+            -0.2950697197577921,
+            3.398470367378965
+          ],
+          "velocity": [
+            -8.998740951457657,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": -0.035907456877860386,
+          "landing_x": 1.3583197649822636,
+          "landing_y": 0.5638257427814508,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05618049477569584,
+          "min_root_height": 0.7832982327920379,
+          "final_height": 0.7842584466226402,
+          "final_tilt": 0.008153536719874406,
+          "final_speed": 0.04004513404951865,
+          "final_pads": 8,
+          "max_racket_speed": 1.256667835410217,
+          "contact_time": 0.6440000000000005,
+          "hit_racket_speed": 1.2564203984490263,
+          "max_outbound_speed": 6.083632291630357,
+          "minimum_gap": 0.05868861494357333,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.052803709999650505,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": 1.0420000000000007
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 3",
+          "speedMps": 8.878673092320296,
+          "heightMeters": 3.426204372242586,
+          "lateralMeters": -0.29853834376760524,
+          "delaySeconds": 0.45727961446078225,
+          "position": [
+            1.8079994926326186,
+            -0.29853834376760524,
+            3.426294470082088
+          ],
+          "velocity": [
+            -8.878673092320296,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": -0.037887472437851996,
+          "landing_x": 1.3869555939465736,
+          "landing_y": 0.5712652091539139,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.056141060893111876,
+          "min_root_height": 0.783297619414098,
+          "final_height": 0.7842598543630765,
+          "final_tilt": 0.008235401854045832,
+          "final_speed": 0.040287695393078964,
+          "final_pads": 8,
+          "max_racket_speed": 1.2611824224855404,
+          "contact_time": 0.6520000000000005,
+          "hit_racket_speed": 1.2607107090205953,
+          "max_outbound_speed": 6.156514205473275,
+          "minimum_gap": 0.0480601197778268,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.052688755673267224,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": 1.0440000000000007
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 4",
+          "speedMps": 8.753908649893978,
+          "heightMeters": 3.4266183076460193,
+          "lateralMeters": -0.3028252686362115,
+          "delaySeconds": 0.46476548100636134,
+          "position": [
+            1.8079994780685487,
+            -0.3028252686362115,
+            3.426709689432013
+          ],
+          "velocity": [
+            -8.753908649893978,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -0.3037692973648386,
+          "landing_y": 0.29595286137568866,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05618518428330572,
+          "min_root_height": 0.7832957225914257,
+          "final_height": 0.7842603651824984,
+          "final_tilt": 0.008266938025165699,
+          "final_speed": 0.04048923088969042,
+          "final_pads": 8,
+          "max_racket_speed": 1.2658259561412113,
+          "contact_time": 0.6580000000000005,
+          "hit_racket_speed": 1.265678211524974,
+          "max_outbound_speed": 3.29889008017228,
+          "minimum_gap": 0.026152535938192924,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05268587179311118,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 5",
+          "speedMps": 9.238175594162659,
+          "heightMeters": 3.3401698107801603,
+          "lateralMeters": -0.28892401011557856,
+          "delaySeconds": 0.4357094643502405,
+          "position": [
+            1.8079995313491577,
+            -0.28892401011557856,
+            3.3402564028920727
+          ],
+          "velocity": [
+            -9.238175594162659,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": true,
+          "clearance": null,
+          "landing_x": -0.49912142104878354,
+          "landing_y": -0.002563112390665826,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.06204211889105642,
+          "min_root_height": 0.7831144916605114,
+          "final_height": 0.7842458375272288,
+          "final_tilt": 0.00753628549910018,
+          "final_speed": 0.05122780441435962,
+          "final_pads": 8,
+          "max_racket_speed": 1.3104618453275307,
+          "contact_time": 0.6280000000000004,
+          "hit_racket_speed": 1.2857614163997328,
+          "max_outbound_speed": 5.933998091402227,
+          "minimum_gap": 0.07343076370382043,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.054847464158666356,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 6",
+          "speedMps": 9.14712339367833,
+          "heightMeters": 3.3815657230836327,
+          "lateralMeters": -0.3075909806217843,
+          "delaySeconds": 0.44117259637930023,
+          "position": [
+            1.8079995219734826,
+            -0.3075909806217843,
+            3.3816531770473457
+          ],
+          "velocity": [
+            -9.14712339367833,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": true,
+          "clearance": null,
+          "landing_x": -0.4170725567067049,
+          "landing_y": 0.30088823920143914,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.062052758765572,
+          "min_root_height": 0.7831122903730533,
+          "final_height": 0.7842470950262995,
+          "final_tilt": 0.007607604305773427,
+          "final_speed": 0.051565932607830225,
+          "final_pads": 8,
+          "max_racket_speed": 1.31299450043688,
+          "contact_time": 0.6340000000000005,
+          "hit_racket_speed": 1.2903694644635146,
+          "max_outbound_speed": 5.4499000876827495,
+          "minimum_gap": 0.08748213913182262,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05460804118308095,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 7",
+          "speedMps": 9.052283596556608,
+          "heightMeters": 3.3983778285215833,
+          "lateralMeters": -0.2901821262545985,
+          "delaySeconds": 0.44686298420660353,
+          "position": [
+            1.807999511905469,
+            -0.2901821262545985,
+            3.3984661986198037
+          ],
+          "velocity": [
+            -9.052283596556608,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -0.624090604658176,
+          "landing_y": 0.13835163789704502,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.06210963251527582,
+          "min_root_height": 0.7831099171267537,
+          "final_height": 0.784247566272238,
+          "final_tilt": 0.007633467732981052,
+          "final_speed": 0.051800193241177024,
+          "final_pads": 8,
+          "max_racket_speed": 1.3081947707753485,
+          "contact_time": 0.6400000000000005,
+          "hit_racket_speed": 1.2947354327829397,
+          "max_outbound_speed": 2.689219789301967,
+          "minimum_gap": 0.075380556926408,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05459297290921039,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 8",
+          "speedMps": 8.724709976638165,
+          "heightMeters": 3.4352188752649475,
+          "lateralMeters": -0.2887245607669695,
+          "delaySeconds": 0.4665174014017101,
+          "position": [
+            1.807999474569589,
+            -0.2887245607669695,
+            3.435310562834976
+          ],
+          "velocity": [
+            -8.724709976638165,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": 0.052348951988671025,
+          "landing_x": 1.6507334559937774,
+          "landing_y": 0.6363181872267712,
+          "recovered": true,
+          "valid": true,
+          "score": true,
+          "max_tilt": 0.0560770221892209,
+          "min_root_height": 0.7832971514552712,
+          "final_height": 0.7842617722325883,
+          "final_tilt": 0.008346618636975394,
+          "final_speed": 0.0405852044913207,
+          "final_pads": 8,
+          "max_racket_speed": 1.2668970078946287,
+          "contact_time": 0.6620000000000005,
+          "hit_racket_speed": 1.2659904520035983,
+          "max_outbound_speed": 6.6476980291256815,
+          "minimum_gap": 0.03659635960788474,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05253356887796157,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": 1.0220000000000007
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 9",
+          "speedMps": 9.177658953795126,
+          "heightMeters": 3.3629401364810922,
+          "lateralMeters": -0.3087601367882609,
+          "delaySeconds": 0.4393404627722925,
+          "position": [
+            1.8079995251488516,
+            -0.3087601367882609,
+            3.3630272995058803
+          ],
+          "velocity": [
+            -9.177658953795126,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": 0.2430897451380138,
+          "landing_x": 2.0870627339385477,
+          "landing_y": 0.5970243018175778,
+          "recovered": true,
+          "valid": true,
+          "score": true,
+          "max_tilt": 0.06201647121500383,
+          "min_root_height": 0.7831129751343303,
+          "final_height": 0.7842473426653088,
+          "final_tilt": 0.007622331004061468,
+          "final_speed": 0.051552608294380825,
+          "final_pads": 8,
+          "max_racket_speed": 1.314807540587768,
+          "contact_time": 0.6320000000000005,
+          "hit_racket_speed": 1.2888529893834435,
+          "max_outbound_speed": 7.538446924366461,
+          "minimum_gap": 0.07848195737974634,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05469298981171293,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": 0.9520000000000007
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 10",
+          "speedMps": 9.088143705506802,
+          "heightMeters": 3.399328023085309,
+          "lateralMeters": -0.30698554159195746,
+          "delaySeconds": 0.4447113776695919,
+          "position": [
+            1.8079995157493793,
+            -0.30698554159195746,
+            3.399416044534007
+          ],
+          "velocity": [
+            -9.088143705506802,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": true,
+          "clearance": null,
+          "landing_x": -0.0555260378746495,
+          "landing_y": 0.19114094250126695,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.062059061863089356,
+          "min_root_height": 0.7831109382438375,
+          "final_height": 0.7842478809158132,
+          "final_tilt": 0.0076520507806142135,
+          "final_speed": 0.05177228157588298,
+          "final_pads": 8,
+          "max_racket_speed": 1.3025337096665384,
+          "contact_time": 0.6380000000000005,
+          "hit_racket_speed": 1.29343856749568,
+          "max_outbound_speed": 5.081073423350037,
+          "minimum_gap": 0.08658133281448893,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05454245901614718,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 11",
+          "speedMps": 9.136245190137933,
+          "heightMeters": 3.3641139471851034,
+          "lateralMeters": -0.29463069852696244,
+          "delaySeconds": 0.44182528859172404,
+          "position": [
+            1.8079995208345687,
+            -0.29463069852696244,
+            3.3642015052646874
+          ],
+          "velocity": [
+            -9.136245190137933,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": -1.0655140623935553,
+          "landing_x": 0.27816647148961304,
+          "landing_y": 0.2446702371790844,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.062081416270917164,
+          "min_root_height": 0.7831119332496461,
+          "final_height": 0.784246765644128,
+          "final_tilt": 0.0075884524235094505,
+          "final_speed": 0.051543909041316775,
+          "final_pads": 8,
+          "max_racket_speed": 1.3113654471712535,
+          "contact_time": 0.6340000000000005,
+          "hit_racket_speed": 1.2899213503240223,
+          "max_outbound_speed": 4.1904816715289375,
+          "minimum_gap": 0.06854640378412319,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05463272520220991,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": 1.2240000000000009
+        }
+      },
+      {
+        "case": {
+          "name": "Near serve 12",
+          "speedMps": 8.783848532844695,
+          "heightMeters": 3.4565964596674643,
+          "lateralMeters": -0.3108275864798965,
+          "delaySeconds": 0.4629690880293183,
+          "position": [
+            1.8079994816201623,
+            -0.3108275864798965,
+            3.456687530017667
+          ],
+          "velocity": [
+            -8.783848532844695,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": true,
+          "clearance": null,
+          "landing_x": -0.3559528516089313,
+          "landing_y": 0.7177586066908208,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05613325353781582,
+          "min_root_height": 0.7832968468006241,
+          "final_height": 0.7842606742674312,
+          "final_tilt": 0.008283543360918652,
+          "final_speed": 0.04045523703242689,
+          "final_pads": 8,
+          "max_racket_speed": 1.264715313479021,
+          "contact_time": 0.6580000000000005,
+          "hit_racket_speed": 1.2640656801292807,
+          "max_outbound_speed": 5.155331060956801,
+          "minimum_gap": 0.04373580023745601,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.052634978298655544,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 13",
+          "speedMps": 8.393836090229197,
+          "heightMeters": 3.5449886142484064,
+          "lateralMeters": -0.2772724437054041,
+          "delaySeconds": 0.4863698345862482,
+          "position": [
+            1.8079994323341144,
+            -0.2772724437054041,
+            3.5450839155176728
+          ],
+          "velocity": [
+            -8.393836090229197,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": true,
+          "clearance": null,
+          "landing_x": -0.5085799157450904,
+          "landing_y": 0.6094058538217404,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.055908583027625726,
+          "min_root_height": 0.7832974361706623,
+          "final_height": 0.7842657563403947,
+          "final_tilt": 0.00857645442240048,
+          "final_speed": 0.04109119825928739,
+          "final_pads": 8,
+          "max_racket_speed": 1.2782834463790884,
+          "contact_time": 0.6880000000000005,
+          "hit_racket_speed": 1.2710646512614179,
+          "max_outbound_speed": 5.985470633632802,
+          "minimum_gap": 0.05201849734818721,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05223325764324441,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 14",
+          "speedMps": 7.92664123240351,
+          "heightMeters": 3.0844788710163624,
+          "lateralMeters": -0.4678449384354001,
+          "delaySeconds": 0.5144015260557895,
+          "position": [
+            1.8079993634540625,
+            -0.4678449384354001,
+            3.0845797884569217
+          ],
+          "velocity": [
+            -7.92664123240351,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": false,
+          "active": false,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -2.4945692400406876,
+          "landing_y": -0.4678449384354001,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05598625558953872,
+          "min_root_height": 0.7832919016595684,
+          "final_height": 0.7842690527002264,
+          "final_tilt": 0.008774191410087133,
+          "final_speed": 0.04187260926285016,
+          "final_pads": 8,
+          "max_racket_speed": 1.2923513721193056,
+          "contact_time": null,
+          "hit_racket_speed": null,
+          "max_outbound_speed": 0.0,
+          "minimum_gap": 0.5204020394847062,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05211584395324134,
+          "first_contact_pair": null,
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 15",
+          "speedMps": 8.050512465344044,
+          "heightMeters": 3.62654893649539,
+          "lateralMeters": -0.44546871410112393,
+          "delaySeconds": 0.5069692520793574,
+          "position": [
+            1.807999382889858,
+            -0.44546871410112393,
+            3.626648301385815
+          ],
+          "velocity": [
+            -8.050512465344044,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -2.464989037385177,
+          "landing_y": -0.7726550438525801,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05601047857842878,
+          "min_root_height": 0.7832924680389487,
+          "final_height": 0.7842677645131346,
+          "final_tilt": 0.008698746530786868,
+          "final_speed": 0.04167855079938504,
+          "final_pads": 8,
+          "max_racket_speed": 1.2888354540652578,
+          "contact_time": 0.7100000000000005,
+          "hit_racket_speed": 1.2786732135048178,
+          "max_outbound_speed": 0.018035243082238656,
+          "minimum_gap": 0.13050933524915892,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05220246031391923,
+          "first_contact_pair": [
+            "racket_rim_4",
+            "shuttle_skirt"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 16",
+          "speedMps": 9.208771930534938,
+          "heightMeters": 3.827128287694709,
+          "lateralMeters": -0.2347216875056244,
+          "delaySeconds": 0.4374736841679037,
+          "position": [
+            1.8079995283518349,
+            -0.2347216875056244,
+            3.8272151562632017
+          ],
+          "velocity": [
+            -9.208771930534938,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": false,
+          "active": false,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -3.3141740143498395,
+          "landing_y": -0.2347216875056244,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.062223168208385554,
+          "min_root_height": 0.7831138942272283,
+          "final_height": 0.7842428702687928,
+          "final_tilt": 0.007365750659596115,
+          "final_speed": 0.05083112122505624,
+          "final_pads": 8,
+          "max_racket_speed": 1.3126432566454291,
+          "contact_time": null,
+          "hit_racket_speed": null,
+          "max_outbound_speed": 0.0,
+          "minimum_gap": 0.4410456777592971,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.054994117319540875,
+          "first_contact_pair": null,
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 17",
+          "speedMps": 8.38427458768935,
+          "heightMeters": 3.5899617217168647,
+          "lateralMeters": -0.11600928902345176,
+          "delaySeconds": 0.48694352473863906,
+          "position": [
+            1.807999431038772,
+            -0.11600928902345176,
+            3.5900571316531105
+          ],
+          "velocity": [
+            -8.38427458768935,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": false,
+          "active": false,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -2.8990894398921916,
+          "landing_y": -0.11600928902345176,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05624876741566023,
+          "min_root_height": 0.7832909671782754,
+          "final_height": 0.784262819630824,
+          "final_tilt": 0.008414358141410965,
+          "final_speed": 0.0411491482002776,
+          "final_pads": 8,
+          "max_racket_speed": 1.2785983183026728,
+          "contact_time": null,
+          "hit_racket_speed": null,
+          "max_outbound_speed": 0.0,
+          "minimum_gap": 0.2138491391970114,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05258982773985399,
+          "first_contact_pair": null,
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 18",
+          "speedMps": 8.678028804583354,
+          "heightMeters": 3.4894034903617914,
+          "lateralMeters": -0.47889171426161314,
+          "delaySeconds": 0.4693182717249988,
+          "position": [
+            1.8079994689021204,
+            -0.47889171426161314,
+            3.4894956710756637
+          ],
+          "velocity": [
+            -8.678028804583354,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": false,
+          "active": false,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -2.97124387272695,
+          "landing_y": -0.47889171426161314,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05635514815516916,
+          "min_root_height": 0.7832923879757547,
+          "final_height": 0.7842590865111614,
+          "final_tilt": 0.008197108654775132,
+          "final_speed": 0.040538877583401536,
+          "final_pads": 8,
+          "max_racket_speed": 1.2685448011482452,
+          "contact_time": null,
+          "hit_racket_speed": null,
+          "max_outbound_speed": 0.0,
+          "minimum_gap": 0.153271764447202,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05287561774810565,
+          "first_contact_pair": null,
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 19",
+          "speedMps": 9.174223932924608,
+          "heightMeters": 3.174286112513286,
+          "lateralMeters": -0.21431004498985812,
+          "delaySeconds": 0.4395465640245235,
+          "position": [
+            1.8079995247932283,
+            -0.21431004498985812,
+            3.174373308169853
+          ],
+          "velocity": [
+            -9.174223932924608,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": -1.249095541529066,
+          "landing_x": 0.1665600259432113,
+          "landing_y": 0.09290664309653857,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.062120089596586436,
+          "min_root_height": 0.7831124120325872,
+          "final_height": 0.7842456869108284,
+          "final_tilt": 0.0075267486289347825,
+          "final_speed": 0.051353880033624844,
+          "final_pads": 8,
+          "max_racket_speed": 1.3273370319444038,
+          "contact_time": 0.6260000000000004,
+          "hit_racket_speed": 1.2659082091598362,
+          "max_outbound_speed": 3.8449547480457276,
+          "minimum_gap": 0.1187000115324326,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05474722755518599,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": 1.260000000000001
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 20",
+          "speedMps": 9.866147188856857,
+          "heightMeters": 3.624887257699591,
+          "lateralMeters": -0.5515692906381348,
+          "delaySeconds": 0.39803116866858856,
+          "position": [
+            1.8079995891045326,
+            -0.5515692906381348,
+            3.6249683388850977
+          ],
+          "velocity": [
+            -9.866147188856857,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": false,
+          "active": false,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -3.479711679090965,
+          "landing_y": -0.5515692906381348,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.061937088444104574,
+          "min_root_height": 0.7831395075353853,
+          "final_height": 0.7842341874473712,
+          "final_tilt": 0.0068718032417180285,
+          "final_speed": 0.04759380655784055,
+          "final_pads": 8,
+          "max_racket_speed": 1.284887036384029,
+          "contact_time": null,
+          "hit_racket_speed": null,
+          "max_outbound_speed": 0.0,
+          "minimum_gap": 0.5131692220995279,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05632143207414754,
+          "first_contact_pair": null,
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 21",
+          "speedMps": 7.890017276947035,
+          "heightMeters": 3.754589493553685,
+          "lateralMeters": -0.263463593041965,
+          "delaySeconds": 0.5165989633831779,
+          "position": [
+            1.8079993575316111,
+            -0.263463593041965,
+            3.7546908793586944
+          ],
+          "velocity": [
+            -7.890017276947035,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": false,
+          "clearance": -1.496771418464547,
+          "landing_x": 0.03791016726006151,
+          "landing_y": 0.37097934738075183,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05558130371788135,
+          "min_root_height": 0.7833005224943447,
+          "final_height": 0.78427199657257,
+          "final_tilt": 0.008934662884475683,
+          "final_speed": 0.04163641310229407,
+          "final_pads": 8,
+          "max_racket_speed": 1.2933432959848934,
+          "contact_time": 0.7320000000000005,
+          "hit_racket_speed": 1.248828155025458,
+          "max_outbound_speed": 4.207279059737555,
+          "minimum_gap": 0.07235686231767463,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05177778422499854,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": 1.314000000000001
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 22",
+          "speedMps": 7.760095815265305,
+          "heightMeters": 3.7267939500260203,
+          "lateralMeters": -0.3089173911413782,
+          "delaySeconds": 0.5243942510840818,
+          "position": [
+            1.8079993358414943,
+            -0.3089173911413782,
+            3.7268970329779827
+          ],
+          "velocity": [
+            -7.760095815265305,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": true,
+          "active": true,
+          "net_hit": true,
+          "clearance": null,
+          "landing_x": -0.2606690225747157,
+          "landing_y": -0.02357374391329808,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05545440644221833,
+          "min_root_height": 0.7833023945469189,
+          "final_height": 0.7842739587776781,
+          "final_tilt": 0.009046625160028406,
+          "final_speed": 0.041730965018100516,
+          "final_pads": 8,
+          "max_racket_speed": 1.2967677679539098,
+          "contact_time": 0.7380000000000005,
+          "hit_racket_speed": 1.2580223617501687,
+          "max_outbound_speed": 5.215027327803593,
+          "minimum_gap": 0.08311711485017204,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05161306821791076,
+          "first_contact_pair": [
+            "shuttle_cork",
+            "racket_face"
+          ],
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 23",
+          "speedMps": 8.532825733991084,
+          "heightMeters": 3.6957940011372914,
+          "lateralMeters": -0.34063575559588277,
+          "delaySeconds": 0.478030455960535,
+          "position": [
+            1.8079994506748214,
+            -0.34063575559588277,
+            3.695887750276489
+          ],
+          "velocity": [
+            -8.532825733991084,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0
+          ]
+        },
+        "result": {
+          "hit": false,
+          "active": false,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -2.9977708283776914,
+          "landing_y": -0.34063575559588277,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.05630856151540973,
+          "min_root_height": 0.7832914845363286,
+          "final_height": 0.7842609025407623,
+          "final_tilt": 0.00830298294972834,
+          "final_speed": 0.04085384166761162,
+          "final_pads": 8,
+          "max_racket_speed": 1.273622788515279,
+          "contact_time": null,
+          "hit_racket_speed": null,
+          "max_outbound_speed": 0.0,
+          "minimum_gap": 0.13944243698143866,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.0527358586425245,
+          "first_contact_pair": null,
+          "crossing_time": null
+        }
+      },
+      {
+        "case": {
+          "name": "Broad serve 24",
+          "speedMps": 9.372698376992167,
+          "heightMeters": 3.2691215712458788,
+          "lateralMeters": -0.6353112291684385,
+          "delaySeconds": 0.42763809738047,
+          "position": [
+            1.8079995447042119,
+            -0.6353112291684385,
+            3.26920692067656
+          ],
+          "velocity": [
+            -9.372698376992167,
+            0.0,
+            -0.1
+          ],
+          "swingCtrl": [
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            -0.125,
+            0.0,
+            0.0,
+            0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.22,
+            0.0,
+            1.2,
+            0.0,
+            0.0,
+            0.0,
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15
+          ]
+        },
+        "result": {
+          "hit": false,
+          "active": false,
+          "net_hit": false,
+          "clearance": null,
+          "landing_x": -3.139390647714466,
+          "landing_y": -0.6353112291684385,
+          "recovered": true,
+          "valid": true,
+          "score": false,
+          "max_tilt": 0.06217736894459819,
+          "min_root_height": 0.7831193629655162,
+          "final_height": 0.7842405062186294,
+          "final_tilt": 0.007231368554603774,
+          "final_speed": 0.050078258570326314,
+          "final_pads": 8,
+          "max_racket_speed": 1.3057616338414777,
+          "contact_time": null,
+          "hit_racket_speed": null,
+          "max_outbound_speed": 0.0,
+          "minimum_gap": 0.34156215567470627,
+          "leg_command_delta": 0.05,
+          "measured_leg_delta": 0.05516486298796647,
+          "first_contact_pair": null,
+          "crossing_time": null
+        }
+      }
+    ]
+  },
+  "dragValidation": {
+    "uncontactedSampleCount": 82,
+    "maximumVectorAccelerationError": 2.4059350098981e-13,
+    "samples": [
+      {
+        "time": 0.002,
+        "racket": [
+          -1.9764128811706563,
+          -0.28156429704876307,
+          1.7731092152986152
+        ],
+        "normal": [
+          0.7153366206680278,
+          0.5356096685418765,
+          0.4487937188683766
+        ],
+        "shuttle": [
+          1.7906600275808309,
+          -0.3,
+          3.4498534039951823
+        ],
+        "vel": [
+          -8.669722000066054,
+          0.0,
+          -0.1192719770122535
+        ],
+        "racketVel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tilt": 0.03352860729300457,
+        "height": 0.7845808400551555,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          15.138999966972655,
+          0.0,
+          -9.635988506126749
+        ],
+        "expectedFreeAcceleration": [
+          15.138999966972719,
+          0.0,
+          -9.63598850612675
+        ]
+      },
+      {
+        "time": 0.022000000000000006,
+        "racket": [
+          -1.9797857945697335,
+          -0.28155468484184576,
+          1.7734719577484481
+        ],
+        "normal": [
+          0.7142596548868196,
+          0.5356322045239326,
+          0.45047895275783123
+        ],
+        "shuttle": [
+          1.6205062299428856,
+          -0.3,
+          3.44537627474035
+        ],
+        "vel": [
+          -8.37809241676145,
+          -2.4698240592433847e-37,
+          -0.30848982873546427
+        ],
+        "racketVel": [
+          -0.17520427119532833,
+          0.0005570417035971609,
+          0.0187770114372654
+        ],
+        "tilt": 0.03153831745296389,
+        "height": 0.784565922577318,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          14.141830269204014,
+          1.1998649980581757e-35,
+          -9.322401166678679
+        ],
+        "expectedFreeAcceleration": [
+          14.141830269204213,
+          4.558621898180101e-37,
+          -9.322401166678688
+        ]
+      },
+      {
+        "time": 0.04200000000000002,
+        "racket": [
+          -1.9834375658819632,
+          -0.2815415055789147,
+          1.773861104548265
+        ],
+        "normal": [
+          0.7130721427794251,
+          0.5356626997412395,
+          0.4523202309181906
+        ],
+        "shuttle": [
+          1.455974975223721,
+          -0.3,
+          3.4371810927934083
+        ],
+        "vel": [
+          -8.105251944128396,
+          3.498326517607516e-36,
+          -0.4917677807719812
+        ],
+        "racketVel": [
+          -0.18833313677968366,
+          0.0007430354557191876,
+          0.019964445142073295
+        ],
+        "tilt": 0.02940154712441564,
+        "height": 0.7845476566376632,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          13.247480877678797,
+          -5.7177758279870554e-36,
+          -9.038306690485248
+        ],
+        "expectedFreeAcceleration": [
+          13.247480877678996,
+          -5.7177758279871156e-36,
+          -9.03830669048524
+        ]
+      },
+      {
+        "time": 0.06200000000000004,
+        "racket": [
+          -1.9873284924234003,
+          -0.2815246812213524,
+          1.7742700343374005
+        ],
+        "normal": [
+          0.711789852078426,
+          0.5356993269755839,
+          0.4542922380539638
+        ],
+        "shuttle": [
+          1.2967119165710486,
+          -0.3,
+          3.425380546721653
+        ],
+        "vel": [
+          -7.849290476944788,
+          9.528721570049372e-36,
+          -0.66964887972509
+        ],
+        "racketVel": [
+          -0.1992765109578576,
+          0.0009178995692693537,
+          0.020780451260971056
+        ],
+        "tilt": 0.027142868218880213,
+        "height": 0.7845262590421841,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          12.442980365852563,
+          1.2027624579909322e-33,
+          -8.779550609521513
+        ],
+        "expectedFreeAcceleration": [
+          12.44298036585249,
+          -1.1256262392670256e-35,
+          -8.77955060952151
+        ]
+      },
+      {
+        "time": 0.08200000000000006,
+        "racket": [
+          -1.9914117931756656,
+          -0.2815046747361708,
+          1.7746908180532375
+        ],
+        "normal": [
+          0.710432224504256,
+          0.5357404733894322,
+          0.4563641085344061
+        ],
+        "shuttle": [
+          1.1423982381053488,
+          -0.3,
+          3.4100773219566136
+        ],
+        "vel": [
+          -7.608534853578653,
+          4.4918047963645487e-36,
+          -0.8426000040497038
+        ],
+        "racketVel": [
+          -0.20779644818380572,
+          0.0010628215118269058,
+          0.02119119569699013
+        ],
+        "tilt": 0.02478524924423708,
+        "height": 0.7845017582481177,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          11.71734110220335,
+          -6.106243423670753e-34,
+          -8.542589438923665
+        ],
+        "expectedFreeAcceleration": [
+          11.71734110220318,
+          -8.771234746064059e-36,
+          -8.54258943892367
+        ]
+      },
+      {
+        "time": 0.10200000000000008,
+        "racket": [
+          -1.9956388486022087,
+          -0.2814821157585551,
+          1.7751156442501344
+        ],
+        "normal": [
+          0.7090188185726598,
+          0.535785457358362,
+          0.45850437140023015
+        ],
+        "shuttle": [
+          0.9927463192373269,
+          -0.3,
+          3.3913654997731437
+        ],
+        "vel": [
+          -7.381513265879542,
+          7.543119538763782e-36,
+          -1.0110228512315464
+        ],
+        "racketVel": [
+          -0.2139134838434753,
+          0.0011771838835938908,
+          0.021231602073013
+        ],
+        "tilt": 0.022350617237058848,
+        "height": 0.784474127860566,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          11.061200263660975,
+          6.415374040551342e-35,
+          -8.324382473560487
+        ],
+        "expectedFreeAcceleration": [
+          11.061200263660936,
+          -1.1077898047112803e-35,
+          -8.324382473560465
+        ]
+      },
+      {
+        "time": 0.1220000000000001,
+        "racket": [
+          -1.9999635716880966,
+          -0.2814575292500102,
+          1.7755378606050394
+        ],
+        "normal": [
+          0.7075668741911967,
+          0.5358345433466971,
+          0.4606847736834174
+        ],
+        "shuttle": [
+          0.8474960386255473,
+          -0.3,
+          3.36933175822707
+        ],
+        "vel": [
+          -7.166926012928878,
+          9.616625586544391e-36,
+          -1.1752630187877662
+        ],
+        "racketVel": [
+          -0.2178253944729036,
+          0.0012693673840380448,
+          0.020973142836555603
+        ],
+        "tilt": 0.019860388981597813,
+        "height": 0.784443383354898,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          10.466533993529925,
+          2.877614363774001e-34,
+          -8.12230615207865
+        ],
+        "expectedFreeAcceleration": [
+          10.466533993529838,
+          -1.3165117433105713e-35,
+          -8.122306152078645
+        ]
+      },
+      {
+        "time": 0.1420000000000001,
+        "racket": [
+          -2.004344798667518,
+          -0.28143126242008376,
+          1.7759523557466306
+        ],
+        "normal": [
+          0.7060904023306591,
+          0.535888502282037,
+          0.46288211983013916
+        ],
+        "shuttle": [
+          0.7064116054436967,
+          -0.3,
+          3.344056408687065
+        ],
+        "vel": [
+          -6.963621324877509,
+          1.0464707336282923e-35,
+          -1.3356175720504253
+        ],
+        "racketVel": [
+          -0.21980314945069246,
+          0.0013477014415008703,
+          0.020493923578612794
+        ],
+        "tilt": 0.017335353131716653,
+        "height": 0.7844095965076605,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          9.926428225059514,
+          -6.184860725994107e-34,
+          -7.934085898145704
+        ],
+        "expectedFreeAcceleration": [
+          9.92642822505958,
+          -1.6632964978399696e-35,
+          -7.934085898145675
+        ]
+      },
+      {
+        "time": 0.16200000000000012,
+        "racket": [
+          -2.0087467695831687,
+          -0.2814035348377459,
+          1.776355483441638
+        ],
+        "normal": [
+          0.7046003956812807,
+          0.5359481106872155,
+          0.4650783859271268
+        ],
+        "shuttle": [
+          0.5692788278620831,
+          -0.3,
+          3.315614294739604
+        ],
+        "vel": [
+          -6.7705752656379765,
+          1.490325236165352e-35,
+          -1.4923414042316452
+        ],
+        "racketVel": [
+          -0.22010569898434085,
+          0.0014168003971970489,
+          0.019861474338744856
+        ],
+        "tilt": 0.014795519402447875,
+        "height": 0.7843729004108687,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          9.43489377419704,
+          5.827625935103274e-34,
+          -7.757741593180101
+        ],
+        "expectedFreeAcceleration": [
+          9.434893774197182,
+          -1.909051411068326e-35,
+          -7.75774159318015
+        ]
+      },
+      {
+        "time": 0.18200000000000013,
+        "racket": [
+          -2.0131382334677057,
+          -0.2813745144893067,
+          1.7767447525485576
+        ],
+        "normal": [
+          0.7031057014395969,
+          0.5360137915155083,
+          0.4672596579080057
+        ],
+        "shuttle": [
+          0.4359027460265932,
+          -0.3,
+          3.284075574896311
+        ],
+        "vel": [
+          -6.5868749367571775,
+          1.4454269166102958e-35,
+          -1.6456526278227483
+        ],
+        "racketVel": [
+          -0.21892530921641118,
+          0.001477749152767327,
+          0.019124897792544004
+        ],
+        "tilt": 0.01226027705524738,
+        "height": 0.7843335075501936,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          8.98671629208847,
+          -6.232158606429971e-34,
+          -7.591543744457918
+        ],
+        "expectedFreeAcceleration": [
+          8.986716292088627,
+          -2.1362753021986356e-35,
+          -7.591543744457909
+        ]
+      },
+      {
+        "time": 0.20200000000000015,
+        "racket": [
+          -2.0174908141479198,
+          -0.2813443740048935,
+          1.7771184326360132
+        ],
+        "normal": [
+          0.7016141772085982,
+          0.5360854422939809,
+          0.4694144702716052
+        ],
+        "shuttle": [
+          0.3061055705089691,
+          -0.3,
+          3.2495064063348202
+        ],
+        "vel": [
+          -6.411704367637762,
+          1.1755581144170889e-35,
+          -1.7957371853731372
+        ],
+        "racketVel": [
+          -0.216364943239844,
+          0.0015294481314764852,
+          0.018313347153853243
+        ],
+        "tilt": 0.009748816638367548,
+        "height": 0.7842917265783564,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          8.577333873344362,
+          -6.1918954861528774e-34,
+          -7.433978083889237
+        ],
+        "expectedFreeAcceleration": [
+          8.577333873344474,
+          -1.7336440994276535e-35,
+          -7.433978083889263
+        ]
+      },
+      {
+        "time": 0.22200000000000017,
+        "racket": [
+          -2.021777250091728,
+          -0.28131331992327324,
+          1.7774751845005032
+        ],
+        "normal": [
+          0.7001337949133601,
+          0.5361624321636116,
+          0.4715320938776246
+        ],
+        "shuttle": [
+          0.17972487806803839,
+          -0.3,
+          3.2119695435946443
+        ],
+        "vel": [
+          -6.244332602506576,
+          1.144763275541964e-35,
+          -1.9427528281453894
+        ],
+        "racketVel": [
+          -0.2124444509754575,
+          0.0015698823254695071,
+          0.01743931089859263
+        ],
+        "tilt": 0.007280857316616898,
+        "height": 0.7842479661674938,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          8.202736758156526,
+          -1.5037943039591048e-35,
+          -7.283716833418996
+        ],
+        "expectedFreeAcceleration": [
+          8.202736758156306,
+          -1.5037943039590984e-35,
+          -7.283716833419003
+        ]
+      },
+      {
+        "time": 0.2420000000000002,
+        "racket": [
+          -2.0259700018588553,
+          -0.28128159990845747,
+          1.7778137923399409
+        ],
+        "normal": [
+          0.6986734326337718,
+          0.5362437231534523,
+          0.47360120767399927
+        ],
+        "shuttle": [
+          0.05661202524535216,
+          -0.3,
+          3.1715248635324467
+        ],
+        "vel": [
+          -6.084103591637084,
+          1.0897205230630071e-35,
+          -2.0868325801856087
+        ],
+        "racketVel": [
+          -0.20712737173678164,
+          0.0015970818573740608,
+          0.01650483103443623
+        ],
+        "tilt": 0.004878656285933794,
+        "height": 0.7842027257033772,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          7.859384798579949,
+          -5.585460535159542e-38,
+          -7.139595250403641
+        ],
+        "expectedFreeAcceleration": [
+          7.8593847985799155,
+          -1.4040770702863917e-35,
+          -7.139595250403641
+        ]
+      },
+      {
+        "time": 0.2620000000000002,
+        "racket": [
+          -2.0300405174120515,
+          -0.2812494943282925,
+          1.7781330307060783
+        ],
+        "normal": [
+          0.6972432213132418,
+          0.53632805648126,
+          0.4756091947847185
+        ],
+        "shuttle": [
+          -0.06336925269688992,
+          -0.3,
+          3.1282298257684973
+        ],
+        "vel": [
+          -5.930427570255288,
+          1.0621017260968838e-35,
+          -2.228087780907405
+        ],
+        "racketVel": [
+          -0.20035704717025205,
+          0.0016097542497039985,
+          0.015508324843982457
+        ],
+        "tilt": 0.0025786709701843538,
+        "height": 0.7841565774934216,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          7.544139290888374,
+          -1.339800469940695e-35,
+          -7.000592354222457
+        ],
+        "expectedFreeAcceleration": [
+          7.544139290888584,
+          -1.351078501804644e-35,
+          -7.000592354222469
+        ]
+      },
+      {
+        "time": 0.2820000000000002,
+        "racket": [
+          -2.0339592178870527,
+          -0.2812172990210643,
+          1.7784316556675825
+        ],
+        "normal": [
+          0.6958544499611419,
+          0.5364141438660486,
+          0.47754209314963436
+        ],
+        "shuttle": [
+          -0.18034408433768528,
+          -0.3,
+          3.082139876215196
+        ],
+        "vel": [
+          -5.7827736684027125,
+          8.006975922112285e-36,
+          -2.36661077985283
+        ],
+        "racketVel": [
+          -0.19209110924101047,
+          0.0016075669971027384,
+          0.014450065824234137
+        ],
+        "tilt": 0.0007001546105275285,
+        "height": 0.7841101452460334,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          7.254206485336034,
+          -1.0044359332181932e-35,
+          -6.865814957922378
+        ],
+        "expectedFreeAcceleration": [
+          7.254206485336003,
+          -1.0044359332181833e-35,
+          -6.865814957922275
+        ]
+      },
+      {
+        "time": 0.3020000000000002,
+        "racket": [
+          -2.037696078565589,
+          -0.2811853060559437,
+          1.7787084803674205
+        ],
+        "normal": [
+          0.6945191362625369,
+          0.5365008176439112,
+          0.4793850665514743
+        ],
+        "shuttle": [
+          -0.2944275684071536,
+          -0.3,
+          3.0333087999818367
+        ],
+        "vel": [
+          -5.640663542582118,
+          6.9170620050027975e-37,
+          -2.5024773417569404
+        ],
+        "racketVel": [
+          -0.18232650234861758,
+          0.001591108855641954,
+          0.01333529033031855
+        ],
+        "tilt": 0.0019982293514133193,
+        "height": 0.7840640824446883,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          6.987090628920001,
+          -6.042009552151808e-34,
+          -6.734484303207777
+        ],
+        "expectedFreeAcceleration": [
+          6.987090628919805,
+          -2.347847594169545e-36,
+          -6.734484303207827
+        ]
+      },
+      {
+        "time": 0.32200000000000023,
+        "racket": [
+          -2.041221568665886,
+          -0.2811537879205389,
+          1.7789624848754453
+        ],
+        "normal": [
+          0.6932494215248042,
+          0.5365871154077595,
+          0.4811231725181253
+        ],
+        "shuttle": [
+          -0.4057257623419823,
+          -0.3,
+          2.9817890289288043
+        ],
+        "vel": [
+          -5.503665858095785,
+          1.2843759897103977e-36,
+          -2.6357488075874893
+        ],
+        "racketVel": [
+          -0.17111140321368623,
+          0.0015616284814723436,
+          0.012174814321475047
+        ],
+        "tilt": 0.003951290920879257,
+        "height": 0.7840190529480868,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          6.740554817510347,
+          4.422745912072275e-38,
+          -6.605924736006186
+        ],
+        "expectedFreeAcceleration": [
+          6.740554817510391,
+          -1.5690737586554352e-36,
+          -6.605924736006264
+        ]
+      },
+      {
+        "time": 0.34200000000000025,
+        "racket": [
+          -2.0445076856555566,
+          -0.281122988176042,
+          1.779192915671904
+        ],
+        "normal": [
+          0.6920569513593744,
+          0.5366722969200932,
+          0.48274218978008765
+        ],
+        "shuttle": [
+          -0.514336568510764,
+          -0.3,
+          2.92763190834444
+        ],
+        "vel": [
+          -5.371391481718152,
+          8.78087553915976e-37,
+          -2.7664740472483205
+        ],
+        "racketVel": [
+          -0.15854436300988262,
+          0.0015206795855038369,
+          0.010983700537203767
+        ],
+        "tilt": 0.0058008482469501825,
+        "height": 0.7839757147734405,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          6.512588261762708,
+          -3.877167900735206e-35,
+          -6.479553972044139
+        ],
+        "expectedFreeAcceleration": [
+          6.512588261762639,
+          -1.1558597810388709e-36,
+          -6.479553972044057
+        ]
+      },
+      {
+        "time": 0.36200000000000027,
+        "racket": [
+          -2.0475288601389185,
+          -0.28109311913820584,
+          1.7793993450000438
+        ],
+        "normal": [
+          0.6909523685555996,
+          0.5367558076841084,
+          0.4842293127277486
+        ],
+        "shuttle": [
+          -0.6203505310095369,
+          -0.3,
+          2.8708879265947167
+        ],
+        "vel": [
+          -5.243489269316883,
+          2.498238353953516e-36,
+          -2.8946912316633004
+        ],
+        "racketVel": [
+          -0.14476387121864498,
+          0.0014697871624502756,
+          0.009778838919616284
+        ],
+        "tilt": 0.007504384356468702,
+        "height": 0.783934706815284,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          6.301378829363546,
+          -3.046520979475687e-34,
+          -6.354874593692772
+        ],
+        "expectedFreeAcceleration": [
+          6.301378829363717,
+          -3.72554413706313e-36,
+          -6.354874593692829
+        ]
+      },
+      {
+        "time": 0.3820000000000003,
+        "racket": [
+          -2.050262589427987,
+          -0.28106436525963857,
+          1.7795816782206484
+        ],
+        "normal": [
+          0.6899449891826404,
+          0.5368372123985632,
+          0.48557359821751245
+        ],
+        "shuttle": [
+          -0.7238515538513882,
+          -0.3,
+          2.8116069111135067
+        ],
+        "vel": [
+          -5.119642353452626,
+          3.0253775733721104e-36,
+          -3.0204294456407577
+        ],
+        "racketVel": [
+          -0.12993295675101102,
+          0.0014102101934809763,
+          0.00857632070627723
+        ],
+        "tilt": 0.009044391217509608,
+        "height": 0.7838966375370641,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          6.105289931348512,
+          -6.083177306381549e-34,
+          -6.231466495211224
+        ],
+        "expectedFreeAcceleration": [
+          6.105289931348345,
+          -5.046660495852543e-36,
+          -6.231466495211294
+        ]
+      },
+      {
+        "time": 0.4020000000000003,
+        "racket": [
+          -2.0526897522760588,
+          -0.2810368898736192,
+          1.779740112981285
+        ],
+        "normal": [
+          0.6890426745829981,
+          0.5369161226111474,
+          0.4867661346927532
+        ],
+        "shuttle": [
+          -0.8249175496644778,
+          -0.3,
+          2.7498381937296625
+        ],
+        "vel": [
+          -4.999564852761791,
+          6.521665482104707e-36,
+          -3.143710157973475
+        ],
+        "racketVel": [
+          -0.11422343507661026,
+          0.001342831690259727,
+          0.0073892871725877995
+        ],
+        "tilt": 0.010408690121440453,
+        "height": 0.7838620763553704,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          5.922840985054911,
+          -6.129139123667378e-34,
+          -6.108980056548141
+        ],
+        "expectedFreeAcceleration": [
+          5.922840985054972,
+          -9.156537978909588e-36,
+          -6.108980056548179
+        ]
+      },
+      {
+        "time": 0.4220000000000003,
+        "racket": [
+          -2.054794265360096,
+          -0.2810106293832729,
+          1.7798754334643592
+        ],
+        "normal": [
+          0.6882523226587267,
+          0.5369920204720513,
+          0.4877994570560862
+        ],
+        "shuttle": [
+          -0.9236210266054362,
+          -0.3,
+          2.6856307480416097
+        ],
+        "vel": [
+          -4.882998938757809,
+          4.013142896785867e-36,
+          -3.2645485614250203
+        ],
+        "racketVel": [
+          -0.09774977879994928,
+          0.0012896739165768611,
+          0.006266374690255816
+        ],
+        "tilt": 0.011585167316305243,
+        "height": 0.7838320235142281,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          5.752690820183481,
+          1.0834788006487858e-35,
+          -5.987129878260999
+        ],
+        "expectedFreeAcceleration": [
+          5.752690820183318,
+          -4.691325296357868e-36,
+          -5.987129878261021
+        ]
+      },
+      {
+        "time": 0.44200000000000034,
+        "racket": [
+          -2.0565609976638224,
+          -0.280985547012855,
+          1.7799883925321747
+        ],
+        "normal": [
+          0.6875819537378991,
+          0.5370637992265848,
+          0.4886650513943813
+        ],
+        "shuttle": [
+          -1.0200296200370897,
+          -0.3,
+          2.619033301329974
+        ],
+        "vel": [
+          -4.769712207113462,
+          2.7011341242643277e-36,
+          -3.382954792394597
+        ],
+        "racketVel": [
+          -0.08052970602223652,
+          0.0012199887217123617,
+          0.005133309489480098
+        ],
+        "tilt": 0.012561207612480817,
+        "height": 0.78380746599809,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          5.5936235042963744,
+          -6.064324628850481e-34,
+          -5.865688953413661
+        ],
+        "expectedFreeAcceleration": [
+          5.593623504296229,
+          -4.579355264037045e-36,
+          -5.865688953413587
+        ]
+      },
+      {
+        "time": 0.46200000000000035,
+        "racket": [
+          -2.0579784295943315,
+          -0.28096263141119837,
+          1.780078531987038
+        ],
+        "normal": [
+          0.6870386488861424,
+          0.5371298843584027,
+          0.4893560894336968
+        ],
+        "shuttle": [
+          -1.1142065745675793,
+          -0.3,
+          2.5500944233269816
+        ],
+        "vel": [
+          -4.659495309931245,
+          1.1710657702776239e-36,
+          -3.498935037971463
+        ],
+        "racketVel": [
+          -0.06304048967309406,
+          0.0010601417957389891,
+          0.004016200966905359
+        ],
+        "tilt": 0.013335869574961027,
+        "height": 0.7837884026893869,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          5.444536155122748,
+          1.4944653493881112e-34,
+          -5.744483187712923
+        ],
+        "expectedFreeAcceleration": [
+          5.444536155122744,
+          -1.0167419664417061e-36,
+          -5.744483187713001
+        ]
+      },
+      {
+        "time": 0.4820000000000004,
+        "racket": [
+          -2.059051072245207,
+          -0.2809457333308766,
+          1.780146213436306
+        ],
+        "normal": [
+          0.6866294362806968,
+          0.537178416300691,
+          0.4898768889155036
+        ],
+        "shuttle": [
+          -1.2062111812663026,
+          -0.3,
+          2.478862594024043
+        ],
+        "vel": [
+          -4.552159813303961,
+          8.92022511912271e-37,
+          -3.6124925366387406
+        ],
+        "racketVel": [
+          -0.04544041778120622,
+          0.0001358617722491129,
+          0.002603839285741927
+        ],
+        "tilt": 0.013919321677508624,
+        "height": 0.7837744770488394,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          5.304428382952864,
+          1.497744992028443e-34,
+          -5.623386207580072
+        ],
+        "expectedFreeAcceleration": [
+          5.3044283829528815,
+          -6.887777024084831e-37,
+          -5.623386207579992
+        ]
+      },
+      {
+        "time": 0.5020000000000003,
+        "racket": [
+          -2.059354404722426,
+          -0.28126581904317893,
+          1.780010925728069
+        ],
+        "normal": [
+          0.6887597144158786,
+          0.534938832117422,
+          0.4893367978096608
+        ],
+        "shuttle": [
+          -1.2960991742308179,
+          -0.3,
+          2.405386252584914
+        ],
+        "vel": [
+          -4.447536250883384,
+          1.1641331035419141e-36,
+          -3.7236284779349362
+        ],
+        "racketVel": [
+          0.0248995365894622,
+          -0.03195947624012874,
+          -0.017717109477510817
+        ],
+        "tilt": 0.014419923913189966,
+        "height": 0.7837723770707145,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          5.172393070072001,
+          -3.029803594065022e-34,
+          -5.502314418133425
+        ],
+        "expectedFreeAcceleration": [
+          5.172393070072126,
+          -2.053805595996603e-36,
+          -5.502314418133471
+        ]
+      },
+      {
+        "time": 0.5220000000000004,
+        "racket": [
+          -2.0572663556442388,
+          -0.2823352838087056,
+          1.7792836800988239
+        ],
+        "normal": [
+          0.6984874494850057,
+          0.526294211137216,
+          0.48490172843101753
+        ],
+        "shuttle": [
+          -1.3839230901527744,
+          -0.3,
+          2.3297138293324444
+        ],
+        "vel": [
+          -4.345472349432256,
+          1.12359126176295e-36,
+          -3.8323428058154336
+        ],
+        "racketVel": [
+          0.1795697440827304,
+          -0.07455718642324083,
+          -0.054387738371852734
+        ],
+        "tilt": 0.01519504680103049,
+        "height": 0.7838216970166734,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          5.047608247660484,
+          -1.2078077540222275e-33,
+          -5.381222289979171
+        ],
+        "expectedFreeAcceleration": [
+          5.047608247660597,
+          -4.101538780205236e-36,
+          -5.381222289979121
+        ]
+      },
+      {
+        "time": 0.5420000000000004,
+        "racket": [
+          -2.0515179929726663,
+          -0.2845225134712819,
+          1.7776193452743243
+        ],
+        "normal": [
+          0.7169233039197564,
+          0.5103510939556488,
+          0.4749344556831536
+        ],
+        "shuttle": [
+          -1.4697325940990371,
+          -0.3,
+          2.251893762685566
+        ],
+        "vel": [
+          -4.245831406619482,
+          3.494396005044122e-36,
+          -3.938634930175946
+        ],
+        "racketVel": [
+          0.3780703516080841,
+          -0.13969527703841522,
+          -0.10897387829245098
+        ],
+        "tilt": 0.016284316183453253,
+        "height": 0.7839281083532026,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          4.929329875475563,
+          6.034401574151518e-34,
+          -5.260097865960267
+        ],
+        "expectedFreeAcceleration": [
+          4.9293298754755135,
+          -2.649610111764296e-36,
+          -5.260097865960274
+        ]
+      },
+      {
+        "time": 0.5620000000000004,
+        "racket": [
+          -2.04173838801851,
+          -0.2880980228985145,
+          1.7747222613819333
+        ],
+        "normal": [
+          0.7429619277688815,
+          0.48738486100444844,
+          0.45876308825975265
+        ],
+        "shuttle": [
+          -1.5535747743687778,
+          -0.3,
+          2.1719745028350665
+        ],
+        "vel": [
+          -4.148490804787698,
+          1.0473922721243054e-36,
+          -4.042504350920885
+        ],
+        "racketVel": [
+          0.5784296316306836,
+          -0.21107493606059569,
+          -0.17584029394712708
+        ],
+        "tilt": 0.017512202482973787,
+        "height": 0.7840728597017937,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          4.81688536719993,
+          -1.2161455205568567e-36,
+          -5.13895848737933
+        ],
+        "expectedFreeAcceleration": [
+          4.81688536719986,
+          -1.2161455205568354e-36,
+          -5.138958487379415
+        ]
+      },
+      {
+        "time": 0.5820000000000004,
+        "racket": [
+          -2.0280944890835224,
+          -0.2930967588558566,
+          1.7703756143139557
+        ],
+        "normal": [
+          0.7745636154264091,
+          0.458184893189153,
+          0.4360250099602192
+        ],
+        "shuttle": [
+          -1.6354944089935592,
+          -0.3,
+          2.0900045038586157
+        ],
+        "vel": [
+          -4.05334064721114,
+          3.4151356717237794e-36,
+          -4.143951199010886
+        ],
+        "racketVel": [
+          0.7636805754880349,
+          -0.28120954022348155,
+          -0.25256869403533777
+        ],
+        "tilt": 0.018656388175823147,
+        "height": 0.784247582302901,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          4.709667735594003,
+          5.914205494499111e-34,
+          -5.017846744326704
+        ],
+        "expectedFreeAcceleration": [
+          4.7096677355939285,
+          -2.5877398051531592e-36,
+          -5.017846744326896
+        ]
+      },
+      {
+        "time": 0.6020000000000004,
+        "racket": [
+          -2.0110812596295364,
+          -0.2994586810117189,
+          1.764418352945186
+        ],
+        "normal": [
+          0.8092722606272584,
+          0.42387847595551253,
+          0.4067006833051412
+        ],
+        "shuttle": [
+          -1.715534206203142,
+          -0.3,
+          2.0060322058855884
+        ],
+        "vel": [
+          -3.960282505586954,
+          3.3064504416126994e-36,
+          -4.2429766990483975
+        ],
+        "racketVel": [
+          0.914944035520282,
+          -0.34757525943421297,
+          -0.33529688450961714
+        ],
+        "tilt": 0.019423221756752318,
+        "height": 0.7844477948631493,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          4.607130257391345,
+          -7.925318281652129e-35,
+          -4.896826657317277
+        ],
+        "expectedFreeAcceleration": [
+          4.607130257391297,
+          -4.021544363894984e-36,
+          -4.896826657317393
+        ]
+      },
+      {
+        "time": 0.6220000000000004,
+        "racket": [
+          -1.9915966747652876,
+          -0.30704351203569763,
+          1.7568171675354742
+        ],
+        "normal": [
+          0.8445459754124096,
+          0.3857545762522452,
+          0.3713966913088296
+        ],
+        "shuttle": [
+          -1.7937350209746599,
+          -0.3,
+          1.9201060088293063
+        ],
+        "vel": [
+          -3.8692282692648052,
+          3.111192570089638e-36,
+          -4.339583558113691
+        ],
+        "racketVel": [
+          1.0150036164218168,
+          -0.40184446297963916,
+          -0.4154801049313095
+        ],
+        "tilt": 0.01976386248825493,
+        "height": 0.7846666225701773,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          4.508781578986376,
+          -3.6254484802895104e-36,
+          -4.775980098037369
+        ],
+        "expectedFreeAcceleration": [
+          4.508781578986286,
+          -3.625448480289474e-36,
+          -4.775980098037471
+        ]
+      },
+      {
+        "time": 0.6420000000000005,
+        "racket": [
+          -1.97068689658959,
+          -0.3154942996764346,
+          1.7477253194237066
+        ],
+        "normal": [
+          0.8780826384293716,
+          0.3453422475850443,
+          0.3312244135353293
+        ],
+        "shuttle": [
+          -1.8701360496087072,
+          -0.3,
+          1.8322742391084732
+        ],
+        "vel": [
+          -3.7800990881048135,
+          2.9712296069083238e-36,
+          -4.43377628571254
+        ],
+        "racketVel": [
+          1.0622223398708552,
+          -0.4373974755358667,
+          -0.48446410379487936
+        ],
+        "tilt": 0.019875092453121537,
+        "height": 0.7848862264918488,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          4.414181201034095,
+          5.9740612282637624e-34,
+          -4.655403456186313
+        ],
+        "expectedFreeAcceleration": [
+          4.414181201034129,
+          -2.0695640715411356e-36,
+          -4.655403456186159
+        ]
+      },
+      {
+        "time": 0.6620000000000005,
+        "racket": [
+          -1.9494298671503547,
+          -0.3244923595861974,
+          1.7374486684627075
+        ],
+        "normal": [
+          0.9080247471547542,
+          0.3042909198231558,
+          0.28792029221248683
+        ],
+        "shuttle": [
+          -1.9447750041260277,
+          -0.3,
+          1.7425851106809176
+        ],
+        "vel": [
+          -3.6928244019361034,
+          5.3137012488490334e-36,
+          -4.525561449818168
+        ],
+        "racketVel": [
+          1.0558377326792545,
+          -0.45802723248447585,
+          -0.5345019232322334
+        ],
+        "tilt": 0.01966816043623405,
+        "height": 0.7851014409214314,
+        "seen": false,
+        "active": false,
+        "shuttleContacts": [],
+        "acceleration": [
+          4.322935293729957,
+          5.9704181938902286e-34,
+          -4.5352045576043665
+        ],
+        "expectedFreeAcceleration": [
+          4.322935293729866,
+          -4.811288231988248e-36,
+          -4.535204557604544
+        ]
+      },
+      {
+        "time": 0.6820000000000005,
+        "racket": [
+          -1.9314817784860125,
+          -0.3346486229041109,
+          1.7262999656403062
+        ],
+        "normal": [
+          0.9328644446899226,
+          0.2619645209058996,
+          0.24726204241635408
+        ],
+        "shuttle": [
+          -1.8038670782780832,
+          -0.2640323047481354,
+          1.778176459514392
+        ],
+        "vel": [
+          6.950984757138041,
+          1.7742855835865967,
+          1.6676467686481393
+        ],
+        "racketVel": [
+          1.0231612158924097,
+          -0.4687956893519307,
+          -0.5243944503676712
+        ],
+        "tilt": 0.01914466836909888,
+        "height": 0.7853061009837832,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -10.30606038372861,
+          -2.630691189999368,
+          -12.311670455152356
+        ],
+        "expectedFreeAcceleration": [
+          -10.306060383728786,
+          -2.630691189999367,
+          -12.311670455152365
+        ]
+      },
+      {
+        "time": 0.7020000000000005,
+        "racket": [
+          -1.9119180312388817,
+          -0.3438472557205533,
+          1.7155565630842489
+        ],
+        "normal": [
+          0.952763023392218,
+          0.22549264018426607,
+          0.20345930914866361
+        ],
+        "shuttle": [
+          -1.6670570569941405,
+          -0.2291106271822333,
+          1.8088596953294758
+        ],
+        "vel": [
+          6.752015638408036,
+          1.7234973785658547,
+          1.4262355767814314
+        ],
+        "racketVel": [
+          0.9209049831560012,
+          -0.4507112019615511,
+          -0.541060900300705
+        ],
+        "tilt": 0.01841213010609443,
+        "height": 0.7855054314531075,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -9.665832733980473,
+          -2.46726877880854,
+          -11.879811284672414
+        ],
+        "expectedFreeAcceleration": [
+          -9.665832733980496,
+          -2.467268778808578,
+          -11.87981128467251
+        ]
+      },
+      {
+        "time": 0.7220000000000005,
+        "racket": [
+          -1.894929368837171,
+          -0.3524209362595092,
+          1.7050690700494826
+        ],
+        "normal": [
+          0.9673674520632591,
+          0.19298271375114529,
+          0.1641885650155972
+        ],
+        "shuttle": [
+          -1.534091220675702,
+          -0.19517020366928103,
+          1.8348060267864514
+        ],
+        "vel": [
+          6.5651508885832675,
+          1.6757988950734075,
+          1.1930049857429772
+        ],
+        "racketVel": [
+          0.7913116662611186,
+          -0.4073393281909532,
+          -0.503943783269234
+        ],
+        "tilt": 0.01729292493014284,
+        "height": 0.7856824894099473,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -9.088109095376051,
+          -2.3198009366124372,
+          -11.48863135961986
+        ],
+        "expectedFreeAcceleration": [
+          -9.088109095375902,
+          -2.31980093661245,
+          -11.488631359619673
+        ]
+      },
+      {
+        "time": 0.7420000000000005,
+        "racket": [
+          -1.8805698599734284,
+          -0.35992144575740176,
+          1.695769088784252
+        ],
+        "normal": [
+          0.9772721787557082,
+          0.16652658399573306,
+          0.1311792112065957
+        ],
+        "shuttle": [
+          -1.4047405865686382,
+          -0.16215258482207137,
+          1.8561705835113285
+        ],
+        "vel": [
+          6.3892202839309515,
+          1.6308914256352498,
+          0.9671991642130306
+        ],
+        "racketVel": [
+          0.656440930391633,
+          -0.3465540917759746,
+          -0.4281412505565685
+        ],
+        "tilt": 0.01569125360039622,
+        "height": 0.7858409815691445,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -8.565795579950741,
+          -2.1864769008231866,
+          -11.132992612460923
+        ],
+        "expectedFreeAcceleration": [
+          -8.56579557995059,
+          -2.1864769008231475,
+          -11.132992612460983
+        ]
+      },
+      {
+        "time": 0.7620000000000006,
+        "racket": [
+          -1.8690025176279796,
+          -0.3660353511115238,
+          1.6883303762449062
+        ],
+        "normal": [
+          0.9833186408130157,
+          0.1476360894091977,
+          0.10624516804826012
+        ],
+        "shuttle": [
+          -1.2787981081791848,
+          -0.13000492063131014,
+          1.8730944462686483
+        ],
+        "vel": [
+          6.223184083117661,
+          1.5885095692869122,
+          0.7481573234571947
+        ],
+        "racketVel": [
+          0.5135218718576029,
+          -0.26951764713425974,
+          -0.32173862000262066
+        ],
+        "tilt": 0.013577114856947226,
+        "height": 0.7859804628845618,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -8.092805679536852,
+          -2.0657430493175033,
+          -10.808439480643084
+        ],
+        "expectedFreeAcceleration": [
+          -8.092805679536703,
+          -2.0657430493174864,
+          -10.808439480643015
+        ]
+      },
+      {
+        "time": 0.7820000000000006,
+        "racket": [
+          -1.8603828937054216,
+          -0.37041189860585444,
+          1.6833035069108357
+        ],
+        "normal": [
+          0.986298485162167,
+          0.13761583330195393,
+          0.09097901181822188
+        ],
+        "shuttle": [
+          -1.15607627141277,
+          -0.0986793468638932,
+          1.885706408284282
+        ],
+        "vel": [
+          6.066114828861258,
+          1.5484165863227863,
+          0.5353013737895779
+        ],
+        "racketVel": [
+          0.36128465795759457,
+          -0.1751719029452481,
+          -0.19127021446840864
+        ],
+        "tilt": 0.011110078735364848,
+        "height": 0.7860889829240462,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -7.663888473874891,
+          -1.9562590494027754,
+          -10.511083912928653
+        ],
+        "expectedFreeAcceleration": [
+          -7.6638884738749775,
+          -1.956259049402749,
+          -10.511083912928692
+        ]
+      },
+      {
+        "time": 0.8020000000000006,
+        "racket": [
+          -1.854642557104777,
+          -0.37291314895969163,
+          1.6807963003240651
+        ],
+        "normal": [
+          0.9873182647763823,
+          0.13447443013993476,
+          0.08437577660382445
+        ],
+        "shuttle": [
+          -1.0364050198649606,
+          -0.06813245547947486,
+          1.8941245129098931
+        ],
+        "vel": [
+          5.917182219437392,
+          1.510400536646467,
+          0.3281256245456293
+        ],
+        "racketVel": [
+          0.23908857770893466,
+          -0.08757407883086543,
+          -0.07976117280550366
+        ],
+        "tilt": 0.008282688964371654,
+        "height": 0.786170768599714,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -7.2744889643932,
+          -1.8568622070748164,
+          -10.237512896233508
+        ],
+        "expectedFreeAcceleration": [
+          -7.274488964393343,
+          -1.8568622070748386,
+          -10.237512896233534
+        ]
+      },
+      {
+        "time": 0.8220000000000006,
+        "racket": [
+          -1.8505883394898905,
+          -0.3739546244196623,
+          1.6799625020091042
+        ],
+        "normal": [
+          0.9875258532426212,
+          0.13429557440232776,
+          0.08220333249562728
+        ],
+        "shuttle": [
+          -0.9196299543097329,
+          -0.03832483503774506,
+          1.898457403974034
+        ],
+        "vel": [
+          5.775640484166164,
+          1.4742710572788595,
+          0.12618812978860183
+        ],
+        "racketVel": [
+          0.17864253856847423,
+          -0.028294042657917018,
+          -0.016419412938284417
+        ],
+        "tilt": 0.005246060084131451,
+        "height": 0.7862425895840867,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -6.920633838282786,
+          -1.7665383075307073,
+          -9.984713900506383
+        ],
+        "expectedFreeAcceleration": [
+          -6.92063383828264,
+          -1.7665383075307195,
+          -9.984713900506463
+        ]
+      },
+      {
+        "time": 0.8420000000000006,
+        "racket": [
+          -1.847313352053084,
+          -0.37415404140706465,
+          1.6799813473609873
+        ],
+        "normal": [
+          0.9874744502232868,
+          0.13493282412257557,
+          0.08177617703539308
+        ],
+        "shuttle": [
+          -0.8056107614223719,
+          -0.009220669619387943,
+          1.8988055181230719
+        ],
+        "vel": [
+          5.640817812849334,
+          1.4398566641509747,
+          -0.0708966380616019
+        ],
+        "racketVel": [
+          0.15744835024744663,
+          0.0024293470437808384,
+          0.010571979302320678
+        ],
+        "tilt": 0.002022785371000229,
+        "height": 0.7863115111894536,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -6.598837540829461,
+          -1.6843976395000126,
+          -9.750014690168221
+        ],
+        "expectedFreeAcceleration": [
+          -6.598837540829663,
+          -1.6843976395000442,
+          -9.750014690168213
+        ]
+      },
+      {
+        "time": 0.8620000000000007,
+        "racket": [
+          -1.844079523000546,
+          -0.37390963702412483,
+          1.6802414588646934
+        ],
+        "normal": [
+          0.987412405783874,
+          0.13556943159028556,
+          0.081471897746348
+        ],
+        "shuttle": [
+          -0.69421983475853,
+          0.019212613178283086,
+          1.8952621428070868
+        ],
+        "vel": [
+          5.512107478044046,
+          1.4070024860046175,
+          -0.2634640424014676
+        ],
+        "racketVel": [
+          0.1691179038247892,
+          0.018368231707116545,
+          0.011899747187626986
+        ],
+        "tilt": 0.001326833616965449,
+        "height": 0.7863784401712177,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -6.306024713161662,
+          -1.609655196958104,
+          -9.531034728791896
+        ],
+        "expectedFreeAcceleration": [
+          -6.30602471316184,
+          -1.6096551969581108,
+          -9.531034728791868
+        ]
+      },
+      {
+        "time": 0.8820000000000007,
+        "racket": [
+          -1.840363170862494,
+          -0.3734671855408575,
+          1.6803332005864473
+        ],
+        "normal": [
+          0.987438672357559,
+          0.136017883543601,
+          0.08039902791119768
+        ],
+        "shuttle": [
+          -0.5853410574489959,
+          0.04700465296666863,
+          1.887914359007286
+        ],
+        "vel": [
+          5.38896035773011,
+          1.3755683557529514,
+          -0.45180467131809926
+        ],
+        "racketVel": [
+          0.20171549032466096,
+          0.023908729453875344,
+          -0.0032160887349919065
+        ],
+        "tilt": 0.004608689225841093,
+        "height": 0.7864391739368479,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -6.039465941149125,
+          -1.5416142786012221,
+          -9.325645981888092
+        ],
+        "expectedFreeAcceleration": [
+          -6.039465941149321,
+          -1.5416142786012288,
+          -9.325645981888073
+        ]
+      },
+      {
+        "time": 0.9020000000000007,
+        "racket": [
+          -1.8358788130536015,
+          -0.3729954172152622,
+          1.6800201203891518
+        ],
+        "normal": [
+          0.987587868070916,
+          0.1362585938573424,
+          0.07812680998968702
+        ],
+        "shuttle": [
+          -0.478868721309486,
+          0.07418243247037455,
+          1.8768438841059571
+        ],
+        "vel": [
+          5.270878619315675,
+          1.34542719828049,
+          -0.6361690291102265
+        ],
+        "racketVel": [
+          0.24260605208403785,
+          0.022434458308351335,
+          -0.02628228953294176
+        ],
+        "tilt": 0.008034973623363471,
+        "height": 0.7864969029998944,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -5.7967244328756,
+          -1.4796528769127626,
+          -9.131941353759887
+        ],
+        "expectedFreeAcceleration": [
+          -5.796724432875811,
+          -1.4796528769127166,
+          -9.131941353759894
+        ]
+      },
+      {
+        "time": 0.9220000000000007,
+        "racket": [
+          -1.8306867691790045,
+          -0.3726058674145991,
+          1.6792697347927033
+        ],
+        "normal": [
+          0.9878343997880945,
+          0.1363537278144733,
+          0.07477205030214318
+        ],
+        "shuttle": [
+          -0.37470656136923935,
+          0.10077052397027807,
+          1.8621278272988884
+        ],
+        "vel": [
+          5.157410367756702,
+          1.3164636643396164,
+          -0.81677166682766
+        ],
+        "racketVel": [
+          0.27190625011375147,
+          0.017049053757489663,
+          -0.04624358281957175
+        ],
+        "tilt": 0.011563922523868477,
+        "height": 0.7865569712891523,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -5.575611749964349,
+          -1.4232123782862427,
+          -8.94820931763457
+        ],
+        "expectedFreeAcceleration": [
+          -5.575611749964157,
+          -1.4232123782861832,
+          -8.948209317634527
+        ]
+      },
+      {
+        "time": 0.9420000000000007,
+        "racket": [
+          -1.8250096390946466,
+          -0.3723110372706438,
+          1.6781569448018168
+        ],
+        "normal": [
+          0.9881277260380772,
+          0.13640042912714923,
+          0.0707002119427802
+        ],
+        "shuttle": [
+          -0.2727668883901263,
+          0.1267913107338564,
+          1.8438393675168685
+        ],
+        "vel": [
+          5.048145093666643,
+          1.288572968649981,
+          -0.9937948621884114
+        ],
+        "racketVel": [
+          0.2924686453776859,
+          0.013365179228924662,
+          -0.06256513060121094
+        ],
+        "tilt": 0.015149779415944628,
+        "height": 0.7866063456375241,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -5.374151101131819,
+          -1.371788193458845,
+          -8.7729135432551
+        ],
+        "expectedFreeAcceleration": [
+          -5.374151101131747,
+          -1.3717881934588059,
+          -8.772913543255134
+        ]
+      },
+      {
+        "time": 0.9620000000000007,
+        "racket": [
+          -1.819011888657518,
+          -0.372051861290308,
+          1.6767801172356471
+        ],
+        "normal": [
+          0.9884486792641889,
+          0.13638557096500747,
+          0.06609224230894384
+        ],
+        "shuttle": [
+          -0.17296980492926567,
+          0.15226518712047343,
+          1.8220483618611591
+        ],
+        "vel": [
+          4.942709783824293,
+          1.2616598970794872,
+          -1.1673919374750477
+        ],
+        "racketVel": [
+          0.30455575721655137,
+          0.013058595838333353,
+          -0.07305303820215325
+        ],
+        "tilt": 0.01879600477145732,
+        "height": 0.786645969426133,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -5.190546993958378,
+          -1.324922010921048,
+          -8.60467651543939
+        ],
+        "expectedFreeAcceleration": [
+          -5.190546993958336,
+          -1.3249220109210673,
+          -8.604676515439404
+        ]
+      },
+      {
+        "time": 0.9820000000000008,
+        "racket": [
+          -1.8128749912951183,
+          -0.37177584018109394,
+          1.6752548813371444
+        ],
+        "normal": [
+          0.9887690551685191,
+          0.13635161913601146,
+          0.061188164706478254
+        ],
+        "shuttle": [
+          -0.07524249300525851,
+          0.17721074040936158,
+          1.796821890993357
+        ],
+        "vel": [
+          4.840765578101677,
+          1.2356379533026607,
+          -1.3376902855939843
+        ],
+        "racketVel": [
+          0.3073030980488278,
+          0.014566514958486154,
+          -0.07816333611265769
+        ],
+        "tilt": 0.02245182986527314,
+        "height": 0.7866810352019358,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -5.023160255606118,
+          -1.2821954207876685,
+          -8.442266288075873
+        ],
+        "expectedFreeAcceleration": [
+          -5.023160255606232,
+          -1.2821954207876711,
+          -8.442266288075933
+        ]
+      },
+      {
+        "time": 1.0020000000000007,
+        "racket": [
+          -1.8067833860926101,
+          -0.3714591258650133,
+          1.6736779755908773
+        ],
+        "normal": [
+          0.9890609460755106,
+          0.13635979437993218,
+          0.05625345700376094
+        ],
+        "shuttle": [
+          0.020481436454917575,
+          0.20164491685767538,
+          1.768224746693121
+        ],
+        "vel": [
+          4.742004874782699,
+          1.2104286199137777,
+          -1.5047941587855638
+        ],
+        "racketVel": [
+          0.30123500743395315,
+          0.017006346517078885,
+          -0.07884898999421797
+        ],
+        "tilt": 0.02604169002767383,
+        "height": 0.786711233325971,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.870487593105377,
+          -1.2432246974228844,
+          -8.284585643630882
+        ],
+        "expectedFreeAcceleration": [
+          -4.8704875931053655,
+          -1.243224697422914,
+          -8.2845856436309
+        ]
+      },
+      {
+        "time": 1.0220000000000007,
+        "racket": [
+          -1.8009080339525219,
+          -0.3710847892843743,
+          1.672136933591698
+        ],
+        "normal": [
+          0.989308521175758,
+          0.13643566891517134,
+          0.05151658157046768
+        ],
+        "shuttle": [
+          0.11426254042199276,
+          0.22558317403925604,
+          1.7363198658581942
+        ],
+        "vel": [
+          4.646148801460097,
+          1.1859607128563123,
+          -1.6687872611000742
+        ],
+        "racketVel": [
+          0.2860995910541897,
+          0.020347640261819677,
+          -0.0746261814806859
+        ],
+        "tilt": 0.02948862686255232,
+        "height": 0.7867339557683317,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.731144983360025,
+          -1.2076565596282895,
+          -8.130663037821062
+        ],
+        "expectedFreeAcceleration": [
+          -4.7311449833601715,
+          -1.2076565596282882,
+          -8.130663037821034
+        ]
+      },
+      {
+        "time": 1.0420000000000007,
+        "racket": [
+          -1.7953997419507781,
+          -0.3705377501402757,
+          1.6707879492658666
+        ],
+        "normal": [
+          0.9893796954600509,
+          0.13733208341923153,
+          0.04762055307440782
+        ],
+        "shuttle": [
+          0.20615609334854149,
+          0.24903962112967648,
+          1.7011687145263807
+        ],
+        "vel": [
+          4.552944981854761,
+          1.1621698113885555,
+          -1.8297351744577663
+        ],
+        "racketVel": [
+          0.2658319353301408,
+          0.03457730220840505,
+          -0.06010592623806321
+        ],
+        "tilt": 0.03274553851066362,
+        "height": 0.7867440556635241,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.603854274114028,
+          -1.175164750448543,
+          -7.979644808848274
+        ],
+        "expectedFreeAcceleration": [
+          -4.603854274114008,
+          -1.1751647504485814,
+          -7.9796448088482865
+        ]
+      },
+      {
+        "time": 1.0620000000000007,
+        "racket": [
+          -1.790498706744025,
+          -0.3696822824730015,
+          1.669861483743125
+        ],
+        "normal": [
+          0.9891173591178237,
+          0.13992405326054946,
+          0.045476468760417
+        ],
+        "shuttle": [
+          0.2962125947926073,
+          0.2720271484805838,
+          1.6628316250089934
+        ],
+        "vel": [
+          4.462165540458693,
+          1.1389977487553176,
+          -1.9876876387346447
+        ],
+        "racketVel": [
+          0.224902532804383,
+          0.049794674319425525,
+          -0.03293078598165522
+        ],
+        "tilt": 0.03580911241785619,
+        "height": 0.7867407095068146,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.487432449249873,
+          -1.14544729706767,
+          -7.83078822394645
+        ],
+        "expectedFreeAcceleration": [
+          -4.487432449249893,
+          -1.1454472970677327,
+          -7.830788223946391
+        ]
+      },
+      {
+        "time": 1.0820000000000007,
+        "racket": [
+          -1.7865605535591151,
+          -0.36849081889854174,
+          1.6695866514341944
+        ],
+        "normal": [
+          0.9884843511699737,
+          0.144255161418525,
+          0.045707066151683406
+        ],
+        "shuttle": [
+          0.3844782392950318,
+          0.29455754755904645,
+          1.6213680889025817
+        ],
+        "vel": [
+          4.37360529715489,
+          1.116392151352518,
+          -2.14268069874969
+        ],
+        "racketVel": [
+          0.17346142364038641,
+          0.06780533188421867,
+          0.0023939868742939296
+        ],
+        "tilt": 0.038747684329070366,
+        "height": 0.7867276771884436,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.3807830723769925,
+          -1.1182243267268133,
+          -7.683455024219521
+        ],
+        "expectedFreeAcceleration": [
+          -4.380783072377184,
+          -1.118224326726815,
+          -7.6834550242194535
+        ]
+      },
+      {
+        "time": 1.1020000000000008,
+        "racket": [
+          -1.7836696033921562,
+          -0.3669393041031751,
+          1.670025550964472
+        ],
+        "normal": [
+          0.9874575568952437,
+          0.15029211620208427,
+          0.048372028466592276
+        ],
+        "shuttle": [
+          0.47099535186983715,
+          0.31664162210940117,
+          1.5768370085554144
+        ],
+        "vel": [
+          4.287080113084102,
+          1.0943060164985574,
+          -2.294738725169048
+        ],
+        "racketVel": [
+          0.12103350759229414,
+          0.08524442601687277,
+          0.037573597015949645
+        ],
+        "tilt": 0.041560159823572425,
+        "height": 0.7867077211210577,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.282889476960872,
+          -1.0932363284587021,
+          -7.537105211511186
+        ],
+        "expectedFreeAcceleration": [
+          -4.282889476960755,
+          -1.0932363284587334,
+          -7.537105211511188
+        ]
+      },
+      {
+        "time": 1.1220000000000008,
+        "racket": [
+          -1.7818092791867928,
+          -0.3650642091962364,
+          1.6711360880425508
+        ],
+        "normal": [
+          0.9860236237117537,
+          0.15785815819717053,
+          0.05327490378164157
+        ],
+        "shuttle": [
+          0.555802791782829,
+          0.3382892912204557,
+          1.5292969094744344
+        ],
+        "vel": [
+          4.202425357094527,
+          1.0726973209852924,
+          -2.4438763120656866
+        ],
+        "racketVel": [
+          0.07043090082226033,
+          0.10036049974226913,
+          0.06971145637979514
+        ],
+        "tilt": 0.044192373177443414,
+        "height": 0.7866818700558696,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.192809322696611,
+          -1.0702427635664868,
+          -7.391290897011293
+        ],
+        "expectedFreeAcceleration": [
+          -4.1928093226966485,
+          -1.0702427635665166,
+          -7.3912908970112685
+        ]
+      },
+      {
+        "time": 1.1420000000000008,
+        "racket": [
+          -1.7809335003778701,
+          -0.36290799378962635,
+          1.6728528546512378
+        ],
+        "normal": [
+          0.9841577063588325,
+          0.166770262480036,
+          0.06017714322613443
+        ],
+        "shuttle": [
+          0.6389363267595333,
+          0.3595096848445801,
+          1.478806116137162
+        ],
+        "vel": [
+          4.1194944691616655,
+          1.0515286543812963,
+          -2.590100051024983
+        ],
+        "racketVel": [
+          0.02244255490757574,
+          0.11369862276217058,
+          0.09852646083630123
+        ],
+        "tilt": 0.0466135452118173,
+        "height": 0.7866510725124912,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.109670188168657,
+          -1.0490209406193163,
+          -7.24565009880207
+        ],
+        "expectedFreeAcceleration": [
+          -4.109670188168738,
+          -1.0490209406193067,
+          -7.245650098802145
+        ]
+      },
+      {
+        "time": 1.1620000000000008,
+        "racket": [
+          -1.7809825126879635,
+          -0.3605019192662897,
+          1.6751025541348565
+        ],
+        "normal": [
+          0.9818212540259408,
+          0.17688234292479454,
+          0.06884520247895765
+        ],
+        "shuttle": [
+          0.7204289793595307,
+          0.3803112322120843,
+          1.4254228936947682
+        ],
+        "vel": [
+          4.038157603217497,
+          1.0307668726048862,
+          -2.733410180080787
+        ],
+        "racketVel": [
+          -0.02228469559206747,
+          0.12551804746857576,
+          0.12323321097262863
+        ],
+        "tilt": 0.04878267805099086,
+        "height": 0.7866117872920108,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -4.032665919453393,
+          -1.0293650834091173,
+          -7.0999004330492
+        ],
+        "expectedFreeAcceleration": [
+          -4.032665919453255,
+          -1.029365083409117,
+          -7.09990043304923
+        ]
+      },
+      {
+        "time": 1.1820000000000008,
+        "racket": [
+          -1.7818867757659553,
+          -0.35787692283136063,
+          1.67779981142482
+        ],
+        "normal": [
+          0.9789712485360358,
+          0.18806682049662737,
+          0.07903268670672148
+        ],
+        "shuttle": [
+          0.8003113469604183,
+          0.4007017435092745,
+          1.369205558094696
+        ],
+        "vel": [
+          3.9583003368994465,
+          1.0103827685788702,
+          -2.873802105190607
+        ],
+        "racketVel": [
+          -0.06354273537134691,
+          0.13557190226842764,
+          0.14385340233458166
+        ],
+        "tilt": 0.05065525363637824,
+        "height": 0.7865577825524172,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.9610535027652105,
+          -1.0110855326728174,
+          -6.953832690030248
+        ],
+        "expectedFreeAcceleration": [
+          -3.961053502765153,
+          -1.0110855326727963,
+          -6.9538326900301435
+        ]
+      },
+      {
+        "time": 1.2020000000000008,
+        "racket": [
+          -1.7835941480140693,
+          -0.3550780627484898,
+          1.680876129147493
+        ],
+        "normal": [
+          0.9755572891227038,
+          0.20022286621291907,
+          0.090547111964141
+        ],
+        "shuttle": [
+          0.8786118965917333,
+          0.4206884851367947,
+          1.3102125571956509
+        ],
+        "vel": [
+          3.879822439854839,
+          0.9903507578319827,
+          -3.0112677921880433
+        ],
+        "racketVel": [
+          -0.1031054862004055,
+          0.14318208062372162,
+          0.16160397098852197
+        ],
+        "tilt": 0.05222932060894171,
+        "height": 0.786495433048977,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.894150275436603,
+          -0.994008034175542,
+          -6.8073043213816575
+        ],
+        "expectedFreeAcceleration": [
+          -3.89415027543657,
+          -0.9940080341755336,
+          -6.807304321381741
+        ]
+      },
+      {
+        "time": 1.2220000000000009,
+        "racket": [
+          -1.7860854451138983,
+          -0.35214901918582187,
+          1.6842814642823338
+        ],
+        "normal": [
+          0.9715188554948728,
+          0.21327266769583186,
+          0.1032757601368317
+        ],
+        "shuttle": [
+          0.9553572357289007,
+          0.4402782488316018,
+          1.248502525480876
+        ],
+        "vel": [
+          3.8026366954735806,
+          0.9706485777382295,
+          -3.1457970279626806
+        ],
+        "racketVel": [
+          -0.14203610337726325,
+          0.14889358646771877,
+          0.17700745263116158
+        ],
+        "tilt": 0.05353348835007941,
+        "height": 0.7864297241594562,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.8313313323039555,
+          -0.9779730766736883,
+          -6.660232889242668
+        ],
+        "expectedFreeAcceleration": [
+          -3.8313313323038782,
+          -0.9779730766737174,
+          -6.660232889242562
+        ]
+      },
+      {
+        "time": 1.2420000000000009,
+        "racket": [
+          -1.7893494675185442,
+          -0.3491207085895971,
+          1.6879701706529997
+        ],
+        "normal": [
+          0.966803999342547,
+          0.22710961627305348,
+          0.11709504281376404
+        ],
+        "shuttle": [
+          1.0305723600826993,
+          0.45947741491689253,
+          1.184134314988011
+        ],
+        "vel": [
+          3.726667773350601,
+          0.9512569997053474,
+          -3.2773785508054334
+        ],
+        "racketVel": [
+          -0.18046360445345133,
+          0.15332693635483619,
+          0.1902070064664363
+        ],
+        "tilt": 0.05458140436234718,
+        "height": 0.7863617772569319,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.7720270229013586,
+          -0.9628352530568485,
+          -6.512589542432501
+        ],
+        "expectedFreeAcceleration": [
+          -3.772027022901435,
+          -0.9628352530568176,
+          -6.512589542432433
+        ]
+      },
+      {
+        "time": 1.262000000000001,
+        "racket": [
+          -1.7933801438435617,
+          -0.3460130658957649,
+          1.6919025147084965
+        ],
+        "normal": [
+          0.9613714005891705,
+          0.24160902369198545,
+          0.13187156554703705
+        ],
+        "shuttle": [
+          1.1042808793857548,
+          0.47829200993562365,
+          1.117167005060064
+        ],
+        "vel": [
+          3.651851151498446,
+          0.932159554062324,
+          -3.406001051239865
+        ],
+        "racketVel": [
+          -0.21880247304995049,
+          0.15698878872852373,
+          0.2016419031745098
+        ],
+        "tilt": 0.05536262561613528,
+        "height": 0.7862916737978228,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.7157204679660882,
+          -0.9484626264184559,
+          -6.364392590929802
+        ],
+        "expectedFreeAcceleration": [
+          -3.71572046796605,
+          -0.9484626264184571,
+          -6.364392590929864
+        ]
+      },
+      {
+        "time": 1.282000000000001,
+        "racket": [
+          -1.7981811491658477,
+          -0.34283364275918443,
+          1.6960502167436267
+        ],
+        "normal": [
+          0.955185576688784,
+          0.25664903324045696,
+          0.14748487319875103
+        ],
+        "shuttle": [
+          1.1765052221711825,
+          0.49672775892163695,
+          1.047659893479858
+        ],
+        "vel": [
+          3.5781320884483097,
+          0.9133422676812758,
+          -3.5316540460890877
+        ],
+        "racketVel": [
+          -0.2575094764969421,
+          0.16061135392450576,
+          0.21193799906693567
+        ],
+        "tilt": 0.0558563968640123,
+        "height": 0.7862194911836453,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.6619450512760388,
+          -0.9347360898314672,
+          -6.215701249400629
+        ],
+        "expectedFreeAcceleration": [
+          -3.6619450512761227,
+          -0.934736089831491,
+          -6.215701249400652
+        ]
+      },
+      {
+        "time": 1.302000000000001,
+        "racket": [
+          -1.803761507891579,
+          -0.3395817571734653,
+          1.7003925392152661
+        ],
+        "normal": [
+          0.9482128228900111,
+          0.272124165694001,
+          0.16383186793875293
+        ],
+        "shuttle": [
+          1.2472668205488915,
+          0.5147901325650525,
+          0.9756724714801595
+        ],
+        "vel": [
+          3.5054646460069048,
+          0.8947934145295711,
+          -3.654328629890412
+        ],
+        "racketVel": [
+          -0.29666249698967473,
+          0.16418446484683935,
+          0.22117581438307887
+        ],
+        "tilt": 0.056045004085321815,
+        "height": 0.786145425310431,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.610281864790066,
+          -0.9215487142024137,
+          -6.066609615151375
+        ],
+        "expectedFreeAcceleration": [
+          -3.610281864789965,
+          -0.9215487142023903,
+          -6.066609615151403
+        ]
+      },
+      {
+        "time": 1.322000000000001,
+        "racket": [
+          -1.8101260703580946,
+          -0.33626190378879534,
+          1.7049052141774534
+        ],
+        "normal": [
+          0.9404248402166804,
+          0.2879369668324505,
+          0.18081322693530577
+        ],
+        "shuttle": [
+          1.316586276003699,
+          0.5324843895333526,
+          0.9012643850257671
+        ],
+        "vel": [
+          3.4338107636855204,
+          0.8765032794116244,
+          -3.774018108986637
+        ],
+        "racketVel": [
+          -0.33582266714005105,
+          0.16739695886938688,
+          0.22904658578715154
+        ],
+        "tilt": 0.05591857075699772,
+        "height": 0.7860697878874718,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.5603571017333024,
+          -0.908805082839248,
+          -5.9172409372618695
+        ],
+        "expectedFreeAcceleration": [
+          -3.5603571017332314,
+          -0.9088050828392839,
+          -5.9172409372619175
+        ]
+      },
+      {
+        "time": 1.342000000000001,
+        "racket": [
+          -1.8172671830587255,
+          -0.33288426531282356,
+          1.7095566369468571
+        ],
+        "normal": [
+          0.9318068486036513,
+          0.3039857027583315,
+          0.19831462228957264
+        ],
+        "shuttle": [
+          1.3844835072597634,
+          0.549815614214772,
+          0.8244953846456842
+        ],
+        "vel": [
+          3.3631393857855425,
+          0.858463935151609,
+          -3.890718524645034
+        ],
+        "racketVel": [
+          -0.3742622160992637,
+          0.16998640089904704,
+          0.2351661349351275
+        ],
+        "tilt": 0.05547518487472296,
+        "height": 0.7859928278326765,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.5118394042685797,
+          -0.8964206144268516,
+          -5.767742223199646
+        ],
+        "expectedFreeAcceleration": [
+          -3.511839404268686,
+          -0.8964206144268393,
+          -5.767742223199756
+        ]
+      },
+      {
+        "time": 1.362000000000001,
+        "racket": [
+          -1.8251622076921077,
+          -0.32946362160199844,
+          1.7143083096880227
+        ],
+        "normal": [
+          0.9223609288586365,
+          0.32016501920080653,
+          0.21620517430251063
+        ],
+        "shuttle": [
+          1.450977881273296,
+          0.5667887501550676,
+          0.7454252659572516
+        ],
+        "vel": [
+          3.2934256418983985,
+          0.8406690334105588,
+          -4.004429072358845
+        ],
+        "racketVel": [
+          -0.4112476151714173,
+          0.17175432195570828,
+          0.23924029314248418
+        ],
+        "tilt": 0.05471935043594137,
+        "height": 0.7859146965939593,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.464437180350055,
+          -0.8843208781351697,
+          -5.61827921807323
+        ],
+        "expectedFreeAcceleration": [
+          -3.464437180350089,
+          -0.8843208781351801,
+          -5.618279218073139
+        ]
+      },
+      {
+        "time": 1.382000000000001,
+        "racket": [
+          -1.8337759063518217,
+          -0.32601557417743926,
+          1.7191182988860685
+        ],
+        "normal": [
+          0.912107401340414,
+          0.33636832630874913,
+          0.23434256437167011
+        ],
+        "shuttle": [
+          1.5160883284269866,
+          0.5834086294616706,
+          0.6641138028742783
+        ],
+        "vel": [
+          3.224650081229448,
+          0.8231136092423943,
+          -4.1151524250675395
+        ],
+        "racketVel": [
+          -0.446264606794311,
+          0.17284932551792087,
+          0.24122377516799798
+        ],
+        "tilt": 0.053656476087840625,
+        "height": 0.7858348064462237,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.417895909052726,
+          -0.8724409057873639,
+          -5.469031780684475
+        ],
+        "expectedFreeAcceleration": [
+          -3.4178959090526253,
+          -0.8724409057873652,
+          -5.469031780684333
+        ]
+      },
+      {
+        "time": 1.402000000000001,
+        "racket": [
+          -1.843065118142929,
+          -0.3225523452325276,
+          1.7239462176919156
+        ],
+        "normal": [
+          0.9010819900349532,
+          0.35249493825903255,
+          0.2525837796383845
+        ],
+        "shuttle": [
+          1.5798334430032972,
+          0.5996799984501695,
+          0.5806206753320765
+        ],
+        "vel": [
+          3.1567979607423804,
+          0.8057938993879946,
+          -4.222894968400903
+        ],
+        "racketVel": [
+          -0.47899726792555164,
+          0.1733021432915871,
+          0.24125709018207875
+        ],
+        "tilt": 0.05229186528267314,
+        "height": 0.7857524372327225,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.371995455803578,
+          -0.8607245065539448,
+          -5.320189670292574
+        ],
+        "expectedFreeAcceleration": [
+          -3.3719954558035674,
+          -0.860724506553967,
+          -5.320189670292495
+        ]
+      },
+      {
+        "time": 1.422000000000001,
+        "racket": [
+          -1.8529881111724216,
+          -0.3190897506607283,
+          1.7287568261102373
+        ],
+        "normal": [
+          0.8893298850009579,
+          0.36845217420204524,
+          0.27080500543743113
+        ],
+        "shuttle": [
+          1.6422315700089356,
+          0.615607539806841,
+          0.49500539319798137
+        ],
+        "vel": [
+          3.0898585866870674,
+          0.7887071741957566,
+          -4.327666956227579
+        ],
+        "racketVel": [
+          -0.5099810645775582,
+          0.17285311677067705,
+          0.2397273526699717
+        ],
+        "tilt": 0.050675922922762254,
+        "height": 0.7856682999237675,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.326547419164383,
+          -0.8491235897013505,
+          -5.171948748844635
+        ],
+        "expectedFreeAcceleration": [
+          -3.326547419164308,
+          -0.8491235897013518,
+          -5.171948748844506
+        ]
+      },
+      {
+        "time": 1.442000000000001,
+        "racket": [
+          -1.8635120614056477,
+          -0.3156461208700536,
+          1.7335198888522718
+        ],
+        "normal": [
+          0.8769014194593749,
+          0.38415505625685187,
+          0.28890966287479447
+        ],
+        "shuttle": [
+          1.7033008794094038,
+          0.6311958915375177,
+          0.40732721786999515
+        ],
+        "vel": [
+          3.023824708651236,
+          0.7718515829492109,
+          -4.42948259479513
+        ],
+        "racketVel": [
+          -0.539082609208763,
+          0.17148778440517765,
+          0.23658740890497576
+        ],
+        "tilt": 0.04881523269954877,
+        "height": 0.7855829050762225,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.2813925297034974,
+          -0.8375975006365555,
+          -5.024507595569716
+        ],
+        "expectedFreeAcceleration": [
+          -3.281392529703389,
+          -0.8375975006365357,
+          -5.024507595569705
+        ]
+      },
+      {
+        "time": 1.462000000000001,
+        "racket": [
+          -1.8745844939954948,
+          -0.3122409804782282,
+          1.7381983748712815
+        ],
+        "normal": [
+          0.8638680124930254,
+          0.39951777761813356,
+          0.30678592268618576
+        ],
+        "shuttle": [
+          1.7630594288109547,
+          0.6464496629675782,
+          0.3176450829017323
+        ],
+        "vel": [
+          2.958691964886244,
+          0.7552260122826959,
+          -4.528360063612679
+        ],
+        "racketVel": [
+          -0.564933624104591,
+          0.16908256191008886,
+          0.23142201941739327
+        ],
+        "tilt": 0.046704217613632436,
+        "height": 0.7854957525039787,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.236398119514927,
+          -0.8261123749846999,
+          -4.878064524311387
+        ],
+        "expectedFreeAcceleration": [
+          -3.2363981195148743,
+          -0.8261123749847373,
+          -4.878064524311342
+        ]
+      },
+      {
+        "time": 1.482000000000001,
+        "racket": [
+          -1.8861275215927347,
+          -0.3088966661257851,
+          1.7427496330029377
+        ],
+        "normal": [
+          0.8503303089264058,
+          0.41444843618077654,
+          0.32430056963939524
+        ],
+        "shuttle": [
+          1.8215252155984323,
+          0.6613734480504823,
+          0.2260175148314304
+        ],
+        "vel": [
+          2.894458377312996,
+          0.7388299572782271,
+          -4.624321480975097
+        ],
+        "racketVel": [
+          -0.5864357744911342,
+          0.16550596172901222,
+          0.2240811667874043
+        ],
+        "tilt": 0.04435039704268,
+        "height": 0.7854065670788251,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.191455678443589,
+          -0.8146405147994584,
+          -4.732814988744671
+        ],
+        "expectedFreeAcceleration": [
+          -3.1914556784435866,
+          -0.8146405147994468,
+          -4.732814988744809
+        ]
+      },
+      {
+        "time": 1.5020000000000011,
+        "racket": [
+          -1.8980463211594492,
+          -0.30563738956586833,
+          1.7471309128542307
+        ],
+        "normal": [
+          0.8364113992569067,
+          0.428856838373598,
+          0.3413177161726466
+        ],
+        "shuttle": [
+          1.8787162195022973,
+          0.6759718362332889,
+          0.13250255523845034
+        ],
+        "vel": [
+          2.8311238943225967,
+          0.7226634047622863,
+          -4.7173928216846175
+        ],
+        "racketVel": [
+          -0.6029326632996934,
+          0.16069832794018968,
+          0.21466304227146793
+        ],
+        "tilt": 0.041769203110086674,
+        "height": 0.7853153466917331,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.1464785103547666,
+          -0.8031597903094823,
+          -4.588949356613803
+        ],
+        "expectedFreeAcceleration": [
+          -3.1464785103547332,
+          -0.8031597903094881,
+          -4.588949356613755
+        ]
+      },
+      {
+        "time": 1.5220000000000011,
+        "racket": [
+          -1.9102366217979878,
+          -0.3024877676587533,
+          1.751303222952659
+        ],
+        "normal": [
+          0.8222510023129459,
+          0.4426581011199615,
+          0.35771090940622585
+        ],
+        "shuttle": [
+          1.934650436527732,
+          0.6902494211172896,
+          0.03715768490400449
+        ],
+        "vel": [
+          2.7686899792499413,
+          0.7067267282609424,
+          -4.807603794114339
+        ],
+        "racketVel": [
+          -0.614085437808054,
+          0.1546687094948762,
+          0.20341668554157977
+        ],
+        "tilt": 0.038980155815345675,
+        "height": 0.7852221819714195,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -3.1013995000297445,
+          -0.7916530699041413,
+          -4.446651031171367
+        ],
+        "expectedFreeAcceleration": [
+          -3.1013995000297627,
+          -0.7916530699041802,
+          -4.4466510311711955
+        ]
+      },
+      {
+        "time": 1.5820000000000012,
+        "racket": [
+          -1.9473463137320834,
+          -0.2939269008086178,
+          1.7622732847426357
+        ],
+        "normal": [
+          0.7798957795220485,
+          0.4796502617882836,
+          0.40211714642641727
+        ],
+        "shuttle": [
+          1.9826043346081739,
+          0.6920782279265495,
+          0.03207525714576483
+        ],
+        "vel": [
+          0.41665750755445463,
+          -0.12250343029124929,
+          0.46808452796411926
+        ],
+        "racketVel": [
+          -0.6146395907655755,
+          0.13002214300017467,
+          0.16217179940791748
+        ],
+        "tilt": 0.029607681570470924,
+        "height": 0.7849364362370268,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -0.05444757397080058,
+          0.01600838689216899,
+          -9.873731789013185
+        ],
+        "expectedFreeAcceleration": [
+          -0.05444757397078953,
+          0.016008386892168318,
+          -9.873731789013174
+        ]
+      },
+      {
+        "time": 1.6020000000000012,
+        "racket": [
+          -1.959530582021692,
+          -0.29143646004216894,
+          1.7653493651131962
+        ],
+        "normal": [
+          0.7663876119984181,
+          0.49027806964095144,
+          0.41506317905170675
+        ],
+        "shuttle": [
+          1.9909265414976682,
+          0.6896313768004523,
+          0.03926793119175347
+        ],
+        "vel": [
+          0.4156954401212314,
+          -0.12222056832763532,
+          0.27099926189121
+        ],
+        "racketVel": [
+          -0.6040112699917666,
+          0.11988823885994426,
+          0.14690159322994223
+        ],
+        "tilt": 0.026230501069499226,
+        "height": 0.7848401193854475,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -0.04339410519127451,
+          0.012758504632622014,
+          -9.840337505788943
+        ],
+        "expectedFreeAcceleration": [
+          -0.04339410519128119,
+          0.012758504632624419,
+          -9.840337505788954
+        ]
+      },
+      {
+        "time": 1.6220000000000012,
+        "racket": [
+          -1.9714475897267747,
+          -0.28915827489885115,
+          1.7681173597606596
+        ],
+        "normal": [
+          0.7534794749402707,
+          0.49994701219062576,
+          0.42699141191059553
+        ],
+        "shuttle": [
+          1.9992316004348218,
+          0.6871895674243442,
+          0.04252515798391716
+        ],
+        "vel": [
+          0.41491014670080373,
+          -0.12198968052159963,
+          0.07444922575499369
+        ],
+        "racketVel": [
+          -0.588455228609841,
+          0.1088871678165404,
+          0.13143612917998482
+        ],
+        "tilt": 0.02276352393618091,
+        "height": 0.784742308900689,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -0.036739559236526054,
+          0.010801970328773447,
+          -9.81832966346917
+        ],
+        "expectedFreeAcceleration": [
+          -0.03673955923653805,
+          0.010801970328774751,
+          -9.818329663469168
+        ]
+      },
+      {
+        "time": 1.6620000000000013,
+        "racket": [
+          -1.994096130974409,
+          -0.2853061852022373,
+          1.7727278933566846
+        ],
+        "normal": [
+          0.730152801985664,
+          0.51617781695938,
+          0.4477022973266198
+        ],
+        "shuttle": [
+          2.013237190344123,
+          0.681287897753149,
+          0.04085823620980058
+        ],
+        "vel": [
+          0.28492998505616174,
+          -0.1736700422998316,
+          -0.1368927990964027
+        ],
+        "racketVel": [
+          -0.5430490302126278,
+          0.08448734015770176,
+          0.10075645621554497
+        ],
+        "tilt": 0.0156669908663373,
+        "height": 0.7845439664109835,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -0.020161297783677368,
+          0.012288680105818073,
+          -9.801701919950473
+        ],
+        "expectedFreeAcceleration": [
+          -0.02016129778366596,
+          0.012288680105811309,
+          -9.801701919950473
+        ]
+      },
+      {
+        "time": 1.7020000000000013,
+        "racket": [
+          -2.0145157781064373,
+          -0.2824818993965807,
+          1.7761325585474477
+        ],
+        "normal": [
+          0.7112948266278352,
+          0.527891657443581,
+          0.4641013548934625
+        ],
+        "shuttle": [
+          2.02300403106841,
+          0.6739806286192701,
+          0.0291434373089341
+        ],
+        "vel": [
+          0.21461015913280473,
+          -0.18913315658792407,
+          -0.44276530358845356
+        ],
+        "racketVel": [
+          -0.47781095550236685,
+          0.05769387441670326,
+          0.07117227309971774
+        ],
+        "tilt": 0.008518613007830734,
+        "height": 0.7843468352666714,
+        "seen": true,
+        "active": true,
+        "shuttleContacts": [],
+        "acceleration": [
+          -0.02193203142068778,
+          0.019328415531399967,
+          -9.766756771760864
+        ],
+        "expectedFreeAcceleration": [
+          -0.02193203142068475,
+          0.01932841553140424,
+          -9.766756771760864
+        ]
+      }
+    ]
+  },
+  "timing": {
+    "physicsStepSeconds": 0.002,
+    "outputFrameRate": 60,
+    "nativeTicks": 2300,
+    "frameCount": 276,
+    "maximumTimeErrorSeconds": 0.0006666666666674814
+  },
+  "limitations": "Selected scripted return presets, native stress tests, not general learned performance or regulatory equipment certification."
+}

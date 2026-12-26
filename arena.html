@@ -35,9 +35,12 @@
       </div>
       <nav class="arena-sports" aria-label="Choose sport">
         <a aria-current="page" href="/arena">Humanoid basketball</a>
+        <a href="/arena/carry">Ball possession</a>
+        <a href="/arena/humanoid-badminton">G1 badminton research</a>
         <a href="/arena/basketball">Shooting benchmark</a>
         <a href="/arena/badminton">Badminton benchmark</a>
         <a href="/humanoid-defense">Paired contact drill</a>
+        <a href="/humanoid-pass">Volleyball transfer practice</a>
       </nav>
       <section class="gym-stage" aria-label="Unitree G1 basketball practice gym">
         <div class="gym-view">
@@ -69,9 +72,11 @@
           <div class="gym-bottom">
             <div class="gym-readings" aria-label="Measured physics">
               <span id="gym-contact">Hands · —</span><span id="gym-rim">Rim · —</span
-              ><span id="gym-time">0.00 s</span><span id="gym-stance">Stance · Ready</span>
+              ><span id="gym-time">0.00 s</span><span id="gym-time-scale">1×</span
+              ><span id="gym-stance">Stance · Ready</span>
             </div>
             <div class="gym-camera" aria-label="Gym camera">
+              <button id="gym-camera-wide" type="button" aria-pressed="false">Wide</button>
               <button id="gym-camera-court" type="button" aria-pressed="true">Court</button
               ><button id="gym-camera-close" type="button" aria-pressed="false">Player</button
               ><button id="gym-camera-side" type="button" aria-pressed="false">Side</button
@@ -120,17 +125,20 @@
           <p>
             <strong>Measured cold-reset result:</strong> both physical palms contacted and released the
             ball; the first descending crossing was 9.89 cm from hoop center (within 11.3 cm clearance).
-            The ball was airborne for 0.388 s since last hand contact at the crossing. MuJoCo finished
-            with all eight foot pads contacting the floor, pelvis height 0.785 m, final orientation error
-            0.037 rad and root speed 0.0029. Browser and native replay use the same XML and servo
-            contract. Gym paint, jersey and net cords are visual-only.
+            The crossing occurred 0.388 s after last palm contact, including real rim contacts. In the 60
+            solver steps without ball contact in this interval, measured vertical acceleration was −9.81
+            m/s². MuJoCo finished with all eight foot pads contacting the floor, pelvis height 0.785 m,
+            final orientation error 0.037 rad and root speed 0.0029. Browser and native replay use the
+            same XML and servo contract. Gym paint, jersey and net cords are visual-only.
           </p>
           <p>
             <strong>Separate training experiment:</strong> a bounded CPU CEM run optimized three physical
-            servo-trajectory parameters over 136 training/selection rollouts. On a different 12-case
-            holdout, the original script achieved 9/12 and the experimental setpoints 11/12, with all
-            trials recovering. This is a small research result; this gym's default remains the tested
-            scripted motion. The optional CUDA backend is a separate experimental path.
+            servo-trajectory parameters over 136 training/selection rollouts. The first small holdout
+            showed 9/12 scripted versus 11/12 experimental, but a larger independent paired evaluation
+            scored 79/90 for both, with all trials recovering. An actual Tesla T4 CUDA probe agreed
+            8/8 with CPU; a bounded 30-rollout CUDA CEM smoke exported unchanged setpoints, with no
+            CPU holdout improvement. The tested scripted default stays. These are scaled-practice
+            research results, not learned full-body sports or completed games.
           </p>
           <figure class="arena-diagram">
             <img
@@ -145,7 +153,11 @@
           </figure>
           <p>
             <a href="/arena/basketball">Motorized shooting benchmark</a> ·
-            <a href="/arena/badminton">Racket return benchmark</a> · <a href="/training">Training lab</a>
+            <a href="/arena/badminton">Racket return benchmark</a> ·
+            <a href="/training">Training lab</a> ·
+            <a href="https://github.com/advayc/vla-sim/blob/main/docs/g1-basketball-timing.md"
+              >Gravity and timing evidence</a
+            >
           </p>
         </div>
       </section>

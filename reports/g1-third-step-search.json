@@ -1,0 +1,61 @@
+[
+  {
+    "args": {
+      "z": 0.77,
+      "shift": 0.079,
+      "swing_time": 0.32,
+      "support_x": 0.9,
+      "forward_bias": 0,
+      "plant": 0.35,
+      "shifthold": 0.05
+    },
+    "ikErr": 2.963057467208515e-07,
+    "third": {
+      "swing": "right",
+      "passed": true,
+      "failureStage": null,
+      "startTime": 20.45999999999954,
+      "endTime": 29.129999999994734,
+      "peakTiltRad": 0.06283763605891417,
+      "minPelvisM": 0.7580303005839134,
+      "peakAppliedTorqueNm": 41.94229884399739,
+      "maxActuatorLimitFraction": 0.30174315715106037,
+      "maxSwingFullSoleClearanceM": 0.025694243254685067,
+      "unsupportedStanceTicks": 0,
+      "allAirborneTicks": 0,
+      "longestUninterruptedSupportedLiftS": 0.41200000000000003,
+      "swingPlantedAgain": true,
+      "maxStanceFootSlipM": 0.0035644291352649477,
+      "rootDisplacementM": [
+        0.013467682685235377,
+        0.02307733696226516,
+        -0.0002618279158095316
+      ],
+      "footDisplacementsM": {
+        "left": [
+          -0.0064161174926018055,
+          0.019358224768143667,
+          -7.4822802023089e-06
+        ],
+        "right": [
+          0.07395288004332315,
+          0.028288087895654804,
+          -1.8878466646478353e-05
+        ]
+      },
+      "endPads": {
+        "left": 4,
+        "right": 4
+      },
+      "endTiltRad": 0.011112622225639905,
+      "endRootVelocityNorm": 0.008721310553996619,
+      "durationS": 8.67,
+      "recoveryBothGrounded": true
+    },
+    "totalDisplacementM": [
+      0.10030922768351033,
+      0.019373575575996834,
+      -0.008378523846994224
+    ]
+  }
+]

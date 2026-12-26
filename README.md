@@ -24,7 +24,7 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 
 ## Site architecture and deployment
 
-The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/humanoid-defense`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/humanoid-badminton`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
 
 Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel runs the same Next.js build and hosts only the generated `dist/` files. In `vercel.json`, `framework: null` selects static hosting (the Other preset); the Next.js server preset instead expects a server routes manifest, which is deliberately not part of the portable export. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
 
@@ -50,7 +50,11 @@ The optional [learned locomotion controller](docs/continuous-browser.md) drives 
 
 You can now redirect a running instruction at the next movement boundary without resetting the world and add painted-marker keep-clear constraints. See the [phase 2 commands](docs/phase2-control.md), [training and Colab guide](docs/locomotion.md), [development evidence and limits](docs/phase1-2-preview.md), and [60 fps recording instructions](film/README.md#phase-1–2-development-demos).
 
-Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for the original Unitree body’s simulated torque-controlled stand, crouch and return-to-stand. The same controller is available in the [embodiment details lab](https://robots.advay.ca/embodiments). This pose-only body includes all 398,432 official visual triangles, with calibrated material rendering and live contact shading. It is not a trained Go2 VLA/locomotion policy or a CUDA benchmark. Select **G1** in the same [main simulator](https://robots.advay.ca/?robot=g1) for the official 29-servo humanoid, including all 393,270 source visual triangles and independently verified stand, shallow squat and return with actual sole contacts. G1 is also pose-only; it has no learned locomotion or language controller. [Model and test evidence](docs/g1.md).
+Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for the original Unitree body’s simulated torque-controlled stand, crouch and return-to-stand. The same controller is available in the [embodiment details lab](https://robots.advay.ca/embodiments). This pose-only body includes all 398,432 official visual triangles, with calibrated material rendering and live contact shading. It is not a trained Go2 VLA/locomotion policy or a CUDA benchmark. Select **G1** in the same [main simulator](https://robots.advay.ca/?robot=g1) for the official 29-servo humanoid, including all 393,270 source visual triangles and independently verified stand, shallow squat and return with actual sole contacts. G1 includes an opt-in **Step forward (scripted)** and **Two steps forward (scripted)** weight-shift/lift/plant recovery from one reset, validated in native and browser MuJoCo. This scripted model has no compatible learned language or continuous-velocity controller. [Model and test evidence](docs/g1.md). A separate compatible-physics [official learned G1 mode](https://robots.advay.ca/g1-locomotion) uses Unitree’s own attributed Apache-2.0 licensed pretrained velocity ONNX, not our trained policy. The original [source pin, both licenses, exact model and evidence](docs/g1-official-velocity.md) document six eight-second native/WASM commands (stand, forward, faster, lateral, curved, reverse), actual foot contacts and continuous 21 s/15 s command sequences without resets. The actor must never be used with the incompatible scripted G1 model. No learned ball control, hardware deployment or whole-body sports claim.
+
+![Official compatible G1 velocity actor and actual physics](public/media/diagrams/g1-official-velocity.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-official-velocity.excalidraw) · [Exact attributed controller and limitations](docs/g1-official-velocity.md).
 
 ![G1 pose controller and measured feedback](public/media/diagrams/g1-pose.svg)
 
@@ -64,7 +68,17 @@ Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for t
 
 [Editable Excalidraw diagram](public/media/diagrams/humanoid-arena-shot.excalidraw) · [Exact G1 basketball physical contract and evidence](docs/g1-basketball.md)
 
-Separate CPU CEM trajectory-parameter research (136 actual training/selection rollouts) improved a small paired seed-3419 holdout from scripted 9/12 to experimental 11/12 score+recovery (both 12/12 recovered, mean reward 3.698 → 4.494). The small pilot remains separate; the public default is scripted. [Experimental report](reports/humanoid-sports/g1-cem-report.json) · [Bounded Colab G1 notebook](notebooks/G1_basketball_learning.ipynb), explicit CUDA path with real hardware execution pending.
+Separate CPU trajectory-parameter CEM research (136 actual training/selection rollouts) initially scored 11/12 versus scripted 9/12, but 90 later independent paired trials scored **79/90 for both** (calibrated 53/60 vs 52/60, expanded 26/30 vs 27/30), all recovered and retained original actuation caps. Keep the scripted default. An actual NVIDIA T4 CUDA backend probe agreed 8/8 with native CPU; a bounded 30-rollout CUDA CEM smoke exported the unchanged initial setpoints and did not improve CPU holdout (both 5/8; CUDA disagreement retained). This verifies CUDA execution, not a learned advantage. [Complete raw CPU/CUDA evidence and limits](docs/g1-basketball.md) · [Bounded Colab G1 notebook](notebooks/G1_basketball_learning.ipynb) · [Measured gravity and 1× timeline](docs/g1-basketball-timing.md).
+
+### Articulated basketball possession
+
+[Open ball possession](https://robots.advay.ca/arena/carry) for a finite scripted supported step with a regulation-size basketball (24 cm diameter, 0.62 kg) on a 28 × 15 m court. The same free-base articulated G1 uses its original 29 force-limited position servos; both palms retain actual contact with the unbound ball for every one of 6,300 ticks in a 12.6-second nominal replay. Measured ball displacement is 3.70 cm, pelvis 3.74 cm and swing foot 5.24 cm. All eight contact pads recover. Five of six independently perturbed native trials meet every strict gate; the sixth loses contact for 6 ms at the initial raised-ball perturbation and recovers, but remains a failure. Native and browser WASM nominal replays agree. Playback targets real-time (1×) and reports when slower rendering lags. This is genuine physical possession in a calibrated finite exercise, not a dribble, continuous learned walk, or match.
+
+![Actual physical possession and support during a step](public/media/diagrams/g1-basketball-possession.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-basketball-possession.excalidraw) · [Exact source and evidence](docs/g1-basketball-carry.md).
+
+The separate [attributed Brunson learned-dribble research](docs/brunson-dribble-research.md) evaluates an external MIT-licensed actor without mid-episode ball respawns. The complete native six-seed bank includes two 20-second successes and four early losses (106 credited cycles); the exact browser-WASM path only credits nine cycles and no complete episode despite close isolated ONNX inference parity. The pinned reproducibility scripts and all failures are retained. No live learned dribble route, bundled external weights, or claim of a newly trained robust dribble is warranted. Separately, the possession court uses a regulation-height hoop and ball with actual native drop rebound calibration; it is not the upstream actor's world.
 
 ### Paired articulated humanoid volleyball defense
 
@@ -78,6 +92,18 @@ match, scoring, learned locomotion or physical robot dispatch is claimed.
 [Editable Excalidraw](public/media/diagrams/humanoid-defense.excalidraw) ·
 [Exact model, tests and limits](docs/humanoid-defense.md).
 
+### Paired humanoid volleyball pass
+
+[Live practice pass](https://robots.advay.ca/humanoid-pass) · [Technical and reproduction guide](docs/humanoid-pass.md). Two original G1s share a physical court; Blue's bounded two-hand swing transfers a regulation-size 270 g volleyball over the scaled rail to Coral's guard. Actual nominal clearance, active send, receiver contacts, matched no-swing control and all 12 held-out stress outcomes (8 passed, all recovered), plus measured −9.81 m/s² free-flight gravity. A real 1 m drop exposed the original overdamped floor rebound (0.01526 m); the sport-ball-only floor-contact calibration now gives 0.628515 m rebound and 396.82 N sampled normal force (native/WASM exact match to this checked nominal case). This is a simulator fit to FIVB nominal reference ranges, not laboratory homologation. This is a scripted close-range transfer, not a legal serve, learned controller or rally.
+
+![Paired physical pass architecture](public/media/diagrams/humanoid-pass.svg)
+
+[Editable Excalidraw](public/media/diagrams/humanoid-pass.excalidraw) · [Attributed bounded synthetic motion-tracking PPO research path](docs/volleyball-reference.md). The external MIT code reference and its staged/recorded examples are not our own learned motions or evidence of a live solved rally. Our subsequent actual Tesla T4 PPO runs (2,304 initial + 61,440 additional nominal transitions) completed but both independent 32-attempt evaluations recorded zero hits and all 32 falls; no failed policy is shipped. A subsequent actual static balance teacher failed all 32 nominal/perturbed attempts, so the gated balance-stage PPO was not launched. Raw reports and the balance-first curriculum are linked in the research guide.
+
+The new **two-touch exchange** mode adds an actual Coral arm return over the same net: two clear crossings, independently measured −9.81 m/s² outbound/return flights, matched fixed-Coral negative and actual recovery. Five of twelve held-out exchange trials meet the strict gate; all twelve recover. [Native exchange report](public/humanoid-pass/exchange.json) · [Editable Excalidraw](public/media/diagrams/humanoid-exchange.excalidraw). Not a legal match or learned rally.
+
+![Active two-touch practice exchange](public/media/diagrams/humanoid-exchange.svg)
+
 ## Stationary sports-physics practice benchmarks (not humanoid games)
 
 [Open the basketball shot benchmark](https://robots.advay.ca/arena/basketball) to shoot with manual power or a bundled learned one-action policy, change hoop distance, compare actual makes and misses, and review the shot trajectory. The same free ball, motor-driven paddle, collision geometry and exact scoring rule are used by browser MuJoCo and native sports training. This is a narrow simulation shooting skill, not humanoid basketball or multi-agent competition. These stationary drills are separate calibration and policy benchmarks, not the new articulated G1 Arena. General humanoid walking, sports understanding and team gameplay require additional physical training and verification.
@@ -87,6 +113,14 @@ match, scoring, learned locomotion or physical robot dispatch is claimed.
 [Editable Excalidraw diagram](public/media/diagrams/arena-shot.excalidraw) · [Arena architecture and supported skills](docs/arena.md)
 
 The shipped CPU-trained shot policy passed 60/60 independent holdouts (fixed 48/60, random 8/60). A real Colab Tesla T4 CUDA evaluation of those same coefficients passed 12/12. A separate bounded two-iteration CUDA CEM training pilot produced 9/12 on both CUDA and CPU holdouts, below the fixed baseline's 10/12; it verifies the GPU training path, not a better policy. The stronger CPU-trained policy remains bundled. See the [exact reports and reproducible training guide](training/sports/README.md#verified-tesla-t4-colab-integration-not-a-replacement-policy).
+
+### Articulated badminton research
+
+[Open the experimental G1 wrist-racket lab](https://robots.advay.ca/arena/humanoid-badminton). A real wrist-mounted racket contacts a free shuttle with modeled aerodynamic drag, actual free-base whole-body dynamics, net-crossing and landing gates. Three deliberately selected native serves score, but just **2/24 independent randomized serves meet the complete gate** (2/12 narrow, 0/12 broad; 17/24 active contacts and 24/24 recover). Native and WASM match all 28 evaluated score, active-contact and recovery decisions (net-contact classification 26/28, retain continuous landing differences up to 0.4363 m). These selected physical returns are genuine but not reliably generalizable, not a trained controller or a complete game. Four-stage whole-body PPO research infrastructure is not a trained result.
+
+![G1 research racket contact and verification](public/media/diagrams/g1-badminton-return.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-badminton-return.excalidraw) · [Exact native/WASM report and research limitations](docs/g1-badminton-research.md).
 
 ### Badminton return practice
 
@@ -131,6 +165,8 @@ The browser fits a small personal classifier and motion trajectories. For neural
 Run `npm run bundle` to create `artifacts/Robot-local.zip` and `artifacts/Robot-training.zip`. The simulator archive contains the built site and a loopback launcher. The training archive contains the notebook, weights, replay data and sample lessons. Neither package includes your saved browser examples or personal demonstration files.
 
 ## Scope and evidence
+
+[Development milestones and qualification gates](docs/development-gates.md) distinguish real physical practice and measured research from unfinished continuous humanoid sports, learned motion, and learned physics.
 
 The task-specific policy learns from [HuRIC commands](https://github.com/crux82/huric), [simulated Panda demonstrations](https://huggingface.co/datasets/av120/panda-pick-place-lerobot-14-24-53_01-06-2026), generated instructions and synthetic observations. It combines learned perception, task choice, steering and gripper profiles with explicit sequencing, target checks, fitted gaits and inverse kinematics. It works with a limited vocabulary of objects, skills and spatial relationships.
 

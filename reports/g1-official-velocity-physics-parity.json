@@ -1,0 +1,258 @@
+[
+  {
+    "command": [
+      0,
+      0,
+      0
+    ],
+    "maxQposDifference": 0.0,
+    "compactResult": {
+      "command": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "physicalTime": 7.999999999999852,
+      "achievedBodyVelocity": [
+        -0.00013939400009748296,
+        -0.00014666040076210865,
+        -9.292441902920745e-06,
+        0.0012805196957842862
+      ],
+      "rootDisplacementM": [
+        -0.011999486794441856,
+        -0.0008280875944454101,
+        -0.015595887485460258
+      ],
+      "minHeightM": 0.7823537211155712,
+      "peakTiltRadians": 0.014875642784097488,
+      "maxActuatorForceFraction": 0.2770019483653442,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "fell": false,
+      "finalHeightM": 0.7844041125145398
+    },
+    "fullResult": {
+      "command": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "physicalTime": 7.999999999999852,
+      "achievedBodyVelocity": [
+        -0.00013939400009748296,
+        -0.00014666040076210865,
+        -9.292441902920745e-06,
+        0.0012805196957842862
+      ],
+      "rootDisplacementM": [
+        -0.011999486794441856,
+        -0.0008280875944454101,
+        -0.015595887485460258
+      ],
+      "minHeightM": 0.7823537211155712,
+      "peakTiltRadians": 0.014875642784097488,
+      "maxActuatorForceFraction": 0.2770019483653442,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "fell": false,
+      "finalHeightM": 0.7844041125145398
+    }
+  },
+  {
+    "command": [
+      0.5,
+      0,
+      0
+    ],
+    "maxQposDifference": 0.0,
+    "compactResult": {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "physicalTime": 7.999999999999852,
+      "achievedBodyVelocity": [
+        0.4950218031974191,
+        -0.0028231428048579865,
+        -0.002793452566641616,
+        0.022320913096089343
+      ],
+      "rootDisplacementM": [
+        3.771644924559095,
+        0.1686635685517197,
+        -0.02047220030320973
+      ],
+      "minHeightM": 0.7725254648306923,
+      "peakTiltRadians": 0.055696832957667454,
+      "maxActuatorForceFraction": 0.6836556200974505,
+      "supportedSwingCounts": [
+        14,
+        19
+      ],
+      "fell": false,
+      "finalHeightM": 0.7795277996967903
+    },
+    "fullResult": {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "physicalTime": 7.999999999999852,
+      "achievedBodyVelocity": [
+        0.4950218031974191,
+        -0.0028231428048579865,
+        -0.002793452566641616,
+        0.022320913096089343
+      ],
+      "rootDisplacementM": [
+        3.771644924559095,
+        0.1686635685517197,
+        -0.02047220030320973
+      ],
+      "minHeightM": 0.7725254648306923,
+      "peakTiltRadians": 0.055696832957667454,
+      "maxActuatorForceFraction": 0.6836556200974505,
+      "supportedSwingCounts": [
+        14,
+        19
+      ],
+      "fell": false,
+      "finalHeightM": 0.7795277996967903
+    }
+  },
+  {
+    "command": [
+      0,
+      0.4,
+      0
+    ],
+    "maxQposDifference": 0.0,
+    "compactResult": {
+      "command": [
+        0.0,
+        0.4000000059604645,
+        0.0
+      ],
+      "physicalTime": 7.999999999999852,
+      "achievedBodyVelocity": [
+        0.008567000203588087,
+        0.3180667020563714,
+        -0.0011828086573756383,
+        0.04131378381966469
+      ],
+      "rootDisplacementM": [
+        -0.36270467451690114,
+        2.363522917288904,
+        -0.018050565942948293
+      ],
+      "minHeightM": 0.7797438403986363,
+      "peakTiltRadians": 0.02769026748584871,
+      "maxActuatorForceFraction": 0.4211251177084492,
+      "supportedSwingCounts": [
+        13,
+        14
+      ],
+      "fell": false,
+      "finalHeightM": 0.7819494340570518
+    },
+    "fullResult": {
+      "command": [
+        0.0,
+        0.4000000059604645,
+        0.0
+      ],
+      "physicalTime": 7.999999999999852,
+      "achievedBodyVelocity": [
+        0.008567000203588087,
+        0.3180667020563714,
+        -0.0011828086573756383,
+        0.04131378381966469
+      ],
+      "rootDisplacementM": [
+        -0.36270467451690114,
+        2.363522917288904,
+        -0.018050565942948293
+      ],
+      "minHeightM": 0.7797438403986363,
+      "peakTiltRadians": 0.02769026748584871,
+      "maxActuatorForceFraction": 0.4211251177084492,
+      "supportedSwingCounts": [
+        13,
+        14
+      ],
+      "fell": false,
+      "finalHeightM": 0.7819494340570518
+    }
+  },
+  {
+    "command": [
+      0.3,
+      0,
+      0.8
+    ],
+    "maxQposDifference": 0.0,
+    "compactResult": {
+      "command": [
+        0.30000001192092896,
+        0.0,
+        0.800000011920929
+      ],
+      "physicalTime": 7.999999999999852,
+      "achievedBodyVelocity": [
+        0.2951424916298523,
+        -0.004255020913050184,
+        -0.0018366558752809011,
+        0.7836177433785626
+      ],
+      "rootDisplacementM": [
+        -0.07695137881157,
+        0.016901136497204906,
+        -0.018591298331248396
+      ],
+      "minHeightM": 0.773970420116343,
+      "peakTiltRadians": 0.04207909866620454,
+      "maxActuatorForceFraction": 0.6929167637572595,
+      "supportedSwingCounts": [
+        13,
+        18
+      ],
+      "fell": false,
+      "finalHeightM": 0.7814087016687516
+    },
+    "fullResult": {
+      "command": [
+        0.30000001192092896,
+        0.0,
+        0.800000011920929
+      ],
+      "physicalTime": 7.999999999999852,
+      "achievedBodyVelocity": [
+        0.2951424916298523,
+        -0.004255020913050184,
+        -0.0018366558752809011,
+        0.7836177433785626
+      ],
+      "rootDisplacementM": [
+        -0.07695137881157,
+        0.016901136497204906,
+        -0.018591298331248396
+      ],
+      "minHeightM": 0.773970420116343,
+      "peakTiltRadians": 0.04207909866620454,
+      "maxActuatorForceFraction": 0.6929167637572595,
+      "supportedSwingCounts": [
+        13,
+        18
+      ],
+      "fell": false,
+      "finalHeightM": 0.7814087016687516
+    }
+  }
+]

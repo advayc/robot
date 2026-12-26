@@ -40,6 +40,7 @@ function readings() {
   if (!world) return
   const r = world.result
   el('gym-time').textContent = world.time.toFixed(2) + ' s'
+  el('gym-time-scale').textContent = checkbox('slow').checked ? '½× slow' : '1×'
   el('gym-contact').textContent =
     'Hands · ' + (r.left && r.right ? 'Both' : r.left ? 'Left' : r.right ? 'Right' : '—')
   el('gym-rim').textContent =
@@ -106,6 +107,7 @@ function safely(fn: () => void) {
 btn('shoot').addEventListener('click', () => safely(shoot))
 btn('pause').addEventListener('click', () => safely(() => togglePause()))
 btn('reset').addEventListener('click', () => safely(() => reset()))
+checkbox('slow').addEventListener('change', readings)
 checkbox('trail').addEventListener('change', () => gym?.setTrail(checkbox('trail').checked))
 el('gym-coach').addEventListener('submit', (ev) => {
   ev.preventDefault()
@@ -133,10 +135,10 @@ el('gym-coach').addEventListener('submit', (ev) => {
     feedback.textContent = e instanceof Error ? e.message : String(e)
   }
 })
-for (const mode of ['court', 'close', 'side', 'top'] as GymCamera[]) {
+for (const mode of ['wide', 'court', 'close', 'side', 'top'] as GymCamera[]) {
   el('gym-camera-' + mode).addEventListener('click', () => {
     gym?.setCamera(mode)
-    for (const m of ['court', 'close', 'side', 'top'])
+    for (const m of ['wide', 'court', 'close', 'side', 'top'])
       el('gym-camera-' + m).setAttribute('aria-pressed', String(mode === m))
   })
 }

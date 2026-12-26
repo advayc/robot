@@ -119,6 +119,88 @@ compares paired CPU/CUDA trials and identifies score, contact, recovery and
 trajectory differences. Then optionally run the bounded optimization.
 Local checks verified native CPU tests, exact CPU/WASM scripted controller,
 installation/API compatibility for CPU-side Warp model/data conversion and
-explicit no-CUDA rejection. **No real humanoid CUDA rollout or training has
-yet been verified** for this backend. A real GPU result must be recorded from
-its own run and identify the hardware, backend and source revision.
+explicit no-CUDA rejection. The subsequent bounded real CUDA rollout and
+training-path check is documented separately below; it did not improve the
+playable scripted controller.
+
+### Larger independent validation: do not promote the CEM candidate
+
+The earlier 11/12 versus 9/12 result is **not** a robust improvement. A new
+frozen-policy paired validation used seed 20270107 for **60** independent
+calibrated resets (±3 mm ball x, ±2 mm ball z, ±15 ms swing duration). The
+scripted controller scored, recovered and satisfied the force gate in **52/60**;
+the CEM candidate did so in **53/60** (7 improved pairs, 6 regressed, 47 unchanged).
+A separately labeled expanded seed-20270108 stress test of **30** pairs
+(±8 mm x, ±6 mm z, ±40 ms duration) scored **27/30** scripted and **26/30**
+candidate. Neither new seed was used in training or validation; no retraining
+or selection used these results. Across both test sets each controller achieved
+79/90.
+
+All 180 actual native trials were valid, made two-hand contact, returned
+upright with all eight floor pads, and respected the original force-limited
+actuators at every observed physical step (maximum observed force excess
+0 Nm). Hand normal forces are observed diagnostics, not real-world safety
+certification. In the calibrated set the median peak palm forces were
+41.51 N scripted and 41.76 N candidate, with maxima 59.88 N and 60.35 N.
+
+**Keep the scripted controller as the only playable default.** The CEM
+candidate remains an experiment, not an improved playable robot selection.
+The complete raw results, including all missed shots, paired disagreement,
+recovery and actual force observations, are in
+`reports/humanoid-sports/g1-cem-independent-holdout.json`. Reproduce without
+training:
+
+```bash
+python -m training.humanoid_sports.g1_independent_validation --workers 2 \
+  --out artifacts/g1-cem-independent-replay.json
+```
+
+This runs 180 total native rollouts. The expanded test is deliberately outside
+the original calibrated perturbation envelope; it is not mixed into the
+calibrated success estimate.
+
+### Verified NVIDIA T4 physics and bounded CEM integration run
+
+The actual Colab runtime used NVIDIA Tesla T4, MuJoCo 4.2.0, Warp 1.20.1,
+PyTorch 2.14.1+cu130 and the pinned public revision
+`66177e3bae61c28568d71d8cb448cb2332d81abf` with scaled practice model SHA-256
+`789ee818e2c988041139e273c2b1a665510e8e6b583aac518fc5d2cad2cf0a79`.
+This evidence applies to that model and scripted layup only, not a later
+sport-specific model, walking or multiplayer control.
+
+**Backend probe:** eight separate seed-5969 paired cases scored and recovered
+8/8 on CPU and real CUDA. The score/recovery/valid/both-hand decisions all
+agreed 8/8. Maximum crossing offset difference was 0.000678467 m and root
+height difference 0.0000001533 m. The actual CUDA kernels and packed contact
+pairs executed; CUDA does not export palm normal forces here.
+
+**Bounded CEM execution:** one iteration × six candidates × three training
+contexts, 30 total training/selection rollouts; elapsed time 168.967 s in this
+specific warmed run after kernel compilation. Exported parameters were
+`[-1.8, 1.8, 0.45]`, exactly identical to initial/scripted parameters: **no
+learned setpoint change**. On its 8-case seed-3419 holdout, native CPU replay
+scored/recovered 5/8 for both baseline and candidate; CUDA scored/recovered
+5/8 baseline and 6/8 candidate, with all 32 holdout trials valid and recovered.
+The candidate CPU/CUDA scores agreed only 7/8 (retain the disagreement at index
+0), maximum crossing offset delta 0.248899 m; baseline agreed 8/8. Because the
+parameters are unchanged, the observed CUDA difference is not a policy gain.
+No speed comparison, learned improvement, whole-body gameplay or hardware
+transfer claim is justified. The playable default stays scripted.
+
+Exact recovered raw research artifacts:
+
+- [T4 backend probe](../reports/humanoid-sports/g1-t4-backend-probe.json) · SHA-256 `c6802661d65969398bc16b4a8a030cd655057414eb576e752a3e8423740c2409`
+- [T4 CEM report](../reports/humanoid-sports/g1-t4-cem-report.json) · SHA-256 `c278fa3146a3c05e7163da956b7c117455636195319c3ab4e7c14075ba8aea8f`
+- [T4 experimental candidate](../reports/humanoid-sports/g1-t4-cem-candidate.json) · SHA-256 `906d16b74eba538eaae748a7a51c0cc3ee8a096a0659efa6712ad6ae6b9e10a1`
+
+Recovered original three-member ZIP SHA-256:
+`c535ae19981204daf942e899b9dc260c69f6b726f14e797ed92c8eb3d2f7bab5`.
+The raw evidence is kept separate from the earlier CPU candidate and wider
+independent CPU validation. The wider independent result is 79/90 for both
+controllers, not a robust improvement. The original scripted model, controller
+and full raw misses remain available.
+
+For timing, the 0.388 s nominal shot value is elapsed time **since last palm
+contact until descending hoop crossing**, not uninterrupted free flight. The
+actual rim was contacted during that interval; see [measured gravity and 1×
+playback evidence](g1-basketball-timing.md) for the distinction.
