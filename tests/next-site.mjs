@@ -67,13 +67,15 @@ try {
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'light')
   await page.locator('header a[href="./learn"]').click()
   await page.waitForURL(origin + '/learn')
-  await page.waitForFunction(
-    () =>
-      Array.from(document.querySelectorAll('img[src*="/diagrams/"]')).length === 3 &&
-      Array.from(document.querySelectorAll('img[src*="/diagrams/"]')).every(
-        (img) => img.naturalWidth > 0,
-      ),
-  )
+  const diagrams = page.locator('img[src*="/diagrams/"]')
+  assert.equal(await diagrams.count(), 3)
+  // Existing diagrams are lazy-loaded. G1 adds height above them; scroll each
+  // into view as a reader would before checking the actual decoded image.
+  for (const diagram of await diagrams.all()) {
+    await diagram.scrollIntoViewIfNeeded()
+    await diagram.evaluate(img => img.decode())
+    assert.ok(await diagram.evaluate(img => img.naturalWidth > 0))
+  }
   await page.locator('#instruction').fill('walk to blue then wave')
   await page.waitForFunction(() =>
     document.querySelector('#tokenizer .clauses').textContent.includes('Step 2'),

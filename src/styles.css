@@ -1343,3 +1343,18 @@ dd,
     font-size: 13px;
   }
 }
+
+/* Preserve full-size controls on narrow phones with six embodiments and the
+   longer Practice benchmark label. Compact the gaps, not the touch targets. */
+@media (max-width: 360px) {
+  #bar {
+    padding-inline: 12px;
+  }
+  .header-tools {
+    gap: 5px;
+    margin-right: 0;
+  }
+  .arena-link {
+    padding-inline: 2px;
+  }
+}
