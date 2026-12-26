@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="570" viewBox="0 0 1080 570" role="img" aria-labelledby="title desc">
+<title id="title">Robot Arena shot and score state machine</title>
+<desc id="desc">Manual or learned power drives a physical MuJoCo paddle. The first downward hoop-plane crossing or floor landing terminates scoring. The simulation coasts after recording a make or a miss.</desc>
+<rect width="1080" height="570" fill="#fdfdfc"/>
+<text x="40" y="42.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">03 /  ROBOT ARENA · BASKETBALL</tspan>
+</text>
+<rect x="40" y="76" width="292" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="55" y="112.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">1. Choose action</tspan>
+</text>
+<text x="55" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Manual power / coach</tspan>
+<tspan x="55" dy="23.94">Learned one-action policy</tspan>
+</text>
+<rect x="394" y="76" width="292" height="116" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="409" y="112.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">2. Reset court</tspan>
+</text>
+<text x="409" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">Free basketball + paddle</tspan>
+<tspan x="409" dy="23.94">Hoop distance sets context</tspan>
+</text>
+<rect x="748" y="76" width="292" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="763" y="112.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">3. Apply motor force</tspan>
+</text>
+<text x="763" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">Bounded actuation</tspan>
+<tspan x="763" dy="23.94">Latch off at arm extension</tspan>
+</text>
+<polyline points="332,134 394,134" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M385.22 138.79 L394 134 L385.22 129.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="686,134 748,134" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M739.22 138.79 L748 134 L739.22 129.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="748" y="257" width="292" height="115" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="763" y="293.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">4. MuJoCo step</tspan>
+</text>
+<text x="763" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">Gravity, collisions</tspan>
+<tspan x="763" dy="23.94">Paddle contact observed</tspan>
+</text>
+<polyline points="894,192 894,257" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M889.21 248.22 L894 257 L898.79 248.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="394" y="257" width="292" height="115" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="409" y="293.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">5. Score gate</tspan>
+</text>
+<text x="409" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">First descending crossing</tspan>
+<tspan x="409" dy="23.94">Full ball fits in clear rim?</tspan>
+</text>
+<polyline points="748,314 686,314" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M694.78 309.21 L686 314 L694.78 318.79" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="257" width="292" height="115" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="55" y="293.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">6. Record result</tspan>
+</text>
+<text x="55" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Make = +2 points</tspan>
+<tspan x="55" dy="23.94">Else miss; one result only</tspan>
+</text>
+<polyline points="394,314 332,314" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340.78 309.21 L332 314 L340.78 318.79" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,257 540,218 710,218 710,237 894,237" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M885.22 241.79 L894 237 L885.22 232.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="568" y="210.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="568" dy="0">Continue</tspan>
+</text>
+<polyline points="184,372 184,414" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M179.21 405.22 L184 414 L188.79 405.22" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="414" width="1000" height="118" rx="12" fill="#f6f8f8" stroke="#c8d0d6" stroke-width="2"/>
+<text x="55" y="450.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">7. Visual follow-through and next shot</tspan>
+</text>
+<text x="55" y="481.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">After scoring stops, watch the actual ball coast for 0.8 s. Reset the shot to practice again.</tspan>
+<tspan x="55" dy="23.94">Implemented: shooting, reset, practice scoring. Pending: passing, dribbling, other sports, multi-agent matches.</tspan>
+</text>
+</svg>

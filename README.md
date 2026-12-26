@@ -24,7 +24,7 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 
 ## Site architecture and deployment
 
-The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/arena`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
 
 Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel runs the same Next.js build and hosts only the generated `dist/` files. In `vercel.json`, `framework: null` selects static hosting (the Other preset); the Next.js server preset instead expects a server routes manifest, which is deliberately not part of the portable export. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
 
@@ -51,6 +51,14 @@ The optional [learned locomotion controller](docs/continuous-browser.md) drives 
 You can now redirect a running instruction at the next movement boundary without resetting the world and add painted-marker keep-clear constraints. See the [phase 2 commands](docs/phase2-control.md), [training and Colab guide](docs/locomotion.md), [development evidence and limits](docs/phase1-2-preview.md), and [60 fps recording instructions](film/README.md#phase-1–2-development-demos).
 
 Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for the original Unitree body’s simulated torque-controlled stand, crouch and return-to-stand. The same controller is available in the [embodiment details lab](https://robots.advay.ca/embodiments). This pose-only body includes all 398,432 official visual triangles, with calibrated material rendering and live contact shading. It is not a trained Go2 VLA/locomotion policy or a CUDA benchmark.
+
+## Robot Arena sports practice
+
+[Open the basketball arena](https://robots.advay.ca/arena) to shoot with manual power or a bundled learned one-action policy, change hoop distance, compare actual makes and misses, and review the shot trajectory. The same free ball, motor-driven paddle, collision geometry and exact scoring rule are used by browser MuJoCo and native sports training. This is a narrow simulation shooting skill, not humanoid basketball or multi-agent competition.
+
+![Arena shot and scoring state machine](public/media/diagrams/arena-shot.svg)
+
+[Editable Excalidraw diagram](public/media/diagrams/arena-shot.excalidraw) · [Arena architecture and supported skills](docs/arena.md)
 
 ## How learned movement works
 
@@ -95,3 +103,18 @@ The raw network got all labels right for 94 of 100 author-written test phrases. 
 The two Arduino builds approximate the original sketches. Their dimensions, masses and motor responses are estimates. Spot and the arms use adapted MuJoCo Menagerie assets. Everything runs in simulation on a flat floor. No code sends commands to physical robots.
 
 [Source notes and licenses](public/licenses/index.txt) · [Data preparation](training/replay/README.md) · [Video production](film/README.md)
+
+### Interactive training and benchmark lab (Phase 4)
+
+Open [Training lab](https://robots.advay.ca/training) in the main site's navigation.
+Choose a locomotion body, command modes, explicit CPU / CUDA backend,
+bounded rollout budget and reward weights. Download the generated notebook or
+the exact validated config, run it on your own Colab or local runtime, then
+import the trainer's evaluation report. Inspect **recorded** PPO rewards,
+checkpoint selection and independent held-out skill trials; no fabricated live
+learning curves or CUDA claims in the browser.
+
+![Training lab: configuration, CUDA or CPU training, checkpoint export, validation and browser inference](public/media/diagrams/training-lab.svg)
+
+[Editable Excalidraw diagram](public/media/diagrams/training-lab.excalidraw) ·
+[Reproduce the experiment and interpret evidence](docs/training-lab.md)

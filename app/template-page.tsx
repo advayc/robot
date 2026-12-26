@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 
-type Page = 'index' | 'about' | 'learn' | 'embodiments'
+type Page = 'index' | 'about' | 'learn' | 'embodiments' | 'arena'
 
 function template(page: Page) {
   // These are first-party, version-controlled DOM templates; never interpolate

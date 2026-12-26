@@ -1322,3 +1322,24 @@ dd,
 #pose-editor .secondary {
   padding-block: 8px;
 }
+
+.training-lab-link {
+  color: var(--ink);
+  font-size: 13px;
+  text-decoration: underline;
+  padding: 4px;
+}
+/* The sports lab is an independent mode, not an embodiment tab. */
+.arena-link {
+  color: var(--slate);
+  white-space: nowrap;
+  font-weight: 620;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 4px;
+}
+@media (max-width: 800px) {
+  .arena-link {
+    font-size: 13px;
+  }
+}

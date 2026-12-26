@@ -17,6 +17,7 @@ const options = {
     about: 'src/site/about.ts',
     learn: 'src/site/learn.ts',
     embodiments: 'src/browser/embodiments.ts',
+    arena: 'src/arena/main.ts',
     'policy-worker': 'src/model/worker.ts',
     'locomotion-worker': 'src/model/locomotion-worker.ts',
   },

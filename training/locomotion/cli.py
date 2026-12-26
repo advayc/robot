@@ -11,7 +11,7 @@ import mujoco
 import numpy as np
 import torch
 
-from .env import ROOT, ROBOTS, Environments, command_modes, load_spec
+from .env import ROOT, ROBOTS, Environments, command_modes, load_spec, REWARD_DEFAULTS, reward_weights
 from .evaluate import evaluate
 from .policy import ActorCritic
 from .ppo import PPOConfig, ppo_update
@@ -59,9 +59,11 @@ def train(args):
     torch.set_num_threads(args.torch_threads)
     torch.manual_seed(args.seed)
     spec = load_spec(args.robot, args.control_steps)
+    reward = reward_weights({key: getattr(args, "reward_" + key, default)
+                             for key, default in REWARD_DEFAULTS.items()})
     settings = dict(robot=args.robot, control_steps=args.control_steps, prior=not args.scratch,
                     modes=args.modes, seed=args.seed, backend=args.backend,
-                    worlds=args.worlds, horizon=args.horizon)
+                    worlds=args.worlds, horizon=args.horizon, reward=reward)
     actor = ActorCritic(spec, not args.scratch).to(device)
     if not args.scratch:
         warm = actor.warmstart(spec)
@@ -74,8 +76,10 @@ def train(args):
     start = 0
     if args.resume:
         data = load_checkpoint(args.resume, spec, device=device)
-        if data["settings"] != settings:
-            raise ValueError("Resume requires same robot, backend, seed, world count, horizon, modes and prior mode.")
+        saved_settings = dict(data["settings"])
+        saved_settings.setdefault("reward", REWARD_DEFAULTS.copy())
+        if saved_settings != settings:
+            raise ValueError("Resume requires same robot, backend, seed, world count, horizon, modes, prior mode and reward weights.")
         actor.load_state_dict(data["model"])
         opt.load_state_dict(data["optimizer"])
         start = data["update"]
@@ -95,7 +99,7 @@ def train(args):
     print(f"initial PPO-free policy: {before['total_passed']}/{before['total_trials']} "
           f"({', '.join(before['supportedSkills']) or 'no qualified skills'})", flush=True)
     env = Environments(spec, args.worlds, device, backend=args.backend, workers=args.workers,
-                       seed=args.seed + start, modes=args.modes)
+                       seed=args.seed + start, modes=args.modes, reward=reward)
     config = PPOConfig(horizon=args.horizon, minibatch=args.minibatch, epochs=args.epochs)
     obs = env.observe()
     try:
@@ -222,6 +226,8 @@ def main():
     t.add_argument("--control-steps", type=int, default=4)
     t.add_argument("--scratch", action="store_true", help="Train without learned reference initialization.")
     t.add_argument("--modes", nargs="+", choices=list(command_modes(load_spec("biped"))), default=["forward", "stand"])
+    for key, default in REWARD_DEFAULTS.items():
+        t.add_argument("--reward-" + key, type=float, default=default)
     t.add_argument("--resume", type=Path)
     t.set_defaults(run=train)
     e = subs.add_parser("export")
