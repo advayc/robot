@@ -59,6 +59,6 @@ Early cuts established camera distance, timing and synchronized contact sounds. 
 
 ## Launch edit
 
-The launch edit reframes four scenes from the workbench recording with animated zooms, a dark grid background and an original instrumental. Watch the [launch edit](../public/media/robot-launch.mp4).
+The launch edit shows three workbench commands in order: the twin arms build a tower, Spot bows twice, and the biped faces red and taps its foot twice. It uses eased zooms over [the dark background](dark.png) and a [plucked-synth score](score.py). Watch the [launch edit](../public/media/robot-launch.mp4).
 
-Run `python film/promo.py` to render the picture using the development requirements and FFmpeg. Run `python film/promo.py --music /path/to/score.wav` to mix the soundtrack. The edit XML, shot clips, score and cue files live in `artifacts/film/promo-v01/`. The title and framing of each shot can be adjusted in the render script.
+After building the app, run `node film/record.mjs --launch`, then `.venv/bin/python film/promo.py` to cut the film, generate the score and render the site poster. The edit XML, shot clips, score and cue files live in `artifacts/film/promo-v04/`.

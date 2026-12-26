@@ -116,7 +116,23 @@ export default async function captureLab(take) {
   }
   try {
     await wait(550)
-    if (take === 'teach') {
+    if (take.startsWith('launch-')) {
+      const robot = take.slice('launch-'.length)
+      const prompts = {
+        arms: 'Make a tower of blocks',
+        spot: 'Bow twice',
+        biped: 'Face red, then tap your foot twice',
+      }
+      if (document.documentElement.dataset.theme !== 'dark') throw Error('Start in dark mode')
+      await change(robot)
+      const speed = query('#speed')
+      speed.value = robot === 'arms' ? '4' : '1'
+      speed.dispatchEvent(new Event('change', { bubbles: true }))
+      mark('Launch in')
+      await type('#prompt', prompts[robot])
+      await run()
+      await wait(450)
+    } else if (take === 'teach') {
       if (document.documentElement.dataset.theme !== 'light') throw Error('Start in light mode')
       await click('#theme')
       await wait(770)

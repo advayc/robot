@@ -1,4 +1,4 @@
-"""Recut the recorded workbench into a four-part launch film."""
+"""Cut three recorded workbench commands into the launch film."""
 
 import argparse
 import json
@@ -6,73 +6,69 @@ import subprocess
 from pathlib import Path
 
 from finish import ET, picture, rate, tag
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageOps
+from score import write_score
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "artifacts/film/promo-v01"
-SOURCE = ROOT / "media/robot-demo.mp4"
-SHOTS = [
-    (7.35, 5, "Teach a new routine", "BIPED"),
-    (16.0, 5, "Walk to a target", "QUADRUPED"),
-    (25.0, 4.5, "Trot, then offer a paw", "SPOT"),
-    (31.3, 9, "Sort all three cubes", "TWIN PANDA ARMS"),
-]
+OUT = ROOT / "artifacts/film/promo-v04"
+MEDIA = ROOT / "public/media"
+WALLPAPER = ROOT / "film/dark.png"
+SOURCE = ROOT / "artifacts/workbench/launch.mp4"
+FRAMING = {"launch-arms": (1800, 34), "launch-spot": (1760, 46), "launch-biped": (1736, 48)}
+
+
+def shot_list():
+    capture = json.loads(SOURCE.with_suffix(".json").read_text())
+    assert capture["fps"] == 30
+    assert [event["take"] for event in capture["events"]] == list(FRAMING)
+    shots = []
+    for event in capture["events"]:
+        start = event["first"] + round(30 * next(
+            cue["time"] for cue in event["log"] if cue["action"] == "Launch in"
+        ))
+        shots.append((start / 30, (event["last"] + 1 - start) / 30, *FRAMING[event["take"]]))
+    return shots
 
 
 def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, args)], check=True)
 
 
-def plate(title, label, index):
-    img = Image.new("RGB", (1920, 1080))
-    draw = ImageDraw.Draw(img)
-    for y in range(1080):
-        t = y / 1080
-        draw.line((0, y, 1920, y), fill=(15 + int(9 * t), 21 + int(15 * t), 31 + int(24 * t)))
-    for x in range(0, 1920, 64):
-        draw.line((x, 0, x, 1080), fill=(29, 40, 55))
-    for y in range(0, 1080, 64):
-        draw.line((0, y, 1920, y), fill=(29, 40, 55))
-    fonts = Path("/System/Library/Fonts/Supplemental")
-    bold = fonts / "Arial Bold.ttf"
-    small = ImageFont.truetype(str(bold), 23)
-    draw.text((88, 42), "ROBOT", font=small, fill="#ff9273")
-    draw.text((88, 77), title, font=ImageFont.truetype(str(bold), 59), fill="#f1f5fa")
-    draw.text((1832, 61), label, anchor="ra", font=small, fill="#b9c9dc")
-    draw.text((88, 1012), "VISION  /  LANGUAGE  /  ACTION", font=small, fill="#b9c9dc")
-    draw.rounded_rectangle((1649, 1016, 1832, 1024), 4, fill="#46566c")
-    draw.rounded_rectangle((1649, 1016, 1649 + round(183 * (index + 1) / 4), 1024), 4, fill="#ff9273")
-    path = OUT / f"plate-{index + 1}.png"
-    img.save(path)
-    return path
-
-
-def render():
+def render(wallpaper, shots):
+    with Image.open(wallpaper) as img:
+        bg = ImageOps.fit(img.convert("RGB"), (1920, 1080), Image.Resampling.LANCZOS)
+    bg.save(OUT / "wallpaper.png")
+    mask = Image.new("L", (3840, 2160))
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 3839, 2159), 48, fill=255)
+    mask.resize((1920, 1080), Image.Resampling.LANCZOS).save(OUT / "window-mask.png")
     names = []
-    for i, (start, length, title, label) in enumerate(SHOTS):
-        bg = plate(title, label, i)
+    for i, (start, length, close_width, pan) in enumerate(shots):
+        assert (1920 - close_width) / 2 > pan
         name = f"shot-{i + 1}.mp4"
-        # Smooth push-in on the entire interface. Leave the command and status visible.
-        zoom = f"1+0.095*(1-cos(PI*n/{round(length * 30) - 1}))/2"
+        # Push toward the stage, then hold so the movement and command stay readable.
+        ease = f"(1-cos(PI*clip((t-0.15)/{length * 0.64},0,1)))/2"
         ffmpeg(
             "-loop",
             1,
             "-framerate",
             30,
             "-i",
-            bg,
+            OUT / "wallpaper.png",
             "-ss",
             start,
             "-i",
             SOURCE,
+            "-i",
+            OUT / "window-mask.png",
             "-filter_complex_threads",
             2,
             "-filter_complex",
-            f"[1:v]scale=w='trunc(1392*({zoom})/2)*2':h=-2:eval=frame[ui];"
-            "[0:v][ui]overlay=x=(W-w)/2:y=580-h/2:eval=frame,format=yuv420p",
+            "[1:v][2:v]alphamerge[window];"
+            f"[window]scale=w='trunc((1456+{close_width - 1456}*({ease}))/2)*2':h=-2:eval=frame[ui];"
+            f"[0:v][ui]overlay=x='(W-w)/2+{pan}*({ease})':y=(H-h)/2:eval=frame,format=yuv420p",
             "-an",
-            "-t",
-            length,
+            "-frames:v",
+            round(length * 30),
             "-c:v",
             "libx264",
             "-threads",
@@ -87,10 +83,11 @@ def render():
         print(name, flush=True)
     (OUT / "shots.ffconcat").write_text("".join(f"file '{name}'\n" for name in names))
     ffmpeg("-f", "concat", "-safe", 0, "-i", OUT / "shots.ffconcat", "-c", "copy", OUT / "picture.mp4")
+    ffmpeg("-ss", 0.7, "-i", OUT / "picture.mp4", "-frames:v", 1, "-q:v", 2, MEDIA / "launch-poster.jpg")
 
 
-def mix(music, url):
-    duration = sum(s[1] for s in SHOTS)
+def mix(music, url, shots):
+    duration = sum(s[1] for s in shots)
     ffmpeg(
         "-i",
         music,
@@ -117,11 +114,11 @@ def mix(music, url):
         "+faststart",
         "-metadata",
         f"comment=Try the simulator at {url}",
-        ROOT / "public/media/robot-launch.mp4",
+        MEDIA / "robot-launch.mp4",
     )
     xml = ET.Element("xmeml", version="5")
     seq = tag(xml, "sequence", id="robot-promo")
-    tag(seq, "name", "Robot launch v01")
+    tag(seq, "name", "Robot launch v04")
     tag(seq, "duration", round(duration * 30))
     rate(seq)
     media = tag(seq, "media")
@@ -130,7 +127,7 @@ def mix(music, url):
     vid = tag(video, "track")
     aud = tag(tag(media, "audio"), "track")
     cursor = 0
-    for i, (_, length, _, _) in enumerate(SHOTS):
+    for i, (_, length, _, _) in enumerate(shots):
         frames = round(length * 30)
         add_clip(vid, OUT / f"shot-{i + 1}.mp4", cursor, frames, "video")
         cursor += frames
@@ -141,7 +138,7 @@ def mix(music, url):
         + ET.tostring(xml, encoding="unicode")
     )
     (OUT / "cues.json").write_text(
-        json.dumps({"source": str(SOURCE), "shots": SHOTS, "music": str(music)}, indent=2)
+        json.dumps({"source": str(SOURCE), "shots": shots, "music": str(music)}, indent=2)
     )
 
 
@@ -175,11 +172,14 @@ def add_clip(track, path, start, frames, kind):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wallpaper", type=Path, default=WALLPAPER)
     parser.add_argument("--music", type=Path)
-    parser.add_argument("--url", default="")
+    parser.add_argument("--url", default="https://robots.advay.ca/")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    if args.music:
-        mix(args.music, args.url)
-    else:
-        render()
+    shots = shot_list()
+    render(args.wallpaper, shots)
+    music = args.music or OUT / "instrumental.wav"
+    if not args.music:
+        write_score(music, [shot[1] for shot in shots])
+    mix(music, args.url, shots)

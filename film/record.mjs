@@ -13,9 +13,10 @@ import captureLab from './demo.mjs'
 
 const proof = process.argv.includes('--proof')
 const board = process.argv.includes('--board')
+const launch = process.argv.includes('--launch')
 const fps = board ? 6 : 30
 const dir = 'artifacts/workbench'
-const name = proof ? 'proof' : board ? 'board' : 'robot-demo'
+const name = launch ? 'launch' : proof ? 'proof' : board ? 'board' : 'robot-demo'
 const channel =
   process.env.CHROME_CHANNEL ?? (existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined)
 if (!existsSync('dist/index.html')) throw Error('Build with npm run build before recording.')
@@ -66,7 +67,7 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 720 },
     deviceScaleFactor: board ? 1 : 1.5,
-    colorScheme: 'light',
+    colorScheme: launch ? 'dark' : 'light',
   })
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('response', (r) => {
@@ -92,7 +93,12 @@ try {
   await page.clock.runFor(200)
   await page.addScriptTag({ content: 'window.captureLab = ' + captureLab.toString() })
   const start = Date.now()
-  for (const take of proof ? ['proof'] : ['teach', 'walk', 'arms']) {
+  const takes = launch
+    ? ['launch-arms', 'launch-spot', 'launch-biped']
+    : proof
+      ? ['proof']
+      : ['teach', 'walk', 'arms']
+  for (const take of takes) {
     const first = frame
     console.log('Recording', take)
     await page.evaluate((take) => {
@@ -155,7 +161,7 @@ try {
   await writeFile(dir + '/' + name + '.json', JSON.stringify({ fps, frame, events }, null, 2) + '\n')
   ffmpeg.stdin.end()
   assert.equal((await encoder)[0], 0)
-  if (!proof && !board) await rename(output, 'media/robot-demo.mp4')
+  if (!launch && !proof && !board) await rename(output, 'media/robot-demo.mp4')
   console.log('Recorded', frame, 'frames at', fps, 'fps')
 } finally {
   if (!ffmpeg.stdin.writableEnded) ffmpeg.stdin.end()
