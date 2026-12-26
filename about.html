@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <script>
+      try {
+        const saved = localStorage.getItem('robot.theme')
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch {}
+    </script>
+    <title>Robot: plain-language robot control</title>
+    <meta
+      name="description"
+      content="Type an instruction and a small vision-language-action model moves a simulated biped, quadruped, Spot or two robot arms in your browser. Teach it new moves and fine-tune it locally."
+    />
+    <meta name="author" content="Advay Chandorkar" />
+    <link rel="canonical" href="https://robots.advay.ca/about" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robot" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Robot: plain-language robot control" />
+    <meta
+      property="og:description"
+      content="Type an instruction and a small vision-language-action model moves a simulated biped, quadruped, Spot or two robot arms in your browser. Teach it new moves and fine-tune it locally."
+    />
+    <meta property="og:url" content="https://robots.advay.ca/about" />
+    <meta property="og:image" content="https://robots.advay.ca/brand/share.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Robot: an ASCII drawing of the Arduino biped beside the headline Robot control in plain language"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Robot: plain-language robot control" />
+    <meta
+      name="twitter:description"
+      content="Type an instruction and a small vision-language-action model moves a simulated biped, quadruped, Spot or two robot arms in your browser. Teach it new moves and fine-tune it locally."
+    />
+    <meta name="twitter:image" content="https://robots.advay.ca/brand/share.png" />
+    <link rel="icon" href="./brand/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="./brand/icon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="module" src="/src/site/about.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="./about" aria-label="Robot home"
+        ><svg viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M3 4h10v1h-10zM2 5h12v1h-12zM2 6h2v1h-2zM6 6h4v1h-4zM12 6h2v1h-2zM2 7h2v1h-2zM6 7h4v1h-4zM12 7h2v1h-2zM2 8h12v1h-12zM2 9h2v1h-2zM5 9h6v1h-6zM12 9h2v1h-2zM2 10h3v1h-3zM11 10h3v1h-3zM3 11h10v1h-10z"
+            fill="currentColor"
+            shape-rendering="crispEdges"
+          /></svg
+        >robot</a
+      >
+      <nav aria-label="Main">
+        <a href="./about#robots" class="hide-small">Robots</a>
+        <a href="./learn">How it works</a>
+        <a href="https://github.com/advayc/robot" class="hide-small">GitHub</a>
+        <a href="./">Simulator</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main">
+      <div class="wrap hero">
+        <div>
+          <h1>Robot control in plain language<span>.</span></h1>
+          <p class="lead">
+            Type an instruction and a small vision–language–action model moves a simulated biped,
+            quadruped, Spot or two robot arms. It runs in your browser, and you can teach it new moves.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="./">Open the simulator</a>
+            <a class="button" href="./learn">See how it works</a>
+          </div>
+        </div>
+        <figure class="figure">
+          <div
+            class="engraving"
+            role="img"
+            aria-label="ASCII drawing of the Arduino biped with its smiling face plate"
+          >
+            <pre
+              aria-hidden="true"
+            ><!-- engraving --><span style="--i:0">              -::--:::--::---:-----<b>xxx</b></span>
+<span style="--i:1">             -<b>xxxxxxxxxxxxxxxxxxxxxxxx</b>=</span>
+<span style="--i:2">             <b>xxxxxxxxxxxxxxxxxxx*xxxxxx</b></span>
+<span style="--i:3">            -<b>xxxxxxxx</b>==<b>xx*xxx</b>= =<b>xx*xxxxx</b></span>
+<span style="--i:4">            <b>xxxxxxxx</b>    <b>x*xxx</b>   =<b>x*xxxxx</b></span>
+<span style="--i:5">            <b>#x*xxxxx</b>-  <b>*xxxxx</b>- :<b>*xxxxxx</b>=</span>
+<span style="--i:6">             <b>x*xxxxxx**xxxxxxxxxxxxxxxx</b></span>
+<span style="--i:7">             X<b>x*xxxxxxxxxxxxxxxxxxxxxx</b>=</span>
+<span style="--i:8">              <b>Xx*xxxxxxxxxxxxxxx*xxxx</b>=</span>
+<span style="--i:9">               <b>x*xxxxxx*xxxxxxx*xxxxx</b></span>
+<span style="--i:10">               x<b>x*xxxx</b>=<b>xxxxxxx**xxxx</b>=</span>
+<span style="--i:11">                x<b>x*xxxxx</b>-::<b>***xxxxx</b>=</span>
+<span style="--i:12">                 <b>x*x*xx*xxxxx*xx*xx</b></span>
+<span style="--i:13">                 x<b>x**x</b>-<b>*******xxxx</b>=</span>
+<span style="--i:14">                  #<b>xx</b>=<b>xx</b>==-:-==========</span>
+<span style="--i:15">    X================x%###xx#%================</span>
+<span style="--i:16">   =%x+===========-==--=====================+*x#-</span>
+<span style="--i:17">   <b>xx</b>=#xxxxx+===++*xxxxxx********++++++x++++x==X<b>xx**</b>:</span>
+<span style="--i:18">  =<b>xxx*x</b>=Xx=xx*+=**+++**+++++*+++x*+++*+++++x==#<b>xxxxxx*</b>-=====<b>xxxx</b></span>
+<span style="--i:19">  ==<b>xxxxx**</b>=#xx=-=x*++++++++**+++*******++++**xx<b>xxxxxxx*xxxxxxx</b>=+</span>
+<span style="--i:20">  ==<b>xxxxxxx**xxxx*</b>=*++++*+=+++*xxxxx***xx+++x:-#<b>xxxxxxxxxxxxxxx</b></span>
+<span style="--i:21">  =<b>xxxxxx</b>=<b>xxxxxxx</b>=x*++++#=####+====xXX#=-#++*xx#=<b>xxxxxxxxxxxxxxx*</b></span>
+<span style="--i:22">   =+<b>xxx</b>=+=<b>xxxxx*</b>X**+++##=x######*###%####++++*#    ==+       ==+</span>
+<span style="--i:23">    %xx=<b>xxxxxxxx*x</b>=x+++##X###%##x=%#####X#+++x*#</span>
+<span style="--i:24">    #xxxxx+==xx+<b>xx</b>=x+++#XX###%-**:%-=%X#XX++++*%</span>
+<span style="--i:25">    #*xxxxxxxx+****++++##X#%%%x%%+%#%#=#XX++++*%</span>
+<span style="--i:26">    Xxxxxxx*xx+++++++++##X%=-%##x=%###+#XX++++*%</span>
+<span style="--i:27">    %*xxxxxxxx+++++++++#XX###%X#+:%##%##XX+++x*%</span>
+<span style="--i:28">    %xxxxxxxxx+++++++++##X#######+%######X++++*#</span>
+<span style="--i:29">    #xxxxxx*xx+**++++++##X%##%##X=%####==#++++*#</span>
+<span style="--i:30">    #xxxxxxxxx+++++++++X#-+###XXXXX####x=*++++*x</span>
+<span style="--i:31">    #xxxxxxxxx++++++++++*x#xxxxxxxxx**+++++++**%</span>
+<span style="--i:32">    %xxxxxx*xx++++++++++++++++++++++++++++++++*%</span>
+<span style="--i:33">    %xxxxxxxxx++*+++++++++++++++++++++++++++++*#</span>
+<span style="--i:34">    #xxxxxx*xx++++++++++++++++++++++++++++++*xx#</span>
+<span style="--i:35">    #xxxxxxxxx++++++++++++++++++++++++**+++*=:=X</span>
+<span style="--i:36">    #=xxxxxxxx+x=x*++++*++++x**++**+++*++++*x+x%</span>
+<span style="--i:37">    %=xxxxxx*x*=:=x+++x+++++=+++++++++*++++*=:=%</span>
+<span style="--i:38">     ##xxxx=xx+xxx*+++**+++*+*+**=*++*=*+++*x+##</span>
+<span style="--i:39">       ###x=xx*+:=x++*==+++*=*++*+***x*+++x####</span>
+<span style="--i:40">         x=+xx+x+x***xXXXXxx#X#xx#x+=+=*x##</span>
+<span style="--i:41">         %%*========+x     #% %X#X####*X#%X</span>
+<span style="--i:42">         %%%##########    =## %X#x##X#==#%*</span>
+<span style="--i:43">         #%#%#XX#==###    =%  %X########X%=</span>
+<span style="--i:44">         #%#%#XX#+x##%    +%  %X#x##XXx#X%%</span>
+<span style="--i:45">         X%#%#XX#x####%   x% =%X#####X##X%%</span>
+<span style="--i:46">         %%#%#XX###X#+%   x% =%X#x##XXx#X%%</span>
+<span style="--i:47">         %%#%#XX#x###=##  X% =%X#####X##X%x</span>
+<span style="--i:48">         %%#%#XX#####+##  +%#X#X#X###Xx#X%=</span>
+<span style="--i:49">         #%%%#XX#x#X#=%    x####%xX#X####%=</span>
+<span style="--i:50">        %%####XX#######     Xx##%%#Xxx==xX#</span>
+<span style="--i:51">        %#X%%#XX#++##%      %%+x#+#####x##%x</span>
+<span style="--i:52">        %#X%##Xxx==xx##   Xx=%x=%=###X#==#%=</span>
+<span style="--i:53">        ##x#=x####*=### %x===#xx%%%#XX#*x##x</span>
+<span style="--i:54">   ##=+*##xx#x##X#==### #%%x=====+%#XX#:-##==+x</span>
+<span style="--i:55"> %+=====+x*x%%#X##x=###    %%%*====X#######====++x</span>
+<span style="--i:56"> %%#=========*%XX#-=X##=     #%%#===+============+##</span>
+<span style="--i:57">   %%#+=======x######Xx=*x      %%%x==++*xxX#######</span>
+<span style="--i:58">     #%%*=================xX       %%###%%%%#</span>
+<span style="--i:59">        %%x======++*xx####%#</span>
+<span style="--i:60">          %%#######%%%%%</span><!-- /engraving --></pre>
+          </div>
+          <figcaption>The Arduino biped, traced from a frame of the simulator.</figcaption>
+        </figure>
+      </div>
+
+      <section class="wrap section" id="robots" aria-labelledby="robots-title">
+        <div class="intro">
+          <h2 id="robots-title">Four bodies share one policy</h2>
+          <p>
+            The same network chooses the task for every robot. Each body then uses its own controller, and
+            MuJoCo simulates the joints, contacts and gravity.
+          </p>
+        </div>
+        <ul class="robots">
+          <li>
+            <h3>Biped</h3>
+            <p>An Arduino walker with seven servos, rebuilt from its original sketches.</p>
+            <code>Walk to the red marker, then wave both hands.</code>
+          </li>
+          <li>
+            <h3>Quadruped</h3>
+            <p>The four-servo build from the README, with the six-servo version one click away.</p>
+            <code>Turn right 45 degrees, walk forward 20 cm, then bow.</code>
+          </li>
+          <li>
+            <h3>Spot</h3>
+            <p>The Boston Dynamics model from MuJoCo Menagerie with a diagonal trot.</p>
+            <code>Trot forward 1 m, then give me your left paw.</code>
+          </li>
+          <li>
+            <h3>Twin arms</h3>
+            <p>Two Franka Panda arms that grip cubes by friction and can work at the same time.</p>
+            <code>Place blue on yellow, then stack red on blue.</code>
+          </li>
+        </ul>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="./media/launch-poster.jpg"
+          aria-label="Launch film showing all four robots in the simulator"
+        >
+          <source src="./media/robot-launch.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <section class="wrap section" aria-labelledby="teach-title">
+        <div class="intro">
+          <h2 id="teach-title">Teach it something new</h2>
+          <div>
+            <p>
+              Save a phrase for a routine you already like, or pose the joints yourself and let the
+              browser fit a smooth movement. When you want the network itself to change, export your
+              examples and fine-tune it in Python or Colab.
+            </p>
+            <p style="margin-top: 1rem">
+              <a class="text-link" href="./learn#train">Read the training guide</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section faq-wrap" aria-labelledby="faq-title">
+        <div class="intro">
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq">
+            <details>
+              <summary>Does anything leave my browser?</summary>
+              <p>
+                No. The language encoder, the policy and the physics engine are downloaded once and run on
+                your device. Taught phrases are stored in this browser until you clear site data.
+              </p>
+            </details>
+            <details>
+              <summary>Can it drive my physical robots?</summary>
+              <p>
+                Not in this version. Everything runs in simulation on a flat floor. The two Arduino models
+                use estimated dimensions, masses and servo responses, and no code sends commands to
+                hardware.
+              </p>
+            </details>
+            <details>
+              <summary>What can it understand?</summary>
+              <p>
+                Movement, turns, gestures, colored targets, comparisons such as nearer or farther, and
+                pick, place, stack and sort for the arms. It knows six colors and the skills listed in the
+                simulator guide. Requests outside that set get an explanation instead of motion.
+              </p>
+            </details>
+            <details>
+              <summary>How accurate is it?</summary>
+              <p>
+                On 100 test phrases written for evaluation, the network chose the right labels for 94. The
+                full simulator passed 300 seeded trials using its rendered camera.
+                <a href="https://github.com/advayc/robot/blob/main/docs/validation.md"
+                  >See the validation notes</a
+                >
+                for tolerances and failures.
+              </p>
+            </details>
+            <details>
+              <summary>Which browsers work?</summary>
+              <p>
+                A current browser with WebGL 2 and WebAssembly SIMD. Testing so far has used Chrome. The
+                first visit downloads about 45 MB of model and physics files, which the browser then
+                caches.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap sitemap">
+        <div>
+          <a class="wordmark" href="./about" aria-label="Robot home"
+            ><svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3 4h10v1h-10zM2 5h12v1h-12zM2 6h2v1h-2zM6 6h4v1h-4zM12 6h2v1h-2zM2 7h2v1h-2zM6 7h4v1h-4zM12 7h2v1h-2zM2 8h12v1h-12zM2 9h2v1h-2zM5 9h6v1h-6zM12 9h2v1h-2zM2 10h3v1h-3zM11 10h3v1h-3zM3 11h10v1h-10z"
+                fill="currentColor"
+                shape-rendering="crispEdges"
+              /></svg
+            >robot</a
+          >
+          <p>Built by <a href="https://www.advay.ca/">Advay Chandorkar</a>.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <a href="./">Simulator</a>
+          <a href="./learn">How it works</a>
+          <a href="./learn#train">Training</a>
+        </nav>
+        <nav aria-label="Project">
+          <h2>Project</h2>
+          <a href="https://github.com/advayc/robot">Source code</a>
+          <a href="https://github.com/advayc/robot/blob/main/docs/validation.md">Validation</a>
+          <a href="https://github.com/advayc/robot/blob/main/notebooks/Fine_tune.ipynb">Notebook</a>
+        </nav>
+        <nav aria-label="Original builds">
+          <h2>Original builds</h2>
+          <a href="https://github.com/advayc/humanoid-robot">Biped sketches</a>
+          <a href="https://github.com/advayc/Quadruped">Quadruped sketches</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

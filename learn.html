@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <script>
+      try {
+        const saved = localStorage.getItem('robot.theme')
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch {}
+    </script>
+    <title>How Robot works</title>
+    <meta
+      name="description"
+      content="How Robot turns an instruction and a camera image into joint commands, with interactive diagrams that run the shipped model and the movement fitter."
+    />
+    <meta name="author" content="Advay Chandorkar" />
+    <link rel="canonical" href="https://robots.advay.ca/learn" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robot" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="How Robot works" />
+    <meta
+      property="og:description"
+      content="How Robot turns an instruction and a camera image into joint commands, with interactive diagrams that run the shipped model and the movement fitter."
+    />
+    <meta property="og:url" content="https://robots.advay.ca/learn" />
+    <meta property="og:image" content="https://robots.advay.ca/brand/share.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Robot: an ASCII drawing of the Arduino biped beside the headline Robot control in plain language"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How Robot works" />
+    <meta
+      name="twitter:description"
+      content="How Robot turns an instruction and a camera image into joint commands, with interactive diagrams that run the shipped model and the movement fitter."
+    />
+    <meta name="twitter:image" content="https://robots.advay.ca/brand/share.png" />
+    <link rel="icon" href="./brand/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="./brand/icon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="module" src="/src/site/learn.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="./about" aria-label="Robot home"
+        ><svg viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M3 4h10v1h-10zM2 5h12v1h-12zM2 6h2v1h-2zM6 6h4v1h-4zM12 6h2v1h-2zM2 7h2v1h-2zM6 7h4v1h-4zM12 7h2v1h-2zM2 8h12v1h-12zM2 9h2v1h-2zM5 9h6v1h-6zM12 9h2v1h-2zM2 10h3v1h-3zM11 10h3v1h-3zM3 11h10v1h-10z"
+            fill="currentColor"
+            shape-rendering="crispEdges"
+          /></svg
+        >robot</a
+      >
+      <nav aria-label="Main">
+        <a href="./about#robots" class="hide-small">Robots</a>
+        <a href="./learn" aria-current="page">How it works</a>
+        <a href="https://github.com/advayc/robot" class="hide-small">GitHub</a>
+        <a href="./">Simulator</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap">
+      <article class="article">
+        <h1>How Robot works</h1>
+        <p class="lead">
+          Robot is a small vision–language–action model, or VLA. It reads your instruction, looks at the
+          scene through an overhead camera, and picks the next movement. A controller turns that choice
+          into joint targets, and a physics engine moves the robot. The diagrams below run the same code
+          the simulator uses.
+        </p>
+
+        <section class="prose" aria-labelledby="idea">
+          <h2 id="idea">The idea</h2>
+          <p>
+            Large VLAs such as OpenVLA learn to map camera images and text straight to robot actions from
+            hundreds of thousands of demonstrations<a class="cite" href="#ref-1">[1]</a>. Robot keeps the
+            same three parts at a much smaller size. A pretrained sentence encoder handles the language<a
+              class="cite"
+              href="#ref-2"
+              >[2]</a
+            >, a compact network trained for this project handles vision and decisions, and hand-written
+            controllers handle balance and contact. Splitting a high-level choice from low-level motion
+            follows NaVILA, which uses the same two levels for legged robots<a class="cite" href="#ref-3"
+              >[3]</a
+            >.
+          </p>
+          <p>
+            The trade-off is scope. Robot knows six colors, a fixed list of skills and four robot bodies.
+            Inside that set it runs on a laptop or phone without a server.
+          </p>
+        </section>
+
+        <section class="prose" aria-labelledby="words">
+          <h2 id="words">Reading the instruction</h2>
+          <p>
+            First the text is split into steps at words like <em>then</em>, and amounts such as
+            <code>20 cm</code> are pulled out. Each step is broken into WordPiece tokens from the
+            encoder’s vocabulary. The encoder, all-MiniLM-L6-v2<a class="cite" href="#ref-2">[2]</a>,
+            turns every token into a 384-number vector. It stays frozen during training, so phrases it has
+            never seen still land near similar phrases it has.
+          </p>
+          <div class="lab" id="tokenizer">
+            <div class="lab-controls">
+              <label for="instruction" class="visually-hidden">Instruction</label>
+              <input
+                id="instruction"
+                type="text"
+                value="Walk to the farthest marker, then wave both hands"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <ol class="clauses" aria-live="polite"></ol>
+            <p class="lab-note">
+              Edit the instruction. Dashed tokens continue the word before them. The numbers are
+              vocabulary IDs.
+            </p>
+          </div>
+        </section>
+
+        <section class="prose" aria-labelledby="seeing">
+          <h2 id="seeing">Seeing the scene</h2>
+          <p>
+            The policy never receives marker coordinates. It gets a 96 × 96 pixel image from a camera
+            above the floor. A small convolutional layer labels each pixel with a color, and the center of
+            each color becomes a target estimate. The network then binds the words in the instruction to
+            those targets and chooses one of 11 steering actions, such as walking, turning or a curved
+            step.
+          </p>
+          <p>
+            Drag the markers in the camera image below, or turn the robot. With the model loaded, every
+            change runs the shipped network in your browser, the same way the simulator does before each
+            step.
+          </p>
+          <div class="lab" id="vision">
+            <div class="lab-controls">
+              <label for="command" class="visually-hidden">Command for the camera demo</label>
+              <input
+                id="command"
+                type="text"
+                value="walk to blue"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button class="button primary" id="load" type="button">Load the model (24 MB)</button>
+            </div>
+            <div class="vision">
+              <div>
+                <canvas
+                  width="96"
+                  height="96"
+                  aria-label="Overhead camera image. Drag a colored marker to move it."
+                ></canvas>
+                <label for="heading" style="display: block; margin-top: 0.8rem">Robot heading</label>
+                <input id="heading" type="range" min="-180" max="180" value="0" step="5" />
+              </div>
+              <div>
+                <dl class="readout" aria-live="polite">
+                  <dt>Task</dt>
+                  <dd id="out-task">Load the model to see it</dd>
+                  <dt>Target</dt>
+                  <dd id="out-target">None</dd>
+                  <dt>Detected</dt>
+                  <dd id="out-seen">None</dd>
+                  <dt>Confidence</dt>
+                  <dd id="out-conf">None</dd>
+                </dl>
+                <div class="motors" aria-label="Steering actions"></div>
+                <p class="lab-error" id="vision-error" hidden></p>
+              </div>
+            </div>
+            <p class="lab-note">
+              The image is the flat test camera used by the automated checks. The simulator renders the
+              same view from its 3D scene. The robot sits at the center and the triangle shows where it
+              faces.
+            </p>
+          </div>
+        </section>
+
+        <section class="prose" aria-labelledby="moving">
+          <h2 id="moving">Turning a choice into motion</h2>
+          <p>
+            A steering action is a whole step, not a single motor command. Predicting short chunks of
+            motion instead of one tiny command at a time makes movement steadier, an idea studied in ACT<a
+              class="cite"
+              href="#ref-4"
+              >[4]</a
+            >. For the Arduino robots, each step replays a gait whose spline knots were tuned in
+            simulation with CMA-ES<a class="cite" href="#ref-5">[5]</a>. Spot uses a diagonal trot, and
+            the arms use inverse kinematics with a learned grip profile.
+          </p>
+          <p>
+            The controller writes joint targets and MuJoCo<a class="cite" href="#ref-6">[6]</a> integrates
+            the forces, contacts and friction. No part is moved into place by hand. After each step the
+            camera takes a new image and the policy decides again, so moving a marker mid-walk changes the
+            route. Before acting, the controller also checks that the target is visible and the skill fits
+            the robot, similar to how SayCan grounds plans in what a robot can do<a
+              class="cite"
+              href="#ref-7"
+              >[7]</a
+            >.
+          </p>
+        </section>
+
+        <section class="prose" id="train" aria-labelledby="training">
+          <h2 id="training">Teaching a new movement</h2>
+          <p>
+            In the simulator’s Teach panel you can set joint angles, save a few poses and give the
+            movement a name. The browser fits a smooth curve through the poses with 48 radial basis
+            functions and ridge regression, a standard way to represent movement primitives<a
+              class="cite"
+              href="#ref-8"
+              >[8]</a
+            >. The curve always ends back at the neutral pose so the robot finishes balanced.
+          </p>
+          <p>Try it with the biped’s right hand. This uses the same fitting function as the simulator.</p>
+          <div class="lab curve" id="poses">
+            <div class="sliders"></div>
+            <svg viewBox="0 0 640 240" role="img" aria-label="Fitted right-hand angle over time"></svg>
+            <div class="lab-controls" style="margin-top: 0.8rem">
+              <button class="button" id="play" type="button">Play the movement</button>
+            </div>
+            <p class="lab-note">
+              Squares are your poses. The line is the fitted trajectory the robot would follow.
+            </p>
+          </div>
+          <p>Three ways to teach, from lightest to heaviest:</p>
+          <ul>
+            <li>
+              <strong>Teach a phrase.</strong> Pair a new phrase with a routine such as “walk forward 10
+              cm, then wave both hands”. The browser fits a small classifier on top of the encoder’s
+              sentence features.
+            </li>
+            <li>
+              <strong>Build a movement.</strong> Pose the joints as above and save the result under a
+              name.
+            </li>
+            <li>
+              <strong>Fine-tune the network.</strong> Export your examples or a recorded run, then train
+              locally or in the Colab notebook. The result is a new <code>policy.onnx</code> you import
+              from the Teach panel.
+            </li>
+          </ul>
+          <pre class="commands"><code>python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python training/train.py --examples robot-examples.jsonl --out artifacts/mine</code></pre>
+          <p>
+            The full steps are in the
+            <a class="text-link" href="https://github.com/advayc/robot/blob/main/docs/training.md"
+              >training guide</a
+            >. The base model was trained on commands from the HuRIC corpus<a class="cite" href="#ref-9"
+              >[9]</a
+            >, simulated Panda pick-and-place episodes and generated scenes.
+          </p>
+        </section>
+
+        <section class="prose" aria-labelledby="limits">
+          <h2 id="limits">Limits</h2>
+          <p>
+            Robot works with a known camera, a clean floor and six colors. It cannot recognize everyday
+            objects or hold an open conversation, and a high confidence score can still be wrong. The
+            Arduino models are estimates built from the original sketches. The
+            <a class="text-link" href="https://github.com/advayc/robot/blob/main/docs/validation.md"
+              >validation notes</a
+            >
+            list the tests and the failures found along the way.
+          </p>
+        </section>
+
+        <section class="prose" aria-labelledby="refs">
+          <h2 id="refs">References</h2>
+          <ol class="refs">
+            <li id="ref-1">
+              M. J. Kim et al. “OpenVLA: An Open-Source Vision-Language-Action Model.” 2024.
+              <a href="https://arxiv.org/abs/2406.09246">arXiv:2406.09246</a>
+            </li>
+            <li id="ref-2">
+              N. Reimers and I. Gurevych. “Sentence-BERT: Sentence Embeddings using Siamese
+              BERT-Networks.” EMNLP 2019. <a href="https://arxiv.org/abs/1908.10084">arXiv:1908.10084</a>.
+              Model:
+              <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a>
+            </li>
+            <li id="ref-3">
+              A.-C. Cheng et al. “NaVILA: Legged Robot Vision-Language-Action Model for Navigation.” 2024.
+              <a href="https://arxiv.org/abs/2412.04453">arXiv:2412.04453</a>
+            </li>
+            <li id="ref-4">
+              T. Z. Zhao et al. “Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware.” RSS
+              2023. <a href="https://arxiv.org/abs/2304.13705">arXiv:2304.13705</a>
+            </li>
+            <li id="ref-5">
+              N. Hansen. “The CMA Evolution Strategy: A Tutorial.” 2016.
+              <a href="https://arxiv.org/abs/1604.00772">arXiv:1604.00772</a>
+            </li>
+            <li id="ref-6">
+              E. Todorov, T. Erez and Y. Tassa. “MuJoCo: A physics engine for model-based control.” IROS
+              2012. <a href="https://doi.org/10.1109/IROS.2012.6386109">doi:10.1109/IROS.2012.6386109</a>
+            </li>
+            <li id="ref-7">
+              M. Ahn et al. “Do As I Can, Not As I Say: Grounding Language in Robotic Affordances.” 2022.
+              <a href="https://arxiv.org/abs/2204.01691">arXiv:2204.01691</a>
+            </li>
+            <li id="ref-8">
+              A. Paraschos, C. Daniel, J. Peters and G. Neumann. “Probabilistic Movement Primitives.”
+              NeurIPS 2013.
+              <a href="https://papers.nips.cc/paper/5177-probabilistic-movement-primitives"
+                >Proceedings</a
+              >
+            </li>
+            <li id="ref-9">
+              E. Bastianelli et al. “HuRIC: a Human Robot Interaction Corpus.” LREC 2014.
+              <a href="https://github.com/crux82/huric">Dataset</a>
+            </li>
+          </ol>
+        </section>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap sitemap">
+        <div>
+          <a class="wordmark" href="./about" aria-label="Robot home"
+            ><svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3 4h10v1h-10zM2 5h12v1h-12zM2 6h2v1h-2zM6 6h4v1h-4zM12 6h2v1h-2zM2 7h2v1h-2zM6 7h4v1h-4zM12 7h2v1h-2zM2 8h12v1h-12zM2 9h2v1h-2zM5 9h6v1h-6zM12 9h2v1h-2zM2 10h3v1h-3zM11 10h3v1h-3zM3 11h10v1h-10z"
+                fill="currentColor"
+                shape-rendering="crispEdges"
+              /></svg
+            >robot</a
+          >
+          <p>Built by <a href="https://www.advay.ca/">Advay Chandorkar</a>.</p>
+        </div>
+        <nav aria-label="Site">
+          <h2>Site</h2>
+          <a href="./">Simulator</a>
+          <a href="./learn">How it works</a>
+          <a href="./learn#train">Training</a>
+        </nav>
+        <nav aria-label="Project">
+          <h2>Project</h2>
+          <a href="https://github.com/advayc/robot">Source code</a>
+          <a href="https://github.com/advayc/robot/blob/main/docs/validation.md">Validation</a>
+          <a href="https://github.com/advayc/robot/blob/main/notebooks/Fine_tune.ipynb">Notebook</a>
+        </nav>
+        <nav aria-label="Original builds">
+          <h2>Original builds</h2>
+          <a href="https://github.com/advayc/humanoid-robot">Biped sketches</a>
+          <a href="https://github.com/advayc/Quadruped">Quadruped sketches</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

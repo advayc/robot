@@ -2,7 +2,7 @@
 
 Give a robot an instruction, change the scene and watch what its joints do. Robot runs a shared vision–language–action policy in a browser. Three.js draws the workbench, ONNX Runtime Web runs inference in a worker, and MuJoCo simulates the motors, contacts and gravity. The models, tokenization data, fonts and geometry ship with the project.
 
-[Play online](https://robot-murex-psi.vercel.app/) · [Watch the launch demo](public/media/robot-launch.mp4) · [Watch the full workbench demo](media/robot-demo.mp4) · [Watch the four-robot film](media/robot-v04.mp4) · [Teach a new task](docs/training.md) · [How it works](docs/research.md) · [Results](docs/validation.md)
+[Play online](https://robots.advay.ca/) · [Overview](https://robots.advay.ca/about) · [Interactive explainer](https://robots.advay.ca/learn) · [Watch the launch demo](public/media/robot-launch.mp4) · [Watch the full workbench demo](media/robot-demo.mp4) · [Watch the four-robot film](media/robot-v04.mp4) · [Teach a new task](docs/training.md) · [How it works](docs/research.md) · [Results](docs/validation.md)
 
 [![Twin arms sorting colored cubes in the simulator](media/preview.jpg)](media/robot-demo.mp4)
 

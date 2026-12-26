@@ -24,6 +24,13 @@ class Simulator(SimpleHTTPRequestHandler):
         ".txt": "text/plain; charset=utf-8",
     }
 
+    def translate_path(self, path):
+        # Match the hosted site's clean URLs, so /learn serves learn.html.
+        resolved = super().translate_path(path)
+        if not os.path.exists(resolved) and os.path.isfile(resolved + ".html"):
+            return resolved + ".html"
+        return resolved
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")
         self.send_header("X-Content-Type-Options", "nosniff")
