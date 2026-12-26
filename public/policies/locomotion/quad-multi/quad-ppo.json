@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "robot-locomotion-policy",
+  "robot": "quad",
+  "modelSha256": "7ef7731d23c360209900a59dcf4640d660ab2e82d95b42595bb9c9187d5d1404",
+  "nq": 13,
+  "nv": 12,
+  "nu": 6,
+  "jointNames": [
+    "right_fore",
+    "right_hind",
+    "left_fore",
+    "left_hind",
+    "neck",
+    "tail"
+  ],
+  "qposIndices": [
+    8,
+    11,
+    9,
+    12,
+    7,
+    10
+  ],
+  "dofIndices": [
+    7,
+    10,
+    8,
+    11,
+    6,
+    9
+  ],
+  "neutralHeight": 0.09796323621939448,
+  "neutralControls": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "actionScales": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.62,
+    0.62
+  ],
+  "controlMin": [
+    -0.85,
+    -0.85,
+    -0.85,
+    -0.85,
+    -0.62,
+    -0.62
+  ],
+  "controlMax": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.62,
+    0.62
+  ],
+  "controlIntervalSteps": 4,
+  "timestep": 0.0025,
+  "period": 0.55,
+  "speedScale": 0.13233090909090908,
+  "observationSize": 27,
+  "inputName": "observation",
+  "outputName": "controls",
+  "commandLimits": [
+    0.13233090909090908,
+    0.038854545454545454,
+    0.9175854545454545
+  ],
+  "recommendedCommand": [
+    0.13233090909090908,
+    0.0,
+    0.0
+  ],
+  "modelFile": "quad-ppo.onnx",
+  "onnxSha256": "40c5347d9677c2c375fcb402230320acb7a0c89dea7c23599e3fed85b5efa152",
+  "supportedSkills": [
+    "forward",
+    "stand",
+    "back",
+    "slideLeft",
+    "slideRight",
+    "left",
+    "right"
+  ],
+  "validation": {
+    "qualified": true,
+    "episodes": 56,
+    "summary": "56/56 trials on a held-out CPU MuJoCo simulation using exported ONNX; qualified skills: forward, stand, back, slideLeft, slideRight, left, right"
+  }
+}

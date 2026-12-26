@@ -10,6 +10,7 @@ import { Recording } from './recording'
 import { Playback } from './playback'
 import { Inspector } from './inspection'
 import { Lessons } from './lessons'
+import { ControllerPanel } from './locomotion-panel'
 import { demos, descriptions, examples, labels, startCommands } from './catalog'
 import {
   all,
@@ -34,6 +35,8 @@ const panels = all<HTMLButtonElement>('[data-panel]')
 const cameras = all<HTMLButtonElement>('[data-view]')
 type Panel = 'commands' | 'guide' | 'inspect' | 'teach'
 type State = 'loading' | 'ready' | 'running' | 'paused' | 'done' | 'error' | 'stopped'
+class Redirected extends Error {}
+
 const statusText = {
   loading: 'Loading',
   ready: 'Ready',
@@ -67,6 +70,9 @@ class Lab {
   private playback!: Playback
   private generation = 0
   private running = false
+  private controllerTrial = false
+  private activeInstruction = ''
+  private queuedInstruction?: string
   private recording?: Recording
   private isLoading = true
   private panel: Panel = 'commands'
@@ -80,6 +86,11 @@ class Lab {
   private decisionCount = 0
   private moved = false
   private tourStep = 0
+  private controller = new ControllerPanel(
+    () => this.world,
+    () => this.available,
+    (run) => void this.runControllerTrial(run),
+  )
   private get available() {
     return !this.isLoading && !this.running && this.loaded
   }
@@ -98,20 +109,20 @@ class Lab {
     statusEl.dataset.state = status
     statusEl.textContent = statusText[status]
     const active = this.running || this.touring
-    button('run').disabled = !this.available || !prompt.value.trim()
-    button('run').hidden = active
+    this.instructionControls()
     button('stop').hidden = !active
     button('pause').disabled = !this.running
     button('save-run').disabled = !this.recording?.completed || !this.available
     button('tour').disabled = !this.available
     button('tour').hidden = this.touring
-    button('clear').disabled = this.running
-    prompt.readOnly = active
+    button('clear').disabled = this.touring || this.controllerTrial
+    prompt.readOnly = this.touring || this.controllerTrial
     for (const id of ['reset', 'shuffle', 'variant']) button(id).disabled = this.isLoading
     robots.forEach((el) => (el.disabled = this.isLoading))
     all<HTMLButtonElement>('.example').forEach((el) => (el.disabled = !this.available))
     button('more').disabled = !this.available
     this.lessons.availableForTraining(this.available)
+    this.controller.refresh()
     setIcon('pause', status === 'paused' ? 'play' : 'pause', status === 'paused' ? 'Resume' : 'Pause')
   }
 
@@ -187,11 +198,38 @@ class Lab {
     })
     byId('suggestions').replaceChildren(...suggestions)
   }
+  private instructionControls() {
+    const redirect = this.running && !this.touring && !this.controllerTrial
+    const el = button('run')
+    const label = redirect ? 'Redirect' : 'Run'
+    if (el.textContent?.trim() !== label) el.replaceChildren(icon('play'), document.createTextNode(label))
+    el.hidden = this.touring
+    el.title = redirect ? 'Replace the remaining instruction at a movement boundary' : ''
+    const text = prompt.value.trim()
+    el.disabled = redirect
+      ? !text || text === (this.queuedInstruction ?? this.activeInstruction)
+      : !this.available || !text
+  }
+  private submitInstruction() {
+    if (this.controllerTrial) return
+    if (this.running && !this.touring) {
+      const text = prompt.value.trim()
+      if (!text || text === (this.queuedInstruction ?? this.activeInstruction)) return
+      this.queuedInstruction = text
+      this.instructionControls()
+      message(
+        'answer',
+        this.playback.paused
+          ? 'New instruction queued. Resume to redirect at the next movement boundary.'
+          : 'New instruction queued. I will redirect at the next movement boundary.',
+      )
+    } else void this.run()
+  }
   private input(value: string) {
     prompt.value = value
     prompt.style.height = 'auto'
     if (prompt.scrollHeight > 0) prompt.style.height = Math.min(130, prompt.scrollHeight) + 'px'
-    button('run').disabled = !this.available || !value.trim()
+    this.instructionControls()
   }
   private edit(value: string) {
     this.input(value)
@@ -235,8 +273,11 @@ class Lab {
   private cancel() {
     const interrupted = this.running || this.touring
     this.generation++
+    this.queuedInstruction = undefined
+    this.activeInstruction = ''
     this.playback?.cancel()
     this.running = false
+    this.controllerTrial = false
     this.touring = false
     byId('film-status').hidden = true
     if (interrupted) {
@@ -262,14 +303,17 @@ class Lab {
     this.phase = total > 1 ? 'Step ' + (index + 1) + ' / ' + total : ''
     this.progress(this.motion, this.phase)
   }
-  private async run() {
+  private async run(): Promise<boolean> {
     const w = this.world
     if (!w || !this.available) return false
+    const instruction = prompt.value.trim()
+    this.activeInstruction = instruction
     const token = ++this.generation
     const check = () => {
       if (token !== this.generation) throw new DOMException('Interrupted', 'AbortError')
+      if (this.queuedInstruction) throw new Redirected()
     }
-    const recording = new Recording(w, prompt.value)
+    const recording = new Recording(w, instruction)
     this.recording = recording
     this.playback.onStep = (phase) => recording.sample(phase)
     this.running = true
@@ -284,7 +328,7 @@ class Lab {
     message('answer', '')
     const start = w.time
     try {
-      const actions = await this.driver.run(prompt.value, {
+      const actions = await this.driver.run(instruction, {
         camera: () => this.inspector.capture(),
         answer: (text) => message('answer', text),
         detail: (crop) => this.stage.sense(crop),
@@ -292,6 +336,14 @@ class Lab {
         motor: (d, move) => recording.motor(d, move),
         check,
         onDecision: this.onDecision,
+        learnedMotion: (d, clause, io) =>
+          this.controller.execute(w, d, clause, {
+            ...io,
+            play: (frames) => {
+              io.check?.()
+              return this.playback.playControl(frames)
+            },
+          }),
         play: (frames) => {
           check()
           return this.playback.play(frames)
@@ -311,10 +363,73 @@ class Lab {
     } catch (e) {
       if (token !== this.generation) return false
       this.running = false
+      if (e instanceof Redirected && this.queuedInstruction) {
+        const next = this.queuedInstruction
+        this.queuedInstruction = undefined
+        this.input(next)
+        // No reset: preserve the actual pose, carried object and Director context.
+        return this.run()
+      }
+      this.queuedInstruction = undefined
       this.state('error')
       byId('progress').hidden = true
       message('problem', errorText(e), true)
       return false
+    } finally {
+      if (token === this.generation) {
+        this.inspector.capture()
+        this.inspector.update(performance.now(), true)
+      }
+    }
+  }
+
+  private async runControllerTrial(
+    run: (world: World, io: Pick<import('./sim/director').Output, 'play' | 'check'>) => Promise<void>,
+  ) {
+    const w = this.world
+    if (!w || !this.available) return
+    const token = ++this.generation
+    const check = () => {
+      if (token !== this.generation) throw new DOMException('Interrupted', 'AbortError')
+    }
+    this.show('commands')
+    this.recording = undefined
+    this.playback.onStep = undefined
+    this.running = true
+    this.controllerTrial = true
+    this.queuedInstruction = undefined
+    this.motion = 'Controller trial'
+    this.phase = ''
+    this.decisionCount = 0
+    message('problem', '')
+    message('answer', '')
+    this.state('running')
+    this.progress('Controller trial', '1 second')
+    const start = w.time
+    try {
+      await run(w, {
+        check,
+        play: (frames) => {
+          check()
+          return this.playback.playControl(frames)
+        },
+      })
+      check()
+      this.running = false
+      this.controllerTrial = false
+      this.state('done')
+      this.progress('Controller trial complete', (w.time - start).toFixed(2) + ' s')
+      message(
+        'answer',
+        'The imported model completed the bounded simulation trial. This does not establish a locomotion benchmark.',
+      )
+    } catch (e) {
+      if (token !== this.generation) return
+      this.running = false
+      this.controllerTrial = false
+      this.state('error')
+      byId('progress').hidden = true
+      message('problem', errorText(e), true)
     } finally {
       if (token === this.generation) {
         this.inspector.capture()
@@ -473,12 +588,12 @@ class Lab {
     prompt.oninput = () => this.edit(prompt.value)
     byId('command-form').onsubmit = (e) => {
       e.preventDefault()
-      void this.run()
+      this.submitInstruction()
     }
     prompt.onkeydown = (e) => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
         e.preventDefault()
-        if (prompt.value.trim()) void this.run()
+        if (prompt.value.trim()) this.submitInstruction()
       }
     }
     window.addEventListener('keydown', (e) => {

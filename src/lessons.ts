@@ -187,6 +187,11 @@ export class Lessons {
         })
         if (d.confidence < 0.5 || !allowed(w.kind).includes(d.skill))
           throw new Error('Try rewording “' + clause.text + '” before training.')
+        if (
+          clause.avoid &&
+          (d.skill !== 'go' || (!branch && !d.objects.some((p) => p.color === clause.avoid)))
+        )
+          throw new Error('Name a visible keep-clear marker and a different destination in that routine.')
         if (!branch && d.references.some((name, i) => name && !d.targets[i]))
           throw new Error('That routine refers to a target outside this scene.')
       }

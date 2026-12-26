@@ -10,7 +10,12 @@ const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: fals
 const url = server.resolvedUrls.local[0]
 const channel =
   process.env.CHROME_CHANNEL ?? (existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined)
-const browser = await chromium.launch({ channel, headless: true, args: ['--enable-unsafe-swiftshader'] })
+const browser = await chromium.launch({
+  channel,
+  executablePath: process.env.CHROME_EXECUTABLE || undefined,
+  headless: true,
+  args: ['--enable-unsafe-swiftshader'],
+})
 const errors = []
 try {
   const context = await browser.newContext({

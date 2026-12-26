@@ -1,0 +1,299 @@
+{
+  "shots": [
+    {
+      "id": "learned-policy-ui",
+      "robot": "quad",
+      "setup": [
+        {
+          "op": "click",
+          "selector": "#variant"
+        },
+        {
+          "op": "waitState",
+          "state": "ready"
+        },
+        {
+          "op": "waitText",
+          "selector": "#variant",
+          "text": "6 servos"
+        },
+        {
+          "op": "click",
+          "selector": "[data-panel=teach]"
+        }
+      ],
+      "steps": [
+        {
+          "op": "click",
+          "selector": "#locomotion-bundled"
+        },
+        {
+          "op": "waitText",
+          "selector": "#locomotion-model",
+          "text": "qualified: forward, stand"
+        },
+        {
+          "op": "wait",
+          "ms": 700
+        },
+        {
+          "op": "click",
+          "selector": "#locomotion-enable"
+        },
+        {
+          "op": "wait",
+          "ms": 600
+        },
+        {
+          "op": "click",
+          "selector": "#teach .back"
+        },
+        {
+          "op": "type",
+          "selector": "#prompt",
+          "text": "Walk forward 20 cm, then stand"
+        },
+        {
+          "op": "wait",
+          "ms": 350
+        },
+        {
+          "op": "click",
+          "selector": "#run"
+        },
+        {
+          "op": "waitText",
+          "selector": "#activity",
+          "text": "Imported controller"
+        },
+        {
+          "op": "waitState",
+          "state": "done"
+        },
+        {
+          "op": "wait",
+          "ms": 650
+        }
+      ],
+      "expectedPosition": {
+        "x": 0.196,
+        "y": 0.007,
+        "tolerance": 0.06
+      },
+      "requiredActivity": "Imported controller",
+      "expectedActivity": "2 actions completed",
+      "maxSeconds": 45,
+      "pan": 20
+    },
+    {
+      "id": "learned-turn-ui",
+      "robot": "quad",
+      "setup": [
+        {
+          "op": "click",
+          "selector": "#variant"
+        },
+        {
+          "op": "waitState",
+          "state": "ready"
+        },
+        {
+          "op": "waitText",
+          "selector": "#variant",
+          "text": "6 servos"
+        },
+        {
+          "op": "click",
+          "selector": "[data-panel=teach]"
+        },
+        {
+          "op": "upload",
+          "selector": "#locomotion-files",
+          "paths": [
+            "public/policies/locomotion/quad-multi/quad-ppo.json",
+            "public/policies/locomotion/quad-multi/quad-ppo.onnx"
+          ]
+        },
+        {
+          "op": "waitText",
+          "selector": "#locomotion-model",
+          "text": "qualified: forward, stand, back"
+        }
+      ],
+      "steps": [
+        {
+          "op": "wait",
+          "ms": 550
+        },
+        {
+          "op": "click",
+          "selector": "#locomotion-enable"
+        },
+        {
+          "op": "wait",
+          "ms": 600
+        },
+        {
+          "op": "click",
+          "selector": "#teach .back"
+        },
+        {
+          "op": "type",
+          "selector": "#prompt",
+          "text": "Turn left 45 degrees, then stand"
+        },
+        {
+          "op": "wait",
+          "ms": 350
+        },
+        {
+          "op": "click",
+          "selector": "#run"
+        },
+        {
+          "op": "waitText",
+          "selector": "#activity",
+          "text": "Imported controller"
+        },
+        {
+          "op": "waitState",
+          "state": "done"
+        },
+        {
+          "op": "wait",
+          "ms": 650
+        }
+      ],
+      "expectedPosition": {
+        "x": -0.001,
+        "y": 0.008,
+        "tolerance": 0.07
+      },
+      "expectedHeading": {
+        "degrees": 44.8,
+        "tolerance": 9
+      },
+      "requiredActivity": "Imported controller",
+      "expectedActivity": "2 actions completed",
+      "maxSeconds": 40,
+      "pan": -20
+    },
+    {
+      "id": "learned-quadruped",
+      "capture": "stage",
+      "pan": 15,
+      "expectedState": "done"
+    },
+    {
+      "id": "language-redirect",
+      "robot": "biped",
+      "setup": [
+        {
+          "op": "select",
+          "selector": "#speed",
+          "value": "1"
+        }
+      ],
+      "steps": [
+        {
+          "op": "type",
+          "selector": "#prompt",
+          "text": "Walk to green then wave"
+        },
+        {
+          "op": "wait",
+          "ms": 400
+        },
+        {
+          "op": "click",
+          "selector": "#run"
+        },
+        {
+          "op": "waitSeconds",
+          "min": 0.35
+        },
+        {
+          "op": "wait",
+          "ms": 350
+        },
+        {
+          "op": "type",
+          "selector": "#prompt",
+          "text": "Walk to blue then wave"
+        },
+        {
+          "op": "assertText",
+          "selector": "#run",
+          "text": "Redirect"
+        },
+        {
+          "op": "wait",
+          "ms": 700
+        },
+        {
+          "op": "click",
+          "selector": "#run"
+        },
+        {
+          "op": "wait",
+          "ms": 500
+        },
+        {
+          "op": "select",
+          "selector": "#speed",
+          "value": "2"
+        },
+        {
+          "op": "waitState",
+          "state": "done"
+        },
+        {
+          "op": "wait",
+          "ms": 650
+        }
+      ],
+      "expectedPosition": {
+        "x": -0.19826,
+        "y": -0.092,
+        "tolerance": 0.035
+      },
+      "expectedActivity": "2 actions completed",
+      "maxSeconds": 32,
+      "pan": -25
+    },
+    {
+      "id": "language-detour",
+      "robot": "biped",
+      "setup": [
+        {
+          "op": "click",
+          "selector": "#map"
+        },
+        {
+          "op": "dragMarker",
+          "from": [0.278, 0.183],
+          "to": [0.78, 0]
+        },
+        {
+          "op": "dragMarker",
+          "from": [-0.431, -0.2],
+          "to": [0.39, 0]
+        },
+        {
+          "op": "select",
+          "selector": "#speed",
+          "value": "4"
+        }
+      ],
+      "prompt": "Walk to red avoiding blue then wave",
+      "expectedPosition": {
+        "x": 0.3588,
+        "y": 0,
+        "tolerance": 0.035
+      },
+      "expectedActivity": "2 actions completed",
+      "maxSeconds": 35,
+      "pan": 25
+    }
+  ]
+}

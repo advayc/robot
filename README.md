@@ -36,6 +36,12 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 - For the arms, reset the scene and try *Sort all three cubes*. Each hand grips a real simulated block. **Follow** brings the camera close to the working gripper.
 - Drag to orbit, right-drag to pan and scroll to zoom. **1**, **2** and **3** change views. **Space** pauses or resumes, **Esc** stops, and **R** resets. **Inspect joints** shows the actual and commanded joint values, the last decision and the raw camera image.
 
+## Phase 1–2 development preview
+
+The optional [learned locomotion controller](docs/continuous-browser.md) drives actual MuJoCo joint targets from live state using a matching exported PPO model. Reset a walker, choose **Teach → Load bundled policy**, inspect its qualification, then explicitly enable the supported skills. Try `Walk forward 20 cm, then stand` on the six-servo quadruped. Existing movement remains the default.
+
+You can now redirect a running instruction at the next movement boundary without resetting the world and add painted-marker keep-clear constraints. See the [phase 2 commands](docs/phase2-control.md), [training and Colab guide](docs/locomotion.md), [development evidence and limits](docs/phase1-2-preview.md), and [60 fps recording instructions](film/README.md#phase-1–2-development-demos).
+
 ## Make it yours
 
 **Try an already fine-tuned model.** Open **Teach → Import file**, select [examples/tuned.onnx](examples/tuned.onnx) from the checkout or local ZIP and return to **Instructions**. Try *Take the oath* with the biped or *Conduct the orchestra* with the arms. **Restore original** switches back. [See the training run and test commands](reports/adaptation.json).

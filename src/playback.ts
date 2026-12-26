@@ -9,6 +9,7 @@ export class Playback {
   private pending?: Pending
   private remainder = 0
   private last = 0
+  private betweenFrames = false
   paused = false
   speed = 1
   label = ''
@@ -16,10 +17,23 @@ export class Playback {
   constructor(private world: World) {}
 
   play(frames: Frames) {
+    return this.queue(frames, false)
+  }
+  /** Reuse the remaining physics budget when a short asynchronous controller
+   * inference finishes between display frames. The renderer still synchronizes
+   * every time physics advances; no physics tick is skipped. */
+  playControl(frames: Frames) {
+    return this.queue(frames, true)
+  }
+  private queue(frames: Frames, control: boolean) {
     if (this.pending) throw new Error('Another movement is running.')
     this.last = performance.now()
     return new Promise<void>((resolve, reject) => {
       this.pending = { frames, resolve, reject }
+      if (control && !this.paused) {
+        const advanced = this.consume()
+        this.betweenFrames ||= advanced
+      }
     })
   }
   cancel() {
@@ -30,12 +44,18 @@ export class Playback {
     this.remainder = 0
   }
   tick(now: number) {
-    const p = this.pending
-    if (!p) return false
+    const between = this.betweenFrames
+    this.betweenFrames = false
+    if (!this.pending) return between
     const elapsed = Math.min(0.12, Math.max(0, (now - this.last) / 1000))
     this.last = now
-    if (this.paused) return false
+    if (this.paused) return between
     this.remainder += elapsed * this.speed
+    return this.consume() || between
+  }
+  private consume() {
+    const p = this.pending
+    if (!p) return false
     let advanced = false
     try {
       const dt = this.world.dt
