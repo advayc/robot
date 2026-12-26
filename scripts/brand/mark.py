@@ -22,7 +22,7 @@ for y, row in enumerate(rows):
             x += 1
 d = "".join(path)
 Path("scripts/brand/mark-path.txt").write_text(d)
-for name, bg, fg in [("mark.svg", "#0f2418", "#7ee2a1")]:
+for name, bg, fg in [("mark.svg", "#d83612", "#ffffff")]:
     Path("public/brand/" + name).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Robot">'
         f'<rect width="16" height="16" rx="2.5" fill="{bg}"/>'

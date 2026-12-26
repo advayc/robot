@@ -21,8 +21,8 @@ function stored() {
 function apply(dark: boolean) {
   root.dataset.theme = dark ? 'dark' : 'light'
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark
-    ? '#0d1310'
-    : '#f6f8f7'
+    ? '#12171d'
+    : '#fdfdfc'
   if (toggle) {
     toggle.innerHTML = dark ? sun : moon
     const label = dark ? 'Switch to light mode' : 'Switch to dark mode'

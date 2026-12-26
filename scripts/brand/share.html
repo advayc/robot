@@ -4,41 +4,28 @@
     <meta charset="utf-8" /><base href="/" /><link rel="icon" href="data:," /><title>Share card</title>
     <script type="module">
       import '/src/site/site.css'
-      const data = await (await fetch('/brand/engraving.json')).json()
-      const mark = await (await fetch('/scripts/brand/mark-path.txt')).text()
-      const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      document.querySelector('pre').innerHTML = data.rows.map((row, i) => {
-        const acc = data.accent[i]
-        let out = ''
-        for (let j = 0; j < row.length; j++) {
-          const ch = esc(row[j])
-          out += acc[j] === '1' && row[j] !== ' ' ? '<b>' + ch + '</b>' : ch
-        }
-        return '<span>' + out + '</span>'
-      }).join('')
-      document.querySelectorAll('svg path').forEach((p) => p.setAttribute('d', mark))
       await document.fonts.ready
+      await Promise.all([...document.images].map((i) => i.decode()))
       window.ready = true
     </script>
     <style>
       body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--page); }
-      .card { position: relative; width: 1200px; height: 630px; padding: 0 70px; box-sizing: border-box; }
-      .top { display: flex; align-items: center; height: 124px; border-bottom: 1px solid var(--line); }
-      .top .wordmark { font-size: 34px; }
-      .top .wordmark svg { width: 38px; height: 38px; }
-      h1 { position: absolute; left: 66px; top: 196px; font-size: 80px; font-weight: 620; line-height: 0.98; letter-spacing: -0.055em; }
-      h1 span { color: var(--green); }
-      p { position: absolute; left: 70px; top: 410px; width: 600px; font-size: 27px; line-height: 1.42; color: var(--muted); letter-spacing: -0.02em; }
-      .card .figure { position: absolute; right: 80px; top: 140px; width: 330px; height: 476px; padding: 0 36px; display: grid; align-content: center; }
-      .engraving pre { font-size: calc(100cqw / 41); }
+      .card { position: relative; width: 1200px; height: 630px; }
+      .stage { position: absolute; right: 0; top: 0; width: 470px; height: 630px; background: linear-gradient(180deg, #f3f5f7, #dde3e9); }
+      .stage img { position: absolute; left: 50%; bottom: 46px; height: 520px; transform: translateX(-50%); }
+      .card .wordmark { position: absolute; left: 72px; top: 64px; font-size: 42px; }
+      .rule { position: absolute; left: 72px; top: 132px; width: 82px; height: 6px; background: var(--accent); }
+      h1 { position: absolute; left: 68px; top: 200px; width: 620px; font-size: 76px; font-weight: 760; line-height: 1.02; letter-spacing: -0.045em; }
+      p { position: absolute; left: 72px; top: 420px; width: 590px; font-size: 27px; line-height: 1.42; color: var(--muted); letter-spacing: -0.015em; }
     </style>
   </head>
   <body>
     <div class="card">
-      <div class="top"><span class="wordmark"><svg viewBox="0 0 16 16"><path fill="currentColor" shape-rendering="crispEdges" /></svg>robot</span></div>
-      <h1>Robot control<br />in plain language<span>.</span></h1>
+      <span class="wordmark">robot</span>
+      <div class="rule"></div>
+      <h1>Robot control in plain language</h1>
       <p>Type an instruction. A vision–language–action model moves simulated robots in your browser.</p>
-      <div class="figure"><div class="engraving"><pre></pre></div></div>
+      <div class="stage"><img src="/media/site/biped.webp" alt="" /></div>
     </div>
   </body>
 </html>
