@@ -24,7 +24,7 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 
 ## Site architecture and deployment
 
-The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/arena`, `/arena/badminton`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/humanoid-defense`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
 
 Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel runs the same Next.js build and hosts only the generated `dist/` files. In `vercel.json`, `framework: null` selects static hosting (the Other preset); the Next.js server preset instead expects a server routes manifest, which is deliberately not part of the portable export. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
 
@@ -56,9 +56,31 @@ Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for t
 
 [Editable Excalidraw scene](public/media/diagrams/g1-pose.excalidraw) · [Pose validation details](docs/g1.md)
 
+## Humanoid sports practice
+
+[Open the humanoid Arena](https://robots.advay.ca/arena) for a genuine single-player Unitree G1 close-range basketball shot: the actual free-base, 29-servo articulated robot cradles a free ball in its two physical hands, executes bounded servo motion, releases the ball through contact and recovers its ready stance. The hoop is scaled to 1.05 m for this controlled practice setup, not regulation height. Browser and native MuJoCo use the exact model and calibrated scripted controller; gym finishes and jerseys are visual only. Native independent perturbations gave 11/12 score+recovery, 12/12 stable recovery; a negative no-swing test failed to score. This is scripted physical practice, not a learned humanoid policy or a team match.
+
+![Humanoid sports contact and scoring](public/media/diagrams/humanoid-arena-shot.svg)
+
+[Editable Excalidraw diagram](public/media/diagrams/humanoid-arena-shot.excalidraw) · [Exact G1 basketball physical contract and evidence](docs/g1-basketball.md)
+
+Separate CPU CEM trajectory-parameter research (136 actual training/selection rollouts) improved a small paired seed-3419 holdout from scripted 9/12 to experimental 11/12 score+recovery (both 12/12 recovered, mean reward 3.698 → 4.494). The small pilot remains separate; the public default is scripted. [Experimental report](reports/humanoid-sports/g1-cem-report.json) · [Bounded Colab G1 notebook](notebooks/G1_basketball_learning.ipynb), explicit CUDA path with real hardware execution pending.
+
+### Paired articulated humanoid volleyball defense
+
+Actual two-G1 practice court at `/humanoid-defense`. Both official free-base
+robots perform an actuator-driven guard and recovery; one passively
+released soft practice ball makes real measured hand contact. No full
+match, scoring, learned locomotion or physical robot dispatch is claimed.
+
+![Paired articulated G1 defense architecture](public/media/diagrams/humanoid-defense.svg)
+
+[Editable Excalidraw](public/media/diagrams/humanoid-defense.excalidraw) ·
+[Exact model, tests and limits](docs/humanoid-defense.md).
+
 ## Stationary sports-physics practice benchmarks (not humanoid games)
 
-[Open the basketball shot benchmark](https://robots.advay.ca/arena) to shoot with manual power or a bundled learned one-action policy, change hoop distance, compare actual makes and misses, and review the shot trajectory. The same free ball, motor-driven paddle, collision geometry and exact scoring rule are used by browser MuJoCo and native sports training. This is a narrow simulation shooting skill, not humanoid basketball or multi-agent competition. These drills are groundwork for a separate humanoid sports experience: G1 currently has verified pose control only, and human-shaped articulated arm/ball interaction and team gameplay require separate physical training and evaluation.
+[Open the basketball shot benchmark](https://robots.advay.ca/arena/basketball) to shoot with manual power or a bundled learned one-action policy, change hoop distance, compare actual makes and misses, and review the shot trajectory. The same free ball, motor-driven paddle, collision geometry and exact scoring rule are used by browser MuJoCo and native sports training. This is a narrow simulation shooting skill, not humanoid basketball or multi-agent competition. These stationary drills are separate calibration and policy benchmarks, not the new articulated G1 Arena. General humanoid walking, sports understanding and team gameplay require additional physical training and verification.
 
 ![Arena shot and scoring state machine](public/media/diagrams/arena-shot.svg)
 

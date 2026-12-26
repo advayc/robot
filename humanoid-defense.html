@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fdfdfc" />
+    <title>Robot · Humanoid volleyball defense</title>
+    <meta
+      name="description"
+      content="Two articulated Unitree G1 humanoids perform a physical paired defensive volleyball drill with contact and stable recovery."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="./about" aria-label="Robot home">robot</a>
+      <nav aria-label="Pages">
+        <a href="./">Simulator</a><a href="./arena">Arena</a
+        ><a href="./training" class="hide-small">Training</a
+        ><a href="./humanoid-defense" aria-current="page">Contact drill</a>
+      </nav>
+      <button class="theme" aria-label="Switch color theme" type="button"></button>
+    </header>
+    <main id="main" class="wrap humanoid-main">
+      <div class="humanoid-intro">
+        <p class="eyebrow">Robot Arena · Humanoid volleyball defense</p>
+        <h1>Stay ready at the net.</h1>
+        <p class="lead">
+          Two full articulated Unitree G1 humanoids share a real MuJoCo practice court. Move into guard,
+          release a soft ball, observe physical hand contact and recover upright. No scored return,
+          active interception or rally is claimed.
+        </p>
+      </div>
+      <div class="humanoid-layout">
+        <section class="humanoid-scene" aria-label="Two humanoid volleyball practice players">
+          <div class="humanoid-scene-head">
+            <div>
+              <p class="eyebrow">Paired practice drill</p>
+              <h2>Volleyball defense</h2>
+              <p>Two free-base G1s · 58 actuators · 60 rendered physical links</p>
+            </div>
+            <span class="humanoid-chip">MuJoCo 4.2 · Live contact</span>
+          </div>
+          <div class="humanoid-viewport">
+            <canvas
+              id="humanoid-canvas"
+              tabindex="0"
+              aria-label="Two humanoid G1 defense players on either side of a practice net; drag to orbit or scroll to zoom."
+            ></canvas>
+            <p id="humanoid-status" role="status" data-state="loading">Loading official robots…</p>
+            <div class="humanoid-cameras">
+              <button data-camera="court" aria-pressed="true">Court</button
+              ><button data-camera="side" aria-pressed="false">Side</button
+              ><button data-camera="detail" aria-pressed="false">Detail</button>
+            </div>
+          </div>
+          <dl class="humanoid-telemetry">
+            <div>
+              <dt><span class="team-dot blue"></span> Blue · feet</dt>
+              <dd id="humanoid-blue">—</dd>
+            </div>
+            <div>
+              <dt><span class="team-dot coral"></span> Coral · feet</dt>
+              <dd id="humanoid-coral">—</dd>
+            </div>
+            <div>
+              <dt>Ball contact</dt>
+              <dd id="humanoid-contact">Not released</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd id="humanoid-time">—</dd>
+            </div>
+          </dl>
+        </section>
+        <aside class="humanoid-controls">
+          <p class="eyebrow">Practice sequence</p>
+          <h2>Control the drill</h2>
+          <ol class="humanoid-stages">
+            <li>
+              <button id="humanoid-guard" class="button primary" disabled>1 · Ready stance</button>
+              <p>Both hips and knees bend; arms move forward using original position servos.</p>
+            </li>
+            <li>
+              <button id="humanoid-release" class="button" disabled>2 · Release practice ball</button>
+              <p>A fixed passive hold is removed. MuJoCo gravity and contact drive the ball.</p>
+            </li>
+            <li>
+              <button id="humanoid-recover" class="button" disabled>3 · Recover upright</button>
+              <p>Both players return smoothly from the guarded pose.</p>
+            </li>
+          </ol>
+          <div class="humanoid-buttons">
+            <button id="humanoid-auto" class="button" disabled>Run full drill</button
+            ><button id="humanoid-pause" class="button" disabled>Pause</button
+            ><button id="humanoid-reset" class="button" disabled>Reset</button>
+          </div>
+          <p id="humanoid-result" class="humanoid-small">
+            No physical robot connected. This is one scripted defensive posture/contact task, not a team
+            match or a learned policy.
+          </p>
+          <button id="humanoid-download" class="button" disabled>Download measured run</button>
+        </aside>
+      </div>
+      <section class="humanoid-section">
+        <p class="eyebrow">Verified reference</p>
+        <h2>Measure the actual contacts.</h2>
+        <p>
+          Reference native MuJoCo results use the exact derived model and original G1 joints, control
+          ranges and force limits. Both players retain two feet in the tested sequence. The free ball
+          touches Blue's left hand hull, the side post and the floor; no point, return or goal is claimed.
+        </p>
+        <div class="humanoid-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Pelvis heights · Blue / Coral</th>
+                <th>Foot pads</th>
+                <th>Peak tilt</th>
+                <th>Ball evidence</th>
+              </tr>
+            </thead>
+            <tbody id="humanoid-evidence">
+              <tr>
+                <td colspan="5">Loading reference evidence…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <a href="./humanoid-defense/report.json" class="button" download>Download reference report</a>
+        <a href="./humanoid-defense/court.xml" class="button" download>Download model</a>
+      </section>
+      <section class="humanoid-section">
+        <p class="eyebrow">Architecture</p>
+        <h2>Two real robots, one court.</h2>
+        <figure class="humanoid-diagram">
+          <img
+            src="./media/diagrams/humanoid-defense.svg"
+            alt="Two official G1 models use original bounded joint servos in shared MuJoCo; fixed ball constraint release gives actual hand and floor contacts, and live body meshes use the solver poses."
+          />
+          <figcaption>
+            <a href="./media/diagrams/humanoid-defense.excalidraw" download>Editable Excalidraw source</a>
+          </figcaption>
+        </figure>
+        <p>
+          Both robots use official Menagerie G1 model assets with derived conservative ball-only hand
+          collision hulls. Team colors are visual styling; the net grid is visual while its rail and posts
+          are physical. No walking, finger actuation, opponent strategy, real robot commands or CUDA
+          throughput is claimed.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap humanoid-footer">
+      <a href="./arena">Arena</a><a href="./">Simulator</a><a href="./training">Training lab</a
+      ><a href="https://github.com/advayc/vla-sim">Source</a>
+    </footer>
+    <script type="module" src="/src/humanoid-defense/main.ts"></script>
+  </body>
+</html>

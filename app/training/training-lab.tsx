@@ -226,7 +226,7 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
             Deformables
           </a>
           <a href="/arena" className="hide-small">
-            Practice
+            Arena
           </a>
           <a href="/embodiments" className="hide-small">
             Embodiments

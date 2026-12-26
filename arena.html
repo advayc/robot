@@ -7,220 +7,145 @@
     <title>Robot · Arena</title>
     <meta
       name="description"
-      content="Practice basketball in a real MuJoCo sport scene, adjust the robot's shot, and inspect contact-driven scoring."
+      content="Practice basketball with an articulated Unitree G1 humanoid in an indoor MuJoCo gym court. Watch real body motion and measured ball contact."
     />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap header">
-      <a class="wordmark" href="./about" aria-label="About Robot">robot</a>
+      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
       <nav aria-label="Pages">
-        <a href="./">Simulator</a>
-        <a href="./learn" class="hide-small">Learn</a>
-        <a aria-current="page" href="./arena">Practice</a>
-        <a href="./training" class="hide-small">Training lab</a>
-        <a href="./flex" class="hide-small">Deformables</a>
+        <a href="/">Simulator</a><a href="/learn" class="hide-small">Learn</a
+        ><a aria-current="page" href="/arena">Arena</a
+        ><a href="/training" class="hide-small">Training lab</a>
+        <a href="/flex" class="hide-small">Deformables</a>
       </nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
-    <main id="main" class="wrap arena-main">
-      <div class="arena-intro">
-        <p class="eyebrow">Practice benchmarks · 01 / Contact and scoring</p>
-        <h1>Basketball shot benchmark.</h1>
-        <p class="lead">
-          A stationary shooting machine, a basketball and a physical hoop. Measure contact, trajectory
-          and scoring as a training benchmark. This is not humanoid basketball or a team game.
-        </p>
+    <main id="main" class="wrap arena-main humanoid-arena">
+      <div class="gym-intro">
+        <div>
+          <p class="eyebrow">Robot Arena · Humanoid practice</p>
+          <h1>On the court.</h1>
+          <p class="lead">
+            A real articulated G1 player, physical ball contact, and calibrated single-player practice in a gym.
+          </p>
+        </div>
+        <span class="gym-tag">LIVE · MUJOCO</span>
       </div>
-      <nav class="arena-sports" aria-label="Choose practice benchmark">
-        <a aria-current="page" href="/arena">Basketball</a>
-        <a href="/arena/badminton">Badminton</a>
+      <nav class="arena-sports" aria-label="Choose sport">
+        <a aria-current="page" href="/arena">Humanoid basketball</a>
+        <a href="/arena/basketball">Shooting benchmark</a>
+        <a href="/arena/badminton">Badminton benchmark</a>
+        <a href="/humanoid-defense">Paired contact drill</a>
       </nav>
-      <div class="arena-layout">
-        <section class="arena-court" aria-label="Basketball practice court">
-          <div class="court-header">
-            <div class="court-title">
-              <p class="eyebrow">Practice court</p>
-              <h2>Basketball</h2>
-              <p>Single-robot shooting trainer</p>
+      <section class="gym-stage" aria-label="Unitree G1 basketball practice gym">
+        <div class="gym-view">
+          <canvas
+            id="gym-canvas"
+            tabindex="0"
+            aria-label="Articulated Unitree G1 playing a basketball practice shot. Drag to orbit or zoom, or switch camera."
+          ></canvas>
+          <div class="gym-overlay">
+            <div class="gym-player">
+              <strong>G1</strong><span>Basketball practice</span
+              ><span id="arena-status" role="status" data-state="loading">Loading gym…</span>
             </div>
-            <dl class="match-score" aria-label="Practice scoreboard">
+            <dl class="gym-score" aria-label="Scoreboard">
               <div>
                 <dt>Makes</dt>
-                <dd id="arena-makes">0</dd>
+                <dd id="gym-makes">0</dd>
               </div>
               <div>
-                <dt>Shots</dt>
-                <dd id="arena-shots">0</dd>
+                <dt>Attempts</dt>
+                <dd id="gym-shots">0</dd>
               </div>
               <div>
                 <dt>Points</dt>
-                <dd id="arena-points">0</dd>
+                <dd id="gym-points">0</dd>
               </div>
             </dl>
           </div>
-          <div class="arena-viewport">
-            <canvas
-              id="arena-canvas"
-              tabindex="0"
-              aria-label="Basketball shooting machine. Drag to orbit, scroll to zoom, or select a camera view."
-            ></canvas>
-            <div class="court-overlays">
-              <div id="arena-status" role="status" data-state="loading">Loading court…</div>
-              <div class="court-badge">MuJoCo · Live physics</div>
+          <div class="gym-bottom">
+            <div class="gym-readings" aria-label="Measured physics">
+              <span id="gym-contact">Hands · —</span><span id="gym-rim">Rim · —</span
+              ><span id="gym-time">0.00 s</span><span id="gym-stance">Stance · Ready</span>
             </div>
-            <div class="camera-row" aria-label="Court camera">
-              <button type="button" id="camera-court" class="camera-button" aria-pressed="true">
-                Court
-              </button>
-              <button type="button" id="camera-side" class="camera-button" aria-pressed="false">
-                Side
-              </button>
-              <button type="button" id="camera-top" class="camera-button" aria-pressed="false">
-                Top
-              </button>
+            <div class="gym-camera" aria-label="Gym camera">
+              <button id="gym-camera-court" type="button" aria-pressed="true">Court</button
+              ><button id="gym-camera-close" type="button" aria-pressed="false">Player</button
+              ><button id="gym-camera-side" type="button" aria-pressed="false">Side</button
+              ><button id="gym-camera-top" type="button" aria-pressed="false">Top</button>
             </div>
           </div>
-          <div class="court-footer">
-            <dl class="telemetry-strip">
-              <div>
-                <dt>Time</dt>
-                <dd id="arena-time">0.00 s</dd>
-              </div>
-              <div>
-                <dt>Ball speed</dt>
-                <dd id="arena-speed">0.00 m/s</dd>
-              </div>
-              <div>
-                <dt>Paddle contact</dt>
-                <dd id="arena-contact">—</dd>
-              </div>
-              <div>
-                <dt>Rim crossing</dt>
-                <dd id="arena-crossing">—</dd>
-              </div>
-            </dl>
+        </div>
+        <div class="gym-toolbar">
+          <div class="gym-actions">
+            <button class="button primary" id="gym-shoot" type="button" disabled>Shoot</button>
+            <button class="button" id="gym-pause" type="button" disabled>Pause</button>
+            <button class="button" id="gym-reset" type="button" disabled>Reset</button>
           </div>
-        </section>
-        <aside class="arena-controls" aria-label="Shot controller">
-          <section class="arena-control">
-            <p class="eyebrow">01 / Configure</p>
-            <h2>Shot setup</h2>
-            <p>
-              Train your own intuition: change the hoop distance or the force applied by the shooting
-              robot.
-            </p>
-            <div class="field-row">
-              <label for="arena-distance">Hoop distance</label
-              ><output id="arena-distance-value" for="arena-distance">—</output>
-            </div>
-            <input id="arena-distance" type="range" min="2.2" max="3" step="0.01" value="2.6" disabled />
-            <div class="field-row">
-              <label for="arena-power">Manual power</label
-              ><output id="arena-power-value" for="arena-power">—</output>
-            </div>
-            <input id="arena-power" type="range" min="0" max="100" step="1" value="50" disabled />
-            <div class="arena-actions">
-              <button class="button primary" id="arena-shoot" type="button" disabled>Shoot</button>
-              <button class="button" id="arena-pause" type="button" disabled>Pause</button>
-              <button class="button" id="arena-reset" type="button" disabled>Reset shot</button>
-            </div>
-            <button class="button learned-shot" id="arena-learned" type="button" disabled>
-              Learned shot
-            </button>
-            <p id="arena-policy-state" class="policy-note">Checking the bundled policy…</p>
-            <label class="slow-toggle"
-              ><input id="arena-slow" type="checkbox" /> Slow motion (¼ speed)</label
-            >
-          </section>
-          <section class="arena-control">
-            <p class="eyebrow">02 / Coach</p>
-            <h2>Give an instruction.</h2>
-            <form id="arena-coach">
-              <label class="visually-hidden" for="arena-command">Coach instruction</label>
-              <input
-                id="arena-command"
-                autocomplete="off"
-                placeholder="Shoot at 70% power"
-                maxlength="140"
-                disabled
-              />
-              <button class="button" id="arena-command-run" type="submit" disabled>Run</button>
-            </form>
-            <p class="command-hint">
-              Try “shoot”, “shoot at 70% power”, “learned shot”, “set distance to 2.5 m”, “pause”, or
-              “reset match”. Local command parser, not VLA inference.
-            </p>
-            <p id="arena-feedback" class="coach-feedback" role="status"></p>
-          </section>
-          <section class="arena-control">
-            <div class="history-header">
-              <div>
-                <p class="eyebrow">03 / Review</p>
-                <h2>Practice log</h2>
-              </div>
-              <button class="button subtle" id="arena-clear" type="button" disabled>New match</button>
-            </div>
-            <div class="history-scroll" role="region" aria-label="Practice shot history" tabindex="0">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Shot</th>
-                    <th scope="col">Range</th>
-                    <th scope="col">Power</th>
-                    <th scope="col">Outcome</th>
-                  </tr>
-                </thead>
-                <tbody id="arena-history">
-                  <tr>
-                    <td colspan="4">Make your first attempt.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-          <p id="arena-error" role="alert" hidden></p>
-        </aside>
-      </div>
-      <section class="arena-explain">
+          <form id="gym-coach" aria-label="Local coach command">
+            <label class="visually-hidden" for="gym-command">Coach instruction</label>
+            <input
+              id="gym-command"
+              autocomplete="off"
+              placeholder="Shoot the ball"
+              maxlength="90"
+              disabled
+            />
+            <button class="button" id="gym-command-run" type="submit" disabled>Run</button>
+          </form>
+          <div class="gym-options">
+            <label><input type="checkbox" id="gym-slow" /> ½ speed</label>
+            <label><input type="checkbox" id="gym-trail" /> Trace</label>
+          </div>
+        </div>
+        <p id="gym-feedback" class="gym-feedback" role="status"></p>
+        <p id="gym-error" role="alert" hidden></p>
+      </section>
+      <section class="gym-details">
         <div>
-          <p class="eyebrow">Under the hood</p>
-          <h2>Make contact, then let gravity work.</h2>
+          <p class="eyebrow">The physical skill</p>
+          <h2>Practice before the match.</h2>
         </div>
         <div>
+          <p id="gym-scope">
+            The official 29-actuator Unitree G1 begins in a measured two-hand cradle. The free-base robot
+            holds the actual ball for 0.6 s, executes a 0.45 s bounded servo shot, releases it through
+            physical hand contact, and recovers its original ready stance. The 1.05 m hoop and 0.20 m
+            diameter ball are scaled for the robot. This is a scripted single-player layup, not a learned
+            policy, locomotion, or regulation team match.
+          </p>
           <p>
-            Every shot runs in the same fixed-step MuJoCo world. Manual power or a distance-conditioned,
-            learned one-action controller sets the bounded motor force. The motor moves the paddle,
-            physical contact transfers momentum to the free basketball, and the hoop and backboard can
-            collide with it. A make is counted only when the ball crosses downward through the hoop's
-            clear opening after paddle contact.
+            <strong>Measured cold-reset result:</strong> both physical palms contacted and released the
+            ball; the first descending crossing was 9.89 cm from hoop center (within 11.3 cm clearance).
+            The ball was airborne for 0.388 s since last hand contact at the crossing. MuJoCo finished
+            with all eight foot pads contacting the floor, pelvis height 0.785 m, final orientation error
+            0.037 rad and root speed 0.0029. Browser and native replay use the same XML and servo
+            contract. Gym paint, jersey and net cords are visual-only.
+          </p>
+          <p>
+            <strong>Separate training experiment:</strong> a bounded CPU CEM run optimized three physical
+            servo-trajectory parameters over 136 training/selection rollouts. On a different 12-case
+            holdout, the original script achieved 9/12 and the experimental setpoints 11/12, with all
+            trials recovering. This is a small research result; this gym's default remains the tested
+            scripted motion. The optional CUDA backend is a separate experimental path.
           </p>
           <figure class="arena-diagram">
             <img
-              src="./media/diagrams/arena-shot.svg"
-              alt="The coach selects a bounded shot action. MuJoCo advances the paddle and free ball. A score gate checks descending rim crossings, then records a make or miss."
+              src="/media/diagrams/humanoid-arena-shot.svg"
               width="1080"
               height="570"
+              alt="Reset, bounded servo commands, real MuJoCo hand and ball contact, rim and stance measurements, and physical link rendering."
             />
             <figcaption>
-              <a href="./media/diagrams/arena-shot.excalidraw">Editable Excalidraw diagram</a>
+              <a href="/media/diagrams/humanoid-arena-shot.excalidraw">Editable Excalidraw diagram</a>
             </figcaption>
           </figure>
           <p>
-            <strong>Measured training evidence:</strong> the bundled CPU-trained policy passed 60/60
-            held-out shots and a separate real Tesla T4 CUDA evaluation passed 12/12. A two-iteration CUDA
-            CEM pilot ran real GPU physics but scored 9/12 on its separate CUDA and CPU holdouts, below
-            the fixed-power baseline's 10/12. The stronger CPU-trained policy stays bundled; this is GPU
-            integration evidence, not a speed or improvement claim.
-          </p>
-          <p>
-            <strong>What's next:</strong> passing, catching, dribbling, additional sports, opposing robots
-            and general learned language coaching. This first court uses a purpose-built simulation
-            trainer and a simplified basket, not a regulation match or physical robot controller.
-          </p>
-          <p>
-            <a href="https://github.com/advayc/vla-sim">Source and documentation</a> ·
-            <a href="./learn">How the simulator works</a>
+            <a href="/arena/basketball">Motorized shooting benchmark</a> ·
+            <a href="/arena/badminton">Racket return benchmark</a> · <a href="/training">Training lab</a>
           </p>
         </div>
       </section>
