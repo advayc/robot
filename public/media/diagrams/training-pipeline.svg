@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" role="img" aria-labelledby="title desc">
+<title id="title">Colab training and local deployment</title>
+<desc id="desc">Public robot XML defines simulation. PyTorch PPO trains on explicitly selected CUDA or CPU, with CPU MuJoCo or optional GPU-batched Warp physics. Checkpoint and export, validate the exact ONNX on held-out simulation, then import the matching manifest into the browser worker for WebGPU with WASM fallback. Browser MuJoCo physics remains WASM.</desc>
+<rect width="1080" height="640" fill="#fdfdfc"/>
+<text x="40" y="43.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">02 /  TRAIN, QUALIFY, DEPLOY</tspan>
+</text>
+<rect x="27" y="65" width="1026" height="248" rx="12" fill="#f6f8f8" stroke="#c8d0d6" stroke-width="2"/>
+<text x="44" y="94.2" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="start">
+<tspan x="44" dy="0">COLAB  /  EXPLICIT GPU RUNTIME SELECTION</tspan>
+</text>
+<rect x="46" y="119" width="291" height="128" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="61" y="155.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="61" dy="0">A. Simulation worlds</tspan>
+</text>
+<text x="61" y="186.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="61" dy="0">MuJoCo C: CPU</tspan>
+<tspan x="61" dy="23.94">Warp: CUDA GPU batch</tspan>
+<tspan x="61" dy="23.94">(opt-in)</tspan>
+</text>
+<rect x="394" y="119" width="291" height="128" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="409" y="155.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">B. PyTorch PPO</tspan>
+</text>
+<text x="409" y="186.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">CUDA optimizer if selected</tspan>
+<tspan x="409" dy="23.94">State and reward updates</tspan>
+</text>
+<rect x="742" y="119" width="291" height="128" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="757" y="155.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="757" dy="0">C. Checkpoint + export</tspan>
+</text>
+<text x="757" y="186.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="757" dy="0">Resume from weights</tspan>
+<tspan x="757" dy="23.94">ONNX + robot manifest</tspan>
+</text>
+<polyline points="337,183 394,183" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M385.22 187.79 L394 183 L385.22 178.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="685,183 742,183" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M733.22 187.79 L742 183 L733.22 178.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="539,247 539,278 192,278 192,247" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M196.79 255.78 L192 247 L187.21 255.78" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="290" y="296.3" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start">
+<tspan x="290" dy="0">Next actuator targets</tspan>
+</text>
+<rect x="335" y="344" width="410" height="104" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="350" y="380.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="350" dy="0">D. Held-out qualification</tspan>
+</text>
+<text x="350" y="411.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="350" dy="0">Exact ONNX simulation trials</tspan>
+<tspan x="350" dy="23.94">+ supported skill report</tspan>
+</text>
+<polyline points="887,247 887,330 540,330 540,344" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M535.21 335.22 L540 344 L544.79 335.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="43" y="340.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="43" dy="0">MODEL + PHYSICS BOUND BY HASH</tspan>
+</text>
+<rect x="27" y="471" width="1026" height="151" rx="12" fill="#f6f8f8" stroke="#c8d0d6" stroke-width="2"/>
+<text x="43" y="494.2" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="start">
+<tspan x="43" dy="0">BROWSER  /  LOCAL INFERENCE, NOT CUDA</tspan>
+</text>
+<rect x="46" y="508" width="291" height="106" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="61" y="544.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="61" dy="0">E. Import pair</tspan>
+</text>
+<text x="61" y="575.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="61" dy="0">ONNX and matching JSON</tspan>
+<tspan x="61" dy="23.94">Validate compatibility</tspan>
+</text>
+<rect x="394" y="508" width="291" height="106" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="409" y="544.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">F. Inference worker</tspan>
+</text>
+<text x="409" y="575.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">WebGPU if available</tspan>
+<tspan x="409" dy="23.94">WASM fallback</tspan>
+</text>
+<rect x="742" y="508" width="291" height="106" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="757" y="544.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="757" dy="0">G. MuJoCo WASM</tspan>
+</text>
+<text x="757" y="575.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="757" dy="0">Bounded joint controls</tspan>
+<tspan x="757" dy="23.94">Simulate and observe</tspan>
+</text>
+<polyline points="540,448 540,461 18,461 18,560 46,560" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M37.22 564.79 L46 560 L37.22 555.21" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="337,561 394,561" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M385.22 565.79 L394 561 L385.22 556.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="685,561 742,561" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M733.22 565.79 L742 561 L733.22 556.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

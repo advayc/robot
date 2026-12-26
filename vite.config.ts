@@ -5,7 +5,7 @@ export default defineConfig({
   optimizeDeps: { exclude: ['@mujoco/mujoco', 'onnxruntime-web'] },
   worker: { format: 'es' },
   build: {
-    rolldownOptions: { input: ['index.html', 'about.html', 'learn.html'] },
+    rolldownOptions: { input: ['index.html', 'about.html', 'learn.html', 'embodiments.html'] },
     target: 'es2022',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,

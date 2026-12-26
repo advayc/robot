@@ -42,6 +42,32 @@ The optional [learned locomotion controller](docs/continuous-browser.md) drives 
 
 You can now redirect a running instruction at the next movement boundary without resetting the world and add painted-marker keep-clear constraints. See the [phase 2 commands](docs/phase2-control.md), [training and Colab guide](docs/locomotion.md), [development evidence and limits](docs/phase1-2-preview.md), and [60 fps recording instructions](film/README.md#phase-1–2-development-demos).
 
+The separate [Unitree Go2 embodiment lab](https://robots.advay.ca/embodiments) demonstrates the new body's simulated torque-controlled stand, crouch and return-to-stand. It is a physics lab, not a trained VLA/locomotion policy or a CUDA benchmark.
+
+## How learned movement works
+
+![Control loop showing the VLA and planner choosing a fitted-gait or opt-in ONNX PPO controller, with MuJoCo and feedback closing the loop](public/media/diagrams/control-loop.svg)
+
+[Editable Excalidraw diagram](public/media/diagrams/control-loop.excalidraw) · [Browser controller guide](docs/continuous-browser.md) · [Natural-language planner guide](docs/phase2-control.md)
+
+The VLA and planner still choose a skill and target. The optional PPO model reads live simulated joint and base state at its control interval and produces continuous bounded actuator positions. MuJoCo advances the robot under gravity and contacts; feedback informs the next control. Matching robot/ONNX checks and per-skill qualifications gate use, and the legacy controller remains the default.
+
+![Training pipeline showing Colab CUDA and optional Warp worlds, checkpoints and ONNX export, held-out qualification, then local browser WebGPU or WASM and MuJoCo WASM](public/media/diagrams/training-pipeline.svg)
+
+[Editable Excalidraw diagram](public/media/diagrams/training-pipeline.excalidraw) · [Detailed training instructions](docs/locomotion.md) · [Colab notebook](notebooks/Learned_locomotion.ipynb) · [Open in Colab](https://colab.research.google.com/github/advayc/vla-sim/blob/main/notebooks/Learned_locomotion.ipynb)
+
+| Layer | What it does |
+| --- | --- |
+| **NVIDIA CUDA / PyTorch** | Explicitly selected training device for PPO model and optimizer. |
+| **MuJoCo Warp** | Optional CUDA-batched physics backend. CPU MuJoCo remains available for reproducible diagnostics. |
+| **ONNX Runtime Web** | Local browser inference via WebGPU when available, with WASM fallback. Browser MuJoCo itself stays WASM. |
+
+To create a Colab kit, run `python scripts/package_locomotion.py`. Open the notebook, select a GPU runtime, upload `artifacts/Robot-locomotion-training.zip`, start with the bounded budget, and download the matching ONNX/JSON, checkpoints and complete evaluation before disconnecting. CUDA and WebGPU are different compute routes; the CPU held-out evidence and software WebGPU smoke test do not imply native NVIDIA hardware performance.
+
+The [phase 1–2 evidence report](docs/phase1-2-preview.md) describes the tested capabilities and what remains out of scope. On the site, see [Learned control and GPU training](https://robots.advay.ca/learn#learned-control).
+
+Both diagrams are editable vector Excalidraw scenes. Their SVG previews are generated from the same scene geometry; run `python scripts/learning_diagrams.py` to reproduce them.
+
 ## Make it yours
 
 **Try an already fine-tuned model.** Open **Teach → Import file**, select [examples/tuned.onnx](examples/tuned.onnx) from the checkout or local ZIP and return to **Instructions**. Try *Take the oath* with the biped or *Conduct the orchestra* with the arms. **Restore original** switches back. [See the training run and test commands](reports/adaptation.json).

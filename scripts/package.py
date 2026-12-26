@@ -82,6 +82,8 @@ if __name__ == "__main__":
                 "dist/index.html",
                 "dist/about.html",
                 "dist/learn.html",
+                "dist/embodiments.html",
+                "dist/embodiments/*",
                 "dist/manifest.webmanifest",
                 "dist/brand/*",
                 "dist/media/launch-poster.jpg",
