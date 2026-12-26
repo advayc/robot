@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="650" viewBox="0 0 1080 650" role="img" aria-labelledby="title desc">
+<title id="title">Configure, train and inspect</title>
+<desc id="desc">The browser prepares bounded experiment settings. The generated notebook explicitly runs on CPU or CUDA, records actual PPO rewards, selects a checkpoint, and exports ONNX. Independent native CPU holdouts produce qualification evidence, then hashes and contracts are checked before importing into the browser simulator.</desc>
+<rect width="1080" height="650" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">04 / CONFIGURE → TRAIN → INSPECT</tspan>
+</text>
+<rect x="42" y="70" width="305" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="57" y="106.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">1. Browser config</tspan>
+</text>
+<text x="57" y="137.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Robot, skills, seed,</tspan>
+<tspan x="57" dy="23.94">budget + reward weights</tspan>
+</text>
+<rect x="390" y="70" width="300" height="116" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="405" y="106.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="405" dy="0">2. Notebook</tspan>
+</text>
+<text x="405" y="137.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="405" dy="0">Bounded exact CLI flags</tspan>
+<tspan x="405" dy="23.94">Explicit device selection</tspan>
+</text>
+<rect x="733" y="70" width="305" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="748" y="106.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="748" dy="0">3. Colab / local</tspan>
+</text>
+<text x="748" y="137.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="748" dy="0">Native CPU or Warp CUDA</tspan>
+<tspan x="748" dy="23.94">PyTorch PPO optimizer</tspan>
+</text>
+<polyline points="347,128 390,128" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M381.22 132.79 L390 128 L381.22 123.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="690,128 733,128" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M724.22 132.79 L733 128 L724.22 123.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="733" y="243" width="305" height="125" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="748" y="279.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="748" dy="0">4. Actual training</tspan>
+</text>
+<text x="748" y="310.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="748" dy="0">Reward and validation logs</tspan>
+<tspan x="748" dy="23.94">Best + latest checkpoints</tspan>
+</text>
+<polyline points="885,186 885,243" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880.21 234.22 L885 243 L889.79 234.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="390" y="243" width="300" height="125" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="405" y="279.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="405" dy="0">5. Export + holdout</tspan>
+</text>
+<text x="405" y="310.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="405" dy="0">ONNX bytes, manifest</tspan>
+<tspan x="405" dy="23.94">Independent CPU trials</tspan>
+</text>
+<polyline points="733,305 690,305" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M698.78 300.21 L690 305 L698.78 309.79" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="243" width="305" height="125" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="57" y="279.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">6. Inspect evidence</tspan>
+</text>
+<text x="57" y="310.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Recorded points + skills</tspan>
+<tspan x="57" dy="23.94">Separate test seed</tspan>
+</text>
+<polyline points="390,305 347,305" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M355.78 300.21 L347 305 L355.78 309.79" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="430" width="305" height="125" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="57" y="466.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">7. Verify file pair</tspan>
+</text>
+<text x="57" y="497.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">SHA-256 and compatible</tspan>
+<tspan x="57" dy="23.94">robot contract</tspan>
+</text>
+<polyline points="193,368 193,430" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M188.21 421.22 L193 430 L197.79 421.22" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="390" y="430" width="300" height="125" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="405" y="466.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="405" dy="0">8. Simulator</tspan>
+</text>
+<text x="405" y="497.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="405" dy="0">WebGPU / WASM inference</tspan>
+<tspan x="405" dy="23.94">MuJoCo WASM physics</tspan>
+</text>
+<polyline points="347,491 390,491" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M381.22 495.79 L390 491 L381.22 486.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,555 540,590 19,590 19,128 42,128" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M33.22 132.79 L42 128 L33.22 123.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="43" y="618.2" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="start">
+<tspan x="43" dy="0">New experiment? Change the config; never infer a gain from a single training point.</tspan>
+</text>
+</svg>

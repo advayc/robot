@@ -14,6 +14,18 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 ROBOTS = ("biped", "quad", "quad4", "spot")
+REWARD_DEFAULTS = dict(linear=1.15, yaw=.55, upright=.8, height=.12, smoothness=.04, vertical=.015)
+
+
+def reward_weights(values=None):
+    """Validated weights for the PPO objective; termination and holdout gates stay fixed."""
+    weights = REWARD_DEFAULTS.copy() if values is None else dict(values)
+    if set(weights) != set(REWARD_DEFAULTS) or any(
+        type(v) not in (int, float) or not math.isfinite(v) or not 0 <= v <= 3
+        for v in weights.values()
+    ) or not any(weights[k] > 0 for k in ("linear", "yaw", "upright")):
+        raise ValueError("Reward weights must be finite in 0..3 with a positive tracking/upright term.")
+    return weights
 
 
 @dataclass
@@ -261,11 +273,12 @@ def command_modes(spec):
 
 class Environments:
     def __init__(self, spec, worlds, device, backend="cpu", workers=1, seed=0,
-                 episode_seconds=4.0, randomize=True, modes=None):
+                 episode_seconds=4.0, randomize=True, modes=None, reward=None):
         self.spec, self.worlds, self.device = spec, worlds, torch.device(device)
         self.rng = torch.Generator(device=self.device).manual_seed(seed)
         self.episode_steps = max(1, math.ceil(episode_seconds / spec.dt))
         self.randomize = randomize
+        self.reward = reward_weights(reward)
         commands = command_modes(spec)
         self.mode_names = list(modes or commands.keys())
         self.bank = tensor([commands[k] for k in self.mode_names], device)
@@ -321,9 +334,10 @@ class Environments:
         yaw_error = (v[:, 5] / 2 - target[:, 2]).square().clamp(max=25)
         upright = (-obs[:, 3]).clamp(-1, 1)
         joint_delta = ((controls - self.previous) / tensor(s.action_scales, self.device)).square().mean(1)
-        reward = (1.15 * torch.exp(-.32 * linear_error) + .55 * torch.exp(-yaw_error)
-                  + .8 * upright - .12 * obs[:, 0].square() - .04 * joint_delta
-                  - .015 * obs[:, 6].square())
+        w = self.reward
+        reward = (w["linear"] * torch.exp(-.32 * linear_error) + w["yaw"] * torch.exp(-yaw_error)
+                  + w["upright"] * upright - w["height"] * obs[:, 0].square()
+                  - w["smoothness"] * joint_delta - w["vertical"] * obs[:, 6].square())
         fallen = (upright < math.cos(0.95)) | (p[:, 2] < .55 * s.qpos0[2])
         terminal = failed | fallen | ~torch.isfinite(p).all(1) | ~torch.isfinite(v).all(1)
         reward = torch.where(terminal, torch.full_like(reward, -4), reward.nan_to_num(-4))

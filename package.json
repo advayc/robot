@@ -21,7 +21,12 @@
     "record": "node tests/record.mjs",
     "test:catalog": "tsx tests/catalog.ts",
     "test:portable": "node tests/portable.mjs",
-    "test:site": "node tests/next-site.mjs"
+    "test:site": "node tests/next-site.mjs",
+    "test:training-lab": "node tests/training-lab-browser.mjs",
+    "test:arena": "node tests/arena-browser.mjs",
+    "test:flex": "node tests/flex-browser.mjs",
+    "test:badminton": "node tests/badminton-browser.mjs",
+    "test:g1": "node tests/g1-workbench.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",

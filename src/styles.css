@@ -1322,3 +1322,39 @@ dd,
 #pose-editor .secondary {
   padding-block: 8px;
 }
+
+.training-lab-link {
+  color: var(--ink);
+  font-size: 13px;
+  text-decoration: underline;
+  padding: 4px;
+}
+/* The sports lab is an independent mode, not an embodiment tab. */
+.arena-link {
+  color: var(--slate);
+  white-space: nowrap;
+  font-weight: 620;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 4px;
+}
+@media (max-width: 800px) {
+  .arena-link {
+    font-size: 13px;
+  }
+}
+
+/* Preserve full-size controls on narrow phones with six embodiments and the
+   longer Practice benchmark label. Compact the gaps, not the touch targets. */
+@media (max-width: 360px) {
+  #bar {
+    padding-inline: 12px;
+  }
+  .header-tools {
+    gap: 5px;
+    margin-right: 0;
+  }
+  .arena-link {
+    padding-inline: 2px;
+  }
+}

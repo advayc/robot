@@ -40,6 +40,10 @@ try {
     ['about', /Robot.*plain-language/],
     ['learn', /How Robot works/],
     ['embodiments', /Embodiment lab/],
+    ['arena', /Robot · Arena/],
+    ['training', /Robot training lab/],
+    ['arena/badminton', /Robot · Arena \/ Badminton/],
+    ['flex', /Deformable physics lab/],
   ]) {
     const reply = await fetch(url + path)
     assert.equal(reply.status, 200, path)
@@ -63,28 +67,61 @@ try {
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'light')
   await page.locator('header a[href="./learn"]').click()
   await page.waitForURL(origin + '/learn')
-  await page.waitForFunction(
-    () =>
-      Array.from(document.querySelectorAll('img[src*="/diagrams/"]')).length === 2 &&
-      Array.from(document.querySelectorAll('img[src*="/diagrams/"]')).every(
-        (img) => img.naturalWidth > 0,
-      ),
-  )
+  const diagrams = page.locator('img[src*="/diagrams/"]')
+  assert.equal(await diagrams.count(), 3)
+  // Existing diagrams are lazy-loaded. G1 adds height above them; scroll each
+  // into view as a reader would before checking the actual decoded image.
+  for (const diagram of await diagrams.all()) {
+    await diagram.scrollIntoViewIfNeeded()
+    await diagram.evaluate(img => img.decode())
+    assert.ok(await diagram.evaluate(img => img.naturalWidth > 0))
+  }
   await page.locator('#instruction').fill('walk to blue then wave')
   await page.waitForFunction(() =>
     document.querySelector('#tokenizer .clauses').textContent.includes('Step 2'),
   )
   assert.equal(await page.locator('a[href$="control-loop.excalidraw"]').count(), 1)
   assert.equal(await page.locator('a[href$="training-pipeline.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('a[href$="g1-pose.excalidraw"]').count(), 1)
 
   await page.goto(url + 'embodiments')
   await page.waitForFunction(() => document.querySelector('#model-state')?.dataset.state === 'ready')
   assert.equal(await page.locator('#go2-canvas').getAttribute('data-mapped-bodies'), '13')
   assert.equal(await page.locator('#go2-joints tr').count(), 12)
   assert.match(await page.locator('.theme').getAttribute('aria-label'), /dark mode/)
+  await page.goto(url)
+  await page.waitForFunction(() => document.querySelector('#status')?.dataset.state === 'ready')
+  await page.setViewportSize({ width: 320, height: 850 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Main fit with Go2 + G1 + Arena at 320px')
+  await page.setViewportSize({ width: 390, height: 850 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Main fit with Go2 + G1 + Arena at 390px')
+  await page.locator('a.arena-link').click()
+  await page.waitForURL(origin + '/arena')
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Arena/mobile fit')
+  await page.setViewportSize({ width: 1240, height: 850 })
+  await page.locator('.arena-sports a[href="/arena/badminton"]').click()
+  await page.waitForURL(origin + '/arena/badminton')
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
+  assert.equal(await page.locator('a[href$="badminton-return.excalidraw"]').count(), 1)
+  await page.locator('header a[href="/training"]').click()
+  await page.waitForURL(origin + '/training')
+  await page.waitForFunction(() => document.querySelector('.lab-metrics')?.innerText.includes('16/16'))
+  await page.getByLabel('Recorded experiment').selectOption('multi')
+  assert.match(await page.locator('.lab-metrics').innerText(), /56\/56/)
+  await page.locator('header a[href="/flex"]').click()
+  await page.waitForURL(origin + '/flex')
+  await page.waitForFunction(() => document.querySelector('#flex-status')?.dataset.state === 'ready')
+  assert.match(await page.locator('#flex-baselines').innerText(), /26.79 cm/)
+  assert.equal(await page.locator('a[href$="flex-baseline.excalidraw"]').count(), 1)
+  await page.goto(url + '?robot=g1')
+  await page.waitForFunction(() => document.querySelector('#g1-state')?.dataset.state === 'ready')
+  assert.equal(await page.locator('#g1-joints tr').count(), 29)
+  await page.setViewportSize({ width: 320, height: 850 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'G1 fits combined mobile navigation')
   assert.deepEqual(errors, [])
   console.log(
-    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo and Go2: passed',
+    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, Arena, Badminton, Training and Deformables: passed',
   )
 } finally {
   await browser.close()

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "robot-flex-baseline",
+  "solver": "MuJoCo finite elements",
+  "engine": "native MuJoCo 4.2.0",
+  "sourceSha256": "579eb25f5a626812900264f6722dc76aa02292bc7664df28d1700a8d83ba2a22",
+  "timestep": 0.002,
+  "vertices": 81,
+  "triangles": 128,
+  "pinnedVertices": 32,
+  "trials": [
+    {
+      "material": "soft",
+      "youngPa": 10000,
+      "dropHeight": 0.37,
+      "simulatedSeconds": 3,
+      "peakCenterSag": 0.26786687730690373,
+      "anchorDrift": 0.0,
+      "contactSteps": 1249,
+      "minimumBallZ": 0.5686869442402671,
+      "ballZ": 0.6765811079991959,
+      "modelSha256": "49e5c4e427ef578ef53218b2939c21feca996d2a78fd01bdf5d890c94d94c122"
+    },
+    {
+      "material": "medium",
+      "youngPa": 40000,
+      "dropHeight": 0.37,
+      "simulatedSeconds": 3,
+      "peakCenterSag": 0.1881478033351648,
+      "anchorDrift": 0.0,
+      "contactSteps": 1246,
+      "minimumBallZ": 0.6429848851949286,
+      "ballZ": 0.7239043565193873,
+      "modelSha256": "579eb25f5a626812900264f6722dc76aa02292bc7664df28d1700a8d83ba2a22"
+    },
+    {
+      "material": "firm",
+      "youngPa": 150000,
+      "dropHeight": 0.37,
+      "simulatedSeconds": 3,
+      "peakCenterSag": 0.13296900590145977,
+      "anchorDrift": 0.0,
+      "contactSteps": 1195,
+      "minimumBallZ": 0.6918718789678268,
+      "ballZ": 0.7615937836176723,
+      "modelSha256": "80a08853a4cfeef5092104f7e82da271a43c25d4bc5b94d30aad56e8e5dfd264"
+    }
+  ]
+}

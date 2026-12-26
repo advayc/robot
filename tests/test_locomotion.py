@@ -78,3 +78,26 @@ def test_explicit_cuda_does_not_silently_fallback():
     if not torch.cuda.is_available():
         with pytest.raises(RuntimeError, match="no CUDA"):
             set_device("cuda:0")
+
+
+def test_configurable_reward_modifies_real_rollout_without_changing_physics():
+    from locomotion.env import REWARD_DEFAULTS, reward_weights
+    with pytest.raises(ValueError):
+        reward_weights({**REWARD_DEFAULTS, "linear": float("nan")})
+    with pytest.raises(ValueError):
+        reward_weights({**REWARD_DEFAULTS, "linear": 0, "yaw": 0, "upright": 0})
+    spec = load_spec("quad")
+    a = Environments(spec, 1, "cpu", seed=12, modes=["stand"], randomize=False)
+    b = Environments(spec, 1, "cpu", seed=12, modes=["stand"], randomize=False,
+                     reward={**REWARD_DEFAULTS, "upright": 1.8})
+    try:
+        targets = tensor(spec.neutral, "cpu").reshape(1, -1)
+        oa, ra, da, _ = a.advance(targets)
+        ob, rb, db, _ = b.advance(targets)
+        assert torch.allclose(oa, ob)
+        assert torch.equal(da, db)
+        assert not bool(da.any())
+        assert (rb - ra).item() == pytest.approx(1.0, abs=.02)
+    finally:
+        a.close()
+        b.close()
