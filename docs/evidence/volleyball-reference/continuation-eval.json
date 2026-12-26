@@ -1,0 +1,16 @@
+{
+  "seed": 2719,
+  "task": "Spike-G1-Easy",
+  "attempts": 32,
+  "counts": {
+    "hit": 0,
+    "land_in": 0,
+    "netted": 0,
+    "bad_touch": 0,
+    "fall": 32
+  },
+  "unfinished": 0,
+  "clean": 0,
+  "device": "cuda:0",
+  "scope": "Independent first-attempt standing synthetic-reference smoke; not a solved policy."
+}

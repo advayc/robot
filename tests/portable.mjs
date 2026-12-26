@@ -3,13 +3,15 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve, join } from 'node:path'
 import { once } from 'node:events'
 import { createInterface } from 'node:readline'
 import { chromium } from 'playwright'
 
+const segment = process.env.ROBOT_PORTABLE_SEGMENT ?? 'all'
+assert.ok(['all', 'core', 'motion'].includes(segment), 'Choose all, core, or motion')
 const root = await mkdtemp(join(tmpdir(), 'Robot install '))
 const cwd = join(root, 'Robot')
 const env = { ...process.env, ROBOT_NO_OPEN: '1' }
@@ -51,12 +53,22 @@ try {
     viewport: { width: 1240, height: 800 },
     reducedMotion: 'reduce',
   })
-  const page = await context.newPage()
-  page.setDefaultTimeout(60000)
-  page.on('pageerror', (error) => errors.push(error.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push([r.status(), r.url()])
-  })
+  async function newPage() {
+    const next = await context.newPage()
+    next.setDefaultTimeout(180000)
+    next.on('pageerror', (error) => errors.push(error.message))
+    next.on('response', (r) => {
+      if (r.status() >= 400) errors.push([r.status(), r.url()])
+    })
+    return next
+  }
+  let page = await newPage()
+  async function visit(path) {
+    await page.close()
+    page = await newPage()
+    await page.goto(url + path)
+    console.log('Opened offline', '/' + path)
+  }
   await context.route('**/*', (r) => {
     const resource = new URL(r.request().url())
     if (!resource.href.startsWith(url) && !['data:', 'blob:'].includes(resource.protocol)) {
@@ -65,6 +77,7 @@ try {
     }
     return r.continue()
   })
+  if (segment !== 'motion') {
   await page.goto(url)
   await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'ready')
   await page.selectOption('#speed', '4')
@@ -89,7 +102,7 @@ try {
   await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'done')
   assert.ok(Math.abs(parseFloat(await page.textContent('#time')) - 2.73) < 0.025)
   assert.equal(await page.textContent('#problem'), '')
-  await page.goto(url + 'arena')
+  await visit('arena')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout: 180000})
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-mapped-bodies'), '30')
   await page.locator('#gym-shoot').click()
@@ -97,7 +110,7 @@ try {
   assert.equal(await page.locator('#gym-makes').textContent(), '1')
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-hand-contact'), 'true')
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-upright'), 'true')
-  await page.goto(url + 'humanoid-defense')
+  await visit('humanoid-defense')
   await page.waitForFunction(() => document.querySelector('#humanoid-status')?.dataset.state === 'standing', null, {timeout:180000})
   assert.equal(await page.locator('#humanoid-canvas').getAttribute('data-mapped-bodies'), '60')
   await page.getByRole('button', {name:'1 · Ready stance'}).click()
@@ -109,33 +122,71 @@ try {
   await page.waitForFunction(() => document.querySelector('#humanoid-status')?.dataset.state === 'done', null, {timeout:180000})
   assert.match(await page.locator('#humanoid-blue').innerText(), /2\/2.*8\/8/)
   assert.match(await page.locator('#humanoid-coral').innerText(), /2\/2.*8\/8/)
-  await page.goto(url + 'arena/basketball')
+  console.log('Legacy tour, learned arms, G1 gym and paired guard passed')
+  await visit('humanoid-pass')
+  await page.waitForFunction(() => document.querySelector('#pass-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#pass-canvas').getAttribute('data-mapped-bodies'), '60')
+  await page.getByRole('button', {name:'Run two-touch exchange'}).click()
+  await page.waitForFunction(() => document.querySelector('#pass-status')?.dataset.state === 'done', null, {timeout:180000})
+  const passDownload = page.waitForEvent('download')
+  await page.getByRole('button', {name:'Download measured run'}).click()
+  const run = JSON.parse(await readFile(await (await passDownload).path(), 'utf8')).result
+  assert.equal(run.success, true)
+  assert.ok(run.recovered && run.exchange.success)
+  assert.deepEqual(run.exchange.crossings.map(x=>x.step), [631,768])
+  assert.ok(run.exchange.outboundFreeFlight.gravityVerified && run.exchange.returnFreeFlight.gravityVerified)
+  assert.deepEqual(run.endPads, [8, 8])
+  console.log('Actual standard-ball two-touch exchange and Earth-gravity evidence passed')
+  await visit('arena/carry')
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
+  await page.locator('#carry-start').click()
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'done', null, {timeout:240000})
+  assert.equal(await page.locator('#carry-grip').textContent(), 'Dual contact · 100.0%')
+  assert.equal(await page.locator('#carry-time').textContent(), '12.60 s')
+  assert.equal(await page.locator('#carry-ball').textContent(), '3.7 cm')
+  assert.equal(await page.locator('#carry-pads').textContent(), 'Sole pads · 8/8')
+  console.log('Physical basketball possession step passed')
+  await visit('arena/basketball')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   await page.waitForFunction(() => !document.querySelector('#arena-learned')?.disabled)
   await page.locator('#arena-learned').click()
   await page.waitForFunction(() => document.querySelector('#arena-shots')?.textContent === '1')
   assert.equal(await page.locator('#arena-makes').textContent(), '1')
   assert.equal(await page.locator('#arena-contact').textContent(), 'Yes')
-  await page.goto(url + 'training')
+  await visit('training')
   await page.waitForFunction(() => document.querySelector('.lab-metrics')?.innerText.includes('16/16'))
   await page.getByLabel('Recorded experiment').selectOption('multi')
   assert.match(await page.locator('.lab-metrics').innerText(), /56\/56/)
   await page.locator('img[src="/media/diagrams/training-lab.svg"]').evaluate(img => img.decode())
-  await page.goto(url + 'arena/badminton')
+  await visit('arena/humanoid-badminton')
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
+  await page.locator('#gym-shoot').click()
+  await page.waitForFunction(() => document.querySelector('#gym-shots').textContent === '1', null, {timeout:180000})
+  assert.equal(await page.locator('#gym-makes').textContent(), '1')
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-active-contact'), 'true')
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-foot-pads'), '8')
+  await page.locator('#gym-serve').selectOption('3')
+  await page.locator('#gym-shoot').click()
+  await page.waitForFunction(() => document.querySelector('#gym-shots').textContent === '2', null, {timeout:180000})
+  assert.equal(await page.locator('#gym-makes').textContent(), '1')
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-scored'), 'false')
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-upright'), 'true')
+  console.log('Genuine G1 racket selected return and difficult miss passed')
+  await visit('arena/badminton')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   await page.waitForFunction(() => !document.querySelector('#arena-learned')?.disabled)
   await page.locator('#arena-learned').click()
   await page.waitForFunction(() => document.querySelector('#arena-shots')?.textContent === '1')
   assert.equal(await page.locator('#arena-makes').textContent(), '1')
   assert.equal(await page.locator('#arena-contact').textContent(), 'Active')
-  await page.goto(url + 'flex')
+  await visit('flex')
   await page.waitForFunction(() => document.querySelector('#flex-status')?.dataset.state === 'ready')
   await page.getByLabel('Elastic modulus').selectOption('soft')
   await page.getByRole('button', { name: 'Drop ball' }).click()
   await page.waitForFunction(() => document.querySelector('#flex-status')?.dataset.state === 'done')
   assert.match(await page.locator('#flex-peak').innerText(), /26.8 cm/)
   assert.equal(await page.locator('#flex-contact').innerText(), 'Observed')
-  await page.goto(url + '?robot=g1')
+  await visit('?robot=g1')
   await page.waitForFunction(() => document.querySelector('#g1-state')?.dataset.state === 'ready')
   assert.equal(await page.locator('#g1-joints tr').count(), 29)
   await page.locator('#g1-crouch').click()
@@ -144,8 +195,57 @@ try {
   await page.locator('#g1-stand').click()
   await page.waitForFunction(() => document.querySelector('#g1-state')?.dataset.state === 'done')
   assert.ok(Math.abs(parseFloat(await page.locator('#g1-height').innerText()) - 0.792) < .003)
+  console.log('Benchmarks, Training Lab, deformables and G1 poses passed')
   assert.deepEqual(errors, [])
-  console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, basketball benchmark, badminton return, deformables, G1 poses, and recorded Training Lab evidence passed.')
+  console.log('Portable core segment passed: actual legacy tour, adapted arms, physical sports, benchmarks, flex and G1 poses; no off-origin/page errors.')
+  }
+  if (segment !== 'core') {
+  // A fresh G1 page separates the long independent linked-step test from
+  // earlier pose actions and releases the previous high-detail WebGL context.
+  await visit('?robot=g1')
+  await page.waitForFunction(() => document.querySelector('#g1-state')?.dataset.state === 'ready')
+  assert.ok(await page.locator('#g1-step-twice').isEnabled())
+  await page.locator('#g1-step-twice').click()
+  const g1Snapshot = () => page.evaluate(() => ({
+    state: document.querySelector('#g1-state')?.dataset.state,
+    time: document.querySelector('#g1-time')?.textContent,
+    stage: document.querySelector('#g1-step-info')?.textContent,
+    status: document.querySelector('#g1-state')?.textContent,
+  }))
+  let telemetry = setInterval(async () => { try { console.log('Linked step', JSON.stringify(await g1Snapshot())) } catch {} }, 20000)
+  try {
+    // Browser is software-rendered in CI; allow wall time without altering
+    // simulation speed or skipping ticks. Fail promptly on a solver fault.
+    await page.waitForFunction(() => ['done','error'].includes(document.querySelector('#g1-state')?.dataset.state), null, {timeout:360000})
+    const final = await g1Snapshot()
+    assert.equal(final.state, 'done', JSON.stringify(final))
+    assert.equal(final.time, '17.46 s')
+  } finally {
+    clearInterval(telemetry)
+    console.log('Linked step final', JSON.stringify(await g1Snapshot()))
+  }
+  assert.match(await page.locator('#g1-step-info').textContent(), /Step 2\/2/)
+  assert.match(await page.locator('#g1-step-info').textContent(), /total pelvis 8.7 cm/)
+  assert.equal(await page.locator('#g1-pads').textContent(), '8 / 8')
+  console.log('Continuous scripted two-step G1 passed')
+  await visit('g1-locomotion')
+  await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#learned-canvas').getAttribute('data-visual-triangles'), '393270')
+  await page.locator('[data-velocity=forward]').click()
+  await page.locator('#learned-start').click()
+  await page.waitForFunction(() => parseFloat(document.querySelector('#learned-time').textContent) >= 4, null, {timeout:180000})
+  await page.locator('[data-velocity=strafe]').click()
+  await page.waitForFunction(() => parseFloat(document.querySelector('#learned-time').textContent) >= 8, null, {timeout:180000})
+  await page.locator('[data-velocity=turn]').click()
+  await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'error' || (document.querySelector('#learned-status')?.dataset.state === 'done' && parseFloat(document.querySelector('#learned-time').textContent) === 21), null, {timeout:360000})
+  assert.equal(await page.locator('#learned-status').getAttribute('data-state'), 'done', await page.locator('#learned-error').textContent())
+  assert.equal(await page.locator('#learned-command').textContent(), 'Stand')
+  assert.ok(parseFloat(await page.locator('#learned-distance').textContent()) > 1)
+  console.log('Offline exact official learned G1 continuously changed commands without resetting')
+  assert.deepEqual(errors, [])
+  console.log('Portable motion segment passed: both linked steps and attributed live learned velocity commands; no off-origin/page errors.')
+  }
+  if (segment === 'all') console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, standard-ball volleyball exchange, physical basketball possession, G1 badminton research, basketball benchmark, badminton return, deformables, G1 poses, linked two-step movement, official learned G1 live command changes, and recorded Training Lab evidence passed.')
 } finally {
   await browser?.close()
   if (server?.exitCode === null) {

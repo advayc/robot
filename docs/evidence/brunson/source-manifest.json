@@ -1,0 +1,364 @@
+{
+  "sourceRepository": "AmoghShrivastava/g1-brunson",
+  "sourceRevision": "ad6b8b5ee002eda437036b0c7985860c865e2786",
+  "sourceLicense": "MIT",
+  "robotAssetsLicense": "BSD-3-Clause Unitree Robotics; see upstream NOTICES.md",
+  "weightRepository": "AmoghShrivastava1/g1-brunson",
+  "weightRevision": "69b3c46d09d5c7b1222fd0ff444bd19214f4dd6a",
+  "weightLicense": "MIT (official model card)",
+  "weights": {
+    "path": "policy_weights.npz",
+    "sha256": "804ce63ae116c93725b9b1eaa5140d8f31b8ea524cf6e76b9f9d7a301ea8e7d0",
+    "size": 927972
+  },
+  "onnx": {
+    "path": "policy.onnx",
+    "sha256": "efc4ade24b126898e95a70db25fecd434b159bcffe7c1382b616399baf804605",
+    "size": 926349
+  },
+  "externalPickleDownloaded": false,
+  "downloadedFiles": [
+    {
+      "path": "LICENSE",
+      "gitBlobSha1": "344220a66ba7428db4c908f314edb009c36a4d3f",
+      "sha256": "13ce331754067e1821fc73428f6683303f502f027df9378b66c3039186e38b4b",
+      "size": 1074
+    },
+    {
+      "path": "NOTICES.md",
+      "gitBlobSha1": "06194792f9ec7dd0e13b29c8886c1e456ef99e67",
+      "sha256": "c9ea7084839414dc32626414105c3cfeca1c6eab0ddc067ea71d15c817756aba",
+      "size": 956
+    },
+    {
+      "path": "README.md",
+      "gitBlobSha1": "d661c4bebdb6c3dd08fcbc0c7f21599c86bfdf13",
+      "sha256": "b9a09932898a82c6f6c9df2c9866db6690592e30ea95a4f7d1e78e3d8a95d361",
+      "size": 16732
+    },
+    {
+      "path": "arena-policy.json",
+      "gitBlobSha1": "e3a931a2b4cb36857c3c2b2ad6d49ca2207083e1",
+      "sha256": "f217b2b2ec9c7d6a87d3d26f7bc3ce9e285244025839466a408cfa7242a4b72c",
+      "size": 830
+    },
+    {
+      "path": "assets/assets/basketball.png",
+      "gitBlobSha1": "99bd4db2829938ed5580754bb24bdc933f3271ee",
+      "sha256": "5cf88202dbe4bd6d3970cf19decba886f806103ca9ba4c33c77dd6f5697e43e5",
+      "size": 2527462
+    },
+    {
+      "path": "assets/assets/g1/head_link.STL",
+      "gitBlobSha1": "2ee5fba15de3ccd4c31774bc7a66de7aeefab770",
+      "sha256": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+      "size": 932784
+    },
+    {
+      "path": "assets/assets/g1/left_ankle_pitch_link.STL",
+      "gitBlobSha1": "69de8490184afc698f633e34bb74e65351bd4689",
+      "sha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+      "size": 71184
+    },
+    {
+      "path": "assets/assets/g1/left_ankle_roll_link.STL",
+      "gitBlobSha1": "8864e9f98103190883d1ba027aba5469925f2bca",
+      "sha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+      "size": 653384
+    },
+    {
+      "path": "assets/assets/g1/left_elbow_link.STL",
+      "gitBlobSha1": "1a96d99ba469960173129084ab6dd3bf8a732a71",
+      "sha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+      "size": 88784
+    },
+    {
+      "path": "assets/assets/g1/left_hip_pitch_link.STL",
+      "gitBlobSha1": "5b751c767ecf03b29c707b19f1faf5367e8d33d2",
+      "sha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+      "size": 181684
+    },
+    {
+      "path": "assets/assets/g1/left_hip_roll_link.STL",
+      "gitBlobSha1": "778437ffe61731915fa4cb7cf2390e9cbe738c43",
+      "sha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+      "size": 192184
+    },
+    {
+      "path": "assets/assets/g1/left_hip_yaw_link.STL",
+      "gitBlobSha1": "383093ab96ed3a099ab79f5d6ed144fc0b7067a9",
+      "sha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+      "size": 296284
+    },
+    {
+      "path": "assets/assets/g1/left_knee_link.STL",
+      "gitBlobSha1": "f2e98e54e8f1980eb62ad25c7a838044c23bbadf",
+      "sha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+      "size": 854884
+    },
+    {
+      "path": "assets/assets/g1/left_rubber_hand.STL",
+      "gitBlobSha1": "c44830f1fd519ee28750cad04d7d0adb209c265f",
+      "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe",
+      "size": 2287484
+    },
+    {
+      "path": "assets/assets/g1/left_shoulder_pitch_link.STL",
+      "gitBlobSha1": "e698311fb12d3f22f018b668c40dab667c39b8d3",
+      "sha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+      "size": 176784
+    },
+    {
+      "path": "assets/assets/g1/left_shoulder_roll_link.STL",
+      "gitBlobSha1": "80bca84aca41137f8270fb35e263dcc5d9658e43",
+      "sha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+      "size": 400284
+    },
+    {
+      "path": "assets/assets/g1/left_shoulder_yaw_link.STL",
+      "gitBlobSha1": "281e699055ffafe094f52a440547eb4b64f83bfa",
+      "sha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+      "size": 249184
+    },
+    {
+      "path": "assets/assets/g1/left_wrist_pitch_link.STL",
+      "gitBlobSha1": "82cc224a8e41251d879502f9809e31d0988ec7f9",
+      "sha256": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9",
+      "size": 85984
+    },
+    {
+      "path": "assets/assets/g1/left_wrist_roll_link.STL",
+      "gitBlobSha1": "f3c263a7ab3fc1e902bf2513064d4bc666c6b59f",
+      "sha256": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c",
+      "size": 356184
+    },
+    {
+      "path": "assets/assets/g1/left_wrist_yaw_link.STL",
+      "gitBlobSha1": "31be4fd45fa18987b35b3386fdce2ce98c798774",
+      "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b",
+      "size": 318684
+    },
+    {
+      "path": "assets/assets/g1/logo_link.STL",
+      "gitBlobSha1": "e9792098504b64b359fbffa983373e5e6fa1b50a",
+      "sha256": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+      "size": 243384
+    },
+    {
+      "path": "assets/assets/g1/pelvis.STL",
+      "gitBlobSha1": "691a779b9c9f4c97f48eaa9edf9eb336ca3b4411",
+      "sha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+      "size": 1060884
+    },
+    {
+      "path": "assets/assets/g1/pelvis_contour_link.STL",
+      "gitBlobSha1": "42434339abf5a0a3816f890389e3e61af3b1e03c",
+      "sha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+      "size": 1805184
+    },
+    {
+      "path": "assets/assets/g1/right_ankle_pitch_link.STL",
+      "gitBlobSha1": "e77d8a2fe1e5d56fac049833d254d6ffa4f6b350",
+      "sha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+      "size": 71184
+    },
+    {
+      "path": "assets/assets/g1/right_ankle_roll_link.STL",
+      "gitBlobSha1": "d4261dd7ccf39dd9c54cad37c1982f1d50e6fccc",
+      "sha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+      "size": 653784
+    },
+    {
+      "path": "assets/assets/g1/right_elbow_link.STL",
+      "gitBlobSha1": "f259e3812efb9985d6463c04d3e8a4b53793a699",
+      "sha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+      "size": 88784
+    },
+    {
+      "path": "assets/assets/g1/right_hip_pitch_link.STL",
+      "gitBlobSha1": "998a0a0f5c248b217cf82c5088d6d365d9654ecd",
+      "sha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+      "size": 181284
+    },
+    {
+      "path": "assets/assets/g1/right_hip_roll_link.STL",
+      "gitBlobSha1": "47b2eebdd36c7289679eebb9583c65a15514e194",
+      "sha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+      "size": 192684
+    },
+    {
+      "path": "assets/assets/g1/right_hip_yaw_link.STL",
+      "gitBlobSha1": "371856427c7cc31ae7463c83f00ef6652c72d672",
+      "sha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+      "size": 296284
+    },
+    {
+      "path": "assets/assets/g1/right_knee_link.STL",
+      "gitBlobSha1": "76d21a3d81e4e34520c5d6b3f28d7e43c1874364",
+      "sha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+      "size": 852284
+    },
+    {
+      "path": "assets/assets/g1/right_rubber_hand.STL",
+      "gitBlobSha1": "0aacffbb8168f0bb588f8cba3f37f9e2c6e0421a",
+      "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67",
+      "size": 2192684
+    },
+    {
+      "path": "assets/assets/g1/right_shoulder_pitch_link.STL",
+      "gitBlobSha1": "3f5b4ed47ade68e83f617ef3fd65cb810e9b0e07",
+      "sha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+      "size": 176784
+    },
+    {
+      "path": "assets/assets/g1/right_shoulder_roll_link.STL",
+      "gitBlobSha1": "179d61753d48b3a55165b81ded2c14e84deb81c2",
+      "sha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+      "size": 401884
+    },
+    {
+      "path": "assets/assets/g1/right_shoulder_yaw_link.STL",
+      "gitBlobSha1": "2ba6076a8853edac5e3e17cffd2c256318e88d92",
+      "sha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+      "size": 249984
+    },
+    {
+      "path": "assets/assets/g1/right_wrist_pitch_link.STL",
+      "gitBlobSha1": "da194543c40df9d492abb0553c06cc614a78caae",
+      "sha256": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477",
+      "size": 79584
+    },
+    {
+      "path": "assets/assets/g1/right_wrist_roll_link.STL",
+      "gitBlobSha1": "26868d2282b7e38c2ba40e00968d2c92c421fbd2",
+      "sha256": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f",
+      "size": 356084
+    },
+    {
+      "path": "assets/assets/g1/right_wrist_yaw_link.STL",
+      "gitBlobSha1": "d788902867014c5984e6029fce822508579f73dc",
+      "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6",
+      "size": 341484
+    },
+    {
+      "path": "assets/assets/g1/torso_link_rev_1_0.STL",
+      "gitBlobSha1": "8a759a709750ad97e1f372db0ebbff246daedcc1",
+      "sha256": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723",
+      "size": 2570584
+    },
+    {
+      "path": "assets/assets/g1/waist_roll_link_rev_1_0.STL",
+      "gitBlobSha1": "a64f330c592582dc31cdf38f4d08cfff06681c5f",
+      "sha256": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97",
+      "size": 85884
+    },
+    {
+      "path": "assets/assets/g1/waist_yaw_link_rev_1_0.STL",
+      "gitBlobSha1": "0fabb63d37627cb77f64c5d2a46cf25d4acc66fc",
+      "sha256": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c",
+      "size": 619984
+    },
+    {
+      "path": "assets/ball_calibration.json",
+      "gitBlobSha1": "5bee3efcb83110389f22f51a82e6dad53dad40f1",
+      "sha256": "f674e0243166251398f680967e90dd643a48b2ec6cdcc7d9221da226e45ee2b6",
+      "size": 483
+    },
+    {
+      "path": "assets/cradle_pose.json",
+      "gitBlobSha1": "63077986fae8b589d7d088dc9a2e558f9a9b836c",
+      "sha256": "a02a960f5eafd2be1e8a3d8467fa74c9ff9726a80957780ca7d9c1df62c698f6",
+      "size": 467
+    },
+    {
+      "path": "assets/g1_dribble_scene.xml",
+      "gitBlobSha1": "38598f94587d0317e6911aa019e8a3605b869370",
+      "sha256": "5b9262f396d6ec85f1b630ec030aa29b54d31aba3dcf46d2b06ed62d6e7b3b4a",
+      "size": 23030
+    },
+    {
+      "path": "assets/g1_dribble_scene_noself.xml",
+      "gitBlobSha1": "5998ed0a39fed1e93e7ece821f403324e7c9346e",
+      "sha256": "faa06a4488eb1dd1d5c649be4ad52a7d5811577cdaf8d6c78d4afcc92cb28ba3",
+      "size": 16550
+    },
+    {
+      "path": "assets/g1_robot.xml",
+      "gitBlobSha1": "bf000f6cdf94b3f0726b602ff6a8ab8917be2605",
+      "sha256": "82c139887531cae2fafce0c4217f1771de8dd4f0be81734bd09cc254ad76a27b",
+      "size": 21300
+    },
+    {
+      "path": "assets/provenance/README.md",
+      "gitBlobSha1": "d1b8ce0f1859bf5f8ae8c4405533434f1d6c13be",
+      "sha256": "252ede83ad02829c216f7c1beeeccd334674b9d5553f3ba7913178a5bae6fb54",
+      "size": 5994
+    },
+    {
+      "path": "assets/provenance/g1_29dof_rev_1_0.urdf",
+      "gitBlobSha1": "875c2d9b609f91890f4d0c802f35c5a84524de30",
+      "sha256": "4aa267edc4eb2458f43c15efb4a29590006112fa188005e8c5a79867f46eb629",
+      "size": 33452
+    },
+    {
+      "path": "assets/provenance/g1_29dof_rev_1_0.xml",
+      "gitBlobSha1": "16b799d5ca832ac7e2b61ab2df39e5f49db4259b",
+      "sha256": "165fa7a5275745e45fa25e1bc78010c1055d81bb81c013b3c7bc8b9347a3b9c3",
+      "size": 25820
+    },
+    {
+      "path": "assets/provenance/unitree_rl_mjlab_g1.xml",
+      "gitBlobSha1": "62c90f109efe4677e97172463539d7722deb67da",
+      "sha256": "56539bc76eadb05dd439c47de94df52130ea8fa243d08bdddd9cbc32dd4c78a0",
+      "size": 21462
+    },
+    {
+      "path": "assets/stance.json",
+      "gitBlobSha1": "59cc454c71d4d8bb67fe496a63326427910157f1",
+      "sha256": "6bdb0668229ad967adf793a8dfaa81122be9b7cd146be236ef82a077905fe485",
+      "size": 3504
+    },
+    {
+      "path": "assets/urdf_verification.json",
+      "gitBlobSha1": "896da4a4d68ceec13ade1d4f43f9ee21aa598e25",
+      "sha256": "9333fd8a9f0b1ab70249730a69fd6f4b4326212c802a83521332637a89460f2c",
+      "size": 6937
+    },
+    {
+      "path": "dribble_env.py",
+      "gitBlobSha1": "a7abca45f184dbd0cab9a9bc96e9297e8eca4ad8",
+      "sha256": "d497e3e1f35d06ef2f6c337c1f786106f53920fb9f46952c03cefc580d00ab3e",
+      "size": 53924
+    },
+    {
+      "path": "evaluate_mjx.py",
+      "gitBlobSha1": "8a9199fd23ebd7fbb69e8bd25f2531062ee1f270",
+      "sha256": "c7ecc81c23a6582dd342ee17ee28fe7ab1fdffafea5e475df2b4929d88e7912d",
+      "size": 7126
+    },
+    {
+      "path": "export_policy.py",
+      "gitBlobSha1": "676521e01734f32719ebbef78faefdcc8a04e782",
+      "sha256": "972c2cec3c00496a6df0ee845ca8470d5c465e62e9308315b6debfd700f93bfe",
+      "size": 2711
+    },
+    {
+      "path": "policy.py",
+      "gitBlobSha1": "2313424788dee89c2810408579e6e5b4dead8a3a",
+      "sha256": "c5a61405a8c400af2bad761693f3565e42776e2c4b9a01e98a179de4f905b4d4",
+      "size": 8251
+    },
+    {
+      "path": "requirements-train.txt",
+      "gitBlobSha1": "75b7d2853a2ff079d4a121c88dbd1a8e188f3a4f",
+      "sha256": "7ed8c2ba7ce4b81aa055cd52f6a7881fdf5ee34b6aea457ce2eb063217bf9583",
+      "size": 164
+    },
+    {
+      "path": "train.py",
+      "gitBlobSha1": "c519193c3b6209e747457fee4da6375555d5e0d7",
+      "sha256": "ffcaa5136992ea094bffee6d3b88e47f197f266f45ceeb1cc75eaeb774987140",
+      "size": 5048
+    }
+  ]
+}

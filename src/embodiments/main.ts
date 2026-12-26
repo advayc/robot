@@ -8,6 +8,13 @@ import binary from '@mujoco/mujoco/mujoco.wasm?url'
 import { floor, contact } from '../scene/floor'
 import { Go2World, assetFingerprint, validateGo2Spec, type PoseTarget } from './go2'
 import { G1World, validateG1Spec } from './g1'
+import {
+  validateG1StepPlan,
+  validateG1TwoStepPlan,
+  type G1StepPlan,
+  type G1TwoStepPlan,
+  type SwingSide,
+} from './g1-step'
 
 export type PoseKind = 'go2' | 'g1'
 type PoseWorld = Go2World | G1World
@@ -261,7 +268,31 @@ export async function mountGo2(): Promise<PoseSession> {
   return mountPoseLab('go2')
 }
 export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
-  const { element, button, status, showError, clearError } = poseUI(kind)
+  const ui = poseUI(kind)
+  const { element, button, clearError } = ui
+  let stepPlan: G1StepPlan | undefined
+  let chainPlan: G1TwoStepPlan | undefined
+  let stepHome = false
+  let stepUsed = false
+  function stepControls(tag: State) {
+    if (kind !== 'g1') return
+    button('step').disabled = !stepPlan || !stepHome || tag !== 'ready'
+    button('step-twice').disabled = !chainPlan || button('step').disabled
+    element<HTMLSelectElement>('step-side').disabled = button('step').disabled
+    if (stepUsed) {
+      button('stand').disabled = true
+      button('crouch').disabled = true
+    }
+  }
+  function status(tag: State, text: string) {
+    ui.status(tag, text)
+    stepControls(tag)
+  }
+  function showError(e: unknown) {
+    stepHome = false
+    ui.showError(e)
+    stepControls('error')
+  }
   const root = import.meta.env.BASE_URL + 'embodiments/' + kind
   const canvas = element<HTMLCanvasElement>('canvas')
   status('loading', 'Loading model…')
@@ -287,6 +318,31 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
     spec.id === 'go2'
       ? new Go2World(mj, new TextDecoder().decode(xml), spec)
       : new G1World(mj, new TextDecoder().decode(xml), spec)
+  if (world instanceof G1World && world.spec.scriptedStepSha256) {
+    try {
+      const script = await bytes(root + '-forward-step.json')
+      if ((await assetFingerprint(script)) !== world.spec.scriptedStepSha256)
+        throw new Error('Script checksum does not match this G1 model.')
+      stepPlan = validateG1StepPlan(JSON.parse(new TextDecoder().decode(script)), world.spec)
+      stepHome = true
+    } catch {
+      // The original stand/squat lab remains usable if the optional exact
+      // scripted trajectory could not be loaded or verified.
+      stepPlan = undefined
+      stepHome = false
+    }
+  }
+  if (world instanceof G1World && stepPlan && world.spec.scriptedChainSha256) {
+    try {
+      const chain = await bytes(root + '-two-step.json')
+      if ((await assetFingerprint(chain)) !== world.spec.scriptedChainSha256)
+        throw new Error('Two-step checksum mismatch.')
+      chainPlan = validateG1TwoStepPlan(JSON.parse(new TextDecoder().decode(chain)), world.spec, stepPlan)
+    } catch {
+      // A missing or incompatible chain never blocks the independent single step.
+      chainPlan = undefined
+    }
+  }
   let view: View
   try {
     view = new View(world, model.scene, canvas)
@@ -320,7 +376,27 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
     element('height').textContent = z.toFixed(3) + ' m'
     element('tilt').textContent = ((tilt * 180) / Math.PI).toFixed(1) + '°'
     element('feet').textContent = world.footContacts + (kind === 'g1' ? ' / 2' : ' / 4')
-    if (world instanceof G1World) element('pads').textContent = world.padContacts + ' / 8'
+    if (world instanceof G1World) {
+      element('pads').textContent = world.padContacts + ' / 8'
+      const t = world.stepTelemetry
+      element('step-info').textContent = t
+        ? (t.stepCount === 2 ? 'Step ' + t.stepIndex + '/2 · ' : '') +
+          t.stage.replaceAll('-', ' ') +
+          ' · foot ' +
+          (100 * t.footAdvance).toFixed(1) +
+          ' cm · clearance ' +
+          (100 * t.swingClearance).toFixed(1) +
+          (t.stepCount === 2 ? ' cm · total pelvis ' : ' cm · pelvis ') +
+          (100 * t.totalRootAdvance).toFixed(1) +
+          ' cm'
+        : stepPlan
+          ? stepHome
+            ? chainPlan
+              ? 'Verified from reset · one or two steps'
+              : 'Verified from reset · one step'
+            : 'Reset before a scripted step'
+          : 'Step plan unavailable for this model'
+    }
     element('time').textContent = world.time.toFixed(2) + ' s'
     const forces = world instanceof G1World ? world.d.actuator_force : world.d.ctrl
     element('torque').textContent =
@@ -333,32 +409,61 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
     }
   }
   let movement: Generator<void, void, unknown> | undefined
-  let action: PoseTarget = 'stand'
+  let action: PoseTarget | 'scripted-step' | 'scripted-two-step' = 'stand'
   let paused = false
   let last = performance.now()
   let remainder = 0
   let active = false
   let animation = 0
+  function motionLabel() {
+    return action === 'scripted-two-step'
+      ? 'Stepping twice…'
+      : action === 'scripted-step'
+        ? 'Stepping…'
+        : action === 'stand'
+          ? 'Standing…'
+          : kind === 'g1'
+            ? 'Squatting…'
+            : 'Crouching…'
+  }
   function start(target: PoseTarget) {
-    if (movement || !active) return
+    if (movement || !active || stepUsed) return
+    stepHome = false
     action = target
     clearError()
     movement = world.move(target)
     paused = false
     remainder = 0
     last = performance.now()
-    status('running', target === 'stand' ? 'Standing…' : kind === 'g1' ? 'Squatting…' : 'Crouching…')
+    status('running', motionLabel())
   }
   button('stand').onclick = () => start('stand')
   button('crouch').onclick = () => start('crouch')
+  if (world instanceof G1World) {
+    const startScripted = (count: 1 | 2) => {
+      if (!active || movement || !stepPlan || !stepHome || stepUsed || (count === 2 && !chainPlan)) return
+      const side = element<HTMLSelectElement>('step-side').value as SwingSide
+      action = count === 2 ? 'scripted-two-step' : 'scripted-step'
+      stepHome = false
+      stepUsed = true
+      clearError()
+      movement =
+        count === 2
+          ? world.scriptedTwoSteps(stepPlan, chainPlan!, side)
+          : world.scriptedStep(stepPlan, side)
+      paused = false
+      remainder = 0
+      last = performance.now()
+      status('running', motionLabel())
+    }
+    button('step').onclick = () => startScripted(1)
+    button('step-twice').onclick = () => startScripted(2)
+  }
   button('pause').onclick = () => {
     if (!movement) return
     paused = !paused
     last = performance.now()
-    status(
-      paused ? 'paused' : 'running',
-      paused ? 'Paused' : action === 'stand' ? 'Standing…' : kind === 'g1' ? 'Squatting…' : 'Crouching…',
-    )
+    status(paused ? 'paused' : 'running', paused ? 'Paused' : motionLabel())
   }
   function reset() {
     movement = undefined
@@ -366,6 +471,8 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
     remainder = 0
     try {
       world.reset()
+      stepUsed = false
+      stepHome = !!stepPlan
       measure()
       view.draw(true)
       clearError()
@@ -394,13 +501,19 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
             movement = undefined
             status(
               'done',
-              action === 'stand'
-                ? 'Stand complete'
-                : kind === 'g1'
-                  ? 'Squat complete'
-                  : 'Crouch complete',
+              action === 'scripted-two-step'
+                ? '2 steps complete'
+                : action === 'scripted-step'
+                  ? 'Step complete'
+                  : action === 'stand'
+                    ? 'Stand complete'
+                    : kind === 'g1'
+                      ? 'Squat complete'
+                      : 'Crouch complete',
             )
             measure()
+            if (action === 'scripted-step' || action === 'scripted-two-step')
+              element('step-info').textContent += ' · reset before repeat'
             break
           }
           remainder -= world.dt
@@ -445,6 +558,8 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
       remainder = 0
       try {
         world.reset()
+        stepUsed = false
+        stepHome = !!stepPlan
         measure()
         clearError()
         status('ready', 'Ready · standing')

@@ -28,7 +28,14 @@
     "test:badminton": "node tests/badminton-browser.mjs",
     "test:g1": "node tests/g1-workbench.mjs",
     "test:humanoid-arena": "node tests/humanoid-arena-browser.mjs",
-    "test:humanoid-defense": "node tests/humanoid-defense-browser.mjs"
+    "test:humanoid-defense": "node tests/humanoid-defense-browser.mjs",
+    "test:humanoid-pass": "node tests/humanoid-pass-browser.mjs",
+    "test:humanoid-exchange": "node tests/humanoid-exchange-browser.mjs",
+    "test:g1-step": "node tests/g1-step-browser.mjs",
+    "test:g1-two-step": "node tests/g1-two-step-browser.mjs",
+    "test:g1-carry": "node tests/g1-basketball-carry-browser.mjs",
+    "test:humanoid-badminton": "node tests/humanoid-badminton-browser.mjs",
+    "test:g1-learned": "node tests/g1-official-learned-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",

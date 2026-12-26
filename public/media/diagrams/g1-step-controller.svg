@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+<title id="title">G1 supported single step</title>
+<desc id="desc">Four bounded stages produce original position-servo targets. MuJoCo free-base physics computes a true stance-supported swing and recovery; measured balance, contact and force gates must pass.</desc>
+<rect width="1080" height="560" fill="#fdfdfc"/>
+<text x="40" y="43.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">G1 / SCRIPTED SINGLE STEP</tspan>
+</text>
+<rect x="36" y="82" width="228" height="128" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="51" y="118.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">1. Reset + lower</tspan>
+</text>
+<text x="51" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">Home keyframe</tspan>
+<tspan x="51" dy="23.94">3s settle + shallow</tspan>
+<tspan x="51" dy="23.94">controlled knee bend</tspan>
+</text>
+<rect x="295" y="82" width="228" height="128" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="310" y="118.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="310" dy="0">2. Weight shift</tspan>
+</text>
+<text x="310" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="310" dy="0">Quintic joint targets</tspan>
+<tspan x="310" dy="23.94">Move COM toward</tspan>
+<tspan x="310" dy="23.94">stance foot</tspan>
+</text>
+<rect x="554" y="82" width="228" height="128" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="569" y="118.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="569" dy="0">3. Lift + plant</tspan>
+</text>
+<text x="569" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="569" dy="0">Full sole airborne</tspan>
+<tspan x="569" dy="23.94">Other foot supports</tspan>
+<tspan x="569" dy="23.94">Forward placement</tspan>
+</text>
+<rect x="813" y="82" width="228" height="128" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="828" y="118.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="828" dy="0">4. Recover</tspan>
+</text>
+<text x="828" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="828" dy="0">Recenter posture</tspan>
+<tspan x="828" dy="23.94">Both feet grounded</tspan>
+<tspan x="828" dy="23.94">3s final hold</tspan>
+</text>
+<polyline points="264,146 295,146" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M286.22 150.79 L295 146 L286.22 141.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="523,146 554,146" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M545.22 150.79 L554 146 L545.22 141.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="782,146 813,146" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M804.22 150.79 L813 146 L804.22 141.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="927,210 927,254 540,254 540,283" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M535.21 274.22 L540 283 L544.79 274.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="270" y="283" width="540" height="126" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="285" y="319.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="285" dy="0">Measured MuJoCo free-base dynamics</tspan>
+</text>
+<text x="285" y="350.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="285" dy="0">29 original force-limited position servos · 2 ms ticks</tspan>
+<tspan x="285" dy="23.94">Gravity, contact and real displacement only</tspan>
+<tspan x="285" dy="23.94">No root teleportation, no learned policy</tspan>
+</text>
+<polyline points="540,409 540,444 274,444 274,465" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M269.21 456.22 L274 465 L278.79 456.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,444 815,444 815,465" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M810.21 456.22 L815 465 L819.79 456.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="465" width="468" height="88" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="55" y="501.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">Fail gate → stop and reset</tspan>
+</text>
+<text x="55" y="532.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Tilt, stance loss, force/position, slipping</tspan>
+</text>
+<rect x="571" y="465" width="468" height="88" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="586" y="501.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="586" dy="0">Verified one-step recovery</tspan>
+</text>
+<text x="586" y="532.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="586" dy="0">~71 mm foot advance · 8/8 pads · reset</tspan>
+</text>
+</svg>

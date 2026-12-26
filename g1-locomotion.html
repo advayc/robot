@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot · Learned G1 locomotion</title>
+    <meta
+      name="description"
+      content="Execute Unitree's attributed official pre-trained G1 walking policy with real MuJoCo dynamics, ONNX Runtime WASM and live movement commands."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
+      <nav aria-label="Pages">
+        <a href="/" aria-current="page">Simulator</a><a href="/learn" class="hide-small">Learn</a
+        ><a href="/arena">Arena</a><a href="/training" class="hide-small">Training lab</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap learned-main">
+      <p class="eyebrow">Robot · Official pretrained baseline</p>
+      <h1>Walk with G1.</h1>
+      <p class="lead">
+        The complete Unitree G1 body, controlled by Unitree's own licensed trained velocity policy. Choose
+        a live movement command and watch the robot's feet make real physical contact, with no animation
+        or root translation.
+      </p>
+      <section class="learned-stage" aria-label="Physical learned G1 locomotion simulator">
+        <div class="learned-view">
+          <canvas
+            id="learned-canvas"
+            tabindex="0"
+            aria-label="Official detailed Unitree G1 with policy-driven simulated walking on a fixed grid. Drag to orbit and zoom."
+          ></canvas>
+          <div class="learned-overlay">
+            <div class="learned-pill">
+              <strong>Unitree G1</strong
+              ><span id="learned-status" role="status" data-state="loading">Loading official model…</span
+              ><span>ONNX Runtime · WASM</span>
+            </div>
+            <div class="learned-pill">
+              <strong id="learned-command">Walk forward</strong
+              ><span>Distance · <span id="learned-distance">0.00 m</span></span
+              ><span id="learned-time">0.00 s</span>
+            </div>
+          </div>
+        </div>
+        <div class="learned-readings" aria-label="Measured actual solver state">
+          <span>Forward / lateral · <strong id="learned-velocity">0.00 / 0.00 m/s</strong></span
+          ><span>Feet · <strong id="learned-contacts">○ ○ · 0/0 swings</strong></span
+          ><span>Peak tilt · <strong id="learned-tilt">0.0°</strong></span
+          ><span>Peak force limit · <strong id="learned-force">0%</strong></span
+          ><span id="learned-rate">1× target</span>
+        </div>
+        <div class="learned-toolbar">
+          <div class="learned-commands" aria-label="Velocity command">
+            <button class="button" type="button" data-velocity="stand" aria-pressed="false" disabled>
+              Stand</button
+            ><button class="button" type="button" data-velocity="forward" aria-pressed="true" disabled>
+              Forward</button
+            ><button class="button" type="button" data-velocity="fast" aria-pressed="false" disabled>
+              Faster</button
+            ><button class="button" type="button" data-velocity="strafe" aria-pressed="false" disabled>
+              Strafe left</button
+            ><button class="button" type="button" data-velocity="turn" aria-pressed="false" disabled>
+              Curve left</button
+            ><button class="button" type="button" data-velocity="reverse" aria-pressed="false" disabled>
+              Reverse
+            </button>
+          </div>
+          <button class="button primary" id="learned-start" type="button" disabled>Start</button
+          ><button class="button" id="learned-pause" type="button" disabled>Pause</button
+          ><button class="button" id="learned-reset" type="button" disabled>Reset</button>
+        </div>
+        <p id="learned-error" role="alert" hidden></p>
+      </section>
+      <section class="learned-detail">
+        <div>
+          <p class="eyebrow">Training-exact model</p>
+          <h2>Actual learned locomotion.</h2>
+        </div>
+        <div>
+          <p>
+            This is Unitree's official pretrained baseline, not a model trained by Robot. The exact
+            98-dimensional observation, 29-action output, original 50 Hz policy and 200 Hz
+            training-compatible physics are preserved. The model is intentionally separate from the
+            high-gain scripted G1 pose/step practice. The full detailed CAD robot follows all 30 dynamic
+            physical links; the floor grid is stationary. Commands may change while the robot runs; after
+            18 seconds, it returns to stand for three seconds. Reset starts another bounded trial.
+            Real-time cadence is the target; slower devices visibly lag without skipping physics.
+          </p>
+          <p>
+            <strong>Measured native + WASM:</strong> six independent eight-second trials complete without
+            falls. The 0.5 m/s command achieves 0.495 m/s and the 1.0 m/s command achieves 1.007 m/s;
+            lateral 0.4 achieves 0.318 m/s. Curved walking achieves 0.295 m/s and 0.784 rad/s, reverse
+            −0.262 m/s. Two additional 21 s/15 s native command-transition sequences retain policy history
+            and finish upright, without state resets between movements. Removing only visually masked,
+            zero-density meshes from the physics file changed no measured qpos (exact full-versus-compact
+            parity).
+          </p>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-official-velocity.svg"
+              width="1080"
+              height="600"
+              alt="Official 98-input 29-action Unitree actor; continuous policy state feeds original training-compatible force-limited servos and actual MuJoCo contact."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-official-velocity.excalidraw"
+                >Editable Excalidraw control-loop diagram</a
+              >
+            </figcaption>
+          </figure>
+          <p>
+            This is simulation-only ordinary locomotion, not ball handling, team sports, physical robot
+            deployment, or an original trained model. <a href="/">Back to the main robot workbench</a> ·
+            <a
+              href="https://github.com/unitreerobotics/unitree_rl_mjlab/tree/9f77178c50d4276d9649689c4901b450a4069bb6"
+              >Original Unitree project (Apache-2.0)</a
+            >.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

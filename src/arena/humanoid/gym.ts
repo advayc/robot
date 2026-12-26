@@ -7,14 +7,16 @@ import type { MjData, MjModel } from '@mujoco/mujoco'
 import type { Engine } from '../../sim/physics'
 import { geometry, flatLine } from '../view'
 
-export type GymCamera = 'court' | 'close' | 'side' | 'top'
+export type GymCamera = 'wide' | 'court' | 'close' | 'side' | 'top'
 export type G1Visual = { renderedBodies: string[]; visualTriangles: number; glbSha256: string }
 export type GymPhysics = { m: MjModel; d: MjData; time: number }
 type Player = { prefix: string; name: string }
 type Spec = {
   players: Player[]
   ballGeom: string
-  hoopBody: string
+  hoopBody?: string
+  sport?: 'badminton'
+  equipmentBodies?: string[]
   gymBounds?: [number, number]
   cameraTarget?: [number, number, number]
 }
@@ -111,7 +113,10 @@ export class HumanoidGym {
   private lastTrace = -1
   private trail: T.Line
   private cameraMode: GymCamera = 'court'
+  private sport?: 'badminton'
   private baseTarget: T.Vector3
+  private wideTarget: T.Vector3
+  private wideDistance: number
   private moving?: { start: number; from: T.Vector3; to: T.Vector3; old: T.Vector3; target: T.Vector3 }
   private userCamera = false
   private dirty = true
@@ -124,6 +129,7 @@ export class HumanoidGym {
     manifest: G1Visual,
     spec: Spec,
   ) {
+    this.sport = spec.sport
     this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = T.PCFShadowMap
@@ -172,47 +178,67 @@ export class HumanoidGym {
     const [x, y] = spec.gymBounds ?? [floorSize[0], floorSize[1]]
     this.floor = new T.Mesh(
       new T.PlaneGeometry(x * 2, y * 2),
-      new T.MeshStandardMaterial({ map: maple(), roughness: 0.45, metalness: 0 }),
+      new T.MeshStandardMaterial({
+        map: this.sport === 'badminton' ? null : maple(),
+        color: this.sport === 'badminton' ? 0x297467 : 0xffffff,
+        roughness: 0.45,
+        metalness: 0,
+      }),
     )
     this.floor.receiveShadow = true
     this.scene.add(this.floor)
+    this.wideTarget = new T.Vector3(this.sport === 'badminton' ? 0 : -Math.min(x * 0.18, 0.8), 0, 0.55)
+    this.wideDistance = Math.max(
+      4,
+      Math.min(
+        this.sport === 'badminton' ? 17 : 10.5,
+        Math.hypot(x, y) * (this.sport === 'badminton' ? 2.35 : 1.45),
+      ),
+    )
     this.buildGym(x, y)
-    const hoop = engine.mj_name2id(m, 1, spec.hoopBody)
+    const hoop = spec.hoopBody ? engine.mj_name2id(m, 1, spec.hoopBody) : -1
+    const equipment = new Set((spec.equipmentBodies ?? []).map((n) => engine.mj_name2id(m, 1, n)))
     const ballId = engine.mj_name2id(m, 5, spec.ballGeom)
-    if (hoop < 1 || ballId < 0) throw new Error('Missing actual basketball or hoop.')
+    if (ballId < 0 || (this.sport !== 'badminton' && hoop < 1) || equipment.has(-1))
+      throw new Error('Missing physical sports equipment.')
     for (let i = 0; i < m.ngeom; i++) {
       const body = m.geom_bodyid[i]
       if (i === floorId || this.bodyGroups.has(body)) continue
       // Only actual sports equipment is rendered here. Collision proxies on
       // official robot bodies are already represented by the full CAD meshes.
       const name = engine.mj_id2name(m, 5, i)
-      if (i !== ballId && body !== hoop && !name.startsWith('sports_')) continue
+      if (i !== ballId && body !== hoop && !equipment.has(body) && !name.startsWith('sports_')) continue
       const size = Array.from(m.geom_size.slice(i * 3, i * 3 + 3) as Float64Array)
       const rgba = Array.from(m.geom_rgba.slice(i * 4, i * 4 + 4) as Float32Array)
       const isBall = i === ballId,
         isBoard = name === 'backboard'
+      const badminton = this.sport === 'badminton',
+        stringbed = name === 'racket_face',
+        net = name === 'net'
       const mesh = new T.Mesh(
-        geometry(m.geom_type[i], size),
+        m.geom_type[i] === 7 ? this.meshGeometry(m, i) : geometry(m.geom_type[i], size),
         new T.MeshStandardMaterial({
-          color: isBall ? 0xffffff : new T.Color(rgba[0], rgba[1], rgba[2]),
-          map: isBall ? ballSkin() : null,
+          color: isBall && !badminton ? 0xffffff : new T.Color(rgba[0], rgba[1], rgba[2]),
+          map: isBall && !badminton ? ballSkin() : null,
           roughness: isBall ? 0.84 : isBoard ? 0.18 : 0.36,
           metalness: isBall || isBoard ? 0 : 0.2,
-          transparent: isBoard,
-          opacity: isBoard ? 0.65 : 1,
+          transparent: isBoard || net || stringbed,
+          opacity: net ? 0.12 : stringbed ? 0.36 : isBoard ? 0.65 : 1,
         }),
       )
       if (isBall) this.ball = mesh
       if (isBoard) this.board(mesh, size)
+      if (net) this.badmintonNet(mesh, size)
       mesh.castShadow = !isBoard
       mesh.receiveShadow = true
       this.dynamic.set(i, mesh)
       this.scene.add(mesh)
     }
     // Net cords are an explicit visual-only attachment to the actual rim.
-    const hp = world.d.xpos.slice(hoop * 3, hoop * 3 + 3) as Float64Array
+    const hp =
+      hoop >= 1 ? (world.d.xpos.slice(hoop * 3, hoop * 3 + 3) as Float64Array) : new Float64Array(3)
     const rimId = engine.mj_name2id(m, 5, 'rim_0')
-    if (rimId >= 0) {
+    if (hoop >= 1 && rimId >= 0) {
       const rp = world.d.geom_xpos.slice(rimId * 3, rimId * 3 + 3) as Float64Array
       const radius = Math.hypot(rp[0] - hp[0], rp[1] - hp[1])
       const r = radius || 0.22
@@ -240,6 +266,7 @@ export class HumanoidGym {
       this.scene.add(this.net)
       this.basketballPaint(hp[0], hp[1], x, y)
     }
+    if (this.sport === 'badminton') this.badmintonPaint()
     this.trace.setAttribute(
       'position',
       new T.BufferAttribute(this.traceCoords, 3).setUsage(T.DynamicDrawUsage),
@@ -260,7 +287,7 @@ export class HumanoidGym {
     this.orbit.enableDamping = true
     this.orbit.dampingFactor = 0.12
     this.orbit.minDistance = 1.4
-    this.orbit.maxDistance = 12
+    this.orbit.maxDistance = this.sport === 'badminton' ? 28 : 12
     this.orbit.maxPolarAngle = Math.PI / 2 - 0.045
     this.orbit.addEventListener('start', () => {
       this.moving = undefined
@@ -383,6 +410,53 @@ export class HumanoidGym {
       for (let a = -x * 0.65; a < x * 0.7; a += 0.9) box(0.035, 0.04, z, a, py, z / 2, padding)
     }
   }
+  private meshGeometry(m: MjModel, i: number) {
+    const id = m.geom_dataid[i],
+      av = m.mesh_vertadr[id] * 3,
+      af = m.mesh_faceadr[id] * 3
+    const g = new T.BufferGeometry()
+    if (id < 0) throw new Error('Missing actual sports mesh')
+    g.setAttribute(
+      'position',
+      new T.Float32BufferAttribute(
+        Array.from(m.mesh_vert.slice(av, av + m.mesh_vertnum[id] * 3) as Float32Array),
+        3,
+      ),
+    )
+    g.setIndex(Array.from(m.mesh_face.slice(af, af + m.mesh_facenum[id] * 3) as Int32Array))
+    g.computeVertexNormals()
+    return g
+  }
+  private badmintonNet(mesh: T.Mesh, size: number[]) {
+    const [, y, z] = size
+    // Visible woven cords on the physical thin contact volume. The net
+    // collider remains a box; no visual-only collision or scoring.
+    for (let a = -y; a <= y + 0.001; a += 0.085)
+      mesh.add(flatLine([new T.Vector3(0, a, -z), new T.Vector3(0, a, z)], 0xe9eceb, 0.8))
+    for (let h = -z; h <= z + 0.001; h += 0.085)
+      mesh.add(flatLine([new T.Vector3(0, -y, h), new T.Vector3(0, y, h)], 0xe9eceb, 0.8))
+    const tape = new T.Mesh(
+      new T.BoxGeometry(0.024, y * 2, 0.037),
+      new T.MeshBasicMaterial({ color: 0xffffff }),
+    )
+    tape.position.z = z - 0.0185
+    mesh.add(tape)
+  }
+  private badmintonPaint() {
+    const line = (a: number, b: number, c: number, d: number) => {
+      const strip = new T.Mesh(
+        new T.PlaneGeometry(Math.hypot(c - a, d - b), 0.04),
+        new T.MeshBasicMaterial({ color: 0xffffff }),
+      )
+      strip.position.set((a + c) / 2, (b + d) / 2, 0.003)
+      strip.rotation.z = Math.atan2(d - b, c - a)
+      this.scene.add(strip)
+    }
+    for (const y of [-3.05, -2.59, 2.59, 3.05]) line(-6.7, y, 6.7, y)
+    for (const x of [-6.7, -5.94, -1.98, 1.98, 5.94, 6.7]) line(x, -3.05, x, 3.05)
+    line(-6.7, 0, -1.98, 0)
+    line(1.98, 0, 6.7, 0)
+  }
   private basketballPaint(hx: number, hy: number, x: number, y: number) {
     const z = 0.0035,
       white = 0xf8f5e9,
@@ -396,8 +470,8 @@ export class HumanoidGym {
       this.scene.add(stripe)
     }
     const extentX = Math.min(x - 0.1, Math.max(hx + 0.5, 2)),
-      extentY = Math.min(y - 0.12, 1.85)
-    const left = -Math.min(x - 0.1, 2.0)
+      extentY = Math.min(y - 0.12, 2.6)
+    const left = -Math.min(x - 0.1, 3.8)
     line(left, -extentY, extentX, -extentY, white)
     line(extentX, -extentY, extentX, extentY, white)
     line(extentX, extentY, left, extentY, white)
@@ -428,7 +502,8 @@ export class HumanoidGym {
       }
     }
     arc(near, hy, 0.46, Math.PI / 2, (3 * Math.PI) / 2)
-    arc(hx, hy, 1.28, Math.PI / 2, (3 * Math.PI) / 2)
+    arc(hx, hy, 1.85, Math.PI / 2, (3 * Math.PI) / 2)
+    arc(left, 0, 0.65, -Math.PI / 2, Math.PI / 2)
   }
   private board(mesh: T.Mesh, size: number[]) {
     const [x, y, z] = size,
@@ -516,15 +591,24 @@ export class HumanoidGym {
   setCamera(mode: GymCamera, animate = true) {
     this.cameraMode = mode
     this.userCamera = false
-    const target = mode === 'close' ? new T.Vector3(0.1, 0, 0.86) : this.baseTarget.clone()
+    const target =
+      mode === 'wide'
+        ? this.wideTarget.clone()
+        : mode === 'close'
+          ? new T.Vector3(this.sport === 'badminton' ? -2.12 : 0.1, 0, 0.86)
+          : this.baseTarget.clone()
     const offset =
-      mode === 'close'
-        ? new T.Vector3(1.55, -1.9, 0.68)
-        : mode === 'side'
-          ? new T.Vector3(0.15, -3.5, 0.55)
-          : mode === 'top'
-            ? new T.Vector3(0, -0.01, 4.7)
-            : new T.Vector3(2, -3.8, 1.55)
+      mode === 'wide'
+        ? new T.Vector3(1.4, -this.wideDistance, this.wideDistance * 0.55)
+        : mode === 'close'
+          ? new T.Vector3(1.55, -1.9, 0.68)
+          : mode === 'side'
+            ? new T.Vector3(0.15, -3.5, 0.55)
+            : mode === 'top'
+              ? new T.Vector3(0, -0.01, this.sport === 'badminton' ? 17 : 4.7)
+              : this.sport === 'badminton'
+                ? new T.Vector3(1.2, -7.8, 3.2)
+                : new T.Vector3(2, -3.8, 1.55)
     const to = target.clone().addScaledVector(offset, Math.max(1, 1.1 / this.camera.aspect))
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       this.moving = {

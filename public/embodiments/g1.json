@@ -491,5 +491,7 @@
       "right_contact_2",
       "right_contact_3"
     ]
-  }
+  },
+  "scriptedStepSha256": "e578444aab705f80f74df809b08af22742caeb3e9deae34bfd911dbdb0670761",
+  "scriptedChainSha256": "5c274ac8e6d490e8f15b08c30ce7de2fd7d0ff3bba322d07c3f1263efc81677c"
 }

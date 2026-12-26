@@ -1,0 +1,18 @@
+{
+  "test": "tests/g1-step-browser.mjs",
+  "site": "Actual static Next.js export /?robot=g1",
+  "result": {
+    "rightScriptedStep": true,
+    "actualPoseTime": "8.79 s",
+    "recoveredPads": 8,
+    "pause": "0.27 s",
+    "resetRequired": true,
+    "secondLeftAttemptReset": true,
+    "accessibilityViolations": 0,
+    "mobileWidths": [
+      390,
+      320
+    ],
+    "errors": []
+  }
+}

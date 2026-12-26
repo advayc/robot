@@ -2,7 +2,12 @@ import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import type { PairedDefenseWorld } from './world'
+type CourtRenderWorld = Pick<PairedDefenseWorld, 'd' | 'spec' | 'bodies' | 'padGroups' | 'ball'> & {
+  ballRadius?: number
+  volleyball?: boolean
+}
 import { contact } from '../scene/floor'
+import { volleyballTexture } from './volleyball'
 /** Full official body meshes bound to both independent sets of live solver poses. */
 export class CourtView {
   private renderer: T.WebGLRenderer
@@ -12,12 +17,13 @@ export class CourtView {
   private links = new Map<number, T.Group>()
   private shadows: { id: number; mesh: ReturnType<typeof contact> }[] = []
   private ball: T.Mesh
+  private ballTexture?: T.DataTexture
   private dirty = true
   private resize: ResizeObserver
   private theme: MutationObserver
   constructor(
     private canvas: HTMLCanvasElement,
-    w: PairedDefenseWorld,
+    w: CourtRenderWorld,
     model: T.Group,
   ) {
     this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
@@ -103,7 +109,7 @@ export class CourtView {
       mesh.receiveShadow = true
       this.scene.add(mesh)
     }
-    // Net grid below the physical top rail is explicitly visual-only.
+    // Render grid; the pass model has a separate ball-only collision surface.
     const netMat = new T.LineBasicMaterial({ color: 0x566a6c, opacity: 0.55, transparent: true })
     const netPoints: number[] = []
     for (let j = 0; j <= 22; j++) {
@@ -165,9 +171,14 @@ export class CourtView {
     if (this.links.size !== 60) throw Error('Both humanoids must map every physical link.')
     canvas.dataset.mappedBodies = '60'
     canvas.dataset.visualTriangles = String(w.spec.visualTriangles * 2)
+    this.ballTexture = w.volleyball ? volleyballTexture() : undefined
     this.ball = new T.Mesh(
-      new T.SphereGeometry(0.075, 48, 32),
-      new T.MeshStandardMaterial({ color: 0xf29a35, roughness: 0.72 }),
+      new T.SphereGeometry(w.ballRadius ?? 0.075, 48, 32),
+      new T.MeshStandardMaterial({
+        color: w.volleyball ? 0xffffff : 0xf2eee5,
+        map: this.ballTexture ?? null,
+        roughness: 0.72,
+      }),
     )
     this.ball.castShadow = this.ball.receiveShadow = true
     this.scene.add(this.ball)
@@ -178,10 +189,10 @@ export class CourtView {
       this.shadows.push({ id, mesh })
     }
     // Three thin seams move with the actual free body's quaternion.
-    for (const axis of ['x', 'y', 'z']) {
+    for (const axis of w.volleyball ? [] : ['x', 'y', 'z']) {
       const seam = new T.Mesh(
-        new T.TorusGeometry(0.075, 0.0014, 6, 48),
-        new T.MeshStandardMaterial({ color: 0xf4dfad, roughness: 0.8 }),
+        new T.TorusGeometry(w.ballRadius ?? 0.075, 0.0014, 6, 48),
+        new T.MeshStandardMaterial({ color: 0xb5c3c6, roughness: 0.8 }),
       )
       if (axis === 'x') seam.rotateY(Math.PI / 2)
       if (axis === 'y') seam.rotateX(Math.PI / 2)
@@ -221,7 +232,7 @@ export class CourtView {
     this.orbit.update()
     this.dirty = true
   }
-  draw(w: PairedDefenseWorld, changed = false) {
+  draw(w: CourtRenderWorld, changed = false) {
     if (changed) {
       for (const [i, g] of this.links) {
         g.position.fromArray(w.d.xpos, 3 * i)
@@ -258,6 +269,7 @@ export class CourtView {
     geos.forEach((g) => g.dispose())
     materials.forEach((m) => m.dispose())
     this.scene.environment?.dispose()
+    this.ballTexture?.dispose()
     this.renderer.dispose()
   }
 }

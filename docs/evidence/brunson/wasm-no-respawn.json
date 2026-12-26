@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 1,
+  "backend": "MuJoCo 4.2.0 WASM + ONNXRuntime Web WASM; exact pinned assets and external weights",
+  "onnxSha256": "efc4ade24b126898e95a70db25fecd434b159bcffe7c1382b616399baf804605",
+  "sameObservationMaxActionDelta": 0.0000024437904357910156,
+  "sameObservationCount": 364,
+  "results": {
+    "externalActor": {
+      "episodes": [
+        {
+          "seed": 1000,
+          "mode": "drop",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 1.5520000000000012,
+          "fell": false,
+          "physicalCycles": 1,
+          "physicalCrossovers": 0,
+          "floorBounces": 5,
+          "newSingleHandContacts": 2,
+          "peakHandNormalForceN": 299.8379185321868,
+          "peakFloorNormalForceN": 634.72774632347,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.5941490702369343,
+          "maxRootTiltRad": 0.4182195368060173,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 6.556510925292969e-7,
+          "events": [
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 0.46400000000000036
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 0.5500000000000004,
+              "gate": false,
+              "direction": true,
+              "apex": 0.3094407120382652,
+              "bounceXY": [
+                0.19132822411900904,
+                -0.2113150442033821
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 0.7980000000000006
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 1,
+              "receivingHand": 1,
+              "floorTime": 0.5500000000000004,
+              "time": 0.7980000000000006,
+              "crossover": false,
+              "reboundApex": 0.31322693236508387
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 0.9300000000000007,
+              "gate": true,
+              "direction": true,
+              "apex": 0.3033238882770488,
+              "bounceXY": [
+                -0.09323941346476725,
+                0.09730522536397637
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 1001,
+          "mode": "drop",
+          "valid": true,
+          "termination": "ball-lost",
+          "elapsedSeconds": 3.4039999999998467,
+          "fell": false,
+          "physicalCycles": 8,
+          "physicalCrossovers": 7,
+          "floorBounces": 10,
+          "newSingleHandContacts": 11,
+          "peakHandNormalForceN": 540.9093078214216,
+          "peakFloorNormalForceN": 926.2672711207706,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.5579453259161976,
+          "maxRootTiltRad": 0.37296593191029953,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 0.0000012218952178955078,
+          "events": [
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 0.46000000000000035
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 0,
+              "time": 0.5820000000000004,
+              "gate": true,
+              "direction": true,
+              "apex": 0.39061423575226184,
+              "bounceXY": [
+                0.14743074966282613,
+                0.1653288907868969
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 0.7500000000000006
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 0,
+              "receivingHand": 1,
+              "floorTime": 0.5820000000000004,
+              "time": 0.7500000000000006,
+              "crossover": true,
+              "reboundApex": 0.3932841562012222
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 0.8480000000000006,
+              "gate": true,
+              "direction": true,
+              "apex": 0.3932841562012222,
+              "bounceXY": [
+                0.09409784871355228,
+                0.045063237583594894
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 1.0480000000000007
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 1,
+              "receivingHand": 0,
+              "floorTime": 0.8480000000000006,
+              "time": 1.0480000000000007,
+              "crossover": true,
+              "reboundApex": 0.39882408591993695
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 0,
+              "time": 1.1560000000000008,
+              "gate": true,
+              "direction": true,
+              "apex": 0.39882408591993695,
+              "bounceXY": [
+                0.1411474296424692,
+                0.0427649621076169
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 1.336000000000001
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 0,
+              "receivingHand": 1,
+              "floorTime": 1.1560000000000008,
+              "time": 1.336000000000001,
+              "crossover": true,
+              "reboundApex": 0.36807510563448514
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 1.414000000000001,
+              "gate": true,
+              "direction": true,
+              "apex": 0.36653965948532574,
+              "bounceXY": [
+                0.09034157223144357,
+                0.007815624808331327
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 1.5660000000000012
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 1,
+              "receivingHand": 0,
+              "floorTime": 1.414000000000001,
+              "time": 1.5660000000000012,
+              "crossover": true,
+              "reboundApex": 0.47186201026208324
+            },
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 1.6200000000000012
+            },
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 1.6940000000000013
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 0,
+              "time": 1.7880000000000014,
+              "gate": true,
+              "direction": true,
+              "apex": 0.34207875851801683,
+              "bounceXY": [
+                0.08962531320723477,
+                0.007539699051593551
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 1.9600000000000015
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 0,
+              "receivingHand": 1,
+              "floorTime": 1.7880000000000014,
+              "time": 1.9600000000000015,
+              "crossover": true,
+              "reboundApex": 0.3368995859519347
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 2.029999999999998,
+              "gate": true,
+              "direction": true,
+              "apex": 0.3362921137978829,
+              "bounceXY": [
+                0.060173916749365126,
+                -0.009520824215586457
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 2.2539999999999734
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 1,
+              "receivingHand": 0,
+              "floorTime": 2.029999999999998,
+              "time": 2.2539999999999734,
+              "crossover": true,
+              "reboundApex": 0.4390368920305833
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 0,
+              "time": 2.385999999999959,
+              "gate": true,
+              "direction": true,
+              "apex": 0.4383764431728125,
+              "bounceXY": [
+                0.1945683067578791,
+                -0.0004349059644520566
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 2.6239999999999326
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 0,
+              "receivingHand": 1,
+              "floorTime": 2.385999999999959,
+              "time": 2.6239999999999326,
+              "crossover": true,
+              "reboundApex": 0.38064122305189224
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 2.7259999999999214,
+              "gate": false,
+              "direction": true,
+              "apex": 0.3799327484779922,
+              "bounceXY": [
+                0.2569165049300032,
+                -0.06299155853092822
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 2.9179999999999002
+            },
+            {
+              "event": "completed-physical-cycle",
+              "pushingHand": 1,
+              "receivingHand": 0,
+              "floorTime": 2.7259999999999214,
+              "time": 2.9179999999999002,
+              "crossover": false,
+              "reboundApex": 0.3846150619345987
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 0,
+              "time": 3.0419999999998866,
+              "gate": false,
+              "direction": false,
+              "apex": 0.3846150619345987,
+              "bounceXY": [
+                0.5578381370365187,
+                -0.21235446914357525
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 1002,
+          "mode": "drop",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 3.6579999999998187,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 11,
+          "newSingleHandContacts": 8,
+          "peakHandNormalForceN": 401.21816215852346,
+          "peakFloorNormalForceN": 911.4780165271814,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.5890294266722752,
+          "maxRootTiltRad": 0.46838900023603536,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 6.705522537231445e-7,
+          "events": [
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 0.45800000000000035
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 0.5780000000000004,
+              "gate": false,
+              "direction": true,
+              "apex": 0.378811896300409,
+              "bounceXY": [
+                0.18963718158528742,
+                -0.1844657656772704
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 0.8600000000000007
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 0.9860000000000008,
+              "gate": true,
+              "direction": true,
+              "apex": 0.42477043283268845,
+              "bounceXY": [
+                0.08052691906468358,
+                0.021170108724004433
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 1.1520000000000008
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 0,
+              "time": 1.348000000000001,
+              "gate": true,
+              "direction": true,
+              "apex": 0.41497790069256646,
+              "bounceXY": [
+                0.10580307966045599,
+                -0.008237247292896929
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 1.5720000000000012
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 1.9140000000000015
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 2.002000000000001,
+              "gate": true,
+              "direction": true,
+              "apex": 0.31566684106006765,
+              "bounceXY": [
+                0.10961957504588994,
+                0.03472267415847997
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 0,
+              "time": 2.2259999999999764
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 0,
+              "time": 2.411999999999956,
+              "gate": true,
+              "direction": true,
+              "apex": 0.4138041530668491,
+              "bounceXY": [
+                0.23405124621492573,
+                0.09826893764751657
+              ]
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 2.591999999999936
+            },
+            {
+              "event": "hand-contact",
+              "hand": 1,
+              "time": 2.873999999999905
+            },
+            {
+              "event": "floor-after-hand",
+              "hand": 1,
+              "time": 3.055999999999885,
+              "gate": false,
+              "direction": true,
+              "apex": 0.33066484076719943,
+              "bounceXY": [
+                -0.2591757929435279,
+                0.12733869545772294
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 1003,
+          "mode": "incoming",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.5780000000000004,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 514.9410016751065,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.613764957420645,
+          "maxRootTiltRad": 0.29052573677240384,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 5.736947059631348e-7,
+          "events": []
+        },
+        {
+          "seed": 1004,
+          "mode": "incoming",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.6040000000000004,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 557.5887854606171,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.6143162629698677,
+          "maxRootTiltRad": 0.24528027324515236,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 9.611248970031738e-7,
+          "events": []
+        },
+        {
+          "seed": 1005,
+          "mode": "incoming",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.5700000000000004,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 508.1337071872573,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.6085959100965276,
+          "maxRootTiltRad": 0.2924549917814047,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 6.92903995513916e-7,
+          "events": []
+        }
+      ],
+      "totalCycles": 9,
+      "totalCrossovers": 7,
+      "fullDurationEpisodes": 0
+    },
+    "neutral": {
+      "episodes": [
+        {
+          "seed": 1000,
+          "mode": "drop",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.6840000000000005,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 632.9452010258028,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.6548638812474887,
+          "maxRootTiltRad": 0.004669190922117264,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 0,
+          "events": []
+        },
+        {
+          "seed": 1001,
+          "mode": "drop",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.7740000000000006,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 691.1181992065934,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.6548651039827778,
+          "maxRootTiltRad": 0.004668654665186743,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 0,
+          "events": []
+        },
+        {
+          "seed": 1002,
+          "mode": "drop",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.7740000000000006,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 697.2970208335872,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.6548628985768725,
+          "maxRootTiltRad": 0.004669190922117264,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 0,
+          "events": []
+        },
+        {
+          "seed": 1003,
+          "mode": "incoming",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.5760000000000004,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 533.3853846856235,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.6549012060904047,
+          "maxRootTiltRad": 0.010347013555582188,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 0,
+          "events": []
+        },
+        {
+          "seed": 1004,
+          "mode": "incoming",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.5360000000000004,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 524.5891462167868,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.6549013142701626,
+          "maxRootTiltRad": 0.0091694262532149,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 0,
+          "events": []
+        },
+        {
+          "seed": 1005,
+          "mode": "incoming",
+          "valid": true,
+          "termination": "two-uncontrolled-floor-bounces",
+          "elapsedSeconds": 0.5600000000000004,
+          "fell": false,
+          "physicalCycles": 0,
+          "physicalCrossovers": 0,
+          "floorBounces": 2,
+          "newSingleHandContacts": 0,
+          "peakHandNormalForceN": 0,
+          "peakFloorNormalForceN": 516.7405507564067,
+          "maxActuatorLimitExcessNm": 0,
+          "minPelvisHeightM": 0.6549012060904047,
+          "maxRootTiltRad": 0.009698567777973193,
+          "ballRespawns": 0,
+          "obs0Delta": 0,
+          "action0Delta": 0,
+          "events": []
+        }
+      ],
+      "totalCycles": 0,
+      "totalCrossovers": 0,
+      "fullDurationEpisodes": 0
+    }
+  }
+}

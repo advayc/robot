@@ -1,0 +1,2357 @@
+{
+  "schemaVersion": 1,
+  "kind": "paired-g1-active-exchange",
+  "modelSha256": "db4e7ab32476f881e8c0971bbb067738191dfe248a23bd77cde6f20a50c506cc",
+  "baseContractSha256": "88656e2104ab34ff8511d9a2f0b8459a84096d23ef17036ab43e2f1174842baa",
+  "controller": {
+    "startS": 1.3,
+    "durationS": 0.3,
+    "shoulderPitch": -1.9,
+    "elbow": 1.5,
+    "recoverReadyS": 2.15,
+    "recoverReadyDurationS": 0.8
+  },
+  "nominal": {
+    "returnActive": true,
+    "offsetM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "senderDurationDeltaS": 0.0,
+    "receiverTimingDeltaS": 0.0,
+    "valid": true,
+    "success": true,
+    "recovered": true,
+    "steps": 3000,
+    "crossings": [
+      {
+        "step": 631,
+        "direction": "toCoral",
+        "position": [
+          0.0,
+          -0.0015879558098002144,
+          1.206742925305034
+        ],
+        "clear": true
+      },
+      {
+        "step": 768,
+        "direction": "toBlue",
+        "position": [
+          -1.0842021724855044e-19,
+          0.006119024432616572,
+          1.1665889699936065
+        ],
+        "clear": true
+      }
+    ],
+    "firstContacts": {
+      "unnamed-geom-33": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "a_left": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "unnamed-geom-41": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "a_right": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "b_left": {
+        "step": 698,
+        "position": [
+          0.08448167788735203,
+          -0.004371416832412963,
+          1.1159126956319605
+        ]
+      },
+      "b_right": {
+        "step": 699,
+        "position": [
+          0.08501563554867428,
+          -0.004134164849452642,
+          1.1146518399105843
+        ]
+      },
+      "net_top": {
+        "step": 870,
+        "position": [
+          -0.06553502913381645,
+          0.00022648477119269423,
+          1.0940319944046755
+        ]
+      },
+      "net_ball_surface": {
+        "step": 1257,
+        "position": [
+          -0.11175361202713378,
+          7.070440665991488e-05,
+          0.8176842108147351
+        ]
+      },
+      "floor": {
+        "step": 1878,
+        "position": [
+          -0.1151474937276006,
+          0.0016458270908291017,
+          0.0975001591602028
+        ]
+      }
+    },
+    "firstFloor": {
+      "step": 1878,
+      "position": [
+        -0.1151474937276006,
+        0.0016458270908291017,
+        0.0975001591602028
+      ]
+    },
+    "bothSenderHands": true,
+    "bothReceiverHands": true,
+    "lastSenderBeforeReceiverStep": 673,
+    "firstReceiverStep": 698,
+    "lastReceiverBeforeSenderStep": 714,
+    "firstSenderAfterReceiverStep": 766,
+    "outboundFreeFlight": {
+      "firstStep": 674,
+      "lastStep": 697,
+      "samples": 24,
+      "seconds": 0.046,
+      "accelerationMps2": -9.809999999999976,
+      "gravityVerified": true
+    },
+    "returnFreeFlight": {
+      "firstStep": 715,
+      "lastStep": 765,
+      "samples": 51,
+      "seconds": 0.1,
+      "accelerationMps2": -9.809999999999972,
+      "gravityVerified": true
+    },
+    "minFeet": [
+      2,
+      2
+    ],
+    "peakTiltRad": [
+      0.06628361977828515,
+      0.05506764890001436
+    ],
+    "minPelvisHeightM": [
+      0.7845080584297182,
+      0.7624352457599395
+    ],
+    "endPads": [
+      8,
+      8
+    ],
+    "endPelvisHeightM": [
+      0.791600127998532,
+      0.7915511391568822
+    ]
+  },
+  "repeat": {
+    "returnActive": true,
+    "offsetM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "senderDurationDeltaS": 0.0,
+    "receiverTimingDeltaS": 0.0,
+    "valid": true,
+    "success": true,
+    "recovered": true,
+    "steps": 3000,
+    "crossings": [
+      {
+        "step": 631,
+        "direction": "toCoral",
+        "position": [
+          0.0,
+          -0.0015879558098002144,
+          1.206742925305034
+        ],
+        "clear": true
+      },
+      {
+        "step": 768,
+        "direction": "toBlue",
+        "position": [
+          -1.0842021724855044e-19,
+          0.006119024432616572,
+          1.1665889699936065
+        ],
+        "clear": true
+      }
+    ],
+    "firstContacts": {
+      "unnamed-geom-33": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "a_left": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "unnamed-geom-41": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "a_right": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "b_left": {
+        "step": 698,
+        "position": [
+          0.08448167788735203,
+          -0.004371416832412963,
+          1.1159126956319605
+        ]
+      },
+      "b_right": {
+        "step": 699,
+        "position": [
+          0.08501563554867428,
+          -0.004134164849452642,
+          1.1146518399105843
+        ]
+      },
+      "net_top": {
+        "step": 870,
+        "position": [
+          -0.06553502913381645,
+          0.00022648477119269423,
+          1.0940319944046755
+        ]
+      },
+      "net_ball_surface": {
+        "step": 1257,
+        "position": [
+          -0.11175361202713378,
+          7.070440665991488e-05,
+          0.8176842108147351
+        ]
+      },
+      "floor": {
+        "step": 1878,
+        "position": [
+          -0.1151474937276006,
+          0.0016458270908291017,
+          0.0975001591602028
+        ]
+      }
+    },
+    "firstFloor": {
+      "step": 1878,
+      "position": [
+        -0.1151474937276006,
+        0.0016458270908291017,
+        0.0975001591602028
+      ]
+    },
+    "bothSenderHands": true,
+    "bothReceiverHands": true,
+    "lastSenderBeforeReceiverStep": 673,
+    "firstReceiverStep": 698,
+    "lastReceiverBeforeSenderStep": 714,
+    "firstSenderAfterReceiverStep": 766,
+    "outboundFreeFlight": {
+      "firstStep": 674,
+      "lastStep": 697,
+      "samples": 24,
+      "seconds": 0.046,
+      "accelerationMps2": -9.809999999999976,
+      "gravityVerified": true
+    },
+    "returnFreeFlight": {
+      "firstStep": 715,
+      "lastStep": 765,
+      "samples": 51,
+      "seconds": 0.1,
+      "accelerationMps2": -9.809999999999972,
+      "gravityVerified": true
+    },
+    "minFeet": [
+      2,
+      2
+    ],
+    "peakTiltRad": [
+      0.06628361977828515,
+      0.05506764890001436
+    ],
+    "minPelvisHeightM": [
+      0.7845080584297182,
+      0.7624352457599395
+    ],
+    "endPads": [
+      8,
+      8
+    ],
+    "endPelvisHeightM": [
+      0.791600127998532,
+      0.7915511391568822
+    ]
+  },
+  "negativeNoReceiverSwing": {
+    "returnActive": false,
+    "offsetM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "senderDurationDeltaS": 0.0,
+    "receiverTimingDeltaS": 0.0,
+    "valid": true,
+    "success": false,
+    "recovered": true,
+    "steps": 3000,
+    "crossings": [
+      {
+        "step": 631,
+        "direction": "toCoral",
+        "position": [
+          0.0,
+          -0.0015879558098002144,
+          1.206742925305034
+        ],
+        "clear": true
+      }
+    ],
+    "firstContacts": {
+      "unnamed-geom-33": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "a_left": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "unnamed-geom-41": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "a_right": {
+        "step": 1,
+        "position": [
+          -0.2299186902304892,
+          7.445037884957175e-07,
+          0.8656618232178699
+        ]
+      },
+      "b_left": {
+        "step": 703,
+        "position": [
+          0.09101035242987074,
+          -0.004729235349293703,
+          1.1025558649779486
+        ]
+      },
+      "b_right": {
+        "step": 706,
+        "position": [
+          0.09312213013628283,
+          -0.0036837153677341003,
+          1.0975785006884051
+        ]
+      },
+      "net_top": {
+        "step": 750,
+        "position": [
+          0.08031212822699609,
+          -1.7076328230239718e-05,
+          1.0840369213020207
+        ]
+      },
+      "floor": {
+        "step": 1961,
+        "position": [
+          0.15186176241332713,
+          -0.00015824570374137396,
+          0.09735335852859946
+        ]
+      }
+    },
+    "firstFloor": {
+      "step": 1961,
+      "position": [
+        0.15186176241332713,
+        -0.00015824570374137396,
+        0.09735335852859946
+      ]
+    },
+    "bothSenderHands": true,
+    "bothReceiverHands": false,
+    "lastSenderBeforeReceiverStep": 673,
+    "firstReceiverStep": 703,
+    "lastReceiverBeforeSenderStep": null,
+    "firstSenderAfterReceiverStep": null,
+    "outboundFreeFlight": {
+      "firstStep": 674,
+      "lastStep": 702,
+      "samples": 29,
+      "seconds": 0.056,
+      "accelerationMps2": -9.80999999999999,
+      "gravityVerified": true
+    },
+    "returnFreeFlight": null,
+    "minFeet": [
+      2,
+      2
+    ],
+    "peakTiltRad": [
+      0.06628361977828515,
+      0.045749447052095354
+    ],
+    "minPelvisHeightM": [
+      0.7845332696210359,
+      0.7626509725333007
+    ],
+    "endPads": [
+      8,
+      8
+    ],
+    "endPelvisHeightM": [
+      0.7916061197674162,
+      0.7915534231505295
+    ]
+  },
+  "stress": {
+    "seed": 5761,
+    "trials": 12,
+    "success": 5,
+    "valid": 12,
+    "recovered": 12,
+    "cases": [
+      {
+        "returnActive": true,
+        "offsetM": [
+          0.0016551568095884554,
+          0.0007418588409508339,
+          0.0018077658950733607
+        ],
+        "senderDurationDeltaS": 0.00278820842184075,
+        "receiverTimingDeltaS": -0.0002654991131376058,
+        "valid": true,
+        "success": true,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 627,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              -0.002660464163785756,
+              1.2064277365472813
+            ],
+            "clear": true
+          },
+          {
+            "step": 781,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              0.0024111600893283068,
+              1.1543521912321477
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.22826192256902322,
+              0.0007240134089821883,
+              0.8674404565847778
+            ]
+          },
+          "a_right": {
+            "step": 8,
+            "position": [
+              -0.22831517556068368,
+              0.00021663540941407313,
+              0.8670679646970018
+            ]
+          },
+          "unnamed-geom-33": {
+            "step": 93,
+            "position": [
+              -0.2320530036722423,
+              6.164601241827809e-06,
+              0.8661795872551391
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 95,
+            "position": [
+              -0.23216558870912443,
+              -2.201569598526534e-06,
+              0.8661783554967256
+            ]
+          },
+          "b_left": {
+            "step": 695,
+            "position": [
+              0.08497452965987652,
+              -0.004195416923929031,
+              1.115774074270121
+            ]
+          },
+          "b_right": {
+            "step": 697,
+            "position": [
+              0.08608788139815692,
+              -0.0034403661127456213,
+              1.1132623714397887
+            ]
+          },
+          "net_top": {
+            "step": 840,
+            "position": [
+              -0.024624804190921376,
+              0.0001916683214234843,
+              1.1071125710092116
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1392,
+            "position": [
+              -0.11169702215908328,
+              4.5135022173449905e-05,
+              0.8136404561269477
+            ]
+          },
+          "floor": {
+            "step": 1879,
+            "position": [
+              -0.12414104117572325,
+              -0.0026439855084335506,
+              0.09491877086165172
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1879,
+          "position": [
+            -0.12414104117572325,
+            -0.0026439855084335506,
+            0.09491877086165172
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 669,
+        "firstReceiverStep": 695,
+        "lastReceiverBeforeSenderStep": 713,
+        "firstSenderAfterReceiverStep": 756,
+        "outboundFreeFlight": {
+          "firstStep": 670,
+          "lastStep": 694,
+          "samples": 25,
+          "seconds": 0.048,
+          "accelerationMps2": -9.809999999999931,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": {
+          "firstStep": 714,
+          "lastStep": 755,
+          "samples": 42,
+          "seconds": 0.082,
+          "accelerationMps2": -9.809999999999949,
+          "gravityVerified": true
+        },
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.06621339866438991,
+          0.05517775171516826
+        ],
+        "minPelvisHeightM": [
+          0.7845422336944486,
+          0.7624311221612695
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915986879396357,
+          0.7915512835746501
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          -0.00029473587691021975,
+          0.0005789540755625174,
+          -0.0010742810052819989
+        ],
+        "senderDurationDeltaS": 0.003232869870822991,
+        "receiverTimingDeltaS": 0.004976464557672901,
+        "valid": true,
+        "success": true,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 615,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              -0.0014012919729992253,
+              1.2043908104500496
+            ],
+            "clear": true
+          },
+          {
+            "step": 777,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              0.001551492483990583,
+              1.1579470033092931
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.23020881161752904,
+              0.0005637190952098987,
+              0.8645982978811547
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.23020881161752904,
+              0.0005637190952098987,
+              0.8645982978811547
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 1,
+            "position": [
+              -0.23020881161752904,
+              0.0005637190952098987,
+              0.8645982978811547
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.23020881161752904,
+              0.0005637190952098987,
+              0.8645982978811547
+            ]
+          },
+          "b_left": {
+            "step": 688,
+            "position": [
+              0.09046818413870956,
+              -0.001823360023671044,
+              1.1045007495889223
+            ]
+          },
+          "b_right": {
+            "step": 688,
+            "position": [
+              0.09046818413870956,
+              -0.001823360023671044,
+              1.1045007495889223
+            ]
+          },
+          "net_top": {
+            "step": 873,
+            "position": [
+              -0.06547603879491241,
+              -0.0005873453142170498,
+              1.09446253208492
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1292,
+            "position": [
+              -0.11149965095208547,
+              6.165945773921627e-05,
+              0.8186417987458939
+            ]
+          },
+          "floor": {
+            "step": 1879,
+            "position": [
+              -0.13917503612067264,
+              -0.0011216646137650272,
+              0.09744369814669643
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1879,
+          "position": [
+            -0.13917503612067264,
+            -0.0011216646137650272,
+            0.09744369814669643
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 651,
+        "firstReceiverStep": 688,
+        "lastReceiverBeforeSenderStep": 705,
+        "firstSenderAfterReceiverStep": 715,
+        "outboundFreeFlight": {
+          "firstStep": 652,
+          "lastStep": 687,
+          "samples": 36,
+          "seconds": 0.07,
+          "accelerationMps2": -9.809999999999937,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": {
+          "firstStep": 706,
+          "lastStep": 714,
+          "samples": 9,
+          "seconds": 0.016,
+          "accelerationMps2": -9.809999999999327,
+          "gravityVerified": true
+        },
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.06601578598424626,
+          0.05239201707545655
+        ],
+        "minPelvisHeightM": [
+          0.7844120370984614,
+          0.7623308968548019
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915997558092738,
+          0.7915360012453436
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          -4.5483881529848925e-05,
+          -9.812910024384227e-05,
+          -0.0017380533019247344
+        ],
+        "senderDurationDeltaS": 0.005928620179128206,
+        "receiverTimingDeltaS": 0.017601819271528322,
+        "valid": true,
+        "success": false,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 581,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              0.010966675831438094,
+              1.2053782819256893
+            ],
+            "clear": true
+          },
+          {
+            "step": 789,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              0.0020669085727648413,
+              1.1407691433827907
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.22996362091802483,
+              -9.444478195550847e-05,
+              0.8639410522945126
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.22996362091802483,
+              -9.444478195550847e-05,
+              0.8639410522945126
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 1,
+            "position": [
+              -0.22996362091802483,
+              -9.444478195550847e-05,
+              0.8639410522945126
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.22996362091802483,
+              -9.444478195550847e-05,
+              0.8639410522945126
+            ]
+          },
+          "b_left": {
+            "step": 656,
+            "position": [
+              0.09248115330426496,
+              -0.0003393143881341457,
+              1.0984402434020801
+            ]
+          },
+          "b_right": {
+            "step": 656,
+            "position": [
+              0.09248115330426496,
+              -0.0003393143881341457,
+              1.0984402434020801
+            ]
+          },
+          "net_top": {
+            "step": 841,
+            "position": [
+              -0.022899364584766182,
+              -0.0003986685249399495,
+              1.1070485811668056
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1391,
+            "position": [
+              -0.11212370699308015,
+              0.00014493613022072846,
+              0.8183371287255329
+            ]
+          },
+          "floor": {
+            "step": 1874,
+            "position": [
+              -0.12910139775840793,
+              -0.003738329848632485,
+              0.095568877431388
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1874,
+          "position": [
+            -0.12910139775840793,
+            -0.003738329848632485,
+            0.095568877431388
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 623,
+        "firstReceiverStep": 656,
+        "lastReceiverBeforeSenderStep": 686,
+        "firstSenderAfterReceiverStep": 687,
+        "outboundFreeFlight": {
+          "firstStep": 624,
+          "lastStep": 655,
+          "samples": 32,
+          "seconds": 0.062,
+          "accelerationMps2": -9.810000000000091,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": null,
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.08449086471252913,
+          0.05128553011326946
+        ],
+        "minPelvisHeightM": [
+          0.7839880501839,
+          0.7620570439883515
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915840458024909,
+          0.7915294633319467
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          -0.0005610467789641271,
+          -2.238343696110202e-05,
+          0.0009019047496091198
+        ],
+        "senderDurationDeltaS": -0.0056415215344840395,
+        "receiverTimingDeltaS": 0.004131631103033547,
+        "valid": true,
+        "success": false,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 589,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              -0.022210251884835757,
+              1.2102881122065743
+            ],
+            "clear": true
+          },
+          {
+            "step": 782,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              -0.0004457111642739119,
+              1.1532002532447603
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.23047915809512906,
+              -2.105034342811589e-05,
+              0.8665514406960433
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.23047915809512906,
+              -2.105034342811589e-05,
+              0.8665514406960433
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 1,
+            "position": [
+              -0.23047915809512906,
+              -2.105034342811589e-05,
+              0.8665514406960433
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.23047915809512906,
+              -2.105034342811589e-05,
+              0.8665514406960433
+            ]
+          },
+          "b_left": {
+            "step": 658,
+            "position": [
+              0.09448258122960236,
+              -0.01959146119599115,
+              1.1127376334053487
+            ]
+          },
+          "b_right": {
+            "step": 674,
+            "position": [
+              0.0997446951850563,
+              -0.006033606747137933,
+              1.1020555591245667
+            ]
+          },
+          "net_top": {
+            "step": 846,
+            "position": [
+              -0.03364523882851053,
+              0.0005298283121060643,
+              1.1055397867328456
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1315,
+            "position": [
+              -0.11161792165148372,
+              -4.48236657905362e-05,
+              0.8151795862408343
+            ]
+          },
+          "floor": {
+            "step": 1879,
+            "position": [
+              -0.11675499234371925,
+              0.0006118950693143258,
+              0.09735336436509212
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1879,
+          "position": [
+            -0.11675499234371925,
+            0.0006118950693143258,
+            0.09735336436509212
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 611,
+        "firstReceiverStep": 658,
+        "lastReceiverBeforeSenderStep": 726,
+        "firstSenderAfterReceiverStep": 729,
+        "outboundFreeFlight": {
+          "firstStep": 612,
+          "lastStep": 657,
+          "samples": 46,
+          "seconds": 0.09,
+          "accelerationMps2": -9.80999999999993,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": null,
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.06556474991137395,
+          0.05585787880412606
+        ],
+        "minPelvisHeightM": [
+          0.7845129913900734,
+          0.7624101017068278
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7916006488254174,
+          0.7915503566872318
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          0.001409340696178681,
+          0.0005724011879477816,
+          -0.00018357292394097875
+        ],
+        "senderDurationDeltaS": -0.008222918737987703,
+        "receiverTimingDeltaS": -0.01129678728041604,
+        "valid": true,
+        "success": false,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 594,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              0.0014317831604926418,
+              1.2020564661583197
+            ],
+            "clear": true
+          },
+          {
+            "step": 771,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              0.0022643205222817385,
+              1.1613017081235593
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.2285093837115237,
+              0.0005614213683633392,
+              0.86548158697188
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.2285093837115237,
+              0.0005614213683633392,
+              0.86548158697188
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.2285093837115237,
+              0.0005614213683633392,
+              0.86548158697188
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 85,
+            "position": [
+              -0.23226714509184,
+              2.0977285926337978e-05,
+              0.8657901564370483
+            ]
+          },
+          "b_left": {
+            "step": 660,
+            "position": [
+              0.09139209108164424,
+              -0.007559238230179068,
+              1.104678211234258
+            ]
+          },
+          "b_right": {
+            "step": 665,
+            "position": [
+              0.09413772828931484,
+              -0.00537541765744321,
+              1.097736689075243
+            ]
+          },
+          "net_top": {
+            "step": 864,
+            "position": [
+              -0.05267164659408196,
+              -0.0016204625522174354,
+              1.1001684881866225
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1358,
+            "position": [
+              -0.11170975464186993,
+              8.503592809321212e-05,
+              0.8189883449207647
+            ]
+          },
+          "floor": {
+            "step": 1876,
+            "position": [
+              -0.11719372406694803,
+              -0.0015528253492082438,
+              0.09491495981199398
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1876,
+          "position": [
+            -0.11719372406694803,
+            -0.0015528253492082438,
+            0.09491495981199398
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 610,
+        "firstReceiverStep": 660,
+        "lastReceiverBeforeSenderStep": 688,
+        "firstSenderAfterReceiverStep": 689,
+        "outboundFreeFlight": {
+          "firstStep": 611,
+          "lastStep": 659,
+          "samples": 49,
+          "seconds": 0.096,
+          "accelerationMps2": -9.810000000000018,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": null,
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.08357381118244238,
+          0.05126462932986312
+        ],
+        "minPelvisHeightM": [
+          0.784063013789591,
+          0.7620601867458598
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915876234047223,
+          0.7915294757683357
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          0.0011442923782756984,
+          0.0003446313139984459,
+          -0.0006158284124316009
+        ],
+        "senderDurationDeltaS": -0.009684540659500954,
+        "receiverTimingDeltaS": -0.015171734779775283,
+        "valid": true,
+        "success": true,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 595,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              0.001457981163220646,
+              1.2018058421156383
+            ],
+            "clear": true
+          },
+          {
+            "step": 769,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              0.0026259992825206353,
+              1.1647565827507902
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.2287747468127781,
+              0.0003388291022423203,
+              0.8650539407046887
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.2287747468127781,
+              0.0003388291022423203,
+              0.8650539407046887
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 1,
+            "position": [
+              -0.2287747468127781,
+              0.0003388291022423203,
+              0.8650539407046887
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.2287747468127781,
+              0.0003388291022423203,
+              0.8650539407046887
+            ]
+          },
+          "b_right": {
+            "step": 662,
+            "position": [
+              0.09872118138061489,
+              0.0014938425234253773,
+              1.104312377942108
+            ]
+          },
+          "b_left": {
+            "step": 663,
+            "position": [
+              0.09963455066868283,
+              0.0013071833964615803,
+              1.1026359312613834
+            ]
+          },
+          "net_top": {
+            "step": 851,
+            "position": [
+              -0.0413614362592496,
+              -0.000807401839050049,
+              1.1042011997741379
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1331,
+            "position": [
+              -0.11214278690274569,
+              -8.962042270614596e-05,
+              0.8153318133562062
+            ]
+          },
+          "floor": {
+            "step": 1879,
+            "position": [
+              -0.11869783218464859,
+              -0.005376848701462973,
+              0.09593697518155764
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1879,
+          "position": [
+            -0.11869783218464859,
+            -0.005376848701462973,
+            0.09593697518155764
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 611,
+        "firstReceiverStep": 662,
+        "lastReceiverBeforeSenderStep": 722,
+        "firstSenderAfterReceiverStep": 745,
+        "outboundFreeFlight": {
+          "firstStep": 612,
+          "lastStep": 661,
+          "samples": 50,
+          "seconds": 0.098,
+          "accelerationMps2": -9.809999999999983,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": {
+          "firstStep": 723,
+          "lastStep": 744,
+          "samples": 22,
+          "seconds": 0.042,
+          "accelerationMps2": -9.809999999999906,
+          "gravityVerified": true
+        },
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.06586727863470086,
+          0.055710807168276054
+        ],
+        "minPelvisHeightM": [
+          0.7845232540804363,
+          0.7624163096562662
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7916006305489858,
+          0.79155034444325
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          0.0018083086767343454,
+          0.0008833747088946883,
+          -0.00010899256407332822
+        ],
+        "senderDurationDeltaS": 0.008765036331344568,
+        "receiverTimingDeltaS": 0.014593036901113136,
+        "valid": true,
+        "success": false,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 603,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              -0.002126814919069607,
+              1.2045597238383616
+            ],
+            "clear": true
+          },
+          {
+            "step": 789,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              -0.006498483754785123,
+              1.1471234687434249
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.2281103146458856,
+              0.0008658909077589427,
+              0.8655560668644317
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.2281103146458856,
+              0.0008658909077589427,
+              0.8655560668644317
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.2281103146458856,
+              0.0008658909077589427,
+              0.8655560668644317
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 93,
+            "position": [
+              -0.23229053147134263,
+              1.9363652091067732e-05,
+              0.8658133910876584
+            ]
+          },
+          "b_left": {
+            "step": 677,
+            "position": [
+              0.09236516570762884,
+              -0.002095143738822086,
+              1.1021821891724353
+            ]
+          },
+          "b_right": {
+            "step": 679,
+            "position": [
+              0.09381944918190256,
+              -0.0014674647571140738,
+              1.098795312527803
+            ]
+          },
+          "net_top": {
+            "step": 846,
+            "position": [
+              -0.030193269614132424,
+              -0.0006730260793425396,
+              1.1061564092639236
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1289,
+            "position": [
+              -0.11178370664596177,
+              0.00012069380573393235,
+              0.8203737314183742
+            ]
+          },
+          "floor": {
+            "step": 1878,
+            "position": [
+              -0.11962573079048336,
+              -0.002024202038720648,
+              0.09852105095129654
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1878,
+          "position": [
+            -0.11962573079048336,
+            -0.002024202038720648,
+            0.09852105095129654
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 644,
+        "firstReceiverStep": 677,
+        "lastReceiverBeforeSenderStep": 709,
+        "firstSenderAfterReceiverStep": 710,
+        "outboundFreeFlight": {
+          "firstStep": 645,
+          "lastStep": 676,
+          "samples": 32,
+          "seconds": 0.062,
+          "accelerationMps2": -9.810000000000038,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": null,
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.07240144699755795,
+          0.05229053048971949
+        ],
+        "minPelvisHeightM": [
+          0.7842962336849576,
+          0.7621870609553323
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915962798046273,
+          0.791531355425035
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          0.0013386691797602187,
+          -2.206143863598591e-06,
+          -0.0008851624058167991
+        ],
+        "senderDurationDeltaS": -0.009191152057000052,
+        "receiverTimingDeltaS": -0.00259226604523647,
+        "valid": true,
+        "success": true,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 578,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              0.012645969478522758,
+              1.2282235825613257
+            ],
+            "clear": true
+          },
+          {
+            "step": 769,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              0.0007577444139853936,
+              1.1637708243439193
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.22858050300422753,
+              -1.4031008571202742e-06,
+              0.8647880054624347
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.22858050300422753,
+              -1.4031008571202742e-06,
+              0.8647880054624347
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 1,
+            "position": [
+              -0.22858050300422753,
+              -1.4031008571202742e-06,
+              0.8647880054624347
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.22858050300422753,
+              -1.4031008571202742e-06,
+              0.8647880054624347
+            ]
+          },
+          "b_right": {
+            "step": 650,
+            "position": [
+              0.09978980008698006,
+              0.00024580487870080306,
+              1.1055693710196326
+            ]
+          },
+          "b_left": {
+            "step": 651,
+            "position": [
+              0.10081108092507313,
+              -9.400190262916713e-05,
+              1.1038630394608762
+            ]
+          },
+          "net_top": {
+            "step": 866,
+            "position": [
+              -0.06020032654518604,
+              -0.00028324944328287656,
+              1.0968783096339083
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1255,
+            "position": [
+              -0.11156590787885519,
+              0.0001226585460621945,
+              0.817566967480817
+            ]
+          },
+          "floor": {
+            "step": 1879,
+            "position": [
+              -0.13966259666570788,
+              0.0011716471779246063,
+              0.09842053753576044
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1879,
+          "position": [
+            -0.13966259666570788,
+            0.0011716471779246063,
+            0.09842053753576044
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 608,
+        "firstReceiverStep": 650,
+        "lastReceiverBeforeSenderStep": 724,
+        "firstSenderAfterReceiverStep": 765,
+        "outboundFreeFlight": {
+          "firstStep": 609,
+          "lastStep": 649,
+          "samples": 41,
+          "seconds": 0.08,
+          "accelerationMps2": -9.80999999999998,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": {
+          "firstStep": 725,
+          "lastStep": 764,
+          "samples": 40,
+          "seconds": 0.078,
+          "accelerationMps2": -9.810000000000024,
+          "gravityVerified": true
+        },
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.06525731920448984,
+          0.05614595978228651
+        ],
+        "minPelvisHeightM": [
+          0.7844954653692613,
+          0.7623985208375562
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915998885039607,
+          0.7915506037464402
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          0.0014193667984548526,
+          -0.00045440503927664634,
+          -0.00014925968527893028
+        ],
+        "senderDurationDeltaS": -0.0006760365033632379,
+        "receiverTimingDeltaS": 0.0017470541362627767,
+        "valid": true,
+        "success": false,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 601,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              0.0005389926505224258,
+              1.2006415493053764
+            ],
+            "clear": true
+          },
+          {
+            "step": 783,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              -0.0022537141369221763,
+              1.1506994877731214
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.22849923456770022,
+              -0.00044429940508664646,
+              0.8655154714119324
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 1,
+            "position": [
+              -0.22849923456770022,
+              -0.00044429940508664646,
+              0.8655154714119324
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.22849923456770022,
+              -0.00044429940508664646,
+              0.8655154714119324
+            ]
+          },
+          "unnamed-geom-33": {
+            "step": 84,
+            "position": [
+              -0.2321877471024571,
+              3.103025954119073e-05,
+              0.8657964441532511
+            ]
+          },
+          "b_right": {
+            "step": 671,
+            "position": [
+              0.09295037166444729,
+              0.00412713520855082,
+              1.1032160353438696
+            ]
+          },
+          "b_left": {
+            "step": 673,
+            "position": [
+              0.0944443668198003,
+              0.003479314047705978,
+              1.0999545693550465
+            ]
+          },
+          "net_top": {
+            "step": 848,
+            "position": [
+              -0.03284997622907503,
+              0.0008012536896253457,
+              1.105973682159946
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1299,
+            "position": [
+              -0.11168703216662593,
+              -5.548436168520227e-05,
+              0.8200510831925013
+            ]
+          },
+          "floor": {
+            "step": 1879,
+            "position": [
+              -0.1200968105347701,
+              -0.0039026824556118844,
+              0.0972709038939247
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1879,
+          "position": [
+            -0.1200968105347701,
+            -0.0039026824556118844,
+            0.0972709038939247
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 641,
+        "firstReceiverStep": 671,
+        "lastReceiverBeforeSenderStep": 703,
+        "firstSenderAfterReceiverStep": 706,
+        "outboundFreeFlight": {
+          "firstStep": 642,
+          "lastStep": 670,
+          "samples": 29,
+          "seconds": 0.056,
+          "accelerationMps2": -9.810000000000047,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": null,
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.07314239890312071,
+          0.05192145708998677
+        ],
+        "minPelvisHeightM": [
+          0.784289484956308,
+          0.7621814270135713
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915962983448172,
+          0.7915315360443491
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          -0.00011258625089753107,
+          -0.00042624944545440835,
+          0.0001893462147825437
+        ],
+        "senderDurationDeltaS": -0.0036584660763086304,
+        "receiverTimingDeltaS": -0.0023130660646653173,
+        "valid": true,
+        "success": false,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 562,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              0.0056873221460552745,
+              1.2534312365343576
+            ],
+            "clear": true
+          },
+          {
+            "step": 781,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              -0.0004959456177480523,
+              1.1530210421244547
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.230031158011841,
+              -0.00041522038343746445,
+              0.8658489566824205
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.230031158011841,
+              -0.00041522038343746445,
+              0.8658489566824205
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 1,
+            "position": [
+              -0.230031158011841,
+              -0.00041522038343746445,
+              0.8658489566824205
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.230031158011841,
+              -0.00041522038343746445,
+              0.8658489566824205
+            ]
+          },
+          "b_right": {
+            "step": 635,
+            "position": [
+              0.094548656587146,
+              0.0021052490345846013,
+              1.103002052678075
+            ]
+          },
+          "b_left": {
+            "step": 636,
+            "position": [
+              0.09560174772400944,
+              0.0018262996929721271,
+              1.1013416427596192
+            ]
+          },
+          "net_top": {
+            "step": 846,
+            "position": [
+              -0.029247729520596486,
+              0.00030746036111224873,
+              1.1058458567467604
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1295,
+            "position": [
+              -0.11186678847797031,
+              -1.8615072022104918e-05,
+              0.8202648780786264
+            ]
+          },
+          "floor": {
+            "step": 1879,
+            "position": [
+              -0.1153397801499016,
+              -0.0008595746160265966,
+              0.09768348574503666
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1879,
+          "position": [
+            -0.1153397801499016,
+            -0.0008595746160265966,
+            0.09768348574503666
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 611,
+        "firstReceiverStep": 635,
+        "lastReceiverBeforeSenderStep": 703,
+        "firstSenderAfterReceiverStep": 706,
+        "outboundFreeFlight": {
+          "firstStep": 612,
+          "lastStep": 634,
+          "samples": 23,
+          "seconds": 0.044,
+          "accelerationMps2": -9.810000000000027,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": null,
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.07269077722413815,
+          0.052567249375131096
+        ],
+        "minPelvisHeightM": [
+          0.784306054298365,
+          0.7621688312448366
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915966254249216,
+          0.7915309876780418
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          -0.00020655374337387347,
+          -0.0009967514538789558,
+          0.0017054731546087888
+        ],
+        "senderDurationDeltaS": -0.0014598900434413583,
+        "receiverTimingDeltaS": -0.013865143145443124,
+        "valid": true,
+        "success": false,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 568,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              0.016667728102820707,
+              1.2179931213032196
+            ],
+            "clear": true
+          },
+          {
+            "step": 776,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              0.003999577143401633,
+              1.1525618849553407
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-41": {
+            "step": 1,
+            "position": [
+              -0.2301239095377205,
+              -0.000974620161522111,
+              0.8673425836145099
+            ]
+          },
+          "a_right": {
+            "step": 1,
+            "position": [
+              -0.2301239095377205,
+              -0.000974620161522111,
+              0.8673425836145099
+            ]
+          },
+          "a_left": {
+            "step": 10,
+            "position": [
+              -0.23021026375059428,
+              -0.00010766569326269994,
+              0.8668236500483266
+            ]
+          },
+          "unnamed-geom-33": {
+            "step": 14,
+            "position": [
+              -0.23029048576542055,
+              0.00015172243785465024,
+              0.8666622296292076
+            ]
+          },
+          "b_right": {
+            "step": 639,
+            "position": [
+              0.08915424819484177,
+              0.010248238354162676,
+              1.1029286284393431
+            ]
+          },
+          "b_left": {
+            "step": 645,
+            "position": [
+              0.09183790962529127,
+              0.005810311473955292,
+              1.0946470323686062
+            ]
+          },
+          "net_top": {
+            "step": 841,
+            "position": [
+              -0.022473385214207955,
+              -0.0007340613239173242,
+              1.1066921560487686
+            ]
+          },
+          "net_ball_surface": {
+            "step": 1237,
+            "position": [
+              -0.1119038740792279,
+              0.017594427842070402,
+              0.8351943458532464
+            ]
+          },
+          "floor": {
+            "step": 1876,
+            "position": [
+              -0.11286592827384173,
+              6.0950779024148566e-05,
+              0.09514366540970645
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 1876,
+          "position": [
+            -0.11286592827384173,
+            6.0950779024148566e-05,
+            0.09514366540970645
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 593,
+        "firstReceiverStep": 639,
+        "lastReceiverBeforeSenderStep": 662,
+        "firstSenderAfterReceiverStep": 663,
+        "outboundFreeFlight": {
+          "firstStep": 594,
+          "lastStep": 638,
+          "samples": 45,
+          "seconds": 0.088,
+          "accelerationMps2": -9.810000000000002,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": null,
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.08523730528290696,
+          0.04991145745338672
+        ],
+        "minPelvisHeightM": [
+          0.7839383080440036,
+          0.7620466470558843
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7915868536003071,
+          0.7915323465845321
+        ]
+      },
+      {
+        "returnActive": true,
+        "offsetM": [
+          3.433558634921173e-05,
+          0.0008428203007415885,
+          0.0014364083101474174
+        ],
+        "senderDurationDeltaS": -0.009978209288171834,
+        "receiverTimingDeltaS": -0.015128871528096197,
+        "valid": true,
+        "success": true,
+        "recovered": true,
+        "steps": 3000,
+        "crossings": [
+          {
+            "step": 568,
+            "direction": "toCoral",
+            "position": [
+              0.0,
+              -0.0001757998644723331,
+              1.2326025657820006
+            ],
+            "clear": true
+          },
+          {
+            "step": 766,
+            "direction": "toBlue",
+            "position": [
+              0.0,
+              0.0009993007923909825,
+              1.1841408126535644
+            ],
+            "clear": true
+          }
+        ],
+        "firstContacts": {
+          "unnamed-geom-33": {
+            "step": 1,
+            "position": [
+              -0.22988335317273773,
+              0.0008199666501426996,
+              0.8670743782242917
+            ]
+          },
+          "a_left": {
+            "step": 1,
+            "position": [
+              -0.22988335317273773,
+              0.0008199666501426996,
+              0.8670743782242917
+            ]
+          },
+          "a_right": {
+            "step": 7,
+            "position": [
+              -0.2299366999250778,
+              0.0003529500606591514,
+              0.8668706657783418
+            ]
+          },
+          "unnamed-geom-41": {
+            "step": 58,
+            "position": [
+              -0.23187941868574255,
+              -1.6752438757845883e-05,
+              0.8662831914575712
+            ]
+          },
+          "b_left": {
+            "step": 639,
+            "position": [
+              0.09910720810751246,
+              -0.002990439217181837,
+              1.1069599123347331
+            ]
+          },
+          "b_right": {
+            "step": 641,
+            "position": [
+              0.10120577781565632,
+              -0.002468855469224446,
+              1.103819977609744
+            ]
+          },
+          "net_top": {
+            "step": 908,
+            "position": [
+              -0.10370216338420758,
+              -0.0036456223846017535,
+              1.058045105855338
+            ]
+          },
+          "floor": {
+            "step": 2023,
+            "position": [
+              -0.36885818693853806,
+              0.0006162914860334875,
+              0.0981026210165686
+            ]
+          },
+          "unnamed-geom-9": {
+            "step": 2230,
+            "position": [
+              -0.4844098374916804,
+              0.0012702630254688954,
+              0.30497236067123085
+            ]
+          },
+          "unnamed-geom-18": {
+            "step": 2237,
+            "position": [
+              -0.48662308392095427,
+              -0.0007231469378915886,
+              0.2857328249083272
+            ]
+          }
+        },
+        "firstFloor": {
+          "step": 2023,
+          "position": [
+            -0.36885818693853806,
+            0.0006162914860334875,
+            0.0981026210165686
+          ]
+        },
+        "bothSenderHands": true,
+        "bothReceiverHands": true,
+        "lastSenderBeforeReceiverStep": 601,
+        "firstReceiverStep": 639,
+        "lastReceiverBeforeSenderStep": 722,
+        "firstSenderAfterReceiverStep": 792,
+        "outboundFreeFlight": {
+          "firstStep": 602,
+          "lastStep": 638,
+          "samples": 37,
+          "seconds": 0.07200000000000001,
+          "accelerationMps2": -9.80999999999997,
+          "gravityVerified": true
+        },
+        "returnFreeFlight": {
+          "firstStep": 723,
+          "lastStep": 791,
+          "samples": 69,
+          "seconds": 0.136,
+          "accelerationMps2": -9.809999999999995,
+          "gravityVerified": true
+        },
+        "minFeet": [
+          2,
+          2
+        ],
+        "peakTiltRad": [
+          0.06496693103595515,
+          0.056425933706714025
+        ],
+        "minPelvisHeightM": [
+          0.7845403905249853,
+          0.7623895612714177
+        ],
+        "endPads": [
+          8,
+          8
+        ],
+        "endPelvisHeightM": [
+          0.7916077538557671,
+          0.7915503019616061
+        ]
+      }
+    ]
+  }
+}
