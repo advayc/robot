@@ -1,0 +1,17 @@
+"""Editable physical reference and separate, not-executed NeDO qualification gates."""
+from learning_diagrams import Scene, BLUE, BLUE_BG, GREEN, GREEN_BG, ACCENT, ACCENT_BG, CARD, MUTED
+s = Scene('Measured conventional flex and future NeDO qualification','Actual same-model native and WASM trajectories match. Separate pinned upstream source and rights/device gates, no executed NeDO.',1080,710)
+s.text(38,22,1000,'DEFORMABLES / MEASURE BEFORE PROMOTION',26,ACCENT)
+s.box(38,82,315,152,'Exact conventional model','40 kPa · 0.37 m free drop\n81 vertices · 128 triangles\n32 pinned vertices · 2 ms',BLUE_BG,'#9eb6cf',BLUE)
+s.box(383,82,315,152,'Independent solvers','Native CPU and WASM CPU\n61 × 81 mesh samples\n1,501 free-ball poses',CARD)
+s.box(728,82,315,152,'Physical parity passes','All coordinates match to 9 dp\n1,246 contact ticks match\n18.81478 cm peak sag',GREEN_BG,'#a5cbbb',GREEN)
+s.arrow([(353,158),(383,158)],BLUE);s.arrow([(698,158),(728,158)],GREEN)
+s.text(38,265,1000,'SEPARATE UPSTREAM NeDO PATH · NOT EXECUTED',23,ACCENT)
+s.box(38,323,315,152,'Pinned source audit','Apache-2.0 code\nCUDA-only guard rejects CPU\nNo weight bytes downloaded',ACCENT_BG,'#ddad9d',ACCENT)
+s.box(383,323,315,152,'Before any execution','Clear data/weight rights\nMatch NVIDIA CUDA runtime\nVerify exact approved hashes',CARD)
+s.box(728,323,315,152,'Proposed smoke only','Procedural cloth / sphere\n300 steps, bounded 1 s\nFinite energy and contacts',CARD)
+s.arrow([(353,399),(383,399)],ACCENT);s.arrow([(698,399),(728,399)],ACCENT)
+s.box(38,535,1005,114,'Only then compare equivalent physics','Match pins, mass, gravity, time step, contact, material response and dynamic coupling.\nA prescribed sphere is not the same experiment as our freely evolving ball.',ACCENT_BG,'#ddad9d',ACCENT)
+s.arrow([(885,475),(885,535)],ACCENT)
+s.text(38,676,1000,'No neural solver, checkpoint redistribution, GPU measurement, hardware or browser WebGPU claim.',17,MUTED)
+s.save('flex-qualification')

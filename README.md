@@ -24,7 +24,7 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 
 ## Site architecture and deployment
 
-The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/reciprocal`, `/arena/dodgeball`, `/arena/soccer`, `/arena/table-tennis`, `/arena/humanoid-badminton`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/reciprocal`, `/arena/dodgeball`, `/arena/soccer`, `/arena/table-tennis`, `/arena/humanoid-badminton`, `/arena/badminton-return`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
 
 Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel runs the same Next.js build and hosts only the generated `dist/` files. In `vercel.json`, `framework: null` selects static hosting (the Other preset); the Next.js server preset instead expects a server routes manifest, which is deliberately not part of the portable export. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
 
@@ -64,9 +64,29 @@ The same [official learned G1 page](https://robots.advay.ca/g1-locomotion) now a
 
 [Editable Excalidraw](public/media/diagrams/g1-grounded-language.excalidraw) · [Actual browser evidence and limits](docs/g1-grounded-language.md).
 
+The same G1 page now also offers an **experimental read-only trained RGB diagnostic**. Its frozen V1 locator/fragment MLPs use only actual camera pixels; on 160 independent rendered scenes (480 color decisions) combined inference produced 351 correct, 128 abstentions, one false visible and zero false absent. The real browser reproduced seven fresh displayed RGB images, regained some dim markers, rejected a covered marker and abstained on clutter. All language-driven movement and conditional requests in learned/nonplain-challenge modes are blocked before physics advances; the separate manually selected velocity demonstration remains independent of vision. Default plain deterministic vision and the original attributed learned gait remain unchanged, including its real 2.50 s conditional walking/standing test.
+
+![Frozen V1 RGB diagnostics and read-only guard](public/media/diagrams/g1-learned-rgb.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-learned-rgb.excalidraw) · [V1 heldout and real browser evidence](reports/visual-grounder/README.md).
+
+Separate V2 visibility-veto research locked a new predeclared protocol and frozen model before generating an independent 192-render / 576-decision bank. The V2 gate yielded 395 correct, 181 abstentions and zero false visible/absent on that bank, versus prior combined 408 correct, 165 abstentions and three false visible. It met its locked coverage gates but traded accuracy/coverage for caution; it is not a guarantee beyond the bank. V2 cannot add or relocate a target. The exact frozen artifact is now an optional read-only diagnostic selector alongside V1; the plain deterministic baseline remains default. Actual production Chromium independently replayed 11 fresh displayed WebGL RGB scenes, matched all UI results, and rejected learned/diagnostic language motion at time and displacement zero. V2 matched the previous combined outputs on four simple browser challenges; its three additional vetoes are evidence from the independent native bank, not a demonstrated browser-specific improvement. No learned movement, learned language conditionals or general VLA claim.
+
+![Independent V2 visibility veto and measured tradeoff](public/media/diagrams/g1-visibility-v2.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-visibility-v2.excalidraw) · [Frozen V2 protocol and actual result](reports/visual-grounder-v2/RESULTS.md).
+
+![Read-only live V2 diagnostic and action guard](public/media/diagrams/g1-visibility-v2-diagnostic.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-visibility-v2-diagnostic.excalidraw) · [Actual V2 production browser proof](reports/visual-grounder-v2/DIAGNOSTIC_CANDIDATE.md).
+
 ![G1 pose controller and measured feedback](public/media/diagrams/g1-pose.svg)
 
 [Editable Excalidraw scene](public/media/diagrams/g1-pose.excalidraw) · [Pose validation details](docs/g1.md)
+
+## Qualification boundary and remaining work
+
+[Final qualification notes](docs/final-qualification-notes.md) preserve actual negative multi-step possession, regulation-height shooting, longer airborne pass and wider free-racket tests. Independent native V2 shadow studies remain inert/read-only, and the exact upstream NeDO T4/Triton and checkpoint-rights gates remain unexecuted. The verified draft PR11 runtime is unchanged by this source-only evidence closure. Full sports games, learned action grounding and a neural physics solver are not yet qualified.
 
 ## Humanoid sports practice
 
@@ -171,6 +191,14 @@ Further [native readiness research](docs/g1-badminton-learning.md) retains small
 
 [Editable Excalidraw](public/media/diagrams/g1-free-racket-grip.excalidraw) · [Curated actual research summary](reports/sports/badminton-learning/learning-summary.json).
 
+### Side-on free-racket humanoid return
+
+[Open the actual side-on free-racket practice](https://robots.advay.ca/arena/badminton-return). A measured physical side-on whole-body approach with seated free racket precedes an explicitly separate cold incoming feed. The unchanged official G1 velocity actor and bounded scripted strike use 14 articulated fingers, original force-limited joints, a genuinely free 88 g racket, actual cork/stringbed contacts and 5 g shuttle drag. At 0.5 ms solver resolution, independent native and actual WASM both achieved **9/12 legal active returns vs 0/12 matched passive**; 24/24 classifications agree, all retained grip and recovered, and max matching legal clearance discrepancy was 0.851 mm. Three heldout misses remain. Actual production Chromium passed the legal feed, no-score passive control, heldout miss, frozen-time pause/resume, mobile and accessibility gates. The live rendered headless run measured **0.31×**, not real-time; the worker preserves every 2,000 Hz tick and uses measured physical time. This is a narrow calibrated staged practice, not autonomous pickup, continuous rally, learned stroke or full game.
+
+![Side-on physical free-racket return and independent qualification](public/media/diagrams/g1-badminton-side-on-return.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-badminton-side-on-return.excalidraw) · [Exact physical, material and browser proof](docs/g1-badminton-side-on.md).
+
 ### Badminton return practice
 
 [Open the badminton return benchmark](https://robots.advay.ca/arena/badminton) from the Practice benchmark selector. Adjust an incoming planar serve's speed and height, then choose a manual racket height and stroke delay or use the bundled learned two-action policy. The browser uses the same MuJoCo contact, quadratic shuttle drag and active-strike/net-clearance/landing gates as the native training task. This is a stationary racket return skill, not whole-body badminton or full rallies. The bundled CPU-trained policy scored 51/60 independently randomized legal returns (85%) versus 40/60 fixed actions and 12/60 random actions. CPU and Node MuJoCo WASM agreed on all 180 held-out decisions across these three policies; nine learned attempts still failed. Badminton CUDA training is not implemented; basketball and locomotion have separate real T4 evidence.
@@ -253,7 +281,11 @@ The research ladder uses version-locked actual reports, SHA-256 checks, matched 
 Open **Deformables** from the training lab (or `/flex`). The interactive
 elastic mesh and rigid ball use actual MuJoCo 4.2 finite-element and contact
 dynamics, with measured stiffness comparison, reset, pause and report export.
-This is a conventional baseline, **not** NeDO or learned physics.
+This is a conventional baseline, **not** NeDO or learned physics. [Pinned NeDO research prerequisites and actual portable conventional trajectory](docs/nedo-qualification-plan.md) retain independent native/WASM mesh and ball measurements and an unexecuted asset-free proposed CUDA smoke. No checkpoint or learned solver is bundled. The exact medium-material trial has 61 full 81-vertex frames and 1,501 free-ball poses, with all stored coordinates matching independently between native CPU and WASM CPU to nine decimals; 1,246 contact ticks agree, peak sag 18.81478 cm, zero anchor drift. These measurements are conventional MuJoCo, not NeDO. Official NeDO source audit confirms CUDA-only branch and a proposed 300-step procedural smoke, untouched and unexecuted until rights and environment are verified.
+
+![Conventional flex trajectory parity and separate unexecuted NeDO gates](public/media/diagrams/flex-qualification.svg)
+
+[Editable Excalidraw](public/media/diagrams/flex-qualification.excalidraw) · [Source audit and actual raw comparison](docs/nedo-qualification-plan.md).
 
 ![Elastic net conventional solver architecture](public/media/diagrams/flex-baseline.svg)
 

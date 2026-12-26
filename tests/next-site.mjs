@@ -61,6 +61,7 @@ try {
     ['arena/reciprocal', /Reciprocal basketball/],
     ['arena/soccer', /Soccer ground practice/],
     ['arena/table-tennis', /G1 Table Tennis/],
+    ['arena/badminton-return', /G1 Badminton Return/],
     ['training', /Robot training lab/],
     ['arena/badminton', /Robot · Arena \/ Badminton/],
     ['flex', /Deformable physics lab/],
@@ -193,6 +194,18 @@ try {
   await page.setViewportSize({width:390,height:850})
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Table tennis/mobile fit')
   await page.setViewportSize({width:1240,height:850})
+  await visit('arena/badminton-return')
+  await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('#bd-status')?.dataset.state),null,{timeout:180000})
+  assert.equal(await page.locator('#bd-status').getAttribute('data-state'),'ready')
+  const bdCanvas=page.locator('#bd-canvas')
+  assert.equal(await bdCanvas.getAttribute('data-actual-finger-bodies'),'14')
+  assert.equal(await bdCanvas.getAttribute('data-actual-palms'),'2')
+  assert.equal(await bdCanvas.getAttribute('data-mapped-cad-bodies'),'28')
+  assert.equal(await bdCanvas.getAttribute('data-physics-hz'),'2000')
+  assert.equal(await page.locator('a[href$="g1-badminton-side-on-return.excalidraw"]').count(),1)
+  await page.setViewportSize({width:390,height:850})
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Side-on badminton/mobile fit')
+  await page.setViewportSize({width:1240,height:850})
   await visit('arena/badminton')
   await page.waitForURL(origin + '/arena/badminton')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
@@ -211,6 +224,14 @@ try {
   await page.waitForFunction(() => document.querySelector('#flex-status')?.dataset.state === 'ready')
   assert.match(await page.locator('#flex-baselines').innerText(), /26.79 cm/)
   assert.equal(await page.locator('a[href$="flex-baseline.excalidraw"]').count(), 1)
+  assert.match(await page.locator('#flex-portable-proof').textContent(),/1,246 contact ticks agree/)
+  assert.match(await page.locator('#flex-nedo-status').textContent(),/No NeDO solver has been executed/)
+  assert.equal(await page.locator('a[href$="flex-qualification.excalidraw"]').count(),1)
+  await page.locator('img[src*="flex-qualification.svg"]').scrollIntoViewIfNeeded()
+  await page.locator('img[src*="flex-qualification.svg"]').evaluate(img=>img.decode())
+  await page.setViewportSize({width:375,height:850})
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Flex evidence/mobile fit')
+  await page.setViewportSize({width:1240,height:850})
   await visit('?robot=g1')
   await page.waitForFunction(() => document.querySelector('#g1-state')?.dataset.state === 'ready')
   assert.equal(await page.locator('#g1-joints tr').count(), 29)
@@ -224,6 +245,12 @@ try {
   assert.equal(await page.locator('a[href$="g1-official-velocity.excalidraw"]').count(), 1)
   assert.equal(await page.locator('a[href$="g1-grounded-language.excalidraw"]').count(), 1)
   assert.ok(await page.locator('#learned-sensor-preview').count())
+  assert.equal(await page.locator('a[href$="g1-learned-rgb.excalidraw"]').count(),1)
+  assert.equal(await page.locator('#learned-grounder').inputValue(),'baseline')
+  assert.match(await page.locator('#learned-model-status').textContent(),/ready.*diagnostic queries only/)
+  assert.match(await page.locator('#learned-model-status').textContent(),/V2 visibility veto ready/)
+  assert.equal(await page.locator('a[href$="g1-visibility-v2-diagnostic.excalidraw"]').count(),1)
+  assert.equal(await page.locator('#learned-grounder option[value="visibility-v2"]').count(),1)
   await page.locator('#learned-language-input').fill('where is red target?')
   await page.locator('#learned-language-run').click()
   assert.match(await page.locator('#learned-language-feedback').textContent(), /red marker:/)

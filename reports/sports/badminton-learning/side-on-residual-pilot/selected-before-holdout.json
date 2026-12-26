@@ -1,0 +1,41 @@
+{
+  "trainingCandidate": "fixed-train",
+  "weights": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "fixedTraining": {
+    "requests": 8,
+    "legal": 2,
+    "qualifiedPhysicalImpact": 8,
+    "meanPenalizedGoalErrorM": 0.8094983652384069,
+    "meanLegalGoalErrorM": 0.23799346095362756
+  },
+  "selectedTraining": {
+    "requests": 8,
+    "legal": 2,
+    "qualifiedPhysicalImpact": 8,
+    "meanPenalizedGoalErrorM": 0.8094983652384069,
+    "meanLegalGoalErrorM": 0.23799346095362756
+  },
+  "eligibleTrainingGain": false
+}

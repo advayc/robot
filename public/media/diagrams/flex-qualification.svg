@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="710" viewBox="0 0 1080 710" role="img" aria-labelledby="title desc">
+<title id="title">Measured conventional flex and future NeDO qualification</title>
+<desc id="desc">Actual same-model native and WASM trajectories match. Separate pinned upstream source and rights/device gates, no executed NeDO.</desc>
+<rect width="1080" height="710" fill="#fdfdfc"/>
+<text x="38" y="45.400000000000006" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="26" text-anchor="start">
+<tspan x="38" dy="0">DEFORMABLES / MEASURE BEFORE PROMOTION</tspan>
+</text>
+<rect x="38" y="82" width="315" height="152" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="118.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Exact conventional model</tspan>
+</text>
+<text x="53" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">40 kPa · 0.37 m free drop</tspan>
+<tspan x="53" dy="23.94">81 vertices · 128 triangles</tspan>
+<tspan x="53" dy="23.94">32 pinned vertices · 2 ms</tspan>
+</text>
+<rect x="383" y="82" width="315" height="152" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="398" y="118.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Independent solvers</tspan>
+</text>
+<text x="398" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">Native CPU and WASM CPU</tspan>
+<tspan x="398" dy="23.94">61 × 81 mesh samples</tspan>
+<tspan x="398" dy="23.94">1,501 free-ball poses</tspan>
+</text>
+<rect x="728" y="82" width="315" height="152" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="743" y="118.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="743" dy="0">Physical parity passes</tspan>
+</text>
+<text x="743" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="743" dy="0">All coordinates match to 9 dp</tspan>
+<tspan x="743" dy="23.94">1,246 contact ticks match</tspan>
+<tspan x="743" dy="23.94">18.81478 cm peak sag</tspan>
+</text>
+<polyline points="353,158 383,158" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374.22 162.79 L383 158 L374.22 153.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="698,158 728,158" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M719.22 162.79 L728 158 L719.22 153.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="38" y="285.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="38" dy="0">SEPARATE UPSTREAM NeDO PATH · NOT EXECUTED</tspan>
+</text>
+<rect x="38" y="323" width="315" height="152" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="53" y="359.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Pinned source audit</tspan>
+</text>
+<text x="53" y="390.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">Apache-2.0 code</tspan>
+<tspan x="53" dy="23.94">CUDA-only guard rejects CPU</tspan>
+<tspan x="53" dy="23.94">No weight bytes downloaded</tspan>
+</text>
+<rect x="383" y="323" width="315" height="152" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="398" y="359.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Before any execution</tspan>
+</text>
+<text x="398" y="390.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">Clear data/weight rights</tspan>
+<tspan x="398" dy="23.94">Match NVIDIA CUDA runtime</tspan>
+<tspan x="398" dy="23.94">Verify exact approved hashes</tspan>
+</text>
+<rect x="728" y="323" width="315" height="152" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="743" y="359.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="743" dy="0">Proposed smoke only</tspan>
+</text>
+<text x="743" y="390.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="743" dy="0">Procedural cloth / sphere</tspan>
+<tspan x="743" dy="23.94">300 steps, bounded 1 s</tspan>
+<tspan x="743" dy="23.94">Finite energy and contacts</tspan>
+</text>
+<polyline points="353,399 383,399" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374.22 403.79 L383 399 L374.22 394.21" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="698,399 728,399" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M719.22 403.79 L728 399 L719.22 394.21" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="535" width="1005" height="114" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="53" y="571.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Only then compare equivalent physics</tspan>
+</text>
+<text x="53" y="602.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">Match pins, mass, gravity, time step, contact, material response and dynamic coupling.</tspan>
+<tspan x="53" dy="23.94">A prescribed sphere is not the same experiment as our freely evolving ball.</tspan>
+</text>
+<polyline points="885,475 885,535" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880.21 526.22 L885 535 L889.79 526.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="38" y="691.3" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start">
+<tspan x="38" dy="0">No neural solver, checkpoint redistribution, GPU measurement, hardware or browser WebGPU claim.</tspan>
+</text>
+</svg>

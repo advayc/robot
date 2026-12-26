@@ -1,0 +1,186 @@
+{
+  "scope": "Source-only final negative/qualification evidence closure; no runtime changes, no new model, app build, physical sports training, NeDO, browser or CUDA execution.",
+  "basePublicCommit": "792c9ee068c0bd6bec8b652016b6b5872e2356a9",
+  "baseTree": "308f28f2e9374116ae5260daacd3f2548a3f6291",
+  "unchangedRuntimeGitObjects": {
+    "src": "57e8574e1921a1becded89db4cda86e96a8f4e47",
+    "public": "0812cb2a9941182f517c9f6389577e02309aeece",
+    "app": "6b6cc505c862ec0bf42459a1cd33780ff0f5b7de",
+    "package.json": "6b8dca2a3e36afd6038b7a3f4a7462a44b3e46a5",
+    "package-lock.json": "9b7dfeb4c88b459bb9509c29e50ff7b0568c729d",
+    "next.config.mjs": "14aaf42471b92390e8d61737ef03555a134d4a30",
+    "vercel.json": "b74760db6929c0ca2d31015c5959b732960f1e69",
+    "scripts/build-browser.mjs": "6a145e68bc2c912d7ef1175e320e97e0cee8c4e5",
+    "scripts/package.py": "57523fb4dd84df8d8ae6aed878255b5f8e64cd29",
+    "scripts/serve.py": "e1565bbb05c872d36e407f7f5fd0859dc4194afa",
+    "scripts/next-dev.mjs": "f5da7b8c2cda5772f58c0503d9d55345bc2f978b",
+    "Robot.command": "d545bf5111315de4d6b091c8d3a7f8a0762d510e",
+    "tsconfig.json": "5efcbadc8ed9b1822f8099960d5ad0b4540684c0",
+    "vite.config.ts": "fe87c83135195817373f6bbc8bc604d3ca512532",
+    "about.html": "e878cd3ab711e3a09900686fc4208163a80d34a2",
+    "arena.html": "4e1f79fdfc649b040d4c55bf8bb97c83d2e5ee70",
+    "badminton.html": "3e824f7dda32c1793f1ba0f7e38622ccc91a758e",
+    "basketball.html": "d4b4c9c244d639ca449f40c53ca8b9ed6429fca5",
+    "carry.html": "fb518f3ee1981941dea63867044cea3e620efa33",
+    "dodgeball.html": "709763bf27381be626923722c7c641adbacf2efd",
+    "embodiments.html": "81af6b3550be845f61213173ee53e20f68360ded",
+    "flex.html": "8c58cad09704d55df4734c1b20ec978843a99a78",
+    "g1-locomotion.html": "57bd3ec7f6ad078eb0a08a3e12863f91eac2e079",
+    "humanoid-badminton.html": "3dff8921f07c9ab4a8f974c5ed74445b5e3bb8b3",
+    "humanoid-defense.html": "e7f3c198cb7f7830e3b6b971d0920005d8c8b809",
+    "humanoid-pass.html": "4c35eef2976604d6c2d2d89a149abf06360d668b",
+    "index.html": "f01c29e6fef5def38daebae5716386d49e7b9022",
+    "learn.html": "b28cab9abe7376ffd607a65e08fb74c96e39f714",
+    "reciprocal.html": "eb7960285e1ae2edf5bc06a73e308100e8de5cb7",
+    "side-on-badminton.html": "e47d541164525bc7cab620bc52abd20cc525d8ed",
+    "soccer.html": "de4324fbf55f69ec0d2878d296d52d23e35c9e82",
+    "table-tennis.html": "dc36d1637c72df4f864244dcce98c91675c54915"
+  },
+  "runtimeAndStaticInputsByteUnchanged": true,
+  "existingCarryPassSourceExactExceptOptionalUnusedByDefaultHook": true,
+  "sourceLocks": {
+    "nedo": "7b1472da9b37ba27b4d62aa3b2250680ce7964d8",
+    "nativeShadowPilot": "dc7117bd2e95c54da10e9b2282e8c95820f1b759",
+    "marginPredeclared": "2dc5f7db8986fc996157b6dc883e766b9c959810",
+    "marginFrozen": "63dff4bee81d441816ac635cbfa8524a8722603f",
+    "marginHoldout": "32ecdbb479769b23c7062c91fad88764c1d53b1a",
+    "loadedMultiCarry": [
+      "fa5ee52b1c255424a41119fd96f07f13548014b8",
+      "952bcfae630c4a7638d58b1f145c3e567e5c6645"
+    ],
+    "regulationHoop": "8b7b5a8acff13b1efbbcede44a7841dcb4090c36",
+    "longerPass": "47cc0ebe24cfa384d507ffb5d6bb13de8aaab341",
+    "racketResidual": "d686a379fe5a2c0bdb5372b1e0e9271de48bb42d",
+    "racketFeedback": "2dbd2768e2590e519eb65284fe6d038d8288b28a"
+  },
+  "actualVerification": {
+    "shadowRawOriginalFileChecksumsVerified": 18,
+    "marginOriginalFileChecksumsVerified": 35,
+    "shadowOriginalFullRecordedRGBReplayExact": true,
+    "marginOriginalRawFaultChronologyVerified": true,
+    "marginHeldoutNotReevaluatedOrRetuned": true,
+    "badmintonResidualOriginalUncompressedManifestEntriesVerified": 11,
+    "badmintonLateFeedbackOriginalUncompressedManifestEntriesVerified": 3,
+    "badmintonLateFeedbackContextsMatchedAll16RecordedFeeds": true,
+    "focusedTypeScriptTestsPassed": 12,
+    "focusedPythonTestsPassed": 11,
+    "typescriptNoEmitPassed": true,
+    "changedPythonSourcesCompile": true
+  },
+  "rawArchivesRetainedSeparatelyNotInThisTree": true,
+  "compactPublishedPaths": [
+    {
+      "path": "reports/flex-portable/nedo-source-manifest.json",
+      "sha256": "aef0307f75560eae884ed72da4e8ac5a1361b66261e7a42fd97e3018263b9ac8",
+      "bytes": 4650
+    },
+    {
+      "path": "reports/sports/badminton-learning/late-face-feedback/final-summary.json",
+      "sha256": "975129972844f721f8896e9224dcaa8b92565d9c12cc92a00a05fcf460f91dd8",
+      "bytes": 2809
+    },
+    {
+      "path": "reports/sports/badminton-learning/late-face-feedback/protocol.json",
+      "sha256": "df8585fe72cb0dc42a6ebfe9a6c43b30e81a93c3be4d9ca27ed71a51f5315501",
+      "bytes": 1118
+    },
+    {
+      "path": "reports/sports/badminton-learning/late-face-feedback/raw-manifest.json",
+      "sha256": "41150db5ea8149ecbb229a902438d4faced29ecc7f83242a11cea843e79e3f0f",
+      "bytes": 467
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/broader-contexts.json",
+      "sha256": "b279467acefe9933b73c706b0c7f73f6fe333e67c4a7d8f2070e0d58f9c6aafa",
+      "bytes": 39318
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/evidence-summary.json",
+      "sha256": "4d15c108416089ab24046f15a0b64be0d157399ce076c8ecff4e074c2e160b5b",
+      "bytes": 875
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/final-summary.json",
+      "sha256": "11b64081e90762c540446e3779de7aca6b605b0a0202ce0876742883c45774da",
+      "bytes": 4188
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/holdout-contexts.json",
+      "sha256": "d597e607868130ea6e6d9d2e1330d99e06be10e9bfe2e6f75251ddc56ae18a39",
+      "bytes": 59113
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/native-reference.json",
+      "sha256": "f055667f426169d9ee507b73c65c7a4a9f6c3eab8877bbdf47786cf2c3ef0975",
+      "bytes": 50810
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/protocol.json",
+      "sha256": "fb769e6564aa7dafd120e00e12bf0e1b50cc28ad5a6c8182f357792d30b96328",
+      "bytes": 1525
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/raw-manifest.json",
+      "sha256": "6db4972cc0e15ef133206a3cd94f3d11a86ea35f7a1e3f19a9ea61c13ec7922d",
+      "bytes": 1668
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/reference-moving-grip.json",
+      "sha256": "11385ecffe2e167ebdd67577b323a1cf5520b0cfe8acade08e82003592a2ba65",
+      "bytes": 2497
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/selected-before-holdout.json",
+      "sha256": "cf5e3e83ab7bccebcc562afc27235eb20c8adc5af4fe8d6d64431fbf4b35b09c",
+      "bytes": 683
+    },
+    {
+      "path": "reports/sports/badminton-learning/side-on-residual-pilot/train-contexts.json",
+      "sha256": "cf75a57aaf5200d18ce40188e5d72f00f36c8d8ea29f9be040991a0771b7f799",
+      "bytes": 39435
+    },
+    {
+      "path": "reports/visual-grounding-shadow/README.md",
+      "sha256": "5f73d210fb3b770e1f6cc63e1cba7717075fc1125d54f795a324b6c4095b9d1d",
+      "bytes": 8590
+    },
+    {
+      "path": "reports/visual-grounding-shadow/SHA256SUMS",
+      "sha256": "afb4d018fbd19ca0e6b852bfb262c9c00c75cbb72ea7df43f9902ec0ee7d106b",
+      "bytes": 1541
+    },
+    {
+      "path": "reports/visual-grounding-shadow/summary.json",
+      "sha256": "a826b871f5e47dd79c2c6817df87310d7f269d2613a5631be673897e39ad58d8",
+      "bytes": 361836
+    },
+    {
+      "path": "reports/visual-shadow-margin/PROTOCOL.md",
+      "sha256": "28dbb9380c9776af29cbc5e5d7d878c2f785edb35983d85b43d042fc8c43c8cd",
+      "bytes": 3589
+    },
+    {
+      "path": "reports/visual-shadow-margin/RESULTS.md",
+      "sha256": "5273e2a007cc4f64f9d1ca7a30674e77e275abb94341fa80b195cf5d81720bfe",
+      "bytes": 6366
+    },
+    {
+      "path": "reports/visual-shadow-margin/SHA256SUMS",
+      "sha256": "2071e084504f9a325cc42b2c0c0eeb9409f4e0f3131b1eeb8b5eb766915ec361",
+      "bytes": 3338
+    },
+    {
+      "path": "reports/visual-shadow-margin/frozen-margin.json",
+      "sha256": "aaef01ccc857842b1b8e8445617c82f13d84e9d9414e4b4c6314e8c02937756e",
+      "bytes": 9048
+    },
+    {
+      "path": "reports/visual-shadow-margin/heldout-summary.json",
+      "sha256": "fcbce96bb851b5d6d7dc8ddbff890e9bc17396ee0887f9d93426b5449ff02b73",
+      "bytes": 17194
+    }
+  ],
+  "releaseEligible": false,
+  "nedoExecuted": false,
+  "learnedMotionEnabled": false
+}

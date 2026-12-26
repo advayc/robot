@@ -114,7 +114,7 @@ class FreeStrike:
         av=np.empty(6);mj.mj_objectVelocity(m,d,mj.mjtObj.mjOBJ_BODY,self.shuttle,av,0)
         offset=d.xmat[self.shuttle].reshape(3,3)@PRESSURE
         d.xfrc_applied[self.shuttle,:3]=f;d.xfrc_applied[self.shuttle,3:]=np.cross(offset,f)-ANG_DRAG*av[:3]
-    def trial(self,state,serve,params,seconds=3.,orientation_target=None,arm_pose_target=None,swing_profile=None):
+    def trial(self,state,serve,params,seconds=3.,orientation_target=None,arm_pose_target=None,swing_profile=None,strict_impact=False):
         if not state['gripQualified']:raise ValueError('Actual physically qualified moving grip state required')
         m=self.m;d=self.d;mj.mj_resetData(m,d)
         d.qpos[:57]=state['qpos'];d.qvel[:55]=state['qvel'];d.ctrl[:]=state['ctrl']
@@ -124,13 +124,17 @@ class FreeStrike:
         rel0,R0=self._rel();last=d.site_xpos[self.center].copy();prev=d.qpos[self.sq:self.sq+3].copy()
         hit=False;active=False;hit_speed=None;first_pair=None;hit_time=None;hit_position=None;incoming_net=False;incoming_clearance=None;out_net=False;robot_net=False;racket_net=False;other_shuttle=False;other_shuttle_after=False;clearance=None;landing=None;grip_cont=0;grip_long=0
         lost_floor=False;nonhand=False;drift=0.;angle=0.;tilt=0.;minroot=float(d.qpos[2]);force_fraction=0.;maxout=0.;valid=True;trace=[];max_racket_z=float(last[2]);max_upward_racket_speed=0.;max_racket_speed=0.
+        impact=None;impact_episodes=0;prior_impact=False;impact_passive=False;impact_ratio=None;pre_state=None;probe=mj.MjData(m) if strict_impact else None
+        def point_velocity(data,body,point):
+            jac=np.zeros((3,m.nv));mj.mj_jac(m,data,jac,None,np.asarray(point),body);return jac@data.qvel
         for tick in range(round(seconds/self.dt)):
             t=tick*self.dt
             if tick%self.substeps==0:phase,prior=self._drive(phase,prior,fingers,t,params,orientation_target,arm_pose_target,swing_profile)
+            if strict_impact and not hit and np.linalg.norm(d.qpos[self.sq:self.sq+3]-d.site_xpos[self.center])<.35:pre_state=(d.qpos.copy(),d.qvel.copy(),d.ctrl.copy())
             self._drag();mj.mj_step(m,d)
             p=d.qpos[self.sq:self.sq+3].copy();r=d.site_xpos[self.center].copy();racket_velocity=(r-last)/self.dt;speed=float(np.linalg.norm(racket_velocity));upward=float(racket_velocity[2]);last=r
             max_racket_z=max(max_racket_z,float(r[2]));max_upward_racket_speed=max(max_upward_racket_speed,upward);max_racket_speed=max(max_racket_speed,speed)
-            grip=set()
+            grip=set();impact_touch=False
             for ct in d.contact[:d.ncon]:
                 if ct.dist>0:continue
                 pair={ct.geom1,ct.geom2}
@@ -149,10 +153,22 @@ class FreeStrike:
                     if not pair&self.racket_geoms and not pair&self.net and self.floor not in pair:
                         if hit:other_shuttle_after=True
                         else:other_shuttle=True
+                    if pair&self.hits and pair&self.shuttle_geoms:
+                        impact_touch=True
+                        if strict_impact and not hit and pre_state is not None:
+                            probe.qpos[:],probe.qvel[:],probe.ctrl[:]=pre_state;mj.mj_forward(m,probe)
+                            point=ct.pos.copy();n=ct.frame[:3].copy()*(1 if ct.geom1 in self.hits else -1);wr=probe.xmat[self.racket].reshape(3,3).copy();ws=probe.xmat[self.shuttle].reshape(3,3).copy()
+                            incoming_rel=point_velocity(probe,self.shuttle,point)-point_velocity(probe,self.racket,point)
+                            impact={'normalLocal':wr.T@n,'racketLocalPoint':wr.T@(point-probe.xpos[self.racket]),'shuttleLocalPoint':ws.T@(point-probe.xpos[self.shuttle]),'incomingRelativeNormalMps':float(-incoming_rel@n),'incomingShuttleSpeedMps':float(np.linalg.norm(probe.qvel[self.sv:self.sv+3]))}
                     if not hit and pair&self.hits:
                         hit_position=p.copy();hit=True;active=bool(speed>.25 and .1<t<1.);hit_speed=speed;hit_time=float(d.time)
                         first_pair=[m.geom(ct.geom1).name,m.geom(ct.geom2).name]
                     if self.floor in pair and landing is None:landing=p[:2].tolist()
+            if strict_impact:
+                if impact_touch and not prior_impact:impact_episodes+=1
+                if prior_impact and not impact_touch and impact is not None and impact_ratio is None:
+                    probe.qpos[:]=d.qpos;probe.qvel[:]=d.qvel;probe.ctrl[:]=d.ctrl;mj.mj_forward(m,probe);wr=probe.xmat[self.racket].reshape(3,3);ws=probe.xmat[self.shuttle].reshape(3,3);n=wr@impact['normalLocal'];pr=probe.xpos[self.racket]+wr@impact['racketLocalPoint'];ps=probe.xpos[self.shuttle]+ws@impact['shuttleLocalPoint'];out_rel=point_velocity(probe,self.shuttle,ps)-point_velocity(probe,self.racket,pr);out=float(out_rel@n);inc=impact['incomingRelativeNormalMps'];impact_ratio=out/inc if inc>0 else None;impact['outgoingRelativeNormalMps']=out;impact['normalCOR']=impact_ratio;impact_passive=bool(impact_ratio is not None and 0<=impact_ratio<=1.000001 and impact['incomingShuttleSpeedMps']<=11.3)
+                prior_impact=impact_touch
             rel,R=self._rel();dr=float(np.linalg.norm(rel-rel0));ag=math.acos(float(np.clip((np.trace(R0.T@R)-1)/2,-1,1)))
             drift=max(drift,dr);angle=max(angle,ag)
             if len(grip)>=2 and ('thumb' in grip or 'palm' in grip) and not lost_floor and not nonhand and dr<.04 and ag<.40:
@@ -172,8 +188,8 @@ class FreeStrike:
         valid=valid and not any(w.number for w in d.warning)
         recovered=bool(valid and d.qpos[2]>.72 and np.linalg.norm(d.qvel[:3])<.2 and tilt<.25 and force_fraction<=1.000001)
         retained=bool(not lost_floor and not nonhand and grip_long*self.dt>=1.5 and grip_cont*self.dt>=.5 and drift<.045 and angle<.4)
-        legal=bool(active and retained and recovered and hit_position is not None and hit_position[1]<NET_Y-.015 and incoming_clearance is not None and incoming_clearance>0 and not incoming_net and not other_shuttle and not other_shuttle_after and not robot_net and not racket_net and not out_net and clearance is not None and clearance>0 and landing is not None and NET_Y+.02<=landing[1]<=NET_Y+6.625 and abs(landing[0]-COURT_X)<=2.515)
-        return {'serve':serve,'params':list(params),'orientationTarget':orientation_target,'swingProfile':swing_profile,'armPoseTarget':None if arm_pose_target is None else list(arm_pose_target),'physicsDt':self.dt,'materialReportSha256':self.material_sha,'activePhysicalRacketContact':active,'hit':hit,'firstContactPair':first_pair,'contactTime':hit_time,'contactPosition':None if hit_position is None else hit_position.tolist(),'incomingClearanceM':incoming_clearance,'otherShuttleContactBeforeStrike':other_shuttle,'otherShuttleContactAfterStrike':other_shuttle_after,'racketSpeedAtContact':hit_speed,
+        legal=bool((not strict_impact or (impact_passive and impact_episodes==1 and set(first_pair or [])=={'shuttle_cork','racket_face'})) and active and retained and recovered and hit_position is not None and hit_position[1]<NET_Y-.015 and incoming_clearance is not None and incoming_clearance>0 and not incoming_net and not other_shuttle and not other_shuttle_after and not robot_net and not racket_net and not out_net and clearance is not None and clearance>0 and landing is not None and NET_Y+.02<=landing[1]<=NET_Y+6.625 and abs(landing[0]-COURT_X)<=2.515)
+        return {'serve':serve,'params':list(params),'orientationTarget':orientation_target,'swingProfile':swing_profile,'armPoseTarget':None if arm_pose_target is None else list(arm_pose_target),'physicsDt':self.dt,'materialReportSha256':self.material_sha,'strictImpactEnergyGate':strict_impact,'actualImpactPassivity':impact_passive if strict_impact else None,'impactEpisodes':impact_episodes if strict_impact else None,'impactRelativeNormal':None if impact is None else {k:(v.tolist() if hasattr(v,'tolist') else v) for k,v in impact.items()},'activePhysicalRacketContact':active,'hit':hit,'firstContactPair':first_pair,'contactTime':hit_time,'contactPosition':None if hit_position is None else hit_position.tolist(),'incomingClearanceM':incoming_clearance,'otherShuttleContactBeforeStrike':other_shuttle,'otherShuttleContactAfterStrike':other_shuttle_after,'racketSpeedAtContact':hit_speed,
                 'retainedGrip':retained,'recovered':recovered,'valid':valid,'legalReturn':legal,'incomingNetHit':incoming_net,'outgoingNetHit':out_net,'robotNetContact':robot_net,'racketNetContact':racket_net,'clearanceM':clearance,'landing':landing,
                 'maxOutboundYMps':maxout,'longestGripSeconds':grip_long*self.dt,'finalGripSeconds':grip_cont*self.dt,'maxGripDriftM':drift,'maxGripAngleRad':angle,'racketFloorContact':lost_floor,'racketNonhandContact':nonhand,
                 'maxRacketHeightM':max_racket_z,'maxUpwardRacketSpeedMps':max_upward_racket_speed,'maxRacketSpeedMps':max_racket_speed,'minRootHeight':minroot,'peakRootTiltRad':tilt,'peakActuatorForceFraction':force_fraction,'trace':trace}

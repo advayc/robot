@@ -1,0 +1,16 @@
+"""Editable independent V2 visibility research: no runtime promotion."""
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD, MUTED
+s = Scene('Visibility veto: independent V2 research', 'Frozen learned visibility gate tested on a new camera bank. No runtime use or action authorization.', 1080, 630)
+s.text(38, 22, 1000, 'G1 / INDEPENDENT VISIBILITY RESEARCH', 27, ACCENT)
+s.box(38, 82, 315, 145, 'Freeze before holdout', '416 training renders\n120 calibration renders\nThreshold 0.5, locked model', BLUE_BG, '#9eb6cf', BLUE)
+s.box(383, 82, 315, 145, 'Candidate from V1', 'Read proposed marker and\nlocal appearance; never\ncreate or move a target', CARD)
+s.box(728, 82, 315, 145, 'V2 visibility veto', 'Complete marker gate\nReject uncertain fragments\nAbstention only', GREEN_BG, '#a5cbbb', GREEN)
+s.arrow([(353,155),(383,155)],BLUE); s.arrow([(698,155),(728,155)],GREEN)
+s.box(38, 286, 315, 154, 'New heldout bank', '192 actual native renders\n576 color decisions\nNo threshold retuning', BLUE_BG, '#9eb6cf', BLUE)
+s.box(383, 286, 315, 154, 'Frozen V1 combined', '408 correct · 165 abstain\n3 false visible · 0 false absent\n286 / 448 visible recovered', CARD)
+s.box(728, 286, 315, 154, 'V2 veto', '395 correct · 181 abstain\n0 false visible · 0 false absent\n271 / 448 visible recovered', GREEN_BG, '#a5cbbb', GREEN)
+s.arrow([(353,360),(383,360)],BLUE); s.arrow([(698,360),(728,360)],GREEN); s.arrow([(885,227),(885,286)],GREEN)
+s.rect(38, 483, 1005, 88, ACCENT_BG, '#ddad9d')
+s.text(55, 500, 971, 'Independent research gate passes on this bank, at the cost of 16 extra abstentions.\nNo guarantee outside this bank. No V2 runtime, learned motion, or conditional dispatch.', 19, ACCENT)
+s.text(38, 595, 1000, 'When correct, deterministic baseline location is still more precise. No general VLA or hardware claim.', 16, MUTED)
+s.save('g1-visibility-v2')
