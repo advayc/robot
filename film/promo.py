@@ -95,7 +95,7 @@ def mix(music, url):
         "-i",
         music,
         "-af",
-        f"loudnorm=I=-17:TP=-1.5:LRA=9,aresample=48000,afade=t=in:d=0.25,afade=t=out:st={duration - 1.1}:d=1.1",
+        f"loudnorm=I=-17:TP=-1.5:LRA=9,aresample=48000,volume=-2.5dB,alimiter=limit=0.78:level=0,afade=t=in:d=0.25,afade=t=out:st={duration - 1.1}:d=1.1",
         "-t",
         duration,
         "-ac",
