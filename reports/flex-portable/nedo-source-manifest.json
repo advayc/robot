@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "official-nedo-source-feasibility-audit",
+  "sourceRepository": "https://github.com/zhojyu/nedo",
+  "sourceRevision": "c9134bfb432291fb196ecbac6e19c8f402718c62",
+  "officialProject": "https://zhoujingyu.com/nedo/",
+  "officialPaper": "https://arxiv.org/abs/2612.31513",
+  "sourceGitBlobs": {
+    "README.md": "3a5612cd8e484f3fddfa384fb296e473d6c3450c",
+    "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "environment.yml": "5b28938549fc139138a8633403e0aba0df695003",
+    "pyproject.toml": "fb11ae004afdbf0ef7ac921d0607f97fabadc8f3",
+    "config.yaml": "4503a2c1c4c5678db55d2b1d894850507136fee6",
+    "nedo/config.py": "af5e0a262ac18d2d14ffdc96deb55c63ba799b11",
+    "infer.py": "d526241085df5c2601dd2e5812170b00ab9b7085",
+    "prepare_data.py": "090c6116f29126bc5c02a1fe5b61024d93eb1028",
+    "examples/scenes.py": "555ca6342aacc90b912e72652e351389c31091a6",
+    "examples/configs/sphere.yaml": "29eb667a3d7879f701a9becdcf32299ba5b68350",
+    "examples/configs/beam-stiffness-ratio.yaml": "e57ea7cf0159f6bd21c4e0f2a90b07fecd8690e6",
+    "examples/configs/beam-mass-ratio.yaml": "11dd6dccbe885e285bc4da3f9630f91a002c77ea"
+  },
+  "testedUpstreamEnvironment": {
+    "os": "Linux with NVIDIA CUDA 12 GPU",
+    "python": "3.14.8",
+    "torch": "2.14.1+cu126",
+    "warp": "1.18.0+cu12",
+    "standaloneCpuInferenceSupported": false,
+    "sourceDeviceGuard": "nedo/config.py lines 104-107",
+    "sourceRecorderCudaDependency": "infer.py line 157"
+  },
+  "checkpoint": {
+    "path": "checkpoints/2026-12-05.pt",
+    "officialGitHubDisplayedSize": "451 KB",
+    "downloaded": false,
+    "sha256Verified": false,
+    "codeLicense": "Apache-2.0",
+    "weightUseAndRedistributionCleared": false,
+    "trainingInputsNamedByAuthors": [
+      "HOOD",
+      "ContourCraft",
+      "VTO-Dataset",
+      "SMPL"
+    ],
+    "restrictionEvidence": [
+      "https://smpl.is.tue.mpg.de/modellicense.html",
+      "https://github.com/Dolorousrtur/HOOD",
+      "https://github.com/Dolorousrtur/ContourCraft",
+      "https://github.com/isantesteban/vto-dataset"
+    ]
+  },
+  "assetFreeProceduralSources": [
+    "examples/scenes.py:cloth_sphere",
+    "examples/scenes.py:layered_beam"
+  ],
+  "proposedSmokePlan": "training/flex/nedo/robot-procedural-smoke.yaml",
+  "proposedSmokeExecuted": false,
+  "nedoCpuExecuted": false,
+  "nedoCudaExecuted": false,
+  "nedoWebGpuExecuted": false,
+  "externalDatasetsAccessed": false,
+  "newtonIntegration": "https://github.com/newton-physics/newton-neural/pull/8",
+  "releaseEligible": false,
+  "proposedSmokePlanSha256": "4abd145bb2f17a44f137c6fa45e5ae7253ed1d106294657313f45dc801fb36d6",
+  "proposedSmokePlanParsed": true
+}

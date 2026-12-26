@@ -17,6 +17,7 @@ import {
   MARKER_PALETTE,
 } from '../src/embodiments/learned-g1/marker-sensor'
 import { acceptInstruction, type GroundedPose } from '../src/embodiments/learned-g1/language-runner'
+import { acceptGroundingInstruction } from '../src/embodiments/learned-g1/diagnostic-grounding'
 
 type Patch = { color: MarkerColor; forward: number; left: number; radius?: number }
 /** Synthetic test camera fixture only. In browser actual Three/WebGL RGBA pixels
@@ -297,7 +298,14 @@ test('official ONNX + MuJoCo WASM real free-base distance and grounded approach 
       ['walk forward for 1 second then strafe left for 1 second', -1],
     ] as const) {
       world.reset()
-      const accepted = acceptInstruction(parseInstruction(text), () => sensor(), pose(), 18)
+      const accepted = acceptGroundingInstruction(
+        parseInstruction(text),
+        'baseline',
+        'plain',
+        () => sensor(),
+        pose(),
+        18,
+      )
       assert.equal(accepted.kind, 'run')
       if (accepted.kind !== 'run') throw new Error('Expected real-world simulation run')
       const runner = accepted.runner

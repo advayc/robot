@@ -291,11 +291,11 @@ export function conservativeLearnedReading(learned: SceneReading, baseline: Scen
  * Queries and explicit stop remain available, as do independent manual controls. */
 export function enforceDiagnosticOnly(
   instruction: Instruction,
-  mode: 'baseline' | 'learned',
+  mode: 'baseline' | 'learned' | 'visibility-v2',
   challenge: 'plain' | 'dim' | 'clutter',
 ) {
   if (
-    (mode === 'learned' || challenge !== 'plain') &&
+    (mode !== 'baseline' || challenge !== 'plain') &&
     instruction.kind !== 'query' &&
     instruction.kind !== 'stop'
   )
