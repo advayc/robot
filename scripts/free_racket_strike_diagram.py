@@ -1,0 +1,17 @@
+"""Editable actual free-racket contact and strict return gates."""
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, LINE
+s=Scene('G1 / independent free-racket strike','Actual movement and grip; staged cold shuttle episode, source motor limits, physical restitution and net legality.',height=660)
+s.text(40,20,1000,'G1 / PHYSICAL FREE RACKET STRIKE',24,ACCENT)
+s.box(40,76,292,116,'1. Real moving grip','Real fingers close and seat\nExternal walking actor; 7 s',BLUE_BG,'#9eb6cf',BLUE)
+s.box(394,76,292,116,'2. Staged reset','Measured robot + racket\nIncoming 5 g shuttle',BLUE_BG,'#9eb6cf',BLUE)
+s.box(748,76,292,116,'3. Actual physics','2 ms solver, gravity and drag\nMotor controls at 50 Hz',GREEN_BG,'#a5cbbb',GREEN)
+s.arrow([(332,134),(394,134)],BLUE);s.arrow([(686,134),(748,134)],GREEN)
+s.box(748,257,292,116,'4. Active contact','Incoming legal net clearance\nActual cork/stringbed contact',GREEN_BG,'#a5cbbb',GREEN)
+s.arrow([(894,192),(894,257)],GREEN)
+s.box(394,257,292,116,'5. Grip + recovery gate','No weld, no external support\nReal grip and upright recovery',GREEN_BG,'#a5cbbb',GREEN)
+s.arrow([(748,314),(686,314)],GREEN)
+s.box(40,257,292,116,'6. Return gate','No net/body contact; clear net\nOpposite-court first landing',ACCENT_BG,'#ddad9d',ACCENT)
+s.arrow([(394,314),(332,314)],ACCENT)
+s.box(40,425,1000,180,'Independent native evidence / deliberately not a game','12/12 active cork-face contacts vs 0/12 paired passive; 12/12 retained grip and recovered for each.\n0/12 legal returns: outgoing shuttle did not clear the net. Material calibration 6 fresh physical drops passed.\nNo continuous rally, learned strike or WASM claim. Failed cases retained; no post-reset pose/velocity edits.', '#f6f8f8',LINE)
+s.arrow([(184,373),(184,425)],ACCENT)
+s.save('g1-free-racket-strike')

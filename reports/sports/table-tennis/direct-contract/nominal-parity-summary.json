@@ -1,0 +1,12 @@
+{
+  "qualificationToleranceM": 0.02,
+  "manualActorNativeClearanceM": 0.11293582784011526,
+  "wasmClearanceM": 0.13664390081929847,
+  "manualActorDeltaM": 0.023708072979183217,
+  "manualActorQuantitativePass": false,
+  "sameLiveActorNativeClearanceM": 0.1365679279873714,
+  "sameLiveActorDeltaM": 7.59728319270625e-05,
+  "sameLiveActorQuantitativePass": true,
+  "nativeAndWasmLegal": true,
+  "scope": "Actual nominal native/WASM solver runs; independent paired same-actor gate still pending."
+}

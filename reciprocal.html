@@ -42,6 +42,8 @@
         ><a href="/arena/badminton">Badminton benchmark</a>
         <a href="/humanoid-pass">Volleyball transfer</a
         ><a href="/humanoid-defense">Paired contact drill</a>
+        <a href="/arena/soccer">Soccer ground practice</a>
+        <a href="/arena/table-tennis">Table tennis return</a>
       </nav>
       <section class="gym-stage" aria-label="Two real G1 robots physically exchanging a basketball">
         <div class="gym-view">
@@ -78,6 +80,23 @@
               <button id="gym-camera-close" type="button" aria-pressed="false">Close</button>
               <button id="gym-camera-side" type="button" aria-pressed="true">Side</button>
               <button id="gym-camera-top" type="button" aria-pressed="false">Top</button>
+              <button
+                id="exchange-render-pause"
+                type="button"
+                aria-pressed="false"
+                disabled
+                title="Pause only the 3D view; the physical simulation and metrics continue"
+              >
+                Pause 3D rendering
+              </button>
+              <button
+                id="exchange-performance"
+                type="button"
+                aria-pressed="false"
+                title="Reduce visual dynamic shadows; physical solver unchanged"
+              >
+                Performance view
+              </button>
             </div>
           </div>
         </div>
@@ -87,6 +106,9 @@
               Play exchange
             </button>
             <button class="button" type="button" id="exchange-single" disabled>One pass</button>
+            <button class="button" type="button" id="exchange-carry-no-release" hidden disabled>
+              No pass release
+            </button>
             <button class="button" type="button" id="exchange-negative" disabled>
               No return release
             </button>
@@ -98,16 +120,58 @@
             <button class="button" type="button" id="exchange-export" disabled>Export result</button>
           </div>
           <label class="exchange-select"
+            >Practice sequence
+            <select id="exchange-length" disabled>
+              <option value="two" selected>Two transfers · default</option>
+              <option value="three">Three transfers · research</option>
+              <option value="carry">Acquire, step and pass · physical research</option>
+            </select>
+          </label>
+          <label class="exchange-select"
             >Verified reset
             <select id="exchange-scenario" disabled>
               <option>Loading…</option>
             </select>
           </label>
           <span>Stage · <strong id="exchange-stage">ready</strong> · 500 Hz physical solver</span>
+          <span id="exchange-view-status" role="status" hidden
+            >3D view paused · physics and metrics continue</span
+          >
         </div>
         <p id="exchange-result" class="exchange-result" role="status">
           Loading the physical scene and verified reset bank.
         </p>
+        <dl
+          class="exchange-proof"
+          id="exchange-possession"
+          hidden
+          aria-label="Measured actual possession step"
+        >
+          <div>
+            <dt>Physical substage</dt>
+            <dd id="exchange-possession-stage">—</dd>
+          </div>
+          <div>
+            <dt>Ball advance</dt>
+            <dd id="exchange-ball-advance">0.0 mm</dd>
+          </div>
+          <div>
+            <dt>Swing foot advance</dt>
+            <dd id="exchange-foot-advance">0.0 mm</dd>
+          </div>
+          <div>
+            <dt>Supported swing</dt>
+            <dd id="exchange-supported">0.000 s</dd>
+          </div>
+          <div>
+            <dt>Dual-hand contact</dt>
+            <dd id="exchange-dual-hold">0.0%</dd>
+          </div>
+          <div>
+            <dt>Carry-stage palm load (min of two)</dt>
+            <dd id="exchange-palm-load">0.00 N</dd>
+          </div>
+        </dl>
         <p id="gym-error" role="alert" hidden></p>
       </section>
       <section class="gym-details">
@@ -125,7 +189,8 @@
           <p>
             The sender swings and releases; the other player absorbs the actual contact and captures the
             ball. After a brief physical preparation, their roles reverse in the same continuously
-            evolving simulation. The manual controls and each outcome gate use the same physical solver
+            evolving simulation. The optional three-transfer sequence then prepares Blue and sends the
+            ball back to Coral again. The controls and each outcome gate use the same physical solver
             time, not a recorded animation.
           </p>
           <dl class="exchange-proof">
@@ -143,6 +208,12 @@
             </div>
           </dl>
           <p>
+            <strong>Three-transfer research:</strong> a separate independent bank yielded 15/20 calibrated
+            and 5/20 wider-stress complete sequences, with native/WASM agreement on all 49 nominal,
+            held-out and negative cases. Nominal physical elapsed time 16.0 s; not robust on wider
+            initial-state variation. The two-transfer sequence remains the default.
+          </p>
+          <p>
             <strong>Limits:</strong> this is a close-range underhand transfer. The first nominal airborne
             travel is 0.142 m, only 0.037 m forward. Wider perturbations can fail; no-return-release and
             fixed receiver controls are available to see that physics. This is a bounded two-player
@@ -159,6 +230,41 @@
             <figcaption>
               <a href="/media/diagrams/g1-basketball-reciprocal.excalidraw"
                 >Editable Excalidraw controller diagram</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="arena-diagram">
+            <img
+              src="/media/diagrams/g1-basketball-triple.svg"
+              width="1160"
+              height="330"
+              alt="One ball: A to B, B to A, A to B, with physical hand hold preparations and flight checks."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-basketball-triple.excalidraw"
+                >Editable three-transfer Excalidraw diagram</a
+              >
+            </figcaption>
+          </figure>
+          <p>
+            <strong>Acquire, step and pass:</strong> real 0.6 s gravity-based loaded cradle settlement,
+            12.6 s supported possession step, and 4.8 s physical airborne pass in one continuous world.
+            Native/WASM exact 53/53 outcomes; acquired positives 20/20 calibrated and 20/20 wider matched
+            independent resets (immediate-contact baseline 4/20 and 3/20). Both hands hold throughout the
+            step; real ball/pelvis movement ~38 mm, right foot ~52.5 mm. This is close-range possession
+            practice, not legal walking dribble or complete sport. No-step and no-pass-release controls
+            physically fail the appropriate measured gate.
+          </p>
+          <figure class="arena-diagram">
+            <img
+              src="/media/diagrams/g1-basketball-carry-pass.svg"
+              width="1160"
+              height="360"
+              alt="Physical cradle acquire, supported step and actual airborne pass with no intermediate reset."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-basketball-carry-pass.excalidraw"
+                >Editable possession-to-pass Excalidraw diagram</a
               >
             </figcaption>
           </figure>

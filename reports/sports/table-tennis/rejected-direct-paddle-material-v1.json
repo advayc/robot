@@ -1,0 +1,2246 @@
+{
+  "reference": "https://sasportssience.blob.core.windows.net/ijtts/IJTTS_3_pdf%20files/IJTTS_3_17_49_Araki_Collisional.pdf#page=11",
+  "material": {
+    "directStiffness": 200000,
+    "directDamping": 60,
+    "physicsDt": 0.0005
+  },
+  "calibration": [
+    {
+      "initialSpeed": 3.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 3.183405131442814,
+      "reboundSpeed": 2.6386283192797197,
+      "COR": 0.8288697826166457,
+      "referenceCOR": 1.0,
+      "depthM": 0.00646129176796793,
+      "valid": true
+    },
+    {
+      "initialSpeed": 5.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 5.083282154215643,
+      "reboundSpeed": 4.09277011721484,
+      "COR": 0.8051432112263618,
+      "referenceCOR": 0.8571728012490664,
+      "depthM": 0.010035196183124189,
+      "valid": true
+    },
+    {
+      "initialSpeed": 7.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 7.030566675358369,
+      "reboundSpeed": 5.699539662751985,
+      "COR": 0.8106799815622918,
+      "referenceCOR": 0.7548431270226031,
+      "depthM": 0.014006869799463067,
+      "valid": true
+    },
+    {
+      "initialSpeed": 10.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 9.975099233646862,
+      "reboundSpeed": 8.287282036450225,
+      "COR": 0.8307969517231983,
+      "referenceCOR": 0.658114353403263,
+      "depthM": 0.020262143678681493,
+      "valid": true
+    }
+  ],
+  "independent": [
+    {
+      "initialSpeed": 3.25,
+      "xy": [
+        0.014,
+        0.019
+      ],
+      "incidentSpeed": 3.4123294722580884,
+      "reboundSpeed": 2.7484628214299938,
+      "COR": 0.8054506001764288,
+      "referenceCOR": 1.0,
+      "depthM": 0.006727524583686067,
+      "valid": true
+    },
+    {
+      "initialSpeed": 4.65,
+      "xy": [
+        -0.018,
+        -0.024
+      ],
+      "incidentSpeed": 4.745966217094483,
+      "reboundSpeed": 3.8233160214119315,
+      "COR": 0.8055927595187551,
+      "referenceCOR": 0.8805573674564897,
+      "depthM": 0.009411130276741102,
+      "valid": true
+    },
+    {
+      "initialSpeed": 6.15,
+      "xy": [
+        0.028,
+        -0.018
+      ],
+      "incidentSpeed": 6.201716561604363,
+      "reboundSpeed": 5.144007933962773,
+      "COR": 0.8294490538006845,
+      "referenceCOR": 0.7928887297651321,
+      "depthM": 0.012581850311987424,
+      "valid": true
+    },
+    {
+      "initialSpeed": 7.55,
+      "xy": [
+        -0.014,
+        0.027
+      ],
+      "incidentSpeed": 7.569386285852657,
+      "reboundSpeed": 6.230163207087553,
+      "COR": 0.8230737568159072,
+      "referenceCOR": 0.7333058214098762,
+      "depthM": 0.015271790798185286,
+      "valid": true
+    },
+    {
+      "initialSpeed": 8.85,
+      "xy": [
+        0.028,
+        0.021
+      ],
+      "incidentSpeed": 8.844913157416128,
+      "reboundSpeed": 7.119224304119072,
+      "COR": 0.8048947657727843,
+      "referenceCOR": 0.6898791732637879,
+      "depthM": 0.017512520903854672,
+      "valid": true
+    },
+    {
+      "initialSpeed": 10.8,
+      "xy": [
+        -0.03,
+        0.015
+      ],
+      "incidentSpeed": 10.762510587133734,
+      "reboundSpeed": 8.924710661427719,
+      "COR": 0.8292405929985285,
+      "referenceCOR": 0.6388027645998292,
+      "depthM": 0.02182726133128719,
+      "valid": true
+    }
+  ],
+  "qualified": false,
+  "allCalibrationCandidates": [
+    {
+      "stiffness": 200000,
+      "damping": 60,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.6386283192797197,
+          "COR": 0.8288697826166457,
+          "referenceCOR": 1.0,
+          "depthM": 0.00646129176796793,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.09277011721484,
+          "COR": 0.8051432112263618,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.010035196183124189,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.699539662751985,
+          "COR": 0.8106799815622918,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.014006869799463067,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 8.287282036450225,
+          "COR": 0.8307969517231983,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.020262143678681493,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.06492966362701533
+    },
+    {
+      "stiffness": 350000,
+      "damping": 75,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.6665736270707354,
+          "COR": 0.8376482153442295,
+          "referenceCOR": 1.0,
+          "depthM": 0.0049515540299189635,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.132585666597552,
+          "COR": 0.8129758571773035,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.007628793995538823,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.781396920177087,
+          "COR": 0.8223230341361342,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.010529814139198717,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 8.377959409653993,
+          "COR": 0.8398873247691031,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.015544609494486977,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.06590642282941353
+    },
+    {
+      "stiffness": 500000,
+      "damping": 90,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.705251003616075,
+          "COR": 0.8497979025339998,
+          "referenceCOR": 1.0,
+          "depthM": 0.004153295844946375,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.112675900135684,
+          "COR": 0.8090591423741803,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.006377077611195197,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.71334119109184,
+          "COR": 0.8126430563722111,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.008822045640378678,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 8.513103103819162,
+          "COR": 0.8534354300059229,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.01305369567980506,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.06636674905155657
+    },
+    {
+      "stiffness": 350000,
+      "damping": 90,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.5697109899606754,
+          "COR": 0.8072208480722043,
+          "referenceCOR": 1.0,
+          "depthM": 0.004868888675250132,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.9815189022611457,
+          "COR": 0.783257505971651,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.00744932935680807,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.568860129369386,
+          "COR": 0.7920926415345496,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.010297395838124706,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 8.09217674504745,
+          "COR": 0.8112377185934999,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.015286348223673123,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.06746156359250602
+    },
+    {
+      "stiffness": 200000,
+      "damping": 75,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.516120459855771,
+          "COR": 0.7903865062614228,
+          "referenceCOR": 1.0,
+          "depthM": 0.006306271124821943,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.8862302184707955,
+          "COR": 0.7645120023974837,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.009768218676101875,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.436588255475329,
+          "COR": 0.773278813289714,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.013646521615057399,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 7.90351048053026,
+          "COR": 0.7923239955218735,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.01977779755923235,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.07087594296685085
+    },
+    {
+      "stiffness": 500000,
+      "damping": 75,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.7838982076837273,
+          "COR": 0.8745032732990481,
+          "referenceCOR": 1.0,
+          "depthM": 0.004207602954815353,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.26737365352783,
+          "COR": 0.839491793700421,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.006506064516289194,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.87467402687215,
+          "COR": 0.8355904009078614,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.008993815956526246,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 8.759714197729664,
+          "COR": 0.878158100741735,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.013223398211510733,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.07100141942324688
+    },
+    {
+      "stiffness": 200000,
+      "damping": 45,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.765762778530519,
+          "COR": 0.8688064083370354,
+          "referenceCOR": 1.0,
+          "depthM": 0.006620782658612084,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.32388766860198,
+          "COR": 0.8506094167950357,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.010311185926708304,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.971668930284916,
+          "COR": 0.8493865723818802,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.014377378673170776,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 8.685499423848858,
+          "COR": 0.8707180971746052,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.020760476117544484,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.07139365143491329
+    },
+    {
+      "stiffness": 500000,
+      "damping": 120,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.5520335571161907,
+          "COR": 0.8016678530512807,
+          "referenceCOR": 1.0,
+          "depthM": 0.00404658443918569,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.8157886660512736,
+          "COR": 0.7506545083055802,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.006125750782176236,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.3972906266058125,
+          "COR": 0.7676892739703228,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.008487545766628673,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 8.032435728721477,
+          "COR": 0.8052487038552344,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.012720248851430731,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.07249532781920864
+    },
+    {
+      "stiffness": 350000,
+      "damping": 60,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.7686082933949097,
+          "COR": 0.8697002671915949,
+          "referenceCOR": 1.0,
+          "depthM": 0.005035668368245521,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.287306017928639,
+          "COR": 0.8434129540444871,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.0078124071329641435,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.999385248413147,
+          "COR": 0.8533288318622397,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.010774873547784707,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 8.698438914544548,
+          "COR": 0.872015276319655,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.015807405651157663,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.07262039264727946
+    },
+    {
+      "stiffness": 500000,
+      "damping": 60,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.8638400080503223,
+          "COR": 0.8996153143575366,
+          "referenceCOR": 1.0,
+          "depthM": 0.004262549843305746,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.426220419142482,
+          "COR": 0.870740652369995,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.006637305854435876,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 6.0668833612667665,
+          "COR": 0.8629294964985905,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.009168653254707487,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 9.010324433426227,
+          "COR": 0.9032816839589558,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.01339510408784082,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.0820508549338799
+    },
+    {
+      "stiffness": 350000,
+      "damping": 120,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.420788561375718,
+          "COR": 0.7604399884467562,
+          "referenceCOR": 1.0,
+          "depthM": 0.004707830937137874,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.690647130538742,
+          "COR": 0.7260362534623487,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.0071025286556459614,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.160457320419299,
+          "COR": 0.7340030411071032,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.009922378047563223,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 7.624901580139888,
+          "COR": 0.7643935565493367,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.014783198566649097,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.08631537150313823
+    },
+    {
+      "stiffness": 200000,
+      "damping": 90,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.3982485614129363,
+          "COR": 0.7533595198817747,
+          "referenceCOR": 1.0,
+          "depthM": 0.006155608728385258,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.7050771766469097,
+          "COR": 0.7288749796377589,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.009508500874496156,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.182924819824378,
+          "COR": 0.7371987293698753,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.013296082602994735,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 7.534217728201008,
+          "COR": 0.7553025340126389,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.01930708705898108,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.0870487246818438
+    },
+    {
+      "stiffness": 350000,
+      "damping": 45,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.8734496731864287,
+          "COR": 0.9026339892478893,
+          "referenceCOR": 1.0,
+          "depthM": 0.005121250341376542,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.45233488224445,
+          "COR": 0.8758779755225788,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.00800024934999009,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 6.215217056508479,
+          "COR": 0.8840278946919554,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.011025678989000514,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 9.027698802204384,
+          "COR": 0.9050234579875842,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.016074795126666968,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.08748283371879842
+    },
+    {
+      "stiffness": 500000,
+      "damping": 150,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.4045284949904877,
+          "COR": 0.7553322293919542,
+          "referenceCOR": 1.0,
+          "depthM": 0.00394238258224831,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.5994351761672063,
+          "COR": 0.708092737520411,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.005883094719783193,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.090819226667706,
+          "COR": 0.724097994050844,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.008164836018962212,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 7.5692817938274475,
+          "COR": 0.7588176935920209,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.012394660005041396,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.09317360930227511
+    },
+    {
+      "stiffness": 200000,
+      "damping": 30,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.8974848563582905,
+          "COR": 0.9101841382799631,
+          "referenceCOR": 1.0,
+          "depthM": 0.006784858051994452,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.565583602490214,
+          "COR": 0.8981566365943128,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.010638851154559075,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 6.306520058085675,
+          "COR": 0.8970144725587448,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.014758304777449643,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 9.098045249216252,
+          "COR": 0.9120756632202482,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.0212731526389983,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.09445560215163483
+    },
+    {
+      "stiffness": 500000,
+      "damping": 45,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.9450253316259767,
+          "COR": 0.9251179821687362,
+          "referenceCOR": 1.0,
+          "depthM": 0.004318140640889739,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.5891974312374995,
+          "COR": 0.9028020267243299,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.0067708309536809,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 6.29288769040869,
+          "COR": 0.8950754584925293,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.009346597926888172,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 9.264773672825072,
+          "COR": 0.9287901258740564,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.013568826258503624,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.10061982340410613
+    },
+    {
+      "stiffness": 350000,
+      "damping": 30,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.9810728733082734,
+          "COR": 0.9364415618558617,
+          "referenceCOR": 1.0,
+          "depthM": 0.00520831872542658,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.656430298048086,
+          "COR": 0.9160282976199616,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.008192402317313979,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 6.4435611594184685,
+          "COR": 0.9165066568535205,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.011282342567764263,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 9.365627483273656,
+          "COR": 0.9389006829809365,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.016346836745787612,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.11247970426748055
+    },
+    {
+      "stiffness": 350000,
+      "damping": 150,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.2766266211736275,
+          "COR": 0.7151545364701327,
+          "referenceCOR": 1.0,
+          "depthM": 0.004552348444095227,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.4151288708923113,
+          "COR": 0.6718353943937764,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.006771381892309063,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 4.77459453478105,
+          "COR": 0.6791194444561149,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.009559988287435744,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 7.173023998474454,
+          "COR": 0.7190929965166893,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.014297497052068047,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.12493936349077314
+    },
+    {
+      "stiffness": 500000,
+      "damping": 30,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 3.027396501025716,
+          "COR": 0.9509931585910367,
+          "referenceCOR": 1.0,
+          "depthM": 0.004374379478038631,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.756271598791611,
+          "COR": 0.9356694069887824,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.006906669340907095,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 6.524986245431153,
+          "COR": 0.9280882390747763,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.009527690641095581,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 9.522884159028775,
+          "COR": 0.9546656064239716,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.013744577673207563,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.12651990213566208
+    },
+    {
+      "stiffness": 200000,
+      "damping": 120,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.205556996008074,
+          "COR": 0.6928295032961921,
+          "referenceCOR": 1.0,
+          "depthM": 0.005904866101248501,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.362183170907028,
+          "COR": 0.6614197419906583,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.009010130187713888,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 4.703615723760493,
+          "COR": 0.6690236990776759,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.012623950741649442,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 6.943503693314168,
+          "COR": 0.6960836710168392,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.018549332131335455,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.14147961754712507
+    },
+    {
+      "stiffness": 200000,
+      "damping": 150,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.0294104931476706,
+          "COR": 0.6374967713355043,
+          "referenceCOR": 1.0,
+          "depthM": 0.005673954199837055,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.0451733312470086,
+          "COR": 0.5990565227077943,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.008538690851128777,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 4.27825076091198,
+          "COR": 0.6085214689602393,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.011988559991047625,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": 6.390973793415345,
+          "COR": 0.6406927533971837,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.017827401968587547,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.21974614380507032
+    },
+    {
+      "stiffness": 100000,
+      "damping": 30,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.7684159633703835,
+          "COR": 0.8696398507454988,
+          "referenceCOR": 1.0,
+          "depthM": 0.009356469403534944,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.360091277690678,
+          "COR": 0.8577315099605063,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.01476032725382002,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 6.058852546385938,
+          "COR": 0.8617872251495432,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.020495493167384176,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.02173928224295461,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.0284311207932646
+    },
+    {
+      "stiffness": 100000,
+      "damping": 45,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.5851701755284218,
+          "COR": 0.8120770272041201,
+          "referenceCOR": 1.0,
+          "depthM": 0.00904451282130923,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.063427175031871,
+          "COR": 0.7993707710405195,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.014209137481107175,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.646460028094296,
+          "COR": 0.8031301442435264,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.019747985712060472,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.021403344997363277,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.0409877544327646
+    },
+    {
+      "stiffness": 100000,
+      "damping": 60,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.4259351936490066,
+          "COR": 0.762056695105439,
+          "referenceCOR": 1.0,
+          "depthM": 0.008767073367166072,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.784112572632873,
+          "COR": 0.7444230829277598,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.01368132543798493,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 5.258595612130579,
+          "COR": 0.7479618436109252,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.019032432322753073,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.02127756615907615,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.0693768673870718
+    },
+    {
+      "stiffness": 100000,
+      "damping": 75,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.275028441451861,
+          "COR": 0.714652501807318,
+          "referenceCOR": 1.0,
+          "depthM": 0.008500061687805576,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.5217862213055304,
+          "COR": 0.692817379492669,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.013175907994468421,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 4.9216918253518,
+          "COR": 0.700041981338713,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.018347482923964913,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.021733616580369635,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.1114390649538128
+    },
+    {
+      "stiffness": 100000,
+      "damping": 90,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.1323529900353146,
+          "COR": 0.6698339991268623,
+          "referenceCOR": 1.0,
+          "depthM": 0.00824309897919227,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.2957580205548376,
+          "COR": 0.6483523677357976,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.01269193973303671,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 4.612468267404438,
+          "COR": 0.6560592453480042,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.017697817394571196,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.022180036485080473,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.1623738168639315
+    },
+    {
+      "stiffness": 100000,
+      "damping": 120,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 1.8940788225556455,
+          "COR": 0.5949851634803367,
+          "referenceCOR": 1.0,
+          "depthM": 0.007757865915756539,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 2.8881334472976232,
+          "COR": 0.5681631197478287,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.01179568153515274,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 4.048751877394122,
+          "COR": 0.5758784553718417,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.01658632162410621,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.021955326332003127,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.2795919675015612
+    },
+    {
+      "stiffness": 100000,
+      "damping": 150,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 1.6819563883890924,
+          "COR": 0.5283513467312845,
+          "referenceCOR": 1.0,
+          "depthM": 0.007313310159156022,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 2.5449698658598856,
+          "COR": 0.5006548502819785,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.011037141645513376,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 3.5923911200931036,
+          "COR": 0.5109675060310823,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.015556030493109479,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.022379879243218808,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.4090328200059639
+    },
+    {
+      "stiffness": 50000,
+      "damping": 120,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 1.54090817932077,
+          "COR": 0.4840440081286118,
+          "referenceCOR": 1.0,
+          "depthM": 0.009952973943291404,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 2.363865865610304,
+          "COR": 0.46502747514220005,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.015158536872976174,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 3.3316242220884815,
+          "COR": 0.47387705371824224,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.021292166021632402,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.021228337811130798,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.49893047668352
+    },
+    {
+      "stiffness": 50000,
+      "damping": 150,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 1.318762208323067,
+          "COR": 0.4142615073706829,
+          "referenceCOR": 1.0,
+          "depthM": 0.009228717346613884,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 2.004110160588009,
+          "COR": 0.39425514850203036,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.01391858140339251,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": 2.8361497257455244,
+          "COR": 0.4034027208199341,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.019617249507458783,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.022112273305878765,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.680892694084387
+    },
+    {
+      "stiffness": 50000,
+      "damping": 30,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.6067045468830616,
+          "COR": 0.8188415986191571,
+          "referenceCOR": 1.0,
+          "depthM": 0.012849160593999414,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 4.119649778400349,
+          "COR": 0.8104310666650407,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.020292430690364887,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.021994202837064863,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.02208964487571739,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 2.035003156142786
+    },
+    {
+      "stiffness": 50000,
+      "damping": 45,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.3744076053672223,
+          "COR": 0.7458703832305096,
+          "referenceCOR": 1.0,
+          "depthM": 0.012276314253170089,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.7246519971273853,
+          "COR": 0.7327258027647502,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.019259962469709162,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.02188045313072066,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.022439083602015724,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 2.0800689175511633
+    },
+    {
+      "stiffness": 50000,
+      "damping": 60,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 2.1611699981093078,
+          "COR": 0.6788862582280883,
+          "referenceCOR": 1.0,
+          "depthM": 0.011736371390869565,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.387198954365062,
+          "COR": 0.666340929266735,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.018291542749336847,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.022383661329631637,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.022216865668272284,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 2.139530838519039
+    },
+    {
+      "stiffness": 50000,
+      "damping": 75,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 1.9790291814924788,
+          "COR": 0.6216705382376273,
+          "referenceCOR": 1.0,
+          "depthM": 0.011227391800203473,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 3.0810037667038945,
+          "COR": 0.6061052039278937,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.017427167326642828,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.02216671210124436,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.021878140208430024,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 2.206168120062033
+    },
+    {
+      "stiffness": 50000,
+      "damping": 90,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.183405131442814,
+          "reboundSpeed": 1.8159335021605711,
+          "COR": 0.5704374489518825,
+          "referenceCOR": 1.0,
+          "depthM": 0.010773295031735835,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083282154215643,
+          "reboundSpeed": 2.818194207996462,
+          "COR": 0.5544044423462292,
+          "referenceCOR": 0.8571728012490664,
+          "depthM": 0.016626835447326998,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.030566675358369,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.7548431270226031,
+          "depthM": 0.022246996597468354,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975099233646862,
+          "reboundSpeed": null,
+          "COR": null,
+          "referenceCOR": 0.658114353403263,
+          "depthM": 0.021544677683530505,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 2.276192664415684
+    }
+  ],
+  "scope": "Distinct finer solver/direct passive material; no manual rebound state, not certification."
+}

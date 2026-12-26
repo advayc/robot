@@ -1,0 +1,202 @@
+[
+  [
+    [
+      0.025,
+      0.1600000000000001
+    ],
+    [
+      {
+        "solref": [
+          0.025,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 1.99,
+        "undersideApexM": 0.6761922963352562,
+        "acousticHeightM": 0.6554669999999999,
+        "firstImpactTick": 127,
+        "secondImpactTick": 278,
+        "peakCompressionM": 0.01662271978367294,
+        "impactSpeed": -6.2293500000000055,
+        "exitSpeed": 3.6133067096504736
+      },
+      {
+        "solref": [
+          0.025,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 2,
+        "undersideApexM": 0.829239014091714,
+        "acousticHeightM": 0.79707075,
+        "firstImpactTick": 128,
+        "secondImpactTick": 294,
+        "peakCompressionM": 0.008390717980608406,
+        "impactSpeed": -6.278400000000006,
+        "exitSpeed": 3.9708367809438836
+      },
+      {
+        "solref": [
+          0.025,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 2.01,
+        "undersideApexM": 0.7210070451186412,
+        "acousticHeightM": 0.691875,
+        "firstImpactTick": 128,
+        "secondImpactTick": 283,
+        "peakCompressionM": 0.010203004831737639,
+        "impactSpeed": -6.278400000000006,
+        "exitSpeed": 3.7140968829879926
+      }
+    ]
+  ],
+  [
+    [
+      0.035,
+      0.1600000000000001
+    ],
+    [
+      {
+        "solref": [
+          0.035,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 1.99,
+        "undersideApexM": 0.6471832935214237,
+        "acousticHeightM": 0.637632,
+        "firstImpactTick": 127,
+        "secondImpactTick": 276,
+        "peakCompressionM": 0.022832903844185334,
+        "impactSpeed": -6.2293500000000055,
+        "exitSpeed": 3.490845908972627
+      },
+      {
+        "solref": [
+          0.035,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 2,
+        "undersideApexM": 0.819028994698406,
+        "acousticHeightM": 0.79707075,
+        "firstImpactTick": 128,
+        "secondImpactTick": 294,
+        "peakCompressionM": 0.027194520177992787,
+        "impactSpeed": -6.278400000000006,
+        "exitSpeed": 3.9522744318648058
+      },
+      {
+        "solref": [
+          0.035,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 2.01,
+        "undersideApexM": 0.7415339935000632,
+        "acousticHeightM": 0.729267,
+        "firstImpactTick": 128,
+        "secondImpactTick": 287,
+        "peakCompressionM": 0.02523721851291999,
+        "impactSpeed": -6.278400000000006,
+        "exitSpeed": 3.772487951142429
+      }
+    ]
+  ],
+  [
+    [
+      0.045,
+      0.1650000000000001
+    ],
+    [
+      {
+        "solref": [
+          0.045,
+          0.1650000000000001
+        ],
+        "undersideReleaseM": 1.99,
+        "undersideApexM": 0.6256171242499551,
+        "acousticHeightM": 0.6288067499999999,
+        "firstImpactTick": 127,
+        "secondImpactTick": 275,
+        "peakCompressionM": 0.03165053373028012,
+        "impactSpeed": -6.2293500000000055,
+        "exitSpeed": 3.4407641789209977
+      },
+      {
+        "solref": [
+          0.045,
+          0.1650000000000001
+        ],
+        "undersideReleaseM": 2,
+        "undersideApexM": 0.8338753514545997,
+        "acousticHeightM": 0.8270519999999999,
+        "firstImpactTick": 128,
+        "secondImpactTick": 297,
+        "peakCompressionM": 0.037799859252416426,
+        "impactSpeed": -6.278400000000006,
+        "exitSpeed": 3.997896163325365
+      },
+      {
+        "solref": [
+          0.045,
+          0.1650000000000001
+        ],
+        "undersideReleaseM": 2.01,
+        "undersideApexM": 0.7381355220991569,
+        "acousticHeightM": 0.7387687500000001,
+        "firstImpactTick": 128,
+        "secondImpactTick": 288,
+        "peakCompressionM": 0.032374794141751026,
+        "impactSpeed": -6.278400000000006,
+        "exitSpeed": 3.77313124462296
+      }
+    ]
+  ],
+  [
+    [
+      0.045,
+      0.1600000000000001
+    ],
+    [
+      {
+        "solref": [
+          0.045,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 1.99,
+        "undersideApexM": 0.6655021143752304,
+        "acousticHeightM": 0.66447675,
+        "firstImpactTick": 127,
+        "secondImpactTick": 279,
+        "peakCompressionM": 0.03076836756823724,
+        "impactSpeed": -6.2293500000000055,
+        "exitSpeed": 3.5436122624596234
+      },
+      {
+        "solref": [
+          0.045,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 2,
+        "undersideApexM": 0.8384406448192332,
+        "acousticHeightM": 0.8270519999999999,
+        "firstImpactTick": 128,
+        "secondImpactTick": 297,
+        "peakCompressionM": 0.03708012906595917,
+        "impactSpeed": -6.278400000000006,
+        "exitSpeed": 4.001807725701304
+      },
+      {
+        "solref": [
+          0.045,
+          0.1600000000000001
+        ],
+        "undersideReleaseM": 2.01,
+        "undersideApexM": 0.742953755810026,
+        "acousticHeightM": 0.7387687500000001,
+        "firstImpactTick": 128,
+        "secondImpactTick": 288,
+        "peakCompressionM": 0.03194546509573003,
+        "impactSpeed": -6.278400000000006,
+        "exitSpeed": 3.7790496358016177
+      }
+    ]
+  ]
+]

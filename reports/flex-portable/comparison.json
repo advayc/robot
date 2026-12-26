@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "kind": "conventional-flex-portable-parity",
+  "releaseEligible": false,
+  "nedoExecuted": false,
+  "sourceSha256": "579eb25f5a626812900264f6722dc76aa02292bc7664df28d1700a8d83ba2a22",
+  "nativeSha256": "69b8c463ad6f19655946d5884f448139b0bb7fcb0b99dfedce2fe9e1bd82d7c9",
+  "wasmSha256": "f51e14844a81b4484b9e1d61713247295140e51576701c3d3c66a8159aa05cb6",
+  "actualParityPass": true,
+  "thresholds": {
+    "vertexCoordinateM": 1e-06,
+    "freeBallPositionM": 1e-06,
+    "quaternionComponent": 1e-06,
+    "centerSagM": 1e-06,
+    "edgeStretchRatio": 1e-06,
+    "exactContactChronology": true
+  },
+  "metrics": {
+    "vertexFrames": 61,
+    "verticesPerFrame": 81,
+    "rigidBallPoseTicks": 1501,
+    "maxVertexCoordinateDifferenceM": 0.0,
+    "maxBallPositionDifferenceM": 0.0,
+    "maxBallQuaternionComponentDifference": 0.0,
+    "maxSampledBallVelocityComponentDifference": 0.0,
+    "exactContactChronology": true,
+    "exactSampleContactFlags": true,
+    "peakCenterSagDifferenceM": 1.1102230246251565e-16,
+    "peakEdgeStretchDifference": 4.440892098500626e-16,
+    "nativePreContactGravityMps2": -9.809999999998986,
+    "wasmPreContactGravityMps2": -9.809999999998986
+  },
+  "nativeSummary": {
+    "simulatedSeconds": 2.999999999999891,
+    "contactSteps": 1246,
+    "firstContactTick": 140,
+    "lastContactTick": 1500,
+    "peakCenterSagM": 0.1881478033351648,
+    "anchorDriftM": 0.0,
+    "minimumBallZM": 0.6429848851949286,
+    "finalBallZM": 0.7239043565193873,
+    "peakEdgeStretchRatio": 1.0814180405229759,
+    "warning": false,
+    "wallSeconds": 2.7315841329982504,
+    "renderer": false
+  },
+  "wasmSummary": {
+    "simulatedSeconds": 3,
+    "contactSteps": 1246,
+    "firstContactTick": 140,
+    "lastContactTick": 1500,
+    "peakCenterSagM": 0.1881478033351649,
+    "anchorDriftM": 0,
+    "minimumBallZM": 0.6429848851949286,
+    "finalBallZM": 0.7239043565193873,
+    "peakEdgeStretchRatio": 1.0814180405229763,
+    "warning": false,
+    "wallSeconds": 1.5837734620000001,
+    "renderer": false
+  },
+  "samples": [
+    {
+      "tick": 0,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 25,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 50,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 75,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 100,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 125,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 150,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 175,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 200,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 225,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 250,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 275,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 300,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 325,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 350,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 375,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 400,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 425,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 450,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 475,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 500,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 525,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 550,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 575,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 600,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 625,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 650,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 4.440892098500626e-16
+    },
+    {
+      "tick": 675,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 700,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 725,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 750,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 775,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 800,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 825,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 2.220446049250313e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 850,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 875,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 900,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 925,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 2.220446049250313e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 950,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 975,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 1000,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 2.220446049250313e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 1025,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 2.220446049250313e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1050,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1075,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 1100,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 3.3306690738754696e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1125,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 2.220446049250313e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 1150,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1175,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 3.3306690738754696e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1200,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 3.3306690738754696e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1225,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 1250,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 1275,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 3.3306690738754696e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 1300,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 3.3306690738754696e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1325,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 0.0,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1350,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 2.220446049250313e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1375,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 4.440892098500626e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1400,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 3.3306690738754696e-16,
+      "edgeStretchDifference": 0.0
+    },
+    {
+      "tick": 1425,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 3.3306690738754696e-16,
+      "edgeStretchDifference": 4.440892098500626e-16
+    },
+    {
+      "tick": 1450,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 4.440892098500626e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1475,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 3.3306690738754696e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    },
+    {
+      "tick": 1500,
+      "maxVertexCoordinateDifferenceM": 0.0,
+      "centerSagDifferenceM": 1.1102230246251565e-16,
+      "edgeStretchDifference": 2.220446049250313e-16
+    }
+  ],
+  "scope": "Same existing conventional MuJoCo dynamic rigid-ball/net source; no neural solver. Coordinates rounded 9 decimal places before portability comparison. Wall timing includes different language/runtime diagnostics on shared CPU, not renderer or GPU benchmark."
+}

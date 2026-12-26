@@ -73,3 +73,34 @@ the original defaults.
 necessary to view recorded evidence or prepare configuration. Optional
 Colab setup, pip installs and loading the public source repository require
 network access and are initiated explicitly in the notebook.
+
+## Version-locked research ladder
+
+![Research evidence: source hash, measured denominator, matched holdout, separate runtime proof and explicit gate](../public/media/diagrams/research-ladder.svg)
+
+[Editable Excalidraw source](../public/media/diagrams/research-ladder.excalidraw) · [Frozen catalog](../src/training-lab/research-catalog.json)
+
+The training lab's research ladder is a separate source-backed experiment view, not another trainer or a cross-sport leaderboard. Its first snapshot is the exact published PR7 revision `8943bbeeb29bd18e0be733cba9704318a1c75f54`, tree `c48270c650c996272dd4716b0d15896d7b900959`. At build time the loader validates the byte length and SHA-256 of each frozen report before deriving every displayed numeric result from its explicit JSON selector. The public pinned source links remain stable if the current branch changes. Missing/changed report bytes or malformed/inconsistent count selectors stop the build. PR8 updates the badminton learning summary, so the PR7 logical evidence path maps to the separate unchanged `learning-summary-pr7-snapshot.json` at build time; the pinned historical GitHub link still resolves to the original PR7 report. Do not regenerate hashes blindly; update the catalog with a new verified public revision only after auditing its actual evidence.
+
+The workbench separates four recorded evidence environments: native CPU physical evaluation, MuJoCo/ONNX Runtime WASM, actual NVIDIA Tesla T4 CUDA training/evaluation, and production browser interaction. The GPU entries are recorded historical hardware, not a live device probe, credit estimate or browser training capability. Filter by task or recorded runtime, inspect counts/gates, failure analysis, exact seeds/config and public source paths, and export the selected evidence dossier. This action does not train or run a model. All catalog entries have `releaseEligible: false` as **no automatic new promotion**; an existing bounded practice route is not disabled, but neither is a source diagnostic promoted to game or hardware qualification.
+
+Actual failures are retained alongside verified bounded results: the actual two-stage whole-body volleyball T4 experiment recorded 2,304 plus 61,440 additional transitions, yet 0/32 clean attempts and 32/32 falls in each separate evaluation. The small machine basketball T4 pilot loses to matched constant control, and the G1 T4 setpoint pilot does not improve the native holdout. In contrast, true CPU physical holdouts and fixed WASM/browser checks are shown with their own denominators, not merged or ranked. Badminton low readiness, free grip, PPO rejection, physical volleyball taps, foam-ball lane avoidance, and source physics calibration are separately labeled scopes and model contracts. The catalog never claims full match play or arbitrary model support.
+
+To review provenance offline, use **Verify a local report copy** in the selected entry. The app calculates the file's SHA-256 on the local browser and compares the exact file length and digest to the chosen catalog. A mismatch is reported, not imported. A match verifies bytes, not scientific replication, safety or release eligibility. The exported JSON dossier contains the source revision/tree, observed numeric values, the original report path/hash/bytes, separate source links, gate/limits, and reproduction details; it never contains executable payloads, credentials or checkpoint bytes. The static UI does not fetch third-party sources; source links are optional navigation, and the hash check needs a secure origin or localhost.
+
+Lightweight evidence/unit checks: `node --import tsx --test tests/training-research.test.ts`. The editable diagram regenerates with `python scripts/research_ladder_diagram.py`. Full browser/build and portable verification should run against the integrated release; this source-only candidate does not itself claim those tests.
+
+## Cross-embodiment physical benchmark
+
+[Stationary recovery benchmark](embodiment-recovery-benchmark.md) provides a separate measured native/WASM comparison of four exact supported controllers under one frozen physical velocity-reset task. All 52 paired case decisions match; Spot passes only 6/13 of the strict floor-contact/recovery gate, while the other three pass all 13 in both runtimes. This is a bounded simulation benchmark, not an embodiment leaderboard. The exact source inputs, raw reports, timing and editable diagram are included; update the interactive catalog only in a later verified public snapshot.
+
+
+The curated ledger is intentionally pinned to the published PR7 source commit. PR8
+extended the free-racket evidence summary; the build reads the actual exact
+PR7 bytes from [a separate historical snapshot](../reports/sports/badminton-learning/learning-summary-pr7-snapshot.json)
+for that logical reference. The original pinned PR7 URL, digest and counts remain
+unchanged; the newer report is separate. No generated hash substitution or claim
+of new promotion is made.
+The next interactive cross-body panel reads the exact included benchmark config, native/WASM measurements, parity comparison and Spot audit by their frozen SHA-256, reconciles per-case physical decisions and trajectory differences, and displays each model in fixed source order. Filter a source body and scenario, inspect actual gate failures/recorded trajectory and separate elapsed timings, then export only the recorded case dossier. The panel does not execute any model or start training.
+
+**Actual follow-on production browser proof.** [Recorded Chromium acceptance](../reports/training-research-browser.json) independently verified the exact PR8-based source `88f463bfd305f5a713164b177f7095d6115c4eff` on the built Next static `/training` route: actual research filters, frozen failed CUDA values and downloaded dossier, local byte-match/rejection, cross-body case selection with expected Spot ground failure and positive G1 case, actual selected-case dossier and editable diagrams. Desktop and dark mobile accessibility scan each zero violations; 390/375/320px no page overflow; zero off-origin, page-error or compute-asset requests. Actual available browser GPU adapter method was instrumented: zero calls. This is a verified offline evidence interface, not an execution or training run. If two source evaluation files are byte-identical, a digest match certifies those identical bytes, not which original path the file was copied from.

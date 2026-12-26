@@ -1,0 +1,115 @@
+{
+  "sourceReference": "https://db.ittf.com/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf#page=39",
+  "targetBounceMeters": [
+    0.23,
+    0.26
+  ],
+  "tableDropHeightM": 0.3,
+  "material": {
+    "timeConstant": 0.005,
+    "damping": 0.04,
+    "physicsDt": 0.00025
+  },
+  "calibration": {
+    "timeConstant": 0.005,
+    "damping": 0.04,
+    "dt": 0.00025,
+    "dropHeight": 0.3,
+    "xy": [
+      0,
+      1.6
+    ],
+    "bounceHeight": 0.23904213801995836,
+    "COR": 0.924317263915767,
+    "maxPenetration": 0.0003771368964518296,
+    "valid": true
+  },
+  "independentDrops": [
+    {
+      "timeConstant": 0.005,
+      "damping": 0.04,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.34,
+        1.15
+      ],
+      "bounceHeight": 0.23904213801995836,
+      "COR": 0.924317263915767,
+      "maxPenetration": 0.0003771368964518296,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.04,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        0.43,
+        1.38
+      ],
+      "bounceHeight": 0.23904213801995836,
+      "COR": 0.924317263915767,
+      "maxPenetration": 0.0003771368964518296,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.04,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.5,
+        1.79
+      ],
+      "bounceHeight": 0.23904213801995836,
+      "COR": 0.924317263915767,
+      "maxPenetration": 0.0003771368964518296,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.04,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        0.33,
+        2.78
+      ],
+      "bounceHeight": 0.23904213801995836,
+      "COR": 0.924317263915767,
+      "maxPenetration": 0.0003771368964518296,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.04,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.42,
+        3.08
+      ],
+      "bounceHeight": 0.23904213801995836,
+      "COR": 0.924317263915767,
+      "maxPenetration": 0.0003771368964518296,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.04,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        0.48,
+        3.31
+      ],
+      "bounceHeight": 0.23904213801995836,
+      "COR": 0.924317263915767,
+      "maxPenetration": 0.0003771368964518296,
+      "valid": true
+    }
+  ],
+  "qualified": true,
+  "scope": "Distinct fine physical solver table rebound; no manual velocity edits."
+}

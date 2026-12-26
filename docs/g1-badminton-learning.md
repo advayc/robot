@@ -47,7 +47,8 @@ banks, summaries, and negative outputs. The pilot used the original
 fixed candidate family and random refinement; the subsequent denser
 teacher uses online elite proposals after the initial deterministic
 family. Recorded actions are exact and replayable, regardless of
-proposal strategy. Rejected checkpoints are not distributed; their original identities and complete measured outcomes are preserved in the [research manifest](../reports/sports/badminton-learning/learning-summary.json). Only the independently qualified, small 10%/20% post-settle numeric readiness artifacts remain in reports outside the runtime.
+proposal strategy. Rejected checkpoints remain research-only and are
+not installed in the public site.
 
 ### Reproduce the narrow teacher, actual CPU or CUDA optimizer
 
@@ -165,7 +166,9 @@ a regulation-height shuttle.
 The 30% residual passed the earlier 12/12 mean-angle/target/recovery
 criterion, but a new fresh diagnostic rejected **all 12/12 functional
 reach attempts**: actual racket remained about 0.180 m, actual 3D pose
-error 0.284–0.300 m and worst joint error 0.383–0.393 rad. The 30% numeric checkpoint is explicitly rejected for functional advancement; its digest is recorded, but the failed checkpoint itself is not distributed. The 40% analytic teacher also failed
+error 0.284–0.300 m and worst joint error 0.383–0.393 rad. The 30%
+numeric checkpoint is explicitly marked mean-gate-only and rejected
+for functional advancement. The 40% analytic teacher also failed
 all 8 independent recovery trials and no further learned stage was
 advanced. A larger PPO readiness stage now requires a prior exact
 functional report, not just mean tracking, and uses actual racket
@@ -216,3 +219,5 @@ been run for this task.
 The next independent actual physical progress uses the separately
 licensed articulated-hand model and free racket, not a welded tool.
 See [genuine free-racket moving grip](g1-free-racket-grip.md).
+
+Separate [physical free-racket active shuttle contact](g1-free-racket-strike.md) research now independently qualifies contact, not a legal return.

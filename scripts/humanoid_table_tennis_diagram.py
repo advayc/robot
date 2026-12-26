@@ -1,0 +1,17 @@
+"""Editable physical table tennis research and strict gate evidence."""
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, LINE
+s=Scene('G1 / tabletop physical return research','Regulation-size table, physical moving free paddle, actual incoming bounce and legal score gate.',height=670)
+s.text(40,20,1000,'G1 / REAL TABLE TENNIS PHYSICS',24,ACCENT)
+s.box(40,76,292,116,'1. Real free-paddle grip','14 physical finger motors\n155 g paddle, 7 s motion',BLUE_BG,'#9eb6cf',BLUE)
+s.box(394,76,292,116,'2. Staged cold feed','Measured robot + paddle\n40 mm, 2.7 g sphere',BLUE_BG,'#9eb6cf',BLUE)
+s.box(748,76,292,116,'3. Actual table','2.74 × 1.525 m, z=.76 m\n15.25 cm net, gravity + drag',GREEN_BG,'#a5cbbb',GREEN)
+s.arrow([(332,134),(394,134)],BLUE);s.arrow([(686,134),(748,134)],GREEN)
+s.box(748,257,292,116,'4. Own-side bounce','Actual top-table collision\nOne active paddle contact',GREEN_BG,'#a5cbbb',GREEN)
+s.arrow([(894,192),(894,257)],GREEN)
+s.box(394,257,292,116,'5. Clear the net','No robot / table / net touches\nGrip and upright recovery',GREEN_BG,'#a5cbbb',GREEN)
+s.arrow([(748,314),(686,314)],GREEN)
+s.box(40,257,292,116,'6. Legal return','Opposite table landing\nNo state playback or warp',ACCENT_BG,'#ddad9d',ACCENT)
+s.arrow([(394,314),(332,314)],ACCENT)
+s.box(40,425,1000,190,'Actual independent native/WASM evidence','Earlier regulation-only material failed energy stress. New passive materials independently pass.\nFresh native direct-material drill: 12/12 active contacts, 11/12 legal returns; 0/12 passive.\nActual same-actor native/WASM: 24/24 decisions, max 2.592 mm clearance delta. No full game/browser release.', '#f6f8f8',LINE)
+s.arrow([(184,373),(184,425)],ACCENT)
+s.save('g1-table-tennis-research')

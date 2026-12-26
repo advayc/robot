@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "nedo-pinned-cuda-source-guard-audit",
+  "sourceRevision": "c9134bfb432291fb196ecbac6e19c8f402718c62",
+  "sourcePath": "nedo/config.py",
+  "gitBlobSha1": "af5e0a262ac18d2d14ffdc96deb55c63ba799b11",
+  "sourceSha256": "151e95aa496d74bb4eaea7c6c35a2af1edc4cc0bd1256863571c9be01096bbb6",
+  "sourceBytes": 4101,
+  "functionLines": [
+    104,
+    107
+  ],
+  "probe": "AST-extracted exact function with CUDA-unavailable stub, no upstream imports, no checkpoint",
+  "guardRejectedCudaUnavailable": true,
+  "observedError": "NeDO requires a CUDA GPU",
+  "observedCalls": [
+    "torch.cuda.is_available"
+  ],
+  "localFacts": {
+    "python": "3.12.16",
+    "torchModulePresent": false,
+    "nvidiaSmiPresent": false,
+    "nvidiaDevicePathPresent": false
+  },
+  "releaseEligible": false,
+  "nedoSolverExecuted": false,
+  "checkpointDownloaded": false
+}

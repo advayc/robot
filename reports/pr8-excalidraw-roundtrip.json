@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "name": "articulated-teammate",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1020 604.68"
+    },
+    {
+      "name": "g1-basketball-triple",
+      "elementCount": 16,
+      "arrows": 4,
+      "texts": 6,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1134 280"
+    },
+    {
+      "name": "g1-free-racket-strike",
+      "elementCount": 28,
+      "arrows": 6,
+      "texts": 15,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1024 609"
+    },
+    {
+      "name": "g1-soccer-ground",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1032 591.42"
+    },
+    {
+      "name": "g1-table-tennis-research",
+      "elementCount": 28,
+      "arrows": 6,
+      "texts": 15,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1024 619"
+    },
+    {
+      "name": "volleyball-receiver-curriculum",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1020 604.68"
+    },
+    {
+      "name": "g1-foam-receive",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1032 591.42"
+    }
+  ],
+  "editor": "Excalidraw 0.18.1, actual Chromium restore/exportToSvg"
+}

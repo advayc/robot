@@ -1,0 +1,31 @@
+{
+  "actualTrainingRequests": 88,
+  "actualTrainingQualifiedImpacts": 88,
+  "trainingLegalByCandidate": {
+    "fixed-train": 2,
+    "cem-0-0": 0,
+    "cem-0-1": 0,
+    "cem-0-2": 1,
+    "cem-0-3": 1,
+    "cem-0-4": 0,
+    "cem-1-0": 1,
+    "cem-1-1": 1,
+    "cem-1-2": 1,
+    "cem-1-3": 1,
+    "cem-1-4": 1
+  },
+  "selectedExactlyFixed": true,
+  "independentModerateFixedAndSelectedRowsBitIdentical": true,
+  "independentBroaderFixedAndSelectedRowsBitIdentical": true,
+  "independentModerateLegal": 0,
+  "independentModerateRequestsEach": 12,
+  "independentBroaderLegal": 0,
+  "independentBroaderRequestsEach": 8,
+  "independentPassiveLegal": 0,
+  "independentPassiveRequests": 10,
+  "independentPassiveActualPassivityQualified": 6,
+  "independentPassiveRetainedAndRecovered": 10,
+  "actualRawEpisodesIncludingNominal": 139,
+  "promotedWeights": false,
+  "paidCuda": false
+}

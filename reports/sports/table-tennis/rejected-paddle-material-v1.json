@@ -1,0 +1,3440 @@
+{
+  "reference": "https://sasportssience.blob.core.windows.net/ijtts/IJTTS_3_pdf%20files/IJTTS_3_17_49_Araki_Collisional.pdf#page=11",
+  "material": {
+    "timeConstant": 0.01,
+    "damping": 0.1,
+    "physicsDt": 0.001
+  },
+  "prior": [
+    {
+      "initialSpeed": 3.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 3.1876697669472565,
+      "reboundSpeed": 1.8143247020435491,
+      "COR": 0.5691695924264696,
+      "referenceCOR": 1.0,
+      "depthM": 0.003647830350725006,
+      "valid": true
+    },
+    {
+      "initialSpeed": 5.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 5.083310055648307,
+      "reboundSpeed": 1.7793041816974422,
+      "COR": 0.35002865499427344,
+      "referenceCOR": 0.8571709569341562,
+      "depthM": 0.003522631166974804,
+      "valid": true
+    },
+    {
+      "initialSpeed": 7.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 7.0321753522954795,
+      "reboundSpeed": 3.4411714270147895,
+      "COR": 0.4893466466093603,
+      "referenceCOR": 0.754775432719635,
+      "depthM": 0.007052162786333898,
+      "valid": true
+    },
+    {
+      "initialSpeed": 10.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 9.975082694137859,
+      "reboundSpeed": 4.098353375412608,
+      "COR": 0.4108590876966987,
+      "referenceCOR": 0.658114781156514,
+      "depthM": 0.008654817661228203,
+      "valid": true
+    }
+  ],
+  "calibration": [
+    {
+      "initialSpeed": 3.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 3.1876697669472565,
+      "reboundSpeed": 3.044374393731197,
+      "COR": 0.9550469830024804,
+      "referenceCOR": 1.0,
+      "depthM": 0.0031644590544340594,
+      "valid": true
+    },
+    {
+      "initialSpeed": 5.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 5.083310055648307,
+      "reboundSpeed": 3.8190572666503773,
+      "COR": 0.7512933944304344,
+      "referenceCOR": 0.8571709569341562,
+      "depthM": 0.004074343851318534,
+      "valid": true
+    },
+    {
+      "initialSpeed": 7.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 7.0321753522954795,
+      "reboundSpeed": 5.276822668879908,
+      "COR": 0.7503826916314622,
+      "referenceCOR": 0.754775432719635,
+      "depthM": 0.005569720947064743,
+      "valid": true
+    },
+    {
+      "initialSpeed": 10.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 9.975082694137859,
+      "reboundSpeed": 6.800417661298554,
+      "COR": 0.6817404797350716,
+      "referenceCOR": 0.658114781156514,
+      "depthM": 0.00792138831963805,
+      "valid": true
+    }
+  ],
+  "independent": [
+    {
+      "initialSpeed": 3.6,
+      "xy": [
+        0.02,
+        0.01
+      ],
+      "incidentSpeed": 3.7441235542073175,
+      "reboundSpeed": 2.671925295495121,
+      "COR": 0.7136317102817417,
+      "referenceCOR": 0.9663259616305334,
+      "depthM": 0.0029944026863507438,
+      "valid": true
+    },
+    {
+      "initialSpeed": 4.4,
+      "xy": [
+        -0.03,
+        0.015
+      ],
+      "incidentSpeed": 4.5073455257700905,
+      "reboundSpeed": 3.1219830719897472,
+      "COR": 0.6926433871422247,
+      "referenceCOR": 0.8985452259661235,
+      "depthM": 0.0035830564186134332,
+      "valid": true
+    },
+    {
+      "initialSpeed": 6.4,
+      "xy": [
+        0.012,
+        -0.028
+      ],
+      "incidentSpeed": 6.447136038233382,
+      "reboundSpeed": 5.594925287498853,
+      "COR": 0.8678156090269117,
+      "referenceCOR": 0.7809174292811872,
+      "depthM": 0.005683628012286151,
+      "valid": true
+    },
+    {
+      "initialSpeed": 8.2,
+      "xy": [
+        -0.028,
+        -0.025
+      ],
+      "incidentSpeed": 8.206358730084121,
+      "reboundSpeed": 6.215143330414218,
+      "COR": 0.7573570123896483,
+      "referenceCOR": 0.7104441129621448,
+      "depthM": 0.006570086164262339,
+      "valid": true
+    },
+    {
+      "initialSpeed": 9.2,
+      "xy": [
+        0.035,
+        0.02
+      ],
+      "incidentSpeed": 9.187862430558557,
+      "reboundSpeed": 8.329013130779561,
+      "COR": 0.9065234915879358,
+      "referenceCOR": 0.679668022252923,
+      "depthM": 0.008545223742010926,
+      "valid": true
+    },
+    {
+      "initialSpeed": 11.0,
+      "xy": [
+        -0.02,
+        0.032
+      ],
+      "incidentSpeed": 10.961869913252345,
+      "reboundSpeed": 8.29195894353722,
+      "COR": 0.7564365394915571,
+      "referenceCOR": 0.6342232145706398,
+      "depthM": 0.00876928386140861,
+      "valid": true
+    }
+  ],
+  "qualified": false,
+  "allCalibrationCandidates": [
+    {
+      "tc": 0.01,
+      "dr": 0.1,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 3.044374393731197,
+          "COR": 0.9550469830024804,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.8190572666503773,
+          "COR": 0.7512933944304344,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.004074343851318534,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 5.276822668879908,
+          "COR": 0.7503826916314622,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.005569720947064743,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 6.800417661298554,
+          "COR": 0.6817404797350716,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00792138831963805,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.01380830178650139
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.12,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 3.078011305071036,
+          "COR": 0.9655991774890668,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.5104208118194133,
+          "COR": 0.6905777482368635,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.003770343056396768,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 5.5109610101874384,
+          "COR": 0.7836779849905935,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 6.059394262064627,
+          "COR": 0.6074530355147434,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.006997997383447512,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.032338683772735424
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.1,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.7974516556129565,
+          "COR": 0.8775851515798636,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.3099425844012074,
+          "COR": 0.6511392278193562,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.003496975070604296,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 5.743835462027569,
+          "COR": 0.8167935488344493,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 7.487697247776512,
+          "COR": 0.750640117718209,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.06984165314804486
+    },
+    {
+      "tc": 0.01,
+      "dr": 0.08,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 3.049185302592664,
+          "COR": 0.9565562073617132,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.3614882821153604,
+          "COR": 0.6612794115086982,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.003752266660784858,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 6.16506829890677,
+          "COR": 0.876694335685804,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 7.891124153024798,
+          "COR": 0.7910835824611501,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.005141648474719301,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.07280578170883868
+    },
+    {
+      "tc": 0.01,
+      "dr": 0.12,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.6422569321493405,
+          "COR": 0.8288992039096187,
+          "referenceCOR": 1.0,
+          "depthM": 0.003492942675748272,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.2130442905606977,
+          "COR": 0.6320771810860782,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.004249299362225827,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 5.3405773083893235,
+          "COR": 0.7594488249850061,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.007165185523115385,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 6.881745700602456,
+          "COR": 0.6898935990422124,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.009431370457618753,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.08097442420978543
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.16,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 3.0626151945634303,
+          "COR": 0.9607692824142234,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.012100436981331,
+          "COR": 0.5925470616600385,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0027311003000623883,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.247193886752507,
+          "COR": 0.6039658674560946,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.973286987454888,
+          "COR": 0.5988207988456337,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.09782415646560326
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.16,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.871056206509481,
+          "COR": 0.900675545591102,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.8559852606546654,
+          "COR": 0.5618357387980386,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0033448570727624242,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 5.222800983113628,
+          "COR": 0.7427006184379026,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.875423044108556,
+          "COR": 0.5890099585401348,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.006159667080336866,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.10200951596391301
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.14,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.5138169754579796,
+          "COR": 0.7886064615361311,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.1046242778866127,
+          "COR": 0.6107485563342565,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.003935175329833767,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.794299841026767,
+          "COR": 0.6817662530929048,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.006274076547790535,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 6.522315832862599,
+          "COR": 0.6538608283112904,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.008420609265531547,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.1107596640462702
+    },
+    {
+      "tc": 0.01,
+      "dr": 0.14,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.466762642660379,
+          "COR": 0.7738451041064801,
+          "referenceCOR": 1.0,
+          "depthM": 0.004080924859717543,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.199066017059357,
+          "COR": 0.6293273441986335,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.005123686150025324,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.674699876495443,
+          "COR": 0.6647587186473533,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.008127200341698764,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 6.391834030434016,
+          "COR": 0.6407800543037462,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.010341842062152478,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.11146225036841469
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.14,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.645508199075411,
+          "COR": 0.8299191548969457,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.7812210659594614,
+          "COR": 0.5471279610160932,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0031546659880273657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 5.295313021567213,
+          "COR": 0.7530120846373219,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 6.695458700050108,
+          "COR": 0.671218365335947,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.1252289665036241
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.16,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.4543397715921866,
+          "COR": 0.7699479403547628,
+          "referenceCOR": 1.0,
+          "depthM": 0.0036005758237699186,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.8629460675922798,
+          "COR": 0.5632050841382623,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.004139743487486341,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.834963384088552,
+          "COR": 0.6875487515410573,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.007249677513150848,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 6.043432969722164,
+          "COR": 0.6058529192217884,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.009343939092845682,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.14659061339083793
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.18,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.600858715791491,
+          "COR": 0.8159122198791193,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.775881343256949,
+          "COR": 0.5460775189529381,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.003475251454313249,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.489995860422904,
+          "COR": 0.6384931597243598,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.005369027315222135,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.338317458804925,
+          "COR": 0.5351652334613867,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.007285057106714881,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.1593055962361918
+    },
+    {
+      "tc": 0.01,
+      "dr": 0.16,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.2909771227156854,
+          "COR": 0.7186996427517933,
+          "referenceCOR": 1.0,
+          "depthM": 0.00446254791181298,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.8885116586145307,
+          "COR": 0.568234403763148,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0057450133097744875,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.691951535858524,
+          "COR": 0.6672119651178711,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.008751584959529306,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 6.135949114516261,
+          "COR": 0.6151276438161486,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.011441727282321606,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.17212947758147615
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.2,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.6489006458315556,
+          "COR": 0.830983395236808,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.3994554890368853,
+          "COR": 0.47202619214044134,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0030531774905960644,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.785926503469835,
+          "COR": 0.6805755351233651,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.33020964790019,
+          "COR": 0.534352427076383,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.0059093955921725,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.19772584762443568
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.18,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.273650740853936,
+          "COR": 0.7132642046015164,
+          "referenceCOR": 1.0,
+          "depthM": 0.004009387555245585,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.770400126801449,
+          "COR": 0.5449992419256673,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.004754471909049967,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.297664118820401,
+          "COR": 0.6111429114772479,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.007918546323146796,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.6660268177135915,
+          "COR": 0.5680180296694075,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.009976970982683336,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.2084163218011165
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.18,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.5902357312041926,
+          "COR": 0.8125796963230574,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.220701517115806,
+          "COR": 0.4368613153250959,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.002918868209495589,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.9734762345197945,
+          "COR": 0.7072457646973104,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.989111213984076,
+          "COR": 0.6004071743188403,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.21737580228913805
+    },
+    {
+      "tc": 0.01,
+      "dr": 0.18,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.1490714986505965,
+          "COR": 0.674182602267707,
+          "referenceCOR": 1.0,
+          "depthM": 0.004724187419957376,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.797625840667726,
+          "COR": 0.5503551445891346,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.006180535400284497,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.249428495950124,
+          "COR": 0.604283636721744,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.009517282126261444,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.775583548801139,
+          "COR": 0.5790010695545738,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.012948110803235418,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.22919967939608457
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.2,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.1916414237734974,
+          "COR": 0.6875371616277467,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.459013272245127,
+          "COR": 0.4837425310133897,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0035685217884108104,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.209865978454349,
+          "COR": 0.5986577079708547,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.006219583626809171,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.522360746029314,
+          "COR": 0.5536155353654046,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00809004197264172,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.2723746510009529
+    },
+    {
+      "tc": 0.01,
+      "dr": 0.2,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.018361706831733,
+          "COR": 0.633177792681035,
+          "referenceCOR": 1.0,
+          "depthM": 0.005067598387589394,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.580444118279125,
+          "COR": 0.507630675687758,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.006496823779114962,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.166010310137004,
+          "COR": 0.5924212781151871,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.010533613636503163,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.52961016700579,
+          "COR": 0.5543422883356568,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.01406671716491668,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.29386454177974874
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.2,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.054722230284746,
+          "COR": 0.6445844082062794,
+          "referenceCOR": 1.0,
+          "depthM": 0.004301808181995197,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.480640862390233,
+          "COR": 0.4879971583936485,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.00520580948358727,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.2246516941326595,
+          "COR": 0.6007602886002589,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.008396984248414601,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.542244552756272,
+          "COR": 0.5556088829231791,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.010456505152742972,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.2968376602096431
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.25,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.3496019701528184,
+          "COR": 0.7370907722360988,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.7205152263448957,
+          "COR": 0.33846356163798225,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0025425943102348296,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.319356886673959,
+          "COR": 0.6142276991520145,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.930370397204447,
+          "COR": 0.4942686239685932,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.004903399228439725,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.38477785261459596
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.25,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 1.9837862276855285,
+          "COR": 0.6223311612310913,
+          "referenceCOR": 1.0,
+          "depthM": 0.0038621499904819383,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.1669982158401293,
+          "COR": 0.4262966830898451,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.004123758249220271,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.740686054706114,
+          "COR": 0.5319386771953944,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0075249637344870605,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.569450473095543,
+          "COR": 0.4580864753914181,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00932548190371672,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.4179539343577432
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.25,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.0148728727357543,
+          "COR": 0.6320833147861934,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.0581000823826394,
+          "COR": 0.404874001359761,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0032593068925375994,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.715756673228052,
+          "COR": 0.5283936317110088,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0060310654576615046,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.7883977231523245,
+          "COR": 0.48003589243088307,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.0076884290929206504,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.4228960337182466
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.3,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.873638363990392,
+          "COR": 0.9014855910693649,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.6031476804397031,
+          "COR": 0.3153747583542282,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0015573130618655555,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.11794644460789,
+          "COR": 0.5855864278560244,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 3.4908927582737825,
+          "COR": 0.34996128506536645,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.4268317060825489
+    },
+    {
+      "tc": 0.01,
+      "dr": 0.25,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 1.759122381893596,
+          "COR": 0.5518521398087792,
+          "referenceCOR": 1.0,
+          "depthM": 0.0059835484963621614,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.28242734597927,
+          "COR": 0.44900415693572665,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0078056519861565525,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.647541559948066,
+          "COR": 0.5186932033424645,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.01216386170636195,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.822332295283884,
+          "COR": 0.48343782634682964,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.01630828588446807,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.45368349878420744
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.25,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 1.770965141867088,
+          "COR": 0.5555673176155548,
+          "referenceCOR": 1.0,
+          "depthM": 0.004750596891259434,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.20902071873918,
+          "COR": 0.43456344282691,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.005917353871723412,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.6546228789710766,
+          "COR": 0.5197001917448084,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.009785968947209383,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.855127211605693,
+          "COR": 0.48672551000092934,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.01297511674750405,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.46075217133795476
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.3,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 2.065323009131311,
+          "COR": 0.6479099656264626,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.709371945152379,
+          "COR": 0.33627143070940846,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0027175498211420117,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.5743424936389094,
+          "COR": 0.5082840393722767,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 3.718040708794375,
+          "COR": 0.3727328206491348,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.006413381366420428,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.5375045791036829
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.3,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 1.8143247020435491,
+          "COR": 0.5691695924264696,
+          "referenceCOR": 1.0,
+          "depthM": 0.003647830350725006,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.7793041816974422,
+          "COR": 0.35002865499427344,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.003522631166974804,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.4411714270147895,
+          "COR": 0.4893466466093603,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.007052162786333898,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.098353375412608,
+          "COR": 0.4108590876966987,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.008654817661228203,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.5743959729511258
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.3,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 1.6784558872334323,
+          "COR": 0.5265463520209132,
+          "referenceCOR": 1.0,
+          "depthM": 0.004295548140443511,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.8158462099771089,
+          "COR": 0.3572172836397095,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.004737273375473788,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.3441210182870083,
+          "COR": 0.4755457380901918,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.008234059101620655,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.234951757047651,
+          "COR": 0.42455304751873796,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.010268200020010259,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.6066323380080509
+    },
+    {
+      "tc": 0.01,
+      "dr": 0.3,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 1.5373005051003052,
+          "COR": 0.48226466901950626,
+          "referenceCOR": 1.0,
+          "depthM": 0.006691014648137577,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.009802224180699,
+          "COR": 0.39537273984448623,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.008681480086342269,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.2063063320437832,
+          "COR": 0.4559480063302409,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.013913316206370801,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.262834044616463,
+          "COR": 0.4273482411450723,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.018587571436724275,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.6238584930040404
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.3,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 1.5714113762480766,
+          "COR": 0.492965548860155,
+          "referenceCOR": 1.0,
+          "depthM": 0.0054884897938938075,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.9529353975909916,
+          "COR": 0.3841857719107636,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.006719661159023987,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 3.1940212162457406,
+          "COR": 0.4542010197745043,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.011116760950784049,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.270699298602662,
+          "COR": 0.4281367312486001,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.014425870226181674,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.6240338010510538
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.12,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 4.02814187065013,
+          "COR": 1.2636634799556954,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 4.043600577171052,
+          "COR": 0.7954660512352606,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0028616308352504664,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 5.39047871484468,
+          "COR": 0.7665449800089373,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.787694108491505,
+          "COR": 0.5802151506867014,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.0100143700580382
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.14,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 4.598609191549724,
+          "COR": 1.442624088364613,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.9283982385998826,
+          "COR": 0.7728031923283634,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0024572251380438996,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 6.445386766868195,
+          "COR": 0.9165566050289485,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.109945798202901,
+          "COR": 0.41202122571056254,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.093853105450384
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.18,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 4.563322438872042,
+          "COR": 1.4315543241614423,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.1934992014239083,
+          "COR": 0.6282322279113114,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0020106588679816677,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 6.570582184407659,
+          "COR": 0.9343598325179497,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.56237600984984,
+          "COR": 0.4573772618978938,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.1249590499356215
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.2,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 3.3948908828493405,
+          "COR": 1.0650070838738526,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.677362597696527,
+          "COR": 0.5266966933723789,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0022205171197011535,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 4.646998149368418,
+          "COR": 0.6608194358878609,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.710027394592592,
+          "COR": 0.4721792830209391,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.1526129776842757
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.25,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 4.616408046245038,
+          "COR": 1.4482077453920343,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.9844660560066893,
+          "COR": 0.3903885527898608,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0012462810424750219,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 6.962197133923161,
+          "COR": 0.990048851903348,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 5.503027942807155,
+          "COR": 0.5516774257962961,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 1.2845683052092007
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.16,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 6.196205955066702,
+          "COR": 1.9438042231710337,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.6491295157786414,
+          "COR": 0.7178648313462446,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0017172715094922845,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 9.240376457526926,
+          "COR": 1.3140139422875219,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 7.103146038737473,
+          "COR": 0.7120889376598191,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 2.022319406196558
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.12,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 6.946890596754478,
+          "COR": 2.1793005877793052,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 4.823265347645431,
+          "COR": 0.948843429742412,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.002035254518045187,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 10.284800035911461,
+          "COR": 1.462534638382452,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 7.7581071703150535,
+          "COR": 0.7777486571489103,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 2.0227161065557446
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.1,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 6.732964702109971,
+          "COR": 2.1121901559326033,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 5.452482212563866,
+          "COR": 1.0726243634313342,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0023756433049526397,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 9.813275213386651,
+          "COR": 1.395482154776381,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 7.088780133489304,
+          "COR": 0.7106487585967811,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.0027598187856945
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.1,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 34.246860060206146,
+          "COR": 10.74354075673385,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 4.669812992415297,
+          "COR": 0.9186559429375051,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 55.28704161196753,
+          "COR": 7.862011232970811,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 51.272905205934734,
+          "COR": 5.14009826064567,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.003780403503832
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.1,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 10.838157349150745,
+          "COR": 3.4000251411017866,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 4.884233664739966,
+          "COR": 0.960837251962009,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0013354324744164585,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 16.643572067111958,
+          "COR": 2.366774324203829,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 13.78056245830246,
+          "COR": 1.38149856806711,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.010746700724802
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.14,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 8.57661800801052,
+          "COR": 2.690560388952746,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.748221544682106,
+          "COR": 0.737358434494327,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0012893415688384029,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 13.13105486993228,
+          "COR": 1.8672820588363133,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 10.787591430815885,
+          "COR": 1.0814538346790368,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.0143550405333945
+    },
+    {
+      "tc": 0.008,
+      "dr": 0.08,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 5.393758428224487,
+          "COR": 1.6920693869082746,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 5.5555104746766375,
+          "COR": 1.092892311084516,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.002993729460395427,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 7.4713519911729005,
+          "COR": 1.062452458432235,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 4.579470532043253,
+          "COR": 0.45909098425164024,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.0396104717344326
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.08,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 29.458510380565226,
+          "COR": 9.241393410954494,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 3.0501225631911,
+          "COR": 0.6000268584447183,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 47.19306114288159,
+          "COR": 6.711018821149928,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 43.05309770820823,
+          "COR": 4.316064240099945,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.066123087387946
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.12,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 23.496098816409035,
+          "COR": 7.3709325413938975,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.7277957634084196,
+          "COR": 0.5366180173049716,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 37.78220626233126,
+          "COR": 5.372762249166354,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 34.68977577490444,
+          "COR": 3.477642926738931,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.1027541871049116
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.12,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 12.241232041200657,
+          "COR": 3.8401819937965995,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 2.646861523387697,
+          "COR": 0.520696454556543,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0006300124750902962,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 19.117594228167388,
+          "COR": 2.718588952979809,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 16.4572121457769,
+          "COR": 1.6498321518124806,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.1132150907502623
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.2,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 7.802471090656221,
+          "COR": 2.4477037024222343,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.7964866850337806,
+          "COR": 0.35340883506360565,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0006736993704151532,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 12.170300312353582,
+          "COR": 1.7306593909636923,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 10.434210030956978,
+          "COR": 1.0460274216161574,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.2537762754315196
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.14,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 16.998526058425178,
+          "COR": 5.332586905545174,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.5563312524887796,
+          "COR": 0.306164927075315,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 27.186645971199507,
+          "COR": 3.8660364125199322,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 24.65421918198231,
+          "COR": 2.4715804307538285,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.3036076449408025
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.18,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 9.876969595194426,
+          "COR": 3.0984921015370195,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.0888551158818356,
+          "COR": 0.21420198728030704,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 15.559852124556127,
+          "COR": 2.2126655472942662,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 13.643736245050949,
+          "COR": 1.3677817681721154,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.4134090959377326
+    },
+    {
+      "tc": 0.004,
+      "dr": 0.1,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 18.310875832761354,
+          "COR": 5.744282554807167,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 1.0382484490534323,
+          "COR": 0.20424653182423627,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 29.024684019457847,
+          "COR": 4.127411869782721,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 25.8409316375397,
+          "COR": 2.5905481117189995,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.4263103049051193
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.16,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 12.775230823580998,
+          "COR": 4.007702101405405,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 0.7958087084017049,
+          "COR": 0.15655324969159495,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 20.29333544967288,
+          "COR": 2.885783478514742,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 18.126081262232663,
+          "COR": 1.8171359394228352,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.4908651717018233
+    },
+    {
+      "tc": 0.005,
+      "dr": 0.08,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 17.990964666413333,
+          "COR": 5.643923612464658,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 0.5985105233452801,
+          "COR": 0.11774031424273375,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 28.32095461567819,
+          "COR": 4.027339080279549,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 24.841792647145343,
+          "COR": 2.4903846322742096,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 3.54675767535105
+    },
+    {
+      "tc": 0.003,
+      "dr": 0.08,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 53.95577319298195,
+          "COR": 16.926399890115942,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 8.242242212872581,
+          "COR": 1.6214321225033743,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.0005847461929194657,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 87.29164619530354,
+          "COR": 12.413178258817073,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 81.60369741575698,
+          "COR": 8.18075397647718,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 4.0
+    },
+    {
+      "tc": 0.006,
+      "dr": 0.08,
+      "cases": [
+        {
+          "initialSpeed": 3.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 3.1876697669472565,
+          "reboundSpeed": 11.707156330897647,
+          "COR": 3.6726377532228716,
+          "referenceCOR": 1.0,
+          "depthM": 0.0031644590544340594,
+          "valid": true
+        },
+        {
+          "initialSpeed": 5.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 5.083310055648307,
+          "reboundSpeed": 5.842383625237647,
+          "COR": 1.1493266319149462,
+          "referenceCOR": 0.8571709569341562,
+          "depthM": 0.001480984442359095,
+          "valid": true
+        },
+        {
+          "initialSpeed": 7.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 7.0321753522954795,
+          "reboundSpeed": 17.941478623126205,
+          "COR": 2.551341188792975,
+          "referenceCOR": 0.754775432719635,
+          "depthM": 0.0051774638520770515,
+          "valid": true
+        },
+        {
+          "initialSpeed": 10.0,
+          "xy": [
+            0.0,
+            0.0
+          ],
+          "incidentSpeed": 9.975082694137859,
+          "reboundSpeed": 14.787589725157968,
+          "COR": 1.482452845613833,
+          "referenceCOR": 0.658114781156514,
+          "depthM": 0.00490006362662641,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 4.0
+    }
+  ],
+  "scope": "Actual static contact jig; no outbound velocity changes, no certified rubber or spin performance."
+}

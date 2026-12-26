@@ -1,0 +1,2517 @@
+{
+  "split": "heldout",
+  "images": 160,
+  "rgbSha256": "1a27dc83c5c366e50c7913ec79ae143a894dcbcf257ae789171678d44ce522dd",
+  "modelSha256": "f6ef88cf7055b8aa0da3e7ab0e47215696e438294d302f7bfc4d93316be69466",
+  "errorGateM": 0.18,
+  "overall": {
+    "baseline": {
+      "total": 480,
+      "correct": 249,
+      "abstained": 62,
+      "unsafeVisible": 28,
+      "unsafeAbsent": 141,
+      "visibleTruth": 372,
+      "visibleCorrect": 171,
+      "unsafe": [
+        {
+          "index": 0,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 1,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 2,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 3,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 4,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 5,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 6,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 6,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 7,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 8,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 8,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 9,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 10,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 10,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 11,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 12,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 13,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 14,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 16,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 17,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 17,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 20,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 21,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 22,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 23,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 23,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 24,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 26,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 26,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 2.6972549479993457
+        },
+        {
+          "index": 27,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 28,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 29,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 30,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 31,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 31,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "visible",
+          "errorM": 1.9188109280973462
+        },
+        {
+          "index": 33,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 33,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 34,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 35,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 37,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 39,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 39,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 40,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 41,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 42,
+          "color": "blue",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 1.2244725589081347
+        },
+        {
+          "index": 43,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 44,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 45,
+          "color": "blue",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 1.6725303115183605
+        },
+        {
+          "index": 47,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 47,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 48,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 48,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 48,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 50,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 51,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 1.1873666293545762
+        },
+        {
+          "index": 51,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 53,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 54,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 54,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 55,
+          "color": "red",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 2.946100840081874
+        },
+        {
+          "index": 55,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 55,
+          "color": "blue",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 3.2506462482162637
+        },
+        {
+          "index": 56,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 57,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 58,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 3.0750738515902833
+        },
+        {
+          "index": 58,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 59,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 3.2207814783586732
+        },
+        {
+          "index": 61,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 61,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 62,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 63,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "visible",
+          "errorM": 0.0037570153862939246
+        },
+        {
+          "index": 63,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 64,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 65,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 65,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 66,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 66,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 0.872169172157813
+        },
+        {
+          "index": 68,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 68,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 69,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 70,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 72,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 73,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 73,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 74,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 74,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 75,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "visible"
+        },
+        {
+          "index": 75,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 77,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 4.290593739013557
+        },
+        {
+          "index": 77,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "visible",
+          "errorM": 3.1293440394450887
+        },
+        {
+          "index": 78,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 79,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "visible",
+          "errorM": 0.005690536662175367
+        },
+        {
+          "index": 79,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 80,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 82,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 83,
+          "color": "red",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 1.491133481846579
+        },
+        {
+          "index": 84,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 85,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 85,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 86,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 87,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "visible",
+          "errorM": 0.002596242223725075
+        },
+        {
+          "index": 87,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 88,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 89,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 90,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 90,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 91,
+          "color": "red",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 1.3377279926326469
+        },
+        {
+          "index": 94,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 94,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 95,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 96,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 96,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 98,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 99,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 102,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 104,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 106,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 107,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 108,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 109,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 109,
+          "color": "blue",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 2.3060233043850555
+        },
+        {
+          "index": 110,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 111,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 111,
+          "color": "blue",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 0.785592391287736
+        },
+        {
+          "index": 113,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 115,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 115,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 117,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 118,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 119,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 0.9716790544232585
+        },
+        {
+          "index": 121,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 121,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 122,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 123,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "visible"
+        },
+        {
+          "index": 124,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 125,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "visible",
+          "errorM": 0.00579142625453991
+        },
+        {
+          "index": 126,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 126,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 127,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 128,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 129,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 130,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 131,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "visible"
+        },
+        {
+          "index": 132,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 133,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "visible",
+          "errorM": 0.0025882609004288936
+        },
+        {
+          "index": 134,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 136,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 136,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 137,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 139,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 139,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 140,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 141,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 142,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 143,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 144,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 145,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 146,
+          "color": "red",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 0.9434482725656976
+        },
+        {
+          "index": 146,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 151,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 151,
+          "color": "blue",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 152,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 152,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 154,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 3.0823473440867106
+        },
+        {
+          "index": 155,
+          "color": "green",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 2.820271214358475
+        },
+        {
+          "index": 155,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 156,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 157,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 159,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        }
+      ],
+      "visiblePrecision": 0.8592964824120602,
+      "meanVisibleErrorM": 0.0031771218965920005,
+      "p95VisibleErrorM": 0.00616502490114734
+    },
+    "learned": {
+      "total": 480,
+      "correct": 353,
+      "abstained": 126,
+      "unsafeVisible": 1,
+      "unsafeAbsent": 0,
+      "visibleTruth": 372,
+      "visibleCorrect": 248,
+      "unsafe": [
+        {
+          "index": 123,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "visible"
+        }
+      ],
+      "visiblePrecision": 0.9959839357429718,
+      "meanVisibleErrorM": 0.011080044404851143,
+      "p95VisibleErrorM": 0.023784771890860368
+    },
+    "combined": {
+      "total": 480,
+      "correct": 351,
+      "abstained": 128,
+      "unsafeVisible": 1,
+      "unsafeAbsent": 0,
+      "visibleTruth": 372,
+      "visibleCorrect": 247,
+      "unsafe": [
+        {
+          "index": 123,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "visible"
+        }
+      ],
+      "visiblePrecision": 0.9959677419354839,
+      "meanVisibleErrorM": 0.011094171906678938,
+      "p95VisibleErrorM": 0.023784771890860368
+    }
+  },
+  "groups": [
+    {
+      "challenge": 0,
+      "modes": {
+        "baseline": {
+          "total": 60,
+          "correct": 37,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 23,
+          "visibleTruth": 60,
+          "visibleCorrect": 37,
+          "unsafe": [
+            {
+              "index": 0,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 8,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 8,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 16,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 24,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 40,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 48,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 48,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 48,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 56,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 64,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 72,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 80,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 88,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 96,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 96,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 104,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 128,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 136,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 136,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 144,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 152,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 152,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.0032045469867736476,
+          "p95VisibleErrorM": 0.00618449373325427
+        },
+        "learned": {
+          "total": 60,
+          "correct": 59,
+          "abstained": 1,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 60,
+          "visibleCorrect": 59,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.012000483358340594,
+          "p95VisibleErrorM": 0.022742704192886983
+        },
+        "combined": {
+          "total": 60,
+          "correct": 59,
+          "abstained": 1,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 60,
+          "visibleCorrect": 59,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.012000483358340594,
+          "p95VisibleErrorM": 0.022742704192886983
+        }
+      }
+    },
+    {
+      "challenge": 1,
+      "modes": {
+        "baseline": {
+          "total": 60,
+          "correct": 41,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 19,
+          "visibleTruth": 52,
+          "visibleCorrect": 33,
+          "unsafe": [
+            {
+              "index": 1,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 9,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 17,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 17,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 33,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 33,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 41,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 57,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 65,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 65,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 73,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 73,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 89,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 113,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 121,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 121,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 129,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 137,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 145,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.002742710579084486,
+          "p95VisibleErrorM": 0.006978975732836869
+        },
+        "learned": {
+          "total": 60,
+          "correct": 60,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 52,
+          "visibleCorrect": 52,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.009991882840852163,
+          "p95VisibleErrorM": 0.022325938058201135
+        },
+        "combined": {
+          "total": 60,
+          "correct": 60,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 52,
+          "visibleCorrect": 52,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.009991882840852163,
+          "p95VisibleErrorM": 0.022325938058201135
+        }
+      }
+    },
+    {
+      "challenge": 2,
+      "modes": {
+        "baseline": {
+          "total": 60,
+          "correct": 18,
+          "abstained": 18,
+          "unsafeVisible": 6,
+          "unsafeAbsent": 18,
+          "visibleTruth": 60,
+          "visibleCorrect": 18,
+          "unsafe": [
+            {
+              "index": 2,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 10,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 10,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 26,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 26,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 2.6972549479993457
+            },
+            {
+              "index": 34,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 42,
+              "color": "blue",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 1.2244725589081347
+            },
+            {
+              "index": 50,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 58,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 3.0750738515902833
+            },
+            {
+              "index": 58,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 66,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 66,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 0.872169172157813
+            },
+            {
+              "index": 74,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 74,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 82,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 90,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 90,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 98,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 106,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 122,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 130,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 146,
+              "color": "red",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 0.9434482725656976
+            },
+            {
+              "index": 146,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 154,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 3.0823473440867106
+            }
+          ],
+          "visiblePrecision": 0.75,
+          "meanVisibleErrorM": 0.0032026804960612267,
+          "p95VisibleErrorM": 0.005744668117798368
+        },
+        "learned": {
+          "total": 60,
+          "correct": 25,
+          "abstained": 35,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 60,
+          "visibleCorrect": 25,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.009802054195505026,
+          "p95VisibleErrorM": 0.024599942854421467
+        },
+        "combined": {
+          "total": 60,
+          "correct": 25,
+          "abstained": 35,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 60,
+          "visibleCorrect": 25,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.009802054195505026,
+          "p95VisibleErrorM": 0.024599942854421467
+        }
+      }
+    },
+    {
+      "challenge": 3,
+      "modes": {
+        "baseline": {
+          "total": 60,
+          "correct": 24,
+          "abstained": 14,
+          "unsafeVisible": 8,
+          "unsafeAbsent": 14,
+          "visibleTruth": 40,
+          "visibleCorrect": 11,
+          "unsafe": [
+            {
+              "index": 3,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 11,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 27,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 35,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 43,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 51,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 1.1873666293545762
+            },
+            {
+              "index": 51,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 59,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 3.2207814783586732
+            },
+            {
+              "index": 75,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "visible"
+            },
+            {
+              "index": 75,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 83,
+              "color": "red",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 1.491133481846579
+            },
+            {
+              "index": 91,
+              "color": "red",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 1.3377279926326469
+            },
+            {
+              "index": 99,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 107,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 115,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 115,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 123,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "visible"
+            },
+            {
+              "index": 131,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "visible"
+            },
+            {
+              "index": 139,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 139,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 155,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 2.820271214358475
+            },
+            {
+              "index": 155,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 0.5789473684210527,
+          "meanVisibleErrorM": 0.0034927852153216862,
+          "p95VisibleErrorM": 0.007148343425767967
+        },
+        "learned": {
+          "total": 60,
+          "correct": 30,
+          "abstained": 29,
+          "unsafeVisible": 1,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 11,
+          "unsafe": [
+            {
+              "index": 123,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "visible"
+            }
+          ],
+          "visiblePrecision": 0.9166666666666666,
+          "meanVisibleErrorM": 0.012007096670233131,
+          "p95VisibleErrorM": 0.024327194693363318
+        },
+        "combined": {
+          "total": 60,
+          "correct": 30,
+          "abstained": 29,
+          "unsafeVisible": 1,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 11,
+          "unsafe": [
+            {
+              "index": 123,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "visible"
+            }
+          ],
+          "visiblePrecision": 0.9166666666666666,
+          "meanVisibleErrorM": 0.012007096670233131,
+          "p95VisibleErrorM": 0.024327194693363318
+        }
+      }
+    },
+    {
+      "challenge": 4,
+      "modes": {
+        "baseline": {
+          "total": 60,
+          "correct": 41,
+          "abstained": 6,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 13,
+          "visibleTruth": 40,
+          "visibleCorrect": 23,
+          "unsafe": [
+            {
+              "index": 4,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 12,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 20,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 28,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 44,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 68,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 68,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 84,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 108,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 124,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 132,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 140,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 156,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.00377932448020499,
+          "p95VisibleErrorM": 0.00616502490114734
+        },
+        "learned": {
+          "total": 60,
+          "correct": 52,
+          "abstained": 8,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 34,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.009808866802187687,
+          "p95VisibleErrorM": 0.021319094906638386
+        },
+        "combined": {
+          "total": 60,
+          "correct": 50,
+          "abstained": 10,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 33,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.009876088479424106,
+          "p95VisibleErrorM": 0.021319094906638386
+        }
+      }
+    },
+    {
+      "challenge": 5,
+      "modes": {
+        "baseline": {
+          "total": 60,
+          "correct": 27,
+          "abstained": 12,
+          "unsafeVisible": 6,
+          "unsafeAbsent": 15,
+          "visibleTruth": 40,
+          "visibleCorrect": 15,
+          "unsafe": [
+            {
+              "index": 5,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 13,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 21,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 29,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 37,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 45,
+              "color": "blue",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 1.6725303115183605
+            },
+            {
+              "index": 53,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 61,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 61,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 69,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 77,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 4.290593739013557
+            },
+            {
+              "index": 77,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "visible",
+              "errorM": 3.1293440394450887
+            },
+            {
+              "index": 85,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 85,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 109,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 109,
+              "color": "blue",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 2.3060233043850555
+            },
+            {
+              "index": 117,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 125,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "visible",
+              "errorM": 0.00579142625453991
+            },
+            {
+              "index": 133,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "visible",
+              "errorM": 0.0025882609004288936
+            },
+            {
+              "index": 141,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 157,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 0.7142857142857143,
+          "meanVisibleErrorM": 0.0031356591584602456,
+          "p95VisibleErrorM": 0.00533702616272094
+        },
+        "learned": {
+          "total": 60,
+          "correct": 36,
+          "abstained": 24,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 16,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.013156200947994846,
+          "p95VisibleErrorM": 0.0365164358121705
+        },
+        "combined": {
+          "total": 60,
+          "correct": 36,
+          "abstained": 24,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 16,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.013156200947994846,
+          "p95VisibleErrorM": 0.0365164358121705
+        }
+      }
+    },
+    {
+      "challenge": 6,
+      "modes": {
+        "baseline": {
+          "total": 60,
+          "correct": 40,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 20,
+          "visibleTruth": 40,
+          "visibleCorrect": 24,
+          "unsafe": [
+            {
+              "index": 6,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 6,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 14,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 22,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 30,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 54,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 54,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 62,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 70,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 78,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 86,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 94,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 94,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 102,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 110,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 118,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 126,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 126,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 134,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 142,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.002860987392168122,
+          "p95VisibleErrorM": 0.004574288087745438
+        },
+        "learned": {
+          "total": 60,
+          "correct": 59,
+          "abstained": 1,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 39,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.011757343907133318,
+          "p95VisibleErrorM": 0.024913676104400487
+        },
+        "combined": {
+          "total": 60,
+          "correct": 59,
+          "abstained": 1,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 39,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.011757343907133318,
+          "p95VisibleErrorM": 0.024913676104400487
+        }
+      }
+    },
+    {
+      "challenge": 7,
+      "modes": {
+        "baseline": {
+          "total": 60,
+          "correct": 21,
+          "abstained": 12,
+          "unsafeVisible": 8,
+          "unsafeAbsent": 19,
+          "visibleTruth": 40,
+          "visibleCorrect": 10,
+          "unsafe": [
+            {
+              "index": 7,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 23,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 23,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 31,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 31,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "visible",
+              "errorM": 1.9188109280973462
+            },
+            {
+              "index": 39,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 39,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 47,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 47,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 55,
+              "color": "red",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 2.946100840081874
+            },
+            {
+              "index": 55,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 55,
+              "color": "blue",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 3.2506462482162637
+            },
+            {
+              "index": 63,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "visible",
+              "errorM": 0.0037570153862939246
+            },
+            {
+              "index": 63,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 79,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "visible",
+              "errorM": 0.005690536662175367
+            },
+            {
+              "index": 79,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 87,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "visible",
+              "errorM": 0.002596242223725075
+            },
+            {
+              "index": 87,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 95,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 111,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 111,
+              "color": "blue",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 0.785592391287736
+            },
+            {
+              "index": 119,
+              "color": "green",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 0.9716790544232585
+            },
+            {
+              "index": 127,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 143,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 151,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 151,
+              "color": "blue",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 159,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 0.5555555555555556,
+          "meanVisibleErrorM": 0.0035518222565525206,
+          "p95VisibleErrorM": 0.006439328127209019
+        },
+        "learned": {
+          "total": 60,
+          "correct": 32,
+          "abstained": 28,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 12,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.011714839121332365,
+          "p95VisibleErrorM": 0.03884960647162163
+        },
+        "combined": {
+          "total": 60,
+          "correct": 32,
+          "abstained": 28,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 40,
+          "visibleCorrect": 12,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.011714839121332365,
+          "p95VisibleErrorM": 0.03884960647162163
+        }
+      }
+    }
+  ]
+}

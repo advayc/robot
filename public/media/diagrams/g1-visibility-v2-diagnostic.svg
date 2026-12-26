@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="650" viewBox="0 0 1080 650" role="img" aria-labelledby="title desc">
+<title id="title">V2 learned visibility gate: read-only RGB diagnostics</title>
+<desc id="desc">Frozen V1 RGB proposal and baseline disagreement veto feed a learned visibility score. V2 may only change an existing proposal to uncertain; never produces a new target or action.</desc>
+<rect width="1080" height="650" fill="#fdfdfc"/>
+<text x="38" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="38" dy="0">G1 / V2 VISIBILITY DIAGNOSTICS</tspan>
+</text>
+<rect x="38" y="78" width="315" height="114" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="114.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Actual camera RGB</tspan>
+</text>
+<text x="53" y="145.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">128 × 128 planar paint view</tspan>
+<tspan x="53" dy="23.94">Same captured RGB pixels</tspan>
+</text>
+<rect x="383" y="78" width="315" height="114" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="398" y="114.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Frozen V1 combined</tspan>
+</text>
+<text x="398" y="145.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">RGB locator + baseline veto</tspan>
+<tspan x="398" dy="23.94">Existing visible proposals</tspan>
+</text>
+<rect x="728" y="78" width="315" height="114" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="743" y="114.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="743" dy="0">V2 complete-visibility score</tspan>
+</text>
+<text x="743" y="145.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="743" dy="0">9×9 pooled RGB + color one-hot</tspan>
+<tspan x="743" dy="23.94">246→32→16→3 MLP</tspan>
+</text>
+<polyline points="353,135 383,135" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374.22 139.79 L383 135 L374.22 130.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="698,135 728,135" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M719.22 139.79 L728 135 L719.22 130.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="242" width="315" height="114" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="278.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Independent bank</tspan>
+</text>
+<text x="53" y="309.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">416 train · 120 calibration</tspan>
+<tspan x="53" dy="23.94">192 heldout actual renders</tspan>
+</text>
+<rect x="383" y="242" width="315" height="114" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="398" y="278.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Only preserve or abstain</tspan>
+</text>
+<text x="398" y="309.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">Full-score threshold 0.50</tspan>
+<tspan x="398" dy="23.94">Never invent target or position</tspan>
+</text>
+<polyline points="885,192 885,218 540,218 540,242" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M535.21 233.22 L540 242 L544.79 233.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="353,299 383,299" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374.22 303.79 L383 299 L374.22 294.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="728" y="242" width="315" height="114" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="743" y="278.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="743" dy="0">Heldout V2: 395 correct</tspan>
+</text>
+<text x="743" y="309.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="743" dy="0">181 abstain · 0 false visible</tspan>
+<tspan x="743" dy="23.94">0 false absent / 576 decisions</tspan>
+</text>
+<polyline points="698,299 728,299" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M719.22 303.79 L728 299 L719.22 294.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="405" width="315" height="114" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="441.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Baseline stays default</tspan>
+</text>
+<text x="53" y="472.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">Plain paint + deterministic only</tspan>
+<tspan x="53" dy="23.94">Original bounded locomotion</tspan>
+</text>
+<rect x="383" y="405" width="660" height="114" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="398" y="441.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Read-only safety gate</tspan>
+</text>
+<text x="398" y="472.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">Both learned diagnostic modes allow fresh scene queries and stop only.</tspan>
+<tspan x="398" dy="23.94">No learned motion, conditional execution, or actuator dispatch.</tspan>
+</text>
+<polyline points="540,356 540,405" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M535.21 396.22 L540 405 L544.79 396.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="38" y="564.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="38" dy="0">V2 retained 271/286 correct visible V1-combined proposals (94.8%); overall correct 395 vs 408.</tspan>
+</text>
+<text x="38" y="591.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="38" dy="0">Independent heldout research qualification is not an all-scene safety guarantee or a motion policy.</tspan>
+</text>
+<text x="38" y="618.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="38" dy="0">Actual browser diagnostic transfer checked on PR10-based candidate. No learned actuation.</tspan>
+</text>
+</svg>

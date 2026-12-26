@@ -1,0 +1,270 @@
+{
+  "sourceReference": "https://journal.walisongo.ac.id/index.php/JNSMR/article/view/1639",
+  "experimentalDropCORRange": [
+    0.374,
+    0.541
+  ],
+  "selectedPhysicalSettings": {
+    "physicsDt": 0.002,
+    "contactTimeConstant": 0.01,
+    "contactDampingRatio": 0.22,
+    "solimp": [
+      0.96,
+      0.99,
+      0.002
+    ],
+    "pairFriction": [
+      0.4,
+      0.4,
+      0.01,
+      0.001,
+      0.001
+    ]
+  },
+  "priorMaterial": [
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 0.5,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "override": false,
+      "incidentSpeedMps": 2.9137532000554573,
+      "reboundSpeedMps": 1.2339958086113796,
+      "COR": 0.42350731990200574,
+      "penetrationM": 0.0016794705569046376,
+      "touchTicks": 1,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 1.0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "override": false,
+      "incidentSpeedMps": 3.9794925112368422,
+      "reboundSpeedMps": 1.1871953910683426,
+      "COR": 0.2983283390321942,
+      "penetrationM": 0.0016041290694904665,
+      "touchTicks": 1,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 1.5,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "override": false,
+      "incidentSpeedMps": 4.680388730791613,
+      "reboundSpeedMps": 4.367253132407902,
+      "COR": 0.9330962412750813,
+      "penetrationM": 0.005941459280028082,
+      "touchTicks": 1,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 2.0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "override": false,
+      "incidentSpeedMps": 5.1747344746925465,
+      "reboundSpeedMps": 0.015985236238378314,
+      "COR": 0.003089093037827427,
+      "penetrationM": 4.9466176811219925e-06,
+      "touchTicks": 1,
+      "valid": true
+    }
+  ],
+  "calibration": [
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 0.5,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "override": true,
+      "incidentSpeedMps": 2.9137532000554573,
+      "reboundSpeedMps": 1.3208525715641994,
+      "COR": 0.4533165580183866,
+      "penetrationM": 0.003756697697303567,
+      "touchTicks": 3,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 1.0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "override": true,
+      "incidentSpeedMps": 3.9794925112368422,
+      "reboundSpeedMps": 1.8156487154354328,
+      "COR": 0.4562513210688571,
+      "penetrationM": 0.0050167313706799155,
+      "touchTicks": 3,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 1.5,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "override": true,
+      "incidentSpeedMps": 4.680388730791613,
+      "reboundSpeedMps": 2.507707471764092,
+      "COR": 0.5357904259674503,
+      "penetrationM": 0.006568415759058187,
+      "touchTicks": 3,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 2.0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "override": true,
+      "incidentSpeedMps": 5.1747344746925465,
+      "reboundSpeedMps": 2.3821925249772615,
+      "COR": 0.4603506782092038,
+      "penetrationM": 0.006184998162972121,
+      "touchTicks": 3,
+      "valid": true
+    }
+  ],
+  "independentDrops": [
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 0.65,
+      "offset": [
+        0.01,
+        0
+      ],
+      "override": true,
+      "incidentSpeedMps": 3.2924360526522536,
+      "reboundSpeedMps": 1.5051190774942884,
+      "COR": 0.4571445134923198,
+      "penetrationM": 0.0041243911001088585,
+      "touchTicks": 3,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 0.95,
+      "offset": [
+        -0.03,
+        0.01
+      ],
+      "override": true,
+      "incidentSpeedMps": 3.898890566571376,
+      "reboundSpeedMps": 1.8620894466523912,
+      "COR": 0.4775946938900324,
+      "penetrationM": 0.005355875517592633,
+      "touchTicks": 3,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 1.35,
+      "offset": [
+        0.025,
+        -0.02
+      ],
+      "override": true,
+      "incidentSpeedMps": 4.501087399873601,
+      "reboundSpeedMps": 3.4207527979681713,
+      "COR": 0.7599836426336073,
+      "penetrationM": 0.008830533683574214,
+      "touchTicks": 2,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 1.85,
+      "offset": [
+        -0.04,
+        0.025
+      ],
+      "override": true,
+      "incidentSpeedMps": 5.046085508978292,
+      "reboundSpeedMps": 2.8208413595366704,
+      "COR": 0.5590157666804623,
+      "penetrationM": 0.007141717174793382,
+      "touchTicks": 3,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 2.15,
+      "offset": [
+        0.03,
+        0.03
+      ],
+      "override": true,
+      "incidentSpeedMps": 5.304532819926195,
+      "reboundSpeedMps": 3.0396611769220288,
+      "COR": 0.5730308926553727,
+      "penetrationM": 0.00754563251640049,
+      "touchTicks": 3,
+      "valid": true
+    },
+    {
+      "dt": 0.002,
+      "tc": 0.01,
+      "damping": 0.22,
+      "drop": 2.45,
+      "offset": [
+        -0.02,
+        -0.03
+      ],
+      "override": true,
+      "incidentSpeedMps": 5.525635641906704,
+      "reboundSpeedMps": 4.232486229200607,
+      "COR": 0.7659727320964151,
+      "penetrationM": 0.01093510070658098,
+      "touchTicks": 2,
+      "valid": true
+    }
+  ],
+  "qualified": false,
+  "scope": "Simplified static material jig. No manually set rebound velocity, no scoring tweaks, no certified equipment claim."
+}

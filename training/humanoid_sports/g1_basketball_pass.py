@@ -38,7 +38,7 @@ class PassCourt:
         self.pads=[{m.geom(prefix+f"{s}_contact_{i}").id for s in ("left","right") for i in range(4)}
                    for prefix in ("","receiver_")]
 
-    def run(self,seed=0,*,stress=False,negative=None,trace=None):
+    def run(self,seed=0,*,stress=False,negative=None,trace=None,continuation=False):
         if negative not in (None,"no-release","fixed-ready-receiver","fixed-prepared-receiver"):
             raise ValueError("Unknown negative control")
         m,d=self.m,self.d;c=self.contract;g=c["captureGate"]
@@ -60,18 +60,27 @@ class PassCourt:
         q2=q1.copy();q2[:2]=[spacing+spacing_jitter-q1[0],-q1[1]]
         w,x,y,z=q1[3:7];q2[3:7]=[-z,-y,x,w]
         v2=v1.copy();v2[:2]*=-1
-        mj.mj_resetData(m,d)
-        d.qpos[:]=np.r_[q1,q2,bq];d.qvel[:]=np.r_[v1,v2,bvel];d.ctrl[:]=np.r_[ctrl,ctrl];mj.mj_forward(m,d)
+        if continuation:
+            # Continue the same live world after a physically measured
+            # prerequisite. The state is observed, never reset or edited.
+            if d.time<=0 or not np.isfinite(d.qpos).all() or not np.isfinite(d.qvel).all():
+                raise ValueError("A finite live preceding phase is required")
+            ctrl=d.ctrl[:29].copy();receiver_ctrl=d.ctrl[29:].copy()
+        else:
+            mj.mj_resetData(m,d)
+            d.qpos[:]=np.r_[q1,q2,bq];d.qvel[:]=np.r_[v1,v2,bvel];d.ctrl[:]=np.r_[ctrl,ctrl];mj.mj_forward(m,d)
+            receiver_ctrl=ctrl.copy()
+        phase_start=float(d.time)
         reset={"qpos":d.qpos.tolist(),"qvel":d.qvel.tolist(),"ctrl":d.ctrl.tolist()}
-        target=ctrl.copy();opened=ctrl.copy();r0=ctrl.copy();r1=ctrl.copy()
+        target=ctrl.copy();opened=ctrl.copy();r0=receiver_ctrl.copy();r1=receiver_ctrl.copy()
         for off in (15,22):
             sign=1 if off==15 else -1
             target[off]=sp;target[off+3]=se
             opened[off+1]=sign*openroll;opened[off]=-.40;opened[off+3]=1.
             r0[off]=rp;r0[off+3]=re;r0[off+1]=sign*rr;r0[off+4]=sign*rw
             r1[off]=cp;r1[off+3]=ce;r1[off+1]=sign*rr;r1[off+4]=sign*rw
-        if negative=="fixed-ready-receiver":r0=ctrl.copy()
-        for q in (ctrl,target,opened,r0,r1):
+        if negative=="fixed-ready-receiver":r0=receiver_ctrl.copy()
+        for q in (ctrl,receiver_ctrl,target,opened,r0,r1):
             if (q<m.actuator_ctrlrange[:29,0]).any() or (q>m.actuator_ctrlrange[:29,1]).any():
                 raise ValueError("Original G1 actuator bounds exceeded")
         receiver_stamp=None;first_receiver=None;last_sender=None
@@ -81,7 +90,7 @@ class PassCourt:
         minheight=np.full(2,2.);maxtilt=np.zeros(2);maxexcess=0.
         floor_steps=forbidden_steps=0;ever_sender=set();ever_receiver=set();lastpads=[set(),set()]
         free_acc=[];prev_clear=False;prev_vz=float(d.qvel[72]);events=[];prev_anat=(False,False);valid=True
-        if trace is not None:trace.append({"time":0.,"qpos":d.qpos.tolist(),"ctrl":d.ctrl.tolist()})
+        if trace is not None:trace.append({"time":phase_start,"qpos":d.qpos.tolist(),"ctrl":d.ctrl.tolist()})
         for i in range(round(c["timeoutSeconds"]/.002)):
             t=i*.002
             s=smooth((t-.6)/sd);ret=smooth((t-1.3)/1.)
@@ -89,7 +98,7 @@ class PassCourt:
             op=smooth((t-openstart)/opendur)
             d.ctrl[:29]=ctrl if negative=="no-release" else pre*(1-op)+opened*op
             recv=r0 if receiver_stamp is None or negative in ("fixed-ready-receiver","fixed-prepared-receiver") else r0+(r1-r0)*smooth((t-receiver_stamp)/cdur)
-            d.ctrl[29:]=ctrl+(recv-ctrl)*smooth(t/.5)
+            d.ctrl[29:]=receiver_ctrl+(recv-receiver_ctrl)*smooth(t/.5)
             mj.mj_step(m,d)
             if not np.isfinite(d.qpos).all() or not np.isfinite(d.qvel).all() or not np.isfinite(d.actuator_force).all():
                 valid=False;break
@@ -150,7 +159,7 @@ class PassCourt:
             and hold>=g["exclusiveDualHoldS"] and speed<=g["maxBallSpeedMps"] and (end_receiver_forces>.05).all()
             and min(minheight)>=g["minimumRootHeightM"] and max(maxtilt)<=g["maximumTiltRad"] and min(finalpads)>=g["minimumFootPads"]
             and maxexcess<=g["maxActuatorExcessNm"] and max(root_speeds)<.1)
-        return {"seed":int(seed),"stress":stress,"negative":negative,"valid":valid,"success":success,"ballRespawns":0,
+        return {**({"continuedFromActualState":True,"phaseStartS":phase_start,"phaseElapsedS":float(d.time)-phase_start} if continuation else {}),"seed":int(seed),"stress":stress,"negative":negative,"valid":valid,"success":success,"ballRespawns":0,
             "reset":reset,"ballJitterM":ball_jitter.tolist(),"receiverSpacingJitterM":spacing_jitter,"senderTimingJitterS":timing.tolist(),
             "senderDualHoldFraction":sender_hold_steps/max(hold_steps,1),"senderHands":len(ever_sender),"receiverHands":len(ever_receiver),
             "lastSenderContactS":last_sender,"firstReceiverContactS":first_receiver,"freeFlightS":gap,

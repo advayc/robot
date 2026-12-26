@@ -1,0 +1,1248 @@
+{
+  "schemaVersion": 1,
+  "kind": "version-locked-research-ledger",
+  "sourceCommit": "8943bbeeb29bd18e0be733cba9704318a1c75f54",
+  "sourceTree": "c48270c650c996272dd4716b0d15896d7b900959",
+  "releaseEligible": false,
+  "reports": [
+    {
+      "path": "reports/locomotion/quad-t4-ppo-evaluation.json",
+      "sha256": "9d98d9cf17f3a4ed4d800c5319449501270350b4bb4fff59b770174c3fd1d96b",
+      "bytes": 17610,
+      "role": "CUDA training; independent native CPU evaluation"
+    },
+    {
+      "path": "docs/locomotion.md",
+      "sha256": "c9696f9e951d4a3d882e881ac501f30bf25c4ff37b441d84b521d27c5d6c655d",
+      "bytes": 12268,
+      "role": "Recorded NVIDIA Tesla T4 hardware provenance and commands"
+    },
+    {
+      "path": "reports/g1-official-velocity-native.json",
+      "sha256": "0188076133b25c2004baf4c3067b5fdbeaee4ae65100a05791369536145f184b",
+      "bytes": 4275,
+      "role": "Native CPU physical trajectories"
+    },
+    {
+      "path": "reports/g1-official-velocity-wasm.json",
+      "sha256": "a58a851a7c13faf7cd3d1952670a8f8835cb82df88836a1b96ae8e76371bbede",
+      "bytes": 3629,
+      "role": "MuJoCo and ONNX Runtime WASM trajectories"
+    },
+    {
+      "path": "reports/sports/basketball-report.json",
+      "sha256": "7a93ac5d16a0c2b30d5b5c6888631e8b05d5a1e501836ced9862f158bec477c3",
+      "bytes": 63513,
+      "role": "CPU CEM training and held-out native physics"
+    },
+    {
+      "path": "reports/sports/basketball-t4-training-pilot-report.json",
+      "sha256": "944cb903790fc548d55b6c60002760d8adf0a53a021192e388ef602b8ec1581f",
+      "bytes": 26982,
+      "role": "Actual NVIDIA Tesla T4 CEM training, separate CPU and CUDA holdouts"
+    },
+    {
+      "path": "reports/humanoid-sports/g1-t4-cem-report.json",
+      "sha256": "c278fa3146a3c05e7163da956b7c117455636195319c3ab4e7c14075ba8aea8f",
+      "bytes": 87486,
+      "role": "Actual NVIDIA Tesla T4 CEM; native and CUDA hold-out comparisons"
+    },
+    {
+      "path": "reports/g1-basketball-reciprocal-browser.json",
+      "sha256": "8c423a471dbaf86c276bb023d85d6fa0d42fe65a9b40017be1a97037451e8dc3",
+      "bytes": 1913,
+      "role": "Actual production Chromium and MuJoCo WASM"
+    },
+    {
+      "path": "docs/evidence/volleyball-reference/initial-manifest.json",
+      "sha256": "e171df8e7ca5088f0797f49e24f9cc793a3b20ece09783a3c902c0fe4b500848",
+      "bytes": 1190,
+      "role": "Actual Tesla T4 initial synthetic reference PPO"
+    },
+    {
+      "path": "docs/evidence/volleyball-reference/initial-eval.json",
+      "sha256": "3884627e01a1b1367bb90a4cef40f40a23dfc7ff074f8387a130cb5a9e32f746",
+      "bytes": 318,
+      "role": "Independent CUDA first-attempt evaluation"
+    },
+    {
+      "path": "docs/evidence/volleyball-reference/continuation-manifest.json",
+      "sha256": "e0e9cb34675bd81a7be1ab1a800493b25c38343d283f0f1b74d80b520c9b09da",
+      "bytes": 764,
+      "role": "Actual continued original checkpoint"
+    },
+    {
+      "path": "docs/evidence/volleyball-reference/continuation-eval.json",
+      "sha256": "3884627e01a1b1367bb90a4cef40f40a23dfc7ff074f8387a130cb5a9e32f746",
+      "bytes": 318,
+      "role": "Independent CUDA continuation evaluation"
+    },
+    {
+      "path": "reports/volleyball/two-upward-taps/summary.json",
+      "sha256": "f8a17649132eea87e1aed570e24ebbd885a9ee1d8f8c39473940f77c3adaaf97",
+      "bytes": 3357,
+      "role": "Native physical contact experiments (exploratory material)"
+    },
+    {
+      "path": "reports/sports/badminton-learning/learning-summary.json",
+      "sha256": "e83359f26ca0b93642f70ea75a053bcad0dd862a378f5085e645bad5430ba427",
+      "bytes": 10497,
+      "role": "Native CPU varied physical teacher, readiness and WASM grip summary"
+    },
+    {
+      "path": "reports/g1-foam-dodgeball-avoidance-native.json",
+      "sha256": "462b41a78f4d9cf50a53a7a4a47bd25e231788b7eb66718eb51639436b456ac9",
+      "bytes": 22174,
+      "role": "Native CPU passive rolling lane tests"
+    },
+    {
+      "path": "reports/g1-foam-dodgeball-avoidance-wasm.json",
+      "sha256": "40eb0945261c8e84cdb721d634c037a135c18a9042a8386f2deb46daaf89c6dc",
+      "bytes": 16885,
+      "role": "Independent actual MuJoCo WASM and ONNX Runtime WASM"
+    },
+    {
+      "path": "reports/volleyball/learned-base/report.json",
+      "sha256": "4bf7adacd4a6f56de45bb4a9e5573514bd1b1aeffe31b0db9bdf33c2c34cafc1",
+      "bytes": 18812,
+      "role": "Native CPU frozen source actor and measured ball drop"
+    }
+  ],
+  "entries": [
+    {
+      "id": "quad-t4",
+      "title": "Quadruped PPO on Tesla T4",
+      "task": "Locomotion",
+      "stage": "CUDA training",
+      "status": "verified pilot",
+      "backends": [
+        "cuda",
+        "native"
+      ],
+      "availability": "Existing bounded locomotion artifact",
+      "scope": "Four worlds, one PPO update on actual NVIDIA Tesla T4; exact exported ONNX and separate native CPU holdout.",
+      "gate": "Both native PyTorch and ONNX must pass all independent forward/stand trials; exact exported model bytes agree with manifest.",
+      "limitations": "Integration pilot, not a throughput benchmark, whole-body sport or a trained hardware policy. No browser GPU training.",
+      "reproduction": "Training seed 42; selection seed 913; independent holdout seed from the report. Reproduce through the bounded PPO notebook and local export instructions.",
+      "metrics": [
+        {
+          "label": "Recorded transitions",
+          "source": "reports/locomotion/quad-t4-ppo-evaluation.json",
+          "value": {
+            "path": [
+              "training_history",
+              0,
+              "total_steps"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Native ONNX holdout passes",
+          "source": "reports/locomotion/quad-t4-ppo-evaluation.json",
+          "value": {
+            "path": [
+              "holdout_onnx",
+              "total_passed"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "holdout_onnx",
+              "total_trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Native PyTorch holdout passes",
+          "source": "reports/locomotion/quad-t4-ppo-evaluation.json",
+          "value": {
+            "path": [
+              "holdout_pytorch",
+              "total_passed"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "holdout_pytorch",
+              "total_trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Independent holdout seed",
+          "source": "reports/locomotion/quad-t4-ppo-evaluation.json",
+          "value": {
+            "path": [
+              "holdout_onnx",
+              "seed"
+            ],
+            "op": "value"
+          }
+        }
+      ],
+      "sources": [
+        "reports/locomotion/quad-t4-ppo-evaluation.json",
+        "docs/locomotion.md"
+      ],
+      "sourceLinks": [
+        "docs/locomotion.md",
+        "training/locomotion/cli.py",
+        "notebooks/Learned_locomotion.ipynb"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "g1-velocity",
+      "title": "Official G1 velocity actor",
+      "task": "Locomotion",
+      "stage": "Runtime parity",
+      "status": "bounded result",
+      "backends": [
+        "native",
+        "wasm"
+      ],
+      "availability": "Existing bounded locomotion mode",
+      "scope": "Licensed 98→29 source actor on exact source physical model, 5 ms physics / 20 ms control; measured free-base trajectories.",
+      "gate": "Original joint ABI and gains, six recorded commands; native runs did not fall, independent WASM traces replay the same commands.",
+      "limitations": "A pretrained locomotion actor, not ball-aware training, hardware transfer, or arbitrary commands. WASM traces are evidence of browser-runtime parity, not additional training.",
+      "reproduction": "Six fixed commands in exact report; replay source with the pinned physical model and licensed ONNX actor.",
+      "metrics": [
+        {
+          "label": "Native commands without fall",
+          "source": "reports/g1-official-velocity-native.json",
+          "value": {
+            "path": [
+              "results"
+            ],
+            "op": "count",
+            "where": [
+              {
+                "path": [
+                  "fell"
+                ],
+                "equals": false
+              }
+            ]
+          },
+          "total": {
+            "path": [
+              "results"
+            ],
+            "op": "length"
+          }
+        },
+        {
+          "label": "WASM command trajectories recorded",
+          "source": "reports/g1-official-velocity-wasm.json",
+          "value": {
+            "path": [],
+            "op": "length"
+          }
+        }
+      ],
+      "sources": [
+        "reports/g1-official-velocity-native.json",
+        "reports/g1-official-velocity-wasm.json"
+      ],
+      "sourceLinks": [
+        "docs/g1-official-velocity.md",
+        "scripts/validate_g1_official_velocity.py",
+        "tests/g1-official-learned.test.ts"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "basketball-cpu",
+      "title": "Contextual basketball machine",
+      "task": "Basketball",
+      "stage": "Physical holdout",
+      "status": "bounded result",
+      "backends": [
+        "native"
+      ],
+      "availability": "Existing machine baseline",
+      "scope": "Physical actuated shot motor in a simplified court; contextual cross-entropy optimization, not a humanoid.",
+      "gate": "Actual legal crossing score under held-out distances; compare learned, constant and uniform-random on same seed and model.",
+      "limitations": "No fingers, walking, game strategy or humanoid basketball. CPU and CUDA pilots have different budgets; do not rank them by raw success rates.",
+      "reproduction": "Actual training seed 7; independent holdout seed 8917; source CLI train, CPU backend; report retains contexts and population.",
+      "metrics": [
+        {
+          "label": "Learned scores",
+          "source": "reports/sports/basketball-report.json",
+          "value": {
+            "path": [
+              "cpuHoldout",
+              "learned",
+              "scored"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cpuHoldout",
+              "learned",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Constant scores",
+          "source": "reports/sports/basketball-report.json",
+          "value": {
+            "path": [
+              "cpuHoldout",
+              "constant",
+              "scored"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cpuHoldout",
+              "constant",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Uniform random scores",
+          "source": "reports/sports/basketball-report.json",
+          "value": {
+            "path": [
+              "cpuHoldout",
+              "uniform_random",
+              "scored"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cpuHoldout",
+              "uniform_random",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Physical training rollouts",
+          "source": "reports/sports/basketball-report.json",
+          "value": {
+            "path": [
+              "training",
+              "totalRollouts"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Holdout seed",
+          "source": "reports/sports/basketball-report.json",
+          "value": {
+            "path": [
+              "cpuHoldout",
+              "seed"
+            ],
+            "op": "value"
+          }
+        }
+      ],
+      "sources": [
+        "reports/sports/basketball-report.json"
+      ],
+      "sourceLinks": [
+        "training/sports/README.md",
+        "training/sports/cli.py"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "basketball-t4",
+      "title": "Contextual machine CUDA pilot",
+      "task": "Basketball",
+      "stage": "CUDA training",
+      "status": "failed improvement",
+      "backends": [
+        "cuda",
+        "native"
+      ],
+      "availability": "Research evidence only",
+      "scope": "Actual Tesla T4 MuJoCo Warp CEM pilot; small budget of 85 physical rollouts.",
+      "gate": "Compare the exported pilot policy to the matched constant baseline on identical hold-outs, separately for CPU and CUDA.",
+      "limitations": "Candidate loses to constant control on both backends. Do not replace the qualified CPU machine controller; not humanoid gameplay or PPO.",
+      "reproduction": "Training seed 7; holdout seed 8917; two iterations and 8 candidates, exact context list in report.",
+      "metrics": [
+        {
+          "label": "Native candidate scores",
+          "source": "reports/sports/basketball-t4-training-pilot-report.json",
+          "value": {
+            "path": [
+              "cpuHoldout",
+              "learned",
+              "scored"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cpuHoldout",
+              "learned",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Native constant scores",
+          "source": "reports/sports/basketball-t4-training-pilot-report.json",
+          "value": {
+            "path": [
+              "cpuHoldout",
+              "constant",
+              "scored"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cpuHoldout",
+              "constant",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "CUDA candidate scores",
+          "source": "reports/sports/basketball-t4-training-pilot-report.json",
+          "value": {
+            "path": [
+              "cudaHoldout",
+              "learned",
+              "scored"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cudaHoldout",
+              "learned",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "CUDA constant scores",
+          "source": "reports/sports/basketball-t4-training-pilot-report.json",
+          "value": {
+            "path": [
+              "cudaHoldout",
+              "constant",
+              "scored"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cudaHoldout",
+              "constant",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "CUDA training rollouts",
+          "source": "reports/sports/basketball-t4-training-pilot-report.json",
+          "value": {
+            "path": [
+              "training",
+              "totalRollouts"
+            ],
+            "op": "value"
+          }
+        }
+      ],
+      "sources": [
+        "reports/sports/basketball-t4-training-pilot-report.json"
+      ],
+      "sourceLinks": [
+        "training/sports/README.md",
+        "training/sports/cli.py",
+        "training/sports/warp_env.py"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "g1-basketball-t4",
+      "title": "G1 basketball setpoint CUDA pilot",
+      "task": "Basketball",
+      "stage": "CUDA training",
+      "status": "failed improvement",
+      "backends": [
+        "cuda",
+        "native"
+      ],
+      "availability": "Research evidence only",
+      "scope": "Actual G1 two-hand physics; bounded three-parameter CEM on Tesla T4, not a learned full-body game policy.",
+      "gate": "Require actual score and recovery under matched independent seed, retain both native and CUDA counts.",
+      "limitations": "Native candidate ties baseline, CUDA improves one case but the default remains unchanged. Hand force not exported by CUDA backend; no general transfer claim.",
+      "reproduction": "Sampler seed 11, train 101, validation 202, holdout 3419; one iteration, six candidates. Report records exact exported parameters.",
+      "metrics": [
+        {
+          "label": "Native candidate score + recovery",
+          "source": "reports/humanoid-sports/g1-t4-cem-report.json",
+          "value": {
+            "path": [
+              "cpuHoldout",
+              "candidate",
+              "scoreAndRecover"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cpuHoldout",
+              "candidate",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Native baseline score + recovery",
+          "source": "reports/humanoid-sports/g1-t4-cem-report.json",
+          "value": {
+            "path": [
+              "cpuHoldout",
+              "baseline",
+              "scoreAndRecover"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cpuHoldout",
+              "baseline",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "CUDA candidate score + recovery",
+          "source": "reports/humanoid-sports/g1-t4-cem-report.json",
+          "value": {
+            "path": [
+              "cudaHoldout",
+              "candidate",
+              "scoreAndRecover"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cudaHoldout",
+              "candidate",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "CUDA baseline score + recovery",
+          "source": "reports/humanoid-sports/g1-t4-cem-report.json",
+          "value": {
+            "path": [
+              "cudaHoldout",
+              "baseline",
+              "scoreAndRecover"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cudaHoldout",
+              "baseline",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Training rollouts",
+          "source": "reports/humanoid-sports/g1-t4-cem-report.json",
+          "value": {
+            "path": [
+              "training",
+              "totalRollouts"
+            ],
+            "op": "value"
+          }
+        }
+      ],
+      "sources": [
+        "reports/humanoid-sports/g1-t4-cem-report.json"
+      ],
+      "sourceLinks": [
+        "docs/g1-basketball.md",
+        "training/humanoid_sports/g1_learn.py",
+        "training/humanoid_sports/g1_basketball_warp.py"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "g1-reciprocal",
+      "title": "Two G1 reciprocal basketball practice",
+      "task": "Basketball",
+      "stage": "Runtime parity",
+      "status": "bounded result",
+      "backends": [
+        "wasm",
+        "browser"
+      ],
+      "availability": "Existing bounded browser practice",
+      "scope": "Two full physical G1 bodies; true reciprocal transfer, grip and recovery.",
+      "gate": "Real nominal exchange and repeat succeed; negative no-return and wider stress remain failures in exact production browser.",
+      "limitations": "These four browser checks include deliberate failures; not a randomized match score or an autonomous sports policy. Wider stress is not qualified.",
+      "reproduction": "Recorded scenario labels nominal / stress-8000; actual solver seconds in browser report, no claim of training.",
+      "metrics": [
+        {
+          "label": "Successful browser outcomes (includes deliberate negatives)",
+          "source": "reports/g1-basketball-reciprocal-browser.json",
+          "value": {
+            "path": [
+              "cases"
+            ],
+            "op": "count",
+            "where": [
+              {
+                "path": [
+                  "success"
+                ],
+                "equals": true
+              }
+            ]
+          },
+          "total": {
+            "path": [
+              "cases"
+            ],
+            "op": "length"
+          }
+        },
+        {
+          "label": "Actual bound physical bodies",
+          "source": "reports/g1-basketball-reciprocal-browser.json",
+          "value": {
+            "path": [
+              "physicalBodiesMapped"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Reset scenario choices",
+          "source": "reports/g1-basketball-reciprocal-browser.json",
+          "value": {
+            "path": [
+              "scenarioOptions"
+            ],
+            "op": "value"
+          }
+        }
+      ],
+      "sources": [
+        "reports/g1-basketball-reciprocal-browser.json"
+      ],
+      "sourceLinks": [
+        "docs/g1-basketball-reciprocal.md",
+        "training/humanoid_sports/g1_basketball_reciprocal.py",
+        "tests/g1-basketball-reciprocal-browser.mjs"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "volley-physics",
+      "title": "G1 source physics and ball-contact calibration",
+      "task": "Volleyball",
+      "stage": "Physics baseline",
+      "status": "mixed research",
+      "backends": [
+        "native"
+      ],
+      "availability": "Research evidence only",
+      "scope": "Exact licensed 98→29 locomotion actor with physical regulation-size volleyball. Independent native drop and contact probe on the 5ms source dynamics.",
+      "gate": "Measured rebound height target matched; independent peak sampled normal force target did not match. Physical actor remains unchanged.",
+      "limitations": "Ball rebound alone does not certify equipment or hand material. This is not a ball-aware actor, contact-trained model or regulation match.",
+      "reproduction": "Exact source model, actor and derived physics SHA in report; source native drop and separate physical hand contact probes.",
+      "metrics": [
+        {
+          "label": "Measured rebound height",
+          "source": "reports/volleyball/learned-base/report.json",
+          "value": {
+            "path": [
+              "drop",
+              "reboundM"
+            ],
+            "op": "value"
+          },
+          "unit": "m",
+          "precision": 3
+        },
+        {
+          "label": "Peak sampled normal force",
+          "source": "reports/volleyball/learned-base/report.json",
+          "value": {
+            "path": [
+              "drop",
+              "peakSampledNormalForceN"
+            ],
+            "op": "value"
+          },
+          "unit": "N",
+          "precision": 2
+        },
+        {
+          "label": "Ball mass",
+          "source": "reports/volleyball/learned-base/report.json",
+          "value": {
+            "path": [
+              "ballMassKg"
+            ],
+            "op": "value"
+          },
+          "unit": "kg",
+          "precision": 3
+        },
+        {
+          "label": "Ball radius",
+          "source": "reports/volleyball/learned-base/report.json",
+          "value": {
+            "path": [
+              "ballRadiusM"
+            ],
+            "op": "value"
+          },
+          "unit": "m",
+          "precision": 3
+        }
+      ],
+      "sources": [
+        "reports/volleyball/learned-base/report.json"
+      ],
+      "sourceLinks": [
+        "docs/volleyball-learned-base.md",
+        "training/volleyball_residual/baseline.py",
+        "training/volleyball_residual/model.py"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "volley-ppo",
+      "title": "Whole-body volleyball synthetic PPO",
+      "task": "Volleyball",
+      "stage": "CUDA training",
+      "status": "failed gate",
+      "backends": [
+        "cuda"
+      ],
+      "availability": "Research evidence only",
+      "scope": "Actual licensed MIT upstream synthetic-only reference, trained on Tesla T4; no external motion-capture or author checkpoints copied.",
+      "gate": "Independent seed 2719, first attempt per world; include all falls, net contacts and unsuccessful hits.",
+      "limitations": "Initial and continuation are both 0 clean / 32, all fall. Job success is not policy success. No weights shipped or live promotion; neither reference smoke nor continuation solves gameplay.",
+      "reproduction": "Exact pinned upstream and mjlab revision, 32×24×3 initial updates then 64×24×40 additional; checkpoint fingerprint and seed retained.",
+      "metrics": [
+        {
+          "label": "Initial actual PPO transitions",
+          "source": "docs/evidence/volleyball-reference/initial-manifest.json",
+          "value": {
+            "path": [
+              "nominalTransitions"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Initial clean first attempts",
+          "source": "docs/evidence/volleyball-reference/initial-eval.json",
+          "value": {
+            "path": [
+              "clean"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "attempts"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Initial falls",
+          "source": "docs/evidence/volleyball-reference/initial-eval.json",
+          "value": {
+            "path": [
+              "counts",
+              "fall"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "attempts"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Additional actual PPO transitions",
+          "source": "docs/evidence/volleyball-reference/continuation-manifest.json",
+          "value": {
+            "path": [
+              "nominalAdditionalTransitions"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Continued clean first attempts",
+          "source": "docs/evidence/volleyball-reference/continuation-eval.json",
+          "value": {
+            "path": [
+              "clean"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "attempts"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Continued falls",
+          "source": "docs/evidence/volleyball-reference/continuation-eval.json",
+          "value": {
+            "path": [
+              "counts",
+              "fall"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "attempts"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Independent CUDA evaluation seed",
+          "source": "docs/evidence/volleyball-reference/continuation-eval.json",
+          "value": {
+            "path": [
+              "seed"
+            ],
+            "op": "value"
+          }
+        }
+      ],
+      "sources": [
+        "docs/evidence/volleyball-reference/initial-manifest.json",
+        "docs/evidence/volleyball-reference/initial-eval.json",
+        "docs/evidence/volleyball-reference/continuation-manifest.json",
+        "docs/evidence/volleyball-reference/continuation-eval.json"
+      ],
+      "sourceLinks": [
+        "docs/volleyball-reference.md",
+        "training/volleyball_reference/colab_reference.py",
+        "training/volleyball_reference/resume_reference.py"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "volley-taps",
+      "title": "Articulated G1 upward contacts",
+      "task": "Volleyball",
+      "stage": "Physical holdout",
+      "status": "failed gate",
+      "backends": [
+        "native"
+      ],
+      "availability": "Research evidence only",
+      "scope": "Low-height source-derived articulated palm, original 29-action actor plus 14 finger motors, exploratory non-certified contact material.",
+      "gate": "Strong single actual upward release; stricter two physical self-taps require free flight, no non-hand contact before floor, and recovery. Separate seed and gate for each.",
+      "limitations": "Single tap 15/16 is not the strict two-tap gate. Experimental hand material, not full-height regulation or teammate gameplay. Strict two-tap is 5/16.",
+      "reproduction": "Single-tap holdout seed 39017, strict two-tap seed 83517; separate matched fixed-arm baseline. Reproduce using linked source and exact physical model.",
+      "metrics": [
+        {
+          "label": "Strong single active tap",
+          "source": "reports/volleyball/two-upward-taps/summary.json",
+          "value": {
+            "path": [
+              "strongUpwardTap",
+              "active"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "strongUpwardTap",
+              "count"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Strong single fixed control",
+          "source": "reports/volleyball/two-upward-taps/summary.json",
+          "value": {
+            "path": [
+              "strongUpwardTap",
+              "fixed"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "strongUpwardTap",
+              "count"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Strict two-tap active",
+          "source": "reports/volleyball/two-upward-taps/summary.json",
+          "value": {
+            "path": [
+              "twoTaps",
+              "strictActive"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "twoTaps",
+              "count"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Strict two-tap fixed",
+          "source": "reports/volleyball/two-upward-taps/summary.json",
+          "value": {
+            "path": [
+              "twoTaps",
+              "strictFixed"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "twoTaps",
+              "count"
+            ],
+            "op": "value"
+          }
+        }
+      ],
+      "sources": [
+        "reports/volleyball/two-upward-taps/summary.json"
+      ],
+      "sourceLinks": [
+        "docs/volleyball-two-taps.md",
+        "training/volleyball_residual/articulated_hands.py",
+        "scripts/volleyball_research/dex_two_holdout.py"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "badminton-ready",
+      "title": "Badminton readiness and free grip",
+      "task": "Badminton",
+      "stage": "Physical holdout",
+      "status": "mixed research",
+      "backends": [
+        "native",
+        "wasm"
+      ],
+      "availability": "Research evidence only",
+      "scope": "Distinct 2ms return teacher, 5ms original actor low post-settle readiness, and actual separate 43-actuator free-racket model.",
+      "gate": "Readiness requires every declared physical heldout case; grip requires genuine retention, no hidden equality constraint, recovery, and native/WASM agreement.",
+      "limitations": "10%/20% readiness qualified only at that scope; 30% fails. PPO and larger grip disturbance fail. These counts are different skills, not combined scores, no CUDA training or full match.",
+      "reproduction": "Exact reports and source linked; readiness and grip use separate models/controllers and perturbation banks.",
+      "metrics": [
+        {
+          "label": "20% readiness qualified",
+          "source": "reports/sports/badminton-learning/learning-summary.json",
+          "value": {
+            "path": [
+              "readinessFunctional",
+              "20pct",
+              "qualified"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "readinessFunctional",
+              "20pct",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "30% readiness qualified",
+          "source": "reports/sports/badminton-learning/learning-summary.json",
+          "value": {
+            "path": [
+              "readinessFunctional",
+              "30pct",
+              "qualified"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "readinessFunctional",
+              "30pct",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Unconstrained PPO qualified",
+          "source": "reports/sports/badminton-learning/learning-summary.json",
+          "value": {
+            "path": [
+              "rejectedPPO",
+              "unconstrained",
+              "qualifiedTrials"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "rejectedPPO",
+              "unconstrained",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "Native narrow moving-grip qualified",
+          "source": "reports/sports/badminton-learning/learning-summary.json",
+          "value": {
+            "path": [
+              "freeGrip",
+              "movingNative",
+              "narrow",
+              "activeQualifiedMovingGrip"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "freeGrip",
+              "movingNative",
+              "narrow",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "WASM narrow moving-grip qualified",
+          "source": "reports/sports/badminton-learning/learning-summary.json",
+          "value": {
+            "path": [
+              "freeGrip",
+              "movingWASM",
+              "narrow",
+              "activeQualifiedMovingGrip"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "freeGrip",
+              "movingWASM",
+              "narrow",
+              "trials"
+            ],
+            "op": "value"
+          }
+        },
+        {
+          "label": "WASM broad moving-grip qualified",
+          "source": "reports/sports/badminton-learning/learning-summary.json",
+          "value": {
+            "path": [
+              "freeGrip",
+              "movingWASM",
+              "broad",
+              "activeQualifiedMovingGrip"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "freeGrip",
+              "movingWASM",
+              "broad",
+              "trials"
+            ],
+            "op": "value"
+          }
+        }
+      ],
+      "sources": [
+        "reports/sports/badminton-learning/learning-summary.json"
+      ],
+      "sourceLinks": [
+        "docs/g1-badminton-learning.md",
+        "training/humanoid_badminton/qualify_moving_grip.py",
+        "training/humanoid_badminton/train_official_ppo.py"
+      ],
+      "releaseEligible": false
+    },
+    {
+      "id": "dodgeball-avoid",
+      "title": "G1 voluntary foam-ball lane clearance",
+      "task": "Dodgeball",
+      "stage": "Runtime parity",
+      "status": "bounded result",
+      "backends": [
+        "native",
+        "wasm"
+      ],
+      "availability": "Existing bounded defensive practice",
+      "scope": "Voluntary low-speed physical side-step away from a passive rolling foam ball, original licensed actor, no offensive controller.",
+      "gate": "Actual no ball-body contact, passive lane crossed, supported swings, grounded recovery; compare identical neutral trials.",
+      "limitations": "Not autonomous perception, targeting, catching or a solved dodgeball game. Three neutral trials naturally pass; only five had actual neutral contact.",
+      "reproduction": "Eight matched lane cases and four physical perturbations; frozen actual reset scenarios and source actor.",
+      "metrics": [
+        {
+          "label": "Native voluntary defensive passes",
+          "source": "reports/g1-foam-dodgeball-avoidance-native.json",
+          "value": {
+            "path": [
+              "passCount"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cases"
+            ],
+            "op": "length"
+          }
+        },
+        {
+          "label": "Matched neutral cases that had contact",
+          "source": "reports/g1-foam-dodgeball-avoidance-native.json",
+          "value": {
+            "path": [
+              "matchedNeutralContactCount"
+            ],
+            "op": "value"
+          },
+          "total": {
+            "path": [
+              "cases"
+            ],
+            "op": "length"
+          }
+        },
+        {
+          "label": "WASM voluntary defensive passes",
+          "source": "reports/g1-foam-dodgeball-avoidance-wasm.json",
+          "value": {
+            "path": [
+              "matchedTrials"
+            ],
+            "op": "count",
+            "where": [
+              {
+                "path": [
+                  "voluntary"
+                ],
+                "equals": true
+              },
+              {
+                "path": [
+                  "qualified"
+                ],
+                "equals": true
+              }
+            ]
+          },
+          "total": {
+            "path": [
+              "matchedTrials"
+            ],
+            "op": "count",
+            "where": [
+              {
+                "path": [
+                  "voluntary"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "label": "WASM perturbation passes",
+          "source": "reports/g1-foam-dodgeball-avoidance-wasm.json",
+          "value": {
+            "path": [
+              "perturbations"
+            ],
+            "op": "count",
+            "where": [
+              {
+                "path": [
+                  "qualified"
+                ],
+                "equals": true
+              }
+            ]
+          },
+          "total": {
+            "path": [
+              "perturbations"
+            ],
+            "op": "length"
+          }
+        }
+      ],
+      "sources": [
+        "reports/g1-foam-dodgeball-avoidance-native.json",
+        "reports/g1-foam-dodgeball-avoidance-wasm.json"
+      ],
+      "sourceLinks": [
+        "docs/g1-foam-dodgeball-defense.md",
+        "scripts/dodgeball/validate_rolling_avoidance.py",
+        "tests/g1-foam-dodgeball-defense.test.ts"
+      ],
+      "releaseEligible": false
+    }
+  ]
+}
