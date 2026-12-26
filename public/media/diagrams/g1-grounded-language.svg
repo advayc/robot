@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620" role="img" aria-labelledby="title desc">
+<title id="title">Grounded language to actual learned G1 locomotion</title>
+<desc id="desc">Strict parser and bounded planning use actual rendered RGB marker exposure and measured free-base displacement. The unchanged official 98→29 policy drives original physics. No G1 multimodal training claim.</desc>
+<rect width="1080" height="620" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">G1 / GROUNDED LANGUAGE CONTROL</tspan>
+</text>
+<rect x="38" y="78" width="285" height="112" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="114.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Language input</tspan>
+</text>
+<text x="53" y="145.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">Whole-clause grammar</tspan>
+<tspan x="53" dy="23.94">≤3 actions · ≤15 s plan</tspan>
+</text>
+<rect x="399" y="78" width="284" height="112" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="414" y="114.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="414" dy="0">Bounded plan</tspan>
+</text>
+<text x="414" y="145.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="414" dy="0">Timed motions · distances</tspan>
+<tspan x="414" dy="23.94">Marker condition / approach</tspan>
+</text>
+<rect x="758" y="78" width="284" height="112" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="773" y="114.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="773" dy="0">Rendered RGB sensor</tspan>
+</text>
+<text x="773" y="145.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="773" dy="0">128×128 planar paint camera</tspan>
+<tspan x="773" dy="23.94">Pixel components · ambiguity</tspan>
+</text>
+<polyline points="323,134 399,134" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M390.22 138.79 L399 134 L390.22 129.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="758,134 683,134" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M691.78 129.21 L683 134 L691.78 138.79" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="399" y="236" width="284" height="115" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="414" y="272.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="414" dy="0">Feedback controller</tspan>
+</text>
+<text x="414" y="303.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="414" dy="0">Measured displacement</tspan>
+<tspan x="414" dy="23.94">Reobserve range / standoff</tspan>
+</text>
+<polyline points="541,190 541,236" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M536.21 227.22 L541 236 L545.79 227.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="236" width="285" height="115" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="53" y="272.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Reject or stop</tspan>
+</text>
+<text x="53" y="303.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">Unknown or ambiguous input</tspan>
+<tspan x="53" dy="23.94">Lost marker → stand</tspan>
+</text>
+<polyline points="399,293 323,293" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M331.78 288.21 L323 293 L331.78 297.79" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="758" y="236" width="284" height="115" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="773" y="272.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="773" dy="0">Real simulated pose</tspan>
+</text>
+<text x="773" y="303.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="773" dy="0">Pelvis position / heading</tspan>
+<tspan x="773" dy="23.94">Only committed policy ticks</tspan>
+</text>
+<polyline points="758,293 683,293" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M691.78 288.21 L683 293 L691.78 297.79" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="242" y="402" width="596" height="116" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="257" y="438.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="257" dy="0">Unchanged official learned locomotion</tspan>
+</text>
+<text x="257" y="469.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="257" dy="0">Unitree 98→29 ONNX actor, prior actions + gait phase preserved</tspan>
+<tspan x="257" dy="23.94">Training-compatible 200 Hz MuJoCo, original force-limited servos</tspan>
+</text>
+<polyline points="541,351 541,402" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M536.21 393.22 L541 402 L545.79 393.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="838,458 900,458 900,351" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M904.79 359.78 L900 351 L895.21 359.78" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="40" y="565.3" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start">
+<tspan x="40" dy="0">The RGB sensor sees rendered paint and a neutral visual cover only, not physical obstacles.</tspan>
+</text>
+<text x="40" y="593.3" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start">
+<tspan x="40" dy="0">Symbolic language/vision bridge + attributed pretrained locomotion. Not a newly trained G1 VLA model.</tspan>
+</text>
+</svg>

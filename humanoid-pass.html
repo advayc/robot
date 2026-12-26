@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot · Paired humanoid volleyball pass</title>
+    <meta
+      name="description"
+      content="Two original articulated Unitree G1s perform a close-range physical volleyball practice pass with solver-measured hand contacts and recovery."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="./about" aria-label="Robot home">robot</a>
+      <nav aria-label="Pages">
+        <a href="./">Simulator</a><a href="./arena">Arena</a
+        ><a href="./humanoid-defense" class="hide-small">Defense</a
+        ><a href="./humanoid-pass" aria-current="page">Pass</a>
+      </nav>
+      <button class="theme" aria-label="Switch color theme" type="button"></button>
+    </header>
+    <main id="main" class="wrap humanoid-main">
+      <div class="humanoid-intro">
+        <p class="eyebrow">Robot Arena · Paired humanoid volleyball</p>
+        <h1>Pass and return across the net.</h1>
+        <p class="lead">
+          Blue drives the passive ball with a real two-hand swing. In exchange mode Coral actively returns
+          it across the rail. Compare with a fixed guard and watch both articulated G1s recover.
+        </p>
+      </div>
+      <div class="humanoid-layout">
+        <section class="humanoid-scene" aria-label="Paired humanoid practice court">
+          <div class="humanoid-scene-head">
+            <div>
+              <p class="eyebrow">Shared court</p>
+              <h2>Close-range practice pass</h2>
+              <p>Two free-base G1s · 58 force-limited servos · 60 physical links</p>
+            </div>
+            <span class="humanoid-chip">MuJoCo 4.2 · Live contact</span>
+          </div>
+          <div class="humanoid-viewport">
+            <canvas
+              id="pass-canvas"
+              tabindex="0"
+              aria-label="Blue and coral G1s on opposite sides of a scaled practice net. Drag to orbit or scroll to zoom."
+            ></canvas>
+            <p id="pass-status" role="status" data-state="loading">Loading official robots…</p>
+            <div class="humanoid-cameras">
+              <button data-camera="court" aria-pressed="true">Court</button
+              ><button data-camera="side" aria-pressed="false">Side</button
+              ><button data-camera="detail" aria-pressed="false">Detail</button>
+            </div>
+          </div>
+          <dl class="humanoid-telemetry">
+            <div>
+              <dt><span class="team-dot blue"></span> Blue · feet</dt>
+              <dd id="pass-blue">—</dd>
+            </div>
+            <div>
+              <dt><span class="team-dot coral"></span> Coral · feet</dt>
+              <dd id="pass-coral">—</dd>
+            </div>
+            <div>
+              <dt>Ball evidence</dt>
+              <dd id="pass-contact">Ready</dd>
+            </div>
+            <div>
+              <dt>Solver time</dt>
+              <dd id="pass-time">0.00 s</dd>
+            </div>
+          </dl>
+        </section>
+        <aside class="humanoid-controls">
+          <p class="eyebrow">Controlled experiment</p>
+          <h2>Try the transfer</h2>
+          <ol class="humanoid-stages">
+            <li>
+              <button id="pass-exchange" class="button primary" disabled>Run two-touch exchange</button>
+              <p>
+                Both players actuate their arms; measure second clear crossing and two distinct ballistic
+                gaps.
+              </p>
+            </li>
+            <li>
+              <button id="pass-active" class="button" disabled>Run active pass</button>
+              <p>Start with the physical cradle; bounded arm swing, net crossing and receiver contact.</p>
+            </li>
+            <li>
+              <button id="pass-negative" class="button" disabled>Run no-swing baseline</button>
+              <p>
+                Same reset and recovery, without any Blue swing. Active pass keeps Coral fixed; exchange
+                adds its arm swing.
+              </p>
+            </li>
+          </ol>
+          <div class="humanoid-buttons">
+            <button id="pass-pause" class="button" disabled>Pause</button
+            ><button id="pass-reset" class="button" disabled>Reset</button>
+          </div>
+          <p id="pass-result" class="humanoid-small">
+            Six-second, Earth-gravity solver trial. Both players have independent articulated bodies. This
+            is a scripted, close-range transfer, not match play or a learned policy.
+          </p>
+          <button id="pass-download" class="button" disabled>Download measured run</button>
+        </aside>
+      </div>
+      <section class="humanoid-section">
+        <p class="eyebrow">Native reference · CPU</p>
+        <h2>One transfer, measured end to end.</h2>
+        <p>
+          The clean-crossing gate checks the entire ball above the physical top rail, inside the court
+          width and before any rail, net-surface or floor contact. The sender then separates before the
+          receiver hands touch, and the first floor contact is on the receiving side. This is not a legal
+          serve or rally: the cradle starts in both hands and the ball later contacts the rail.
+        </p>
+        <div class="humanoid-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Experiment</th>
+                <th>Crossing</th>
+                <th>Receiving hands</th>
+                <th>Both upright</th>
+                <th>Pass gate</th>
+              </tr>
+            </thead>
+            <tbody id="pass-evidence">
+              <tr>
+                <td colspan="5">Loading reference…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="pass-physics"></p>
+        <h3>Active return reference</h3>
+        <p id="pass-exchange-evidence">Loading native two-touch evidence…</p>
+        <figure class="humanoid-diagram">
+          <img
+            src="./media/diagrams/humanoid-exchange.svg"
+            alt="Blue serves the practice ball, Coral actively returns it, two contact-free physical flights and recovery measured in one solver."
+          />
+          <figcaption>
+            <a href="./media/diagrams/humanoid-exchange.excalidraw" download
+              >Editable active exchange diagram</a
+            >
+          </figcaption>
+        </figure>
+        <a href="./humanoid-pass/exchange.json" class="button" download
+          >Two-touch exchange report and every held-out case</a
+        >
+        <p id="pass-stress" role="status"></p>
+        <a href="./humanoid-pass/report.json" class="button" download
+          >Native report and all held-out cases</a
+        >
+        <a href="./humanoid-pass/contract.json" class="button" download>Reset and controller</a>
+        <a href="./humanoid-pass/court.xml" class="button" download>Physical model</a>
+      </section>
+      <section class="humanoid-section">
+        <p class="eyebrow">Architecture</p>
+        <h2>Joint motion makes the ball move.</h2>
+        <figure class="humanoid-diagram">
+          <img
+            src="./media/diagrams/humanoid-pass.svg"
+            alt="Blue original G1 servo swing transfers a passive ball above a physical net to Coral guard; crossing, release, hand contacts, floor and recovery are measured in shared MuJoCo."
+          />
+          <figcaption>
+            <a href="./media/diagrams/humanoid-pass.excalidraw" download>Editable Excalidraw source</a>
+          </figcaption>
+        </figure>
+        <p>
+          Both models retain official Menagerie G1 joint dynamics and original force limits. The 21 cm,
+          270 g volleyball starts at a physical cradle, with no subsequent state writes. Its official-size
+          sphere uses Earth gravity, a measured floor rebound and no modeled aerodynamic drag. Hand and
+          net contacts are not calibrated to a real inflated shell. The net grid has a ball-only rigid
+          sheet proxy; it is not a flexible cloth net. The 4.1 × 2.2 m court and 1.004 m rail are scaled
+          for G1 reach, not regulation match dimensions. No hardware control, jumping, locomotion, points
+          or continuous rally is claimed.
+        </p>
+        <p><a class="button" href="./humanoid-defense">Try the paired defensive drill</a></p>
+      </section>
+    </main>
+  </body>
+</html>

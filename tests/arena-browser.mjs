@@ -31,7 +31,7 @@ try {
     if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
   })
   page.setDefaultTimeout(90000)
-  await page.goto(url + 'arena')
+  await page.goto(url + 'arena/basketball')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   assert.equal(await page.locator('#arena-canvas').getAttribute('data-physics'), 'mujoco')
   assert.ok(Number(await page.locator('#arena-canvas').getAttribute('data-geoms')) >= 29)

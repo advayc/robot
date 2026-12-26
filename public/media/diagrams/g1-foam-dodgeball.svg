@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="title desc">
+<title id="title">Physical foam-ball defensive footwork</title>
+<desc id="desc">A fixed recreational rolling lane and voluntary learned lateral motion, compared against neutral standing with the same free foam ball.</desc>
+<rect width="1080" height="600" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">ARENA / FOAM BALL FOOTWORK</tspan>
+</text>
+<rect x="36" y="82" width="300" height="111" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="51" y="118.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">Passive lane setup</tspan>
+</text>
+<text x="51" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">7-inch · 140g free foam proxy</tspan>
+<tspan x="51" dy="23.94">Gravity −9.81 m/s² · fixed roll</tspan>
+</text>
+<rect x="392" y="82" width="298" height="111" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="407" y="118.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="407" dy="0">Matched comparison</tspan>
+</text>
+<text x="407" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="407" dy="0">Neutral / voluntary left cue</tspan>
+<tspan x="407" dy="23.94">No ball tracking or aim</tspan>
+</text>
+<rect x="746" y="82" width="298" height="111" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="761" y="118.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="761" dy="0">Exact Unitree actor</tspan>
+</text>
+<text x="761" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="761" dy="0">Official 98→29 ONNX</tspan>
+<tspan x="761" dy="23.94">50 Hz · original force limits</tspan>
+</text>
+<polyline points="336,137 392,137" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M383.22 141.79 L392 137 L383.22 132.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="690,137 746,137" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M737.22 141.79 L746 137 L737.22 132.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="352" y="248" width="376" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="367" y="284.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="367" dy="0">Free-body MuJoCo solver</tspan>
+</text>
+<text x="367" y="315.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="367" dy="0">200 Hz · real ball/floor/body contacts</tspan>
+<tspan x="367" dy="23.94">Full articulated G1 and free sphere</tspan>
+</text>
+<polyline points="895,193 895,222 650,222 650,248" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M645.21 239.22 L650 248 L654.79 239.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="352,306 185,306 185,193" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M189.79 201.78 L185 193 L180.21 201.78" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="248" width="268" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="51" y="284.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">No constraints</tspan>
+</text>
+<text x="51" y="315.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">No ball attachment</tspan>
+<tspan x="51" dy="23.94">No post-reset pose writes</tspan>
+</text>
+<rect x="776" y="248" width="268" height="116" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="791" y="284.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="791" dy="0">Measured recovery</tspan>
+</text>
+<text x="791" y="315.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="791" dy="0">Supported swing 6/5</tspan>
+<tspan x="791" dy="23.94">≈0.757m lateral travel</tspan>
+</text>
+<polyline points="728,306 776,306" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M767.22 310.79 L776 306 L767.22 301.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,364 540,403 273,403 273,433" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268.21 424.22 L273 433 L277.79 424.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,403 808,403 808,433" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M803.21 424.22 L808 433 L812.79 424.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="433" width="475" height="110" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="51" y="469.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">All paired outcomes</tspan>
+</text>
+<text x="51" y="500.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">8/8 voluntary clear · neutral 5 contacts</tspan>
+<tspan x="51" dy="23.94">3 naturally passed · 4/4 perturbations</tspan>
+</text>
+<rect x="570" y="433" width="474" height="110" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="585" y="469.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="585" dy="0">Evidence, not game play</tspan>
+</text>
+<text x="585" y="500.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="585" dy="0">Native and actual ORT/MuJoCo WASM</tspan>
+<tspan x="585" dy="23.94">No catch / match qualification</tspan>
+</text>
+<text x="40" y="581.3" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start">
+<tspan x="40" dy="0">Voluntary recreational footwork only. Original pretrained velocity policy; no ball-aware training.</tspan>
+</text>
+</svg>

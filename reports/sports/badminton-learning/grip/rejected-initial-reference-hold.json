@@ -1,0 +1,2544 @@
+{
+  "sourceArticulatedModelSha256": "e01040c833e46a1387366d0b577d6012a15ab59e6a92524d8e4f50109830d308",
+  "sourceReportSha256": "b02f2947d958431f69f674657601770f5137f3109614f6cb67e2b99e6a413257",
+  "freeRacketModelSha256": "2170f9f7fd8c68e11034979539938ce8e4ed2144c02fc476f64e1ec6ba15afdf",
+  "seed": 691287,
+  "summary": {
+    "calibrated": {
+      "contexts": 1,
+      "activeQualified": 0,
+      "activePhysicalHold": 0,
+      "fixedPhysicalHold": 0
+    },
+    "narrow": {
+      "contexts": 12,
+      "activeQualified": 0,
+      "activePhysicalHold": 0,
+      "fixedPhysicalHold": 0
+    },
+    "broad": {
+      "contexts": 8,
+      "activeQualified": 0,
+      "activePhysicalHold": 0,
+      "fixedPhysicalHold": 0
+    }
+  },
+  "trials": [
+    {
+      "split": "calibrated",
+      "active": {
+        "initial": {
+          "center": [
+            0.115,
+            0.028,
+            -0.006
+          ],
+          "sign": 1,
+          "angleDegrees": 0.0,
+          "distances": {
+            "right_articulated_palm": -0.0010006854408260955,
+            "right_hand_thumb_0_link_collision": 0.023278865940384863,
+            "right_hand_thumb_1_link_collision": 0.026836363710126494,
+            "right_hand_thumb_2_link_collision": 0.03893352242736163,
+            "right_hand_middle_0_link_collision": 0.007799436812344369,
+            "right_hand_middle_1_link_collision": 0.03103467632632148,
+            "right_hand_index_0_link_collision": 0.007799437047697706,
+            "right_hand_index_1_link_collision": 0.031034676801711264
+          },
+          "deepOverlap": [],
+          "score": 0.0367347613816323
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1906,
+          "right_hand_middle_1_link_collision": 15,
+          "right_hand_index_1_link_collision": 47,
+          "right_hand_thumb_2_link_collision": 1910,
+          "right_hand_thumb_1_link_collision": 1830,
+          "right_hand_index_0_link_collision": 927,
+          "right_hand_middle_0_link_collision": 21
+        },
+        "maxContactForceN": 135.272354569632,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 4.115,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.052187084983979594,
+        "maxRelativeAngleRad": 0.2785695675421487,
+        "steadyRelativeDriftM": 0.00406808873024426,
+        "steadyRelativeAngleRad": 0.047709884009889215,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.06975695976608112,
+        "rootDisplacementM": [
+          0.03865536959546807,
+          0.0018869996179635036,
+          -0.0015020270621248777
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0854099279810694,
+        "minRootHeightM": 0.7784414554168253,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.115,
+            0.028,
+            -0.006
+          ],
+          "sign": 1,
+          "angleDegrees": 0.0,
+          "distances": {
+            "right_articulated_palm": -0.0010006854408260955,
+            "right_hand_thumb_0_link_collision": 0.023278865940384863,
+            "right_hand_thumb_1_link_collision": 0.026836363710126494,
+            "right_hand_thumb_2_link_collision": 0.03893352242736163,
+            "right_hand_middle_0_link_collision": 0.007799436812344369,
+            "right_hand_middle_1_link_collision": 0.03103467632632148,
+            "right_hand_index_0_link_collision": 0.007799437047697706,
+            "right_hand_index_1_link_collision": 0.031034676801711264
+          },
+          "deepOverlap": [],
+          "score": 0.0367347613816323
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 6
+        },
+        "maxContactForceN": 0.6593426300141632,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20040722232506802,
+        "maxRelativeAngleRad": 0.04062781379752381,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05665046051901577,
+        "rootDisplacementM": [
+          0.0002967044765135006,
+          -3.949002000848065e-05,
+          -5.8925553930722074e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014871772635077496,
+        "minRootHeightM": 0.7799375899235571,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11480391537784984,
+            0.02765114053631259,
+            -0.004000270701449408
+          ],
+          "sign": 1,
+          "angleDegrees": 0.2738072263035376,
+          "distances": {
+            "right_articulated_palm": -0.0013998915017399988,
+            "right_hand_thumb_0_link_collision": 0.023010973237568733,
+            "right_hand_thumb_1_link_collision": 0.026658826532897625,
+            "right_hand_thumb_2_link_collision": 0.038931981861582976,
+            "right_hand_middle_0_link_collision": 0.007672408254695749,
+            "right_hand_middle_1_link_collision": 0.031124074975203524,
+            "right_hand_index_0_link_collision": 0.007526374530299352,
+            "right_hand_index_1_link_collision": 0.030874349775197388
+          },
+          "deepOverlap": [],
+          "score": 0.03653943391712183
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1906,
+          "right_hand_middle_1_link_collision": 16,
+          "right_hand_index_1_link_collision": 44,
+          "right_hand_thumb_2_link_collision": 1911,
+          "right_hand_thumb_1_link_collision": 1869,
+          "right_hand_index_0_link_collision": 928,
+          "right_hand_middle_0_link_collision": 2
+        },
+        "maxContactForceN": 138.17326627979202,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 4.065,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.052885712745501925,
+        "maxRelativeAngleRad": 0.31091514900966144,
+        "steadyRelativeDriftM": 0.004053334518310666,
+        "steadyRelativeAngleRad": 0.04940368801738623,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.07261941256357803,
+        "rootDisplacementM": [
+          0.04166964792183772,
+          0.0018363510439354039,
+          -0.0016908415508177788
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0677189203753972,
+        "minRootHeightM": 0.7782526409281324,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11480391537784984,
+            0.02765114053631259,
+            -0.004000270701449408
+          ],
+          "sign": 1,
+          "angleDegrees": 0.2738072263035376,
+          "distances": {
+            "right_articulated_palm": -0.0013998915017399988,
+            "right_hand_thumb_0_link_collision": 0.023010973237568733,
+            "right_hand_thumb_1_link_collision": 0.026658826532897625,
+            "right_hand_thumb_2_link_collision": 0.038931981861582976,
+            "right_hand_middle_0_link_collision": 0.007672408254695749,
+            "right_hand_middle_1_link_collision": 0.031124074975203524,
+            "right_hand_index_0_link_collision": 0.007526374530299352,
+            "right_hand_index_1_link_collision": 0.030874349775197388
+          },
+          "deepOverlap": [],
+          "score": 0.03653943391712183
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 6
+        },
+        "maxContactForceN": 0.8464250138516537,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20139310274296734,
+        "maxRelativeAngleRad": 0.04944708537591955,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05665289273979703,
+        "rootDisplacementM": [
+          0.00029566785898571014,
+          -4.005035533137871e-05,
+          -5.714386075106326e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014876829510936107,
+        "minRootHeightM": 0.7799377680928751,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11405205491614208,
+            0.028536129600226293,
+            -0.0045424696132796375
+          ],
+          "sign": 1,
+          "angleDegrees": 0.8390690436701427,
+          "distances": {
+            "right_articulated_palm": -0.0009311283436947964,
+            "right_hand_thumb_0_link_collision": 0.022345046396578194,
+            "right_hand_thumb_1_link_collision": 0.025746524938199483,
+            "right_hand_thumb_2_link_collision": 0.03774270605115755,
+            "right_hand_middle_0_link_collision": 0.008949076086280015,
+            "right_hand_middle_1_link_collision": 0.03226246033988047,
+            "right_hand_index_0_link_collision": 0.008498981764515405,
+            "right_hand_index_1_link_collision": 0.03150141843593738
+          },
+          "deepOverlap": [],
+          "score": 0.036244165784104034
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1907,
+          "right_hand_middle_1_link_collision": 9,
+          "right_hand_index_1_link_collision": 42,
+          "right_hand_thumb_2_link_collision": 1910,
+          "right_hand_middle_0_link_collision": 52,
+          "right_hand_thumb_1_link_collision": 1771,
+          "right_hand_index_0_link_collision": 980
+        },
+        "maxContactForceN": 135.51441435451613,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.02,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.05200479329040255,
+        "maxRelativeAngleRad": 0.34082421786887,
+        "steadyRelativeDriftM": 0.004193967209000657,
+        "steadyRelativeAngleRad": 0.04016830625888974,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.059512465130933744,
+        "rootDisplacementM": [
+          0.024403163061021388,
+          0.0016772973159989608,
+          -0.0007298132324161655
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.094470576914373,
+        "minRootHeightM": 0.779213669246534,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11405205491614208,
+            0.028536129600226293,
+            -0.0045424696132796375
+          ],
+          "sign": 1,
+          "angleDegrees": 0.8390690436701427,
+          "distances": {
+            "right_articulated_palm": -0.0009311283436947964,
+            "right_hand_thumb_0_link_collision": 0.022345046396578194,
+            "right_hand_thumb_1_link_collision": 0.025746524938199483,
+            "right_hand_thumb_2_link_collision": 0.03774270605115755,
+            "right_hand_middle_0_link_collision": 0.008949076086280015,
+            "right_hand_middle_1_link_collision": 0.03226246033988047,
+            "right_hand_index_0_link_collision": 0.008498981764515405,
+            "right_hand_index_1_link_collision": 0.03150141843593738
+          },
+          "deepOverlap": [],
+          "score": 0.036244165784104034
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 5
+        },
+        "maxContactForceN": 0.45117372357351826,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.2002483523693585,
+        "maxRelativeAngleRad": 0.03782187590325218,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05664927304914902,
+        "rootDisplacementM": [
+          0.00029625994829019994,
+          -3.874864481391571e-05,
+          -6.025982997703849e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014857701720925875,
+        "minRootHeightM": 0.7799374564959525,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11500937327384916,
+            0.027898948963077184,
+            -0.005365627834594504
+          ],
+          "sign": 1,
+          "angleDegrees": -0.33675977251167943,
+          "distances": {
+            "right_articulated_palm": -0.0011393600377006922,
+            "right_hand_thumb_0_link_collision": 0.023187068212828503,
+            "right_hand_thumb_1_link_collision": 0.026768370759473983,
+            "right_hand_thumb_2_link_collision": 0.03901929325042787,
+            "right_hand_middle_0_link_collision": 0.007602696315811081,
+            "right_hand_middle_1_link_collision": 0.030913327921203368,
+            "right_hand_index_0_link_collision": 0.007781673011414865,
+            "right_hand_index_1_link_collision": 0.03121976424707691
+          },
+          "deepOverlap": [],
+          "score": 0.03656653820890598
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1900,
+          "right_hand_middle_1_link_collision": 17,
+          "right_hand_index_1_link_collision": 48,
+          "right_hand_thumb_2_link_collision": 1908,
+          "right_hand_thumb_1_link_collision": 1770,
+          "right_hand_middle_0_link_collision": 56,
+          "right_hand_index_0_link_collision": 972
+        },
+        "maxContactForceN": 136.13811842528585,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.275,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.05248943965121024,
+        "maxRelativeAngleRad": 0.2977560457230567,
+        "steadyRelativeDriftM": 0.0041426662367123135,
+        "steadyRelativeAngleRad": 0.04075568542937882,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.07718958272088364,
+        "rootDisplacementM": [
+          0.046191511685816686,
+          0.0017526102928366281,
+          -0.001964100098535204
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0769605556999275,
+        "minRootHeightM": 0.777979382380415,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11500937327384916,
+            0.027898948963077184,
+            -0.005365627834594504
+          ],
+          "sign": 1,
+          "angleDegrees": -0.33675977251167943,
+          "distances": {
+            "right_articulated_palm": -0.0011393600377006922,
+            "right_hand_thumb_0_link_collision": 0.023187068212828503,
+            "right_hand_thumb_1_link_collision": 0.026768370759473983,
+            "right_hand_thumb_2_link_collision": 0.03901929325042787,
+            "right_hand_middle_0_link_collision": 0.007602696315811081,
+            "right_hand_middle_1_link_collision": 0.030913327921203368,
+            "right_hand_index_0_link_collision": 0.007781673011414865,
+            "right_hand_index_1_link_collision": 0.03121976424707691
+          },
+          "deepOverlap": [],
+          "score": 0.03656653820890598
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 6
+        },
+        "maxContactForceN": 0.46478256682195074,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20087537430548752,
+        "maxRelativeAngleRad": 0.04210627960828027,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.056652545603246604,
+        "rootDisplacementM": [
+          0.0002954659423074768,
+          -3.9962400014251914e-05,
+          -5.705275772038831e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014855467332979544,
+        "minRootHeightM": 0.7799377772031781,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.1144446242633139,
+            0.027997772677441586,
+            -0.0072564174397531005
+          ],
+          "sign": 1,
+          "angleDegrees": -0.7531699745555687,
+          "distances": {
+            "right_articulated_palm": -0.00137072305454718,
+            "right_hand_thumb_0_link_collision": 0.022507480477315156,
+            "right_hand_thumb_1_link_collision": 0.026057412057689577,
+            "right_hand_thumb_2_link_collision": 0.038500779740100875,
+            "right_hand_middle_0_link_collision": 0.007869358464047738,
+            "right_hand_middle_1_link_collision": 0.031401859395159264,
+            "right_hand_index_0_link_collision": 0.008269268863785938,
+            "right_hand_index_1_link_collision": 0.0320884264127792
+          },
+          "deepOverlap": [],
+          "score": 0.036249058091373104
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1902,
+          "right_hand_middle_1_link_collision": 16,
+          "right_hand_index_1_link_collision": 42,
+          "right_hand_thumb_2_link_collision": 1905,
+          "right_hand_thumb_1_link_collision": 1107,
+          "right_hand_index_0_link_collision": 924,
+          "right_hand_middle_0_link_collision": 11
+        },
+        "maxContactForceN": 236.39271387960326,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.015,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.05338298796546715,
+        "maxRelativeAngleRad": 0.7531641451743544,
+        "steadyRelativeDriftM": 0.004820074324078667,
+        "steadyRelativeAngleRad": 0.03351390198024779,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.06715034567675875,
+        "rootDisplacementM": [
+          0.03574979022516165,
+          0.0019269516199574219,
+          -0.0013280754123984329
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0974770055998457,
+        "minRootHeightM": 0.7786154070665517,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.1144446242633139,
+            0.027997772677441586,
+            -0.0072564174397531005
+          ],
+          "sign": 1,
+          "angleDegrees": -0.7531699745555687,
+          "distances": {
+            "right_articulated_palm": -0.00137072305454718,
+            "right_hand_thumb_0_link_collision": 0.022507480477315156,
+            "right_hand_thumb_1_link_collision": 0.026057412057689577,
+            "right_hand_thumb_2_link_collision": 0.038500779740100875,
+            "right_hand_middle_0_link_collision": 0.007869358464047738,
+            "right_hand_middle_1_link_collision": 0.031401859395159264,
+            "right_hand_index_0_link_collision": 0.008269268863785938,
+            "right_hand_index_1_link_collision": 0.0320884264127792
+          },
+          "deepOverlap": [],
+          "score": 0.036249058091373104
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 5
+        },
+        "maxContactForceN": 0.8817161482169064,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20112436142106768,
+        "maxRelativeAngleRad": 0.047789983695115924,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05665267600578983,
+        "rootDisplacementM": [
+          0.00029623438555071227,
+          -4.061414164665059e-05,
+          -5.647496214677972e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.001482282234782778,
+        "minRootHeightM": 0.7799378349827355,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11601150714019845,
+            0.027940528181647876,
+            -0.005219975879237927
+          ],
+          "sign": 1,
+          "angleDegrees": -0.7281155308188418,
+          "distances": {
+            "right_articulated_palm": -0.0007850140880354232,
+            "right_hand_thumb_0_link_collision": 0.02408433587858011,
+            "right_hand_thumb_1_link_collision": 0.027652079274763326,
+            "right_hand_thumb_2_link_collision": 0.03985438518610342,
+            "right_hand_middle_0_link_collision": 0.006978347428602635,
+            "right_hand_middle_1_link_collision": 0.02993006355819304,
+            "right_hand_index_0_link_collision": 0.00736497624323711,
+            "right_hand_index_1_link_collision": 0.03058996748063217
+          },
+          "deepOverlap": [],
+          "score": 0.03666456457093419
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1890,
+          "right_hand_middle_1_link_collision": 17,
+          "right_hand_index_1_link_collision": 47,
+          "right_hand_thumb_2_link_collision": 1910,
+          "right_hand_middle_0_link_collision": 57,
+          "right_hand_thumb_1_link_collision": 1771,
+          "right_hand_index_0_link_collision": 970
+        },
+        "maxContactForceN": 134.92605218296248,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.06,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.05187891555101875,
+        "maxRelativeAngleRad": 0.3143359877457559,
+        "steadyRelativeDriftM": 0.0041388636934454655,
+        "steadyRelativeAngleRad": 0.03900095061285718,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.07910737904237776,
+        "rootDisplacementM": [
+          0.047974574605182084,
+          0.0017339693824624663,
+          -0.00208062123930286
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0941427669835646,
+        "minRootHeightM": 0.7778628612396473,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11601150714019845,
+            0.027940528181647876,
+            -0.005219975879237927
+          ],
+          "sign": 1,
+          "angleDegrees": -0.7281155308188418,
+          "distances": {
+            "right_articulated_palm": -0.0007850140880354232,
+            "right_hand_thumb_0_link_collision": 0.02408433587858011,
+            "right_hand_thumb_1_link_collision": 0.027652079274763326,
+            "right_hand_thumb_2_link_collision": 0.03985438518610342,
+            "right_hand_middle_0_link_collision": 0.006978347428602635,
+            "right_hand_middle_1_link_collision": 0.02993006355819304,
+            "right_hand_index_0_link_collision": 0.00736497624323711,
+            "right_hand_index_1_link_collision": 0.03058996748063217
+          },
+          "deepOverlap": [],
+          "score": 0.03666456457093419
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 4
+        },
+        "maxContactForceN": 0.5170224234421867,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20000812872398305,
+        "maxRelativeAngleRad": 0.03433748394943204,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05664993167948442,
+        "rootDisplacementM": [
+          0.0002967706998499714,
+          -3.921251641260046e-05,
+          -5.881520678152619e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.001488949582451854,
+        "minRootHeightM": 0.779937600958272,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.1143507826349752,
+            0.027989591094124147,
+            -0.0049536824703867305
+          ],
+          "sign": 1,
+          "angleDegrees": 0.8840468101485979,
+          "distances": {
+            "right_articulated_palm": -0.0013435269056767864,
+            "right_hand_thumb_0_link_collision": 0.022560777289207336,
+            "right_hand_thumb_1_link_collision": 0.02611176901657452,
+            "right_hand_thumb_2_link_collision": 0.03829693116346839,
+            "right_hand_middle_0_link_collision": 0.008334529249363624,
+            "right_hand_middle_1_link_collision": 0.03177020575197507,
+            "right_hand_index_0_link_collision": 0.007860089727647467,
+            "right_hand_index_1_link_collision": 0.030965536938399853
+          },
+          "deepOverlap": [],
+          "score": 0.03627654938037306
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1906,
+          "right_hand_middle_1_link_collision": 15,
+          "right_hand_index_1_link_collision": 45,
+          "right_hand_thumb_2_link_collision": 1910,
+          "right_hand_thumb_1_link_collision": 1817,
+          "right_hand_index_0_link_collision": 936,
+          "right_hand_middle_0_link_collision": 17
+        },
+        "maxContactForceN": 135.36515433716716,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 3.34,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.052875417323620985,
+        "maxRelativeAngleRad": 0.294278469105437,
+        "steadyRelativeDriftM": 0.004068952195388974,
+        "steadyRelativeAngleRad": 0.05064623996647336,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.06744036263667655,
+        "rootDisplacementM": [
+          0.036167474846530115,
+          0.001933721158844725,
+          -0.0013529552397308908
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0696811938959971,
+        "minRootHeightM": 0.7785905272392193,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.1143507826349752,
+            0.027989591094124147,
+            -0.0049536824703867305
+          ],
+          "sign": 1,
+          "angleDegrees": 0.8840468101485979,
+          "distances": {
+            "right_articulated_palm": -0.0013435269056767864,
+            "right_hand_thumb_0_link_collision": 0.022560777289207336,
+            "right_hand_thumb_1_link_collision": 0.02611176901657452,
+            "right_hand_thumb_2_link_collision": 0.03829693116346839,
+            "right_hand_middle_0_link_collision": 0.008334529249363624,
+            "right_hand_middle_1_link_collision": 0.03177020575197507,
+            "right_hand_index_0_link_collision": 0.007860089727647467,
+            "right_hand_index_1_link_collision": 0.030965536938399853
+          },
+          "deepOverlap": [],
+          "score": 0.03627654938037306
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 6
+        },
+        "maxContactForceN": 0.5676179562262001,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20157189838378553,
+        "maxRelativeAngleRad": 0.048887766989034506,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05665171660740423,
+        "rootDisplacementM": [
+          0.0002949534840079454,
+          -3.869997340645928e-05,
+          -5.8793621062758206e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.001484886808611502,
+        "minRootHeightM": 0.7799376031168439,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11478070133053747,
+            0.027477532834312673,
+            -0.005044483075297288
+          ],
+          "sign": 1,
+          "angleDegrees": 0.3027705560715501,
+          "distances": {
+            "right_articulated_palm": -0.0015734041931015127,
+            "right_hand_thumb_0_link_collision": 0.022968211432705894,
+            "right_hand_thumb_1_link_collision": 0.02666209156324687,
+            "right_hand_thumb_2_link_collision": 0.039012003188465434,
+            "right_hand_middle_0_link_collision": 0.007542026584020305,
+            "right_hand_middle_1_link_collision": 0.031076747444430244,
+            "right_hand_index_0_link_collision": 0.007380498025864095,
+            "right_hand_index_1_link_collision": 0.030800182025385335
+          },
+          "deepOverlap": [
+            [
+              "racket_handle",
+              "right_articulated_palm",
+              -0.0015371851571015652
+            ],
+            [
+              "racket_handle",
+              "right_articulated_palm",
+              -0.0015733984985791514
+            ]
+          ],
+          "score": 0.036736923249574116
+        },
+        "qualified": false,
+        "failure": "deep initial overlap"
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11478070133053747,
+            0.027477532834312673,
+            -0.005044483075297288
+          ],
+          "sign": 1,
+          "angleDegrees": 0.3027705560715501,
+          "distances": {
+            "right_articulated_palm": -0.0015734041931015127,
+            "right_hand_thumb_0_link_collision": 0.022968211432705894,
+            "right_hand_thumb_1_link_collision": 0.02666209156324687,
+            "right_hand_thumb_2_link_collision": 0.039012003188465434,
+            "right_hand_middle_0_link_collision": 0.007542026584020305,
+            "right_hand_middle_1_link_collision": 0.031076747444430244,
+            "right_hand_index_0_link_collision": 0.007380498025864095,
+            "right_hand_index_1_link_collision": 0.030800182025385335
+          },
+          "deepOverlap": [
+            [
+              "racket_handle",
+              "right_articulated_palm",
+              -0.0015371851571015652
+            ],
+            [
+              "racket_handle",
+              "right_articulated_palm",
+              -0.0015733984985791514
+            ]
+          ],
+          "score": 0.036736923249574116
+        },
+        "qualified": false,
+        "failure": "deep initial overlap"
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11525172376995604,
+            0.02789864433477407,
+            -0.006986948202687798
+          ],
+          "sign": 1,
+          "angleDegrees": 0.9036670462913052,
+          "distances": {
+            "right_articulated_palm": -0.001100884994031397,
+            "right_hand_thumb_0_link_collision": 0.023470298285162276,
+            "right_hand_thumb_1_link_collision": 0.027046678821355315,
+            "right_hand_thumb_2_link_collision": 0.03911694035324283,
+            "right_hand_middle_0_link_collision": 0.0077589625271339314,
+            "right_hand_middle_1_link_collision": 0.030882861914432513,
+            "right_hand_index_0_link_collision": 0.0072738960956992595,
+            "right_hand_index_1_link_collision": 0.03006271350882371
+          },
+          "deepOverlap": [],
+          "score": 0.03653913903192539
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1907,
+          "right_hand_middle_1_link_collision": 15,
+          "right_hand_index_1_link_collision": 46,
+          "right_hand_thumb_2_link_collision": 1910,
+          "right_hand_thumb_1_link_collision": 1767,
+          "right_hand_middle_0_link_collision": 53,
+          "right_hand_index_0_link_collision": 973
+        },
+        "maxContactForceN": 131.88876391559168,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 1.725,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.05249174703931455,
+        "maxRelativeAngleRad": 0.27781014130231746,
+        "steadyRelativeDriftM": 0.004188130724503241,
+        "steadyRelativeAngleRad": 0.039548134785199585,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.07509987370620547,
+        "rootDisplacementM": [
+          0.04419761197226638,
+          0.001717578153025156,
+          -0.0018395895941186735
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0789839678877535,
+        "minRootHeightM": 0.7781038928848315,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11525172376995604,
+            0.02789864433477407,
+            -0.006986948202687798
+          ],
+          "sign": 1,
+          "angleDegrees": 0.9036670462913052,
+          "distances": {
+            "right_articulated_palm": -0.001100884994031397,
+            "right_hand_thumb_0_link_collision": 0.023470298285162276,
+            "right_hand_thumb_1_link_collision": 0.027046678821355315,
+            "right_hand_thumb_2_link_collision": 0.03911694035324283,
+            "right_hand_middle_0_link_collision": 0.0077589625271339314,
+            "right_hand_middle_1_link_collision": 0.030882861914432513,
+            "right_hand_index_0_link_collision": 0.0072738960956992595,
+            "right_hand_index_1_link_collision": 0.03006271350882371
+          },
+          "deepOverlap": [],
+          "score": 0.03653913903192539
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 5
+        },
+        "maxContactForceN": 0.5258917462340197,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20103558738173216,
+        "maxRelativeAngleRad": 0.043662756076262826,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05665067127852955,
+        "rootDisplacementM": [
+          0.0002952016167365873,
+          -3.858823240747433e-05,
+          -5.9871227305885455e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014846220766351614,
+        "minRootHeightM": 0.7799374953562196,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11582480634616596,
+            0.027749586220425292,
+            -0.0047714041459516535
+          ],
+          "sign": 1,
+          "angleDegrees": -1.096571409964117,
+          "distances": {
+            "right_articulated_palm": -0.0011143871544455689,
+            "right_hand_thumb_0_link_collision": 0.02378470085456718,
+            "right_hand_thumb_1_link_collision": 0.02739858862642193,
+            "right_hand_thumb_2_link_collision": 0.039832675372605736,
+            "right_hand_middle_0_link_collision": 0.006795284540568158,
+            "right_hand_middle_1_link_collision": 0.029931163482625082,
+            "right_hand_index_0_link_collision": 0.00737709064532787,
+            "right_hand_index_1_link_collision": 0.030927773934228048
+          },
+          "deepOverlap": [],
+          "score": 0.036451312720494344
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1900,
+          "right_hand_middle_1_link_collision": 17,
+          "right_hand_index_1_link_collision": 46,
+          "right_hand_thumb_2_link_collision": 1909,
+          "right_hand_thumb_1_link_collision": 1773,
+          "right_hand_middle_0_link_collision": 59,
+          "right_hand_index_0_link_collision": 971
+        },
+        "maxContactForceN": 137.36854460462547,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.25,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.052342046200975,
+        "maxRelativeAngleRad": 0.2973140479240296,
+        "steadyRelativeDriftM": 0.004124234617448702,
+        "steadyRelativeAngleRad": 0.04150168363736069,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.07249341697164954,
+        "rootDisplacementM": [
+          0.041610992072711045,
+          0.0017599812415462247,
+          -0.0016825251291414656
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.078913173884537,
+        "minRootHeightM": 0.7782609573498087,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11582480634616596,
+            0.027749586220425292,
+            -0.0047714041459516535
+          ],
+          "sign": 1,
+          "angleDegrees": -1.096571409964117,
+          "distances": {
+            "right_articulated_palm": -0.0011143871544455689,
+            "right_hand_thumb_0_link_collision": 0.02378470085456718,
+            "right_hand_thumb_1_link_collision": 0.02739858862642193,
+            "right_hand_thumb_2_link_collision": 0.039832675372605736,
+            "right_hand_middle_0_link_collision": 0.006795284540568158,
+            "right_hand_middle_1_link_collision": 0.029931163482625082,
+            "right_hand_index_0_link_collision": 0.00737709064532787,
+            "right_hand_index_1_link_collision": 0.030927773934228048
+          },
+          "deepOverlap": [],
+          "score": 0.036451312720494344
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 6
+        },
+        "maxContactForceN": 0.43227958694518315,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20057852107824173,
+        "maxRelativeAngleRad": 0.041279968714254,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05665226172008343,
+        "rootDisplacementM": [
+          0.00029603930450937746,
+          -3.9886437650640816e-05,
+          -5.678152182553298e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014874008470636968,
+        "minRootHeightM": 0.7799378043267676,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11500688078706826,
+            0.027995641177252385,
+            -0.004927632789348688
+          ],
+          "sign": 1,
+          "angleDegrees": 0.14279679561834135,
+          "distances": {
+            "right_articulated_palm": -0.0009873313149383386,
+            "right_hand_thumb_0_link_collision": 0.023273671956058714,
+            "right_hand_thumb_1_link_collision": 0.026831073833818414,
+            "right_hand_thumb_2_link_collision": 0.0389250771675629,
+            "right_hand_middle_0_link_collision": 0.007823353970239935,
+            "right_hand_middle_1_link_collision": 0.03105080009020418,
+            "right_hand_index_0_link_collision": 0.0077472949359752505,
+            "right_hand_index_1_link_collision": 0.030921038525757782
+          },
+          "deepOverlap": [],
+          "score": 0.03666303259818405
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1906,
+          "right_hand_middle_1_link_collision": 15,
+          "right_hand_index_1_link_collision": 49,
+          "right_hand_thumb_2_link_collision": 1911,
+          "right_hand_thumb_1_link_collision": 1800,
+          "right_hand_index_0_link_collision": 933,
+          "right_hand_middle_0_link_collision": 20
+        },
+        "maxContactForceN": 134.59507895981523,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 3.765,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.05217397155288574,
+        "maxRelativeAngleRad": 0.2738283934550553,
+        "steadyRelativeDriftM": 0.004088052358043713,
+        "steadyRelativeAngleRad": 0.04665718941445202,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.07292790383612101,
+        "rootDisplacementM": [
+          0.042021971618280966,
+          0.0018409578013836442,
+          -0.0017108462413052417
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0848335358503833,
+        "minRootHeightM": 0.7782326362376449,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11500688078706826,
+            0.027995641177252385,
+            -0.004927632789348688
+          ],
+          "sign": 1,
+          "angleDegrees": 0.14279679561834135,
+          "distances": {
+            "right_articulated_palm": -0.0009873313149383386,
+            "right_hand_thumb_0_link_collision": 0.023273671956058714,
+            "right_hand_thumb_1_link_collision": 0.026831073833818414,
+            "right_hand_thumb_2_link_collision": 0.0389250771675629,
+            "right_hand_middle_0_link_collision": 0.007823353970239935,
+            "right_hand_middle_1_link_collision": 0.03105080009020418,
+            "right_hand_index_0_link_collision": 0.0077472949359752505,
+            "right_hand_index_1_link_collision": 0.030921038525757782
+          },
+          "deepOverlap": [],
+          "score": 0.03666303259818405
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 5
+        },
+        "maxContactForceN": 0.6490661472447465,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.2003973284757389,
+        "maxRelativeAngleRad": 0.04043967652450905,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05665036106602189,
+        "rootDisplacementM": [
+          0.0002966764508582614,
+          -3.943257529542138e-05,
+          -5.902701122662002e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014874983488429583,
+        "minRootHeightM": 0.7799375797778275,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.1147446155347422,
+            0.02822305701197087,
+            -0.006128005731007867
+          ],
+          "sign": 1,
+          "angleDegrees": 0.6906745281077491,
+          "distances": {
+            "right_articulated_palm": -0.00094869283206259,
+            "right_hand_thumb_0_link_collision": 0.023014967111380374,
+            "right_hand_thumb_1_link_collision": 0.02650591213429975,
+            "right_hand_thumb_2_link_collision": 0.038526714936016795,
+            "right_hand_middle_0_link_collision": 0.008268486194447047,
+            "right_hand_middle_1_link_collision": 0.0314602337286694,
+            "right_hand_index_0_link_collision": 0.007898554716036312,
+            "right_hand_index_1_link_collision": 0.03083370305049199
+          },
+          "deepOverlap": [],
+          "score": 0.03646520808175535
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1909,
+          "right_hand_middle_1_link_collision": 12,
+          "right_hand_index_1_link_collision": 49,
+          "right_hand_thumb_2_link_collision": 1908,
+          "right_hand_middle_0_link_collision": 11,
+          "right_hand_thumb_1_link_collision": 1818,
+          "right_hand_index_0_link_collision": 923
+        },
+        "maxContactForceN": 134.3283943928528,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.965,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.05215614987685008,
+        "maxRelativeAngleRad": 0.2557584332193725,
+        "steadyRelativeDriftM": 0.0040816390144509706,
+        "steadyRelativeAngleRad": 0.040123109915038715,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.060885065046495,
+        "rootDisplacementM": [
+          0.026954032130480886,
+          0.0017104486248726535,
+          -0.00084693999564045
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.090230027725633,
+        "minRootHeightM": 0.7790965424833097,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.1147446155347422,
+            0.02822305701197087,
+            -0.006128005731007867
+          ],
+          "sign": 1,
+          "angleDegrees": 0.6906745281077491,
+          "distances": {
+            "right_articulated_palm": -0.00094869283206259,
+            "right_hand_thumb_0_link_collision": 0.023014967111380374,
+            "right_hand_thumb_1_link_collision": 0.02650591213429975,
+            "right_hand_thumb_2_link_collision": 0.038526714936016795,
+            "right_hand_middle_0_link_collision": 0.008268486194447047,
+            "right_hand_middle_1_link_collision": 0.0314602337286694,
+            "right_hand_index_0_link_collision": 0.007898554716036312,
+            "right_hand_index_1_link_collision": 0.03083370305049199
+          },
+          "deepOverlap": [],
+          "score": 0.03646520808175535
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 5
+        },
+        "maxContactForceN": 0.37618600784134965,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20049877568144653,
+        "maxRelativeAngleRad": 0.039400353887446636,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.0566498312968304,
+        "rootDisplacementM": [
+          0.00029600637264393104,
+          -3.871859008724651e-05,
+          -6.015685333315979e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.001485918867233288,
+        "minRootHeightM": 0.7799374667936169,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "narrow",
+      "active": {
+        "initial": {
+          "center": [
+            0.11561683465420641,
+            0.028418667261143737,
+            -0.005929197648665275
+          ],
+          "sign": 1,
+          "angleDegrees": 1.114325105283452,
+          "distances": {
+            "right_articulated_palm": -0.0005248172958967432,
+            "right_hand_thumb_0_link_collision": 0.023873478931422235,
+            "right_hand_thumb_1_link_collision": 0.027311514861507652,
+            "right_hand_thumb_2_link_collision": 0.03909480170185836,
+            "right_hand_middle_0_link_collision": 0.008052138010790709,
+            "right_hand_middle_1_link_collision": 0.03080948188389499,
+            "right_hand_index_0_link_collision": 0.007452702222688325,
+            "right_hand_index_1_link_collision": 0.029804751404527104
+          },
+          "deepOverlap": [],
+          "score": 0.03662569423629175
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1910,
+          "right_hand_middle_1_link_collision": 11,
+          "right_hand_index_1_link_collision": 34,
+          "right_hand_thumb_2_link_collision": 1907,
+          "right_hand_middle_0_link_collision": 24,
+          "right_hand_thumb_1_link_collision": 984,
+          "right_hand_index_0_link_collision": 952
+        },
+        "maxContactForceN": 170.78410906933263,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.015,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.055044054924421125,
+        "maxRelativeAngleRad": 1.2888295453578775,
+        "steadyRelativeDriftM": 0.004885873427748221,
+        "steadyRelativeAngleRad": 0.024485378544615,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.0721874633148814,
+        "rootDisplacementM": [
+          0.041357215814245236,
+          0.001815176171351518,
+          -0.001667607385491321
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.1047876102970309,
+        "minRootHeightM": 0.7782758750934589,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11561683465420641,
+            0.028418667261143737,
+            -0.005929197648665275
+          ],
+          "sign": 1,
+          "angleDegrees": 1.114325105283452,
+          "distances": {
+            "right_articulated_palm": -0.0005248172958967432,
+            "right_hand_thumb_0_link_collision": 0.023873478931422235,
+            "right_hand_thumb_1_link_collision": 0.027311514861507652,
+            "right_hand_thumb_2_link_collision": 0.03909480170185836,
+            "right_hand_middle_0_link_collision": 0.008052138010790709,
+            "right_hand_middle_1_link_collision": 0.03080948188389499,
+            "right_hand_index_0_link_collision": 0.007452702222688325,
+            "right_hand_index_1_link_collision": 0.029804751404527104
+          },
+          "deepOverlap": [],
+          "score": 0.03662569423629175
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 4
+        },
+        "maxContactForceN": 0.35987994014332253,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20014499608394762,
+        "maxRelativeAngleRad": 0.031131424869118244,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.056647775254659465,
+        "rootDisplacementM": [
+          0.0002954410297346787,
+          -3.831543639861226e-05,
+          -6.22406433714584e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014741943818624426,
+        "minRootHeightM": 0.779937258414613,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "broad",
+      "active": {
+        "initial": {
+          "center": [
+            0.11257447762871534,
+            0.028834250140902327,
+            -0.008998287382266303
+          ],
+          "sign": 1,
+          "angleDegrees": -3.5626061963376614,
+          "distances": {
+            "right_articulated_palm": -0.001445445490618787,
+            "right_hand_thumb_0_link_collision": 0.019812522713838134,
+            "right_hand_thumb_1_link_collision": 0.02308054175593543,
+            "right_hand_thumb_2_link_collision": 0.03643928541736227,
+            "right_hand_middle_0_link_collision": 0.008783013049367499,
+            "right_hand_middle_1_link_collision": 0.03296624895588698,
+            "right_hand_index_0_link_collision": 0.010663760164386124,
+            "right_hand_index_1_link_collision": 0.03622085392055508
+          },
+          "deepOverlap": [],
+          "score": 0.03400348579659205
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1159,
+          "right_hand_middle_1_link_collision": 37,
+          "right_hand_thumb_2_link_collision": 207,
+          "right_hand_index_1_link_collision": 32,
+          "right_hand_middle_0_link_collision": 39,
+          "right_hand_thumb_1_link_collision": 80
+        },
+        "maxContactForceN": 197.64103897561753,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.1118519071142831,
+        "maxRelativeAngleRad": 1.5739651976378348,
+        "steadyRelativeDriftM": 0.02186472597354787,
+        "steadyRelativeAngleRad": 0.15953568766815487,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.07640224057705507,
+        "rootDisplacementM": [
+          0.04563625707018008,
+          0.0016754295400308733,
+          -0.0019290930936193273
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0400946842965106,
+        "minRootHeightM": 0.7780143893853309,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "palm"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11257447762871534,
+            0.028834250140902327,
+            -0.008998287382266303
+          ],
+          "sign": 1,
+          "angleDegrees": -3.5626061963376614,
+          "distances": {
+            "right_articulated_palm": -0.001445445490618787,
+            "right_hand_thumb_0_link_collision": 0.019812522713838134,
+            "right_hand_thumb_1_link_collision": 0.02308054175593543,
+            "right_hand_thumb_2_link_collision": 0.03643928541736227,
+            "right_hand_middle_0_link_collision": 0.008783013049367499,
+            "right_hand_middle_1_link_collision": 0.03296624895588698,
+            "right_hand_index_0_link_collision": 0.010663760164386124,
+            "right_hand_index_1_link_collision": 0.03622085392055508
+          },
+          "deepOverlap": [],
+          "score": 0.03400348579659205
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 3
+        },
+        "maxContactForceN": 1.007084019250867,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20817233235213534,
+        "maxRelativeAngleRad": 0.05621466423033431,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05665642005546233,
+        "rootDisplacementM": [
+          0.00031744955009660285,
+          -4.030347403274556e-05,
+          -5.9630285765832625e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014841318800505043,
+        "minRootHeightM": 0.7799375194503736,
+        "physicalTimeSeconds": 0.2100000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "broad",
+      "active": {
+        "initial": {
+          "center": [
+            0.11385056426042522,
+            0.02855841087226028,
+            -0.011657161437838846
+          ],
+          "sign": 1,
+          "angleDegrees": 3.053235726597788,
+          "distances": {
+            "right_articulated_palm": -0.0011772822031756777,
+            "right_hand_thumb_0_link_collision": 0.022287124287598575,
+            "right_hand_thumb_1_link_collision": 0.02565828068163581,
+            "right_hand_thumb_2_link_collision": 0.037562771147022785,
+            "right_hand_middle_0_link_collision": 0.009375222605314315,
+            "right_hand_middle_1_link_collision": 0.032447700210567844,
+            "right_hand_index_0_link_collision": 0.007699181807782219,
+            "right_hand_index_1_link_collision": 0.029690591500241725
+          },
+          "deepOverlap": [],
+          "score": 0.03562101315607619
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1905,
+          "right_hand_middle_1_link_collision": 13,
+          "right_hand_index_1_link_collision": 37,
+          "right_hand_thumb_2_link_collision": 1909,
+          "right_hand_thumb_1_link_collision": 898,
+          "right_hand_middle_0_link_collision": 69,
+          "right_hand_index_0_link_collision": 993
+        },
+        "maxContactForceN": 129.55157295625818,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.015,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.052398508576116866,
+        "maxRelativeAngleRad": 0.6146532151885302,
+        "steadyRelativeDriftM": 0.0052406400626632,
+        "steadyRelativeAngleRad": 0.036990156958997274,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.06882995063285226,
+        "rootDisplacementM": [
+          0.03777905084209791,
+          0.0018658833305999802,
+          -0.0014492888224523215
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.0737805962075087,
+        "minRootHeightM": 0.7784941936564979,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11385056426042522,
+            0.02855841087226028,
+            -0.011657161437838846
+          ],
+          "sign": 1,
+          "angleDegrees": 3.053235726597788,
+          "distances": {
+            "right_articulated_palm": -0.0011772822031756777,
+            "right_hand_thumb_0_link_collision": 0.022287124287598575,
+            "right_hand_thumb_1_link_collision": 0.02565828068163581,
+            "right_hand_thumb_2_link_collision": 0.037562771147022785,
+            "right_hand_middle_0_link_collision": 0.009375222605314315,
+            "right_hand_middle_1_link_collision": 0.032447700210567844,
+            "right_hand_index_0_link_collision": 0.007699181807782219,
+            "right_hand_index_1_link_collision": 0.029690591500241725
+          },
+          "deepOverlap": [],
+          "score": 0.03562101315607619
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 3
+        },
+        "maxContactForceN": 0.6444924898418312,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.2007016295494271,
+        "maxRelativeAngleRad": 0.04713619305276529,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05664953288668809,
+        "rootDisplacementM": [
+          0.00029633625976243846,
+          -3.918226338132935e-05,
+          -6.0667178278794864e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014831538833537106,
+        "minRootHeightM": 0.7799374157611223,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "broad",
+      "active": {
+        "initial": {
+          "center": [
+            0.11883294514522066,
+            0.026870184523159243,
+            -0.007419297508128109
+          ],
+          "sign": 1,
+          "angleDegrees": 1.65727596358599,
+          "distances": {
+            "right_articulated_palm": -0.0009091499660791973,
+            "right_hand_thumb_0_link_collision": 0.02687251706384939,
+            "right_hand_thumb_1_link_collision": 0.030693289019696132,
+            "right_hand_thumb_2_link_collision": 0.04260544495503592,
+            "right_hand_middle_0_link_collision": 0.0050928417739011245,
+            "right_hand_middle_1_link_collision": 0.02727731907364512,
+            "right_hand_index_0_link_collision": 0.004196324132645493,
+            "right_hand_index_1_link_collision": 0.025784057584339104
+          },
+          "deepOverlap": [],
+          "score": 0.03735249457534395
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1901,
+          "right_hand_middle_1_link_collision": 13,
+          "right_hand_index_0_link_collision": 982,
+          "right_hand_index_1_link_collision": 43,
+          "right_hand_thumb_2_link_collision": 1902,
+          "right_hand_middle_0_link_collision": 66,
+          "right_hand_thumb_1_link_collision": 1506
+        },
+        "maxContactForceN": 134.15073729285348,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.025,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.05162874865932779,
+        "maxRelativeAngleRad": 0.2185513260891472,
+        "steadyRelativeDriftM": 0.004646282512775937,
+        "steadyRelativeAngleRad": 0.03307783913973629,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.060803248519841764,
+        "rootDisplacementM": [
+          0.026922237288205385,
+          0.0019131326239126313,
+          -0.0008550449490879464
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.111521085551595,
+        "minRootHeightM": 0.7790884375298622,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11883294514522066,
+            0.026870184523159243,
+            -0.007419297508128109
+          ],
+          "sign": 1,
+          "angleDegrees": 1.65727596358599,
+          "distances": {
+            "right_articulated_palm": -0.0009091499660791973,
+            "right_hand_thumb_0_link_collision": 0.02687251706384939,
+            "right_hand_thumb_1_link_collision": 0.030693289019696132,
+            "right_hand_thumb_2_link_collision": 0.04260544495503592,
+            "right_hand_middle_0_link_collision": 0.0050928417739011245,
+            "right_hand_middle_1_link_collision": 0.02727731907364512,
+            "right_hand_index_0_link_collision": 0.004196324132645493,
+            "right_hand_index_1_link_collision": 0.025784057584339104
+          },
+          "deepOverlap": [],
+          "score": 0.03735249457534395
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 2
+        },
+        "maxContactForceN": 0.5095150958688704,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20072364417936311,
+        "maxRelativeAngleRad": 0.03930683631612258,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05664942908714375,
+        "rootDisplacementM": [
+          0.00029546325911120573,
+          -3.866180838268257e-05,
+          -6.121416003312952e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.001485916348547861,
+        "minRootHeightM": 0.7799373610629469,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "broad",
+      "active": {
+        "initial": {
+          "center": [
+            0.11686934261214312,
+            0.02858717707054695,
+            -0.009834038836503097
+          ],
+          "sign": 1,
+          "angleDegrees": 1.1798298360019288,
+          "distances": {
+            "right_articulated_palm": 9.42451366509247e-05,
+            "right_hand_thumb_0_link_collision": 0.025211494119017568,
+            "right_hand_thumb_1_link_collision": 0.02861142180965317,
+            "right_hand_thumb_2_link_collision": 0.04011471759992039,
+            "right_hand_middle_0_link_collision": 0.007486195553149496,
+            "right_hand_middle_1_link_collision": 0.029683868998028634,
+            "right_hand_index_0_link_collision": 0.006851095021866538,
+            "right_hand_index_1_link_collision": 0.028628373731908942
+          },
+          "deepOverlap": [],
+          "score": 0.037199133101338544
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_hand_middle_0_link_collision": 27,
+          "right_hand_index_0_link_collision": 1649,
+          "right_hand_index_1_link_collision": 31,
+          "right_hand_thumb_2_link_collision": 1904,
+          "right_hand_middle_1_link_collision": 9,
+          "right_articulated_palm": 1901,
+          "right_hand_thumb_1_link_collision": 960
+        },
+        "maxContactForceN": 151.76055831163504,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.02,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.06101354951775517,
+        "maxRelativeAngleRad": 1.3367399071767416,
+        "steadyRelativeDriftM": 0.004997275810991056,
+        "steadyRelativeAngleRad": 0.03749654088298806,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.0728194195696354,
+        "rootDisplacementM": [
+          0.04208936635886856,
+          0.0018041919143211606,
+          -0.0017134102473629342
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.108422227378781,
+        "minRootHeightM": 0.7782300722315872,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11686934261214312,
+            0.02858717707054695,
+            -0.009834038836503097
+          ],
+          "sign": 1,
+          "angleDegrees": 1.1798298360019288,
+          "distances": {
+            "right_articulated_palm": 9.42451366509247e-05,
+            "right_hand_thumb_0_link_collision": 0.025211494119017568,
+            "right_hand_thumb_1_link_collision": 0.02861142180965317,
+            "right_hand_thumb_2_link_collision": 0.04011471759992039,
+            "right_hand_middle_0_link_collision": 0.007486195553149496,
+            "right_hand_middle_1_link_collision": 0.029683868998028634,
+            "right_hand_index_0_link_collision": 0.006851095021866538,
+            "right_hand_index_1_link_collision": 0.028628373731908942
+          },
+          "deepOverlap": [],
+          "score": 0.037199133101338544
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {},
+        "maxContactForceN": 0.0,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20120843066453942,
+        "maxRelativeAngleRad": 0.0011654693803722475,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05664825142112863,
+        "rootDisplacementM": [
+          0.0002911847261607599,
+          -3.583651393775783e-05,
+          -6.45084089323511e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.001474353259989708,
+        "minRootHeightM": 0.7799370316380569,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "broad",
+      "active": {
+        "initial": {
+          "center": [
+            0.11314055273152696,
+            0.02803023681516623,
+            -0.009201801599020775
+          ],
+          "sign": 1,
+          "angleDegrees": -2.666086373790126,
+          "distances": {
+            "right_articulated_palm": -0.0020692466607655086,
+            "right_hand_thumb_0_link_collision": 0.020544129629236137,
+            "right_hand_thumb_1_link_collision": 0.024060925899135784,
+            "right_hand_thumb_2_link_collision": 0.03737342120983193,
+            "right_hand_middle_0_link_collision": 0.00806394055730976,
+            "right_hand_middle_1_link_collision": 0.03230590458576274,
+            "right_hand_index_0_link_collision": 0.009473854395049865,
+            "right_hand_index_1_link_collision": 0.03475121140303081
+          },
+          "deepOverlap": [
+            [
+              "racket_handle",
+              "right_articulated_palm",
+              -0.0020692466607655086
+            ]
+          ],
+          "score": 0.03592463609468965
+        },
+        "qualified": false,
+        "failure": "deep initial overlap"
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11314055273152696,
+            0.02803023681516623,
+            -0.009201801599020775
+          ],
+          "sign": 1,
+          "angleDegrees": -2.666086373790126,
+          "distances": {
+            "right_articulated_palm": -0.0020692466607655086,
+            "right_hand_thumb_0_link_collision": 0.020544129629236137,
+            "right_hand_thumb_1_link_collision": 0.024060925899135784,
+            "right_hand_thumb_2_link_collision": 0.03737342120983193,
+            "right_hand_middle_0_link_collision": 0.00806394055730976,
+            "right_hand_middle_1_link_collision": 0.03230590458576274,
+            "right_hand_index_0_link_collision": 0.009473854395049865,
+            "right_hand_index_1_link_collision": 0.03475121140303081
+          },
+          "deepOverlap": [
+            [
+              "racket_handle",
+              "right_articulated_palm",
+              -0.0020692466607655086
+            ]
+          ],
+          "score": 0.03592463609468965
+        },
+        "qualified": false,
+        "failure": "deep initial overlap"
+      }
+    },
+    {
+      "split": "broad",
+      "active": {
+        "initial": {
+          "center": [
+            0.1114686007971364,
+            0.028242405062022215,
+            -0.0028190432330720315
+          ],
+          "sign": 1,
+          "angleDegrees": 1.5981580966804412,
+          "distances": {
+            "right_articulated_palm": -0.0019335968616173167,
+            "right_hand_thumb_0_link_collision": 0.01962617445005714,
+            "right_hand_thumb_1_link_collision": 0.02309011611275142,
+            "right_hand_thumb_2_link_collision": 0.03566091948476059,
+            "right_hand_middle_0_link_collision": 0.010304755464621194,
+            "right_hand_middle_1_link_collision": 0.03468734198827983,
+            "right_hand_index_0_link_collision": 0.00944074748208348,
+            "right_hand_index_1_link_collision": 0.03322177581907131
+          },
+          "deepOverlap": [
+            [
+              "racket_handle",
+              "right_articulated_palm",
+              -0.0019335968616173167
+            ]
+          ],
+          "score": 0.035792947407004
+        },
+        "qualified": false,
+        "failure": "deep initial overlap"
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.1114686007971364,
+            0.028242405062022215,
+            -0.0028190432330720315
+          ],
+          "sign": 1,
+          "angleDegrees": 1.5981580966804412,
+          "distances": {
+            "right_articulated_palm": -0.0019335968616173167,
+            "right_hand_thumb_0_link_collision": 0.01962617445005714,
+            "right_hand_thumb_1_link_collision": 0.02309011611275142,
+            "right_hand_thumb_2_link_collision": 0.03566091948476059,
+            "right_hand_middle_0_link_collision": 0.010304755464621194,
+            "right_hand_middle_1_link_collision": 0.03468734198827983,
+            "right_hand_index_0_link_collision": 0.00944074748208348,
+            "right_hand_index_1_link_collision": 0.03322177581907131
+          },
+          "deepOverlap": [
+            [
+              "racket_handle",
+              "right_articulated_palm",
+              -0.0019335968616173167
+            ]
+          ],
+          "score": 0.035792947407004
+        },
+        "qualified": false,
+        "failure": "deep initial overlap"
+      }
+    },
+    {
+      "split": "broad",
+      "active": {
+        "initial": {
+          "center": [
+            0.11812288892555646,
+            0.027799290566656414,
+            -0.0025186950890542475
+          ],
+          "sign": 1,
+          "angleDegrees": 2.778630958981246,
+          "distances": {
+            "right_articulated_palm": -0.0005484771779035828,
+            "right_hand_thumb_0_link_collision": 0.02596460000181508,
+            "right_hand_thumb_1_link_collision": 0.029547961784012568,
+            "right_hand_thumb_2_link_collision": 0.041185302784413756,
+            "right_hand_middle_0_link_collision": 0.006592509853395791,
+            "right_hand_middle_1_link_collision": 0.028645792158155846,
+            "right_hand_index_0_link_collision": 0.00507163979206136,
+            "right_hand_index_1_link_collision": 0.026159288094209074
+          },
+          "deepOverlap": [],
+          "score": 0.03677763697214304
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 1876,
+          "right_hand_index_0_link_collision": 977,
+          "right_hand_index_1_link_collision": 39,
+          "right_hand_thumb_2_link_collision": 1903,
+          "right_hand_middle_0_link_collision": 71,
+          "right_hand_middle_1_link_collision": 15,
+          "right_hand_thumb_1_link_collision": 1677
+        },
+        "maxContactForceN": 113.46788700740791,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.035,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.054809621731861186,
+        "maxRelativeAngleRad": 0.5943091891801655,
+        "steadyRelativeDriftM": 0.0044585391319269295,
+        "steadyRelativeAngleRad": 0.03579183078034201,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.060936906230146894,
+        "rootDisplacementM": [
+          0.02731971511098557,
+          0.0019035829672363197,
+          -0.0008746436103446165
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.1097851052061436,
+        "minRootHeightM": 0.7790688388686056,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "index",
+          "palm",
+          "thumb"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.11812288892555646,
+            0.027799290566656414,
+            -0.0025186950890542475
+          ],
+          "sign": 1,
+          "angleDegrees": 2.778630958981246,
+          "distances": {
+            "right_articulated_palm": -0.0005484771779035828,
+            "right_hand_thumb_0_link_collision": 0.02596460000181508,
+            "right_hand_thumb_1_link_collision": 0.029547961784012568,
+            "right_hand_thumb_2_link_collision": 0.041185302784413756,
+            "right_hand_middle_0_link_collision": 0.006592509853395791,
+            "right_hand_middle_1_link_collision": 0.028645792158155846,
+            "right_hand_index_0_link_collision": 0.00507163979206136,
+            "right_hand_index_1_link_collision": 0.026159288094209074
+          },
+          "deepOverlap": [],
+          "score": 0.03677763697214304
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_articulated_palm": 4
+        },
+        "maxContactForceN": 0.2226052248155287,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.20023404789170887,
+        "maxRelativeAngleRad": 0.03094200308867349,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05664755940380869,
+        "rootDisplacementM": [
+          0.00029553718126325637,
+          -3.8553366459109784e-05,
+          -6.2766898150101724e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.0014742416889216015,
+        "minRootHeightM": 0.7799372057891352,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    },
+    {
+      "split": "broad",
+      "active": {
+        "initial": {
+          "center": [
+            0.1186536614252523,
+            0.029079111253518555,
+            -0.01117706739079725
+          ],
+          "sign": 1,
+          "angleDegrees": -3.853131616611625,
+          "distances": {
+            "right_articulated_palm": 0.0003257053061157082,
+            "right_hand_thumb_0_link_collision": 0.025585487538606635,
+            "right_hand_thumb_1_link_collision": 0.02883158095745248,
+            "right_hand_thumb_2_link_collision": 0.04126870342159505,
+            "right_hand_middle_0_link_collision": 0.005765281252157091,
+            "right_hand_middle_1_link_collision": 0.02767507119909305,
+            "right_hand_index_0_link_collision": 0.0077982954589623545,
+            "right_hand_index_1_link_collision": 0.03111429070943423
+          },
+          "deepOverlap": [],
+          "score": 0.036793571604600755
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 1.1,
+        "thumb0": 0.0,
+        "thumb1": -0.8,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {
+          "right_hand_middle_0_link_collision": 77,
+          "right_hand_middle_1_link_collision": 20,
+          "right_hand_thumb_2_link_collision": 262,
+          "right_hand_index_1_link_collision": 15,
+          "right_hand_thumb_1_link_collision": 130,
+          "right_articulated_palm": 1237
+        },
+        "maxContactForceN": 131.75891858095167,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.11214825270133041,
+        "maxRelativeAngleRad": 0.4920611273210433,
+        "steadyRelativeDriftM": 0.02603339049302983,
+        "steadyRelativeAngleRad": 0.18043870564104847,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.07623803954249701,
+        "rootDisplacementM": [
+          0.04543655423588571,
+          0.0016569542838403423,
+          -0.0019171326112344955
+        ],
+        "command": null,
+        "actualFingerMotionRad": 1.1064211545525098,
+        "minRootHeightM": 0.7780263498677157,
+        "physicalTimeSeconds": 4.999999999999916,
+        "finalContactGroups": [
+          "palm"
+        ]
+      },
+      "fixed": {
+        "initial": {
+          "center": [
+            0.1186536614252523,
+            0.029079111253518555,
+            -0.01117706739079725
+          ],
+          "sign": 1,
+          "angleDegrees": -3.853131616611625,
+          "distances": {
+            "right_articulated_palm": 0.0003257053061157082,
+            "right_hand_thumb_0_link_collision": 0.025585487538606635,
+            "right_hand_thumb_1_link_collision": 0.02883158095745248,
+            "right_hand_thumb_2_link_collision": 0.04126870342159505,
+            "right_hand_middle_0_link_collision": 0.005765281252157091,
+            "right_hand_middle_1_link_collision": 0.02767507119909305,
+            "right_hand_index_0_link_collision": 0.0077982954589623545,
+            "right_hand_index_1_link_collision": 0.03111429070943423
+          },
+          "deepOverlap": [],
+          "score": 0.036793571604600755
+        },
+        "qualified": false,
+        "physicalHold": false,
+        "valid": true,
+        "recovered": true,
+        "curl": 0.25,
+        "thumb0": 0.0,
+        "thumb1": 0.0,
+        "distal": null,
+        "close": 0.1,
+        "contactTicks": {},
+        "maxContactForceN": 0.0,
+        "floorContact": false,
+        "nonhandContact": false,
+        "longestHoldSeconds": 0.0,
+        "finalHoldSeconds": 0.0,
+        "maxRelativeDriftM": 0.2012081859694788,
+        "maxRelativeAngleRad": 0.0011654693811343254,
+        "steadyRelativeDriftM": 0.0,
+        "steadyRelativeAngleRad": 0.0,
+        "peakActuatorForceFraction": 1.0,
+        "maxRootTiltRad": 0.05664825142112863,
+        "rootDisplacementM": [
+          0.0002911847261607599,
+          -3.583651393775783e-05,
+          -6.45084089323511e-06
+        ],
+        "command": null,
+        "actualFingerMotionRad": 0.001474353259989708,
+        "minRootHeightM": 0.7799370316380569,
+        "physicalTimeSeconds": 0.2050000000000001,
+        "finalContactGroups": []
+      }
+    }
+  ],
+  "exploratoryMoveGrip": {
+    "initial": {
+      "center": [
+        0.115,
+        0.028,
+        -0.006
+      ],
+      "sign": 1,
+      "angleDegrees": 0.0,
+      "distances": {
+        "right_articulated_palm": -0.0010006854408260955,
+        "right_hand_thumb_0_link_collision": 0.023278865940384863,
+        "right_hand_thumb_1_link_collision": 0.026836363710126494,
+        "right_hand_thumb_2_link_collision": 0.03893352242736163,
+        "right_hand_middle_0_link_collision": 0.007799436812344369,
+        "right_hand_middle_1_link_collision": 0.03103467632632148,
+        "right_hand_index_0_link_collision": 0.007799437047697706,
+        "right_hand_index_1_link_collision": 0.031034676801711264
+      },
+      "deepOverlap": [],
+      "score": 0.0367347613816323
+    },
+    "qualified": false,
+    "physicalHold": false,
+    "valid": true,
+    "recovered": false,
+    "curl": 1.1,
+    "thumb0": 0.0,
+    "thumb1": -0.8,
+    "distal": null,
+    "close": 0.1,
+    "contactTicks": {
+      "right_articulated_palm": 2306,
+      "right_hand_middle_1_link_collision": 15,
+      "right_hand_index_1_link_collision": 47,
+      "right_hand_thumb_2_link_collision": 2310,
+      "right_hand_thumb_1_link_collision": 1968,
+      "right_hand_index_0_link_collision": 987,
+      "right_hand_middle_0_link_collision": 21
+    },
+    "maxContactForceN": 135.272354569632,
+    "floorContact": false,
+    "nonhandContact": false,
+    "longestHoldSeconds": 2.755,
+    "finalHoldSeconds": 0.0,
+    "maxRelativeDriftM": 0.052187084983979594,
+    "maxRelativeAngleRad": 0.2785695675421487,
+    "steadyRelativeDriftM": 0.007821665026287939,
+    "steadyRelativeAngleRad": 0.060963745714536804,
+    "peakActuatorForceFraction": 1.0,
+    "maxRootTiltRad": 0.2956055027742172,
+    "rootDisplacementM": [
+      0.25554689179012097,
+      0.2972697474460354,
+      0.0005692261951956157
+    ],
+    "command": [
+      0.15,
+      0,
+      0
+    ],
+    "actualFingerMotionRad": 1.0854099279810694,
+    "minRootHeightM": 0.7746207391739622,
+    "physicalTimeSeconds": 5.999999999999894,
+    "finalContactGroups": [
+      "index",
+      "palm",
+      "thumb"
+    ]
+  },
+  "scope": "Actual articulated source fingers and physical 88g free racket, no weld or external grip force, no strike or game claim. Soft initial contact <=1.5mm; all failures retained."
+}

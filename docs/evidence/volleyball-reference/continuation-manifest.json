@@ -1,0 +1,24 @@
+{
+  "initialCheckpointSha256": "99f6308190fb461ac4a4a11a906e75bac9fa4c57b4b2b166032caf2886f0b161",
+  "continuedCheckpoint": "runs/g1_spike/2026-12-26_07-16-46_synthetic_reference_continue_01/model_41.pt",
+  "continuedCheckpointSha256": "eb3211b4e469b64993484f423cbdcae4cb8c1780447d4351b624f90416aafa3a",
+  "trainReturnCode": 0,
+  "evaluationReturnCode": 0,
+  "nominalAdditionalTransitions": 61440,
+  "evaluation": {
+    "seed": 2719,
+    "task": "Spike-G1-Easy",
+    "attempts": 32,
+    "counts": {
+      "hit": 0,
+      "land_in": 0,
+      "netted": 0,
+      "bad_touch": 0,
+      "fall": 32
+    },
+    "unfinished": 0,
+    "clean": 0,
+    "device": "cuda:0",
+    "scope": "Independent first-attempt standing synthetic-reference smoke; not a solved policy."
+  }
+}

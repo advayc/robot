@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "continuous-two-G1-close-reciprocal-basketball-transfer",
+  "modelSha256": "5a70af44a71c329c0d12184c2adf41c43f96b5528e6944226ac6983105fde5d6",
+  "firstPassPolicySha256": "ae8ed5db4bbe2a3dd796be104f246ce1c4f6e7e048912078224b6bc4d8852503",
+  "preparationSeconds": 0.8,
+  "returnSeconds": 4.8,
+  "reverseParameters": [
+    0.9697680874845899,
+    -1.5366382735383541,
+    1.7826073826898317,
+    0.34836556878667757,
+    1.9401134932671615,
+    0.4120554870883162,
+    0.34145375322622995,
+    -0.6812225150716815,
+    1.5359211877465355,
+    0.04073800541662004,
+    0.6007864259440228,
+    -0.846708348751954,
+    1.3947671598565912,
+    0.13247459854080518
+  ],
+  "scope": "Actual continuous A\u2192B then B\u2192A close-airborne practice transfer with servo-only preparation. No mid-episode robot or ball state writes, no hidden constraints. Not full game or locomotion."
+}

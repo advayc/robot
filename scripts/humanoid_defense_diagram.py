@@ -1,0 +1,23 @@
+"""Generate matching native-element Excalidraw and accessible SVG for the paired G1 drill."""
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD, MUTED, LINE
+def main():
+    s=Scene("Two humanoids, one court","Two complete articulated G1 models retain original position servos and force limits. A fixed hold releases a passive ball, whose actual hand and floor contacts are measured in the shared MuJoCo world.",height=620)
+    s.text(40,20,1000,"06 / PAIRED HUMANOID DEFENSE",24,ACCENT)
+    s.box(42,76,304,117,"Blue G1 · 29 joints","Original free base + servos\nFull official visual model",BLUE_BG,"#9eb6cf",BLUE)
+    s.box(390,76,300,117,"Guard commands","Bounded crouch + arms\nQuintic position ramp",CARD)
+    s.box(734,76,304,117,"Coral G1 · 29 joints","Original free base + servos\nFull official visual model",ACCENT_BG,"#ddad9d",ACCENT)
+    s.arrow([(390,135),(346,135)],BLUE);s.arrow([(690,135),(734,135)],ACCENT)
+    s.box(342,247,396,123,"Shared MuJoCo physics","58 original force-limited servos\nNet posts, ground, free ball",GREEN_BG,"#a5cbbb",GREEN)
+    s.arrow([(193,193),(193,233),(392,233),(392,247)],BLUE)
+    s.arrow([(885,193),(885,233),(688,233),(688,247)],ACCENT)
+    s.box(42,247,250,123,"Fixed release","Constraint removed once\nGravity + real contact",CARD)
+    s.arrow([(292,307),(342,307)],GREEN)
+    s.box(788,247,250,123,"Measure state","Both feet + pelvis tilt\nActual hand contact",GREEN_BG,"#a5cbbb",GREEN)
+    s.arrow([(738,307),(788,307)],GREEN)
+    s.box(135,432,364,105,"Render 60 physical links","Two official G1 mesh bodies\nSolver xpos + xquat",BLUE_BG,"#9eb6cf",BLUE)
+    s.box(581,432,364,105,"Recover and export","Return from commanded guard\nRecord actual trial JSON",ACCENT_BG,"#ddad9d",ACCENT)
+    s.arrow([(540,370),(540,406),(317,406),(317,432)],BLUE)
+    s.arrow([(912,370),(912,406),(763,406),(763,432)],ACCENT)
+    s.text(42,565,996,"Fixed paired drill only. No rally, point scoring, learned policy, or real-robot actuation.",18,MUTED)
+    s.save("humanoid-defense")
+if __name__=="__main__":main()

@@ -1,0 +1,54 @@
+{
+  "trainSeed": 778401,
+  "searchSeed": 778402,
+  "holdoutSeed": 778991,
+  "broaderStressSeed": 779003,
+  "trainContexts": 4,
+  "holdoutContexts": 6,
+  "broaderContexts": 4,
+  "goals": [
+    [
+      0.3,
+      1.48
+    ],
+    [
+      0.52,
+      1.62
+    ]
+  ],
+  "fixedBaseline": [
+    0,
+    0,
+    -0.25,
+    0,
+    -2.15,
+    0.12,
+    0.32,
+    0.8,
+    -0.08,
+    -0.05
+  ],
+  "actionIndices": [
+    2,
+    4,
+    5
+  ],
+  "maxResidualDelta": [
+    0.12,
+    0.16,
+    0.025
+  ],
+  "iterations": 2,
+  "candidatesPerIteration": 5,
+  "physicsDt": 0.0005,
+  "teacherTrainMinimumPhysicalImpactRequests": 4,
+  "selectionGate": "No reduction in legal or actual qualified physical impact counts; >=2cm mean penalized target-error improvement or more legal returns. Fixed iteration budget.",
+  "independentGate": "Same two quantitative criteria on fresh holdout; also no higher broad stress fail count and at least two both-legal paired requests directed >=3cm toward second target; failed gate preserves exact fixed baseline.",
+  "noResetsDuringEpisode": true,
+  "noPaidCuda": true,
+  "modelSha256": "548b0ba156d122a7874f09e089d95e9e49152a96ad0e5861b13e840a770b66f2",
+  "actorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+  "materialSha256": "ea6e377f04563d0a7509f768205f799000bbb778f03acb1436368032883f9153",
+  "trainingActor": "Native source actor with exact pinned weights",
+  "holdoutActor": "Actual live ONNX Runtime WASM actor with native physics, paired baseline and learned requests"
+}

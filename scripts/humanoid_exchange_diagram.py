@@ -1,0 +1,22 @@
+"""Generate original editable Excalidraw and SVG for two active G1 transfers."""
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD, MUTED
+def main():
+    s=Scene("Two real transfers, one shared solver","Blue's two-hand swing transfers a 270 g volleyball above a scaled rail. Coral actively returns it. Separate no-contact flight intervals and continuous supported recovery are measured, not scripted ball poses.",height=620)
+    s.text(40,20,1000,"08 / ACTIVE HUMANOID PRACTICE EXCHANGE",24,ACCENT)
+    s.box(42,76,304,115,"Blue · first swing","Original position servos\nPassive ball at reset",BLUE_BG,"#9eb6cf",BLUE)
+    s.box(390,76,300,115,"Outbound flight","Crossing height 1.207 m\n24 no-contact solver samples",GREEN_BG,"#a5cbbb",GREEN)
+    s.box(734,76,304,115,"Coral · active return","Timed shoulder/elbow motion\nBoth real hand contacts",ACCENT_BG,"#ddad9d",ACCENT)
+    s.arrow([(346,132),(390,132)],BLUE);s.arrow([(690,132),(734,132)],ACCENT)
+    s.box(734,248,304,116,"Return flight","Crossing height 1.167 m\n51 no-contact solver samples",GREEN_BG,"#a5cbbb",GREEN)
+    s.arrow([(885,191),(885,248)],ACCENT)
+    s.box(390,248,300,116,"Blue · receives again","Above rail before floor\nActual sender hand recontact",BLUE_BG,"#9eb6cf",BLUE)
+    s.arrow([(734,307),(690,307)],BLUE)
+    s.box(42,248,304,116,"Physical gate","Both flights −9.81 m/s²\nNo net/floor before return",GREEN_BG,"#a5cbbb",GREEN)
+    s.arrow([(390,307),(346,307)],GREEN)
+    s.box(135,430,364,110,"Control comparison","Fixed Coral guard: no return\nSame reset and unchanged physics",CARD)
+    s.box(581,430,364,110,"Recovery + evidence","Both feet continuously supported\n5/12 held-out exchange gates",ACCENT_BG,"#ddad9d",ACCENT)
+    s.arrow([(193,364),(193,409),(317,409),(317,430)],BLUE)
+    s.arrow([(540,364),(540,409),(763,409),(763,430)],ACCENT)
+    s.text(42,566,996,"Two scripted transfers only. No legal serve, match scoring, learned rally, or physical robot control.",18,MUTED)
+    s.save("humanoid-exchange")
+if __name__=="__main__":main()

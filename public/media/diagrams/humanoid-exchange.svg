@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620" role="img" aria-labelledby="title desc">
+<title id="title">Two real transfers, one shared solver</title>
+<desc id="desc">Blue&#x27;s two-hand swing transfers a 270 g volleyball above a scaled rail. Coral actively returns it. Separate no-contact flight intervals and continuous supported recovery are measured, not scripted ball poses.</desc>
+<rect width="1080" height="620" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">08 / ACTIVE HUMANOID PRACTICE EXCHANGE</tspan>
+</text>
+<rect x="42" y="76" width="304" height="115" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="57" y="112.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">Blue · first swing</tspan>
+</text>
+<text x="57" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Original position servos</tspan>
+<tspan x="57" dy="23.94">Passive ball at reset</tspan>
+</text>
+<rect x="390" y="76" width="300" height="115" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="405" y="112.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="405" dy="0">Outbound flight</tspan>
+</text>
+<text x="405" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="405" dy="0">Crossing height 1.207 m</tspan>
+<tspan x="405" dy="23.94">24 no-contact solver samples</tspan>
+</text>
+<rect x="734" y="76" width="304" height="115" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="749" y="112.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="749" dy="0">Coral · active return</tspan>
+</text>
+<text x="749" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="749" dy="0">Timed shoulder/elbow motion</tspan>
+<tspan x="749" dy="23.94">Both real hand contacts</tspan>
+</text>
+<polyline points="346,132 390,132" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M381.22 136.79 L390 132 L381.22 127.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="690,132 734,132" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M725.22 136.79 L734 132 L725.22 127.21" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="734" y="248" width="304" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="749" y="284.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="749" dy="0">Return flight</tspan>
+</text>
+<text x="749" y="315.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="749" dy="0">Crossing height 1.167 m</tspan>
+<tspan x="749" dy="23.94">51 no-contact solver samples</tspan>
+</text>
+<polyline points="885,191 885,248" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880.21 239.22 L885 248 L889.79 239.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="390" y="248" width="300" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="405" y="284.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="405" dy="0">Blue · receives again</tspan>
+</text>
+<text x="405" y="315.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="405" dy="0">Above rail before floor</tspan>
+<tspan x="405" dy="23.94">Actual sender hand recontact</tspan>
+</text>
+<polyline points="734,307 690,307" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M698.78 302.21 L690 307 L698.78 311.79" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="248" width="304" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="57" y="284.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">Physical gate</tspan>
+</text>
+<text x="57" y="315.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Both flights −9.81 m/s²</tspan>
+<tspan x="57" dy="23.94">No net/floor before return</tspan>
+</text>
+<polyline points="390,307 346,307" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M354.78 302.21 L346 307 L354.78 311.79" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="135" y="430" width="364" height="110" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="150" y="466.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="150" dy="0">Control comparison</tspan>
+</text>
+<text x="150" y="497.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="150" dy="0">Fixed Coral guard: no return</tspan>
+<tspan x="150" dy="23.94">Same reset and unchanged physics</tspan>
+</text>
+<rect x="581" y="430" width="364" height="110" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="596" y="466.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="596" dy="0">Recovery + evidence</tspan>
+</text>
+<text x="596" y="497.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="596" dy="0">Both feet continuously supported</tspan>
+<tspan x="596" dy="23.94">5/12 held-out exchange gates</tspan>
+</text>
+<polyline points="193,364 193,409 317,409 317,430" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M312.21 421.22 L317 430 L321.79 421.22" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,364 540,409 763,409 763,430" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M758.21 421.22 L763 430 L767.79 421.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="582.2" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="start">
+<tspan x="42" dy="0">Two scripted transfers only. No legal serve, match scoring, learned rally, or physical robot control.</tspan>
+</text>
+</svg>

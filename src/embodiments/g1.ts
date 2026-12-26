@@ -1,6 +1,14 @@
 import type { Engine } from '../sim/physics'
 import type { MjData, MjModel } from '@mujoco/mujoco'
 import type { PoseTarget } from './go2'
+import {
+  validateG1StepPlan,
+  validateG1TwoStepPlan,
+  mirrorG1Target,
+  type G1StepPlan,
+  type G1TwoStepPlan,
+  type SwingSide,
+} from './g1-step'
 
 export interface G1Spec {
   schema: 1
@@ -9,6 +17,8 @@ export interface G1Spec {
   sourceRevision: string
   xmlSha256: string
   glbSha256: string
+  scriptedStepSha256?: string
+  scriptedChainSha256?: string
   visualTriangles: number
   nq: 36
   nv: 35
@@ -66,6 +76,10 @@ export function validateG1Spec(raw: unknown): G1Spec {
       /^[0-9a-f]{64}$/.test(s.glbSha256),
     'asset provenance',
   )
+  if (s.scriptedStepSha256 !== undefined)
+    expects(/^[0-9a-f]{64}$/.test(s.scriptedStepSha256), 'step digest')
+  if (s.scriptedChainSha256 !== undefined)
+    expects(/^[0-9a-f]{64}$/.test(s.scriptedChainSha256), 'two-step digest')
   expects(
     names(s.jointNames, 29) && names(s.actuatorNames, 29) && names(s.renderedBodies, 30),
     'named mappings',
@@ -140,6 +154,19 @@ export class G1World {
   readonly floorId: number
   readonly spec: G1Spec
   private ticks = 0
+  private stepped = false
+  stepTelemetry?: {
+    stage: string
+    side: SwingSide
+    stepIndex: number
+    stepCount: number
+    totalRootAdvance: number
+    swingClearance: number
+    rootAdvance: number
+    footAdvance: number
+    supportedLiftSeconds: number
+    peakTilt: number
+  }
   constructor(
     private engine: Engine,
     xml: string,
@@ -264,6 +291,8 @@ export class G1World {
     return this.pads.size
   }
   reset() {
+    this.stepped = false
+    this.stepTelemetry = undefined
     const s = this.spec
     this.engine.mj_resetDataKeyframe(this.m, this.d, 0)
     s.qposIndices.forEach((q, i) =>
@@ -307,7 +336,200 @@ export class G1World {
     if (this.pose.z < 0.65 || this.pose.tilt > 0.45)
       throw new Error('G1 lost upright balance. Reset the model.')
   }
+  *scriptedStep(raw: G1StepPlan, side: SwingSide) {
+    const plan = validateG1StepPlan(raw, this.spec)
+    this.beginScripted(side)
+    yield* this.executeSupportedStep(
+      plan.stages,
+      side,
+      side === 'left',
+      this.spec.home,
+      1,
+      1,
+      this.pose.x,
+    )
+  }
+  *scriptedTwoSteps(rawFirst: G1StepPlan, rawChain: G1TwoStepPlan, side: SwingSide) {
+    const first = validateG1StepPlan(rawFirst, this.spec)
+    const plan = validateG1TwoStepPlan(rawChain, this.spec, first)
+    this.beginScripted(side)
+    const initial = this.pose
+    const mirrored = side === 'left'
+    const other: SwingSide = mirrored ? 'right' : 'left'
+    yield* this.executeSupportedStep(first.stages, side, mirrored, this.spec.home, 1, 2, initial.x)
+    // Do not reset or teleport at the boundary. Confirm that the actual dynamic
+    // state is the physically validated recovered first-step configuration.
+    this.checkChainBoundary(plan, mirrored)
+    const previous = mirrored
+      ? mirrorG1Target(plan.secondInitialControls, this.spec.actuatorNames)
+      : plan.secondInitialControls
+    yield* this.executeSupportedStep(plan.secondStages, other, mirrored, previous, 2, 2, initial.x)
+    if (
+      this.pose.x - initial.x < 0.07 ||
+      Math.abs(this.pose.y - initial.y) > 0.045 ||
+      this.padContacts !== 8 ||
+      Math.abs(this.time - 17.46) > 1e-8
+    )
+      throw new Error('G1 did not complete the verified two-step recovery. Reset the model.')
+  }
+  private beginScripted(side: SwingSide) {
+    expects(side === 'left' || side === 'right', 'swing side')
+    expects(
+      !this.stepped &&
+        this.time === 0 &&
+        this.padContacts === 8 &&
+        this.pose.tilt < 0.05 &&
+        this.pose.z > 0.78 &&
+        this.pose.z < 0.81 &&
+        Math.hypot(...Array.from((this.d.qvel as Float64Array).slice(0, 6))) < 0.08,
+      'reset to verified standing before a scripted step',
+    )
+    this.stepped = true
+  }
+  private checkChainBoundary(plan: G1TwoStepPlan, mirrored: boolean) {
+    const nominal = plan.nominalBoundaryQpos
+    const q = this.d.qpos as Float64Array
+    expects(
+      Math.abs(this.time - plan.boundaryTime) < 1e-8 &&
+        this.padContacts === 8 &&
+        this.pose.tilt < 0.06 &&
+        Math.hypot(...Array.from((this.d.qvel as Float64Array).slice(0, 6))) < 0.08,
+      'two-step boundary must be settled on both feet',
+    )
+    expects(
+      Math.hypot(q[0] - nominal[0], q[1] - (mirrored ? -nominal[1] : nominal[1]), q[2] - nominal[2]) <
+        0.015,
+      'two-step boundary base displacement',
+    )
+    const joints = this.spec.qposIndices.map((i) => nominal[i])
+    const expected = mirrored ? mirrorG1Target(joints, this.spec.actuatorNames) : joints
+    expects(
+      this.joints.every((x, i) => Math.abs(x - expected[i]) < 0.05),
+      'two-step boundary joint posture',
+    )
+    const controls = mirrored
+      ? mirrorG1Target(plan.secondInitialControls, this.spec.actuatorNames)
+      : plan.secondInitialControls
+    expects(
+      controls.every((x, i) => Math.abs(x - this.targets[i]) < 1e-7),
+      'two-step boundary continuous controls',
+    )
+    for (const side of ['left', 'right'] as const) {
+      const name = side + '_ankle_roll_link'
+      const body = this.bodies.get(name)!
+      const other = side === 'left' ? 'right' : 'left'
+      const target = plan.nominalBoundaryFeet[mirrored ? other : side]
+      const foot = Array.from((this.d.xpos as Float64Array).slice(3 * body, 3 * body + 3))
+      expects(
+        Math.hypot(
+          foot[0] - target[0],
+          foot[1] - (mirrored ? -target[1] : target[1]),
+          foot[2] - target[2],
+        ) < 0.025,
+        'two-step boundary foot placement',
+      )
+    }
+  }
+  private *executeSupportedStep(
+    stages: G1StepPlan['stages'],
+    side: SwingSide,
+    mirrored: boolean,
+    initialControls: number[],
+    stepIndex: number,
+    stepCount: number,
+    totalStartX: number,
+  ) {
+    const swing = side === 'left' ? 0 : 1
+    const stance = 1 - swing
+    const footIds = ['left_ankle_roll_link', 'right_ankle_roll_link'].map((name) =>
+      this.bodies.get(name)!,
+    )
+    expects(
+      footIds.every((id) => Number.isInteger(id)),
+      'named feet',
+    )
+    const footPosition = (i: number) =>
+      Array.from((this.d.xpos as Float64Array).slice(3 * footIds[i], 3 * footIds[i] + 3))
+    const initialFeet = [footPosition(0), footPosition(1)]
+    const initialRoot = this.pose
+    let previous = initialControls.slice()
+    let consecutiveLift = 0
+    let longestLift = 0
+    let maxClearance = 0
+    let lifted = false
+    let planted = false
+    let peakTilt = 0
+    let maxStanceSlip = 0
+    for (const stage of stages) {
+      const target = mirrored ? mirrorG1Target(stage.target, this.spec.actuatorNames) : stage.target
+      for (let i = 1; i <= stage.steps; i++) {
+        const t = i / stage.steps,
+          b = t * t * t * (10 + t * (-15 + 6 * t))
+        this.step(previous.map((q, j) => q + (target[j] - q) * b))
+        const pose = this.pose
+        peakTilt = Math.max(peakTilt, pose.tilt)
+        if (pose.tilt > 0.18 || pose.z < 0.68)
+          throw new Error('G1 scripted step left its tested balance envelope. Reset.')
+        const pads = this.pads
+        if (pads.size === 0) throw new Error('G1 lost both foot contacts. Reset.')
+        const has = (g: number) => [...this.groups[g]].some((id) => pads.has(id))
+        const swingPhase = stage.name === 'swing-lift' || stage.name === 'swing-plant'
+        const clearance = Math.min(
+          ...[...this.groups[swing]].map((id) => this.d.geom_xpos[id * 3 + 2] - this.m.geom_size[id * 3]),
+        )
+        if (swingPhase) {
+          if (!has(stance)) throw new Error('G1 stance foot lost support during swing. Reset.')
+          maxClearance = Math.max(maxClearance, clearance)
+          const stancePosition = footPosition(stance)
+          maxStanceSlip = Math.max(
+            maxStanceSlip,
+            Math.hypot(
+              stancePosition[0] - initialFeet[stance][0],
+              stancePosition[1] - initialFeet[stance][1],
+            ),
+          )
+          if (maxStanceSlip > 0.03)
+            throw new Error('G1 stance slipped outside the tested envelope. Reset.')
+          if (!has(swing) && clearance > 0.004) {
+            lifted = true
+            longestLift = Math.max(longestLift, ++consecutiveLift)
+          } else consecutiveLift = 0
+          if (lifted && has(swing)) planted = true
+        }
+        this.stepTelemetry = {
+          stage: stage.name,
+          side,
+          stepIndex,
+          stepCount,
+          totalRootAdvance: pose.x - totalStartX,
+          swingClearance: maxClearance,
+          rootAdvance: pose.x - initialRoot.x,
+          footAdvance: footPosition(swing)[0] - initialFeet[swing][0],
+          supportedLiftSeconds: longestLift * this.dt,
+          peakTilt,
+        }
+        yield
+      }
+      previous = target.slice()
+    }
+    const end = this.stepTelemetry!
+    const pads = this.pads
+    const grounded = this.groups.every((group) => [...group].filter((id) => pads.has(id)).length >= 3)
+    if (
+      !lifted ||
+      !planted ||
+      end.swingClearance < 0.012 ||
+      end.supportedLiftSeconds < 0.1 ||
+      end.footAdvance < 0.045 ||
+      end.rootAdvance < 0.012 ||
+      !grounded ||
+      this.pose.tilt > 0.06 ||
+      Math.hypot(...Array.from((this.d.qvel as Float64Array).slice(0, 6))) > 0.08
+    )
+      throw new Error('G1 did not complete the verified one-step recovery. Reset the model.')
+  }
   *move(target: PoseTarget) {
+    expects(!this.stepped, 'reset after a scripted step before another pose test')
     const from = this.joints
     const to = this.spec[target === 'stand' ? 'home' : 'squat']
     const duration = Math.round(3 / this.dt)

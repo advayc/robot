@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="648" viewBox="0 0 1080 648" role="img" aria-labelledby="title desc">
+<title id="title">Trained planar RGB locator: experimental diagnostics</title>
+<desc id="desc">Actual native RGB render and pixel training labels are used offline. Frozen spatial and fragment MLPs read only camera pixels. One heldout false confirmation blocks learned motion.</desc>
+<rect width="1080" height="648" fill="#fdfdfc"/>
+<text x="38" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="38" dy="0">G1 / LEARNED RGB DIAGNOSTIC</tspan>
+</text>
+<rect x="38" y="75" width="315" height="115" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="111.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Native rendered training</tspan>
+</text>
+<text x="53" y="142.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">320 RGB scenes · 96 calibration</tspan>
+<tspan x="53" dy="23.94">Depth-tested labels, offline only</tspan>
+</text>
+<rect x="383" y="75" width="315" height="115" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="398" y="111.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Frozen inference</tspan>
+</text>
+<text x="398" y="142.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">128×128 RGB → 64×64 pool</tspan>
+<tspan x="398" dy="23.94">Center 147→32→16→7 MLP</tspan>
+</text>
+<rect x="728" y="75" width="315" height="115" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="743" y="111.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="743" dy="0">Fragment guard</tspan>
+</text>
+<text x="743" y="142.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="743" dy="0">3→12→4 appearance MLP</tspan>
+<tspan x="743" dy="23.94">Duplicate / clipping abstention</tspan>
+</text>
+<polyline points="353,133 383,133" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374.22 137.79 L383 133 L374.22 128.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="698,133 728,133" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M719.22 137.79 L728 133 L719.22 128.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="240" width="315" height="115" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="276.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">160 independent renders</tspan>
+</text>
+<text x="53" y="307.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">480 color decisions</tspan>
+<tspan x="53" dy="23.94">Frozen thresholds and artifact</tspan>
+</text>
+<rect x="383" y="240" width="315" height="115" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="398" y="276.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Learned: 353 correct</tspan>
+</text>
+<text x="398" y="307.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">126 abstain, 1 false visible</tspan>
+<tspan x="398" dy="23.94">0 false absent</tspan>
+</text>
+<rect x="728" y="240" width="315" height="115" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="743" y="276.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="743" dy="0">Combined veto: 351 correct</tspan>
+</text>
+<text x="743" y="307.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="743" dy="0">128 abstain, 1 false visible</tspan>
+<tspan x="743" dy="23.94">0 false absent</tspan>
+</text>
+<polyline points="353,297 383,297" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374.22 301.79 L383 297 L374.22 292.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="698,297 728,297" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M719.22 301.79 L728 297 L719.22 292.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,190 540,240" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M535.21 231.22 L540 240 L544.79 231.22" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="408" width="315" height="115" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="53" y="444.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Baseline: 249 correct</tspan>
+</text>
+<text x="53" y="475.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">62 abstain, 28 false visible</tspan>
+<tspan x="53" dy="23.94">141 false absent</tspan>
+</text>
+<polyline points="195,355 195,408" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190.21 399.22 L195 408 L199.79 399.22" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="383" y="408" width="660" height="115" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="398" y="444.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Read-only diagnostic gate</tspan>
+</text>
+<text x="398" y="475.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">Fresh RGB query / uncertain reading / stop only.</tspan>
+<tspan x="398" dy="23.94">No learned vision-derived movement or conditional dispatch.</tspan>
+</text>
+<polyline points="885,355 885,408" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880.21 399.22 L885 408 L889.79 399.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="38" y="567.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="38" dy="0">Heldout mean correct localization: learned 1.11 cm / baseline 0.32 cm. The baseline is more precise when correct.</tspan>
+</text>
+<text x="38" y="595.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="38" dy="0">Separate untrained language grammar and attributed pretrained G1 actor remain unchanged.</tspan>
+</text>
+<text x="38" y="623.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="38" dy="0">Planar simulated paint layer only. Not a general vision-language-action model or hardware policy.</tspan>
+</text>
+</svg>

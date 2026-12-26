@@ -83,3 +83,5 @@ initial displacement, stiffness units and integration time. Record full
 vertex trajectories, contact/penetration criteria and residuals before
 comparing elapsed time on named hardware. Until a real experiment produces
 those measurements, the browser lab remains a transparent MuJoCo baseline.
+
+[Separate pinned NeDO source qualification and portable conventional trace](nedo-qualification-plan.md): the exact upstream source rejects CUDA-unavailable execution; a small asset-free procedural upstream smoke config is prepared but not run. We now also retain actual native and independent WASM full mesh/ball trajectories for the existing canonical 40kPa drop: 61 measured 81-vertex frames and 1,501 per-tick rigid-ball samples match at nine-decimal stored precision, including exact 1,246 contact ticks. No neural solver or unapproved checkpoint is shipped.

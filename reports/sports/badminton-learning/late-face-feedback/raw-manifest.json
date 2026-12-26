@@ -1,0 +1,14 @@
+{
+  "final-summary.json": {
+    "uncompressedSha256": "975129972844f721f8896e9224dcaa8b92565d9c12cc92a00a05fcf460f91dd8",
+    "uncompressedBytes": 2809
+  },
+  "development.json.gz": {
+    "uncompressedSha256": "c6445e4286537ce924d40cd6cc345c6d53b24b3f25b5271b061a2910e8f0203e",
+    "uncompressedBytes": 1220484
+  },
+  "protocol.json": {
+    "uncompressedSha256": "df8585fe72cb0dc42a6ebfe9a6c43b30e81a93c3be4d9ca27ed71a51f5315501",
+    "uncompressedBytes": 1118
+  }
+}

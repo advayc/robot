@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-upstream-synthetic-volleyball-ppo-reference",
+  "upstream": "https://github.com/matthewhamilton3141/humanoid-volleyball.git",
+  "upstreamRevision": "eddac66d5a1e07e592fed6fb707476c870949a6b",
+  "mjlabRevision": "447b0edb93844cc6ea25ff1a0aab8dd8ee173730",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "trainEnvs": 32,
+  "iterations": 3,
+  "nominalTransitions": 2304,
+  "trainingSeconds": 27.075181664999945,
+  "motionSha256": "c592de5e8dc80a0285ced4a1cd07cbc96a749a45bcf28aaa9d9fd5d4c7e42559",
+  "checkpointSha256": "99f6308190fb461ac4a4a11a906e75bac9fa4c57b4b2b166032caf2886f0b161",
+  "checkpointPath": "runs/g1_spike/2026-12-26_07-13-04_synthetic_reference_smoke/model_2.pt",
+  "evaluation": {
+    "seed": 2719,
+    "task": "Spike-G1-Easy",
+    "attempts": 32,
+    "counts": {
+      "hit": 0,
+      "land_in": 0,
+      "netted": 0,
+      "bad_touch": 0,
+      "fall": 32
+    },
+    "unfinished": 0,
+    "clean": 0,
+    "device": "cuda:0",
+    "scope": "Independent first-attempt standing synthetic-reference smoke; not a solved policy."
+  },
+  "scope": "Only a bounded smoke; no private motion data, legal rally or general success claims."
+}

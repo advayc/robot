@@ -1,0 +1,3568 @@
+{
+  "modelSha256": "d5c5448cb31c4a64f322ce7eca610350cbb0ac0ee88e48cafe232c096c1f35e3",
+  "backend": "MuJoCo CPU",
+  "student": "Nearest successful physical teacher exemplar and optional local kinematic feedback",
+  "teacherGate": {
+    "narrow": {
+      "trials": 12,
+      "qualified": 12,
+      "rate": 1.0
+    }
+  },
+  "evaluationSeed": 183721,
+  "trainedContexts": 23,
+  "summary": {
+    "prior": {
+      "narrow": {
+        "trials": 24,
+        "qualified": 5,
+        "active": 24,
+        "recovered": 24
+      }
+    },
+    "learned_retrieval": {
+      "narrow": {
+        "trials": 24,
+        "qualified": 7,
+        "active": 23,
+        "recovered": 24
+      }
+    },
+    "learned_retrieval_feedback": {
+      "narrow": {
+        "trials": 24,
+        "qualified": 7,
+        "active": 24,
+        "recovered": 24
+      }
+    }
+  },
+  "results": [
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-0",
+        "speedMps": 9.30005962091315,
+        "heightMeters": 3.344606678837635,
+        "lateralMeters": -0.30899903917773697,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995375648175,
+          -0.30899903917773697,
+          3.3446926948191544
+        ],
+        "velocity": [
+          -9.30005962091315,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.43199642274521105,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.4673976992510068,
+            "landing_y": -0.028987265693415754,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.062034064002742105,
+            "min_root_height": 0.7831161009522121,
+            "final_height": 0.7842449604267414,
+            "final_tilt": 0.007486818446660199,
+            "final_speed": 0.05098566564392511,
+            "final_pads": 8,
+            "max_racket_speed": 1.3110978540069398,
+            "contact_time": 0.6240000000000004,
+            "hit_racket_speed": 1.2777062382523372,
+            "max_outbound_speed": 5.92395913793027,
+            "minimum_gap": 0.09700783557570881,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.054996846685877204,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4449999928474426,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.04533227461621654,
+            "landing_x": 1.3952680285097132,
+            "landing_y": 0.6519973374256677,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.05626908711507194,
+            "min_root_height": 0.783297014515444,
+            "final_height": 0.7842574297584181,
+            "final_tilt": 0.008096556944379314,
+            "final_speed": 0.03998172442609973,
+            "final_pads": 8,
+            "max_racket_speed": 1.260443468413371,
+            "contact_time": 0.6260000000000004,
+            "hit_racket_speed": 1.2475048272388498,
+            "max_outbound_speed": 5.977975204590248,
+            "minimum_gap": 0.07666836714239503,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052887666600575506,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.0360000000000007
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -2.036120336523951,
+            -0.043526545773965995,
+            0.7526155279669573,
+            1.8990125042521298,
+            -1.506547979917053,
+            1.445492941332339,
+            -0.00582171215419477,
+            0.4449999928474426,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.26468051556784195,
+            "landing_x": 1.8370637742314848,
+            "landing_y": 0.7729049449331257,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.05510110583701181,
+            "min_root_height": 0.7833340087762126,
+            "final_height": 0.7842602125979015,
+            "final_tilt": 0.008210972684944052,
+            "final_speed": 0.037827980293181344,
+            "final_pads": 8,
+            "max_racket_speed": 1.233265005619089,
+            "contact_time": 0.6260000000000004,
+            "hit_racket_speed": 1.2165900273019912,
+            "max_outbound_speed": 6.767829937325459,
+            "minimum_gap": 0.06660218101681833,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052541806760449006,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 0.9880000000000008
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-1",
+        "speedMps": 9.003319763476823,
+        "heightMeters": 3.365578457468861,
+        "lateralMeters": -0.29523744512712946,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995065825996,
+          -0.29523744512712946,
+          3.365667308101658
+        ],
+        "velocity": [
+          -9.003319763476823,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.4498008141913907,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.35094799447341923,
+            "landing_y": 0.14002669303354126,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.06205406919746775,
+            "min_root_height": 0.7831089507036669,
+            "final_height": 0.7842493644365351,
+            "final_tilt": 0.007736274961093346,
+            "final_speed": 0.052120690235115716,
+            "final_pads": 8,
+            "max_racket_speed": 1.3185370314459777,
+            "contact_time": 0.6420000000000005,
+            "hit_racket_speed": 1.2954891830595623,
+            "max_outbound_speed": 5.8822520775944245,
+            "minimum_gap": 0.03299965054123665,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05443388727229573,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4450000009536743,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.270821418034911,
+            "landing_y": 0.0920237405411011,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.0562983370987805,
+            "min_root_height": 0.7832979964140354,
+            "final_height": 0.7842560218699225,
+            "final_tilt": 0.008013832011188143,
+            "final_speed": 0.03970481557272904,
+            "final_pads": 8,
+            "max_racket_speed": 1.253343648461826,
+            "contact_time": 0.6400000000000005,
+            "hit_racket_speed": 1.2528443493413393,
+            "max_outbound_speed": 1.4992967314368202,
+            "minimum_gap": 0.04650139168576229,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05305593710235629,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9562670931929549,
+            0.05347275620156336,
+            0.7445135913195883,
+            1.9020703487739121,
+            -1.4891430936347352,
+            1.5701429229398702,
+            0.009713491833577798,
+            0.4450000009536743,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.33892797779873324,
+            "landing_y": 0.6902967315044133,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05698629995892421,
+            "min_root_height": 0.7832645552855748,
+            "final_height": 0.7842561207005516,
+            "final_tilt": 0.0080595915078753,
+            "final_speed": 0.042106830550384784,
+            "final_pads": 8,
+            "max_racket_speed": 1.320124602637176,
+            "contact_time": 0.6420000000000005,
+            "hit_racket_speed": 1.2320683271313073,
+            "max_outbound_speed": 5.728785836163519,
+            "minimum_gap": 0.0558082300337933,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.0531212029075282,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-2",
+        "speedMps": 9.124607575251016,
+        "heightMeters": 3.3550857485057284,
+        "lateralMeters": -0.28197530238544605,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995196116347,
+          -0.28197530238544605,
+          3.355173418244352
+        ],
+        "velocity": [
+          -9.124607575251016,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.44252354548493905,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.249836937862153,
+            "landing_y": 0.05150217602382355,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.06213520628170155,
+            "min_root_height": 0.7831115154255195,
+            "final_height": 0.7842459948856996,
+            "final_tilt": 0.0075441361624957355,
+            "final_speed": 0.051462044727582444,
+            "final_pads": 8,
+            "max_racket_speed": 1.3068495852433644,
+            "contact_time": 0.6340000000000005,
+            "hit_racket_speed": 1.284420573496527,
+            "max_outbound_speed": 1.5333172193320745,
+            "minimum_gap": 0.05998186598445771,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.054716403699337196,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.8680660724639893,
+            -0.4904663860797882,
+            0.9394038915634155,
+            1.5405595302581787,
+            -1.6596859693527222,
+            1.5889610052108765,
+            -0.14687760174274445,
+            0.3999999883174896,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.5938659835819259,
+            "landing_y": -0.32772112232921247,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05420544144263203,
+            "min_root_height": 0.783378951463737,
+            "final_height": 0.7842609870136779,
+            "final_tilt": 0.008183707657455323,
+            "final_speed": 0.03473973818984724,
+            "final_pads": 8,
+            "max_racket_speed": 0.5393887467758041,
+            "contact_time": 0.6560000000000005,
+            "hit_racket_speed": 0.4781431815917577,
+            "max_outbound_speed": 2.5774803336821352,
+            "minimum_gap": 0.09009498121039397,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.053397824810303196,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.8971771634195527,
+            -0.5094989115913231,
+            0.9339107558152939,
+            1.543083059755015,
+            -1.6552239659471326,
+            1.5485222417673792,
+            -0.14163617461141922,
+            0.3999999883174896,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -1.0308847139003614,
+            "landing_x": 0.26625003709385026,
+            "landing_y": -0.3731398953982927,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05243617303967039,
+            "min_root_height": 0.7834297669340561,
+            "final_height": 0.7842649585299738,
+            "final_tilt": 0.008352413189087625,
+            "final_speed": 0.03188030018449036,
+            "final_pads": 8,
+            "max_racket_speed": 0.5123634227456997,
+            "contact_time": 0.6560000000000005,
+            "hit_racket_speed": 0.4020927610205181,
+            "max_outbound_speed": 3.927563563135348,
+            "minimum_gap": 0.09173281278697416,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052893533549723176,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.312000000000001
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-3",
+        "speedMps": 9.154821899685292,
+        "heightMeters": 3.392764288264516,
+        "lateralMeters": -0.3004604823691853,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995227770402,
+          -0.3004604823691853,
+          3.3928516686949024
+        ],
+        "velocity": [
+          -9.154821899685292,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.4407106860188825,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -1.002453723844664,
+            "landing_x": 0.3137766983327028,
+            "landing_y": 0.2404778121074186,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.062071244632246114,
+            "min_root_height": 0.7831125310120831,
+            "final_height": 0.784246567764,
+            "final_tilt": 0.007577235827972542,
+            "final_speed": 0.051473031043722806,
+            "final_pads": 8,
+            "max_racket_speed": 1.2990716664618946,
+            "contact_time": 0.6340000000000005,
+            "hit_racket_speed": 1.2906443981945512,
+            "max_outbound_speed": 4.240779310888721,
+            "minimum_gap": 0.09851650988666967,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05464372280306029,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.2180000000000009
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.962759256362915,
+            -0.5688421726226807,
+            0.902076780796051,
+            1.522864580154419,
+            -1.7399567365646362,
+            1.1937119960784912,
+            -0.04503191262483597,
+            0.46382298254966736,
+            0.3420140743255615
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.18871353360256377,
+            "landing_x": 1.3789217375362535,
+            "landing_y": 0.982435868909776,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.051523171187492126,
+            "min_root_height": 0.7834348447058738,
+            "final_height": 0.7842778978190441,
+            "final_tilt": 0.009102061226335287,
+            "final_speed": 0.03335255993149247,
+            "final_pads": 8,
+            "max_racket_speed": 0.9487603632092814,
+            "contact_time": 0.6420000000000005,
+            "hit_racket_speed": 0.614691447685776,
+            "max_outbound_speed": 5.59715097884799,
+            "minimum_gap": 0.061021572751396636,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.053349791529804236,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.0900000000000007
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9523700166748932,
+            -0.5630129772618326,
+            0.9006214579488963,
+            1.5226614829654708,
+            -1.7381627505729698,
+            1.2051948261473961,
+            -0.04386512997140751,
+            0.46382298254966736,
+            0.3420140743255615
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.12289546220163712,
+            "landing_x": 1.290276878539309,
+            "landing_y": 0.9557639437929666,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.05221889070518865,
+            "min_root_height": 0.7834135433410843,
+            "final_height": 0.784277242179415,
+            "final_tilt": 0.009088934989286198,
+            "final_speed": 0.03466191373410446,
+            "final_pads": 8,
+            "max_racket_speed": 0.9476870861813368,
+            "contact_time": 0.6420000000000005,
+            "hit_racket_speed": 0.6174845609289932,
+            "max_outbound_speed": 5.439904248592406,
+            "minimum_gap": 0.059060552013626685,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.053446391341336524,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.1020000000000008
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-4",
+        "speedMps": 8.864141986070372,
+        "heightMeters": 3.420111016836336,
+        "lateralMeters": -0.28538366200782384,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994909679458,
+          -0.28538366200782384,
+          3.4202012623556484
+        ],
+        "velocity": [
+          -8.864141986070372,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.45815148083577767,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.8486123197743757,
+            "landing_y": 0.20303707634000864,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05623772949969669,
+            "min_root_height": 0.7832961622739332,
+            "final_height": 0.7842587873354887,
+            "final_tilt": 0.008175346926558564,
+            "final_speed": 0.040236376418954646,
+            "final_pads": 8,
+            "max_racket_speed": 1.2617705851402519,
+            "contact_time": 0.6520000000000005,
+            "hit_racket_speed": 1.2615111474419085,
+            "max_outbound_speed": 2.328445388446164,
+            "minimum_gap": 0.05115669152728659,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052821682552999155,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4330000145435333,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.11673629288492667,
+            "landing_x": 1.856995969658418,
+            "landing_y": 0.4869710267039123,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.05606474615444486,
+            "min_root_height": 0.783304801210267,
+            "final_height": 0.7842558688371024,
+            "final_tilt": 0.00799700923538712,
+            "final_speed": 0.039208415811450535,
+            "final_pads": 8,
+            "max_racket_speed": 1.2454247916718186,
+            "contact_time": 0.6500000000000005,
+            "hit_racket_speed": 1.2005449442365215,
+            "max_outbound_speed": 7.202138839494003,
+            "minimum_gap": 0.07482800122330611,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05300717254097795,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 0.9800000000000008
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -2.0364834860055363,
+            -0.055786885254734506,
+            0.7511357585873425,
+            1.892102502111461,
+            -1.5079935025746976,
+            1.4202748332843504,
+            -0.007325226502935198,
+            0.4330000145435333,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.41016362780179055,
+            "landing_y": 0.24315470999663677,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05537331055144278,
+            "min_root_height": 0.7833281877162019,
+            "final_height": 0.7842573191735043,
+            "final_tilt": 0.008050978543562376,
+            "final_speed": 0.03779815942650097,
+            "final_pads": 8,
+            "max_racket_speed": 1.270257331347386,
+            "contact_time": 0.6480000000000005,
+            "hit_racket_speed": 1.2424065566806637,
+            "max_outbound_speed": 5.200814940535335,
+            "minimum_gap": 0.06907409765716142,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052824213376157364,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-5",
+        "speedMps": 9.340342490351047,
+        "heightMeters": 3.3553526085175758,
+        "lateralMeters": -0.32751296822497805,
+        "delaySeconds": 0.45,
+        "position": [
+          1.807999541544639,
+          -0.32751296822497805,
+          3.3554382535734493
+        ],
+        "velocity": [
+          -9.340342490351047,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.4295794505789372,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.2114926374911852,
+            "landing_y": 0.27838562973669145,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.06209284373000075,
+            "min_root_height": 0.7831175036298489,
+            "final_height": 0.7842430381329966,
+            "final_tilt": 0.007376770708110591,
+            "final_speed": 0.05060015202898681,
+            "final_pads": 8,
+            "max_racket_speed": 1.2986449051743438,
+            "contact_time": 0.6200000000000004,
+            "hit_racket_speed": 1.2735288072472046,
+            "max_outbound_speed": 1.860644772768583,
+            "minimum_gap": 0.12417082069893613,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.055093440100107666,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_rim_22"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.39899998903274536,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": false,
+            "active": false,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -3.1647811518738855,
+            "landing_y": -0.32751296822497805,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.056300652857153764,
+            "min_root_height": 0.783312604930886,
+            "final_height": 0.7842469037358707,
+            "final_tilt": 0.007471722611481308,
+            "final_speed": 0.03719062807462429,
+            "final_pads": 8,
+            "max_racket_speed": 1.2218703614322333,
+            "contact_time": null,
+            "hit_racket_speed": null,
+            "max_outbound_speed": 0.0,
+            "minimum_gap": 0.12921401468375524,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05411513461693278,
+            "first_contact_pair": null,
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -2.0413051751526687,
+            -0.05396646538122299,
+            0.7574296080121049,
+            1.8955527029973702,
+            -1.5138147669699655,
+            1.4237069696856288,
+            -0.012455554578861458,
+            0.39899998903274536,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -1.4521312622365814,
+            "landing_x": 0.0304391287997647,
+            "landing_y": 0.6537423811885941,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05499703332802913,
+            "min_root_height": 0.7833488188489112,
+            "final_height": 0.7842520013326048,
+            "final_tilt": 0.007718746315748064,
+            "final_speed": 0.035494090691842256,
+            "final_pads": 8,
+            "max_racket_speed": 1.1987891161943471,
+            "contact_time": 0.6160000000000004,
+            "hit_racket_speed": 1.1679741048099244,
+            "max_outbound_speed": 2.480533767231859,
+            "minimum_gap": 0.13012806280226974,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05349554854103099,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.7020000000000013
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-6",
+        "speedMps": 9.247476433423381,
+        "heightMeters": 3.3583151095407433,
+        "lateralMeters": -0.2841501667570035,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995322913114,
+          -0.2841501667570035,
+          3.35840161457105
+        ],
+        "velocity": [
+          -9.247476433423381,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.4351514139945971,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -1.0798340525138626,
+            "landing_x": 0.26444124509093897,
+            "landing_y": 0.2479046963927372,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.06206570159449548,
+            "min_root_height": 0.7831149038432424,
+            "final_height": 0.7842451252406285,
+            "final_tilt": 0.007495250997733491,
+            "final_speed": 0.05109436655648357,
+            "final_pads": 8,
+            "max_racket_speed": 1.3065543147614795,
+            "contact_time": 0.6280000000000004,
+            "hit_racket_speed": 1.2861364168571776,
+            "max_outbound_speed": 4.1585691010647,
+            "minimum_gap": 0.09270511763176807,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05485716040188553,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.2260000000000009
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.962759256362915,
+            -0.5688421726226807,
+            0.902076780796051,
+            1.522864580154419,
+            -1.7399567365646362,
+            1.1937119960784912,
+            -0.04503191262483597,
+            0.45782298254966736,
+            0.3420140743255615
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.07685320759462107,
+            "landing_x": 1.2299661653466134,
+            "landing_y": 0.9516216246250201,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.051578828162876414,
+            "min_root_height": 0.7834346663565418,
+            "final_height": 0.7842769301316888,
+            "final_tilt": 0.009045413442074508,
+            "final_speed": 0.03324706197637648,
+            "final_pads": 8,
+            "max_racket_speed": 0.9456940072412919,
+            "contact_time": 0.6360000000000005,
+            "hit_racket_speed": 0.6107361381364124,
+            "max_outbound_speed": 5.335563576519872,
+            "minimum_gap": 0.05282809291606625,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05334288124543063,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.1060000000000008
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9291410874675232,
+            -0.5436695136151398,
+            0.910621643517766,
+            1.5190002121576978,
+            -1.7473631628853314,
+            1.2406346037009357,
+            -0.05338075392987746,
+            0.45782298254966736,
+            0.3420140743255615
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.2744012502728058,
+            "landing_y": 0.7561320268744701,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05393756631755497,
+            "min_root_height": 0.7833629612735079,
+            "final_height": 0.7842738525949879,
+            "final_tilt": 0.008952935418908717,
+            "final_speed": 0.037625032236458675,
+            "final_pads": 8,
+            "max_racket_speed": 0.9345161196259882,
+            "contact_time": 0.6360000000000005,
+            "hit_racket_speed": 0.5922336514074119,
+            "max_outbound_speed": 3.995185711482454,
+            "minimum_gap": 0.055624432613622855,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05363566691269761,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-7",
+        "speedMps": 9.243638068865526,
+        "heightMeters": 3.340628804692015,
+        "lateralMeters": -0.28724796543315684,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995319028384,
+          -0.28724796543315684,
+          3.3407153456388072
+        ],
+        "velocity": [
+          -9.243638068865526,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.4353817158680685,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.07878699954541886,
+            "landing_x": 1.6651900479273734,
+            "landing_y": 0.5333749233520261,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.06202702634539925,
+            "min_root_height": 0.7831146345699812,
+            "final_height": 0.7842460287781098,
+            "final_tilt": 0.007547367212160403,
+            "final_speed": 0.051246027599298125,
+            "final_pads": 8,
+            "max_racket_speed": 1.3108340382972297,
+            "contact_time": 0.6280000000000004,
+            "hit_racket_speed": 1.2859879243300074,
+            "max_outbound_speed": 6.701096623673379,
+            "minimum_gap": 0.07451501792733524,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.054859123480840516,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 0.9900000000000008
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.962759256362915,
+            -0.5688421726226807,
+            0.902076780796051,
+            1.522864580154419,
+            -1.7399567365646362,
+            1.1937119960784912,
+            -0.04503191262483597,
+            0.45782298254966736,
+            0.3420140743255615
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.2814681028921463,
+            "landing_y": 0.6076442252970194,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.0516248269637847,
+            "min_root_height": 0.783434403799136,
+            "final_height": 0.7842762752428422,
+            "final_tilt": 0.00900736528454611,
+            "final_speed": 0.03318469017027951,
+            "final_pads": 8,
+            "max_racket_speed": 0.9452456478619162,
+            "contact_time": 0.6340000000000005,
+            "hit_racket_speed": 0.5991474848401791,
+            "max_outbound_speed": 3.0295009013481193,
+            "minimum_gap": 0.06627074047768826,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05343426076884836,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.8873864330168402,
+            -0.520816812566408,
+            0.9044061947144904,
+            1.5177402739088806,
+            -1.7399163604515828,
+            1.2954248885438928,
+            -0.04905107984543971,
+            0.45782298254966736,
+            0.3420140743255615
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.18702035250369747,
+            "landing_x": 1.3774453306959413,
+            "landing_y": 0.9506197603481572,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.056291589532709185,
+            "min_root_height": 0.7832870893360266,
+            "final_height": 0.7842715146956623,
+            "final_tilt": 0.00890973367288571,
+            "final_speed": 0.04245107577937608,
+            "final_pads": 8,
+            "max_racket_speed": 0.9146275696889631,
+            "contact_time": 0.6360000000000005,
+            "hit_racket_speed": 0.5804675975842915,
+            "max_outbound_speed": 5.5680318737338474,
+            "minimum_gap": 0.059160579569425914,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.053944810587341435,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.0860000000000007
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-8",
+        "speedMps": 9.10754397346899,
+        "heightMeters": 3.385515342200704,
+        "lateralMeters": -0.30922399349544316,
+        "delaySeconds": 0.45,
+        "position": [
+          1.807999517810031,
+          -0.30922399349544316,
+          3.385603176174752
+        ],
+        "velocity": [
+          -9.10754397346899,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.4435473615918606,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -0.9574198284389142,
+            "landing_x": 0.34739575918449506,
+            "landing_y": 0.24064065663938636,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.06207898679066144,
+            "min_root_height": 0.7831112523715278,
+            "final_height": 0.7842472742723671,
+            "final_tilt": 0.007617516925436754,
+            "final_speed": 0.05166426687251862,
+            "final_pads": 8,
+            "max_racket_speed": 1.3131602895025716,
+            "contact_time": 0.6360000000000005,
+            "hit_racket_speed": 1.2915214091475444,
+            "max_outbound_speed": 4.30130291001303,
+            "minimum_gap": 0.08188154646187946,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05459446985892971,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.2080000000000009
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.104435443878174,
+            -0.5243295431137085,
+            0.9823430776596069,
+            1.4623826742172241,
+            -1.518475890159607,
+            1.3592227697372437,
+            -0.07353699207305908,
+            0.3553970754146576,
+            0.3019300401210785
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.2857944067714477,
+            "landing_y": -0.5547096056174233,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.04100544043551858,
+            "min_root_height": 0.7837456735468475,
+            "final_height": 0.7842675651137544,
+            "final_tilt": 0.008588882157165533,
+            "final_speed": 0.01551086975685687,
+            "final_pads": 8,
+            "max_racket_speed": 0.4536533624440989,
+            "contact_time": 0.6580000000000005,
+            "hit_racket_speed": 0.40262637226267034,
+            "max_outbound_speed": 1.4746947918520426,
+            "minimum_gap": 0.10863736915273461,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.050636744253977156,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -2.052680131414028,
+            -0.48964074531303103,
+            0.9758835716145408,
+            1.4578176719723506,
+            -1.5115067733887375,
+            1.4451116681458942,
+            -0.07113956421469189,
+            0.3553970754146576,
+            0.3019300401210785
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.9874628465963706,
+            "landing_y": -0.6666919778100605,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.044678605146733184,
+            "min_root_height": 0.7836540527968985,
+            "final_height": 0.7842663114818408,
+            "final_tilt": 0.008421841147985236,
+            "final_speed": 0.019475192451986707,
+            "final_pads": 8,
+            "max_racket_speed": 0.44334169317924854,
+            "contact_time": 0.6600000000000005,
+            "hit_racket_speed": 0.35448917786964496,
+            "max_outbound_speed": 1.7271783115350532,
+            "minimum_gap": 0.09594680838866154,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05159843330745986,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-9",
+        "speedMps": 8.95858665012138,
+        "heightMeters": 3.3837453345768393,
+        "lateralMeters": -0.27349024901077235,
+        "delaySeconds": 0.45,
+        "position": [
+          1.807999501643174,
+          -0.27349024901077235,
+          3.3838346288143746
+        ],
+        "velocity": [
+          -8.95858665012138,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.45248480099271726,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -1.296614337513225,
+            "landing_x": 0.1486506718883564,
+            "landing_y": 0.39727078069225663,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05622223053606872,
+            "min_root_height": 0.7832973367725822,
+            "final_height": 0.7842582150951225,
+            "final_tilt": 0.008141034665683557,
+            "final_speed": 0.04007313927456414,
+            "final_pads": 8,
+            "max_racket_speed": 1.2581963572771293,
+            "contact_time": 0.6460000000000005,
+            "hit_racket_speed": 1.2580349962672512,
+            "max_outbound_speed": 4.044561506540082,
+            "minimum_gap": 0.056935149849553855,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05284803231253826,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.262000000000001
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.8680660724639893,
+            -0.4904663860797882,
+            0.9394038915634155,
+            1.5405595302581787,
+            -1.6596859693527222,
+            1.5889610052108765,
+            -0.14687760174274445,
+            0.41399998831748963,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.3507080441953807,
+            "landing_y": -0.23140081426878678,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.054318727768229616,
+            "min_root_height": 0.7833726764924965,
+            "final_height": 0.7842621535356392,
+            "final_tilt": 0.008259555005908682,
+            "final_speed": 0.03535741843209762,
+            "final_pads": 8,
+            "max_racket_speed": 0.5274188477898689,
+            "contact_time": 0.6660000000000005,
+            "hit_racket_speed": 0.4875667524955497,
+            "max_outbound_speed": 1.364451704759547,
+            "minimum_gap": 0.10967819861185457,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.053423617327207656,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.8113212469670703,
+            -0.4562686194590957,
+            0.933946639558812,
+            1.533482948767348,
+            -1.6523326609361553,
+            1.61443,
+            -0.1423918280643283,
+            0.41399998831748963,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.09331161580710676,
+            "landing_y": -0.3035759383988909,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05764970916032017,
+            "min_root_height": 0.7832658648050688,
+            "final_height": 0.784256552707134,
+            "final_tilt": 0.008066310897389233,
+            "final_speed": 0.041972691390491,
+            "final_pads": 8,
+            "max_racket_speed": 0.6269864892350802,
+            "contact_time": 0.6640000000000005,
+            "hit_racket_speed": 0.6243166899836471,
+            "max_outbound_speed": 5.565657756048427,
+            "minimum_gap": 0.08538432613110031,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05402961577167692,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-10",
+        "speedMps": 8.92892014683727,
+        "heightMeters": 3.4351968593265063,
+        "lateralMeters": -0.3099819408456439,
+        "delaySeconds": 0.45,
+        "position": [
+          1.807999498326385,
+          -0.3099819408456439,
+          3.43528645020866
+        ],
+        "velocity": [
+          -8.92892014683727,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.4542647911897639,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.47545515849738634,
+            "landing_y": 0.2446592019310141,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.056234509791503254,
+            "min_root_height": 0.7832968957576011,
+            "final_height": 0.7842582917437984,
+            "final_tilt": 0.008145979827385406,
+            "final_speed": 0.0401148378241187,
+            "final_pads": 8,
+            "max_racket_speed": 1.2593306440362655,
+            "contact_time": 0.6480000000000005,
+            "hit_racket_speed": 1.2591121334039508,
+            "max_outbound_speed": 2.9711348029807545,
+            "minimum_gap": 0.0690151657112979,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05285135769860427,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.47299999809265136,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.2556104532783567,
+            "landing_y": 0.13756125582293707,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05622177381732456,
+            "min_root_height": 0.783293298317319,
+            "final_height": 0.784261544745076,
+            "final_tilt": 0.008337935487213113,
+            "final_speed": 0.04081799961297846,
+            "final_pads": 8,
+            "max_racket_speed": 1.271826645811978,
+            "contact_time": 0.6500000000000005,
+            "hit_racket_speed": 1.259424857728194,
+            "max_outbound_speed": 1.533573380609738,
+            "minimum_gap": 0.050126329316462895,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05261414848231266,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -2.014421100001419,
+            -0.01952458995072217,
+            0.7585979441950836,
+            1.896981154425885,
+            -1.5120535159323834,
+            1.4655508573817597,
+            -0.010906781952481875,
+            0.47299999809265136,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -1.303691988556735,
+            "landing_x": 0.1373462106857703,
+            "landing_y": 0.49387053442236434,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.055833591103580035,
+            "min_root_height": 0.7833051746587997,
+            "final_height": 0.7842629725327833,
+            "final_tilt": 0.008405768510909623,
+            "final_speed": 0.04019583333143527,
+            "final_pads": 8,
+            "max_racket_speed": 1.2573973104635257,
+            "contact_time": 0.6500000000000005,
+            "hit_racket_speed": 1.228457247754815,
+            "max_outbound_speed": 3.939164001648268,
+            "minimum_gap": 0.04240919174517572,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052431186286340276,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.288000000000001
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-11",
+        "speedMps": 9.118814951076631,
+        "heightMeters": 3.4173272674137074,
+        "lateralMeters": -0.27507294934230553,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995190011735,
+          -0.27507294934230553,
+          3.4174149928368474
+        ],
+        "velocity": [
+          -9.118814951076631,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.44287110293540216,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -1.3829402156652277,
+            "landing_x": 0.09671032664775808,
+            "landing_y": 0.23558165395385824,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.06206964614438188,
+            "min_root_height": 0.7831118525123923,
+            "final_height": 0.7842470488680401,
+            "final_tilt": 0.00760406330491234,
+            "final_speed": 0.051589350505926286,
+            "final_pads": 8,
+            "max_racket_speed": 1.297417504239564,
+            "contact_time": 0.6380000000000005,
+            "hit_racket_speed": 1.297417504239564,
+            "max_outbound_speed": 3.9111449676491965,
+            "minimum_gap": 0.10837291863441513,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05461335151998975,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.282000000000001
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.8680660724639893,
+            -0.4904663860797882,
+            0.9394038915634155,
+            1.5405595302581787,
+            -1.6596859693527222,
+            1.5889610052108765,
+            -0.14687760174274445,
+            0.4019999883174896,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.40939529436223604,
+            "landing_x": 2.04893204920952,
+            "landing_y": -0.3862864778835239,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.053956633351691013,
+            "min_root_height": 0.7833818078976862,
+            "final_height": 0.7842628006614296,
+            "final_tilt": 0.008285327707783634,
+            "final_speed": 0.034822632521595356,
+            "final_pads": 8,
+            "max_racket_speed": 0.5376624475098735,
+            "contact_time": 0.6620000000000005,
+            "hit_racket_speed": 0.47739533589267796,
+            "max_outbound_speed": 6.878324871047184,
+            "minimum_gap": 0.05039755496200576,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05316194648865469,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.0360000000000007
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9980660724639892,
+            -0.5851276207891767,
+            0.9498973551106776,
+            1.5575852455077053,
+            -1.6755260755266,
+            1.4589610052108766,
+            -0.15563292484378813,
+            0.4019999883174896,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.18394590170335817,
+            "landing_x": 1.491374836551805,
+            "landing_y": -0.616732687232087,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.044875816578066115,
+            "min_root_height": 0.7836387332571447,
+            "final_height": 0.7842726872108943,
+            "final_tilt": 0.008755921202945084,
+            "final_speed": 0.021073620906949912,
+            "final_pads": 8,
+            "max_racket_speed": 0.6519456153039025,
+            "contact_time": 0.6640000000000005,
+            "hit_racket_speed": 0.3210696181688192,
+            "max_outbound_speed": 5.846241375565927,
+            "minimum_gap": 0.08744655366833674,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05131366142366814,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.1060000000000008
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-12",
+        "speedMps": 8.705954168616534,
+        "heightMeters": 3.471257802729701,
+        "lateralMeters": -0.3147907042344564,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994723034363,
+          -0.3147907042344564,
+          3.4713496878022445
+        ],
+        "velocity": [
+          -8.705954168616534,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.46764274988300797,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.0793907285225275,
+            "landing_y": 0.12865750618777932,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.056199916770762144,
+            "min_root_height": 0.7832950770347532,
+            "final_height": 0.7842605489963511,
+            "final_tilt": 0.008278267345275897,
+            "final_speed": 0.04055934791968723,
+            "final_pads": 8,
+            "max_racket_speed": 1.267536240527097,
+            "contact_time": 0.6620000000000005,
+            "hit_racket_speed": 1.2671183243479942,
+            "max_outbound_speed": 1.8931434340381137,
+            "minimum_gap": 0.03842982395146769,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052687737654135536,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.49100000071525574,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.5195038539201349,
+            "landing_y": 0.36517347083600415,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05599150812663957,
+            "min_root_height": 0.7832942587719092,
+            "final_height": 0.7842666861233787,
+            "final_tilt": 0.00863431130748339,
+            "final_speed": 0.04142430192830341,
+            "final_pads": 8,
+            "max_racket_speed": 1.2904543777481576,
+            "contact_time": 0.6660000000000005,
+            "hit_racket_speed": 1.2663443469009747,
+            "max_outbound_speed": 5.7762764218338365,
+            "minimum_gap": 0.015927307301526465,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05216377149611501,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.967793690897548,
+            0.040355866867759084,
+            0.752352003902604,
+            1.9009962446313333,
+            -1.4992489277943057,
+            1.5471208734008215,
+            0.0006100113578444804,
+            0.49100000071525574,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.6117734293707353,
+            "landing_y": 0.6086164083296244,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05673640319634903,
+            "min_root_height": 0.7832680855850845,
+            "final_height": 0.7842657414471338,
+            "final_tilt": 0.008609559348085856,
+            "final_speed": 0.04313958706608044,
+            "final_pads": 8,
+            "max_racket_speed": 1.2968602904580255,
+            "contact_time": 0.6660000000000005,
+            "hit_racket_speed": 1.281716197340363,
+            "max_outbound_speed": 5.430525408751995,
+            "minimum_gap": 0.01989489058053841,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05227135717678766,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-13",
+        "speedMps": 8.920844126289143,
+        "heightMeters": 3.435530874983176,
+        "lateralMeters": -0.2937311146107645,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994974177314,
+          -0.2937311146107645,
+          3.435620546961573
+        ],
+        "velocity": [
+          -8.920844126289143,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.4547493524226514,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.24258827302453959,
+            "landing_y": 0.8990350948425272,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05617385614433444,
+            "min_root_height": 0.7832976411092759,
+            "final_height": 0.7842590707226648,
+            "final_tilt": 0.008190070016552045,
+            "final_speed": 0.040175079599147165,
+            "final_pads": 8,
+            "max_racket_speed": 1.2596170799715956,
+            "contact_time": 0.6500000000000005,
+            "hit_racket_speed": 1.2589278858828519,
+            "max_outbound_speed": 5.091143369042147,
+            "minimum_gap": 0.0679915004617097,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05276302608924985,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4510000009536743,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.13844204266978116,
+            "landing_x": 1.7430638835237449,
+            "landing_y": 0.5997126081664675,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.05612646472567279,
+            "min_root_height": 0.783299140824565,
+            "final_height": 0.7842589351537079,
+            "final_tilt": 0.008180602841496017,
+            "final_speed": 0.04005225388480857,
+            "final_pads": 8,
+            "max_racket_speed": 1.2572110656069215,
+            "contact_time": 0.6500000000000005,
+            "hit_racket_speed": 1.2540105953272334,
+            "max_outbound_speed": 6.814619130158508,
+            "minimum_gap": 0.0711205919481961,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05275340804474982,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.0040000000000007
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -2.0192808625365877,
+            -0.03073243355369192,
+            0.7562791736252599,
+            1.8940735232551829,
+            -1.5112240919709479,
+            1.4491359437863816,
+            -0.010229924139238802,
+            0.4510000009536743,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": -0.9123920146071564,
+            "landing_x": 0.39028286554539593,
+            "landing_y": 0.44187269810833124,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05589660871924465,
+            "min_root_height": 0.7833081372398871,
+            "final_height": 0.7842590016314751,
+            "final_tilt": 0.00817295247818933,
+            "final_speed": 0.03943824254508485,
+            "final_pads": 8,
+            "max_racket_speed": 1.259250638733014,
+            "contact_time": 0.6480000000000005,
+            "hit_racket_speed": 1.258230810569393,
+            "max_outbound_speed": 4.47322273747608,
+            "minimum_gap": 0.0640108750175385,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05273704744544794,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.1960000000000008
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-14",
+        "speedMps": 8.913060597382486,
+        "heightMeters": 3.3759336394563797,
+        "lateralMeters": -0.3094615859105932,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994965396486,
+          -0.3094615859105932,
+          3.376023389732979
+        ],
+        "velocity": [
+          -8.913060597382486,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.45521636415705086,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.16868384722285637,
+            "landing_y": 0.3115891658063538,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.0562363925027121,
+            "min_root_height": 0.7832965446609192,
+            "final_height": 0.7842585228513429,
+            "final_tilt": 0.008159770256833948,
+            "final_speed": 0.0401722237717506,
+            "final_pads": 8,
+            "max_racket_speed": 1.2598866265760746,
+            "contact_time": 0.6460000000000005,
+            "hit_racket_speed": 1.2598866265760746,
+            "max_outbound_speed": 3.4891713602742485,
+            "minimum_gap": 0.023581746075517964,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052829930926116625,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.850000023841858,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.600000023841858,
+            -0.15000000596046448,
+            0.43099999833106994,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.0212425866545143,
+            "landing_y": 0.004098706543167896,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.062039181742123146,
+            "min_root_height": 0.7831186575543301,
+            "final_height": 0.7842433045346867,
+            "final_tilt": 0.007391093624492792,
+            "final_speed": 0.05055692883469744,
+            "final_pads": 8,
+            "max_racket_speed": 1.308112402948356,
+            "contact_time": 0.6420000000000005,
+            "hit_racket_speed": 1.2997346384790471,
+            "max_outbound_speed": 1.97741431962183,
+            "minimum_gap": 0.05296947422352557,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.054942446495636635,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.8497944679422944,
+            0.003508957534828175,
+            0.7539429588779027,
+            1.9016168940643392,
+            -1.5036060981983093,
+            1.604340803803515,
+            -0.15343816047031159,
+            0.43099999833106994,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.1752141933691735,
+            "landing_x": 2.223590372873904,
+            "landing_y": 0.406588110449668,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.061766251009657526,
+            "min_root_height": 0.7831235011081925,
+            "final_height": 0.7842455569490467,
+            "final_tilt": 0.007518754201074904,
+            "final_speed": 0.050547351200896685,
+            "final_pads": 8,
+            "max_racket_speed": 1.2916394852252049,
+            "contact_time": 0.6440000000000005,
+            "hit_racket_speed": 1.2726870339126444,
+            "max_outbound_speed": 8.104951746005073,
+            "minimum_gap": 0.04464531635965159,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05480732466520216,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 0.9360000000000007
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-15",
+        "speedMps": 8.799260348286756,
+        "heightMeters": 3.4366508430795584,
+        "lateralMeters": -0.32480600810575433,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994834342705,
+          -0.32480600810575433,
+          3.436741753941581
+        ],
+        "velocity": [
+          -8.799260348286756,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.4620443791027946,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.22165261161687727,
+            "landing_x": 2.028738502351316,
+            "landing_y": 0.6836411219346176,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.056092954832214464,
+            "min_root_height": 0.7832974817934789,
+            "final_height": 0.7842611204557072,
+            "final_tilt": 0.008308810319973603,
+            "final_speed": 0.040473616558692915,
+            "final_pads": 8,
+            "max_racket_speed": 1.2641761310440307,
+            "contact_time": 0.6560000000000005,
+            "hit_racket_speed": 1.2638760181156221,
+            "max_outbound_speed": 7.261641509367192,
+            "minimum_gap": 0.030584509725774995,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05257358432051287,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 0.9860000000000008
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4830000102519989,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.04185675988198341,
+            "landing_x": 1.470916156561541,
+            "landing_y": 0.7382623850647019,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.05606199506708741,
+            "min_root_height": 0.783294011300372,
+            "final_height": 0.7842650274351162,
+            "final_tilt": 0.008538649281982372,
+            "final_speed": 0.04123057232993903,
+            "final_pads": 8,
+            "max_racket_speed": 1.2885764124102244,
+            "contact_time": 0.6580000000000005,
+            "hit_racket_speed": 1.2616562244351879,
+            "max_outbound_speed": 6.102718180410429,
+            "minimum_gap": 0.021376683935962294,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05228582173888313,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.0540000000000007
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9694024659726843,
+            0.03835197370176977,
+            0.7387691504385244,
+            1.9033136763494216,
+            -1.4834754841750324,
+            1.5589142140902137,
+            0.014896063617196554,
+            0.4830000102519989,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.18382311660772277,
+            "landing_y": 0.3371774621072165,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05675851302978273,
+            "min_root_height": 0.7832687329495692,
+            "final_height": 0.7842632479168706,
+            "final_tilt": 0.008464872054557605,
+            "final_speed": 0.04277941954100638,
+            "final_pads": 8,
+            "max_racket_speed": 1.3564224698042893,
+            "contact_time": 0.6580000000000005,
+            "hit_racket_speed": 1.3533737839092108,
+            "max_outbound_speed": 3.4298136958005006,
+            "minimum_gap": 0.028079695887357276,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05251676201372543,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-16",
+        "speedMps": 8.898776693526287,
+        "heightMeters": 3.450495915050399,
+        "lateralMeters": -0.3279173668817774,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994949222422,
+          -0.3279173668817774,
+          3.4505858093718067
+        ],
+        "velocity": [
+          -8.898776693526287,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.4560733983884228,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.1491562746820735,
+            "landing_y": 0.27859163472806986,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05618759940517388,
+            "min_root_height": 0.7832971708205049,
+            "final_height": 0.7842591424746658,
+            "final_tilt": 0.008194818421735197,
+            "final_speed": 0.0402176784143494,
+            "final_pads": 8,
+            "max_racket_speed": 1.2604700206089106,
+            "contact_time": 0.6500000000000005,
+            "hit_racket_speed": 1.2602006804087023,
+            "max_outbound_speed": 4.475955185849466,
+            "minimum_gap": 0.07333535735412526,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05276338334897915,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.47499999809265137,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.31620295073055005,
+            "landing_y": 0.33874215209378605,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05617334509298357,
+            "min_root_height": 0.7832935983910537,
+            "final_height": 0.7842624990635223,
+            "final_tilt": 0.00839277912607205,
+            "final_speed": 0.04092652737626829,
+            "final_pads": 8,
+            "max_racket_speed": 1.2784205657259269,
+            "contact_time": 0.6520000000000005,
+            "hit_racket_speed": 1.26065767604221,
+            "max_outbound_speed": 3.191842227800343,
+            "minimum_gap": 0.05723451476196519,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052517079284335494,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -2.0408736974442276,
+            -0.056973594313918234,
+            0.7484206800176182,
+            1.8950006842411569,
+            -1.5041361918303071,
+            1.4259415961895843,
+            -0.0037515808780600583,
+            0.47499999809265137,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.581671691301979,
+            "landing_y": 0.32111713589589364,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05501776733534978,
+            "min_root_height": 0.7833304283409454,
+            "final_height": 0.7842655056932861,
+            "final_tilt": 0.008521242200165473,
+            "final_speed": 0.038808740558433495,
+            "final_pads": 8,
+            "max_racket_speed": 1.310861685905469,
+            "contact_time": 0.6520000000000005,
+            "hit_racket_speed": 1.2713382390196382,
+            "max_outbound_speed": 5.722267467614202,
+            "minimum_gap": 0.04566796504397607,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05221207126283309,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-17",
+        "speedMps": 9.144012227889876,
+        "heightMeters": 3.35407727994012,
+        "lateralMeters": -0.2957714005808923,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995216481684,
+          -0.2957714005808923,
+          3.3541647636556795
+        ],
+        "velocity": [
+          -9.144012227889876,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.44135926632660744,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.22177970318430068,
+            "landing_x": 2.071524207733441,
+            "landing_y": 0.6053361595947779,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.06202001333386654,
+            "min_root_height": 0.7831121861886048,
+            "final_height": 0.7842478038226741,
+            "final_tilt": 0.007648332572397757,
+            "final_speed": 0.051673126921581165,
+            "final_pads": 8,
+            "max_racket_speed": 1.3153676587482792,
+            "contact_time": 0.6340000000000005,
+            "hit_racket_speed": 1.2902489686525662,
+            "max_outbound_speed": 7.52263595572015,
+            "minimum_gap": 0.058968843292041155,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05461429553218386,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 0.9540000000000007
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.850000023841858,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.600000023841858,
+            -0.15000000596046448,
+            0.45699999952316284,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.4305523674846578,
+            "landing_y": 0.2412371977164771,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.062110526600062534,
+            "min_root_height": 0.783104707788115,
+            "final_height": 0.7842512453623842,
+            "final_tilt": 0.007843797654198122,
+            "final_speed": 0.05267672272924254,
+            "final_pads": 8,
+            "max_racket_speed": 1.3513043906974158,
+            "contact_time": 0.6360000000000005,
+            "hit_racket_speed": 1.2572377504720613,
+            "max_outbound_speed": 5.665104368426983,
+            "minimum_gap": 0.04320610532629242,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05430893633313563,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.8355421219334183,
+            0.019808135478420797,
+            0.7606917091155644,
+            1.9015129168623544,
+            -1.509696615864018,
+            1.61443,
+            -0.15962160210316598,
+            0.45699999952316284,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.17922630560735303,
+            "landing_x": 1.8057012209848828,
+            "landing_y": 0.7502088878476441,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.06225043126472129,
+            "min_root_height": 0.7830993264845693,
+            "final_height": 0.7842510450623165,
+            "final_tilt": 0.00783464733883996,
+            "final_speed": 0.05303231865756618,
+            "final_pads": 8,
+            "max_racket_speed": 1.3551414450052164,
+            "contact_time": 0.6360000000000005,
+            "hit_racket_speed": 1.2803487532432558,
+            "max_outbound_speed": 6.879860520971894,
+            "minimum_gap": 0.0444390161891931,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05431917261098301,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 0.9900000000000008
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-18",
+        "speedMps": 8.749188393515187,
+        "heightMeters": 3.467152429415669,
+        "lateralMeters": -0.32125906108242597,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994775052795,
+          -0.32125906108242597,
+          3.4672438604964215
+        ],
+        "velocity": [
+          -8.749188393515187,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.4650486963890888,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.3229943948446152,
+            "landing_y": 0.6022445287785015,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05611958409042432,
+            "min_root_height": 0.7832967127415503,
+            "final_height": 0.7842611091492618,
+            "final_tilt": 0.008308828571211848,
+            "final_speed": 0.04052456172735256,
+            "final_pads": 8,
+            "max_racket_speed": 1.265977181696592,
+            "contact_time": 0.6600000000000005,
+            "hit_racket_speed": 1.2653480697640096,
+            "max_outbound_speed": 5.207329756936174,
+            "minimum_gap": 0.0423819778535136,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05259950037919253,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4870000102519989,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.20834034130147913,
+            "landing_y": 0.39034841240285684,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05608201671855597,
+            "min_root_height": 0.7832933351605805,
+            "final_height": 0.7842650791854361,
+            "final_tilt": 0.008542266063900737,
+            "final_speed": 0.041283037741742426,
+            "final_pads": 8,
+            "max_racket_speed": 1.2863731548444532,
+            "contact_time": 0.6620000000000005,
+            "hit_racket_speed": 1.2640231378993563,
+            "max_outbound_speed": 3.3911286596525057,
+            "minimum_gap": 0.02828516160466649,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05231825581339716,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9832414007604964,
+            0.020001738578294386,
+            0.743945956515659,
+            1.9011894792785933,
+            -1.4913307935554103,
+            1.5299367593254454,
+            0.007796723178471828,
+            0.4870000102519989,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.8626156403883832,
+            "landing_y": 0.21201115304606777,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05654735258013676,
+            "min_root_height": 0.7832778889451915,
+            "final_height": 0.7842639318453823,
+            "final_tilt": 0.008494860506557136,
+            "final_speed": 0.04219940686119481,
+            "final_pads": 8,
+            "max_racket_speed": 1.3223942786805363,
+            "contact_time": 0.6620000000000005,
+            "hit_racket_speed": 1.3220769211097727,
+            "max_outbound_speed": 2.27948325473201,
+            "minimum_gap": 0.03272830472914935,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05245965859660537,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-19",
+        "speedMps": 8.777032271099488,
+        "heightMeters": 3.450438067950749,
+        "lateralMeters": -0.2914596636871694,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994808147783,
+          -0.2914596636871694,
+          3.4505292090172017
+        ],
+        "velocity": [
+          -8.777032271099488,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.46337806373403073,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.20967475922572,
+            "landing_y": 0.12269431488123946,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.056228271800885646,
+            "min_root_height": 0.7832954003939065,
+            "final_height": 0.7842596129416987,
+            "final_tilt": 0.008223842655148934,
+            "final_speed": 0.04040604160854636,
+            "final_pads": 8,
+            "max_racket_speed": 1.2649569250822368,
+            "contact_time": 0.6580000000000005,
+            "hit_racket_speed": 1.264475182954933,
+            "max_outbound_speed": 1.6473323380473466,
+            "minimum_gap": 0.04831264915511047,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05276459366493963,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4410000145435333,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.3928081161099456,
+            "landing_y": 0.18245374690424565,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05612387612696784,
+            "min_root_height": 0.783302139701728,
+            "final_height": 0.784256608371174,
+            "final_tilt": 0.008042644600577915,
+            "final_speed": 0.039504380076204826,
+            "final_pads": 8,
+            "max_racket_speed": 1.2507230730089192,
+            "contact_time": 0.6560000000000005,
+            "hit_racket_speed": 1.2125202294117887,
+            "max_outbound_speed": 5.14945815338465,
+            "minimum_gap": 0.06988611139195423,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052964823846666925,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -2.033004848155935,
+            -0.04780263917476065,
+            0.746069005854035,
+            1.8953394386182532,
+            -1.500700751022809,
+            1.4389933285969543,
+            -0.0006694222706704064,
+            0.4410000145435333,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.037971001138209684,
+            "landing_x": 1.6882935564379777,
+            "landing_y": 0.4842144058075885,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.055292407605855555,
+            "min_root_height": 0.7833279241175629,
+            "final_height": 0.7842592099797286,
+            "final_tilt": 0.008160523386549464,
+            "final_speed": 0.03810005984018571,
+            "final_pads": 8,
+            "max_racket_speed": 1.2901380997322396,
+            "contact_time": 0.6560000000000005,
+            "hit_racket_speed": 1.2560708735026256,
+            "max_outbound_speed": 6.912976733649602,
+            "minimum_gap": 0.06809676345877301,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05266351898350541,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.0000000000000007
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-20",
+        "speedMps": 9.25748246557095,
+        "heightMeters": 3.3487985762684156,
+        "lateralMeters": -0.2790702187355185,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079995333017307,
+          -0.2790702187355185,
+          3.3488849878099063
+        ],
+        "velocity": [
+          -9.25748246557095,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.434551052065743,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.15653907857011368,
+            "landing_x": 1.825730412605123,
+            "landing_y": 0.5714916058488408,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.06201317877735736,
+            "min_root_height": 0.7831151044915502,
+            "final_height": 0.7842459843211157,
+            "final_tilt": 0.007544668318494749,
+            "final_speed": 0.05120619482646005,
+            "final_pads": 8,
+            "max_racket_speed": 1.2988540166244877,
+            "contact_time": 0.6280000000000004,
+            "hit_racket_speed": 1.2864846023159686,
+            "max_outbound_speed": 7.060275102117808,
+            "minimum_gap": 0.08513952523505597,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.054886418938139225,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 0.9720000000000008
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.962759256362915,
+            -0.5688421726226807,
+            0.902076780796051,
+            1.522864580154419,
+            -1.7399567365646362,
+            1.1937119960784912,
+            -0.04503191262483597,
+            0.45782298254966736,
+            0.3420140743255615
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.0934856036549285,
+            "landing_y": 0.40055639928547243,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05164213285440317,
+            "min_root_height": 0.7834344275428872,
+            "final_height": 0.7842759438755323,
+            "final_tilt": 0.008987944864212833,
+            "final_speed": 0.03314256198798884,
+            "final_pads": 8,
+            "max_racket_speed": 0.9449264577057904,
+            "contact_time": 0.6340000000000005,
+            "hit_racket_speed": 0.5991474848401791,
+            "max_outbound_speed": 1.7384274523622936,
+            "minimum_gap": 0.055715736660550796,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.0534837732404739,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9058726748308268,
+            -0.5285357851981436,
+            0.912321104671727,
+            1.5169697848414103,
+            -1.748378919539473,
+            1.2762931096346515,
+            -0.05579408189450205,
+            0.45782298254966736,
+            0.3420140743255615
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.26081280950455427,
+            "landing_y": 0.43028843186169063,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05530896377913794,
+            "min_root_height": 0.7833194977313657,
+            "final_height": 0.7842723215305418,
+            "final_tilt": 0.0089172152484311,
+            "final_speed": 0.0403651782032202,
+            "final_pads": 8,
+            "max_racket_speed": 0.9207430609359286,
+            "contact_time": 0.6360000000000005,
+            "hit_racket_speed": 0.5742015279332688,
+            "max_outbound_speed": 4.656390847361523,
+            "minimum_gap": 0.05522873000786533,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05377604122084384,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-21",
+        "speedMps": 8.692445406311737,
+        "heightMeters": 3.4322995784052948,
+        "lateralMeters": -0.28144128118680967,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994706621585,
+          -0.28144128118680967,
+          3.4323916062557815
+        ],
+        "velocity": [
+          -8.692445406311737,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.4684532756212958,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.772018314868175,
+            "landing_y": 0.21264161687172342,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05607653635315183,
+            "min_root_height": 0.7832968738876699,
+            "final_height": 0.7842620138776705,
+            "final_tilt": 0.008360837620351147,
+            "final_speed": 0.04063753679624729,
+            "final_pads": 8,
+            "max_racket_speed": 1.2680591454477972,
+            "contact_time": 0.6640000000000005,
+            "hit_racket_speed": 1.2671026746833798,
+            "max_outbound_speed": 6.2505758063976025,
+            "minimum_gap": 0.04556330769265129,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052520445316804776,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4709999899864197,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.2897107508075949,
+            "landing_y": 0.49745077932792786,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.056096752378316746,
+            "min_root_height": 0.7832960399395519,
+            "final_height": 0.7842622315271037,
+            "final_tilt": 0.008374356288549883,
+            "final_speed": 0.040723642918804294,
+            "final_pads": 8,
+            "max_racket_speed": 1.2695459346649787,
+            "contact_time": 0.6640000000000005,
+            "hit_racket_speed": 1.2694221155116872,
+            "max_outbound_speed": 5.306307942595554,
+            "minimum_gap": 0.0453167927232997,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052515677679283335,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9950859941796493,
+            0.010128216464971718,
+            0.7452173029904849,
+            1.9034591946400572,
+            -1.4927922258758306,
+            1.5213974827264354,
+            0.006581455170447586,
+            0.4709999899864197,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.4280156936496387,
+            "landing_y": 0.2789342016959561,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.056123760022799514,
+            "min_root_height": 0.7832956089453144,
+            "final_height": 0.7842614418783249,
+            "final_tilt": 0.008329186495282297,
+            "final_speed": 0.040646408001268584,
+            "final_pads": 8,
+            "max_racket_speed": 1.291518617962036,
+            "contact_time": 0.6640000000000005,
+            "hit_racket_speed": 1.2881774284401486,
+            "max_outbound_speed": 3.1006509695009212,
+            "minimum_gap": 0.0494055910063212,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052599349018170094,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-22",
+        "speedMps": 8.792075077665013,
+        "heightMeters": 3.428571980086359,
+        "lateralMeters": -0.3167473212985319,
+        "delaySeconds": 0.45,
+        "position": [
+          1.8079994825896868,
+          -0.3167473212985319,
+          3.4286629652351324
+        ],
+        "velocity": [
+          -8.792075077665013,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.5,
+            0.0,
+            0.46247549534009924,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.8010868473058462,
+            "landing_y": 0.553967485281542,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05612855966239973,
+            "min_root_height": 0.7832969056940123,
+            "final_height": 0.7842607529158009,
+            "final_tilt": 0.008288138093866314,
+            "final_speed": 0.040462701210185525,
+            "final_pads": 8,
+            "max_racket_speed": 1.2644417810429007,
+            "contact_time": 0.6560000000000005,
+            "hit_racket_speed": 1.2642390520925637,
+            "max_outbound_speed": 5.92463677884934,
+            "minimum_gap": 0.024141062058024895,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.052621180887591545,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -2.0,
+            0.0,
+            0.75,
+            1.899999976158142,
+            -1.5,
+            1.5,
+            0.0,
+            0.4830000102519989,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": true,
+            "clearance": null,
+            "landing_x": -0.6705842808575583,
+            "landing_y": 0.7899600662306016,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05608517720597371,
+            "min_root_height": 0.7832937105004275,
+            "final_height": 0.7842646706722807,
+            "final_tilt": 0.008518274746543654,
+            "final_speed": 0.041205350969603954,
+            "final_pads": 8,
+            "max_racket_speed": 1.2880385367615308,
+            "contact_time": 0.6580000000000005,
+            "hit_racket_speed": 1.2616562244351879,
+            "max_outbound_speed": 5.0106899167443455,
+            "minimum_gap": 0.018073376096007943,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05232891071684795,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9464147868351285,
+            0.06654186033693302,
+            0.7410822841557919,
+            1.903541150255987,
+            -1.48384775527529,
+            1.5905174626240453,
+            0.014498802006357857,
+            0.4830000102519989,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -1.2169320569829984,
+            "landing_y": 0.11250579597994423,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.057134513985259455,
+            "min_root_height": 0.78324706486729,
+            "final_height": 0.7842631260414539,
+            "final_tilt": 0.00847200969745705,
+            "final_speed": 0.04427850220902698,
+            "final_pads": 8,
+            "max_racket_speed": 1.3323937280273814,
+            "contact_time": 0.6580000000000005,
+            "hit_racket_speed": 1.2885372542499558,
+            "max_outbound_speed": 1.6120829455548655,
+            "minimum_gap": 0.02662332611819299,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05263764859143,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    },
+    {
+      "context": {
+        "name": "cpu-student-holdout-narrow-23",
+        "speedMps": 9.059206831024301,
+        "heightMeters": 3.4185428437353163,
+        "lateralMeters": -0.2801711152130205,
+        "delaySeconds": 0.45,
+        "position": [
+          1.80799951265114,
+          -0.2801711152130205,
+          3.418631146307499
+        ],
+        "velocity": [
+          -9.059206831024301,
+          0.0,
+          -0.1
+        ]
+      },
+      "policies": {
+        "prior": {
+          "initialAction": [
+            -1.85,
+            0.0,
+            0.75,
+            1.9,
+            -1.5,
+            1.6,
+            -0.15,
+            0.4464475901385419,
+            0.3
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": 0.06893390817715557,
+            "landing_x": 1.6453923782656554,
+            "landing_y": 0.5098410044997206,
+            "recovered": true,
+            "valid": true,
+            "score": true,
+            "max_tilt": 0.06201161472734419,
+            "min_root_height": 0.783110736048906,
+            "final_height": 0.7842489639957947,
+            "final_tilt": 0.0077133232622945205,
+            "final_speed": 0.05193815095862673,
+            "final_pads": 8,
+            "max_racket_speed": 1.3050842338553081,
+            "contact_time": 0.6420000000000005,
+            "hit_racket_speed": 1.3050842338553081,
+            "max_outbound_speed": 6.693827697826465,
+            "minimum_gap": 0.09025286426720049,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.05444673188793697,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": 1.0040000000000007
+          }
+        },
+        "learned_retrieval": {
+          "initialAction": [
+            -1.8680660724639893,
+            -0.4904663860797882,
+            0.9394038915634155,
+            1.5405595302581787,
+            -1.6596859693527222,
+            1.5889610052108765,
+            -0.14687760174274445,
+            0.4059999883174896,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.29339861132167105,
+            "landing_y": -0.3315726495880628,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.05419277833008784,
+            "min_root_height": 0.7833769231860559,
+            "final_height": 0.7842619357958787,
+            "final_tilt": 0.008241484175360856,
+            "final_speed": 0.03502835321099088,
+            "final_pads": 8,
+            "max_racket_speed": 0.5342260405650746,
+            "contact_time": 0.6640000000000005,
+            "hit_racket_speed": 0.48112790842417963,
+            "max_outbound_speed": 3.0458799491138455,
+            "minimum_gap": 0.0651529748464926,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.053280973153421674,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        },
+        "learned_retrieval_feedback": {
+          "initialAction": [
+            -1.9841727876615507,
+            -0.5616599471024303,
+            0.9425036406082816,
+            1.552718494159729,
+            -1.6667840964329455,
+            1.4589610052108766,
+            -0.14907195534517304,
+            0.4059999883174896,
+            0.30000001192092896
+          ],
+          "result": {
+            "hit": true,
+            "active": true,
+            "net_hit": false,
+            "clearance": null,
+            "landing_x": -0.9698068550754021,
+            "landing_y": -0.40174785904677474,
+            "recovered": true,
+            "valid": true,
+            "score": false,
+            "max_tilt": 0.04684285729237514,
+            "min_root_height": 0.7835884502231325,
+            "final_height": 0.7842720050408876,
+            "final_tilt": 0.008659791457478945,
+            "final_speed": 0.023400372640798296,
+            "final_pads": 8,
+            "max_racket_speed": 0.5830820783245996,
+            "contact_time": 0.6640000000000005,
+            "hit_racket_speed": 0.34072736009121724,
+            "max_outbound_speed": 1.957181460983925,
+            "minimum_gap": 0.09135979498945625,
+            "leg_command_delta": 0.05,
+            "measured_leg_delta": 0.051811773867711935,
+            "first_contact_pair": [
+              "shuttle_cork",
+              "racket_face"
+            ],
+            "crossing_time": null
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Standing pre-strike feedback; no learned full-body footwork/rally or browser parity, no per-eval teacher search."
+}

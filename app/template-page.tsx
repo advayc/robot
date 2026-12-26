@@ -3,7 +3,23 @@ import { join } from 'node:path'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 
-type Page = 'index' | 'about' | 'learn' | 'embodiments' | 'arena' | 'badminton' | 'flex'
+type Page =
+  | 'index'
+  | 'about'
+  | 'learn'
+  | 'embodiments'
+  | 'arena'
+  | 'badminton'
+  | 'basketball'
+  | 'flex'
+  | 'humanoid-defense'
+  | 'humanoid-pass'
+  | 'carry'
+  | 'reciprocal'
+  | 'humanoid-badminton'
+  | 'g1-locomotion'
+  | 'dodgeball'
+  | 'soccer'
 
 function template(page: Page) {
   // These are first-party, version-controlled DOM templates; never interpolate
@@ -30,7 +46,19 @@ export function pageMetadata(page: Page): Metadata {
   }
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? 'Robot'
   const description = meta('description')
-  const path = page === 'index' ? '/' : page === 'badminton' ? '/arena/badminton' : '/' + page
+  const path =
+    page === 'index'
+      ? '/'
+      : page === 'badminton' ||
+          page === 'basketball' ||
+          page === 'carry' ||
+          page === 'reciprocal' ||
+          page === 'humanoid-badminton' ||
+          page === 'dodgeball' ||
+          page === 'soccer'
+        ? '/arena/' + page
+        : '/' + page
+
   const image = meta('og:image') ?? 'https://robots.advay.ca/brand/share.png'
   return {
     title,

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "isolated-receiver-feedback-summary",
+  "releaseEligible": false,
+  "scope": "Actual pair source release state; B-only physical subskill, same gates and model, not full-pair qualification.",
+  "sourceStatesSha256": "d525ea2bc337de02c3373315a50b33d5b9132a65820604db322f3ae663c26b25",
+  "pairModelSha256": "80e52eb334cf32417f3431017bd31723e9d9786a6fa8f1179c4039d14253ff09",
+  "receiverModelSha256": "2954de722f8f865c1c1df6a3f5b527ba6c6b8b456718118d2a1c69c59a60a526",
+  "evaluationSha256": "76c6c81883df251b8087480fbc24d24d152cc99d9dedf28acc91073ec97ef5ec",
+  "calibrationScores": [
+    8.12,
+    7.119999999999999,
+    9.12,
+    7.119999999999999,
+    8.11,
+    11.12,
+    13.12
+  ],
+  "selectedProfile": [
+    1.6,
+    0.0,
+    0.0,
+    0.3
+  ],
+  "heldoutSeed": 91171,
+  "heldoutCount": 24,
+  "results": {
+    "base": {
+      "sourceHealthy": 24,
+      "strong": 4,
+      "weak": 16,
+      "recovered": 23,
+      "actualHandContacts": 23,
+      "nonHandBeforeFloor": 6,
+      "medianUpwardReleaseMps": 1.0820204203675234,
+      "medianHorizontalReleaseMps": 0.5805874934330114,
+      "medianPalmContactXYOffsetM": 0.06609563495018714
+    },
+    "active": {
+      "sourceHealthy": 24,
+      "strong": 7,
+      "weak": 13,
+      "recovered": 24,
+      "actualHandContacts": 24,
+      "nonHandBeforeFloor": 7,
+      "medianUpwardReleaseMps": 1.2845591595414172,
+      "medianHorizontalReleaseMps": 0.46660897805254,
+      "medianPalmContactXYOffsetM": 0.03917634315779862
+    }
+  }
+}

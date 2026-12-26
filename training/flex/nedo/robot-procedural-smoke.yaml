@@ -1,0 +1,36 @@
+# Proposed only. Not executed or qualified; requires licensed checkpoint and
+# original pinned NeDO CUDA runtime. Place in upstream examples/configs/.
+# Independently generated small case uses upstream cloth_sphere generator,
+# not external examples, dataset or body meshes. It is NOT our MuJoCo net task.
+base_config: ../../config.yaml
+material:
+  density: 0.3
+  tri_ke: 20.0
+  tri_ka: 40.0
+  edge_ke: 0.003
+  friction: 0.6
+  cloth_friction: 0.6
+physics:
+  dt: 0.0033333333333333335
+  gravity: 9.81
+solver:
+  iterations: 15
+  cuda_graph: true
+save_stride: 10
+check_stride: 30
+steps: 300
+scene:
+  type: cloth_sphere
+  side: 0.6
+  resolution: 9
+  layers: 1
+  layer_gap: 0.008
+  layer_rotation_step_degrees: 0.0
+  height: 0.1
+  sphere_radius: 0.2
+  sphere_subdivisions: 2
+  ground_side: 2.0
+  ground_thickness: 0.1
+  settle_seconds: 0.6
+  rotation_seconds: 0.2
+  hold_seconds: 0.2

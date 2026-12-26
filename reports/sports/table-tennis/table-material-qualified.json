@@ -1,0 +1,115 @@
+{
+  "sourceReference": "https://db.ittf.com/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf#page=39",
+  "targetBounceMeters": [
+    0.23,
+    0.26
+  ],
+  "tableDropHeightM": 0.3,
+  "material": {
+    "timeConstant": 0.005,
+    "damping": 0.12,
+    "physicsDt": 0.001
+  },
+  "calibration": {
+    "timeConstant": 0.005,
+    "damping": 0.12,
+    "dt": 0.001,
+    "dropHeight": 0.3,
+    "xy": [
+      0,
+      1.6
+    ],
+    "bounceHeight": 0.23452030700906715,
+    "COR": 0.9122030372673288,
+    "maxPenetration": 0.0012926318415264204,
+    "valid": true
+  },
+  "independentDrops": [
+    {
+      "timeConstant": 0.005,
+      "damping": 0.12,
+      "dt": 0.001,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.35,
+        1.1
+      ],
+      "bounceHeight": 0.23452030700906715,
+      "COR": 0.9122030372673288,
+      "maxPenetration": 0.0012926318415264204,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.12,
+      "dt": 0.001,
+      "dropHeight": 0.3,
+      "xy": [
+        0.45,
+        1.35
+      ],
+      "bounceHeight": 0.23452030700906715,
+      "COR": 0.9122030372673288,
+      "maxPenetration": 0.0012926318415264204,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.12,
+      "dt": 0.001,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.52,
+        1.75
+      ],
+      "bounceHeight": 0.23452030700906715,
+      "COR": 0.9122030372673288,
+      "maxPenetration": 0.0012926318415264204,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.12,
+      "dt": 0.001,
+      "dropHeight": 0.3,
+      "xy": [
+        0.32,
+        2.75
+      ],
+      "bounceHeight": 0.23452030700906715,
+      "COR": 0.9122030372673288,
+      "maxPenetration": 0.0012926318415264204,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.12,
+      "dt": 0.001,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.4,
+        3.05
+      ],
+      "bounceHeight": 0.23452030700906715,
+      "COR": 0.9122030372673288,
+      "maxPenetration": 0.0012926318415264204,
+      "valid": true
+    },
+    {
+      "timeConstant": 0.005,
+      "damping": 0.12,
+      "dt": 0.001,
+      "dropHeight": 0.3,
+      "xy": [
+        0.5,
+        3.3
+      ],
+      "bounceHeight": 0.23452030700906715,
+      "COR": 0.9122030372673288,
+      "maxPenetration": 0.0012926318415264204,
+      "valid": true
+    }
+  ],
+  "qualified": true,
+  "scope": "Native physical table-drop numerical material calibration, not equipment certification."
+}

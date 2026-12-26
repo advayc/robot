@@ -1,0 +1,96 @@
+{
+  "sensor": "test-only rendered-color raster fixture derived from actual solver pose; not browser WebGL readback",
+  "physicalModel": "exact official upstream Unitree G1 ONNX Runtime WASM + MuJoCo WASM",
+  "cases": [
+    {
+      "text": "walk forward 0.5 meters",
+      "loseAt": -1,
+      "time": 4.2,
+      "pose": {
+        "x": 0.5418296588831483,
+        "y": -0.028352974668442638,
+        "yaw": 0.034446387518058216,
+        "linearSpeed": 0.0028117094027408462
+      },
+      "swings": [
+        2,
+        3
+      ],
+      "forceRatio": 0.6836553292830672,
+      "tilt": 0.0556968497913584,
+      "message": "Plan complete after 4.20 simulated seconds. Actual root displacement 0.54 m. Measured forward displacement 0.54 m (requested 0.50 m). Measured distance threshold reached."
+    },
+    {
+      "text": "walk toward red marker",
+      "loseAt": -1,
+      "time": 5,
+      "pose": {
+        "x": 0.9101948317984939,
+        "y": -0.023548637703188793,
+        "yaw": 0.09857347393252446,
+        "linearSpeed": 0.001257771681823979
+      },
+      "swings": [
+        5,
+        4
+      ],
+      "forceRatio": 0.6836553292830672,
+      "tilt": 0.0556968497913584,
+      "message": "Plan complete after 5.00 simulated seconds. Actual root displacement 0.91 m. Stopped near the red marker; measured range 0.47 m. Measured marker standoff reached."
+    },
+    {
+      "text": "if red is visible, walk toward red, otherwise stand",
+      "loseAt": -1,
+      "time": 5,
+      "pose": {
+        "x": 0.9101948317984939,
+        "y": -0.023548637703188793,
+        "yaw": 0.09857347393252446,
+        "linearSpeed": 0.001257771681823979
+      },
+      "swings": [
+        5,
+        4
+      ],
+      "forceRatio": 0.6836553292830672,
+      "tilt": 0.0556968497913584,
+      "message": "Plan complete after 5.00 simulated seconds. Actual root displacement 0.91 m. Stopped near the red marker; measured range 0.47 m. Measured marker standoff reached."
+    },
+    {
+      "text": "walk toward red marker",
+      "loseAt": 0.6,
+      "time": 2.1,
+      "pose": {
+        "x": 0.254101244859802,
+        "y": -0.025939195412823905,
+        "yaw": 0.023185106004153064,
+        "linearSpeed": 0.021822679387677717
+      },
+      "swings": [
+        1,
+        2
+      ],
+      "forceRatio": 0.6836553292830672,
+      "tilt": 0.0556968497913584,
+      "message": "Stopped: The red marker left the planar camera. Actual root displacement 0.26 m."
+    },
+    {
+      "text": "walk forward for 1 second then strafe left for 1 second",
+      "loseAt": -1,
+      "time": 3.5,
+      "pose": {
+        "x": 0.49848765160512654,
+        "y": 0.14009412964929324,
+        "yaw": 0.0019319052983204695,
+        "linearSpeed": 0.04550303526182041
+      },
+      "swings": [
+        3,
+        4
+      ],
+      "forceRatio": 0.6836553292830672,
+      "tilt": 0.0556968497913584,
+      "message": "Plan complete after 3.50 simulated seconds. Actual root displacement 0.52 m. forward for 1.00 s. strafe for 1.00 s."
+    }
+  ]
+}

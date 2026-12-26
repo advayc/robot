@@ -81,3 +81,9 @@ Lucide and Feather icons (ISC and MIT)              lucide.txt
 Manrope (SIL Open Font License 1.1)                 manrope.txt
 Public Sans (SIL Open Font License 1.1)             public-sans.txt
 JetBrains Mono (SIL Open Font License 1.1)          jetbrains-mono.txt
+
+Official G1 learned velocity baseline (separate compatible model):
+Unitree Apache-2.0 checkpoint and source commit 9f77178c50d4276d9649689c4901b450a4069bb6.
+Reference compiled-model Apache-2.0 source commit a00633fd42655a0c931d40d34b50c3315b4a6fd5.
+Both notices: policies/unitree-g1/UNITREE-LICENSE and policies/unitree-g1/REFERENCE-LICENSE.
+The existing separate Menagerie G1 visual asset remains BSD-3-Clause.

@@ -1,0 +1,134 @@
+{
+  "officialSource": {
+    "requirements": "https://digitalhub.fifa.com/asset/f13cc722-c116-47c8-b5a9-2e65e469a301/FIFA-quality-programme-for-football-turf-Test-Manual-II-Test-requirements.pdf",
+    "methods": "https://digitalhub.fifa.com/m/7cfc3106515eb3e2/original/FIFA-Quality-Programme-for-Football-Turf-Test-Manual-I-Test-Methods-August-2025-edition.pdf",
+    "requirementsSha256": "05b832dd26da864b4af492313e8625b817b4b4da3bead371fb418ebcfb5fac72",
+    "methodsSha256": "9976bcbba6069761343c83de6d2b9e82fe90b54d911d6c415c89c208357a7c65",
+    "law2": "https://www.theifab.com/laws/latest/the-ball/"
+  },
+  "scope": "Simulation proxy only; approximates specified normal-gravity vertical underside drop, measures apex and acoustic-equivalent; rolling speed derived from ideal thin-shell ramp energy, not actual FIFA ramp/field/equipment certification.",
+  "diameterM": 0.22,
+  "massKg": 0.43,
+  "thinShellInertiaKgM2": 0.0034686666666666663,
+  "concreteReference": {
+    "solref": [
+      -35000,
+      -25
+    ],
+    "undersideReleaseM": 2.0,
+    "undersideApexM": 1.4460638695597863,
+    "acousticHeightM": 1.4214187500000004,
+    "firstImpactTick": 128,
+    "secondImpactTick": 348,
+    "peakCompressionM": 0.030338981023573783,
+    "impactSpeed": -6.278400000000006,
+    "exitSpeed": 5.26841211906478
+  },
+  "turfPairSolref": [
+    0.025,
+    0.16
+  ],
+  "turfPairRollingFriction": 0.02,
+  "qualityProReboundRangeM": [
+    0.6,
+    0.85
+  ],
+  "qualityProInitialRollRangeM": [
+    4,
+    8
+  ],
+  "fullModelDrops": [
+    {
+      "undersideReleaseM": 1.99,
+      "position": [
+        3.0,
+        2.0
+      ],
+      "undersideApexM": 0.6761922963352581,
+      "acousticHeightM": 0.6554669999999999,
+      "firstImpactTick": 127,
+      "secondImpactTick": 278,
+      "peakCompressionM": 0.01662271978367294
+    },
+    {
+      "undersideReleaseM": 2.0,
+      "position": [
+        3.3,
+        2.0
+      ],
+      "undersideApexM": 0.8292390140917187,
+      "acousticHeightM": 0.79707075,
+      "firstImpactTick": 128,
+      "secondImpactTick": 294,
+      "peakCompressionM": 0.008390717980613902
+    },
+    {
+      "undersideReleaseM": 2.01,
+      "position": [
+        3.6,
+        2.0
+      ],
+      "undersideApexM": 0.7210070451186409,
+      "acousticHeightM": 0.691875,
+      "firstImpactTick": 128,
+      "secondImpactTick": 283,
+      "peakCompressionM": 0.010203004831737611
+    },
+    {
+      "undersideReleaseM": 2.0,
+      "position": [
+        3.0,
+        -2.0
+      ],
+      "undersideApexM": 0.8292390140917187,
+      "acousticHeightM": 0.79707075,
+      "firstImpactTick": 128,
+      "secondImpactTick": 294,
+      "peakCompressionM": 0.008390717980613902
+    },
+    {
+      "undersideReleaseM": 2.0,
+      "position": [
+        3.3,
+        -2.3
+      ],
+      "undersideApexM": 0.8292390140917187,
+      "acousticHeightM": 0.79707075,
+      "firstImpactTick": 128,
+      "secondImpactTick": 294,
+      "peakCompressionM": 0.008390717980613902
+    },
+    {
+      "undersideReleaseM": 2.0,
+      "position": [
+        3.6,
+        -2.6
+      ],
+      "undersideApexM": 0.8292390140917187,
+      "acousticHeightM": 0.79707075,
+      "firstImpactTick": 128,
+      "secondImpactTick": 294,
+      "peakCompressionM": 0.008390717980613902
+    },
+    {
+      "undersideReleaseM": 2.0,
+      "position": [
+        4.0,
+        2.6
+      ],
+      "undersideApexM": 0.8292390140917187,
+      "acousticHeightM": 0.79707075,
+      "firstImpactTick": 128,
+      "secondImpactTick": 294,
+      "peakCompressionM": 0.008390717980613902
+    }
+  ],
+  "fullModelRampEquivalentRoll": {
+    "rampEquivalentEntrySpeedMps": 3.26518513445473,
+    "stopTimeS": 3.585,
+    "rollDistanceM": 6.20216861874416,
+    "peakCenterHeightM": 0.11681192472989342,
+    "actualFloorContactTicks": 159
+  },
+  "modelSha256": "520feb0e20fe2fd276a825a7e810575eabea8200f25977d99e5fc2f0d90bd8b9"
+}

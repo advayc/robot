@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-pair-wasm-nominal",
+  "modelSha256": "8c4c611baa616217b07080aa547642fc4c17efea9d78da91f7e00a113edecaf7",
+  "nativeMatched": true,
+  "result": {
+    "first": {
+      "right_articulated_palm": 32,
+      "right_hand_index_0_link_collision": 32,
+      "B_left_articulated_palm": 92,
+      "B_left_hand_middle_0_link_collision": 92,
+      "B_left_hand_middle_1_link_collision": 92,
+      "B_left_hand_index_0_link_collision": 92,
+      "B_left_hand_index_1_link_collision": 93,
+      "floor": 222
+    },
+    "aRelease": 35,
+    "bRelease": 95,
+    "min": [
+      0.7572471395361394,
+      0.7706140239266882
+    ],
+    "tilt": [
+      0.16913003424804865,
+      0.10704343211345455
+    ],
+    "force": 1,
+    "support": [
+      1200,
+      1200
+    ],
+    "drift": [
+      0.07109519501345064,
+      0.04090346669716932
+    ],
+    "firstGap": 57,
+    "secondGap": 127
+  }
+}

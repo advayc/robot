@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> robot@1.0.0 test:triple
+> node tests/g1-basketball-triple-browser.mjs
+
+Actual reciprocal route ready: two G1 CAD bodies, 60 real bindings, 41 reset cases
+Actual route nominal #exchange-start success true physical elapsed 10.400000000000142

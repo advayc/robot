@@ -1,0 +1,144 @@
+{
+  "reference": "https://sasportssience.blob.core.windows.net/ijtts/IJTTS_3_pdf%20files/IJTTS_3_17_49_Araki_Collisional.pdf#page=11",
+  "material": {
+    "timeConstant": 0.008,
+    "damping": 0.12,
+    "physicsDt": 0.001
+  },
+  "calibration": [
+    {
+      "initialSpeed": 3.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 3.1876697669472565,
+      "reboundSpeed": 3.078011305071036,
+      "COR": 0.9655991774890668,
+      "referenceCOR": 1.0,
+      "depthM": 0.0031644590544340594,
+      "valid": true
+    },
+    {
+      "initialSpeed": 5.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 5.083310055648307,
+      "reboundSpeed": 3.5104208118194133,
+      "COR": 0.6905777482368635,
+      "referenceCOR": 0.8571709569341562,
+      "depthM": 0.003770343056396768,
+      "valid": true
+    },
+    {
+      "initialSpeed": 7.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 7.0321753522954795,
+      "reboundSpeed": 5.5109610101874384,
+      "COR": 0.7836779849905935,
+      "referenceCOR": 0.754775432719635,
+      "depthM": 0.0051774638520770515,
+      "valid": true
+    },
+    {
+      "initialSpeed": 10.0,
+      "xy": [
+        0.0,
+        0.0
+      ],
+      "incidentSpeed": 9.975082694137859,
+      "reboundSpeed": 6.059394262064627,
+      "COR": 0.6074530355147434,
+      "referenceCOR": 0.658114781156514,
+      "depthM": 0.006997997383447512,
+      "valid": true
+    }
+  ],
+  "independent": [
+    {
+      "initialSpeed": 3.3,
+      "xy": [
+        0.017,
+        0.013
+      ],
+      "incidentSpeed": 3.4656001051617364,
+      "reboundSpeed": 2.8493366909765467,
+      "COR": 0.8221769980710371,
+      "referenceCOR": 0.9960560169164874,
+      "depthM": 0.00274378876381896,
+      "valid": true
+    },
+    {
+      "initialSpeed": 4.9,
+      "xy": [
+        -0.023,
+        -0.019
+      ],
+      "incidentSpeed": 4.99151456537582,
+      "reboundSpeed": 4.347888027932515,
+      "COR": 0.8710558631025761,
+      "referenceCOR": 0.8633160929150334,
+      "depthM": 0.00428833014003514,
+      "valid": true
+    },
+    {
+      "initialSpeed": 5.8,
+      "xy": [
+        0.03,
+        -0.018
+      ],
+      "incidentSpeed": 5.863090681206821,
+      "reboundSpeed": 5.089803368471649,
+      "COR": 0.8681092695335894,
+      "referenceCOR": 0.8105340861068702,
+      "depthM": 0.0050112646787544395,
+      "valid": true
+    },
+    {
+      "initialSpeed": 7.9,
+      "xy": [
+        -0.012,
+        0.028
+      ],
+      "incidentSpeed": 7.912923154288783,
+      "reboundSpeed": 6.4437937982282,
+      "COR": 0.8143379725273436,
+      "referenceCOR": 0.7206573680930859,
+      "depthM": 0.006164798479922889,
+      "valid": true
+    },
+    {
+      "initialSpeed": 9.8,
+      "xy": [
+        0.022,
+        0.025
+      ],
+      "incidentSpeed": 9.77876361335938,
+      "reboundSpeed": 5.877032513128189,
+      "COR": 0.6009995481534298,
+      "referenceCOR": 0.6632627502146922,
+      "depthM": 0.0069818075679175355,
+      "valid": true
+    },
+    {
+      "initialSpeed": 10.6,
+      "xy": [
+        -0.033,
+        0.014
+      ],
+      "incidentSpeed": 10.56360061908902,
+      "reboundSpeed": 9.191119751023503,
+      "COR": 0.8700745212209778,
+      "referenceCOR": 0.6434912137140458,
+      "depthM": 0.009053988941601903,
+      "valid": true
+    }
+  ],
+  "qualified": false,
+  "scope": "Second preselected training-ranked material after first independent rejection, fresh independent drop bank."
+}

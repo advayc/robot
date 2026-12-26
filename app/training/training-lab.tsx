@@ -16,6 +16,10 @@ import { localJson, parseEvidence, verifyFiles } from '../../src/training-lab/ev
 import type { Evidence } from '../../src/training-lab/evidence'
 import { sha256 } from '../../src/model/locomotion-contract'
 import './lab.css'
+import ResearchLadder from './research-ladder'
+import type { ResearchLedger } from '../../src/training-lab/research'
+import RecoveryBenchmarkPanel from './recovery-benchmark'
+import type { RecoveryBenchmark } from '../../src/training-lab/recovery-benchmark'
 
 type Run = { id: string; label: string; raw: unknown; policy?: string }
 const names = {
@@ -65,7 +69,12 @@ function save(name: string, payload: Blob) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 const json = (name: string, data: unknown) =>
-  save(name, new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }))
+  save(
+    name,
+    new Blob([JSON.stringify(data, null, 2) + '\n'], {
+      type: 'application/json',
+    }),
+  )
 function fmt(x: number, digits = 2) {
   return x.toLocaleString('en-US', { maximumFractionDigits: digits })
 }
@@ -122,14 +131,27 @@ function Chart({ evidence }: { evidence: Evidence }) {
     </figure>
   )
 }
-export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook: Notebook }) {
+export default function TrainingLab({
+  runs,
+  notebook,
+  research,
+  recovery,
+}: {
+  runs: Run[]
+  notebook: Notebook
+  research: ResearchLedger
+  recovery: RecoveryBenchmark
+}) {
   const published = useMemo(() => runs.map((r) => ({ ...r, e: parseEvidence(r.raw) })), [runs])
   const [config, setConfig] = useState<RunConfig>(defaultConfig)
   const [selected, setSelected] = useState('t4')
   const [custom, setCustom] = useState<({ e: Evidence } & Run)[]>([])
   const [feedback, setFeedback] = useState('')
   const [pair, setPair] = useState<Awaited<ReturnType<typeof verifyFiles>>>()
-  const [checkpoint, setCheckpoint] = useState<{ file: File; digest: string }>()
+  const [checkpoint, setCheckpoint] = useState<{
+    file: File
+    digest: string
+  }>()
   const [theme, setTheme] = useState<string | undefined>()
   const [busy, setBusy] = useState(false)
   const all = [...published, ...custom]
@@ -165,7 +187,12 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
           const id = 'import-' + parsed.manifest.onnxSha256
           setCustom((c) => [
             ...c.filter((r) => r.id !== id),
-            { id, label: 'Imported · ' + parsed.manifest.robot, raw, e: parsed },
+            {
+              id,
+              label: 'Imported · ' + parsed.manifest.robot,
+              raw,
+              e: parsed,
+            },
           ])
           setSelected(id)
           setFeedback(
@@ -226,7 +253,7 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
             Deformables
           </a>
           <a href="/arena" className="hide-small">
-            Practice
+            Arena
           </a>
           <a href="/embodiments" className="hide-small">
             Embodiments
@@ -414,7 +441,12 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
                     max="3"
                     step=".005"
                     value={v}
-                    onChange={(ev) => set('reward', { ...config.reward, [k]: ev.target.valueAsNumber })}
+                    onChange={(ev) =>
+                      set('reward', {
+                        ...config.reward,
+                        [k]: ev.target.valueAsNumber,
+                      })
+                    }
                   />
                   <p>{rewardHelp[k]}</p>
                 </div>
@@ -520,7 +552,12 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
             <div className="lab-panel">
               <Chart evidence={e} />
               <h3>Validation per update</h3>
-              <div className="lab-scroll">
+              <div
+                className="lab-scroll"
+                tabIndex={0}
+                role="region"
+                aria-label="Validation per update table"
+              >
                 <table>
                   <thead>
                     <tr>
@@ -552,7 +589,12 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
             </div>
             <div className="lab-panel">
               <h3>Skill qualification</h3>
-              <div className="lab-scroll">
+              <div
+                className="lab-scroll"
+                tabIndex={0}
+                role="region"
+                aria-label="Skill qualification table"
+              >
                 <table>
                   <thead>
                     <tr>
@@ -594,7 +636,12 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
               Different robots, commands, seeds and budgets are not interchangeable benchmarks. Compare
               qualified skill counts and actual trial denominators; reward scales may differ.
             </p>
-            <div className="lab-scroll">
+            <div
+              className="lab-scroll"
+              tabIndex={0}
+              role="region"
+              aria-label="Recorded policy comparison table"
+            >
               <table>
                 <thead>
                   <tr>
@@ -641,10 +688,12 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
             </div>
           </div>
         </section>
+        <ResearchLadder ledger={research} />
+        <RecoveryBenchmarkPanel benchmark={recovery} />
         <section aria-labelledby="files">
           <div className="lab-heading">
             <div>
-              <p className="eyebrow">03 / Artifacts</p>
+              <p className="eyebrow">05 / Artifacts</p>
               <h2 id="files">Bring your results back</h2>
             </div>
           </div>
@@ -730,7 +779,7 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
         <section aria-labelledby="pipeline">
           <div className="lab-heading">
             <div>
-              <p className="eyebrow">04 / Architecture</p>
+              <p className="eyebrow">06 / Architecture</p>
               <h2 id="pipeline">One experiment, two runtimes</h2>
             </div>
           </div>

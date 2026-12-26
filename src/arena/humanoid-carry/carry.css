@@ -1,0 +1,47 @@
+.carry-stage .gym-score dd {
+  font-size: clamp(1rem, 2.6vw, 1.6rem);
+  white-space: nowrap;
+}
+.carry-stage .gym-score {
+  gap: 1rem;
+}
+.carry-stage .gym-player #arena-status[data-state='done'] {
+  color: #a1e8b3;
+}
+.carry-stage .gym-readings {
+  max-width: 63%;
+}
+.carry-stage .gym-toolbar {
+  justify-content: space-between;
+  gap: 1rem;
+}
+.carry-actual {
+  font: 500 0.76rem var(--mono);
+  color: var(--muted);
+}
+.carry-stage .gym-feedback {
+  min-height: 0;
+}
+@media (max-width: 640px) {
+  .carry-stage .gym-readings {
+    max-width: 100%;
+  }
+  .carry-stage .gym-score {
+    gap: 0.55rem;
+  }
+  .carry-stage .gym-score dd {
+    font-size: 1rem;
+  }
+  .carry-stage .gym-player {
+    max-width: 48%;
+  }
+  .carry-stage .gym-score > div {
+    min-width: auto;
+  }
+  .carry-stage .gym-toolbar .gym-actions {
+    width: 100%;
+  }
+  .carry-actual {
+    width: 100%;
+  }
+}

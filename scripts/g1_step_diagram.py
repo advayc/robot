@@ -1,0 +1,16 @@
+"""Editable Excalidraw and SVG diagram for the tested G1 scripted step."""
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, MUTED, CARD
+s=Scene("G1 supported single step","Four bounded stages produce original position-servo targets. MuJoCo free-base physics computes a true stance-supported swing and recovery; measured balance, contact and force gates must pass.",1080,560)
+s.text(40,22,1000,"G1 / SCRIPTED SINGLE STEP",24,ACCENT)
+s.box(36,82,228,128,"1. Reset + lower","Home keyframe\n3s settle + shallow\ncontrolled knee bend",BLUE_BG,"#9eb6cf",BLUE)
+s.box(295,82,228,128,"2. Weight shift","Quintic joint targets\nMove COM toward\nstance foot",CARD)
+s.box(554,82,228,128,"3. Lift + plant","Full sole airborne\nOther foot supports\nForward placement",BLUE_BG,"#9eb6cf",BLUE)
+s.box(813,82,228,128,"4. Recover","Recenter posture\nBoth feet grounded\n3s final hold",GREEN_BG,"#a5cbbb",GREEN)
+for x in (264,523,782):s.arrow([(x,146),(x+31,146)])
+s.arrow([(927,210),(927,254),(540,254),(540,283)],color=GREEN)
+s.box(270,283,540,126,"Measured MuJoCo free-base dynamics","29 original force-limited position servos · 2 ms ticks\nGravity, contact and real displacement only\nNo root teleportation, no learned policy",GREEN_BG,"#a5cbbb",GREEN)
+s.arrow([(540,409),(540,444),(274,444),(274,465)],color=ACCENT)
+s.arrow([(540,444),(815,444),(815,465)],color=GREEN)
+s.box(40,465,468,88,"Fail gate → stop and reset","Tilt, stance loss, force/position, slipping",ACCENT_BG,"#ddad9d",ACCENT)
+s.box(571,465,468,88,"Verified one-step recovery","~71 mm foot advance · 8/8 pads · reset",GREEN_BG,"#a5cbbb",GREEN)
+s.save("g1-step-controller")

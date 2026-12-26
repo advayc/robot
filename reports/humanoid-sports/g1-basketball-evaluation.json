@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "kind": "g1-basketball-scripted-evaluation",
+  "backend": {
+    "engine": "native MuJoCo",
+    "version": "4.2.0",
+    "device": "cpu"
+  },
+  "modelSha256": "789ee818e2c988041139e273c2b1a665510e8e6b583aac518fc5d2cad2cf0a79",
+  "controllerSha256": "7a73f487d3c6387dea0d4f6cea140c706f3eea88de5c97f9e2040471aff9b65f",
+  "nominal": {
+    "resetBallDx": 0.0,
+    "resetBallDz": 0.0,
+    "swingDurationDelta": 0.0,
+    "valid": true,
+    "bothHands": true,
+    "scored": true,
+    "recovered": true,
+    "holdBothFraction": 0.9533333333333334,
+    "crossing": {
+      "xy": [
+        0.7210926730014191,
+        0.002657636157276729
+      ],
+      "offsetM": 0.09894302584795285,
+      "timeSeconds": 1.7400000000000013,
+      "secondsSinceContact": 0.38800000000000034,
+      "bothHandsBeforeCrossing": true
+    },
+    "firstHandContactSeconds": 0.6020000000000004,
+    "peakBallHeightM": 1.2314385209525842,
+    "peakHandNormalForceN": 40.039336805195674,
+    "minimumRootHeightM": 0.7845572400255776,
+    "maximumRootTiltRad": 0.06762493166540616,
+    "finalRootHeightM": 0.7846091037083175,
+    "finalRootTiltRad": 0.036567269605254894,
+    "finalRootSpeed": 0.002917694980356032,
+    "finalFootPads": 8,
+    "elapsedSeconds": 4.599999999999715
+  },
+  "repeat": {
+    "resetBallDx": 0.0,
+    "resetBallDz": 0.0,
+    "swingDurationDelta": 0.0,
+    "valid": true,
+    "bothHands": true,
+    "scored": true,
+    "recovered": true,
+    "holdBothFraction": 0.9533333333333334,
+    "crossing": {
+      "xy": [
+        0.7210926730014191,
+        0.002657636157276729
+      ],
+      "offsetM": 0.09894302584795285,
+      "timeSeconds": 1.7400000000000013,
+      "secondsSinceContact": 0.38800000000000034,
+      "bothHandsBeforeCrossing": true
+    },
+    "firstHandContactSeconds": 0.6020000000000004,
+    "peakBallHeightM": 1.2314385209525842,
+    "peakHandNormalForceN": 40.039336805195674,
+    "minimumRootHeightM": 0.7845572400255776,
+    "maximumRootTiltRad": 0.06762493166540616,
+    "finalRootHeightM": 0.7846091037083175,
+    "finalRootTiltRad": 0.036567269605254894,
+    "finalRootSpeed": 0.002917694980356032,
+    "finalFootPads": 8,
+    "elapsedSeconds": 4.599999999999715
+  },
+  "negativeNoSwing": {
+    "resetBallDx": 0.0,
+    "resetBallDz": 0.0,
+    "swingDurationDelta": 0.0,
+    "valid": true,
+    "bothHands": true,
+    "scored": false,
+    "recovered": true,
+    "holdBothFraction": 0.9533333333333334,
+    "crossing": null,
+    "firstHandContactSeconds": 0.6020000000000004,
+    "peakBallHeightM": 0.8597393971053336,
+    "peakHandNormalForceN": 2.81831768532099,
+    "minimumRootHeightM": 0.7846221661634379,
+    "maximumRootTiltRad": 0.0416943689537272,
+    "finalRootHeightM": 0.7846348475931278,
+    "finalRootTiltRad": 0.04057171119354277,
+    "finalRootSpeed": 0.00014701684533244207,
+    "finalFootPads": 8,
+    "elapsedSeconds": 4.599999999999715
+  },
+  "stress": {
+    "seed": 2719,
+    "trials": 12,
+    "ballXRangeM": [
+      -0.003,
+      0.003
+    ],
+    "ballZRangeM": [
+      -0.002,
+      0.002
+    ],
+    "swingDurationDeltaRangeS": [
+      -0.015,
+      0.015
+    ],
+    "valid": 12,
+    "scored": 11,
+    "recovered": 12,
+    "scoreAndRecover": 11,
+    "cases": [
+      {
+        "resetBallDx": 0.0011894883562902593,
+        "resetBallDz": 0.00038901457234040947,
+        "swingDurationDelta": 0.01086141950991416,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.9433333333333334,
+        "crossing": {
+          "xy": [
+            0.7246387578986607,
+            0.02323661440479802
+          ],
+          "offsetM": 0.09815144799801732,
+          "timeSeconds": 1.6760000000000013,
+          "secondsSinceContact": 0.3500000000000003,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2225499370189439,
+        "peakHandNormalForceN": 53.25842599223455,
+        "minimumRootHeightM": 0.7845573350651817,
+        "maximumRootTiltRad": 0.06775156719181481,
+        "finalRootHeightM": 0.7846089310126602,
+        "finalRootTiltRad": 0.03655092905936946,
+        "finalRootSpeed": 0.003044832078855184,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": -0.0023852200856580765,
+        "resetBallDz": 4.279045754868125e-05,
+        "swingDurationDelta": -0.007069252819919117,
+        "valid": true,
+        "bothHands": true,
+        "scored": false,
+        "recovered": true,
+        "holdBothFraction": 0.9766666666666667,
+        "crossing": {
+          "xy": [
+            0.4729367150644657,
+            -0.013880475950333395
+          ],
+          "offsetM": 0.34734074244587493,
+          "timeSeconds": 1.9360000000000015,
+          "secondsSinceContact": 0.5320000000000005,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.235967636089787,
+        "peakHandNormalForceN": 59.24608596131007,
+        "minimumRootHeightM": 0.7846042786043134,
+        "maximumRootTiltRad": 0.06773033061605244,
+        "finalRootHeightM": 0.7846333679294419,
+        "finalRootTiltRad": 0.040715067467359825,
+        "finalRootSpeed": 0.004210519250663676,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": -0.0026322262864542038,
+        "resetBallDz": 0.0010999204736775597,
+        "swingDurationDelta": -0.011581903244514503,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.9766666666666667,
+        "crossing": {
+          "xy": [
+            0.7221459121539193,
+            -0.003435629086390841
+          ],
+          "offsetM": 0.09791438124916953,
+          "timeSeconds": 1.6520000000000012,
+          "secondsSinceContact": 0.3340000000000003,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2399872358299857,
+        "peakHandNormalForceN": 34.308006234952025,
+        "minimumRootHeightM": 0.7845546161144847,
+        "maximumRootTiltRad": 0.06700997748560995,
+        "finalRootHeightM": 0.7846089638471423,
+        "finalRootTiltRad": 0.03657256757536481,
+        "finalRootSpeed": 0.003248409441824703,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": -0.002090346078440902,
+        "resetBallDz": 0.001174392030458746,
+        "swingDurationDelta": 0.009939556729546974,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.96,
+        "crossing": {
+          "xy": [
+            0.7225221235680338,
+            0.012539216952021552
+          ],
+          "offsetM": 0.09828106814364364,
+          "timeSeconds": 1.7260000000000013,
+          "secondsSinceContact": 0.37800000000000034,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2147936833925523,
+        "peakHandNormalForceN": 34.20608158748176,
+        "minimumRootHeightM": 0.7845584172121454,
+        "maximumRootTiltRad": 0.06805152404166898,
+        "finalRootHeightM": 0.7846090368400553,
+        "finalRootTiltRad": 0.03655297185385195,
+        "finalRootSpeed": 0.0028695129536095982,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": 0.0015453857608240668,
+        "resetBallDz": 0.0019136757124680707,
+        "swingDurationDelta": 0.007242971593429796,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.9166666666666666,
+        "crossing": {
+          "xy": [
+            0.7219050598119913,
+            0.0010366094291481276
+          ],
+          "offsetM": 0.09810041717341267,
+          "timeSeconds": 1.6200000000000012,
+          "secondsSinceContact": 0.3540000000000003,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2434725299650549,
+        "peakHandNormalForceN": 34.580076997366504,
+        "minimumRootHeightM": 0.7845527214146685,
+        "maximumRootTiltRad": 0.0669214274150871,
+        "finalRootHeightM": 0.7846087844126665,
+        "finalRootTiltRad": 0.03656844449165911,
+        "finalRootSpeed": 0.003538434129963555,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": -0.0020400705090368974,
+        "resetBallDz": 0.0005361492861769546,
+        "swingDurationDelta": 0.002012880317183746,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.9666666666666667,
+        "crossing": {
+          "xy": [
+            0.7216130231099814,
+            -0.0013088554936829405
+          ],
+          "offsetM": 0.09839568244725162,
+          "timeSeconds": 1.6820000000000013,
+          "secondsSinceContact": 0.3480000000000003,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2301701847548943,
+        "peakHandNormalForceN": 37.35221697017789,
+        "minimumRootHeightM": 0.7845568695157525,
+        "maximumRootTiltRad": 0.0675556413100965,
+        "finalRootHeightM": 0.784608983919499,
+        "finalRootTiltRad": 0.036558952213553604,
+        "finalRootSpeed": 0.0030432716343959066,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": -0.002260968333938078,
+        "resetBallDz": -0.0009716438621269652,
+        "swingDurationDelta": 0.014164950392344975,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.9766666666666667,
+        "crossing": {
+          "xy": [
+            0.7266576853845335,
+            -0.033857742975536856
+          ],
+          "offsetM": 0.09929317427280812,
+          "timeSeconds": 1.7860000000000014,
+          "secondsSinceContact": 0.41800000000000037,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2193746451706466,
+        "peakHandNormalForceN": 41.51002670044731,
+        "minimumRootHeightM": 0.7845592577325163,
+        "maximumRootTiltRad": 0.06807776379214284,
+        "finalRootHeightM": 0.7846091866093099,
+        "finalRootTiltRad": 0.0365603897883025,
+        "finalRootSpeed": 0.0026754902171755887,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": 0.0010380083896257544,
+        "resetBallDz": -0.0014187946009833435,
+        "swingDurationDelta": -0.013855067434263728,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.9533333333333334,
+        "crossing": {
+          "xy": [
+            0.7247986605191313,
+            0.021570155268899136
+          ],
+          "offsetM": 0.097614377205799,
+          "timeSeconds": 1.6180000000000012,
+          "secondsSinceContact": 0.3300000000000003,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2713154063165493,
+        "peakHandNormalForceN": 60.379032158708206,
+        "minimumRootHeightM": 0.7845508359083263,
+        "maximumRootTiltRad": 0.06713355163781544,
+        "finalRootHeightM": 0.7846088758060707,
+        "finalRootTiltRad": 0.03658975127359745,
+        "finalRootSpeed": 0.003623786358088377,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": -0.0007132053463452994,
+        "resetBallDz": 0.0009745238858891577,
+        "swingDurationDelta": 0.009963017910193998,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.95,
+        "crossing": {
+          "xy": [
+            0.7227851218871882,
+            0.012994538923869545
+          ],
+          "offsetM": 0.09807951146051248,
+          "timeSeconds": 1.7360000000000013,
+          "secondsSinceContact": 0.38800000000000034,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2139282210122682,
+        "peakHandNormalForceN": 34.29891641745669,
+        "minimumRootHeightM": 0.7845584806066539,
+        "maximumRootTiltRad": 0.06807041610566776,
+        "finalRootHeightM": 0.7846090325168934,
+        "finalRootTiltRad": 0.036552135209162,
+        "finalRootSpeed": 0.0028674429395843895,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": -0.002867190158419752,
+        "resetBallDz": 0.0010248414544774824,
+        "swingDurationDelta": 0.008127271607753981,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.97,
+        "crossing": {
+          "xy": [
+            0.7231092956722499,
+            0.013633145297624294
+          ],
+          "offsetM": 0.0978451390506121,
+          "timeSeconds": 1.7480000000000013,
+          "secondsSinceContact": 0.39400000000000035,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2165142305689511,
+        "peakHandNormalForceN": 34.11326304468652,
+        "minimumRootHeightM": 0.7845584445253481,
+        "maximumRootTiltRad": 0.06804218603159368,
+        "finalRootHeightM": 0.7846090745406238,
+        "finalRootTiltRad": 0.036556178496252076,
+        "finalRootSpeed": 0.002837144593907636,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": -0.000550476681215723,
+        "resetBallDz": 0.0010041302541365436,
+        "swingDurationDelta": 0.0010678998344624234,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.9433333333333334,
+        "crossing": {
+          "xy": [
+            0.723256388190717,
+            0.013346960197547254
+          ],
+          "offsetM": 0.09765995992432179,
+          "timeSeconds": 1.6120000000000012,
+          "secondsSinceContact": 0.3480000000000003,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.2368899051840792,
+        "peakHandNormalForceN": 32.505668530621804,
+        "minimumRootHeightM": 0.7845526128608579,
+        "maximumRootTiltRad": 0.06680811395432106,
+        "finalRootHeightM": 0.7846087985535574,
+        "finalRootTiltRad": 0.03657052026003874,
+        "finalRootSpeed": 0.0035370212585381366,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      },
+      {
+        "resetBallDx": 0.0009235738887638564,
+        "resetBallDz": 0.0018849666818691168,
+        "swingDurationDelta": -0.007745088378089626,
+        "valid": true,
+        "bothHands": true,
+        "scored": true,
+        "recovered": true,
+        "holdBothFraction": 0.9233333333333333,
+        "crossing": {
+          "xy": [
+            0.7229080909475788,
+            0.0016195189710758637
+          ],
+          "offsetM": 0.09710541511749637,
+          "timeSeconds": 1.6360000000000012,
+          "secondsSinceContact": 0.3240000000000003,
+          "bothHandsBeforeCrossing": true
+        },
+        "firstHandContactSeconds": 0.6020000000000004,
+        "peakBallHeightM": 1.253049122823154,
+        "peakHandNormalForceN": 41.85880676977985,
+        "minimumRootHeightM": 0.784553918399414,
+        "maximumRootTiltRad": 0.06717197272439748,
+        "finalRootHeightM": 0.7846088861008413,
+        "finalRootTiltRad": 0.03657008314471914,
+        "finalRootSpeed": 0.003364755526919297,
+        "finalFootPads": 8,
+        "elapsedSeconds": 4.599999999999715
+      }
+    ]
+  }
+}

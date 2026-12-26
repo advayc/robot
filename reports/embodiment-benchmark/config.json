@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "kind": "physical-upright-reset-recovery-benchmark",
+  "sourceCommit": "8943bbeeb29bd18e0be733cba9704318a1c75f54",
+  "sourceTree": "c48270c650c996272dd4716b0d15896d7b900959",
+  "scope": "Same velocity reset disturbance and stationary hold task; not same impulse or body-scale difficulty, no learned sports or real hardware claims.",
+  "seed": 20270119,
+  "scenarioGenerator": "NumPy default_rng(20270119), four fixed axes and eight frozen randomized velocities; use this exact saved bank, not runtime sampling.",
+  "activePreparationSeconds": 2.0,
+  "trialSeconds": 3.0,
+  "sampleSeconds": 0.1,
+  "finalSupportWindowSeconds": 0.5,
+  "gate": {
+    "preparationMaxTiltRad": 0.12,
+    "preparationMaxRootSpeedMps": 0.08,
+    "preparationMinSupportFraction": 0.5,
+    "minHeightRatio": 0.8,
+    "peakTiltRad": 0.25,
+    "finalHeightRatioMin": 0.9,
+    "finalHeightRatioMax": 1.1,
+    "finalRootSpeedMps": 0.08,
+    "finalYawRateRadps": 0.15,
+    "minFinalSupportFraction": 0.75,
+    "minWindowSupportFraction": 0.75,
+    "forceControlFractionMax": 1.000001,
+    "noNonFootGround": true,
+    "noWarnings": true
+  },
+  "parity": {
+    "sameDecision": true,
+    "maxRootTrajectoryDifferenceM": 0.03,
+    "maxPeakTiltDifferenceRad": 0.04,
+    "maxFinalHeightRatioDifference": 0.03,
+    "maxFinalSpeedDifferenceMps": 0.04
+  },
+  "models": [
+    {
+      "id": "g1-official",
+      "body": "Unitree G1 \u00b7 licensed 98\u219229 actor",
+      "kind": "g1",
+      "model": "public/policies/unitree-g1/physics.xml",
+      "manifest": "public/policies/unitree-g1/manifest.json",
+      "onnx": "public/policies/unitree-g1/velocity.onnx",
+      "footGroups": [
+        [
+          "left_foot1_collision",
+          "left_foot2_collision",
+          "left_foot3_collision",
+          "left_foot4_collision",
+          "left_foot5_collision",
+          "left_foot6_collision",
+          "left_foot7_collision"
+        ],
+        [
+          "right_foot1_collision",
+          "right_foot2_collision",
+          "right_foot3_collision",
+          "right_foot4_collision",
+          "right_foot5_collision",
+          "right_foot6_collision",
+          "right_foot7_collision"
+        ]
+      ],
+      "passiveWarmupTicks": 0,
+      "modelSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "manifestSha256": "77f4a988444434da08ab38e57197f33bde7903e516370233f97076b53092ef07",
+      "onnxSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28"
+    },
+    {
+      "id": "go2-pd",
+      "body": "Unitree Go2 \u00b7 bounded PD stand",
+      "kind": "go2",
+      "model": "public/embodiments/go2.xml",
+      "manifest": "public/embodiments/go2.json",
+      "footGroups": [
+        [
+          "FL"
+        ],
+        [
+          "FR"
+        ],
+        [
+          "RL"
+        ],
+        [
+          "RR"
+        ]
+      ],
+      "passiveWarmupTicks": 0,
+      "modelSha256": "e1e7cc09b9da02479ba553dc7b157a75a8ac895dbd28a0d21effddffb60b5b97",
+      "manifestSha256": "899f49d2d011266eb1b03da90ff1430ee017a9c9264201f3e9b97e2c5f6e74c1"
+    },
+    {
+      "id": "spot-ppo",
+      "body": "Spot \u00b7 exact native-trained ONNX stand",
+      "kind": "ppo",
+      "model": "public/robots/spot.xml",
+      "manifest": "public/policies/locomotion/spot-ppo.json",
+      "onnx": "public/policies/locomotion/spot-ppo.onnx",
+      "footGroups": [
+        [
+          "FL"
+        ],
+        [
+          "FR"
+        ],
+        [
+          "HL"
+        ],
+        [
+          "HR"
+        ]
+      ],
+      "passiveWarmupTicks": 260,
+      "modelSha256": "eeb9da773741544d90b003189eaf1cdea15dcc6b1b9c7dd52b195034e82fb8bc",
+      "manifestSha256": "e1d7dbc6ed825a8836f78a4bff946e2c57f7e44047a1d25c8a915dce5af290f3",
+      "onnxSha256": "90745723e811161efb334bcd2ab5ac53258a08facc03ccc7ea5611be9c3cf870"
+    },
+    {
+      "id": "quad-t4-ppo",
+      "body": "Educational 6-servo quadruped \u00b7 exact T4 pilot ONNX stand",
+      "kind": "ppo",
+      "model": "public/robots/quad.xml",
+      "manifest": "public/policies/locomotion/quad-t4/quad-ppo.json",
+      "onnx": "public/policies/locomotion/quad-t4/quad-ppo.onnx",
+      "footGroups": [
+        [
+          "RF"
+        ],
+        [
+          "LF"
+        ],
+        [
+          "RH"
+        ],
+        [
+          "LH"
+        ]
+      ],
+      "passiveWarmupTicks": 90,
+      "modelSha256": "7ef7731d23c360209900a59dcf4640d660ab2e82d95b42595bb9c9187d5d1404",
+      "manifestSha256": "6d9ea6521fb4b143ee5a6329532e795e83e34786696cdb7b8d769275d9e31b6f",
+      "onnxSha256": "3c94805ad546ba45b4b66c1231a36a8c0e47f71efd85bbf877dac8fca1dc2d1e"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "nominal",
+      "deltaVxyMps": [
+        0.0,
+        0.0
+      ],
+      "deltaYawRadps": 0.0
+    },
+    {
+      "id": "axis-forward",
+      "deltaVxyMps": [
+        0.12,
+        0.0
+      ],
+      "deltaYawRadps": 0.0
+    },
+    {
+      "id": "axis-back",
+      "deltaVxyMps": [
+        -0.12,
+        0.0
+      ],
+      "deltaYawRadps": 0.0
+    },
+    {
+      "id": "axis-left",
+      "deltaVxyMps": [
+        0.0,
+        0.12
+      ],
+      "deltaYawRadps": 0.0
+    },
+    {
+      "id": "axis-right",
+      "deltaVxyMps": [
+        0.0,
+        -0.12
+      ],
+      "deltaYawRadps": 0.0
+    },
+    {
+      "id": "seeded-1",
+      "deltaVxyMps": [
+        0.07781327617956742,
+        0.03031319228374558
+      ],
+      "deltaYawRadps": 0.1863909750882965
+    },
+    {
+      "id": "seeded-2",
+      "deltaVxyMps": [
+        0.0384625598456389,
+        -0.0919746785434273
+      ],
+      "deltaYawRadps": 0.12274098141803857
+    },
+    {
+      "id": "seeded-3",
+      "deltaVxyMps": [
+        -0.0889351016746098,
+        -0.05495997327163443
+      ],
+      "deltaYawRadps": -0.20061830275933967
+    },
+    {
+      "id": "seeded-4",
+      "deltaVxyMps": [
+        -0.07687360288422061,
+        0.011278759031015781
+      ],
+      "deltaYawRadps": -0.23071285385472712
+    },
+    {
+      "id": "seeded-5",
+      "deltaVxyMps": [
+        -0.1418508024918636,
+        0.0459338024305402
+      ],
+      "deltaYawRadps": -0.2384512954970089
+    },
+    {
+      "id": "seeded-6",
+      "deltaVxyMps": [
+        0.07643416102408641,
+        0.19404959353472662
+      ],
+      "deltaYawRadps": -0.12236323927821291
+    },
+    {
+      "id": "seeded-7",
+      "deltaVxyMps": [
+        -0.09218118992888946,
+        -0.16838240684858752
+      ],
+      "deltaYawRadps": -0.06770758937629662
+    },
+    {
+      "id": "seeded-8",
+      "deltaVxyMps": [
+        0.22586350652726372,
+        -0.10537456867511476
+      ],
+      "deltaYawRadps": 0.02997030275456586
+    }
+  ],
+  "releaseEligible": false
+}

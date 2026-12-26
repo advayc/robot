@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-training-lab-production-browser",
+  "sourceCommit": "88f463bfd305f5a713164b177f7095d6115c4eff",
+  "basePublicPR8": "1324525638ba06b89714809145b643cf68c7f12e",
+  "route": "/training",
+  "staticHtmlSha256": "8c31286ce8c361acf559f8423547d04337e7c90fcb3d90032355efa9b7466022",
+  "chromium": "158.0.8127.0",
+  "evidenceDossier": {
+    "sourceCommit": "8943bbeeb29bd18e0be733cba9704318a1c75f54",
+    "id": "volley-ppo",
+    "releaseEligible": false,
+    "observedMetrics": [
+      {
+        "label": "Initial actual PPO transitions",
+        "value": 2304,
+        "total": null
+      },
+      {
+        "label": "Initial clean first attempts",
+        "value": 0,
+        "total": 32
+      },
+      {
+        "label": "Initial falls",
+        "value": 32,
+        "total": 32
+      },
+      {
+        "label": "Additional actual PPO transitions",
+        "value": 61440,
+        "total": null
+      },
+      {
+        "label": "Continued clean first attempts",
+        "value": 0,
+        "total": 32
+      },
+      {
+        "label": "Continued falls",
+        "value": 32,
+        "total": 32
+      },
+      {
+        "label": "Independent CUDA evaluation seed",
+        "value": 2719,
+        "total": null
+      }
+    ],
+    "reportHashes": [
+      "e171df8e7ca5088f0797f49e24f9cc793a3b20ece09783a3c902c0fe4b500848",
+      "3884627e01a1b1367bb90a4cef40f40a23dfc7ff074f8387a130cb5a9e32f746",
+      "e0e9cb34675bd81a7be1ab1a800493b25c38343d283f0f1b74d80b520c9b09da",
+      "3884627e01a1b1367bb90a4cef40f40a23dfc7ff074f8387a130cb5a9e32f746"
+    ]
+  },
+  "actualMatchMessage": "Exact byte match: docs/evidence/volleyball-reference/initial-eval.json. SHA-256 3884627e01a1b1367bb90a4cef40f40a23dfc7ff074f8387a130cb5a9e32f746. This verifies provenance, not policy success.",
+  "actualMismatchMessage": "No exact file match for this entry. SHA-256 e862ac22ba6fd7b10766cde2ccecc112a6bcdd1e92fd9893e71f26c25d7a5bd0.",
+  "recoveryDossier": {
+    "model": "spot-ppo",
+    "scenario": "axis-back",
+    "configSha256": "c256df2d3df1ee70f4e57b95ed68de40b46d02e0d15fbdba533f9552c322a38f",
+    "releaseEligible": false,
+    "nativeQualified": false,
+    "wasmQualified": false,
+    "failed": [
+      "ground"
+    ],
+    "parity": true,
+    "sampledRootDifferenceM": 2.67596847348468e-9,
+    "traceSamples": 30
+  },
+  "desktopAxeViolations": 0,
+  "mobileAxeViolations": 0,
+  "mobileWidths": [
+    390,
+    375,
+    320
+  ],
+  "pageErrors": [],
+  "computeRequests": [],
+  "gpuProbe": {
+    "supported": true,
+    "calls": 0,
+    "wrapped": true
+  },
+  "checks": [
+    "actual static Next build, previous lab controls and artifact import/export",
+    "research task/runtime filters including empty result",
+    "actual failed CUDA dossier and byte-match/mismatch",
+    "cross-body fixed-source-order rows, failed Spot and passed G1 case",
+    "exact recorded case export, editable diagrams, theme and mobile",
+    "no off-origin or compute-asset requests"
+  ]
+}

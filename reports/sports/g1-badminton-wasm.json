@@ -1,0 +1,713 @@
+{
+  "backend": "MuJoCo WASM (browser solver)",
+  "modelSha256": "d5c5448cb31c4a64f322ce7eca610350cbb0ac0ee88e48cafe232c096c1f35e3",
+  "scoreMatches": 28,
+  "recoveryMatches": 28,
+  "activeMatches": 28,
+  "netMatches": 26,
+  "freeSamples": 20673,
+  "dragError": 4.441211831221755e-13,
+  "maxLandingError": 0.43627201412872435,
+  "trials": [
+    {
+      "name": "Training serve A",
+      "native": {
+        "score": true,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          1.9501430063423113,
+          0.6941267502658408
+        ]
+      },
+      "score": true,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": 0.17204379992713598,
+      "landing": [
+        1.906980703355808,
+        0.6871247941749928
+      ],
+      "contactTime": 0.664,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Training serve B",
+      "native": {
+        "score": true,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          2.0959927374701284,
+          0.6707992364709228
+        ]
+      },
+      "score": true,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": 0.24249766789314314,
+      "landing": [
+        2.101885581799134,
+        0.6761588023218206
+      ],
+      "contactTime": 0.65,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Training serve C",
+      "native": {
+        "score": true,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          2.025747756827618,
+          0.641940672729573
+        ]
+      },
+      "score": true,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": 0.21551029590669518,
+      "landing": [
+        2.0114083147463533,
+        0.6420479350607114
+      ],
+      "contactTime": 0.638,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Difficult serve",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": false,
+        "netHit": false,
+        "landing": [
+          -2.8188970268471407,
+          -0.65
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": false,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -2.818909886633875,
+        -0.65
+      ],
+      "contactTime": null,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 1",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          0.36861976038834643,
+          0.40978061557423506
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": -0.9819780020084492,
+      "landing": [
+        0.32397721772610877,
+        0.4055553182068881
+      ],
+      "contactTime": 0.662,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 2",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          1.3583197649822636,
+          0.5638257427814508
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": true,
+      "clearance": -0.044526053509020655,
+      "landing": [
+        0.960088552958907,
+        0.4274716539701109
+      ],
+      "contactTime": 0.644,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 3",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          1.3869555939465736,
+          0.5712652091539139
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": true,
+      "clearance": -0.04302822663744536,
+      "landing": [
+        1.0380172076107903,
+        0.4188062719419034
+      ],
+      "contactTime": 0.652,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 4",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          -0.3037692973648386,
+          0.29595286137568866
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -0.3319270861871412,
+        0.2959130402634448
+      ],
+      "contactTime": 0.658,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 5",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": true,
+        "landing": [
+          -0.49912142104878354,
+          -0.002563112390665826
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": true,
+      "clearance": null,
+      "landing": [
+        -0.7147295578798131,
+        0.34817390285043404
+      ],
+      "contactTime": 0.628,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 6",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": true,
+        "landing": [
+          -0.4170725567067049,
+          0.30088823920143914
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": true,
+      "clearance": null,
+      "landing": [
+        -0.525008915096817,
+        0.313278977044656
+      ],
+      "contactTime": 0.634,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 7",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          -0.624090604658176,
+          0.13835163789704502
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -0.6014029585273748,
+        0.1473330476597977
+      ],
+      "contactTime": 0.64,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 8",
+      "native": {
+        "score": true,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          1.6507334559937774,
+          0.6363181872267712
+        ]
+      },
+      "score": true,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": 0.043541017494425696,
+      "landing": [
+        1.6122767340069322,
+        0.6372956333327529
+      ],
+      "contactTime": 0.662,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 9",
+      "native": {
+        "score": true,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          2.0870627339385477,
+          0.5970243018175778
+        ]
+      },
+      "score": true,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": 0.2612880692954142,
+      "landing": [
+        2.137410503150602,
+        0.6100510026163958
+      ],
+      "contactTime": 0.632,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 10",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": true,
+        "landing": [
+          -0.0555260378746495,
+          0.19114094250126695
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": true,
+      "clearance": null,
+      "landing": [
+        -0.49156124347717584,
+        0.20551347836298758
+      ],
+      "contactTime": 0.638,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 11",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          0.27816647148961304,
+          0.2446702371790844
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": -1.016890286928008,
+      "landing": [
+        0.2869692595444101,
+        0.2486888478667471
+      ],
+      "contactTime": 0.634,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Near serve 12",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": true,
+        "landing": [
+          -0.3559528516089313,
+          0.7177586066908208
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": true,
+      "clearance": null,
+      "landing": [
+        -0.39752622510254015,
+        0.3123236391418671
+      ],
+      "contactTime": 0.658,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 13",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": true,
+        "landing": [
+          -0.5085799157450904,
+          0.6094058538217404
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": true,
+      "clearance": null,
+      "landing": [
+        -0.5163952098469581,
+        0.442767277696229
+      ],
+      "contactTime": 0.6880000000000001,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 14",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": false,
+        "netHit": false,
+        "landing": [
+          -2.4945692400406876,
+          -0.4678449384354001
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": false,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -2.4945795159517354,
+        -0.4678449384354001
+      ],
+      "contactTime": null,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 15",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          -2.464989037385177,
+          -0.7726550438525801
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -2.47073794737021,
+        -0.7892509210634909
+      ],
+      "contactTime": 0.71,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 16",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": false,
+        "netHit": false,
+        "landing": [
+          -3.3141740143498395,
+          -0.2347216875056244
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": false,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -3.31416840206146,
+        -0.2347216875056244
+      ],
+      "contactTime": null,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 17",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": false,
+        "netHit": false,
+        "landing": [
+          -2.8990894398921916,
+          -0.11600928902345176
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": false,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -2.899082433498844,
+        -0.11600928902345176
+      ],
+      "contactTime": null,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 18",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": false,
+        "netHit": false,
+        "landing": [
+          -2.97124387272695,
+          -0.47889171426161314
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": false,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -2.9712380420635163,
+        -0.47889171426161314
+      ],
+      "contactTime": null,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 19",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          0.1665600259432113,
+          0.09290664309653857
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": -1.2790359817222376,
+      "landing": [
+        0.13133029363827456,
+        0.09628676251939286
+      ],
+      "contactTime": 0.626,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 20",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": false,
+        "netHit": false,
+        "landing": [
+          -3.479711679090965,
+          -0.5515692906381348
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": false,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -3.479704459484552,
+        -0.5515692906381348
+      ],
+      "contactTime": null,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 21",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": false,
+        "landing": [
+          0.03791016726006151,
+          0.37097934738075183
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": false,
+      "clearance": -1.5529257220350339,
+      "landing": [
+        0.021529321415962494,
+        0.37486200541177495
+      ],
+      "contactTime": 0.732,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 22",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": true,
+        "netHit": true,
+        "landing": [
+          -0.2606690225747157,
+          -0.02357374391329808
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": true,
+      "netHit": true,
+      "clearance": null,
+      "landing": [
+        -0.28535511333854513,
+        0.2790849899966728
+      ],
+      "contactTime": 0.738,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 23",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": false,
+        "netHit": false,
+        "landing": [
+          -2.9977708283776914,
+          -0.34063575559588277
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": false,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -2.997759895753171,
+        -0.34063575559588277
+      ],
+      "contactTime": null,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    },
+    {
+      "name": "Broad serve 24",
+      "native": {
+        "score": false,
+        "recovered": true,
+        "active": false,
+        "netHit": false,
+        "landing": [
+          -3.139390647714466,
+          -0.6353112291684385
+        ]
+      },
+      "score": false,
+      "recovered": true,
+      "active": false,
+      "netHit": false,
+      "clearance": null,
+      "landing": [
+        -3.1393862680408398,
+        -0.6353112291684385
+      ],
+      "contactTime": null,
+      "frames": 276,
+      "maxTimeError": 0.0006666666666674814
+    }
+  ]
+}

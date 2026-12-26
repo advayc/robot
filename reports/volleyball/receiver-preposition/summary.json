@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "receiver-preposition-summary",
+  "releaseEligible": false,
+  "sourcePairSha256": "80e52eb334cf32417f3431017bd31723e9d9786a6fa8f1179c4039d14253ff09",
+  "sourceStatesSha256": "d525ea2bc337de02c3373315a50b33d5b9132a65820604db322f3ae663c26b25",
+  "exactRecaptured": 50,
+  "predictorCalibrationCount": 24,
+  "predictorHeldoutCount": 24,
+  "medianPredictorErrorM": 0.022130484742253872,
+  "medianFixedErrorM": 0.06339485558209125,
+  "maximumPredictorErrorM": 0.06262513147958704,
+  "calibrationScores": [
+    9.11,
+    6.109999999999999,
+    2.11,
+    4.109999999999999
+  ],
+  "calibrationGains": [
+    0.0,
+    0.75,
+    1.5,
+    2.0
+  ],
+  "selectedGain": 0.0,
+  "heldoutSeed": 83621,
+  "heldoutCount": 24,
+  "baseline": {
+    "sourceHealthy": 24,
+    "strong": 6,
+    "weak": 13,
+    "recovered": 24
+  },
+  "nonzeroChallengerGain": 0.75,
+  "nonzeroChallenger": {
+    "sourceHealthy": 24,
+    "strong": 2,
+    "weak": 10,
+    "recovered": 21
+  },
+  "actualPalmDisplacementMedianM": 0.009145891716266574,
+  "actualPalmDisplacementMaxM": 0.01551325295718123,
+  "identicalActualABallQpos": 24,
+  "files": {
+    "observed-prediction.json": "011f030c931d15f8eeb0e389af4e3e9687fc90aa2d90f6a01de5984cd1912a38",
+    "nonzero-challenger.json": "ad2ff2c042e393ab0443578a0ceb2620711c48e00947e8e3e9f14e5c4e00df27",
+    "physical-preposition.json": "8b154453a9e85d7897bf6fdcc1c5caf460fe607c94d555c346b52dcca52595c1"
+  }
+}

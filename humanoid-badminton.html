@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fdfdfc" />
+    <title>Robot · G1 Badminton Research</title>
+    <meta
+      name="description"
+      content="Experimental articulated G1 badminton return with physical wrist-mounted racket and measured shuttle drag."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
+      <nav aria-label="Pages">
+        <a href="/">Simulator</a><a href="/learn" class="hide-small">Learn</a
+        ><a aria-current="page" href="/arena">Arena</a
+        ><a href="/training" class="hide-small">Training lab</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap arena-main humanoid-arena">
+      <div class="gym-intro">
+        <div>
+          <p class="eyebrow">Robot Arena · Experimental skill</p>
+          <h1>G1 badminton.</h1>
+          <p class="lead">
+            A real wrist-racket return prototype. Selected returns work; randomized serves still mostly
+            miss.
+          </p>
+        </div>
+        <span class="gym-tag">RESEARCH · MUJOCO</span>
+      </div>
+      <nav class="arena-sports" aria-label="Choose sport">
+        <a href="/arena">Humanoid basketball</a>
+        <a href="/arena/carry">Ball possession</a>
+        <a href="/arena/reciprocal">Two-player exchange</a>
+        <a href="/humanoid-pass">Volleyball transfer</a>
+        <a aria-current="page" href="/arena/humanoid-badminton">G1 badminton research</a>
+        <a href="/arena/badminton-return">Free-racket badminton return</a>
+        <a href="/arena/dodgeball">Dodgeball footwork</a>
+        <a href="/arena/basketball">Shooting benchmark</a>
+        <a href="/arena/badminton">Badminton benchmark</a>
+        <a href="/arena/soccer">Soccer ground practice</a>
+        <a href="/arena/table-tennis">Table tennis return</a>
+      </nav>
+      <section class="gym-stage" aria-label="Unitree G1 badminton research gym">
+        <div class="gym-view">
+          <canvas
+            id="gym-canvas"
+            tabindex="0"
+            aria-label="Articulated Unitree G1 executing a physical badminton return. Drag to orbit or zoom, or switch camera."
+          ></canvas>
+          <div class="gym-overlay">
+            <div class="gym-player">
+              <strong>G1</strong><span>Badminton return</span
+              ><span id="arena-status" role="status" data-state="loading">Loading gym…</span>
+            </div>
+            <dl class="gym-score" aria-label="Scoreboard">
+              <div>
+                <dt>Legal</dt>
+                <dd id="gym-makes">0</dd>
+              </div>
+              <div>
+                <dt>Attempts</dt>
+                <dd id="gym-shots">0</dd>
+              </div>
+              <div>
+                <dt>Points</dt>
+                <dd id="gym-points">0</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="gym-bottom">
+            <div class="gym-readings" aria-label="Measured physics">
+              <span id="gym-contact">Racket · —</span><span id="gym-rim">Net · —</span
+              ><span id="gym-time">0.00 s</span><span id="gym-time-scale">1×</span
+              ><span id="gym-stance">Stance · Ready</span>
+            </div>
+            <div class="gym-camera" aria-label="Gym camera">
+              <button id="gym-camera-wide" type="button" aria-pressed="false">Wide</button>
+              <button id="gym-camera-court" type="button" aria-pressed="true">Court</button
+              ><button id="gym-camera-close" type="button" aria-pressed="false">Player</button
+              ><button id="gym-camera-side" type="button" aria-pressed="false">Side</button
+              ><button id="gym-camera-top" type="button" aria-pressed="false">Top</button>
+            </div>
+          </div>
+        </div>
+        <div class="gym-toolbar">
+          <div class="gym-actions">
+            <label class="visually-hidden" for="gym-serve">Serve context</label
+            ><select id="gym-serve" disabled></select>
+            <button class="button primary" id="gym-shoot" type="button" disabled>Return</button>
+            <button class="button" id="gym-pause" type="button" disabled>Pause</button>
+            <button class="button" id="gym-reset" type="button" disabled>Reset</button>
+          </div>
+          <form id="gym-coach" aria-label="Local coach command">
+            <label class="visually-hidden" for="gym-command">Coach instruction</label>
+            <input
+              id="gym-command"
+              autocomplete="off"
+              placeholder="Return the serve"
+              maxlength="90"
+              disabled
+            />
+            <button class="button" id="gym-command-run" type="submit" disabled>Run</button>
+          </form>
+          <div class="gym-options">
+            <label><input type="checkbox" id="gym-slow" /> ½ speed</label>
+            <label><input type="checkbox" id="gym-trail" /> Trace</label>
+          </div>
+        </div>
+        <p id="gym-feedback" class="gym-feedback" role="status"></p>
+        <p id="gym-error" role="alert" hidden></p>
+      </section>
+      <section class="gym-details">
+        <div>
+          <p class="eyebrow">The physical skill</p>
+          <h2>Research before the rally.</h2>
+        </div>
+        <div>
+          <p id="gym-scope">
+            Official free-base G1, 29 force-limited joint motors, rigid wrist-mounted racket and a
+            colliding 5 g shuttlecock. Gravity is −9.81 m/s², plus measured-velocity quadratic drag and
+            aerodynamic torque. All racket and shuttle poses come from MuJoCo. Standard-sized court and
+            net. This is a scripted, standing return with actual arm and knee motion, not a learned rally,
+            grip, walking or match.
+          </p>
+          <p>
+            <strong>Native evaluation:</strong> three selected return presets scored and recovered. On 24
+            independent randomized serves, 17 made active contact and all 24 recovered; only 2 scored
+            legally (2/12 narrow, 0/12 broad). These failures remain part of the report. The optional
+            trace is measured solver positions. Default playback is true 1×.
+          </p>
+          <figure class="arena-diagram">
+            <img
+              src="/media/diagrams/g1-badminton-return.svg"
+              width="1080"
+              height="570"
+              alt="Physical G1 reset, servos, shuttle gravity and drag, actual hit and landing, recovery and future training gate."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-badminton-return.excalidraw">Editable Excalidraw diagram</a>
+            </figcaption>
+          </figure>
+          <p>
+            <a href="https://github.com/advayc/vla-sim/blob/main/docs/g1-badminton-research.md"
+              >Physics and curriculum research</a
+            >
+            · <a href="/training">Training lab</a> ·
+            <a href="/arena/badminton">Motorized racket benchmark</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

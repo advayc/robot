@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="630" viewBox="0 0 1080 630" role="img" aria-labelledby="title desc">
+<title id="title">Visibility veto: independent V2 research</title>
+<desc id="desc">Frozen learned visibility gate tested on a new camera bank. No runtime use or action authorization.</desc>
+<rect width="1080" height="630" fill="#fdfdfc"/>
+<text x="38" y="46.3" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="27" text-anchor="start">
+<tspan x="38" dy="0">G1 / INDEPENDENT VISIBILITY RESEARCH</tspan>
+</text>
+<rect x="38" y="82" width="315" height="145" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="118.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">Freeze before holdout</tspan>
+</text>
+<text x="53" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">416 training renders</tspan>
+<tspan x="53" dy="23.94">120 calibration renders</tspan>
+<tspan x="53" dy="23.94">Threshold 0.5, locked model</tspan>
+</text>
+<rect x="383" y="82" width="315" height="145" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="398" y="118.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Candidate from V1</tspan>
+</text>
+<text x="398" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">Read proposed marker and</tspan>
+<tspan x="398" dy="23.94">local appearance; never</tspan>
+<tspan x="398" dy="23.94">create or move a target</tspan>
+</text>
+<rect x="728" y="82" width="315" height="145" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="743" y="118.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="743" dy="0">V2 visibility veto</tspan>
+</text>
+<text x="743" y="149.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="743" dy="0">Complete marker gate</tspan>
+<tspan x="743" dy="23.94">Reject uncertain fragments</tspan>
+<tspan x="743" dy="23.94">Abstention only</tspan>
+</text>
+<polyline points="353,155 383,155" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374.22 159.79 L383 155 L374.22 150.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="698,155 728,155" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M719.22 159.79 L728 155 L719.22 150.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="286" width="315" height="154" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="53" y="322.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="53" dy="0">New heldout bank</tspan>
+</text>
+<text x="53" y="353.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="53" dy="0">192 actual native renders</tspan>
+<tspan x="53" dy="23.94">576 color decisions</tspan>
+<tspan x="53" dy="23.94">No threshold retuning</tspan>
+</text>
+<rect x="383" y="286" width="315" height="154" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="398" y="322.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="398" dy="0">Frozen V1 combined</tspan>
+</text>
+<text x="398" y="353.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="398" dy="0">408 correct · 165 abstain</tspan>
+<tspan x="398" dy="23.94">3 false visible · 0 false absent</tspan>
+<tspan x="398" dy="23.94">286 / 448 visible recovered</tspan>
+</text>
+<rect x="728" y="286" width="315" height="154" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="743" y="322.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="743" dy="0">V2 veto</tspan>
+</text>
+<text x="743" y="353.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="743" dy="0">395 correct · 181 abstain</tspan>
+<tspan x="743" dy="23.94">0 false visible · 0 false absent</tspan>
+<tspan x="743" dy="23.94">271 / 448 visible recovered</tspan>
+</text>
+<polyline points="353,360 383,360" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374.22 364.79 L383 360 L374.22 355.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="698,360 728,360" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M719.22 364.79 L728 360 L719.22 355.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="885,227 885,286" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880.21 277.22 L885 286 L889.79 277.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="483" width="1005" height="88" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="55" y="517.1" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Independent research gate passes on this bank, at the cost of 16 extra abstentions.</tspan>
+<tspan x="55" dy="23.94">No guarantee outside this bank. No V2 runtime, learned motion, or conditional dispatch.</tspan>
+</text>
+<text x="38" y="609.4" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="start">
+<tspan x="38" dy="0">When correct, deterministic baseline location is still more precise. No general VLA or hardware claim.</tspan>
+</text>
+</svg>

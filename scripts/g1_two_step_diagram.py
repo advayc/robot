@@ -1,0 +1,16 @@
+"""Editable Excalidraw and SVG diagram for the exact two-step G1 chain."""
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD
+s=Scene("G1 supported two-step sequence","One physical reset, first supported step, measured recovery-state gate, second supported step without resetting the dynamic body, and final contact-confirmed recovery.",1080,560)
+s.text(40,22,1000,"G1 / TWO CONSECUTIVE SCRIPTED STEPS",24,ACCENT)
+s.box(36,82,229,112,"1. Single reset","Official home\n3s physical settle",BLUE_BG,"#9eb6cf",BLUE)
+s.box(295,82,229,112,"2. First step","Weight shift · lift\nPlant and recover",CARD)
+s.box(554,82,229,112,"3. Boundary check","Actual feet, pose,\nvelocity and controls",ACCENT_BG,"#ddad9d",ACCENT)
+s.box(813,82,229,112,"4. Opposite step","Same free base\nNo state reset",GREEN_BG,"#a5cbbb",GREEN)
+for x in (265,524,783):s.arrow([(x,139),(x+30,139)])
+s.arrow([(668,194),(668,233),(540,233),(540,274)],color=ACCENT)
+s.box(190,274,700,124,"Original position servos + continuous MuJoCo state","29 actuators · 2 ms ticks · force, support, height and tilt checks\n17.46 s physical run, no root or joint-state injection\nSecond step only starts after measured stable recovery",GREEN_BG,"#a5cbbb",GREEN)
+s.arrow([(540,398),(540,435),(274,435),(274,459)],color=ACCENT)
+s.arrow([(540,435),(815,435),(815,459)],color=GREEN)
+s.box(40,459,468,94,"Fail gate → stop and reset","No unsupported second step",ACCENT_BG,"#ddad9d",ACCENT)
+s.box(571,459,468,94,"Two-step recovery","~8.7 cm pelvis advance · 8/8 pads",GREEN_BG,"#a5cbbb",GREEN)
+s.save("g1-two-step-controller")

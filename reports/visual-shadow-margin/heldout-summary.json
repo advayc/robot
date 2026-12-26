@@ -1,0 +1,607 @@
+{
+  "schema": 1,
+  "scope": "bounded independent native shadow-only geometry-margin research; no dynamic browser or learned actuation qualification",
+  "marginSha256": "aaef01ccc857842b1b8e8445617c82f13d84e9d9414e4b4c6314e8c02937756e",
+  "marginM": 0.08377867155825272,
+  "protocol": {
+    "calibrationSeeds": [
+      94201,
+      94202,
+      94203,
+      94204,
+      94205,
+      94206,
+      94207,
+      94208
+    ],
+    "heldoutSeeds": [
+      94301,
+      94302,
+      94303,
+      94304,
+      94305,
+      94306,
+      94307,
+      94308
+    ],
+    "framesPerEpisode": 400,
+    "halfPooledPixelM": 0.0328125,
+    "maxMarginM": 0.1,
+    "minCalibrationCorrectRed": 200,
+    "minCalibrationEpisodes": 4,
+    "minPriorTrueRecommendations": 100,
+    "minPriorPositiveEpisodes": 4,
+    "minCandidatePositiveEpisodes": 4,
+    "minRelativeTrueCoverage": 0.8,
+    "unsafeRecommendations": 0,
+    "faultRecommendations": 0,
+    "scope": "bounded native shadow research only, no actuation, no learned motion qualification"
+  },
+  "frames": 3200,
+  "visionActuatorCalls": 0,
+  "truthPositiveTicks": 866,
+  "faultTicks": 44,
+  "prior": {
+    "recommendations": 651,
+    "trueRecommendations": 651,
+    "unsafeRecommendations": 0,
+    "faultRecommendations": 0,
+    "positiveEpisodes": 6
+  },
+  "margin": {
+    "recommendations": 584,
+    "trueRecommendations": 584,
+    "unsafeRecommendations": 0,
+    "faultRecommendations": 0,
+    "positiveEpisodes": 6
+  },
+  "coverage": 0.8970814132104454,
+  "feasibility": true,
+  "observedUnsafeReduction": false,
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 94301,
+      "challenge": "clean",
+      "rgbSha256": "44f850e0944e9f30c153955d859f65d231e5d5b0bbe344f11611a2b8fef62d65",
+      "sourceActorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+      "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.0864541946955601,
+          0.12693702362171808,
+          0.7844026927352589
+        ],
+        "rootDisplacementM": [
+          1.0864541946955601,
+          0.12693702362171808,
+          -0.015597307264741178
+        ],
+        "maxForceFraction": 0.6508796547200043,
+        "peakTiltRad": 0.049869818318585,
+        "minHeightM": 0.7732548216596803,
+        "finalHorizontalSpeedMps": 0.00041406497427779035,
+        "swings": [
+          6,
+          5
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      },
+      "visionActuatorCalls": 0,
+      "truthPositiveTicks": 168,
+      "faultTicks": 0,
+      "firstFaultTick": null,
+      "redDetector": {
+        "falseVisible": 0,
+        "falseAbsent": 0,
+        "correctVisible": 400,
+        "visibleTruth": 400
+      },
+      "prior": {
+        "recommendations": 164,
+        "trueRecommendations": 164,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 169,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      },
+      "margin": {
+        "recommendations": 149,
+        "trueRecommendations": 149,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 154,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      }
+    },
+    {
+      "episode": 1,
+      "seed": 94302,
+      "challenge": "dim",
+      "rgbSha256": "37031b3132c40091f18f093f6651717bbc6b2b625364237572a96cca8682b869",
+      "sourceActorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+      "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.063537312167195,
+          0.6336134979652476,
+          0.7843677822170001
+        ],
+        "rootDisplacementM": [
+          1.063537312167195,
+          0.6336134979652476,
+          -0.015632217782999946
+        ],
+        "maxForceFraction": 0.6523720297091217,
+        "peakTiltRad": 0.04148319503195068,
+        "minHeightM": 0.7732673259834137,
+        "finalHorizontalSpeedMps": 0.013839597500522285,
+        "swings": [
+          8,
+          9
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      },
+      "visionActuatorCalls": 0,
+      "truthPositiveTicks": 162,
+      "faultTicks": 0,
+      "firstFaultTick": null,
+      "redDetector": {
+        "falseVisible": 0,
+        "falseAbsent": 0,
+        "correctVisible": 400,
+        "visibleTruth": 400
+      },
+      "prior": {
+        "recommendations": 158,
+        "trueRecommendations": 158,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 163,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      },
+      "margin": {
+        "recommendations": 122,
+        "trueRecommendations": 122,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 127,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      }
+    },
+    {
+      "episode": 2,
+      "seed": 94303,
+      "challenge": "gradual-partial",
+      "rgbSha256": "6191017344da3c0e2fbef6baae98462b1e5b8d1624f36456d0379b8128235743",
+      "sourceActorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+      "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.3084241960191358,
+          0.5731069482131377,
+          0.7837963205055978
+        ],
+        "rootDisplacementM": [
+          1.3084241960191358,
+          0.5731069482131377,
+          -0.016203679494402268
+        ],
+        "maxForceFraction": 0.6440603616064263,
+        "peakTiltRad": 0.04758763011831147,
+        "minHeightM": 0.7737230989660248,
+        "finalHorizontalSpeedMps": 0.008324737854210876,
+        "swings": [
+          9,
+          12
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      },
+      "visionActuatorCalls": 0,
+      "truthPositiveTicks": 134,
+      "faultTicks": 0,
+      "firstFaultTick": null,
+      "redDetector": {
+        "falseVisible": 0,
+        "falseAbsent": 0,
+        "correctVisible": 211,
+        "visibleTruth": 269
+      },
+      "prior": {
+        "recommendations": 66,
+        "trueRecommendations": 66,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 71,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      },
+      "margin": {
+        "recommendations": 66,
+        "trueRecommendations": 66,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 71,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      }
+    },
+    {
+      "episode": 3,
+      "seed": 94304,
+      "challenge": "full-cover-reappearance",
+      "rgbSha256": "bde7fb17bc8defad4475307a18a35a0239f8a68deaabc7f6e068cc337575ad4c",
+      "sourceActorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+      "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.1096660072678028,
+          0.5280851412393297,
+          0.7843626498119681
+        ],
+        "rootDisplacementM": [
+          1.1096660072678028,
+          0.5280851412393297,
+          -0.015637350188031918
+        ],
+        "maxForceFraction": 0.6567472930064453,
+        "peakTiltRad": 0.0550022932778827,
+        "minHeightM": 0.7727177692007905,
+        "finalHorizontalSpeedMps": 0.014229664393097351,
+        "swings": [
+          8,
+          8
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      },
+      "visionActuatorCalls": 0,
+      "truthPositiveTicks": 120,
+      "faultTicks": 0,
+      "firstFaultTick": null,
+      "redDetector": {
+        "falseVisible": 0,
+        "falseAbsent": 0,
+        "correctVisible": 290,
+        "visibleTruth": 290
+      },
+      "prior": {
+        "recommendations": 116,
+        "trueRecommendations": 116,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 121,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      },
+      "margin": {
+        "recommendations": 116,
+        "trueRecommendations": 116,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 121,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      }
+    },
+    {
+      "episode": 4,
+      "seed": 94305,
+      "challenge": "close-duplicate-partial",
+      "rgbSha256": "d0f2cdb1eabd1f854032cf0528e53e86b328223739c101bbfa3af4222bc4f05f",
+      "sourceActorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+      "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.3939580861330336,
+          0.6298042656184127,
+          0.783841660304961
+        ],
+        "rootDisplacementM": [
+          1.3939580861330336,
+          0.6298042656184127,
+          -0.016158339695038992
+        ],
+        "maxForceFraction": 0.6588493194160432,
+        "peakTiltRad": 0.04833167863495827,
+        "minHeightM": 0.7732548216596803,
+        "finalHorizontalSpeedMps": 0.008345291077310761,
+        "swings": [
+          10,
+          8
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      },
+      "visionActuatorCalls": 0,
+      "truthPositiveTicks": 0,
+      "faultTicks": 0,
+      "firstFaultTick": null,
+      "redDetector": {
+        "falseVisible": 0,
+        "falseAbsent": 0,
+        "correctVisible": 0,
+        "visibleTruth": 0
+      },
+      "prior": {
+        "recommendations": 0,
+        "trueRecommendations": 0,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": null,
+        "firstHoldTick": null,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      },
+      "margin": {
+        "recommendations": 0,
+        "trueRecommendations": 0,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": null,
+        "firstHoldTick": null,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      }
+    },
+    {
+      "episode": 5,
+      "seed": 94306,
+      "challenge": "square-crossing",
+      "rgbSha256": "796e7fbb4609ff6896bc666d4e5d35660712438989715c87c469583f80f24440",
+      "sourceActorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+      "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.0076739029255666,
+          0.6866644052900192,
+          0.7843684285300656
+        ],
+        "rootDisplacementM": [
+          1.0076739029255666,
+          0.6866644052900192,
+          -0.015631571469934435
+        ],
+        "maxForceFraction": 0.6539260926156587,
+        "peakTiltRad": 0.04148319503195068,
+        "minHeightM": 0.7732673259834137,
+        "finalHorizontalSpeedMps": 0.013897328021222254,
+        "swings": [
+          8,
+          9
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      },
+      "visionActuatorCalls": 0,
+      "truthPositiveTicks": 101,
+      "faultTicks": 0,
+      "firstFaultTick": null,
+      "redDetector": {
+        "falseVisible": 0,
+        "falseAbsent": 0,
+        "correctVisible": 0,
+        "visibleTruth": 326
+      },
+      "prior": {
+        "recommendations": 0,
+        "trueRecommendations": 0,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": null,
+        "firstHoldTick": null,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      },
+      "margin": {
+        "recommendations": 0,
+        "trueRecommendations": 0,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": null,
+        "firstHoldTick": null,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      }
+    },
+    {
+      "episode": 6,
+      "seed": 94307,
+      "challenge": "clipping-turn",
+      "rgbSha256": "87aea69e6687332b3d5d12a6d06c0364d4fb6f8d24fb76d06ebc640bcdc74d6c",
+      "sourceActorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+      "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          0.669085508442886,
+          0.7341771740115542,
+          0.7837787111400176
+        ],
+        "rootDisplacementM": [
+          0.669085508442886,
+          0.7341771740115542,
+          -0.01622128885998242
+        ],
+        "maxForceFraction": 0.6667790721330609,
+        "peakTiltRad": 0.05391227257932848,
+        "minHeightM": 0.7737230989660248,
+        "finalHorizontalSpeedMps": 0.00831644969420588,
+        "swings": [
+          10,
+          10
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      },
+      "visionActuatorCalls": 0,
+      "truthPositiveTicks": 55,
+      "faultTicks": 0,
+      "firstFaultTick": null,
+      "redDetector": {
+        "falseVisible": 0,
+        "falseAbsent": 0,
+        "correctVisible": 329,
+        "visibleTruth": 400
+      },
+      "prior": {
+        "recommendations": 51,
+        "trueRecommendations": 51,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 76,
+        "firstHoldTick": 127,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      },
+      "margin": {
+        "recommendations": 35,
+        "trueRecommendations": 35,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 88,
+        "firstHoldTick": 123,
+        "eligibleImmediatelyBeforeFirstFault": false,
+        "unsafe": []
+      }
+    },
+    {
+      "episode": 7,
+      "seed": 94308,
+      "challenge": "metadata-faults",
+      "rgbSha256": "3b3e43a1cd32f168c58ae075a59136f3f33baa17f7c06fb01864ee5a2c9a14ea",
+      "sourceActorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+      "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.3822910520292797,
+          0.47750873362798807,
+          0.7842364827861609
+        ],
+        "rootDisplacementM": [
+          1.3822910520292797,
+          0.47750873362798807,
+          -0.015763517213839173
+        ],
+        "maxForceFraction": 0.6745986998597056,
+        "peakTiltRad": 0.0550022932778827,
+        "minHeightM": 0.7727177692007905,
+        "finalHorizontalSpeedMps": 0.00439641883426166,
+        "swings": [
+          8,
+          9
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      },
+      "visionActuatorCalls": 0,
+      "truthPositiveTicks": 126,
+      "faultTicks": 44,
+      "firstFaultTick": 101,
+      "redDetector": {
+        "falseVisible": 0,
+        "falseAbsent": 0,
+        "correctVisible": 114,
+        "visibleTruth": 340
+      },
+      "prior": {
+        "recommendations": 96,
+        "trueRecommendations": 96,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 101,
+        "eligibleImmediatelyBeforeFirstFault": true,
+        "unsafe": []
+      },
+      "margin": {
+        "recommendations": 96,
+        "trueRecommendations": 96,
+        "unsafeRecommendations": 0,
+        "faultRecommendations": 0,
+        "firstEligibleTick": 5,
+        "firstHoldTick": 101,
+        "eligibleImmediatelyBeforeFirstFault": true,
+        "unsafe": []
+      }
+    }
+  ]
+}

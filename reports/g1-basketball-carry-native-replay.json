@@ -1,0 +1,247 @@
+{
+  "passCount": 5,
+  "trials": [
+    {
+      "perturbation": {},
+      "ticks": 6300,
+      "bothHandFraction": 1.0,
+      "anyHandFraction": 1.0,
+      "ballFloorTicks": 0,
+      "ballDeltaM": [
+        0.03696352992941421,
+        0.01005837969113102,
+        -0.003028888301631172
+      ],
+      "rootDeltaM": [
+        0.0374318554437332,
+        0.03449948916597056,
+        -0.00044444773234364465
+      ],
+      "rightFootDeltaM": [
+        0.05243698223998603,
+        0.027513507017883493,
+        5.166948115399583e-06
+      ],
+      "maxSwingLiftM": 0.02352889237091735,
+      "supportedSwingS": 0.31,
+      "stanceLossTicks": 0,
+      "stanceSlipDuringSwingM": 0.004084251827883477,
+      "maxBallRelativeHandDriftM": 0.007702229235116529,
+      "peakTilt": 0.09964243120202212,
+      "minPelvis": 0.7592692228401037,
+      "peakTorqueRatio": 0.42644139384577445,
+      "endPads": [
+        4,
+        4
+      ],
+      "endHands": 2,
+      "finalRootSpeed": 0.00021952217210691782,
+      "passed": true
+    },
+    {
+      "perturbation": {
+        "qpos": {
+          "36": 0.0005
+        }
+      },
+      "ticks": 6300,
+      "bothHandFraction": 1.0,
+      "anyHandFraction": 1.0,
+      "ballFloorTicks": 0,
+      "ballDeltaM": [
+        0.03646278053433999,
+        0.010056950135066776,
+        -0.003028767328686288
+      ],
+      "rootDeltaM": [
+        0.037431265106500494,
+        0.03450002760930839,
+        -0.00044444631856499495
+      ],
+      "rightFootDeltaM": [
+        0.05243586590763429,
+        0.02751406555058851,
+        5.166319790798901e-06
+      ],
+      "maxSwingLiftM": 0.023529410718575627,
+      "supportedSwingS": 0.31,
+      "stanceLossTicks": 0,
+      "stanceSlipDuringSwingM": 0.004084058306416012,
+      "maxBallRelativeHandDriftM": 0.007989842413136874,
+      "peakTilt": 0.09964863540151449,
+      "minPelvis": 0.7592698439048899,
+      "peakTorqueRatio": 0.4264336144064393,
+      "endPads": [
+        4,
+        4
+      ],
+      "endHands": 2,
+      "finalRootSpeed": 0.0002188118552453021,
+      "passed": true
+    },
+    {
+      "perturbation": {
+        "qpos": {
+          "38": 0.0005
+        }
+      },
+      "ticks": 6300,
+      "bothHandFraction": 0.9995238095238095,
+      "anyHandFraction": 0.9995238095238095,
+      "ballFloorTicks": 0,
+      "ballDeltaM": [
+        0.03696308246035085,
+        0.010057583903882568,
+        -0.0035286649256852654
+      ],
+      "rootDeltaM": [
+        0.03743159594364108,
+        0.03450080254309051,
+        -0.00044444026545753523
+      ],
+      "rightFootDeltaM": [
+        0.05243626718226822,
+        0.02751513450178346,
+        5.1652280691760755e-06
+      ],
+      "maxSwingLiftM": 0.023528624937103917,
+      "supportedSwingS": 0.31,
+      "stanceLossTicks": 0,
+      "stanceSlipDuringSwingM": 0.0040843414279731,
+      "maxBallRelativeHandDriftM": 0.007533885045061898,
+      "peakTilt": 0.09963915075899733,
+      "minPelvis": 0.7592689256627998,
+      "peakTorqueRatio": 0.4264460867660813,
+      "endPads": [
+        4,
+        4
+      ],
+      "endHands": 2,
+      "finalRootSpeed": 0.00021929288398052225,
+      "passed": false
+    },
+    {
+      "perturbation": {
+        "qpos": {
+          "37": 0.0005
+        }
+      },
+      "ticks": 6300,
+      "bothHandFraction": 0.9993650793650793,
+      "anyHandFraction": 1.0,
+      "ballFloorTicks": 0,
+      "ballDeltaM": [
+        0.03696332131122898,
+        0.009558131137708219,
+        -0.0030288957375209646
+      ],
+      "rootDeltaM": [
+        0.03743167311547593,
+        0.034499643422469695,
+        -0.00044444775242602486
+      ],
+      "rightFootDeltaM": [
+        0.0524366465671446,
+        0.027513668095690974,
+        5.166979909439207e-06
+      ],
+      "maxSwingLiftM": 0.023528811822576712,
+      "supportedSwingS": 0.31,
+      "stanceLossTicks": 0,
+      "stanceSlipDuringSwingM": 0.004084274313666832,
+      "maxBallRelativeHandDriftM": 0.007945540886660702,
+      "peakTilt": 0.09964198808944666,
+      "minPelvis": 0.759269219748491,
+      "peakTorqueRatio": 0.42643853291860295,
+      "endPads": [
+        4,
+        4
+      ],
+      "endHands": 2,
+      "finalRootSpeed": 0.00021956650645429558,
+      "passed": true
+    },
+    {
+      "perturbation": {
+        "qvel": {
+          "0": 0.001
+        }
+      },
+      "ticks": 6300,
+      "bothHandFraction": 1.0,
+      "anyHandFraction": 1.0,
+      "ballFloorTicks": 0,
+      "ballDeltaM": [
+        0.03696023123723613,
+        0.010045395530253357,
+        -0.0030275955318316283
+      ],
+      "rootDeltaM": [
+        0.037430410608762704,
+        0.034509699905522856,
+        -0.00044444967638834765
+      ],
+      "rightFootDeltaM": [
+        0.05242917899259466,
+        0.027523262143636193,
+        5.161719132916465e-06
+      ],
+      "maxSwingLiftM": 0.02353615312680616,
+      "supportedSwingS": 0.31,
+      "stanceLossTicks": 0,
+      "stanceSlipDuringSwingM": 0.004080277446585475,
+      "maxBallRelativeHandDriftM": 0.007704424390044232,
+      "peakTilt": 0.09973634040732193,
+      "minPelvis": 0.7592699684436671,
+      "peakTorqueRatio": 0.42603540060934764,
+      "endPads": [
+        4,
+        4
+      ],
+      "endHands": 2,
+      "finalRootSpeed": 0.00020652663937070805,
+      "passed": true
+    },
+    {
+      "perturbation": {
+        "qpos": {
+          "10": 0.0005
+        }
+      },
+      "ticks": 6300,
+      "bothHandFraction": 1.0,
+      "anyHandFraction": 1.0,
+      "ballFloorTicks": 0,
+      "ballDeltaM": [
+        0.03686935240208572,
+        0.01021354607178424,
+        -0.003029844788174252
+      ],
+      "rootDeltaM": [
+        0.03732658401544453,
+        0.034495353513563046,
+        -0.0004444298770795996
+      ],
+      "rightFootDeltaM": [
+        0.05238665865106095,
+        0.027509350560451604,
+        5.1693041814085405e-06
+      ],
+      "maxSwingLiftM": 0.02354135083233989,
+      "supportedSwingS": 0.31,
+      "stanceLossTicks": 0,
+      "stanceSlipDuringSwingM": 0.0040617832679895275,
+      "maxBallRelativeHandDriftM": 0.007687311352684842,
+      "peakTilt": 0.09953494930355936,
+      "minPelvis": 0.7592645044277043,
+      "peakTorqueRatio": 0.4265287883022603,
+      "endPads": [
+        4,
+        4
+      ],
+      "endHands": 2,
+      "finalRootSpeed": 0.00023539653012606644,
+      "passed": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Practice benchmarks · Stationary basketball and racket drills
 
-Open the [Practice benchmarks](https://robots.advay.ca/arena) from the main simulator. This first sports task is a
+Open the [stationary basketball benchmark](https://robots.advay.ca/arena/basketball) from the Arena. The primary [humanoid Arena](https://robots.advay.ca/arena) is a separate [actual G1 practice gym](g1-basketball.md). This first sports task is a
 single purpose-built, simulated shooting trainer with a motor-driven paddle.
 It is not a basketball-playing humanoid or a full match. It needs no remote
 service: the XML, browser physics, renderer and small policy ship with the site.

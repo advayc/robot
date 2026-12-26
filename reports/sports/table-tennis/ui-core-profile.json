@@ -1,0 +1,18 @@
+{
+  "scope":"Shared cloud CPU, direct Node MuJoCo WASM + pinned live ONNX WASM actor, no browser rendering. One sequential actual nominal 3s episode per profile; timings vary with shared load. Same physics .25ms, 12000 ticks, 180 physical samples. Not a realtime or FPS claim.",
+  "modelSha256":"ef2a5b93c489ac5796b95c98c5c011b868678aa8516119f107bfff5f560fc56e",
+  "actorSha256":"2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+  "nominalProfiles":[
+    {"version":"baseline","wallMs":6725.871307,"actorMs":204.28820500000074,"solverMs":3595.6558819999495,"gateMs":2801.5745410000195,"sampleMs":26.84592999999495},
+    {"version":"immutable force limits and per-tick typed views","wallMs":6006.247779,"actorMs":148.4702299999999,"solverMs":3597.076080999923,"gateMs":2177.643996,"sampleMs":18.655828999995947},
+    {"version":"plus immutable contact role masks, retaining every contact read","wallMs":5269.969061,"actorMs":127.02306499999668,"solverMs":3532.7954279999612,"gateMs":1536.9764190000415,"sampleMs":17.81291700000338}
+  ],
+  "nominalPhysicalResultIdenticalAcrossProfiles":{"hit":true,"active":true,"incoming":0.6906831988694456,"outgoing":0.13664390081929847,"ownBounce":true,"opponentBounce":true,"legal":true,"recovered":true,"retained":true,"energy":true,"netHit":false,"illegalContact":false,"equipmentTouch":false,"strikeEpisodes":1,"bounceCOR":[0.9394312186686987,0.9393473333878493],"force":1},
+  "postOptimizationRegression":[
+    {"caseIndex":0,"passive":false,"legal":true,"outgoing":0.13664390081929847,"wallSeconds":6.133585324999999,"simSeconds":2.999999999999697,"simRate":0.48911033939186255,"actualPhysicsSamples":180},
+    {"caseIndex":0,"passive":true,"legal":false,"outgoing":null,"wallSeconds":5.220484623,"simSeconds":2.999999999999697,"simRate":0.5746592925075449,"actualPhysicsSamples":180},
+    {"caseIndex":9,"passive":false,"legal":false,"outgoing":null,"wallSeconds":8.440187240000002,"simSeconds":2.999999999999697,"simRate":0.35544235153717946,"actualPhysicsSamples":180}
+  ],
+  "allThreeRegressionEnergyGripRecoveryPassed":true,
+  "unchanged":"Physical dt, exact model, actor, motor inputs, contact geometry, every physical step, each actual contact read, force and finite checks, scoring thresholds, and 60Hz timestamp samples are unchanged. Browser performance is still unmeasured."
+}

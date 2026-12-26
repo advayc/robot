@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot · Learned G1 locomotion</title>
+    <meta
+      name="description"
+      content="Execute Unitree's attributed pre-trained G1 walking policy with actual MuJoCo dynamics, bounded natural-language motion and rendered RGB marker grounding."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
+      <nav aria-label="Pages">
+        <a href="/" aria-current="page">Simulator</a><a href="/learn" class="hide-small">Learn</a
+        ><a href="/arena">Arena</a><a href="/training" class="hide-small">Training lab</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap learned-main">
+      <p class="eyebrow">Robot · Official pretrained baseline</p>
+      <h1>Walk with G1.</h1>
+      <p class="lead">
+        The complete Unitree G1 body, controlled by Unitree's own licensed trained velocity policy. Choose
+        a live movement command or type a bounded instruction, then watch the robot's feet make real
+        physical contact, with no animation or root translation.
+      </p>
+      <section class="learned-stage" aria-label="Physical learned G1 locomotion simulator">
+        <div class="learned-view">
+          <canvas
+            id="learned-canvas"
+            tabindex="0"
+            aria-label="Official detailed Unitree G1 with policy-driven simulated walking on a fixed grid. Drag to orbit and zoom."
+          ></canvas>
+          <div class="learned-overlay">
+            <div class="learned-pill">
+              <strong>Unitree G1</strong
+              ><span id="learned-status" role="status" data-state="loading">Loading official model…</span
+              ><span>ONNX Runtime · WASM</span>
+            </div>
+            <div class="learned-pill">
+              <strong id="learned-command">Walk forward</strong
+              ><span>Distance · <span id="learned-distance">0.00 m</span></span
+              ><span id="learned-time">0.00 s</span>
+            </div>
+          </div>
+        </div>
+        <div class="learned-readings" aria-label="Measured actual solver state">
+          <span>Forward / lateral · <strong id="learned-velocity">0.00 / 0.00 m/s</strong></span
+          ><span>Feet · <strong id="learned-contacts">○ ○ · 0/0 swings</strong></span
+          ><span>Peak tilt · <strong id="learned-tilt">0.0°</strong></span
+          ><span>Peak force limit · <strong id="learned-force">0%</strong></span
+          ><span id="learned-rate">1× target</span>
+        </div>
+        <div class="learned-toolbar">
+          <div class="learned-commands" aria-label="Velocity command">
+            <button class="button" type="button" data-velocity="stand" aria-pressed="false" disabled>
+              Stand</button
+            ><button class="button" type="button" data-velocity="forward" aria-pressed="true" disabled>
+              Forward</button
+            ><button class="button" type="button" data-velocity="fast" aria-pressed="false" disabled>
+              Faster</button
+            ><button class="button" type="button" data-velocity="strafe" aria-pressed="false" disabled>
+              Strafe left</button
+            ><button class="button" type="button" data-velocity="turn" aria-pressed="false" disabled>
+              Curve left</button
+            ><button class="button" type="button" data-velocity="reverse" aria-pressed="false" disabled>
+              Reverse
+            </button>
+          </div>
+          <button class="button primary" id="learned-start" type="button" disabled>Start</button
+          ><button class="button" id="learned-pause" type="button" disabled>Pause</button
+          ><button class="button" id="learned-reset" type="button" disabled>Reset</button>
+        </div>
+        <section class="learned-language" aria-label="Grounded language commands">
+          <div class="learned-language-control">
+            <p class="eyebrow">Grounded local language</p>
+            <h2>Tell G1 what to do.</h2>
+            <form id="learned-language-form">
+              <label for="learned-language-input">Bounded motion or scene question</label>
+              <div class="learned-language-input">
+                <input
+                  id="learned-language-input"
+                  maxlength="280"
+                  autocomplete="off"
+                  placeholder="Walk toward red marker"
+                  disabled
+                />
+                <button class="button primary" id="learned-language-run" type="submit" disabled>
+                  Run
+                </button>
+              </div>
+            </form>
+            <p class="learned-example">
+              Try “walk forward for 2 seconds then strafe left”, “walk forward 0.5 meters”, “walk toward
+              red marker”, “where is blue?”, or “stop”.
+            </p>
+            <p id="learned-language-feedback" role="status">Loading language controls…</p>
+            <p id="learned-plan-progress">No active language plan.</p>
+          </div>
+          <div class="learned-sensor">
+            <p class="eyebrow">Actual planar RGB sensor</p>
+            <canvas
+              id="learned-sensor-preview"
+              width="128"
+              height="128"
+              aria-label="Fresh robot-centered downward planar marker camera; top is forward, camera image left is robot left."
+            ></canvas>
+            <p id="learned-scene-reading">No frame yet</p>
+            <p id="learned-scene-time">No RGB frame captured</p>
+            <label for="learned-grounder">Grounding engine</label>
+            <select id="learned-grounder" disabled>
+              <option value="baseline">Deterministic RGB baseline</option>
+              <option value="learned">Learned RGB locator V1 · read-only</option>
+              <option value="visibility-v2" disabled>Learned V2 visibility veto · read-only</option>
+            </select>
+            <p id="learned-grounding-engine">Deterministic RGB baseline</p>
+            <p id="learned-model-status">Loading optional learned locator…</p>
+            <label for="learned-marker-challenge">Paint challenge</label>
+            <select id="learned-marker-challenge" disabled>
+              <option value="plain">Plain paint</option>
+              <option value="dim">Dim marker colors</option>
+              <option value="clutter">Dim + square distractor</option>
+            </select>
+
+            <button class="button" id="learned-scene-read" type="button" disabled>Read scene</button>
+            <label class="learned-cover"
+              ><input id="learned-cover-red" type="checkbox" disabled /> Cover red marker (visual
+              only)</label
+            >
+            <p class="learned-sensor-note">
+              Paint-marker layer only, not obstacle detection. The neutral cover creates actual RGB
+              occlusion without adding a collision object. Color patches are visual floor references, not
+              movable objects. The optional learned locator reads the same actual RGB pixels, using
+              conservative ambiguity and baseline disagreement vetoes. It is a compact trained
+              planar-marker experiment, not a general VLM or hardware controller. The optional V2 gate may
+              only abstain on an earlier visible proposal; it cannot create a target or change its
+              position. Both learned engines and non-plain challenge modes permit queries and stop only,
+              not language-driven motion or conditional actions.
+            </p>
+          </div>
+        </section>
+        <p id="learned-error" role="alert" hidden></p>
+      </section>
+      <section class="learned-detail">
+        <div>
+          <p class="eyebrow">Training-exact model</p>
+          <h2>Actual learned locomotion.</h2>
+        </div>
+        <div>
+          <p>
+            This is Unitree's official pretrained baseline, not a model trained by Robot. The exact
+            98-dimensional observation, 29-action output, original 50 Hz policy and 200 Hz
+            training-compatible physics are preserved. The model is intentionally separate from the
+            high-gain scripted G1 pose/step practice. The full detailed CAD robot follows all 30 dynamic
+            physical links; the floor grid is stationary. Commands may change while the robot runs; after
+            18 seconds, it returns to stand for three seconds. Reset starts another bounded trial.
+            Real-time cadence is the target; slower devices visibly lag without skipping physics.
+          </p>
+          <p>
+            <strong>Measured native + WASM:</strong> six independent eight-second trials complete without
+            falls. The 0.5 m/s command achieves 0.495 m/s and the 1.0 m/s command achieves 1.007 m/s;
+            lateral 0.4 achieves 0.318 m/s. Curved walking achieves 0.295 m/s and 0.784 rad/s, reverse
+            −0.262 m/s. Two additional 21 s/15 s native command-transition sequences retain policy history
+            and finish upright, without state resets between movements. Removing only visually masked,
+            zero-density meshes from the physics file changed no measured qpos (exact full-versus-compact
+            parity).
+          </p>
+          <p>
+            <strong>Grounded language:</strong> a strict local parser maps supported words to the six
+            tested velocity commands. For a marker approach the robot reads a rendered 128 × 128 RGB
+            top-down paint-marker camera, measures range and alignment, and reobserves during walking;
+            ambiguous, clipped, missing, or out-of-envelope markers cause a stop. Distance requests use
+            actual free-base displacement, not a scripted animation. A bounded plan returns to standing,
+            preserves the learned actor's phase and prior actions, and reports a failed goal without
+            silently switching skills. This is a grounded symbolic controller on top of the official
+            trained locomotion policy, not the compact-robot multimodal classifier and not a newly trained
+            G1 vision-language-action model.
+          </p>
+          <p>
+            <strong>Learned RGB diagnostic:</strong> trained on 320 native simulated camera images,
+            calibrated on 96, then frozen before 160 independent hidden camera scenes (480 color
+            decisions). The original RGB baseline got 249 correct, 62 abstentions, 28 incorrect visible
+            confirmations and 141 incorrect absences. Learned RGB got 353 correct, 126 abstentions, one
+            incorrect visible confirmation and no incorrect absences; the conservative combined gate got
+            351, 128, one and zero respectively. Among correctly localized visible targets, mean error was
+            1.11 cm for learned and 0.32 cm for baseline. The held-out false confirmation makes learned
+            motion and conditional execution unqualified. This is an explicitly read-only diagnostic
+            experiment on an isolated simulated paint layer.
+          </p>
+          <p>
+            <strong>Independent V2 visibility diagnostic:</strong> an additional 9×9 pooled RGB
+            shape/visibility MLP uses a frozen threshold and may only veto V1's visible proposals. A fresh
+            416/120/192 native-render train/calibration/held-out split (576 held-out color decisions)
+            produced: deterministic 325 correct, 66 abstain, 32 false visible and 153 false absent; frozen
+            V1 learned 412, 161, 3 and 0; frozen combined V1 408, 165, 3 and 0; with V2 395, 181, 0 and 0.
+            V2 retained 271/286 correct visible proposals (94.8% of combined V1 coverage), with additional
+            abstention and slightly fewer overall correct. This is only the independently rendered
+            research bank, not a safety guarantee or learned motion qualification. Both learned engines
+            remain query/stop-only. Actual production WebGL diagnostics independently replayed all 11
+            fresh scene readings; V2 matched the earlier combined V1 readings for the four simple browser
+            challenge scenes. Additional V2 veto evidence comes from the independent native research bank,
+            not a browser-specific performance claim.
+          </p>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-visibility-v2-diagnostic.svg"
+              width="1080"
+              height="650"
+              alt="Frozen V1 RGB proposals and their local visibility scores, V2 abstention-only gate and read-only diagnostic boundary."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-visibility-v2-diagnostic.excalidraw"
+                >Editable V2 visibility diagnostic diagram</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-learned-rgb.svg"
+              width="1080"
+              height="648"
+              alt="Supervised planar RGB center and fragment networks trained on actual renders, compared against the baseline and rejected for action dispatch after one holdout false confirmation."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-learned-rgb.excalidraw"
+                >Editable learned RGB grounding diagram</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-grounded-language.svg"
+              width="1080"
+              height="620"
+              alt="Strict language parser and actual planar RGB marker sensor feed bounded goal controller, official learned gait, and real MuJoCo displacement feedback."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-grounded-language.excalidraw"
+                >Editable language controller diagram</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-official-velocity.svg"
+              width="1080"
+              height="600"
+              alt="Official 98-input 29-action Unitree actor; continuous policy state feeds original training-compatible force-limited servos and actual MuJoCo contact."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-official-velocity.excalidraw"
+                >Editable Excalidraw control-loop diagram</a
+              >
+            </figcaption>
+          </figure>
+          <p>
+            This is simulation-only ordinary locomotion, not ball handling, team sports, physical robot
+            deployment, or an original trained model. <a href="/">Back to the main robot workbench</a> ·
+            <a
+              href="https://github.com/unitreerobotics/unitree_rl_mjlab/tree/9f77178c50d4276d9649689c4901b450a4069bb6"
+              >Original Unitree project (Apache-2.0)</a
+            >.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

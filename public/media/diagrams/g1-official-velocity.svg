@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-labelledby="title desc">
+<title id="title">Official Unitree learned G1 velocity control</title>
+<desc id="desc">Live velocity command and actual body observations feed the official 98→29 pre-trained actor; training-compatible position servos drive a free-base model and actual foot contact. Policy state continuous across command changes.</desc>
+<rect width="1080" height="600" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">G1 / OFFICIAL LEARNED LOCOMOTION</tspan>
+</text>
+<rect x="36" y="80" width="287" height="110" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="51" y="116.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">Command + actual state</tspan>
+</text>
+<text x="51" y="147.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">Gyro · gravity · gait phase</tspan>
+<tspan x="51" dy="23.94">Joint state · prior action</tspan>
+</text>
+<rect x="396" y="80" width="287" height="110" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="411" y="116.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="411" dy="0">Unitree ONNX actor</tspan>
+</text>
+<text x="411" y="147.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="411" dy="0">98 inputs → 29 actions</tspan>
+<tspan x="411" dy="23.94">50 Hz · Apache-2.0 pretrained</tspan>
+</text>
+<rect x="756" y="80" width="287" height="110" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="771" y="116.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="771" dy="0">Original position targets</tspan>
+</text>
+<text x="771" y="147.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="771" dy="0">Default + action scale</tspan>
+<tspan x="771" dy="23.94">Exact trained joint ordering</tspan>
+</text>
+<polyline points="323,135 396,135" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M387.22 139.79 L396 135 L387.22 130.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="683,135 756,135" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M747.22 139.79 L756 135 L747.22 130.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="356" y="251" width="368" height="117" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="371" y="287.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="371" dy="0">Training-compatible MuJoCo</tspan>
+</text>
+<text x="371" y="318.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="371" dy="0">200 Hz · free base · capsule feet</tspan>
+<tspan x="371" dy="23.94">Original gains &amp; per-joint force limits</tspan>
+</text>
+<polyline points="899,190 899,221 680,221 680,251" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M675.21 242.22 L680 251 L684.79 242.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="356,309 180,309 180,190" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M184.79 198.78 L180 190 L175.21 198.78" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="251" width="250" height="117" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="51" y="287.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">Live commands</tspan>
+</text>
+<text x="51" y="318.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">Keep phase + last action</tspan>
+<tspan x="51" dy="23.94">No reset on changes</tspan>
+</text>
+<rect x="794" y="251" width="250" height="117" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="809" y="287.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="809" dy="0">Measured real links</tspan>
+</text>
+<text x="809" y="318.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="809" dy="0">30 mapped CAD links</tspan>
+<tspan x="809" dy="23.94">Body speed, feet, force</tspan>
+</text>
+<polyline points="724,310 794,310" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M785.22 314.79 L794 310 L785.22 305.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,368 540,402 273,402 273,433" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268.21 424.22 L273 433 L277.79 424.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,402 808,402 808,433" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M803.21 424.22 L808 433 L812.79 424.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="433" width="475" height="110" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="51" y="469.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="51" dy="0">Validation / guard</tspan>
+</text>
+<text x="51" y="500.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="51" dy="0">6 native + 6 ONNX/MuJoCo WASM</tspan>
+<tspan x="51" dy="23.94">Two native continuous transition sequences</tspan>
+</text>
+<rect x="570" y="433" width="474" height="110" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="585" y="469.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="585" dy="0">Attributed baseline</tspan>
+</text>
+<text x="585" y="500.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="585" dy="0">Unitree @ 9f77178, exact artifact</tspan>
+<tspan x="585" dy="23.94">Separate from scripted &amp; sports gains</tspan>
+</text>
+<text x="40" y="581.3" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="start">
+<tspan x="40" dy="0">Actual learned locomotion only; not ball-aware sports, not trained by Robot, not hardware deployment.</tspan>
+</text>
+</svg>

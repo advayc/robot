@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "kind": "spot-non-foot-ground-geometry-audit",
+  "scope": "Native repeated physical diagnostic, same gate and same frozen config. No reclassification or release.",
+  "configSha256": "c256df2d3df1ee70f4e57b95ed68de40b46d02e0d15fbdba533f9552c322a38f",
+  "originalNativeSha256": "619a21b88776612eaab3c5b1bfa9b947194fe2ae13800b0103d7649fedf47dd4",
+  "modelSha256": "eeb9da773741544d90b003189eaf1cdea15dcc6b1b9c7dd52b195034e82fb8bc",
+  "releaseEligible": false,
+  "geometries": {
+    "12": {
+      "geomId": 12,
+      "name": "",
+      "body": "hr_lleg",
+      "type": 7
+    },
+    "6": {
+      "geomId": 6,
+      "name": "",
+      "body": "fr_lleg",
+      "type": 7
+    },
+    "9": {
+      "geomId": 9,
+      "name": "",
+      "body": "hl_lleg",
+      "type": 7
+    },
+    "3": {
+      "geomId": 3,
+      "name": "",
+      "body": "fl_lleg",
+      "type": 7
+    }
+  },
+  "cases": [
+    {
+      "id": "nominal",
+      "sameOriginalDecision": true,
+      "qualified": true,
+      "nonFootGround": {}
+    },
+    {
+      "id": "axis-forward",
+      "sameOriginalDecision": true,
+      "qualified": true,
+      "nonFootGround": {}
+    },
+    {
+      "id": "axis-back",
+      "sameOriginalDecision": true,
+      "qualified": false,
+      "nonFootGround": {
+        "12": {
+          "firstTrialSeconds": 0.05499999999995353,
+          "minimumContactDistanceM": -1.4977089884932182e-05
+        }
+      }
+    },
+    {
+      "id": "axis-left",
+      "sameOriginalDecision": true,
+      "qualified": true,
+      "nonFootGround": {}
+    },
+    {
+      "id": "axis-right",
+      "sameOriginalDecision": true,
+      "qualified": false,
+      "nonFootGround": {
+        "6": {
+          "firstTrialSeconds": 0.0424999999999538,
+          "minimumContactDistanceM": -1.9502280396127558e-05
+        },
+        "12": {
+          "firstTrialSeconds": 0.07249999999995316,
+          "minimumContactDistanceM": -2.607558962253176e-06
+        }
+      }
+    },
+    {
+      "id": "seeded-1",
+      "sameOriginalDecision": true,
+      "qualified": true,
+      "nonFootGround": {}
+    },
+    {
+      "id": "seeded-2",
+      "sameOriginalDecision": true,
+      "qualified": true,
+      "nonFootGround": {}
+    },
+    {
+      "id": "seeded-3",
+      "sameOriginalDecision": true,
+      "qualified": false,
+      "nonFootGround": {
+        "12": {
+          "firstTrialSeconds": 0.044999999999953744,
+          "minimumContactDistanceM": -2.4526878064867752e-05
+        }
+      }
+    },
+    {
+      "id": "seeded-4",
+      "sameOriginalDecision": true,
+      "qualified": true,
+      "nonFootGround": {}
+    },
+    {
+      "id": "seeded-5",
+      "sameOriginalDecision": true,
+      "qualified": false,
+      "nonFootGround": {
+        "9": {
+          "firstTrialSeconds": 0.037499999999953904,
+          "minimumContactDistanceM": -4.0323026046285015e-05
+        },
+        "12": {
+          "firstTrialSeconds": 0.09999999999995257,
+          "minimumContactDistanceM": -5.228987962069276e-07
+        }
+      }
+    },
+    {
+      "id": "seeded-6",
+      "sameOriginalDecision": true,
+      "qualified": false,
+      "nonFootGround": {
+        "3": {
+          "firstTrialSeconds": 0.029999999999954063,
+          "minimumContactDistanceM": -3.124736161261299e-05
+        }
+      }
+    },
+    {
+      "id": "seeded-7",
+      "sameOriginalDecision": true,
+      "qualified": false,
+      "nonFootGround": {
+        "12": {
+          "firstTrialSeconds": 0.019999999999954277,
+          "minimumContactDistanceM": -0.00011401181630640855
+        },
+        "6": {
+          "firstTrialSeconds": 0.03499999999995396,
+          "minimumContactDistanceM": -6.88375215136261e-05
+        }
+      }
+    },
+    {
+      "id": "seeded-8",
+      "sameOriginalDecision": true,
+      "qualified": false,
+      "nonFootGround": {
+        "6": {
+          "firstTrialSeconds": 0.01749999999995433,
+          "minimumContactDistanceM": -0.0001000827512964153
+        }
+      }
+    }
+  ]
+}

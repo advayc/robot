@@ -1,0 +1,51 @@
+{
+  "engine": "MuJoCo 4.2.0 WASM",
+  "test": "tests/g1-step.test.ts",
+  "modelSha256": "7bc61d836d492b7847fbfbab9dabfb16cd3b19bbe86fa7c0b3b94044670e654d",
+  "scriptedStepSha256": "e578444aab705f80f74df809b08af22742caeb3e9deae34bfd911dbdb0670761",
+  "resetAndExecuteOrder": [
+    "right",
+    "left",
+    "right"
+  ],
+  "ticksEach": 4395,
+  "durationSecondsEach": 8.79,
+  "endPadsEach": 8,
+  "endFeetEach": 2,
+  "rejected": [
+    "repeat scripted step before reset",
+    "pose test after scripted step before reset",
+    "mismatched actuator order"
+  ],
+  "samples": [
+    {
+      "stage": "recovered-hold",
+      "side": "right",
+      "swingClearance": 0.020719872491142623,
+      "rootAdvance": 0.02977785292526173,
+      "footAdvance": 0.07084495535965203,
+      "supportedLiftSeconds": 0.38,
+      "peakTilt": 0.06353211312099129
+    },
+    {
+      "stage": "recovered-hold",
+      "side": "left",
+      "swingClearance": 0.02043045532143393,
+      "rootAdvance": 0.030045342422895277,
+      "footAdvance": 0.071070437877916,
+      "supportedLiftSeconds": 0.374,
+      "peakTilt": 0.06359405420250676
+    },
+    {
+      "stage": "recovered-hold",
+      "side": "right",
+      "swingClearance": 0.020719872491142623,
+      "rootAdvance": 0.02977785292526173,
+      "footAdvance": 0.07084495535965203,
+      "supportedLiftSeconds": 0.38,
+      "peakTilt": 0.06353211312099129
+    }
+  ],
+  "nativeToleranceMeters": 0.0001,
+  "passed": true
+}

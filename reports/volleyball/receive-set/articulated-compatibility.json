@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "kind": "articulated-hand-compatibility-not-trained",
+  "sourceRevision": "0b8773ab17a2472e819ac366cd9f73d4df352435",
+  "sourceXmlBlob": "fddc797985ccca1ab50d40ca70d7a2222c930595",
+  "sourceLicenseBlob": "62637c8d1416c57ef1aafdf0d4867502e96b9164",
+  "sourcePolicySha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+  "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+  "derivedSha256": "e01040c833e46a1387366d0b577d6012a15ab59e6a92524d8e4f50109830d308",
+  "nq": 57,
+  "nv": 55,
+  "actuators": 43,
+  "policyObs": 98,
+  "policyActions": 29,
+  "independentFingerActuators": 14,
+  "originalRobotMassKg": 33.341142000000005,
+  "derivedRobotMassKg": 34.394235200000004,
+  "fingerTargets": {
+    "left_hand_thumb_0_joint": 0.0,
+    "left_hand_thumb_1_joint": 1.0472,
+    "left_hand_thumb_2_joint": 0.0,
+    "left_hand_middle_0_joint": 0.0,
+    "left_hand_middle_1_joint": 0.0,
+    "left_hand_index_0_joint": 0.0,
+    "left_hand_index_1_joint": 0.0,
+    "right_hand_thumb_0_joint": 0.0,
+    "right_hand_thumb_1_joint": -1.0472,
+    "right_hand_thumb_2_joint": 0.0,
+    "right_hand_middle_0_joint": 0.0,
+    "right_hand_middle_1_joint": 0.0,
+    "right_hand_index_0_joint": 0.0,
+    "right_hand_index_1_joint": 0.0
+  },
+  "results": [
+    {
+      "command": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 7.999999999999852,
+      "minHeightM": 0.7823481519667348,
+      "peakTiltRad": 0.01581419172698408,
+      "peakForceFraction": 0.2743359197094291,
+      "displacementM": [
+        -0.011877323312561385,
+        0.00015176381987805487,
+        -0.015675265282525275
+      ],
+      "footSupportFraction": 0.995,
+      "robotBallContact": false,
+      "solverWarning": false,
+      "passed": true
+    },
+    {
+      "command": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "seconds": 7.999999999999852,
+      "minHeightM": 0.7712350754782904,
+      "peakTiltRad": 0.050273600047383044,
+      "peakForceFraction": 0.6723150263117098,
+      "displacementM": [
+        3.647458831992921,
+        0.02535279802297225,
+        -0.021847258573758688
+      ],
+      "footSupportFraction": 0.995625,
+      "robotBallContact": false,
+      "solverWarning": false,
+      "passed": true
+    },
+    {
+      "command": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 7.999999999999852,
+      "minHeightM": 0.7648938149238378,
+      "peakTiltRad": 0.094283571048643,
+      "peakForceFraction": 0.8097128160103984,
+      "displacementM": [
+        7.323755578364471,
+        -0.3706139823780238,
+        -0.025839860188892394
+      ],
+      "footSupportFraction": 0.99625,
+      "robotBallContact": false,
+      "solverWarning": false,
+      "passed": true
+    },
+    {
+      "command": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "seconds": 7.999999999999852,
+      "minHeightM": 0.77894117001025,
+      "peakTiltRad": 0.03133777778560033,
+      "peakForceFraction": 0.42809226382834226,
+      "displacementM": [
+        -0.3260361889826228,
+        2.3429711543001828,
+        -0.018909104584619585
+      ],
+      "footSupportFraction": 0.995625,
+      "robotBallContact": false,
+      "solverWarning": false,
+      "passed": true
+    },
+    {
+      "command": [
+        0.3,
+        0.0,
+        0.8
+      ],
+      "seconds": 7.999999999999852,
+      "minHeightM": 0.7726892985417315,
+      "peakTiltRad": 0.04289203687489936,
+      "peakForceFraction": 0.71046416683043,
+      "displacementM": [
+        -0.08716546146668964,
+        0.006674816309490393,
+        -0.02010306905316317
+      ],
+      "footSupportFraction": 0.995625,
+      "robotBallContact": false,
+      "solverWarning": false,
+      "passed": true
+    },
+    {
+      "command": [
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "seconds": 7.999999999999852,
+      "minHeightM": 0.7774972557339356,
+      "peakTiltRad": 0.04355282629234877,
+      "peakForceFraction": 0.7169219645337137,
+      "displacementM": [
+        -2.076457143475731,
+        0.08348037398560121,
+        -0.02001285193893565
+      ],
+      "footSupportFraction": 0.9975,
+      "robotBallContact": false,
+      "solverWarning": false,
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "scope": "Source-derived mesh support hulls and actual finger joints; original locomotion actor mapped by names, changed dynamics invalidate previous equivalence. No learned hand or volleyball claim."
+}
