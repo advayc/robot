@@ -42,6 +42,7 @@
         ><a href="/arena/badminton">Badminton benchmark</a>
         <a href="/humanoid-pass">Volleyball transfer</a
         ><a href="/humanoid-defense">Paired contact drill</a>
+        <a href="/arena/soccer">Soccer ground practice</a>
       </nav>
       <section class="gym-stage" aria-label="Two real G1 robots physically exchanging a basketball">
         <div class="gym-view">
@@ -78,6 +79,23 @@
               <button id="gym-camera-close" type="button" aria-pressed="false">Close</button>
               <button id="gym-camera-side" type="button" aria-pressed="true">Side</button>
               <button id="gym-camera-top" type="button" aria-pressed="false">Top</button>
+              <button
+                id="exchange-render-pause"
+                type="button"
+                aria-pressed="false"
+                disabled
+                title="Pause only the 3D view; the physical simulation and metrics continue"
+              >
+                Pause 3D rendering
+              </button>
+              <button
+                id="exchange-performance"
+                type="button"
+                aria-pressed="false"
+                title="Reduce visual dynamic shadows; physical solver unchanged"
+              >
+                Performance view
+              </button>
             </div>
           </div>
         </div>
@@ -98,12 +116,22 @@
             <button class="button" type="button" id="exchange-export" disabled>Export result</button>
           </div>
           <label class="exchange-select"
+            >Practice sequence
+            <select id="exchange-length" disabled>
+              <option value="two" selected>Two transfers · default</option>
+              <option value="three">Three transfers · research</option>
+            </select>
+          </label>
+          <label class="exchange-select"
             >Verified reset
             <select id="exchange-scenario" disabled>
               <option>Loading…</option>
             </select>
           </label>
           <span>Stage · <strong id="exchange-stage">ready</strong> · 500 Hz physical solver</span>
+          <span id="exchange-view-status" role="status" hidden
+            >3D view paused · physics and metrics continue</span
+          >
         </div>
         <p id="exchange-result" class="exchange-result" role="status">
           Loading the physical scene and verified reset bank.
@@ -125,7 +153,8 @@
           <p>
             The sender swings and releases; the other player absorbs the actual contact and captures the
             ball. After a brief physical preparation, their roles reverse in the same continuously
-            evolving simulation. The manual controls and each outcome gate use the same physical solver
+            evolving simulation. The optional three-transfer sequence then prepares Blue and sends the
+            ball back to Coral again. The controls and each outcome gate use the same physical solver
             time, not a recorded animation.
           </p>
           <dl class="exchange-proof">
@@ -143,6 +172,12 @@
             </div>
           </dl>
           <p>
+            <strong>Three-transfer research:</strong> a separate independent bank yielded 15/20 calibrated
+            and 5/20 wider-stress complete sequences, with native/WASM agreement on all 49 nominal,
+            held-out and negative cases. Nominal physical elapsed time 16.0 s; not robust on wider
+            initial-state variation. The two-transfer sequence remains the default.
+          </p>
+          <p>
             <strong>Limits:</strong> this is a close-range underhand transfer. The first nominal airborne
             travel is 0.142 m, only 0.037 m forward. Wider perturbations can fail; no-return-release and
             fixed receiver controls are available to see that physics. This is a bounded two-player
@@ -159,6 +194,19 @@
             <figcaption>
               <a href="/media/diagrams/g1-basketball-reciprocal.excalidraw"
                 >Editable Excalidraw controller diagram</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="arena-diagram">
+            <img
+              src="/media/diagrams/g1-basketball-triple.svg"
+              width="1160"
+              height="330"
+              alt="One ball: A to B, B to A, A to B, with physical hand hold preparations and flight checks."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-basketball-triple.excalidraw"
+                >Editable three-transfer Excalidraw diagram</a
               >
             </figcaption>
           </figure>

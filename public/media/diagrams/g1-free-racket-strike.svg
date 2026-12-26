@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="660" viewBox="0 0 1080 660" role="img" aria-labelledby="title desc">
+<title id="title">G1 / independent free-racket strike</title>
+<desc id="desc">Actual movement and grip; staged cold shuttle episode, source motor limits, physical restitution and net legality.</desc>
+<rect width="1080" height="660" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">G1 / PHYSICAL FREE RACKET STRIKE</tspan>
+</text>
+<rect x="40" y="76" width="292" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="55" y="112.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">1. Real moving grip</tspan>
+</text>
+<text x="55" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Real fingers close and seat</tspan>
+<tspan x="55" dy="23.94">External walking actor; 7 s</tspan>
+</text>
+<rect x="394" y="76" width="292" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="409" y="112.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">2. Staged reset</tspan>
+</text>
+<text x="409" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">Measured robot + racket</tspan>
+<tspan x="409" dy="23.94">Incoming 5 g shuttle</tspan>
+</text>
+<rect x="748" y="76" width="292" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="763" y="112.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">3. Actual physics</tspan>
+</text>
+<text x="763" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">2 ms solver, gravity and drag</tspan>
+<tspan x="763" dy="23.94">Motor controls at 50 Hz</tspan>
+</text>
+<polyline points="332,134 394,134" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M385.22 138.79 L394 134 L385.22 129.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="686,134 748,134" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M739.22 138.79 L748 134 L739.22 129.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="748" y="257" width="292" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="763" y="293.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">4. Active contact</tspan>
+</text>
+<text x="763" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">Incoming legal net clearance</tspan>
+<tspan x="763" dy="23.94">Actual cork/stringbed contact</tspan>
+</text>
+<polyline points="894,192 894,257" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M889.21 248.22 L894 257 L898.79 248.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="394" y="257" width="292" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="409" y="293.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">5. Grip + recovery gate</tspan>
+</text>
+<text x="409" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">No weld, no external support</tspan>
+<tspan x="409" dy="23.94">Real grip and upright recovery</tspan>
+</text>
+<polyline points="748,314 686,314" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M694.78 309.21 L686 314 L694.78 318.79" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="257" width="292" height="116" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="55" y="293.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">6. Return gate</tspan>
+</text>
+<text x="55" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">No net/body contact; clear net</tspan>
+<tspan x="55" dy="23.94">Opposite-court first landing</tspan>
+</text>
+<polyline points="394,314 332,314" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340.78 309.21 L332 314 L340.78 318.79" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="425" width="1000" height="180" rx="12" fill="#f6f8f8" stroke="#c8d0d6" stroke-width="2"/>
+<text x="55" y="461.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">Independent native evidence / deliberately not a game</tspan>
+</text>
+<text x="55" y="492.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">12/12 active cork-face contacts vs 0/12 paired passive; 12/12 retained grip and recovered for each.</tspan>
+<tspan x="55" dy="23.94">0/12 legal returns: outgoing shuttle did not clear the net. Material calibration 6 fresh physical drops passed.</tspan>
+<tspan x="55" dy="23.94">No continuous rally, learned strike or WASM claim. Failed cases retained; no post-reset pose/velocity edits.</tspan>
+</text>
+<polyline points="184,373 184,425" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M179.21 416.22 L184 425 L188.79 416.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

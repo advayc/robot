@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="670" viewBox="0 0 1080 670" role="img" aria-labelledby="title desc">
+<title id="title">G1 / tabletop physical return research</title>
+<desc id="desc">Regulation-size table, physical moving free paddle, actual incoming bounce and legal score gate.</desc>
+<rect width="1080" height="670" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">G1 / REAL TABLE TENNIS PHYSICS</tspan>
+</text>
+<rect x="40" y="76" width="292" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="55" y="112.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">1. Real free-paddle grip</tspan>
+</text>
+<text x="55" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">14 physical finger motors</tspan>
+<tspan x="55" dy="23.94">155 g paddle, 7 s motion</tspan>
+</text>
+<rect x="394" y="76" width="292" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="409" y="112.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">2. Staged cold feed</tspan>
+</text>
+<text x="409" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">Measured robot + paddle</tspan>
+<tspan x="409" dy="23.94">40 mm, 2.7 g sphere</tspan>
+</text>
+<rect x="748" y="76" width="292" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="763" y="112.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">3. Actual table</tspan>
+</text>
+<text x="763" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">2.74 × 1.525 m, z=.76 m</tspan>
+<tspan x="763" dy="23.94">15.25 cm net, gravity + drag</tspan>
+</text>
+<polyline points="332,134 394,134" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M385.22 138.79 L394 134 L385.22 129.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="686,134 748,134" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M739.22 138.79 L748 134 L739.22 129.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="748" y="257" width="292" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="763" y="293.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">4. Own-side bounce</tspan>
+</text>
+<text x="763" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">Actual top-table collision</tspan>
+<tspan x="763" dy="23.94">One active paddle contact</tspan>
+</text>
+<polyline points="894,192 894,257" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M889.21 248.22 L894 257 L898.79 248.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="394" y="257" width="292" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="409" y="293.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">5. Clear the net</tspan>
+</text>
+<text x="409" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">No robot / table / net touches</tspan>
+<tspan x="409" dy="23.94">Grip and upright recovery</tspan>
+</text>
+<polyline points="748,314 686,314" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M694.78 309.21 L686 314 L694.78 318.79" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="257" width="292" height="116" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="55" y="293.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">6. Legal return</tspan>
+</text>
+<text x="55" y="324.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Opposite table landing</tspan>
+<tspan x="55" dy="23.94">No state playback or warp</tspan>
+</text>
+<polyline points="394,314 332,314" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340.78 309.21 L332 314 L340.78 318.79" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="425" width="1000" height="190" rx="12" fill="#f6f8f8" stroke="#c8d0d6" stroke-width="2"/>
+<text x="55" y="461.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">Actual independent native/WASM evidence</tspan>
+</text>
+<text x="55" y="492.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Earlier regulation-only material failed energy stress. New passive materials independently pass.</tspan>
+<tspan x="55" dy="23.94">Fresh native direct-material drill: 12/12 active contacts, 11/12 legal returns; 0/12 passive.</tspan>
+<tspan x="55" dy="23.94">Actual same-actor native/WASM: 24/24 decisions, max 2.592 mm clearance delta. No full game/browser release.</tspan>
+</text>
+<polyline points="184,373 184,425" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M179.21 416.22 L184 425 L188.79 416.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

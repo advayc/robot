@@ -41,6 +41,13 @@ export type ReciprocalContract = {
   returnSeconds: number
   reverseParameters: number[]
 }
+export type ThirdContract = {
+  schemaVersion: 1
+  reciprocalPolicySha256: string
+  preparationSeconds: number
+  seconds: number
+  parameters: number[]
+}
 export type Scenario = {
   id: string
   label: string
@@ -50,6 +57,7 @@ export type Scenario = {
   senderTimingJitterS: number[]
   expectedFirst: boolean
   expectedExchange: boolean
+  expectedTriple?: boolean
 }
 export type CaseBank = {
   schemaVersion: 1
@@ -58,9 +66,19 @@ export type CaseBank = {
   reciprocalPolicySha256: string
   scenarios: Scenario[]
 }
+export type ThirdBank = CaseBank & { thirdPolicySha256: string }
 export type ExchangeMode =
-  'exchange' | 'single' | 'no-return-release' | 'fixed-return-receiver' | 'no-release'
-type Phase = 'forward' | 'preparation' | 'return' | 'done'
+  | 'exchange'
+  | 'single'
+  | 'no-return-release'
+  | 'fixed-return-receiver'
+  | 'no-release'
+  | 'triple'
+  | 'no-third-release'
+  | 'fixed-third-receiver'
+export const isTripleMode = (mode: ExchangeMode) =>
+  mode === 'triple' || mode === 'no-third-release' || mode === 'fixed-third-receiver'
+type Phase = 'forward' | 'preparation' | 'return' | 'third-preparation' | 'third' | 'done'
 type Contact = {
   named: [Set<number>, Set<number>]
   anatomical: [boolean, boolean]
@@ -138,8 +156,14 @@ export type ExchangeResult = {
   scenario: string
   mode: ExchangeMode
   first: TransferResult
-  preparation?: { bothHolderHandsFraction: number; anyHolderHandFraction: number; passed: boolean }
+  preparation?: {
+    bothHolderHandsFraction: number
+    anyHolderHandFraction: number
+    passed: boolean
+  }
   second?: TransferResult
+  thirdPreparation?: ExchangeResult['preparation']
+  third?: TransferResult
   success: boolean
   valid: boolean
   ballRespawns: 0
@@ -183,6 +207,8 @@ export async function verifyExchangeAssets(
   passBytes: Uint8Array,
   reciprocalBytes: Uint8Array,
   bankBytes: Uint8Array,
+  thirdBytes?: Uint8Array,
+  thirdBankBytes?: Uint8Array,
 ) {
   const parse = (v: Uint8Array) => JSON.parse(new TextDecoder().decode(v))
   const pass = parse(passBytes) as PassContract
@@ -264,7 +290,50 @@ export async function verifyExchangeAssets(
         Number.isInteger(s.seed),
       'finite seeded initial state',
     )
-  return { pass, reciprocal, bank, xml: new TextDecoder().decode(xml) }
+  check((thirdBytes === undefined) === (thirdBankBytes === undefined), 'paired optional third assets')
+  const third = thirdBytes ? (parse(thirdBytes) as ThirdContract) : undefined
+  const thirdBank = thirdBankBytes ? (parse(thirdBankBytes) as ThirdBank) : undefined
+  if (third && thirdBank && thirdBytes) {
+    check(
+      third.schemaVersion === 1 &&
+        third.reciprocalPolicySha256 === reciprocalSha &&
+        third.preparationSeconds === 0.8 &&
+        third.seconds === 4.8 &&
+        finite(third.parameters, 14),
+      'exact third transfer contract',
+    )
+    check(
+      thirdBank.schemaVersion === 1 &&
+        thirdBank.modelSha256 === modelSha &&
+        thirdBank.firstPassPolicySha256 === passSha &&
+        thirdBank.reciprocalPolicySha256 === reciprocalSha &&
+        thirdBank.thirdPolicySha256 === (await digest(thirdBytes)) &&
+        Array.isArray(thirdBank.scenarios) &&
+        thirdBank.scenarios.length === 41 &&
+        thirdBank.scenarios[0].id === 'nominal' &&
+        new Set(thirdBank.scenarios.map((s) => s.id)).size === 41,
+      'exact independent three-transfer scenario bank',
+    )
+    for (const s of thirdBank.scenarios)
+      check(
+        finite(s.reset.qpos, 79) &&
+          finite(s.reset.qvel, 76) &&
+          finite(s.reset.ctrl, 58) &&
+          finite(s.senderTimingJitterS, 2) &&
+          s.senderTimingJitterS.every((v) => Math.abs(v) <= 0.015) &&
+          Number.isInteger(s.seed) &&
+          typeof s.expectedTriple === 'boolean',
+        'finite third transfer seeded initial state',
+      )
+  }
+  return {
+    pass,
+    reciprocal,
+    bank,
+    third,
+    thirdBank,
+    xml: new TextDecoder().decode(xml),
+  }
 }
 
 export class ReciprocalWorld {
@@ -290,6 +359,8 @@ export class ReciprocalWorld {
   private finishedValue = false
   private first?: TransferResult
   private second?: TransferResult
+  private thirdResultValue?: TransferResult
+  private thirdPreparation?: ExchangeResult['preparation']
   private preparation?: ExchangeResult['preparation']
   private scenario!: Scenario
   private mode: ExchangeMode = 'exchange'
@@ -303,6 +374,8 @@ export class ReciprocalWorld {
     readonly pass: PassContract,
     readonly reciprocal: ReciprocalContract,
     readonly bank: CaseBank,
+    readonly third?: ThirdContract,
+    readonly thirdBank?: ThirdBank,
   ) {
     this.m = engine.MjModel.from_xml_string(xml)
     this.d = new engine.MjData(this.m)
@@ -394,6 +467,9 @@ export class ReciprocalWorld {
   get secondResult() {
     return this.second
   }
+  get thirdResult() {
+    return this.thirdResultValue
+  }
   get prepFraction() {
     return this.phaseTicks > 0 ? this.prepBoth / this.phaseTicks : 0
   }
@@ -411,7 +487,9 @@ export class ReciprocalWorld {
   }
   reset(scenario: Scenario, mode: ExchangeMode) {
     check(
-      this.bank.scenarios.some((s) => s.id === scenario.id),
+      (this.bank.scenarios.some((s) => s.id === scenario.id) ||
+        this.thirdBank?.scenarios.some((s) => s.id === scenario.id)) &&
+        (!isTripleMode(mode) || this.third !== undefined),
       'known verified scenario',
     )
     this.scenario = scenario
@@ -422,6 +500,8 @@ export class ReciprocalWorld {
     this.finishedValue = false
     this.first = undefined
     this.second = undefined
+    this.thirdResultValue = undefined
+    this.thirdPreparation = undefined
     this.preparation = undefined
     this.result = undefined
     this.engine.mj_resetData(this.m, this.d)
@@ -587,10 +667,13 @@ export class ReciprocalWorld {
     const send = mix(mix(p.baseSender, p.swing, s), p.baseSender, r)
     const noRelease =
       (p.sender === 0 && this.mode === 'no-release') ||
-      (p.sender === 1 && this.mode === 'no-return-release')
+      (p.sender === 1 && this.mode === 'no-return-release') ||
+      (this.phase === 'third' && this.mode === 'no-third-release')
     this.d.ctrl.set(noRelease ? p.baseSender : mix(send, p.opened, op), p.sender * 29)
     const recv =
-      p.receiverStamp === null || (p.sender === 1 && this.mode === 'fixed-return-receiver')
+      p.receiverStamp === null ||
+      (p.sender === 1 && this.mode === 'fixed-return-receiver') ||
+      (this.phase === 'third' && this.mode === 'fixed-third-receiver')
         ? p.receiverReady
         : mix(p.receiverReady, p.receiverCatch, smooth((t - p.receiverStamp) / p.catchDuration))
     this.d.ctrl.set(mix(p.baseReceiver, recv, smooth(t / 0.5)), p.receiver * 29)
@@ -642,29 +725,39 @@ export class ReciprocalWorld {
     }
     p.prevVz = vel[2]
     const spacing = this.pass.controller.parameters[0]
-    const timeout = p.sender === 0 ? this.pass.timeoutSeconds : this.reciprocal.returnSeconds
+    const timeout =
+      this.phase === 'third'
+        ? this.third!.seconds
+        : p.sender === 0
+          ? this.pass.timeoutSeconds
+          : this.reciprocal.returnSeconds
     this.phaseTicks++
     if (
       !p.diag.valid ||
       Math.min(this.d.qpos[2], this.d.qpos[38]) < 0.65 ||
       pos[2] < 0.14 ||
       Math.abs(pos[1]) > 0.5 ||
-      (p.sender === 0 ? pos[0] > spacing + 0.4 : pos[0] < -0.4) ||
+      (this.phase === 'third' ? pos[0] > 1.4 : p.sender === 0 ? pos[0] > spacing + 0.4 : pos[0] < -0.4) ||
       this.phaseTicks >= Math.round(timeout / this.dt)
     ) {
       const result = this.transferResult()
-      if (p.sender === 0) {
+      if (this.phase === 'forward') {
         this.first = result
         if (
           result.success &&
           (this.mode === 'exchange' ||
             this.mode === 'no-return-release' ||
-            this.mode === 'fixed-return-receiver')
+            this.mode === 'fixed-return-receiver' ||
+            isTripleMode(this.mode))
         )
           this.beginPreparation()
         else this.finish(result.success, result.valid)
-      } else {
+      } else if (this.phase === 'return') {
         this.second = result
+        if (result.success && isTripleMode(this.mode)) this.beginPreparation(true)
+        else this.finish(result.success, result.valid)
+      } else {
+        this.thirdResultValue = result
         this.finish(result.success, result.valid)
       }
     }
@@ -741,8 +834,8 @@ export class ReciprocalWorld {
       endTimeS: this.d.time,
     }
   }
-  private beginPreparation() {
-    this.phase = 'preparation'
+  private beginPreparation(third = false) {
+    this.phase = third ? 'third-preparation' : 'preparation'
     this.phaseTicks = 0
     this.phaseStart = this.d.time
     this.prepPrevious = Array.from(this.d.ctrl as Float64Array)
@@ -758,25 +851,24 @@ export class ReciprocalWorld {
     }
     this.assertTarget(a, 0)
     this.assertTarget(b, 29)
-    this.prepTarget = [...a, ...b]
+    this.prepTarget = third ? [...b, ...a] : [...a, ...b]
     this.prepDiag = freshDiag()
     this.prepBoth = this.prepAny = this.prepOther = 0
   }
   private preparationTick() {
-    const ticks = Math.round(this.reciprocal.preparationSeconds / this.dt)
+    const third = this.phase === 'third-preparation'
+    const holder = third ? 0 : 1
+    const seconds = third ? this.third!.preparationSeconds : this.reciprocal.preparationSeconds
+    const ticks = Math.round(seconds / this.dt)
     this.d.ctrl.set(
-      mix(
-        this.prepPrevious,
-        this.prepTarget,
-        smooth(((this.phaseTicks + 1) * this.dt) / this.reciprocal.preparationSeconds),
-      ),
+      mix(this.prepPrevious, this.prepTarget, smooth(((this.phaseTicks + 1) * this.dt) / seconds)),
     )
     this.engine.mj_step(this.m, this.d)
     const c = this.contacts()
     this.updateDiag(this.prepDiag, c)
-    this.prepBoth += Number(c.named[1].size === 2)
-    this.prepAny += Number(c.named[1].size > 0)
-    this.prepOther += Number(c.anatomical[0] || c.floor || c.forbidden)
+    this.prepBoth += Number(c.named[holder].size === 2)
+    this.prepAny += Number(c.named[holder].size > 0)
+    this.prepOther += Number(c.anatomical[1 - holder] || c.floor || c.forbidden)
     this.phaseTicks++
     if (this.phaseTicks >= ticks) {
       const ok =
@@ -784,32 +876,35 @@ export class ReciprocalWorld {
         this.prepAny / ticks >= 0.95 &&
         this.prepOther === 0 &&
         this.prepDiag.valid
-      this.preparation = {
+      const preparation = {
         bothHolderHandsFraction: this.prepBoth / ticks,
         anyHolderHandFraction: this.prepAny / ticks,
         passed: ok,
       }
+      if (third) this.thirdPreparation = preparation
+      else this.preparation = preparation
       if (!ok) {
         this.finish(false, this.prepDiag.valid)
         return
       }
       // No reset: exact same mjData now takes the role-swapped servo controller.
-      this.phase = 'return'
+      this.phase = third ? 'third' : 'return'
       this.phaseTicks = 0
       this.phaseStart = this.d.time
       this.tracker = this.makeTracker(
-        1,
-        this.reciprocal.reverseParameters,
-        this.prepTarget.slice(29),
-        this.prepTarget.slice(0, 29),
+        holder as 0 | 1,
+        third ? this.third!.parameters : this.reciprocal.reverseParameters,
+        this.prepTarget.slice(holder * 29, holder * 29 + 29),
+        this.prepTarget.slice((1 - holder) * 29, (1 - holder) * 29 + 29),
         this.prepDiag,
       )
     }
   }
   step() {
     if (this.finishedValue) return
-    if (this.phase === 'preparation') this.preparationTick()
-    else if (this.phase === 'forward' || this.phase === 'return') this.passTick(this.phaseTicks * this.dt)
+    if (this.phase === 'preparation' || this.phase === 'third-preparation') this.preparationTick()
+    else if (this.phase === 'forward' || this.phase === 'return' || this.phase === 'third')
+      this.passTick(this.phaseTicks * this.dt)
   }
   private finish(success: boolean, valid: boolean) {
     check(this.first, 'first physical outcome measured')
@@ -821,6 +916,8 @@ export class ReciprocalWorld {
       first: this.first,
       preparation: this.preparation,
       second: this.second,
+      thirdPreparation: this.thirdPreparation,
+      third: this.thirdResultValue,
       success,
       valid,
       ballRespawns: 0,

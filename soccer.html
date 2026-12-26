@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot · Soccer ground practice</title>
+    <meta
+      name="description"
+      content="G1 practices actual calibrated soccer ground passes and experimental close dribbling with a freely rolling football and real foot contacts."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
+      <nav aria-label="Pages">
+        <a href="/">Simulator</a><a href="/learn" class="hide-small">Learn</a
+        ><a href="/arena" aria-current="page">Arena</a
+        ><a href="/training" class="hide-small">Training lab</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap learned-main">
+      <p class="eyebrow">Arena · Physical skill practice</p>
+      <h1>Soccer ground practice.</h1>
+      <p class="lead">
+        A real articulated G1 makes physical foot contact with a free regulation-size football. Compare
+        neutral standing with a short controlled ground pass or an experimental close dribble. Every
+        success or incomplete trial is reported from the actual solver.
+      </p>
+      <nav class="arena-sports" aria-label="Choose sport">
+        <a href="/arena">Humanoid basketball</a>
+        <a href="/arena/reciprocal">Two-player exchange</a>
+        <a href="/arena/dodgeball">Dodgeball footwork</a>
+        <a href="/arena/humanoid-badminton">G1 badminton research</a>
+        <a aria-current="page" href="/arena/soccer">Soccer ground practice</a>
+      </nav>
+      <section class="learned-stage" aria-label="Actual soccer ground skills simulator">
+        <div class="learned-view">
+          <canvas
+            id="learned-canvas"
+            tabindex="0"
+            aria-label="Articulated Unitree G1 and freely rolling black-and-white football on a marked practice pitch. Drag to orbit and zoom."
+          ></canvas>
+          <div class="learned-overlay">
+            <div class="learned-pill">
+              <strong>Unitree G1</strong
+              ><span id="learned-status" role="status" data-state="loading">Loading actual physics…</span
+              ><span>22 cm · 430 g thin-shell proxy</span>
+            </div>
+            <div class="learned-pill">
+              <strong id="learned-command">Short pass</strong
+              ><span>Ball forward · <span id="learned-distance">0.000 m</span></span
+              ><span id="learned-time">0.00 s</span>
+            </div>
+          </div>
+          <div id="learned-frozen-view" class="soccer-frozen" hidden>
+            3D frozen. Physical solver and measured readings continue.
+          </div>
+        </div>
+        <div class="learned-readings" aria-label="Measured actual solver state">
+          <span>Foot contact · <strong id="learned-ball-contact">0 touch episodes</strong></span>
+          <span>Ball and floor · <strong id="learned-ball-floor">0 ticks</strong></span>
+          <span>Other contacts · <strong id="learned-other-contact">none</strong></span>
+          <span>Feet · <strong id="learned-contacts">○ ○ · 0/0 swings</strong></span>
+          <span>Peak tilt · <strong id="learned-tilt">0°</strong></span
+          ><span>Peak force · <strong id="learned-force">0%</strong></span>
+          <span id="learned-rate">1× target</span><span id="learned-render-status">3D live</span>
+        </div>
+        <div class="learned-toolbar">
+          <div class="learned-commands" aria-label="Physical soccer practice mode">
+            <button class="button" type="button" data-soccer="short-pass" aria-pressed="true" disabled>
+              Short pass
+            </button>
+            <button
+              class="button"
+              type="button"
+              data-soccer="close-dribble"
+              aria-pressed="false"
+              disabled
+            >
+              Close dribble · experimental
+            </button>
+            <button class="button" type="button" data-soccer="neutral" aria-pressed="false" disabled>
+              Neutral stand
+            </button>
+          </div>
+          <label for="learned-scenario">Setup</label
+          ><select id="learned-scenario" disabled>
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+            <option value="4">5</option>
+            <option value="5">6</option>
+            <option value="6">7</option>
+            <option value="7">8</option>
+            <option value="8">9</option>
+            <option value="9">10</option>
+            <option value="10">11</option>
+            <option value="11">12</option>
+            <option value="12">13</option>
+            <option value="13">14</option>
+            <option value="14">15</option>
+            <option value="15">16</option>
+            <option value="16">17</option>
+          </select>
+          <button class="button primary" id="learned-start" type="button" disabled>Start</button>
+          <button class="button" id="learned-pause" type="button" disabled>Pause</button>
+          <button class="button" id="learned-reset" type="button" disabled>Reset</button>
+          <button class="button" id="learned-render" type="button" aria-pressed="false" disabled>
+            Pause 3D drawing
+          </button>
+        </div>
+        <p id="learned-error" role="alert" hidden></p>
+      </section>
+      <section class="learned-detail">
+        <div>
+          <p class="eyebrow">Calibrated physical contact</p>
+          <h2>Actual ground skills.</h2>
+        </div>
+        <div>
+          <p>
+            <strong>Short pass:</strong> stop ordinary gait after actual foot contact and recover to
+            stand. In two independent cohorts, 14/16 and 15/16 matched native/WASM perturbation cases
+            reached the prescribed short-pass marker. The unsuccessful runs are shown as incomplete, not
+            discarded.
+          </p>
+          <p>
+            <strong>Close dribble (experimental):</strong> the slower body-local measured-ball controller
+            achieved 16/16 native and 15/16 actual WASM fresh holdouts. Every actual WASM run had six to
+            nine genuine separate foot-contact episodes and no other robot-body contacts. One close
+            dribble advanced 0.6433 m versus the specified 0.65 m minimum. This remains an experimental,
+            measured-ball feedback skill rather than a trained soccer policy.
+          </p>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-soccer-ground.svg"
+              width="1080"
+              height="600"
+              alt="Calibrated football, exact official G1 actor and actual contacts, and separate short-pass and experimental dribble measurement gates."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-soccer-ground.excalidraw"
+                >Editable Excalidraw control-loop diagram</a
+              >
+            </figcaption>
+          </figure>
+          <p>
+            The physical ball and surface proxy was independently characterized against FIFA's vertical
+            rebound band, with true normal gravity and a stated ideal ramp-equivalent roll measurement.
+            This is not certified turf or equipment. The actor is the attributed
+            <a href="/g1-locomotion">official trained Unitree velocity baseline</a>; ball-relative control
+            reads simulation state, not a soccer-trained or vision policy. No gameplay, goalkeeper or
+            hardware mode is claimed, and playback targets 1× solver time.
+          </p>
+          <p>
+            <a href="/arena">Back to Arena</a> ·
+            <a href="https://www.theifab.com/laws/latest/the-ball/">IFAB ball dimensions</a> ·
+            <a
+              href="https://inside.fifa.com/innovation/standards/football-turf/new-edition-of-fifa-test-manual"
+              >FIFA turf test methods</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

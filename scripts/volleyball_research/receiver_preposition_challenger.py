@@ -1,0 +1,14 @@
+"""Test best non-zero calibration challenger even when the no-preposition baseline wins."""
+import argparse,hashlib,json,math,runpy
+from pathlib import Path
+import mujoco as mj,numpy as np
+from training.volleyball_residual.receiver_curriculum import receiver_model,run,PROFILES
+from training.volleyball_residual.teammate import make_pair,prepare
+
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--report-dir',type=Path,required=True);p.add_argument('--baseline',type=Path,default=Path('reports/volleyball/receiver-curriculum/actual-a-release-states.json'));a=p.parse_args();rpath=a.report_dir/'physical-preposition.json';r=json.loads(rpath.read_text());pfile=a.report_dir/'observed-prediction.json';assert hashlib.sha256(pfile.read_bytes()).hexdigest()==r['predictorSha256'];predictor=json.loads(pfile.read_text())['predictor'];best=int(np.argmax(r['scores'][1:]))+1;gain=r['gains'][best];print('FROZEN_NONZERO_CHALLENGER',gain,flush=True)
+ s=runpy.run_path(str(Path(__file__).with_name('teammate_receiver_capture.py')));execute=s['execute'];t,pdir=s['t'],s['p'];source=json.loads(a.baseline.read_text());xml,f=make_pair(pdir,.65,x_offset=1.,yaw_b=math.pi);m=mj.MjModel.from_xml_string(xml);prep=prepare(m,t,f,.2,.2,'right');assert prep[0]['valid'];rx,rf=receiver_model(pdir,source);rm=mj.MjModel.from_xml_string(rx);held=[]
+ for row in r['heldout']:
+  base=row['base'];x=base['state'];st=execute(m,f,prep,x['context'],(-.3,-.4,0.,0.,.12,.12),.25,.08,.2,1.5,1.,1.,0.,True,predictor,gain);st.update(seed=x['seed'],index=x['index'],split='preposition-heldout');result=run(rm,t,rf,st,PROFILES[4]) if st.get('actualSourcePairHealthy') else None;held.append(dict(index=x['index'],challenger=dict(state=st,result=result)));print('HELD',x['index'],(result and result['strongGate'],result and result['weakGate'],result and result['recovered']),flush=True)
+ results=dict(sourceHealthy=sum(x['challenger']['state'].get('actualSourcePairHealthy',False) for x in held),strong=sum(bool(x['challenger']['result'] and x['challenger']['result']['strongGate']) for x in held),weak=sum(bool(x['challenger']['result'] and x['challenger']['result']['weakGate']) for x in held),recovered=sum(bool(x['challenger']['result'] and x['challenger']['result']['recovered']) for x in held));report=dict(schemaVersion=1,kind='physical-preposition-nonzero-challenger',scope='Nonzero gain chosen solely from frozen calibration, even though baseline won. Same exact independent heldout source contexts; no promotion.',parentReportSha256=hashlib.sha256(rpath.read_bytes()).hexdigest(),selectedCalibrationGainIndex=best,challengerGain=gain,baseline=r['results']['base'],results=results,heldout=held);(a.report_dir/'nonzero-challenger.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');print('RESULT',results,flush=True)
+if __name__=='__main__':main()

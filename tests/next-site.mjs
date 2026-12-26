@@ -59,6 +59,7 @@ try {
     ['arena/humanoid-badminton', /Robot · G1 Badminton Research/],
     ['arena/dodgeball', /Dodgeball footwork practice/],
     ['arena/reciprocal', /Reciprocal basketball/],
+    ['arena/soccer', /Soccer ground practice/],
     ['training', /Robot training lab/],
     ['arena/badminton', /Robot · Arena \/ Badminton/],
     ['flex', /Deformable physics lab/],
@@ -156,6 +157,10 @@ try {
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-mapped-bodies'), '60')
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-players'), '2')
   assert.equal(await page.locator('a[href$="g1-basketball-reciprocal.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('a[href$="g1-basketball-triple.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('#exchange-length').inputValue(), 'two')
+  assert.equal(await page.locator('#exchange-render-pause').getAttribute('aria-pressed'), 'false')
+  assert.equal(await page.locator('#exchange-performance').getAttribute('aria-pressed'), 'false')
   await page.setViewportSize({ width: 390, height: 850 })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Reciprocal basketball/mobile fit')
   await page.setViewportSize({ width: 1240, height: 850 })
@@ -166,6 +171,14 @@ try {
   await page.setViewportSize({ width: 320, height: 850 })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Physical dodgeball/mobile fit')
   await page.setViewportSize({ width: 1240, height: 850 })
+  await visit('arena/soccer')
+  await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#learned-canvas').getAttribute('data-visual-triangles'), '393270')
+  assert.equal(await page.locator('#learned-render-status').textContent(), '3D live')
+  assert.equal(await page.locator('a[href$="g1-soccer-ground.excalidraw"]').count(), 1)
+  await page.setViewportSize({width:320,height:850})
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Soccer/mobile fit')
+  await page.setViewportSize({width:1240,height:850})
   await visit('arena/badminton')
   await page.waitForURL(origin + '/arena/badminton')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
@@ -200,7 +213,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Learned G1 mobile fit')
   assert.deepEqual(errors, [])
   console.log(
-    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, official learned G1, Humanoid Arena, paired contact, standard-ball exchange, possession, G1 badminton research, reciprocal basketball, Dodgeball footwork, Badminton, Training and Deformables: passed',
+    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, official learned G1, Humanoid Arena, paired contact, standard-ball exchange, possession, G1 badminton research, reciprocal plus optional triple basketball, Dodgeball footwork, Soccer, Badminton, Training and Deformables: passed',
   )
 } finally {
   await browser.close()

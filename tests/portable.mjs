@@ -11,7 +11,7 @@ import { createInterface } from 'node:readline'
 import { chromium } from 'playwright'
 
 const segment = process.env.ROBOT_PORTABLE_SEGMENT ?? 'all'
-assert.ok(['all', 'core', 'motion', 'team', 'team-dodgeball'].includes(segment), 'Choose all, core, motion, team, or team-dodgeball')
+assert.ok(['all', 'core', 'motion', 'team', 'team-dodgeball', 'expanded-triple', 'expanded-soccer'].includes(segment), 'Choose all, core, motion, team, team-dodgeball, expanded-triple or expanded-soccer')
 const root = await mkdtemp(join(tmpdir(), 'Robot install '))
 const cwd = join(root, 'Robot')
 const env = { ...process.env, ROBOT_NO_OPEN: '1' }
@@ -346,7 +346,94 @@ try {
     console.log('Actual offline matched free-foam lane: voluntary avoidance and neutral physical contact passed')
     assert.deepEqual(errors, [])
   }
-  if (segment === 'all') console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, standard-ball volleyball exchange, physical basketball possession, G1 badminton research, basketball benchmark, badminton return, deformables, G1 poses, linked two-step movement, official learned G1 live command changes, actual grounded RGB language, reciprocal physical basketball, matched dodgeball footwork, and recorded Training Lab evidence passed.')
+  if (segment === 'all' || segment === 'expanded-triple') {
+    await visit('arena/reciprocal')
+    await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
+    const canvas=page.locator('#gym-canvas')
+    assert.equal(await canvas.getAttribute('data-mapped-bodies'),'60')
+    assert.equal(await canvas.getAttribute('data-players'),'2')
+    assert.equal(await page.locator('#exchange-length').inputValue(),'two')
+    assert.equal(await page.locator('#exchange-render-pause').getAttribute('aria-pressed'),'false')
+    assert.equal(await page.locator('#exchange-performance').getAttribute('aria-pressed'),'false')
+    await page.locator('#exchange-length').selectOption('three')
+    assert.equal(await page.locator('#exchange-scenario option').count(),41)
+    const play=async (button,expected)=>{
+      await page.locator('#exchange-scenario').selectOption('nominal')
+      await page.locator('#exchange-render-pause').click()
+      assert.equal(await canvas.getAttribute('data-rendering-paused'),'true')
+      assert.equal(await page.locator('#exchange-view-status').isVisible(),true)
+      await page.locator(button).click()
+      await page.waitForFunction(() => ['done','error'].includes(document.querySelector('#arena-status')?.dataset.state), null, {timeout:300000})
+      assert.equal(await page.locator('#arena-status').getAttribute('data-state'),'done')
+      const downloaded=page.waitForEvent('download')
+      await page.locator('#exchange-export').click()
+      const result=JSON.parse(await readFile(await (await downloaded).path(),'utf8'))
+      assert.equal(result.valid,true)
+      assert.equal(result.success,expected)
+      assert.equal(result.first.success,true)
+      assert.equal(result.second.success,true)
+      assert.equal(result.third.success,expected)
+      assert.equal(result.ballRespawns,0)
+      assert.ok(Math.abs(result.elapsedSeconds-16)<1e-6)
+      assert.equal(await canvas.getAttribute('data-rendering-paused'),'true')
+      await page.locator('#exchange-render-pause').click()
+      assert.equal(await canvas.getAttribute('data-rendering-paused'),'false')
+      await page.waitForFunction(()=>{
+        const c=document.querySelector('#gym-canvas')
+        return c?.getAttribute('data-rendered-physical-time')===c?.getAttribute('data-physical-time')
+      })
+      if(expected) {
+        assert.ok(Math.abs(result.third.freeFlightS-.094)<1e-6)
+        assert.ok(Math.abs(result.third.exclusiveReceiverDualHoldS-2.9)<1e-6)
+        assert.deepEqual(result.third.finalPads,[8,8])
+        assert.equal(result.third.floorContactTicks+result.third.forbiddenContactTicks,0)
+        assert.equal(result.third.maxActuatorExcessNm,0)
+      }
+    }
+    await play('#exchange-start',true)
+    await play('#exchange-negative',false)
+    console.log('Actual offline optional triple nominal and no-third-release negative with explicit draw freeze/resume passed')
+    assert.deepEqual(errors,[])
+  }
+  if(segment==='all' || segment==='expanded-soccer'){
+    await visit('arena/soccer')
+    await page.waitForFunction(()=>document.querySelector('#learned-status')?.dataset.state==='ready',null,{timeout:180000})
+    const s=id=>page.locator('#learned-'+id)
+    const num=async id=>parseFloat(await s(id).textContent())
+    assert.equal(await s('canvas').getAttribute('data-visual-triangles'),'393270')
+    assert.equal(await s('render-status').textContent(),'3D live')
+    assert.equal(await s('scenario').inputValue(),'0')
+    const play=async (mode,scenario,freeze)=>{
+      await page.locator('[data-soccer="'+mode+'"]').click()
+      await page.waitForFunction(()=>document.querySelector('#learned-status')?.dataset.state==='ready',null,{timeout:180000})
+      await s('scenario').selectOption({value:scenario})
+      assert.equal(await s('scenario').inputValue(),scenario)
+      if(freeze){await s('render').click();assert.equal(await s('render-status').textContent(),'3D frozen · physics continues')}
+      await s('start').click()
+      await page.waitForFunction(()=>['done','error'].includes(document.querySelector('#learned-status')?.dataset.state),null,{timeout:300000})
+      assert.equal(await s('status').getAttribute('data-state'),'done')
+      if(freeze){await s('render').click();assert.equal(await s('render-status').textContent(),'3D live')}
+      assert.equal(await s('other-contact').textContent(),'none')
+      assert.match(await s('contacts').textContent(),/● ●/)
+      return {status:await s('status').textContent(),time:await num('time'),forward:await num('distance'),episodes:await num('ball-contact')}
+    }
+    const pass=await play('short-pass','0',false)
+    assert.match(pass.status,/Short pass · physical recovery/)
+    assert.equal(pass.time,5); assert.equal(pass.episodes,1)
+    assert.ok(pass.forward>.25 && pass.forward<.6)
+    const neutral=await play('neutral','0',true)
+    assert.match(neutral.status,/Neutral · no foot contact/)
+    assert.equal(neutral.time,5); assert.equal(neutral.episodes,0);assert.ok(Math.abs(neutral.forward)<.01)
+    const dribble=await play('close-dribble','0',true)
+    assert.match(dribble.status,/Close dribble · physical recovery/)
+    assert.equal(dribble.time,7);assert.ok(dribble.episodes>=6 && dribble.forward>=.65 && dribble.forward<.85)
+    const incomplete=await play('close-dribble','16',true)
+    assert.match(incomplete.status,/Incomplete physical skill/)
+    assert.equal(incomplete.time,7);assert.ok(incomplete.episodes>=6 && incomplete.forward<.65 && incomplete.forward>.6)
+    console.log('Actual offline soccer pass, neutral, experimental dribble, and strict incomplete gate passed')
+    assert.deepEqual(errors,[])
+  }
+  if (segment === 'all') console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, standard-ball volleyball exchange, physical basketball possession, G1 badminton research, basketball benchmark, badminton return, deformables, G1 poses, linked two-step movement, official learned G1 live command changes, actual grounded RGB language, reciprocal physical basketball, matched dodgeball footwork, optional triple basketball, actual soccer ground practice, and recorded Training Lab evidence passed.')
 } finally {
   await browser?.close()
   if (server?.exitCode === null) {

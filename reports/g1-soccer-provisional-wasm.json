@@ -1,0 +1,4083 @@
+{
+  "source": "actual ONNX Runtime WASM + MuJoCo WASM, no trajectory replay",
+  "modelSha256": "2f2778f733097fc0beb3fd0a3f6659c86328a538eca2e70dec8254bc45f2c21b",
+  "actorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+  "nominal": {
+    "case": 0,
+    "neutral": {
+      "case": {
+        "x": 0.46,
+        "y": 0.11
+      },
+      "mode": "neutral",
+      "time": 5,
+      "rootDisplacement": [
+        -0.01159296453936114,
+        -0.0003890244727379464,
+        -0.01556343541466898
+      ],
+      "ballDisplacement": [
+        0,
+        0,
+        -0.0001819105910983304
+      ],
+      "ballPeakHeight": 0.1100246410718609,
+      "ballPeakSpeed": 0.04905,
+      "ballGroundTicks": 667,
+      "ballNearGroundTicks": 1000,
+      "ballFootTicks": 0,
+      "postTouchMaxBallDistance": 0,
+      "episodes": [],
+      "otherContacts": [],
+      "swings": [
+        0,
+        0
+      ],
+      "finalFeet": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "rootSpeed": 0.00020736257734579386,
+      "ballFinalSpeed": 0.039630608808306655,
+      "passGroundLane": false,
+      "passReceivingLane": false,
+      "passCloseDribble": false
+    },
+    "groundPass": {
+      "case": {
+        "x": 0.46,
+        "y": 0.11
+      },
+      "mode": "forward",
+      "time": 5,
+      "rootDisplacement": [
+        1.067772451967321,
+        0.14426266785939904,
+        -0.015497062237476045
+      ],
+      "ballDisplacement": [
+        1.8130683978340074,
+        -0.010008656656293372,
+        -0.00017702231218165443
+      ],
+      "ballPeakHeight": 0.12595970688085564,
+      "ballPeakSpeed": 1.1015754166083456,
+      "ballGroundTicks": 622,
+      "ballNearGroundTicks": 1000,
+      "ballFootTicks": 15,
+      "postTouchMaxBallDistance": 1.2061087294672248,
+      "episodes": [
+        {
+          "firstTick": 225,
+          "lastTick": 229,
+          "feet": [
+            "left"
+          ],
+          "ballStart": [
+            0.46176764493871103,
+            0.10934210494089729,
+            0.11168646031410179
+          ],
+          "ballEnd": [
+            0.47495191975561557,
+            0.10653179382771401,
+            0.1198960183739298
+          ]
+        },
+        {
+          "firstTick": 289,
+          "lastTick": 298,
+          "feet": [
+            "right"
+          ],
+          "ballStart": [
+            0.618493576773726,
+            0.0722907924228084,
+            0.11033249603806662
+          ],
+          "ballEnd": [
+            0.6653456738711364,
+            0.07260751813030815,
+            0.11352814540221544
+          ]
+        }
+      ],
+      "otherContacts": [],
+      "swings": [
+        5,
+        4
+      ],
+      "finalFeet": [
+        true,
+        true
+      ],
+      "minHeight": 0.7741906290587116,
+      "peakTilt": 0.05274877449054289,
+      "forceRatio": 0.6355434573172406,
+      "rootSpeed": 0.0028219355746910853,
+      "ballFinalSpeed": 0.263128472990719,
+      "passGroundLane": true,
+      "passReceivingLane": true,
+      "passCloseDribble": false
+    },
+    "closeDribble": {
+      "case": {
+        "x": 0.46,
+        "y": 0.11
+      },
+      "mode": "dribble",
+      "time": 7,
+      "rootDisplacement": [
+        1.3233119207420982,
+        -0.23376537354340376,
+        -0.015867189691254446
+      ],
+      "ballDisplacement": [
+        1.325163468495677,
+        -0.38426121429969506,
+        -0.000030611717476425326
+      ],
+      "ballPeakHeight": 0.11676004014775582,
+      "ballPeakSpeed": 0.6625055067494858,
+      "ballGroundTicks": 899,
+      "ballNearGroundTicks": 1400,
+      "ballFootTicks": 10,
+      "postTouchMaxBallDistance": 0.4636235167470855,
+      "episodes": [
+        {
+          "firstTick": 227,
+          "lastTick": 230,
+          "feet": [
+            "left"
+          ],
+          "ballStart": [
+            0.4612441990874792,
+            0.10940242569702865,
+            0.11101155659929202
+          ],
+          "ballEnd": [
+            0.4685979794268142,
+            0.10729375005785317,
+            0.11478313648753818
+          ]
+        },
+        {
+          "firstTick": 466,
+          "lastTick": 468,
+          "feet": [
+            "left"
+          ],
+          "ballStart": [
+            0.7522650297148594,
+            0.020841301818957263,
+            0.11055858308597394
+          ],
+          "ballEnd": [
+            0.7567038643389988,
+            0.018909146482231978,
+            0.11183338790792594
+          ]
+        },
+        {
+          "firstTick": 772,
+          "lastTick": 772,
+          "feet": [
+            "right"
+          ],
+          "ballStart": [
+            1.162471316743003,
+            -0.14822307728871173,
+            0.11035017688632112
+          ],
+          "ballEnd": [
+            1.162471316743003,
+            -0.14822307728871173,
+            0.11035017688632112
+          ]
+        },
+        {
+          "firstTick": 945,
+          "lastTick": 949,
+          "feet": [
+            "left"
+          ],
+          "ballStart": [
+            1.3590250298620676,
+            -0.175890232936928,
+            0.11058924151445705
+          ],
+          "ballEnd": [
+            1.3655069533344704,
+            -0.1779928545053913,
+            0.11067081945486183
+          ]
+        }
+      ],
+      "otherContacts": [],
+      "swings": [
+        9,
+        8
+      ],
+      "finalFeet": [
+        true,
+        true
+      ],
+      "minHeight": 0.7758273250704032,
+      "peakTilt": 0.047176787466339076,
+      "forceRatio": 0.5794570899913729,
+      "rootSpeed": 0.010571175691149239,
+      "ballFinalSpeed": 0.12049467451294511,
+      "passGroundLane": true,
+      "passReceivingLane": false,
+      "passCloseDribble": true
+    }
+  },
+  "heldOut": [
+    {
+      "case": 1,
+      "neutral": {
+        "case": {
+          "x": 0.4661614445285866,
+          "y": 0.106407927779049,
+          "yaw": 0.0006536290445440965,
+          "knee": 0.0002281358878821067
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011623893749271214,
+          -0.0003943654274759245,
+          -0.015563215475094316
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823534224361429,
+        "peakTilt": 0.014894022228810247,
+        "forceRatio": 0.2772227334084343,
+        "rootSpeed": 0.0002074735750003542,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.4661614445285866,
+          "y": 0.106407927779049,
+          "yaw": 0.0006536290445440965,
+          "knee": 0.0002281358878821067
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0608208960509664,
+          0.14110162689406322,
+          -0.015520290246725299
+        ],
+        "ballDisplacement": [
+          1.9795945043456784,
+          0.008229940437135735,
+          0.000022117670900989594
+        ],
+        "ballPeakHeight": 0.11620110882258239,
+        "ballPeakSpeed": 1.2237967848767477,
+        "ballGroundTicks": 631,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 19,
+        "postTouchMaxBallDistance": 1.3851878685081076,
+        "episodes": [
+          {
+            "firstTick": 226,
+            "lastTick": 234,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46804905337690483,
+              0.10612576745920947,
+              0.11059054041474076
+            ],
+            "ballEnd": [
+              0.49542323887755574,
+              0.10277197976168916,
+              0.1146696154263664
+            ]
+          },
+          {
+            "firstTick": 287,
+            "lastTick": 296,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.5986037320376255,
+              0.0736424176139365,
+              0.11050589041392804
+            ],
+            "ballEnd": [
+              0.6498295500559738,
+              0.07366873207220073,
+              0.11620110882258239
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.774585223744337,
+        "peakTilt": 0.053380723971384506,
+        "forceRatio": 0.6284201026335423,
+        "rootSpeed": 0.0025909379084486286,
+        "ballFinalSpeed": 0.296336281897221,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.4661614445285866,
+          "y": 0.106407927779049,
+          "yaw": 0.0006536290445440965,
+          "knee": 0.0002281358878821067
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.406630016806727,
+          -0.2479564611847626,
+          -0.015952303295427517
+        ],
+        "ballDisplacement": [
+          1.5332896961300713,
+          -0.40903057599652326,
+          0.0000177626485377419
+        ],
+        "ballPeakHeight": 0.11700296906163103,
+        "ballPeakSpeed": 0.6235189420287929,
+        "ballGroundTicks": 905,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 18,
+        "postTouchMaxBallDistance": 0.5953362721099411,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 233,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4674774759330266,
+              0.10590417498828547,
+              0.11128949847846477
+            ],
+            "ballEnd": [
+              0.47913469341740283,
+              0.10240915842831055,
+              0.11645136276465241
+            ]
+          },
+          {
+            "firstTick": 351,
+            "lastTick": 351,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.6189118841470641,
+              0.05730162588811944,
+              0.11026537403955808
+            ],
+            "ballEnd": [
+              0.6189118841470641,
+              0.05730162588811944,
+              0.11026537403955808
+            ]
+          },
+          {
+            "firstTick": 580,
+            "lastTick": 585,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.8531101910870403,
+              -0.03363438161482835,
+              0.11013057680784093
+            ],
+            "ballEnd": [
+              0.8663648533583848,
+              -0.037825365460475054,
+              0.10997874767243089
+            ]
+          },
+          {
+            "firstTick": 774,
+            "lastTick": 778,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.1672277547953718,
+              -0.17468981999964092,
+              0.1104891180950923
+            ],
+            "ballEnd": [
+              1.1752134337017843,
+              -0.17589596529321025,
+              0.11066411003673592
+            ]
+          },
+          {
+            "firstTick": 896,
+            "lastTick": 898,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.3627421513974627,
+              -0.22683851803605806,
+              0.11063237897500879
+            ],
+            "ballEnd": [
+              1.36749816092958,
+              -0.22693034958868338,
+              0.11158050467256163
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7758233811520596,
+        "peakTilt": 0.04781063147840576,
+        "forceRatio": 0.6017566403827145,
+        "rootSpeed": 0.02782329898735043,
+        "ballFinalSpeed": 0.1547280810633356,
+        "passGroundLane": true,
+        "passReceivingLane": false,
+        "passCloseDribble": true
+      }
+    },
+    {
+      "case": 2,
+      "neutral": {
+        "case": {
+          "x": 0.4587928356112915,
+          "y": 0.114238506871994,
+          "yaw": -0.001351312125714078,
+          "knee": 0.0002131340347168438
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011622615239553529,
+          -0.0003712061516634878,
+          -0.015563230051804378
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823534422630156,
+        "peakTilt": 0.014892819906041741,
+        "forceRatio": 0.27720823966022506,
+        "rootSpeed": 0.00020749323978920013,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.4587928356112915,
+          "y": 0.114238506871994,
+          "yaw": -0.001351312125714078,
+          "knee": 0.0002131340347168438
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0692024840636192,
+          0.14531300880534256,
+          -0.015495496676971698
+        ],
+        "ballDisplacement": [
+          1.579552171922626,
+          -0.05164840185731409,
+          0.00001847169894776679
+        ],
+        "ballPeakHeight": 0.1243205545513784,
+        "ballPeakSpeed": 0.9379979365737283,
+        "ballGroundTicks": 635,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 12,
+        "postTouchMaxBallDistance": 0.9726665973548886,
+        "episodes": [
+          {
+            "firstTick": 224,
+            "lastTick": 228,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4604180234123734,
+              0.11357906077524237,
+              0.11134684776941468
+            ],
+            "ballEnd": [
+              0.4744755658215092,
+              0.1109939051576569,
+              0.1188457338336478
+            ]
+          },
+          {
+            "firstTick": 292,
+            "lastTick": 298,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6384694622679593,
+              0.07807462950115308,
+              0.11041787943791069
+            ],
+            "ballEnd": [
+              0.6651313688712737,
+              0.07861617057569555,
+              0.11118626570609993
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7743365341339994,
+        "peakTilt": 0.05239092526686432,
+        "forceRatio": 0.6350870943738063,
+        "rootSpeed": 0.002786471943642897,
+        "ballFinalSpeed": 0.21344422627165588,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.4587928356112915,
+          "y": 0.114238506871994,
+          "yaw": -0.001351312125714078,
+          "knee": 0.0002131340347168438
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.291333314841792,
+          -0.22976829179081107,
+          -0.0158514235344408
+        ],
+        "ballDisplacement": [
+          1.518208854950375,
+          -0.5294664299632088,
+          0.000019436634787955986
+        ],
+        "ballPeakHeight": 0.11712039557275829,
+        "ballPeakSpeed": 0.658536762020421,
+        "ballGroundTicks": 904,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 14,
+        "postTouchMaxBallDistance": 0.7103072548583553,
+        "episodes": [
+          {
+            "firstTick": 227,
+            "lastTick": 230,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46008443570514573,
+              0.11364232001785567,
+              0.11106328660929973
+            ],
+            "ballEnd": [
+              0.4675005388609253,
+              0.11159293208052064,
+              0.11497763835740506
+            ]
+          },
+          {
+            "firstTick": 465,
+            "lastTick": 466,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7503167143690865,
+              0.02800800059285014,
+              0.11053931149491422
+            ],
+            "ballEnd": [
+              0.7525275302372277,
+              0.027104156833419546,
+              0.1112315338246288
+            ]
+          },
+          {
+            "firstTick": 934,
+            "lastTick": 940,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              1.2838610302923457,
+              -0.16470715763842192,
+              0.11007136763541135
+            ],
+            "ballEnd": [
+              1.297877602654827,
+              -0.16911772714053305,
+              0.11149535937097049
+            ]
+          },
+          {
+            "firstTick": 1016,
+            "lastTick": 1016,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.4400644500044786,
+              -0.22875511824224115,
+              0.1100653937240906
+            ],
+            "ballEnd": [
+              1.4400644500044786,
+              -0.22875511824224115,
+              0.1100653937240906
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7757398979193241,
+        "peakTilt": 0.04748703628281534,
+        "forceRatio": 0.5899353374525508,
+        "rootSpeed": 0.011676582890648353,
+        "ballFinalSpeed": 0.21094674129091273,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 3,
+      "neutral": {
+        "case": {
+          "x": 0.4654218641740227,
+          "y": 0.1012612982110986,
+          "yaw": 0.001316335908731614,
+          "knee": 0.00008694209765025019
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.01160433510474272,
+          -0.0004034046056282951,
+          -0.015563351901733524
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823536070195087,
+        "peakTilt": 0.014882787568242939,
+        "forceRatio": 0.27708607147807596,
+        "rootSpeed": 0.00020741692604429459,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.4654218641740227,
+          "y": 0.1012612982110986,
+          "yaw": 0.001316335908731614,
+          "knee": 0.00008694209765025019
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0640525631309952,
+          0.14063884648515984,
+          -0.015521276101222337
+        ],
+        "ballDisplacement": [
+          1.8619203722173605,
+          -0.15544030830287509,
+          -0.0001753730117029645
+        ],
+        "ballPeakHeight": 0.12493600735412068,
+        "ballPeakSpeed": 1.258184624569777,
+        "ballGroundTicks": 634,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 11,
+        "postTouchMaxBallDistance": 1.2782232965360822,
+        "episodes": [
+          {
+            "firstTick": 226,
+            "lastTick": 232,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46722006492722945,
+              0.10091618413119008,
+              0.11056394637685178
+            ],
+            "ballEnd": [
+              0.4863613588020584,
+              0.09777652436979346,
+              0.1142978002071392
+            ]
+          },
+          {
+            "firstTick": 285,
+            "lastTick": 288,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.5842485735299618,
+              0.06647484653192069,
+              0.11169530739431009
+            ],
+            "ballEnd": [
+              0.6003051829630589,
+              0.06654420097767137,
+              0.11781204251133842
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7741240566582447,
+        "peakTilt": 0.05317669047186353,
+        "forceRatio": 0.6341787155691601,
+        "rootSpeed": 0.00259928346635305,
+        "ballFinalSpeed": 0.27493192994555116,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.4654218641740227,
+          "y": 0.1012612982110986,
+          "yaw": 0.001316335908731614,
+          "knee": 0.00008694209765025019
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.3108864887281069,
+          -0.2388318449374054,
+          -0.015856973747344294
+        ],
+        "ballDisplacement": [
+          1.2625845039822445,
+          -0.33166775143673755,
+          -0.00018050451470931483
+        ],
+        "ballPeakHeight": 0.11681336659970533,
+        "ballPeakSpeed": 0.6223590018073456,
+        "ballGroundTicks": 906,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 11,
+        "postTouchMaxBallDistance": 0.4172049628655677,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 232,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4667220191946206,
+              0.10075134393108426,
+              0.11127309207988616
+            ],
+            "ballEnd": [
+              0.4758215604164256,
+              0.09790383227667479,
+              0.11569558352973991
+            ]
+          },
+          {
+            "firstTick": 351,
+            "lastTick": 352,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.6171845894832455,
+              0.05157615233549539,
+              0.11002692022707763
+            ],
+            "ballEnd": [
+              0.6188968872011631,
+              0.0509361006728344,
+              0.10995156365041439
+            ]
+          },
+          {
+            "firstTick": 581,
+            "lastTick": 582,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.8555580038064554,
+              -0.04534661975254236,
+              0.11053094508531115
+            ],
+            "ballEnd": [
+              0.857642083112131,
+              -0.04636286267629307,
+              0.11122495698950434
+            ]
+          },
+          {
+            "firstTick": 771,
+            "lastTick": 772,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.1110317269273495,
+              -0.16541275699977287,
+              0.11021155079792702
+            ],
+            "ballEnd": [
+              1.113447037985677,
+              -0.1653521081656974,
+              0.11047775992213885
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7759300138053477,
+        "peakTilt": 0.046754932272362465,
+        "forceRatio": 0.5992085993543772,
+        "rootSpeed": 0.011402740775888518,
+        "ballFinalSpeed": 0.10438536097876785,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": true
+      }
+    },
+    {
+      "case": 4,
+      "neutral": {
+        "case": {
+          "x": 0.46031301134348523,
+          "y": 0.11770960549733486,
+          "yaw": 0.0008084964854885084,
+          "knee": 0.0003444264338153135
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.01163979395229259,
+          -0.0003950074824858294,
+          -0.01556310459504373
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823532721454617,
+        "peakTilt": 0.01490351922917636,
+        "forceRatio": 0.27733488043315513,
+        "rootSpeed": 0.00020752094533372085,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.46031301134348523,
+          "y": 0.11770960549733486,
+          "yaw": 0.0008084964854885084,
+          "knee": 0.0003444264338153135
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0597704251603675,
+          0.14472609558493327,
+          -0.015493331978818414
+        ],
+        "ballDisplacement": [
+          1.9739058151109445,
+          -0.06482299340327997,
+          -0.00002762854236597334
+        ],
+        "ballPeakHeight": 0.12387989558511714,
+        "ballPeakSpeed": 1.1435139689519893,
+        "ballGroundTicks": 591,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 14,
+        "postTouchMaxBallDistance": 1.3775133024939088,
+        "episodes": [
+          {
+            "firstTick": 224,
+            "lastTick": 228,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4619360116212195,
+              0.1171321295349767,
+              0.11133283038841944
+            ],
+            "ballEnd": [
+              0.47617518909566314,
+              0.11501200186520111,
+              0.11867618190690479
+            ]
+          },
+          {
+            "firstTick": 296,
+            "lastTick": 298,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6514178041911739,
+              0.08607668128559964,
+              0.11576273182401209
+            ],
+            "ballEnd": [
+              0.6577864191482575,
+              0.08608397875932075,
+              0.11493385309826987
+            ]
+          },
+          {
+            "firstTick": 410,
+            "lastTick": 415,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.9149745415109259,
+              0.07117962831953095,
+              0.11154727354228706
+            ],
+            "ballEnd": [
+              0.9407458238244558,
+              0.07146689121408087,
+              0.11845978012399208
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7735034416961963,
+        "peakTilt": 0.05262578404948491,
+        "forceRatio": 0.6394117851572658,
+        "rootSpeed": 0.0028028285351233357,
+        "ballFinalSpeed": 0.32665599639748927,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.46031301134348523,
+          "y": 0.11770960549733486,
+          "yaw": 0.0008084964854885084,
+          "knee": 0.0003444264338153135
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.334037873771771,
+          -0.227950694301506,
+          -0.015872504916180086
+        ],
+        "ballDisplacement": [
+          1.457989688695224,
+          -0.3372391449213802,
+          -0.000030124523724875396
+        ],
+        "ballPeakHeight": 0.11679387793459217,
+        "ballPeakSpeed": 0.659915025430772,
+        "ballGroundTicks": 905,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 13,
+        "postTouchMaxBallDistance": 0.5843255112197357,
+        "episodes": [
+          {
+            "firstTick": 227,
+            "lastTick": 230,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46156296155232157,
+              0.11712709554034322,
+              0.1110183030258277
+            ],
+            "ballEnd": [
+              0.4689112686131608,
+              0.11510609410880397,
+              0.11480591294148375
+            ]
+          },
+          {
+            "firstTick": 465,
+            "lastTick": 468,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7508407838061069,
+              0.03238150551326028,
+              0.11004820352932906
+            ],
+            "ballEnd": [
+              0.7584355096350182,
+              0.03012244782814151,
+              0.1101590940693019
+            ]
+          },
+          {
+            "firstTick": 888,
+            "lastTick": 889,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.2925037045229153,
+              -0.17471276386943213,
+              0.1107267494702072
+            ],
+            "ballEnd": [
+              1.2943266613634283,
+              -0.17462040632717402,
+              0.11144676746077926
+            ]
+          },
+          {
+            "firstTick": 948,
+            "lastTick": 950,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              1.3753426625697214,
+              -0.16892582217568283,
+              0.11005489249407678
+            ],
+            "ballEnd": [
+              1.3794120823747824,
+              -0.16954419914090452,
+              0.11043364131996489
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7757097528195624,
+        "peakTilt": 0.04797571656459806,
+        "forceRatio": 0.5969966755298413,
+        "rootSpeed": 0.012377336566847865,
+        "ballFinalSpeed": 0.15674762204842163,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": true
+      }
+    },
+    {
+      "case": 5,
+      "neutral": {
+        "case": {
+          "x": 0.4602064394080559,
+          "y": 0.11312550187693347,
+          "yaw": 0.002772612532779955,
+          "knee": 0.0004982970358186693
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011660015566022862,
+          -0.00041643940435700735,
+          -0.015562955938149714
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.782353074671858,
+        "peakTilt": 0.014915761232603863,
+        "forceRatio": 0.27748307526246885,
+        "rootSpeed": 0.0002077164146757736,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.4602064394080559,
+          "y": 0.11312550187693347,
+          "yaw": 0.002772612532779955,
+          "knee": 0.0004982970358186693
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0667476063243204,
+          0.14808330445482734,
+          -0.01549692830346927
+        ],
+        "ballDisplacement": [
+          1.7843293159031879,
+          0.027626421837698853,
+          -0.00017721538428112915
+        ],
+        "ballPeakHeight": 0.126233548420586,
+        "ballPeakSpeed": 1.0649056107010613,
+        "ballGroundTicks": 636,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 15,
+        "postTouchMaxBallDistance": 1.177810966597612,
+        "episodes": [
+          {
+            "firstTick": 225,
+            "lastTick": 230,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46199902798678594,
+              0.11250052560776719,
+              0.1117094069516476
+            ],
+            "ballEnd": [
+              0.4788940891272308,
+              0.10931756696149868,
+              0.12163326589961236
+            ]
+          },
+          {
+            "firstTick": 289,
+            "lastTick": 297,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6191652370989743,
+              0.07836786035628755,
+              0.11029257972382472
+            ],
+            "ballEnd": [
+              0.6598656580884948,
+              0.07943290265499849,
+              0.11271484819405157
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          4
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7742246321614255,
+        "peakTilt": 0.05280718162357774,
+        "forceRatio": 0.6355195833087103,
+        "rootSpeed": 0.002827174003781658,
+        "ballFinalSpeed": 0.25837506278892036,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.4602064394080559,
+          "y": 0.11312550187693347,
+          "yaw": 0.002772612532779955,
+          "knee": 0.0004982970358186693
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.2774599058787806,
+          -0.18873246521044018,
+          -0.01592658177310502
+        ],
+        "ballDisplacement": [
+          1.2418645680148535,
+          -0.22806780820170874,
+          -0.00003080530840930684
+        ],
+        "ballPeakHeight": 0.11727754420514609,
+        "ballPeakSpeed": 0.6236856897826908,
+        "ballGroundTicks": 913,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 11,
+        "postTouchMaxBallDistance": 0.43097514441425744,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 233,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46153681258222656,
+              0.1126319342343891,
+              0.11130873854244974
+            ],
+            "ballEnd": [
+              0.4733459877983036,
+              0.10920983927699478,
+              0.11664785163895654
+            ]
+          },
+          {
+            "firstTick": 352,
+            "lastTick": 352,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.615713752037332,
+              0.06447356205174469,
+              0.11037417669055935
+            ],
+            "ballEnd": [
+              0.615713752037332,
+              0.06447356205174469,
+              0.11037417669055935
+            ]
+          },
+          {
+            "firstTick": 467,
+            "lastTick": 468,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.739081435661574,
+              0.017849192423882214,
+              0.11050230632820641
+            ],
+            "ballEnd": [
+              0.7409113575049425,
+              0.01708214244593382,
+              0.11102362779471113
+            ]
+          },
+          {
+            "firstTick": 767,
+            "lastTick": 768,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.0843857633219873,
+              -0.14453355478052204,
+              0.11045181486344538
+            ],
+            "ballEnd": [
+              1.08675282708088,
+              -0.14452779120188552,
+              0.11106811650838835
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7757399081388484,
+        "peakTilt": 0.04750266809914099,
+        "forceRatio": 0.5923414315162491,
+        "rootSpeed": 0.012271827161741678,
+        "ballFinalSpeed": 0.09925851970534366,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": true
+      }
+    },
+    {
+      "case": 6,
+      "neutral": {
+        "case": {
+          "x": 0.46961230085959715,
+          "y": 0.10651903229482101,
+          "yaw": 0.0003698110595456858,
+          "knee": -0.0002649969628491102
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011556574618718075,
+          -0.00039588822322958505,
+          -0.01556368966453503
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.782354053214181,
+        "peakTilt": 0.014854152569837322,
+        "forceRatio": 0.27674458372303956,
+        "rootSpeed": 0.00020715013663847397,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.46961230085959715,
+          "y": 0.10651903229482101,
+          "yaw": 0.0003698110595456858,
+          "knee": -0.0002649969628491102
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0606541913940744,
+          0.14116109570763372,
+          -0.015520297447569331
+        ],
+        "ballDisplacement": [
+          1.7775546094008818,
+          -0.07233217309214737,
+          -0.000028807786165568894
+        ],
+        "ballPeakHeight": 0.12220747542463443,
+        "ballPeakSpeed": 1.1694584801612369,
+        "ballGroundTicks": 634,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 14,
+        "postTouchMaxBallDistance": 1.1913252785480408,
+        "episodes": [
+          {
+            "firstTick": 226,
+            "lastTick": 233,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.47147036270524106,
+              0.10626973998132763,
+              0.11054773596652132
+            ],
+            "ballEnd": [
+              0.4951816247936809,
+              0.10369390028062464,
+              0.11433075456245284
+            ]
+          },
+          {
+            "firstTick": 288,
+            "lastTick": 293,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6044600031943521,
+              0.07538389707741709,
+              0.11153894698884528
+            ],
+            "ballEnd": [
+              0.6300488690591967,
+              0.0768154578160707,
+              0.11952920094782836
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7745414285072446,
+        "peakTilt": 0.053367665948648155,
+        "forceRatio": 0.6283783320272522,
+        "rootSpeed": 0.00258829547565824,
+        "ballFinalSpeed": 0.25626415065833696,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.46961230085959715,
+          "y": 0.10651903229482101,
+          "yaw": 0.0003698110595456858,
+          "knee": -0.0002649969628491102
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.6010994909010297,
+          -0.2276175043735749,
+          -0.016324520042989676
+        ],
+        "ballDisplacement": [
+          1.867187548776254,
+          -0.6042075177778887,
+          -0.0001774363312058297
+        ],
+        "ballPeakHeight": 0.11696404639269913,
+        "ballPeakSpeed": 0.7339526050582871,
+        "ballGroundTicks": 899,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 21,
+        "postTouchMaxBallDistance": 0.7837048887687182,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 232,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4709348709755,
+              0.10600514939009245,
+              0.11129006428885425
+            ],
+            "ballEnd": [
+              0.4802261853109611,
+              0.10313785641955661,
+              0.11578455221176744
+            ]
+          },
+          {
+            "firstTick": 459,
+            "lastTick": 467,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7198222725589942,
+              0.026621047410530455,
+              0.11014765460351086
+            ],
+            "ballEnd": [
+              0.7443828242859521,
+              0.021600528796439627,
+              0.11084686952149676
+            ]
+          },
+          {
+            "firstTick": 893,
+            "lastTick": 899,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.524391023626192,
+              -0.26842194561805816,
+              0.11025925201920889
+            ],
+            "ballEnd": [
+              1.545120398719164,
+              -0.27311151427930036,
+              0.11042415710587784
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          10,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7758661354395708,
+        "peakTilt": 0.0477371426508049,
+        "forceRatio": 0.6072658191381514,
+        "rootSpeed": 0.049736049998791776,
+        "ballFinalSpeed": 0.21515548488668773,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 7,
+      "neutral": {
+        "case": {
+          "x": 0.46131221016168705,
+          "y": 0.10803413776555952,
+          "yaw": -0.002224106058087057,
+          "knee": 0.000004035712952036308
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011594354486455141,
+          -0.00036319918331273265,
+          -0.015563430407156686
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823537159527936,
+        "peakTilt": 0.014875957271139585,
+        "forceRatio": 0.27700572031765036,
+        "rootSpeed": 0.00020735696370217005,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.46131221016168705,
+          "y": 0.10803413776555952,
+          "yaw": -0.002224106058087057,
+          "knee": 0.000004035712952036308
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0664157148723563,
+          0.13864762870579958,
+          -0.015514204480417071
+        ],
+        "ballDisplacement": [
+          1.7275587752461172,
+          -0.06316959338718872,
+          -0.000029004237217952755
+        ],
+        "ballPeakHeight": 0.1254000923676938,
+        "ballPeakSpeed": 1.0943740625478695,
+        "ballGroundTicks": 617,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 10,
+        "postTouchMaxBallDistance": 1.1263663264048565,
+        "episodes": [
+          {
+            "firstTick": 225,
+            "lastTick": 229,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46305731872124806,
+              0.10736550005094189,
+              0.11166065766634939
+            ],
+            "ballEnd": [
+              0.4760742679509769,
+              0.10447854468634989,
+              0.11968351465761448
+            ]
+          },
+          {
+            "firstTick": 289,
+            "lastTick": 293,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6197705356562326,
+              0.06981323951067685,
+              0.11144829809330854
+            ],
+            "ballEnd": [
+              0.6389485512685928,
+              0.07100763207927324,
+              0.11795211930276109
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          4
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7742961731374522,
+        "peakTilt": 0.05300026231449943,
+        "forceRatio": 0.6310475096792265,
+        "rootSpeed": 0.0025910514291047617,
+        "ballFinalSpeed": 0.24332400566226176,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.46131221016168705,
+          "y": 0.10803413776555952,
+          "yaw": -0.002224106058087057,
+          "knee": 0.000004035712952036308
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.2850999772414702,
+          -0.24144287246393528,
+          -0.015956136623368256
+        ],
+        "ballDisplacement": [
+          1.474103351689844,
+          -0.35234371727237707,
+          0.000017922672405468187
+        ],
+        "ballPeakHeight": 0.11739609917497877,
+        "ballPeakSpeed": 0.6543918055575487,
+        "ballGroundTicks": 899,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 15,
+        "postTouchMaxBallDistance": 0.6503219030572437,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 233,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4626538134492166,
+              0.10754458276867748,
+              0.1113209597847928
+            ],
+            "ballEnd": [
+              0.4745757730570351,
+              0.104144227485921,
+              0.11673636372825821
+            ]
+          },
+          {
+            "firstTick": 352,
+            "lastTick": 352,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.6213911856403789,
+              0.05937897826613404,
+              0.11040209644802776
+            ],
+            "ballEnd": [
+              0.6213911856403789,
+              0.05937897826613404,
+              0.11040209644802776
+            ]
+          },
+          {
+            "firstTick": 467,
+            "lastTick": 469,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7466734528826316,
+              0.013084576433030402,
+              0.11009079322423707
+            ],
+            "ballEnd": [
+              0.7507797669288835,
+              0.011629964605890471,
+              0.1100175468055238
+            ]
+          },
+          {
+            "firstTick": 823,
+            "lastTick": 824,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              1.1369582220301853,
+              -0.15538712598184398,
+              0.11022742695173413
+            ],
+            "ballEnd": [
+              1.1385687990929036,
+              -0.15615935850706145,
+              0.1106556853465781
+            ]
+          },
+          {
+            "firstTick": 885,
+            "lastTick": 888,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.216115699642105,
+              -0.19903097817968876,
+              0.11030719897007443
+            ],
+            "ballEnd": [
+              1.22386664836877,
+              -0.19947782241384127,
+              0.1106785067064961
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7758031991695502,
+        "peakTilt": 0.04797988445669825,
+        "forceRatio": 0.5931687613193495,
+        "rootSpeed": 0.0300678339448173,
+        "ballFinalSpeed": 0.17088673450138742,
+        "passGroundLane": true,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 8,
+      "neutral": {
+        "case": {
+          "x": 0.4625486434587234,
+          "y": 0.11619959451973523,
+          "yaw": 0.001001288610668623,
+          "knee": 0.00040029995595639847
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011647342952059752,
+          -0.00039671867074026856,
+          -0.01556305049921658
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823532001360756,
+        "peakTilt": 0.01490795702126834,
+        "forceRatio": 0.27738877322584005,
+        "rootSpeed": 0.00020761783983045111,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.4625486434587234,
+          "y": 0.11619959451973523,
+          "yaw": 0.001001288610668623,
+          "knee": 0.00040029995595639847
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0658955718130525,
+          0.14726532792020952,
+          -0.015496498811928716
+        ],
+        "ballDisplacement": [
+          1.52510692556456,
+          -0.010551979163798186,
+          -0.0001790644503728983
+        ],
+        "ballPeakHeight": 0.12652177258201888,
+        "ballPeakSpeed": 0.9338595859842739,
+        "ballGroundTicks": 641,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 10,
+        "postTouchMaxBallDistance": 0.9226990443563314,
+        "episodes": [
+          {
+            "firstTick": 225,
+            "lastTick": 230,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46438625683366175,
+              0.11564228943717626,
+              0.11174880577843811
+            ],
+            "ballEnd": [
+              0.4817194061873525,
+              0.1130749277960589,
+              0.12178631813394811
+            ]
+          },
+          {
+            "firstTick": 291,
+            "lastTick": 294,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6275092441550618,
+              0.08680495905846877,
+              0.11139349775180267
+            ],
+            "ballEnd": [
+              0.6399998259025096,
+              0.08824655047471618,
+              0.11537924085689451
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          4
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7742829368696452,
+        "peakTilt": 0.05285486915988259,
+        "forceRatio": 0.6351481125740892,
+        "rootSpeed": 0.002826470915826544,
+        "ballFinalSpeed": 0.2077952743845761,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.4625486434587234,
+          "y": 0.11619959451973523,
+          "yaw": 0.001001288610668623,
+          "knee": 0.00040029995595639847
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.605639115783907,
+          -0.23173650908839716,
+          -0.017049275222180582
+        ],
+        "ballDisplacement": [
+          1.8922450202775571,
+          -0.6059957957986146,
+          -0.000029263179815636198
+        ],
+        "ballPeakHeight": 0.1177009222651384,
+        "ballPeakSpeed": 0.859881011793951,
+        "ballGroundTicks": 879,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 20,
+        "postTouchMaxBallDistance": 0.7923555650408292,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 233,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4639059863692903,
+              0.11571117559599545,
+              0.11133374710317348
+            ],
+            "ballEnd": [
+              0.47599783569989285,
+              0.11234283225968542,
+              0.1168612518107818
+            ]
+          },
+          {
+            "firstTick": 461,
+            "lastTick": 470,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7235047440380092,
+              0.03802123180072275,
+              0.11017253681998453
+            ],
+            "ballEnd": [
+              0.7509372138760516,
+              0.032027616218091096,
+              0.1103932428776979
+            ]
+          },
+          {
+            "firstTick": 891,
+            "lastTick": 894,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.4870784082753883,
+              -0.25972840882207016,
+              0.1114309833101448
+            ],
+            "ballEnd": [
+              1.497882702842307,
+              -0.26196824773828986,
+              0.11545782608743708
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          11,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.775763735671167,
+        "peakTilt": 0.048074161490306896,
+        "forceRatio": 0.756203194037906,
+        "rootSpeed": 0.07736368088040066,
+        "ballFinalSpeed": 0.2236833774616453,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 9,
+      "neutral": {
+        "case": {
+          "x": 0.4652806507841781,
+          "y": 0.12020359221030931,
+          "yaw": -0.0002501275194199553,
+          "knee": -0.00014323732938107114
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011573445918041969,
+          -0.0003875369688552776,
+          -0.01556357293277566
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823538909109414,
+        "peakTilt": 0.014863850607322903,
+        "forceRatio": 0.27686298109836466,
+        "rootSpeed": 0.0002072255980178029,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.4652806507841781,
+          "y": 0.12020359221030931,
+          "yaw": -0.0002501275194199553,
+          "knee": -0.00014323732938107114
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0645971149900488,
+          0.14307124819219683,
+          -0.015473000313565244
+        ],
+        "ballDisplacement": [
+          1.7245205059801854,
+          0.19659040329982874,
+          -0.00002849714533333103
+        ],
+        "ballPeakHeight": 0.12667109547143388,
+        "ballPeakSpeed": 0.9267341378988639,
+        "ballGroundTicks": 637,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 15,
+        "postTouchMaxBallDistance": 1.1385357827319027,
+        "episodes": [
+          {
+            "firstTick": 225,
+            "lastTick": 230,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46716408886556576,
+              0.11973496038376703,
+              0.11178812969872304
+            ],
+            "ballEnd": [
+              0.48493680244831383,
+              0.11794514490529392,
+              0.12188038195967489
+            ]
+          },
+          {
+            "firstTick": 294,
+            "lastTick": 298,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6390312980104446,
+              0.09766092678149559,
+              0.11024736109003484
+            ],
+            "ballEnd": [
+              0.6530741413988073,
+              0.09909789455246618,
+              0.11025565259572365
+            ]
+          },
+          {
+            "firstTick": 413,
+            "lastTick": 416,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.9233187405238249,
+              0.11168546664077919,
+              0.11089703328586649
+            ],
+            "ballEnd": [
+              0.9352190168413136,
+              0.11438859334026559,
+              0.11338282216644839
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          6,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7737005721153808,
+        "peakTilt": 0.05474727311947927,
+        "forceRatio": 0.6310979739336108,
+        "rootSpeed": 0.0030292796780492424,
+        "ballFinalSpeed": 0.2737006291258307,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.4652806507841781,
+          "y": 0.12020359221030931,
+          "yaw": -0.0002501275194199553,
+          "knee": -0.00014323732938107114
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.6313267009142227,
+          -0.22937181936969214,
+          -0.015643040275558406
+        ],
+        "ballDisplacement": [
+          2.004320157552398,
+          -0.5444915216841276,
+          0.000020546823007505655
+        ],
+        "ballPeakHeight": 0.11744894750536884,
+        "ballPeakSpeed": 0.7704469958367859,
+        "ballGroundTicks": 894,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 24,
+        "postTouchMaxBallDistance": 0.8606368392956852,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 233,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4666336533957672,
+              0.11972584702155148,
+              0.11132876840971268
+            ],
+            "ballEnd": [
+              0.47864705284554676,
+              0.11643794983994081,
+              0.1167764101237807
+            ]
+          },
+          {
+            "firstTick": 460,
+            "lastTick": 468,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7236415187833439,
+              0.045176345122994704,
+              0.11015838134151862
+            ],
+            "ballEnd": [
+              0.7485343973981163,
+              0.04033784937246677,
+              0.11086166871364421
+            ]
+          },
+          {
+            "firstTick": 892,
+            "lastTick": 900,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.51469164774826,
+              -0.23546116734228703,
+              0.11034605987908137
+            ],
+            "ballEnd": [
+              1.544175049881099,
+              -0.2408343238860508,
+              0.1103598690746315
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          10,
+          9
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7756952116183887,
+        "peakTilt": 0.04884773066630337,
+        "forceRatio": 0.613104132304702,
+        "rootSpeed": 0.01893884217341844,
+        "ballFinalSpeed": 0.2491435844593349,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 10,
+      "neutral": {
+        "case": {
+          "x": 0.45807558569572304,
+          "y": 0.11707774857150556,
+          "yaw": 0.0025142119326042344,
+          "knee": -0.000010527009035116054
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011590514381157106,
+          -0.0004182725056588972,
+          -0.015563445053301206
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823537350501996,
+        "peakTilt": 0.014874800752077024,
+        "forceRatio": 0.27699177310834383,
+        "rootSpeed": 0.00020731131990728323,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.45807558569572304,
+          "y": 0.11707774857150556,
+          "yaw": 0.0025142119326042344,
+          "knee": -0.000010527009035116054
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0685804007279072,
+          0.14981809703431484,
+          -0.015495524481012435
+        ],
+        "ballDisplacement": [
+          1.5189427972395046,
+          0.0013505645620933981,
+          0.000018317253573638115
+        ],
+        "ballPeakHeight": 0.12481996378139387,
+        "ballPeakSpeed": 0.9428421136857215,
+        "ballGroundTicks": 634,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 8,
+        "postTouchMaxBallDistance": 0.908980135124108,
+        "episodes": [
+          {
+            "firstTick": 224,
+            "lastTick": 228,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.45980842499853386,
+              0.11655056293338538,
+              0.11142543449387285
+            ],
+            "ballEnd": [
+              0.47417868194209345,
+              0.11453609245972932,
+              0.11910086303226616
+            ]
+          },
+          {
+            "firstTick": 292,
+            "lastTick": 294,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6380122715830686,
+              0.08828763353811553,
+              0.11096010961987522
+            ],
+            "ballEnd": [
+              0.645767160922243,
+              0.08939445528831982,
+              0.1129690857601879
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7743484053201997,
+        "peakTilt": 0.052380532877754474,
+        "forceRatio": 0.6351077652035307,
+        "rootSpeed": 0.0027837100112493222,
+        "ballFinalSpeed": 0.2015006754203062,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.45807558569572304,
+          "y": 0.11707774857150556,
+          "yaw": 0.0025142119326042344,
+          "knee": -0.000010527009035116054
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.2751978432460558,
+          -0.23028662073683798,
+          -0.015842104577266425
+        ],
+        "ballDisplacement": [
+          1.521631944546798,
+          -0.4210103223522563,
+          -0.00017838317059523656
+        ],
+        "ballPeakHeight": 0.11689863436061905,
+        "ballPeakSpeed": 0.6579232423380691,
+        "ballGroundTicks": 900,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 14,
+        "postTouchMaxBallDistance": 0.7083485197779437,
+        "episodes": [
+          {
+            "firstTick": 227,
+            "lastTick": 230,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.45933596341257166,
+              0.11648566847140136,
+              0.11103077060589543
+            ],
+            "ballEnd": [
+              0.4666785725504946,
+              0.11443340825776409,
+              0.11486003088379194
+            ]
+          },
+          {
+            "firstTick": 465,
+            "lastTick": 466,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7479163479092021,
+              0.030440461281969252,
+              0.11052829625269855
+            ],
+            "ballEnd": [
+              0.7500876794263969,
+              0.02952943238108933,
+              0.11120413646527087
+            ]
+          },
+          {
+            "firstTick": 933,
+            "lastTick": 941,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              1.2707414899937761,
+              -0.16448277501212605,
+              0.11057582413099114
+            ],
+            "ballEnd": [
+              1.2883715537438882,
+              -0.17109791834162555,
+              0.11057084290767702
+            ]
+          },
+          {
+            "firstTick": 1009,
+            "lastTick": 1010,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.397441056519128,
+              -0.21748335873056224,
+              0.11021045739577066
+            ],
+            "ballEnd": [
+              1.4000147261813254,
+              -0.21769257066501022,
+              0.11053962945838275
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7757212710463351,
+        "peakTilt": 0.04769696599980133,
+        "forceRatio": 0.5904776132352001,
+        "rootSpeed": 0.00980143458849528,
+        "ballFinalSpeed": 0.21549305957901893,
+        "passGroundLane": true,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 11,
+      "neutral": {
+        "case": {
+          "x": 0.45442575148993436,
+          "y": 0.1104233729043135,
+          "yaw": 0.002680057580948262,
+          "knee": -0.00022457196850453532
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.01156115350822426,
+          -0.00042220999485286393,
+          -0.015563650953584918
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823539990882543,
+        "peakTilt": 0.014857371744965608,
+        "forceRatio": 0.27678388324552433,
+        "rootSpeed": 0.00020720519419634842,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.45442575148993436,
+          "y": 0.1104233729043135,
+          "yaw": 0.002680057580948262,
+          "knee": -0.00022457196850453532
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0666305798311917,
+          0.14849805654090031,
+          -0.01549704308435551
+        ],
+        "ballDisplacement": [
+          1.7591236392029463,
+          -0.10212565414303301,
+          -0.000177696982598341
+        ],
+        "ballPeakHeight": 0.12463670577183003,
+        "ballPeakSpeed": 1.0864637275565978,
+        "ballGroundTicks": 613,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 11,
+        "postTouchMaxBallDistance": 1.1554561408473758,
+        "episodes": [
+          {
+            "firstTick": 224,
+            "lastTick": 228,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4561296890127497,
+              0.10979870803820123,
+              0.1113968937761834
+            ],
+            "ballEnd": [
+              0.4699650231283099,
+              0.10698427022634333,
+              0.11903599107817409
+            ]
+          },
+          {
+            "firstTick": 290,
+            "lastTick": 295,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6251613765290488,
+              0.07222401146470578,
+              0.11166389831093182
+            ],
+            "ballEnd": [
+              0.6491218235635148,
+              0.07314908030069936,
+              0.1190931971226471
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          4
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7742539329176225,
+        "peakTilt": 0.05280427532135838,
+        "forceRatio": 0.6354829946456492,
+        "rootSpeed": 0.002818129588020048,
+        "ballFinalSpeed": 0.24999184989037768,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.45442575148993436,
+          "y": 0.1104233729043135,
+          "yaw": 0.002680057580948262,
+          "knee": -0.00022457196850453532
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.307833226985415,
+          -0.2125149490021206,
+          -0.015857980928605908
+        ],
+        "ballDisplacement": [
+          1.5076395158840818,
+          -0.5414538496883221,
+          0.00001935838533617673
+        ],
+        "ballPeakHeight": 0.11732832005256144,
+        "ballPeakSpeed": 0.6822721907180643,
+        "ballGroundTicks": 902,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 15,
+        "postTouchMaxBallDistance": 0.6897598122193185,
+        "episodes": [
+          {
+            "firstTick": 227,
+            "lastTick": 231,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4557757873288483,
+              0.10990525189571182,
+              0.11110360886335693
+            ],
+            "ballEnd": [
+              0.4658962392052711,
+              0.1074058688308461,
+              0.11600219326558599
+            ]
+          },
+          {
+            "firstTick": 465,
+            "lastTick": 466,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7512208911520083,
+              0.031728086257308594,
+              0.11058804355774497
+            ],
+            "ballEnd": [
+              0.7535330230632657,
+              0.030859802898751523,
+              0.11134858055712979
+            ]
+          },
+          {
+            "firstTick": 937,
+            "lastTick": 943,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              1.3082610454073118,
+              -0.1500080734531875,
+              0.11009894791298956
+            ],
+            "ballEnd": [
+              1.3228504182159821,
+              -0.15400575951526949,
+              0.11055186434932998
+            ]
+          },
+          {
+            "firstTick": 1018,
+            "lastTick": 1018,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.4613544148504563,
+              -0.21354485399750794,
+              0.10997533456944228
+            ],
+            "ballEnd": [
+              1.4613544148504563,
+              -0.21354485399750794,
+              0.10997533456944228
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7757717390230424,
+        "peakTilt": 0.04658366006039567,
+        "forceRatio": 0.5744335244959796,
+        "rootSpeed": 0.01188716059913496,
+        "ballFinalSpeed": 0.20326109845748228,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 12,
+      "neutral": {
+        "case": {
+          "x": 0.47015994242169346,
+          "y": 0.11072593187046398,
+          "yaw": -0.0025199078948289298,
+          "knee": 0.0003888549414553466
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.0116471041945886,
+          -0.00035581890680854924,
+          -0.015563061655657462
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823532149479294,
+        "peakTilt": 0.014907046914033861,
+        "forceRatio": 0.27737773549812733,
+        "rootSpeed": 0.0002076075163653473,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.47015994242169346,
+          "y": 0.11072593187046398,
+          "yaw": -0.0025199078948289298,
+          "knee": 0.0003888549414553466
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0682855881680322,
+          0.14230373021827525,
+          -0.015496931822653659
+        ],
+        "ballDisplacement": [
+          1.72279271241481,
+          -0.003962865492658965,
+          0.000018998660459151884
+        ],
+        "ballPeakHeight": 0.11531543897657595,
+        "ballPeakSpeed": 1.0384561362837468,
+        "ballGroundTicks": 639,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 18,
+        "postTouchMaxBallDistance": 1.125228487745882,
+        "episodes": [
+          {
+            "firstTick": 226,
+            "lastTick": 234,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.47210729692920944,
+              0.11053762961745237,
+              0.11056948853873347
+            ],
+            "ballEnd": [
+              0.5007714491482349,
+              0.10811062951748496,
+              0.11527521814062022
+            ]
+          },
+          {
+            "firstTick": 290,
+            "lastTick": 298,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6193875850788443,
+              0.07960591858860239,
+              0.11044086201322241
+            ],
+            "ballEnd": [
+              0.6591393477203346,
+              0.08034763751141413,
+              0.11294617879066479
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          4
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7741766573416833,
+        "peakTilt": 0.0528018452868292,
+        "forceRatio": 0.6355291454464268,
+        "rootSpeed": 0.0028237831622859822,
+        "ballFinalSpeed": 0.24521028891321972,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.47015994242169346,
+          "y": 0.11072593187046398,
+          "yaw": -0.0025199078948289298,
+          "knee": 0.0003888549414553466
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.2585446390427177,
+          -0.24071183457357137,
+          -0.01585199743892396
+        ],
+        "ballDisplacement": [
+          1.1272651908922824,
+          -0.3762802116723516,
+          -0.00003081911991394126
+        ],
+        "ballPeakHeight": 0.11720843877286466,
+        "ballPeakSpeed": 0.6304429743627963,
+        "ballGroundTicks": 916,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 11,
+        "postTouchMaxBallDistance": 0.3397898416410564,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 233,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4715044844909757,
+              0.11022806747572485,
+              0.11131292745613816
+            ],
+            "ballEnd": [
+              0.4834676353302594,
+              0.10678278813589846,
+              0.11660216777480734
+            ]
+          },
+          {
+            "firstTick": 353,
+            "lastTick": 353,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.6289363136735425,
+              0.062136644876743544,
+              0.11013905200264848
+            ],
+            "ballEnd": [
+              0.6289363136735425,
+              0.062136644876743544,
+              0.11013905200264848
+            ]
+          },
+          {
+            "firstTick": 467,
+            "lastTick": 468,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7527164428984422,
+              0.01631837878280061,
+              0.11019825310408028
+            ],
+            "ballEnd": [
+              0.7547070010207226,
+              0.015621256762408895,
+              0.11037373046969799
+            ]
+          },
+          {
+            "firstTick": 769,
+            "lastTick": 769,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.103561336852073,
+              -0.14112321779403503,
+              0.11022145540747805
+            ],
+            "ballEnd": [
+              1.103561336852073,
+              -0.14112321779403503,
+              0.11022145540747805
+            ]
+          },
+          {
+            "firstTick": 827,
+            "lastTick": 827,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              1.1660506949382023,
+              -0.15132872491353902,
+              0.11037375172920862
+            ],
+            "ballEnd": [
+              1.1660506949382023,
+              -0.15132872491353902,
+              0.11037375172920862
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7758295414454398,
+        "peakTilt": 0.04823818491532438,
+        "forceRatio": 0.6054351067160662,
+        "rootSpeed": 0.010858607610903397,
+        "ballFinalSpeed": 0.08270229177362395,
+        "passGroundLane": true,
+        "passReceivingLane": false,
+        "passCloseDribble": true
+      }
+    },
+    {
+      "case": 13,
+      "neutral": {
+        "case": {
+          "x": 0.46099872147294235,
+          "y": 0.11867997101274437,
+          "yaw": 0.00025634519341592,
+          "knee": 0.0002821892253297539
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011631503412554178,
+          -0.00038917936593319674,
+          -0.015563163961763715
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823533524540116,
+        "peakTilt": 0.01489856346962814,
+        "forceRatio": 0.27727490560209933,
+        "rootSpeed": 0.00020755627353770024,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.46099872147294235,
+          "y": 0.11867997101274437,
+          "yaw": 0.00025634519341592,
+          "knee": 0.0002821892253297539
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.068089323479832,
+          0.14808356189229213,
+          -0.015494529666965184
+        ],
+        "ballDisplacement": [
+          1.6422276118319798,
+          0.029936401956277905,
+          -0.00017803131191020116
+        ],
+        "ballPeakHeight": 0.12385712871928607,
+        "ballPeakSpeed": 0.9534742104361273,
+        "ballGroundTicks": 626,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 13,
+        "postTouchMaxBallDistance": 1.0351371469507178,
+        "episodes": [
+          {
+            "firstTick": 224,
+            "lastTick": 228,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4626285491658284,
+              0.11812639515223877,
+              0.11133788278806969
+            ],
+            "ballEnd": [
+              0.4769537011071096,
+              0.11617185729563409,
+              0.11867059152134972
+            ]
+          },
+          {
+            "firstTick": 294,
+            "lastTick": 298,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6490739927323942,
+              0.09024718173529563,
+              0.11023122396623855
+            ],
+            "ballEnd": [
+              0.6637207992651118,
+              0.09111224633254707,
+              0.11010590986868782
+            ]
+          },
+          {
+            "firstTick": 416,
+            "lastTick": 418,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.9565350188790538,
+              0.09067664668530287,
+              0.11081996485005484
+            ],
+            "ballEnd": [
+              0.9635311051051969,
+              0.0913674868426049,
+              0.1120557836957749
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7740986264446373,
+        "peakTilt": 0.05226312266213491,
+        "forceRatio": 0.6318269982309692,
+        "rootSpeed": 0.002796359655383274,
+        "ballFinalSpeed": 0.24444405781230974,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.46099872147294235,
+          "y": 0.11867997101274437,
+          "yaw": 0.00025634519341592,
+          "knee": 0.0002821892253297539
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.278045317016306,
+          -0.22623618532699868,
+          -0.015819323569114307
+        ],
+        "ballDisplacement": [
+          1.5824865146045908,
+          -0.29085179069596256,
+          -0.000029073747055546884
+        ],
+        "ballPeakHeight": 0.1168845828445782,
+        "ballPeakSpeed": 0.7423895329172421,
+        "ballGroundTicks": 901,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 13,
+        "postTouchMaxBallDistance": 0.7673468741872363,
+        "episodes": [
+          {
+            "firstTick": 227,
+            "lastTick": 230,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4622599822854305,
+              0.11809639369024634,
+              0.11102983522329322
+            ],
+            "ballEnd": [
+              0.4696392963380062,
+              0.11608045591132982,
+              0.11485250949572738
+            ]
+          },
+          {
+            "firstTick": 465,
+            "lastTick": 467,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7522448468473012,
+              0.033650645061600495,
+              0.11072988061882852
+            ],
+            "ballEnd": [
+              0.7560129235026942,
+              0.03208132346308945,
+              0.1117093996333575
+            ]
+          },
+          {
+            "firstTick": 823,
+            "lastTick": 824,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              1.1656466397385814,
+              -0.11634224071116538,
+              0.11021699208721736
+            ],
+            "ballEnd": [
+              1.1675197073594852,
+              -0.11694124659601038,
+              0.11043290846549378
+            ]
+          },
+          {
+            "firstTick": 1005,
+            "lastTick": 1009,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.3801007885768233,
+              -0.2133236995451637,
+              0.11014543675239136
+            ],
+            "ballEnd": [
+              1.3938120390061752,
+              -0.21224105884705638,
+              0.11142696609260423
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7757039773043004,
+        "peakTilt": 0.04815113195250629,
+        "forceRatio": 0.5998764568908892,
+        "rootSpeed": 0.010862424540882158,
+        "ballFinalSpeed": 0.23751364035100667,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 14,
+      "neutral": {
+        "case": {
+          "x": 0.46735160192006237,
+          "y": 0.1110694724966756,
+          "yaw": 0.0017228220728551019,
+          "knee": 0.00031209929814423086
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011635003683748884,
+          -0.00040594829900555236,
+          -0.015563135542767559
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823533137767755,
+        "peakTilt": 0.014900951601844742,
+        "forceRatio": 0.2773035882367173,
+        "rootSpeed": 0.00020758809516529706,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.46735160192006237,
+          "y": 0.1110694724966756,
+          "yaw": 0.0017228220728551019,
+          "knee": 0.00031209929814423086
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0594271543178146,
+          0.1441449178591313,
+          -0.015520891508031265
+        ],
+        "ballDisplacement": [
+          1.715058426115016,
+          -0.09079321450696973,
+          -0.00017806018638127918
+        ],
+        "ballPeakHeight": 0.12147221263189811,
+        "ballPeakSpeed": 1.1015801263458438,
+        "ballGroundTicks": 638,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 14,
+        "postTouchMaxBallDistance": 1.12979377744796,
+        "episodes": [
+          {
+            "firstTick": 226,
+            "lastTick": 234,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46929557636367114,
+              0.11085071790977835,
+              0.11059561436587713
+            ],
+            "ballEnd": [
+              0.4977468503358005,
+              0.10813207715089973,
+              0.11542408031586257
+            ]
+          },
+          {
+            "firstTick": 289,
+            "lastTick": 293,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6125358932991732,
+              0.07908355868486472,
+              0.11165492657374208
+            ],
+            "ballEnd": [
+              0.6319596179626605,
+              0.0800525282794866,
+              0.11824046116555684
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7746282470658099,
+        "peakTilt": 0.05346729561442925,
+        "forceRatio": 0.6295087611785223,
+        "rootSpeed": 0.002557062624089101,
+        "ballFinalSpeed": 0.24544082750314974,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.46735160192006237,
+          "y": 0.1110694724966756,
+          "yaw": 0.0017228220728551019,
+          "knee": 0.00031209929814423086
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.3696236400494886,
+          -0.226819374262586,
+          -0.015845657471301067
+        ],
+        "ballDisplacement": [
+          1.3071666212455015,
+          -0.29360426983700655,
+          -0.00018053825620442665
+        ],
+        "ballPeakHeight": 0.11702774210150425,
+        "ballPeakSpeed": 0.646503331240847,
+        "ballGroundTicks": 913,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 10,
+        "postTouchMaxBallDistance": 0.4073091543163786,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 232,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46867496538874465,
+              0.11056133128740837,
+              0.111293088806922
+            ],
+            "ballEnd": [
+              0.4779666349387365,
+              0.10773112902981484,
+              0.11582001272080715
+            ]
+          },
+          {
+            "firstTick": 459,
+            "lastTick": 462,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7171534881100654,
+              0.031615334914613706,
+              0.11055647131149604
+            ],
+            "ballEnd": [
+              0.7249306241208517,
+              0.029115676538578456,
+              0.11259056887043341
+            ]
+          },
+          {
+            "firstTick": 890,
+            "lastTick": 890,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.3408074418075087,
+              -0.17476345163977108,
+              0.11066269500409734
+            ],
+            "ballEnd": [
+              1.3408074418075087,
+              -0.17476345163977108,
+              0.11066269500409734
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7758094515066086,
+        "peakTilt": 0.0481643554729346,
+        "forceRatio": 0.6045192350839261,
+        "rootSpeed": 0.010236656036468382,
+        "ballFinalSpeed": 0.10249174299856452,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": true
+      }
+    },
+    {
+      "case": 15,
+      "neutral": {
+        "case": {
+          "x": 0.4709308802515109,
+          "y": 0.11350375812419974,
+          "yaw": -0.000982516428234378,
+          "knee": 0.0003501747826890826
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011641263356296755,
+          -0.00037410269215602517,
+          -0.015563098316990653
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823532645792103,
+        "peakTilt": 0.014903994950102546,
+        "forceRatio": 0.2773404302600819,
+        "rootSpeed": 0.00020761757603816855,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.4709308802515109,
+          "y": 0.11350375812419974,
+          "yaw": -0.000982516428234378,
+          "knee": 0.0003501747826890826
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.0698981322355734,
+          0.14479548834613637,
+          -0.015499474817347147
+        ],
+        "ballDisplacement": [
+          1.5683838147722087,
+          -0.05792944302411166,
+          0.00001847689987263812
+        ],
+        "ballPeakHeight": 0.11762845649246863,
+        "ballPeakSpeed": 0.9680988608624309,
+        "ballGroundTicks": 628,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 13,
+        "postTouchMaxBallDistance": 0.973513682473639,
+        "episodes": [
+          {
+            "firstTick": 226,
+            "lastTick": 234,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.47289897129811076,
+              0.11335187227975473,
+              0.11056520901653268
+            ],
+            "ballEnd": [
+              0.5020018273254341,
+              0.11126795698269003,
+              0.1155654955094003
+            ]
+          },
+          {
+            "firstTick": 291,
+            "lastTick": 294,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6275867495504949,
+              0.08407892948122832,
+              0.11139900162461741
+            ],
+            "ballEnd": [
+              0.640361521924925,
+              0.08516229066025352,
+              0.11544963093327272
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          4
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.774224412139651,
+        "peakTilt": 0.05271134983284439,
+        "forceRatio": 0.6368598099656952,
+        "rootSpeed": 0.002744194881152324,
+        "ballFinalSpeed": 0.21327724920465616,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.4709308802515109,
+          "y": 0.11350375812419974,
+          "yaw": -0.000982516428234378,
+          "knee": 0.0003501747826890826
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.5953947292672799,
+          -0.22368115895207516,
+          -0.016391091426037785
+        ],
+        "ballDisplacement": [
+          1.8583880356402305,
+          -0.5696693148979095,
+          0.000018911987802405772
+        ],
+        "ballPeakHeight": 0.11715078257515288,
+        "ballPeakSpeed": 0.8082764042277,
+        "ballGroundTicks": 898,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 19,
+        "postTouchMaxBallDistance": 0.7698660318151889,
+        "episodes": [
+          {
+            "firstTick": 228,
+            "lastTick": 232,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.47227155711104774,
+              0.11300416174183527,
+              0.11130785213143196
+            ],
+            "ballEnd": [
+              0.4816927005996727,
+              0.11023349316705097,
+              0.11589726217645198
+            ]
+          },
+          {
+            "firstTick": 460,
+            "lastTick": 468,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.7252995407951078,
+              0.03591653516707947,
+              0.11016343183757807
+            ],
+            "ballEnd": [
+              0.7499494521257029,
+              0.030768132510763678,
+              0.1108326211604903
+            ]
+          },
+          {
+            "firstTick": 892,
+            "lastTick": 896,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              1.5046736527664304,
+              -0.25410282914130156,
+              0.111398322090735
+            ],
+            "ballEnd": [
+              1.5184383553401588,
+              -0.2566083586249158,
+              0.11603156219015213
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7757987360808482,
+        "peakTilt": 0.04857860918901629,
+        "forceRatio": 0.6400135543657904,
+        "rootSpeed": 0.05298389092786759,
+        "ballFinalSpeed": 0.20900550436168291,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    },
+    {
+      "case": 16,
+      "neutral": {
+        "case": {
+          "x": 0.45877776064733,
+          "y": 0.12108319417329037,
+          "yaw": 0.000016756571672449373,
+          "knee": -0.0004176335161695032
+        },
+        "mode": "neutral",
+        "time": 5,
+        "rootDisplacement": [
+          -0.011535832280166752,
+          -0.00039335155717695026,
+          -0.015563837842304307
+        ],
+        "ballDisplacement": [
+          0,
+          0,
+          -0.0001819105910983304
+        ],
+        "ballPeakHeight": 0.1100246410718609,
+        "ballPeakSpeed": 0.04905,
+        "ballGroundTicks": 667,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 0,
+        "postTouchMaxBallDistance": 0,
+        "episodes": [],
+        "otherContacts": [],
+        "swings": [
+          0,
+          0
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7823542594801062,
+        "peakTilt": 0.014841359008352236,
+        "forceRatio": 0.27659586968410627,
+        "rootSpeed": 0.00020708413408077782,
+        "ballFinalSpeed": 0.039630608808306655,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      },
+      "groundPass": {
+        "case": {
+          "x": 0.45877776064733,
+          "y": 0.12108319417329037,
+          "yaw": 0.000016756571672449373,
+          "knee": -0.0004176335161695032
+        },
+        "mode": "forward",
+        "time": 5,
+        "rootDisplacement": [
+          1.063249724833533,
+          0.14014207025280986,
+          -0.015491228853691696
+        ],
+        "ballDisplacement": [
+          2.1137270863625615,
+          -0.14810057739207172,
+          0.000026673162124943306
+        ],
+        "ballPeakHeight": 0.1270092339600042,
+        "ballPeakSpeed": 1.3925472054341557,
+        "ballGroundTicks": 627,
+        "ballNearGroundTicks": 1000,
+        "ballFootTicks": 17,
+        "postTouchMaxBallDistance": 1.5184838842412833,
+        "episodes": [
+          {
+            "firstTick": 224,
+            "lastTick": 229,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.4606109891140222,
+              0.1206680491805085,
+              0.11151914324416536
+            ],
+            "ballEnd": [
+              0.4795708922474392,
+              0.1191130107537917,
+              0.12114873110486318
+            ]
+          },
+          {
+            "firstTick": 298,
+            "lastTick": 298,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.6593320187987897,
+              0.09963535987819257,
+              0.10997748198461982
+            ],
+            "ballEnd": [
+              0.6593320187987897,
+              0.09963535987819257,
+              0.10997748198461982
+            ]
+          },
+          {
+            "firstTick": 404,
+            "lastTick": 413,
+            "feet": [
+              "right"
+            ],
+            "ballStart": [
+              0.855541199541174,
+              0.07134568733310226,
+              0.1118849800456931
+            ],
+            "ballEnd": [
+              0.9110225402816821,
+              0.06890409587160569,
+              0.12591454456862383
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          5,
+          5
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.7734064258250815,
+        "peakTilt": 0.052955865656887785,
+        "forceRatio": 0.6572574779859574,
+        "rootSpeed": 0.0026573326288853558,
+        "ballFinalSpeed": 0.365579592817764,
+        "passGroundLane": true,
+        "passReceivingLane": true,
+        "passCloseDribble": false
+      },
+      "closeDribble": {
+        "case": {
+          "x": 0.45877776064733,
+          "y": 0.12108319417329037,
+          "yaw": 0.000016756571672449373,
+          "knee": -0.0004176335161695032
+        },
+        "mode": "dribble",
+        "time": 7,
+        "rootDisplacement": [
+          1.3301300380163004,
+          -0.1975818344375045,
+          -0.015838918541751568
+        ],
+        "ballDisplacement": [
+          1.3690314813809767,
+          -0.4520005450844518,
+          -0.00017924966442896262
+        ],
+        "ballPeakHeight": 0.11746025370626156,
+        "ballPeakSpeed": 0.685390027673069,
+        "ballGroundTicks": 891,
+        "ballNearGroundTicks": 1400,
+        "ballFootTicks": 12,
+        "postTouchMaxBallDistance": 0.5152309676827675,
+        "episodes": [
+          {
+            "firstTick": 227,
+            "lastTick": 230,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.46015403744911054,
+              0.12058182124408891,
+              0.11112892581480603
+            ],
+            "ballEnd": [
+              0.46772802153180476,
+              0.11883859580239915,
+              0.11517428591228172
+            ]
+          },
+          {
+            "firstTick": 466,
+            "lastTick": 470,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              0.761722667152428,
+              0.04695083589875641,
+              0.11017294131149578
+            ],
+            "ballEnd": [
+              0.7721934521440484,
+              0.04449594618637861,
+              0.11006679575847896
+            ]
+          },
+          {
+            "firstTick": 940,
+            "lastTick": 942,
+            "feet": [
+              "left"
+            ],
+            "ballStart": [
+              1.3440984012027415,
+              -0.13543214984142005,
+              0.11055513688408068
+            ],
+            "ballEnd": [
+              1.3481455617824707,
+              -0.13713583417985684,
+              0.11160135869355428
+            ]
+          }
+        ],
+        "otherContacts": [],
+        "swings": [
+          9,
+          8
+        ],
+        "finalFeet": [
+          true,
+          true
+        ],
+        "minHeight": 0.775661819001289,
+        "peakTilt": 0.04818230026177791,
+        "forceRatio": 0.5963957961482466,
+        "rootSpeed": 0.010553622907383048,
+        "ballFinalSpeed": 0.14533159138523433,
+        "passGroundLane": false,
+        "passReceivingLane": false,
+        "passCloseDribble": false
+      }
+    }
+  ],
+  "heldoutGroundPassCount": 16,
+  "heldoutDribbleCount": 6
+}

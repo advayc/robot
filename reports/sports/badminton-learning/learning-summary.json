@@ -381,6 +381,129 @@
       "path": "teacher-pilot-v1.json",
       "sha256": "60db21c311115604a069295f1cfd953e630ace2a021ee8f4e3bdb847cb175e55",
       "bytes": 330385
+    },
+    {
+      "path": "strike/legacy-net-mask-invalid-pilot.json.gz",
+      "sha256": "2ad7142d6abd89f8b016db8c016ae478d4fae5177ad73a9307950b1dc71782bd",
+      "bytes": 746828
+    },
+    {
+      "path": "strike/legacy-strike-pilot.json.gz",
+      "sha256": "fef698ee6184ff75e0d2f19773d5e3657bbe48f337896ace8bc34b50216e5ef7",
+      "bytes": 120443
+    },
+    {
+      "path": "strike/legacy-twist-pilot.json.gz",
+      "sha256": "bf86033fcf1590016f86d8ef098d9f25f60e12605fbd9a08ea45bbae9406667b",
+      "bytes": 375556
+    },
+    {
+      "path": "strike/qualified-material.json",
+      "sha256": "bd99c1478a656deda71805af96531e0b204f9850a00f6e1d3945e4a4d475e61c",
+      "bytes": 5998
+    },
+    {
+      "path": "strike/refined-2ms-grip-stability.json",
+      "sha256": "3812ad0ce91d91fd2453d0197a9053cd049c01fc6565d5accc6f44a81aa83b1f",
+      "bytes": 116938
+    },
+    {
+      "path": "strike/rejected-5ms-material.json",
+      "sha256": "4367a256ab89a94c8a674874c59ce77f17d328b6a3321122152e208dd42f199c",
+      "bytes": 5959
+    },
+    {
+      "path": "strike/rejected-counterbalance-proposal-search.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2
+    },
+    {
+      "path": "strike/rejected-first-2ms-material.json",
+      "sha256": "b90429280ab0a4ecab787ef64034ecf59dd3be3c7fe6573fb77562e47e831b43",
+      "bytes": 5982
+    },
+    {
+      "path": "strike/rejected-ik-normal.json.gz",
+      "sha256": "ea0e29386c699f3520fcb7752db93b8aad65bbb970427d2c5f7e729479cc1de1",
+      "bytes": 116610
+    },
+    {
+      "path": "strike/rejected-ik-pose.json.gz",
+      "sha256": "a17d9dff8efee147463c8e10b461d1983b81c2f715581ed9c680e7243eaac908",
+      "bytes": 50635
+    },
+    {
+      "path": "strike/rejected-orientation-feedback.json.gz",
+      "sha256": "d1ce5bf1195c1f3be33e3d88869c637b75fad480701b459465e226272554b6e6",
+      "bytes": 61919
+    },
+    {
+      "path": "strike/rejected-refined-target-search.json.gz",
+      "sha256": "a5013b3d2e7ee6b0449fa1d4acab34442c290074bf53f6a6b61885459a49557a",
+      "bytes": 233252
+    },
+    {
+      "path": "strike/strict-contact-native.json",
+      "sha256": "58e83e2e6317d666a99fb89de7eac13c9caf8278552a71a7021ffad17597f7b0",
+      "bytes": 3015979
+    },
+    {
+      "path": "strike/strict-net-motion.json.gz",
+      "sha256": "36ea2cb309e1a8c63c5e307d029cbd3d5e7ba5f9187ff1f731c0421bca87ccbf",
+      "bytes": 119738
+    },
+    {
+      "path": "strike/twist-grip-calibration.json",
+      "sha256": "5665bcc442e544dfab7eb2a985a6c138a84af2f5127e2bd1fa414144d0b0b588",
+      "bytes": 18333
+    },
+    {
+      "path": "strike/rejected-slow-high-reach.json.gz",
+      "sha256": "ea63c9c7f1282a6e0745506c63ba839cd611944ba5938e9c1b976dd1a4c7ddf9",
+      "bytes": 194959
     }
-  ]
+  ],
+  "freeRacketStrike": {
+    "scope": "Native-only staged cold skill after actual physical moving grip; scripted active contact, not a learned legal return or full game. Earlier legacy net-mask pilots are invalid for legal evaluation.",
+    "modelSha256": "ca5efbafe1b9b4781133ba4727ee1d7ffbbd4ee10b1202b717fac2b57e39a876",
+    "materialReportSha256": "bd99c1478a656deda71805af96531e0b204f9850a00f6e1d3945e4a4d475e61c",
+    "physicalDt": 0.002,
+    "materialIndependentCOR": [
+      0.40927532687316837,
+      0.4815157350840481,
+      0.48904502546636325,
+      0.48934578590317546,
+      0.444561636266017,
+      0.5210833345569346
+    ],
+    "calibrationTrials": 24,
+    "independent": {
+      "trials": 12,
+      "physicalMoveGrip": 12,
+      "active": {
+        "qualifiedContact": 12,
+        "corkFaceContact": 12,
+        "legalReturn": 0,
+        "retainedGrip": 12,
+        "recovered": 12
+      },
+      "passive": {
+        "qualifiedContact": 0,
+        "corkFaceContact": 0,
+        "legalReturn": 0,
+        "retainedGrip": 12,
+        "recovered": 12
+      }
+    },
+    "sourceFiles": [
+      "training/humanoid_badminton/calibrate_stringbed.py",
+      "training/humanoid_badminton/free_racket_strike.py",
+      "training/humanoid_badminton/qualify_free_racket_contact.py"
+    ],
+    "slowHighReachResearch": {
+      "trials": 24,
+      "qualified": 0,
+      "scope": "Separate kinematic feasibility planning followed by actual slow physical reaching. Grip/recovery/net contacts rejected all."
+    }
+  }
 }

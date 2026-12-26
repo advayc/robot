@@ -626,6 +626,11 @@ export class HumanoidGym {
     }
     this.dirty = true
   }
+  setPerformanceView(enabled: boolean) {
+    // Visual quality only: model, solver, physical ticks and CAD bodies stay unchanged.
+    this.renderer.shadowMap.enabled = !enabled
+    this.dirty = true
+  }
   private resize() {
     const w = this.canvas.clientWidth,
       h = this.canvas.clientHeight

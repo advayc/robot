@@ -34,3 +34,39 @@ node training/humanoid_sports/g1_basketball_reciprocal_wasm.mjs \
 ```
 
 Both first and reverse source run in the same physical simulation data. Sampled trace states, when requested, are actual qpos/control at 500 Hz timestamps, not procedurally keyframed ball/robot motion. Native MuJoCo 4.2.0 and actual MuJoCo 4.2 WASM verified; no full CUDA learning result or real-world robot claim.
+
+### Optional three-transfer research and visual controls
+
+The two-transfer sequence remains default. Select **Three transfers · research**
+to use its separate verified reset bank, then Play three passes (A→B→A→B).
+No third release / Fixed third receiver are actual physical controls; a fixed
+receiver can still physically catch a ball in some cases. Independent native
+and WASM agree on all 49 classifications: 15/20 calibrated, 5/20 wider stress,
+0/4 no third release, 1/4 fixed receiver; actual nominal duration 16.0 s.
+This is close-range possession practice, not a full game or legal dribble.
+
+The optional **Performance view** disables dynamic visual shadows only.
+**Pause 3D rendering** holds the current image while actual 500 Hz physics
+and live metrics continue at the same wall-time target; it is not the
+separate physics Pause control. Resuming draws the current physical state.
+Both visual controls are off by default. The full 786,540-triangle CAD assets
+and all physical gates stay unchanged.
+
+Actual production Next build / TypeScript and headless WASM world regression
+passed. Chromium high-quality default two-transfer completed (10.4 s actual
+physics); the focused three-transfer acceptance used the user-selectable
+render pause because software GPU rasterization was slow. Actual nominal
+passed, then did not pass the no-third-release case (first two succeeded in
+both; 16.0 s physical for each). The live metrics progressed while rendering
+was paused, current physical pose was redrawn and rendered/solver time
+matched on resume; raw browser exports, no external requests/errors, two
+full CAD players, and mobile no-overflow verified. This is an actual browser
+physical acceptance with initial/final poses rendered, not a full visual
+playback recording. The stress failure / exact default repeat were separately
+verified by the actual headless MuJoCo WASM test.
+
+Run `npm run test:triple-world` for the actual solver world check, and
+`TRIPLE_FOCUS=1 npm run test:triple` for focused actual production browser
+nominal and negative (after build). Editable diagram:
+[Excalidraw](../public/media/diagrams/g1-basketball-triple.excalidraw).
+[Independent raw evidence](evidence/g1-triple/README.md).

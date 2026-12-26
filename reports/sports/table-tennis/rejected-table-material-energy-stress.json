@@ -1,0 +1,190 @@
+[
+  {
+    "settings": {
+      "physicsDt": 0.001,
+      "timeConstant": 0.005,
+      "damping": 0.12
+    },
+    "cases": [
+      {
+        "timeConstant": 0.005,
+        "damping": 0.12,
+        "dt": 0.001,
+        "dropHeight": 0.15,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.1869522458715839,
+        "COR": 1.138430592107569,
+        "maxPenetration": 0.0008781313309755012,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.12,
+        "dt": 0.001,
+        "dropHeight": 0.3,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.23452030700906715,
+        "COR": 0.9122030372673288,
+        "maxPenetration": 0.0012926318415264204,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.12,
+        "dt": 0.001,
+        "dropHeight": 0.6,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.5955825040851281,
+        "COR": 1.0768715928066368,
+        "maxPenetration": 0.0015525878432256779,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.12,
+        "dt": 0.001,
+        "dropHeight": 1.0,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 2.2018894870279673,
+        "COR": 1.844314618600303,
+        "maxPenetration": 0.00361816683118113,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.12,
+        "dt": 0.001,
+        "dropHeight": 1.6,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 2.6122995428513014,
+        "COR": 1.700989524049063,
+        "maxPenetration": 0.004146591083785484,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.12,
+        "dt": 0.001,
+        "dropHeight": 2.2,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 1.1574698678505995,
+        "COR": 0.9014642091540294,
+        "maxPenetration": 0.0030538249535217166,
+        "valid": true
+      }
+    ],
+    "qualifiedForSports": false
+  },
+  {
+    "settings": {
+      "physicsDt": 0.00025,
+      "timeConstant": 0.005,
+      "damping": 0.04
+    },
+    "cases": [
+      {
+        "timeConstant": 0.005,
+        "damping": 0.04,
+        "dt": 0.00025,
+        "dropHeight": 0.15,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.12824175381032302,
+        "COR": 0.9404313587513486,
+        "maxPenetration": 0.0002819404130071368,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.04,
+        "dt": 0.00025,
+        "dropHeight": 0.3,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.23904213801995836,
+        "COR": 0.924317263915767,
+        "maxPenetration": 0.0003771368964518296,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.04,
+        "dt": 0.00025,
+        "dropHeight": 0.6,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.4869971312530166,
+        "COR": 0.9678489091899053,
+        "maxPenetration": 0.0005885130226355451,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.04,
+        "dt": 0.00025,
+        "dropHeight": 1.0,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.8518238242912455,
+        "COR": 1.0434490518432462,
+        "maxPenetration": 0.0008916118395066175,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.04,
+        "dt": 0.00025,
+        "dropHeight": 1.6,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.9284355704501377,
+        "COR": 0.8995246118168406,
+        "maxPenetration": 0.0007389434101285064,
+        "valid": true
+      },
+      {
+        "timeConstant": 0.005,
+        "damping": 0.04,
+        "dt": 0.00025,
+        "dropHeight": 2.2,
+        "xy": [
+          0,
+          1.6
+        ],
+        "bounceHeight": 0.9258471511639397,
+        "COR": 0.7947869593571694,
+        "maxPenetration": 0.0009942479375516788,
+        "valid": true
+      }
+    ],
+    "qualifiedForSports": false
+  }
+]

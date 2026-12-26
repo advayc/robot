@@ -28,6 +28,7 @@ const options = {
     'humanoid-badminton': 'src/arena/humanoid-badminton/main.ts',
     'g1-locomotion': 'src/embodiments/learned-g1/main.ts',
     dodgeball: 'src/embodiments/learned-dodgeball/main.ts',
+    soccer: 'src/embodiments/learned-soccer/main.ts',
     'policy-worker': 'src/model/worker.ts',
     'locomotion-worker': 'src/model/locomotion-worker.ts',
   },

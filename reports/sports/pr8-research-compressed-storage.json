@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "0b83c613b52aeac9c6f5bc6e8ae8342bdbe8acdc",
+  "priorExactResearchCommit": "ac39391",
+  "storage": [
+    {
+      "originalPath": "reports/sports/badminton-learning/strike/strict-contact-native.json",
+      "originalSha256": "58e83e2e6317d666a99fb89de7eac13c9caf8278552a71a7021ffad17597f7b0",
+      "originalBytes": 3015979,
+      "storedPath": "reports/sports/badminton-learning/strike/strict-contact-native.json.gz",
+      "storedSha256": "c4f378b5fb6b00df5c591d112fd2a96a13bc8277c6b95c2a6005b31e42f8b895",
+      "storedBytes": 575481
+    },
+    {
+      "originalPath": "reports/sports/table-tennis/contact-independent.json",
+      "originalSha256": "ed5cea7b18c0e4aca1cab0be4d25f9c3facdd88f3b888a67d0873a407919059e",
+      "originalBytes": 2489824,
+      "storedPath": "reports/sports/table-tennis/contact-independent.json.gz",
+      "storedSha256": "c82398ae8f9509cd9764d96d22f645cc8d5d6efd7d42551a7abc89a1150f53ad",
+      "storedBytes": 479625
+    },
+    {
+      "originalPath": "reports/sports/table-tennis/contact-pilot.json",
+      "originalSha256": "ae02a127041ea3e177dee2e6498016ad117a525487e175ce066c96e4505154d5",
+      "originalBytes": 2284074,
+      "storedPath": "reports/sports/table-tennis/contact-pilot.json.gz",
+      "storedSha256": "f2c39f0f7de3f63596544c22938b63345441650e97597d64a2c03baf95587562",
+      "storedBytes": 505243
+    },
+    {
+      "originalPath": "reports/sports/table-tennis/direct-independent-manual-native.json",
+      "originalSha256": "2fc3a188889a618077b6e57ffda6f0b34b8cce4b86247e566e2d8696dec0632f",
+      "originalBytes": 2762951,
+      "storedPath": "reports/sports/table-tennis/direct-independent-manual-native.json.gz",
+      "storedSha256": "b858ba291cf11fee21310c22307a0849c6fdce7e127a7d9b6d741ee82f22b252",
+      "storedBytes": 531866
+    }
+  ]
+}
