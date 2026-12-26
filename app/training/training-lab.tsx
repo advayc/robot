@@ -222,8 +222,11 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
           <a href="/learn" className="hide-small">
             Learn
           </a>
+          <a href="/flex" className="hide-small">
+            Deformables
+          </a>
           <a href="/arena" className="hide-small">
-            Arena
+            Practice
           </a>
           <a href="/embodiments" className="hide-small">
             Embodiments
@@ -778,6 +781,7 @@ export default function TrainingLab({ runs, notebook }: { runs: Run[]; notebook:
       <footer className="wrap lab-footer">
         <a href="/">Simulator</a>
         <a href="/learn">How it works</a>
+        <a href="/flex">Deformables</a>
         <a href="https://github.com/advayc/vla-sim">Source code</a>
         <span>Built by Advay Chandorkar.</span>
       </footer>

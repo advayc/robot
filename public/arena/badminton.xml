@@ -1,0 +1,39 @@
+<mujoco model="Badminton return trainer">
+  <compiler angle="degree"/>
+  <option timestep=".002" gravity="0 0 -9.81" integrator="Euler"/>
+  <default>
+    <joint damping=".1" armature=".01"/>
+    <geom friction=".45 .01 .001" solref=".006 .65" solimp=".95 .99 .002"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 5"/>
+    <geom name="court" type="plane" size="5 2.5 .1" rgba=".18 .5 .4 1"/>
+    <geom name="net" type="box" pos="0 0 1.17" size=".012 1.5 .38" rgba=".8 .87 .88 .55"/>
+    <geom name="post_left" type="capsule" fromto="0 -1.5 0 0 -1.5 1.55" size=".018" rgba=".2 .25 .28 1"/>
+    <geom name="post_right" type="capsule" fromto="0 1.5 0 0 1.5 1.55" size=".018" rgba=".2 .25 .28 1"/>
+    <body name="robot" pos="-1.65 0 0">
+      <geom name="base" type="box" pos="0 0 .2" size=".24 .25 .2" rgba=".3 .33 .4 1" contype="0" conaffinity="0"/>
+      <geom name="rail" type="capsule" fromto="0 0 .3 0 0 2.4" size=".05" rgba=".34 .37 .44 1" contype="0" conaffinity="0"/>
+      <body name="slide_height" pos="0 0 1.7">
+        <joint name="height" type="slide" axis="0 0 1" range="-.7 .8" limited="true" damping="12"/>
+        <geom name="height_carriage" type="box" size=".09 .1 .1" mass=".2" rgba=".75 .78 .83 1" contype="0" conaffinity="0"/>
+        <body name="racket" pos=".05 0 0">
+          <joint name="stroke" type="slide" axis="1 0 0" range="0 .42" limited="true"/>
+          <geom name="racket_shaft" type="capsule" fromto="-.06 0 -.19 0 0 0" size=".025" mass=".08" rgba=".2 .23 .27 1" contype="0" conaffinity="0"/>
+          <!-- Racket face normal is angled 20 degrees upward from +x. -->
+          <geom name="racket_face" type="cylinder" size=".19 .014" euler="0 70 0" mass=".08" rgba=".86 .89 .93 .9" solref=".003 .5"/>
+        </body>
+      </body>
+    </body>
+    <body name="shuttle" pos=".8 0 2.65">
+      <freejoint name="shuttle_free"/>
+      <!-- Isotropic spherical contact proxy intentionally simplifies feathers/rotation. -->
+      <geom name="shuttle_contact" type="sphere" size=".025" mass=".005" rgba="1 1 1 1" solref=".003 .5"/>
+      <geom name="shuttle_skirt" type="cylinder" pos="0 0 .033" size=".037 .026" rgba=".96 .97 .9 .85" mass="0" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="height_motor" joint="height" kp="350" kv="16" ctrllimited="true" ctrlrange="-.7 .8"/>
+    <motor name="stroke_motor" joint="stroke" ctrllimited="true" ctrlrange="0 1" gear="5"/>
+  </actuator>
+</mujoco>

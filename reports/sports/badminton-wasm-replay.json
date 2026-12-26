@@ -1,0 +1,24 @@
+{
+  "backend": "mujoco-wasm",
+  "modelSha256": "0ca448acff7d30a609ec7fe914cacfe064af75f4a77c2478cd8419d78536d870",
+  "suites": {
+    "learned": {
+      "scored": 51,
+      "trials": 60,
+      "scoreAgreement": 60,
+      "maxLandingErrorMeters": 4.117844953910321e-11
+    },
+    "constant": {
+      "scored": 40,
+      "trials": 60,
+      "scoreAgreement": 60,
+      "maxLandingErrorMeters": 3.175895657570038e-11
+    },
+    "uniform_random": {
+      "scored": 12,
+      "trials": 60,
+      "scoreAgreement": 60,
+      "maxLandingErrorMeters": 3.4957614580832796e-10
+    }
+  }
+}

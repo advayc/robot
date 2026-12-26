@@ -8,7 +8,7 @@ export type CameraMode = 'court' | 'side' | 'top'
 const zAxis = new T.Vector3(0, 0, 1)
 
 /** MuJoCo capsule/cylinder frames use Z along the long axis; Three uses Y. */
-function geometry(type: number, size: number[]) {
+export function geometry(type: number, size: number[]) {
   const [x, y, z] = size
   if (type === 0) return new T.PlaneGeometry(x * 2, y * 2)
   if (type === 2) return new T.SphereGeometry(x, 48, 32)
@@ -83,7 +83,7 @@ function woodTexture() {
   })
 }
 
-function flatLine(points: T.Vector3[], color: number, transparency = 1) {
+export function flatLine(points: T.Vector3[], color: number, transparency = 1) {
   return new T.Line(
     new T.BufferGeometry().setFromPoints(points),
     new T.LineBasicMaterial({ color, transparent: transparency < 1, opacity: transparency }),

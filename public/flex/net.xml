@@ -1,0 +1,25 @@
+<mujoco model="flex_net_baseline">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="discrete" solver="Newton" iterations="40"/>
+  <size memory="16M"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="2 2 .02" rgba=".83 .85 .86 1"/>
+    <geom name="frame_north" type="box" pos="0 .515 .72" size=".55 .02 .025" rgba=".18 .22 .25 1"/>
+    <geom name="frame_south" type="box" pos="0 -.515 .72" size=".55 .02 .025" rgba=".18 .22 .25 1"/>
+    <geom name="frame_east" type="box" pos=".515 0 .72" size=".02 .55 .025" rgba=".18 .22 .25 1"/>
+    <geom name="frame_west" type="box" pos="-.515 0 .72" size=".02 .55 .025" rgba=".18 .22 .25 1"/>
+    <geom name="leg_ne" type="box" pos=".515 .515 .35" size=".027 .027 .35" rgba=".18 .22 .25 1"/>
+    <geom name="leg_nw" type="box" pos="-.515 .515 .35" size=".027 .027 .35" rgba=".18 .22 .25 1"/>
+    <geom name="leg_se" type="box" pos=".515 -.515 .35" size=".027 .027 .35" rgba=".18 .22 .25 1"/>
+    <geom name="leg_sw" type="box" pos="-.515 -.515 .35" size=".027 .027 .35" rgba=".18 .22 .25 1"/>
+    <flexcomp name="net" type="grid" count="9 9 1" spacing=".125 .125 .125" dim="2" mass=".3" radius=".008" pos="0 0 .72" rgba=".12 .45 .52 1">
+      <elasticity young="40000" poisson=".25" damping=".01" thickness=".008" elastic2d="both"/>
+      <contact selfcollide="none" friction=".8 .01 .001" solref=".01 1"/>
+      <pin id="0 1 2 3 4 5 6 7 8 9 17 18 26 27 35 36 44 45 53 54 62 63 71 72 73 74 75 76 77 78 79 80"/>
+    </flexcomp>
+    <body name="ball" pos="0 0 1.19">
+      <freejoint name="ball_free"/>
+      <geom name="ball" type="sphere" size=".10" mass=".15" rgba=".90 .31 .13 1" friction=".8 .01 .001"/>
+    </body>
+  </worldbody>
+</mujoco>

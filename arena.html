@@ -17,20 +17,25 @@
       <nav aria-label="Pages">
         <a href="./">Simulator</a>
         <a href="./learn" class="hide-small">Learn</a>
-        <a aria-current="page" href="./arena">Arena</a>
+        <a aria-current="page" href="./arena">Practice</a>
         <a href="./training" class="hide-small">Training lab</a>
+        <a href="./flex" class="hide-small">Deformables</a>
       </nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
     <main id="main" class="wrap arena-main">
       <div class="arena-intro">
-        <p class="eyebrow">Robot Arena · 01 / Sports physics</p>
-        <h1>Take the shot.</h1>
+        <p class="eyebrow">Practice benchmarks · 01 / Contact and scoring</p>
+        <h1>Basketball shot benchmark.</h1>
         <p class="lead">
-          A shooting machine, a basketball and a physical hoop. Choose a shot, see the contact and trajectory,
-          and count real makes.
+          A stationary shooting machine, a basketball and a physical hoop. Measure contact, trajectory
+          and scoring as a training benchmark. This is not humanoid basketball or a team game.
         </p>
       </div>
+      <nav class="arena-sports" aria-label="Choose practice benchmark">
+        <a aria-current="page" href="/arena">Basketball</a>
+        <a href="/arena/badminton">Badminton</a>
+      </nav>
       <div class="arena-layout">
         <section class="arena-court" aria-label="Basketball practice court">
           <div class="court-header">
@@ -203,10 +208,10 @@
           </figure>
           <p>
             <strong>Measured training evidence:</strong> the bundled CPU-trained policy passed 60/60
-            held-out shots and a separate real Tesla T4 CUDA evaluation passed 12/12. A two-iteration
-            CUDA CEM pilot ran real GPU physics but scored 9/12 on its separate CUDA and CPU holdouts,
-            below the fixed-power baseline's 10/12. The stronger CPU-trained policy stays bundled;
-            this is GPU integration evidence, not a speed or improvement claim.
+            held-out shots and a separate real Tesla T4 CUDA evaluation passed 12/12. A two-iteration CUDA
+            CEM pilot ran real GPU physics but scored 9/12 on its separate CUDA and CPU holdouts, below
+            the fixed-power baseline's 10/12. The stronger CPU-trained policy stays bundled; this is GPU
+            integration evidence, not a speed or improvement claim.
           </p>
           <p>
             <strong>What's next:</strong> passing, catching, dribbling, additional sports, opposing robots

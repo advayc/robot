@@ -7,21 +7,36 @@ import load from '@mujoco/mujoco'
 import binary from '@mujoco/mujoco/mujoco.wasm?url'
 import { floor, contact } from '../scene/floor'
 import { Go2World, assetFingerprint, validateGo2Spec, type PoseTarget } from './go2'
+import { G1World, validateG1Spec } from './g1'
 
-const element = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
-const button = (id: string) => element<HTMLButtonElement>('go2-' + id)
-const root = import.meta.env.BASE_URL + 'embodiments/go2'
+export type PoseKind = 'go2' | 'g1'
+type PoseWorld = Go2World | G1World
 type State = 'loading' | 'ready' | 'running' | 'paused' | 'done' | 'error'
-const status = (tag: State, text: string) => {
-  const state = element('model-state')
-  state.dataset.state = tag
-  state.textContent = text
-  const idle = tag === 'ready' || tag === 'done'
-  button('stand').disabled = !idle
-  button('crouch').disabled = !idle
-  button('pause').disabled = tag !== 'running' && tag !== 'paused'
-  button('pause').textContent = tag === 'paused' ? 'Resume' : 'Pause'
-  button('reset').disabled = tag === 'loading'
+function poseUI(kind: PoseKind) {
+  const element = <T extends HTMLElement = HTMLElement>(id: string) =>
+    document.getElementById(kind + '-' + id) as T
+  const button = (id: string) => element<HTMLButtonElement>(id)
+  const status = (tag: State, text: string) => {
+    const state = document.getElementById(kind === 'go2' ? 'model-state' : 'g1-state')!
+    state.dataset.state = tag
+    state.textContent = text
+    const idle = tag === 'ready' || tag === 'done'
+    button('stand').disabled = !idle
+    button('crouch').disabled = !idle
+    button('pause').disabled = tag !== 'running' && tag !== 'paused'
+    button('pause').textContent = tag === 'paused' ? 'Resume' : 'Pause'
+    button('reset').disabled = tag === 'loading'
+  }
+  const showError = (e: unknown) => {
+    const notice = element('error')
+    notice.textContent = e instanceof Error ? e.message : String(e)
+    notice.hidden = false
+    status('error', 'Simulation stopped')
+  }
+  const clearError = () => {
+    element('error').hidden = true
+  }
+  return { element, button, status, showError, clearError }
 }
 async function bytes(path: string) {
   const reply = await fetch(path)
@@ -29,13 +44,7 @@ async function bytes(path: string) {
   return new Uint8Array(await reply.arrayBuffer())
 }
 export function showGo2Error(e: unknown) {
-  const notice = element('go2-error')
-  notice.textContent = e instanceof Error ? e.message : String(e)
-  notice.hidden = false
-  status('error', 'Simulation stopped')
-}
-function clearError() {
-  element('go2-error').hidden = true
+  poseUI('go2').showError(e)
 }
 
 class View {
@@ -45,18 +54,22 @@ class View {
   private orbit: OrbitControls
   private links = new Map<number, T.Group>()
   private dirty = true
-  private floor = floor(0.52, 0.1)
+  private floor: ReturnType<typeof floor>
   private footShadows: { id: number; mesh: ReturnType<typeof contact> }[] = []
-  private baseShadow = contact(0.87, 0.46, 0.23)
+  private baseShadow: ReturnType<typeof contact>
   private light = new T.DirectionalLight(0xfff7ec, 2.5)
-  private canvas = element<HTMLCanvasElement>('go2-canvas')
-  private defaultDistance = 1.28
+  private defaultDistance: number
+  private humanoid: boolean
   private framing = true
   constructor(
-    private w: Go2World,
+    private w: PoseWorld,
     model: T.Group,
+    private canvas: HTMLCanvasElement,
   ) {
-    const canvas = this.canvas
+    this.humanoid = w instanceof G1World
+    this.defaultDistance = this.humanoid ? 2.85 : 1.28
+    this.floor = this.humanoid ? floor(0.84, 0.1) : floor(0.52, 0.1)
+    this.baseShadow = this.humanoid ? contact(0.5, 0.4, 0.15) : contact(0.87, 0.46, 0.23)
     this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio))
     this.renderer.shadowMap.enabled = true
@@ -71,15 +84,18 @@ class View {
     environment.dispose()
     pmrem.dispose()
     this.scene.add(new T.HemisphereLight(0xf4f5f7, 0xb9c1cb, 0.58))
-    this.light.position.set(0.8, -1.6, 1.7)
+    if (this.humanoid) {
+      this.light.position.set(1.4, -2, 3.6)
+      this.light.target.position.z = 0.64
+    } else this.light.position.set(0.8, -1.6, 1.7)
     this.light.castShadow = true
     this.light.shadow.mapSize.set(1024, 1024)
-    this.light.shadow.camera.left = -0.72
-    this.light.shadow.camera.right = 0.72
-    this.light.shadow.camera.top = 0.72
-    this.light.shadow.camera.bottom = -0.72
+    this.light.shadow.camera.left = this.humanoid ? -1.28 : -0.72
+    this.light.shadow.camera.right = this.humanoid ? 1.28 : 0.72
+    this.light.shadow.camera.top = this.humanoid ? 1.28 : 0.72
+    this.light.shadow.camera.bottom = this.humanoid ? -1.28 : -0.72
     this.light.shadow.camera.near = 0.1
-    this.light.shadow.camera.far = 5
+    this.light.shadow.camera.far = this.humanoid ? 7 : 5
     this.light.shadow.normalBias = 0.0015
     this.light.shadow.bias = -0.00014
     this.light.shadow.intensity = 0.93
@@ -90,7 +106,7 @@ class View {
     this.scene.add(this.floor.group, this.baseShadow)
     this.baseShadow.position.z = 0.001
     for (const id of w.feet) {
-      const mesh = contact(0.125, 0.105, 0.52)
+      const mesh = this.humanoid ? contact(0.1, 0.075, 0.3) : contact(0.125, 0.105, 0.52)
       mesh.position.z = 0.002
       this.scene.add(mesh)
       this.footShadows.push({ id, mesh })
@@ -99,12 +115,18 @@ class View {
     // Preserve every triangle from the pinned official Menagerie visual model.
     // Its four CAD material classes are rendered with distinct physical surface
     // responses, rather than one uniform shiny, blue-tinted finish.
-    const materialSettings: Record<string, { color: number; metalness: number; roughness: number }> = {
-      gray: { color: 0x858b96, metalness: 0.1, roughness: 0.48 },
-      metal: { color: 0xbec4ca, metalness: 0.72, roughness: 0.36 },
-      black: { color: 0x1b1d20, metalness: 0.04, roughness: 0.63 },
-      white: { color: 0xf1f1f0, metalness: 0.02, roughness: 0.5 },
-    }
+    const materialSettings: Record<string, { color: number; metalness: number; roughness: number }> = this
+      .humanoid
+      ? {
+          metal: { color: 0xb6babf, metalness: 0.55, roughness: 0.39 },
+          black: { color: 0x26282a, metalness: 0.04, roughness: 0.6 },
+        }
+      : {
+          gray: { color: 0x858b96, metalness: 0.1, roughness: 0.48 },
+          metal: { color: 0xbec4ca, metalness: 0.72, roughness: 0.36 },
+          black: { color: 0x1b1d20, metalness: 0.04, roughness: 0.63 },
+          white: { color: 0xf1f1f0, metalness: 0.02, roughness: 0.5 },
+        }
     const adjusted = new Set<T.Material>()
     let triangleCount = 0
     const parts = new Map<string, T.Group>()
@@ -119,7 +141,7 @@ class View {
         if (adjusted.has(material)) continue
         const setting = materialSettings[material.name]
         if (!(material instanceof T.MeshStandardMaterial) || !setting)
-          throw new Error('Unexpected Go2 visual material ' + material.name)
+          throw new Error('Unexpected embodiment visual material ' + material.name)
         material.color.setHex(setting.color)
         material.metalness = setting.metalness
         material.roughness = setting.roughness
@@ -128,8 +150,8 @@ class View {
       mesh.castShadow = mesh.receiveShadow = true
       parts.get(name)!.add(mesh)
     })
-    if (triangleCount !== w.spec.visualTriangles || adjusted.size !== 4)
-      throw new Error('The visual model does not match the complete official Go2 mesh.')
+    if (triangleCount !== w.spec.visualTriangles || adjusted.size !== (this.humanoid ? 2 : 4))
+      throw new Error('The visual model does not match the complete official embodiment mesh.')
     canvas.dataset.visualTriangles = String(triangleCount)
     if (parts.size !== w.bodies.size)
       throw new Error('The visual asset is missing one or more physical links.')
@@ -139,13 +161,15 @@ class View {
     }
     canvas.dataset.mappedBodies = String(this.links.size)
     this.camera.up.set(0, 0, 1)
-    this.camera.position.set(0.78, -1.0, 0.51)
+    if (this.humanoid) this.camera.position.set(2.1, -1.65, 1.15)
+    else this.camera.position.set(0.78, -1.0, 0.51)
     this.orbit = new OrbitControls(this.camera, canvas)
-    this.orbit.target.set(0.018, 0, 0.145)
+    if (this.humanoid) this.orbit.target.set(0, 0, 0.66)
+    else this.orbit.target.set(0.018, 0, 0.145)
     this.orbit.enableDamping = true
     this.orbit.dampingFactor = 0.12
-    this.orbit.minDistance = 0.55
-    this.orbit.maxDistance = 3.4
+    this.orbit.minDistance = this.humanoid ? 1.15 : 0.55
+    this.orbit.maxDistance = this.humanoid ? 5.1 : 3.4
     this.orbit.maxPolarAngle = Math.PI / 2 - 0.04
     this.orbit.enablePan = true
     this.orbit.addEventListener('start', () => (this.framing = false))
@@ -154,7 +178,7 @@ class View {
     new ResizeObserver(() => this.resize()).observe(canvas)
     const matchTheme = () => {
       const dark = document.documentElement.dataset.theme === 'dark'
-      this.scene.background = new T.Color(dark ? 0x1c2530 : 0xe0e5ec)
+      this.scene.background = new T.Color(dark ? 0x1c2530 : this.humanoid ? 0xecf0f3 : 0xe0e5ec)
       this.floor.setDark(dark)
       this.baseShadow.material.uniforms.dark.value = +dark
       for (const foot of this.footShadows) foot.mesh.material.uniforms.dark.value = +dark
@@ -169,9 +193,17 @@ class View {
   }
   resetCamera() {
     this.framing = true
-    this.orbit.target.set(0.018, 0, 0.145)
-    const distance = this.defaultDistance * Math.max(1, 1.2 / this.camera.aspect)
-    this.camera.position.set(0.67, -1, 0.35).normalize().multiplyScalar(distance).add(this.orbit.target)
+    if (this.humanoid) this.orbit.target.set(0, 0, 0.66)
+    else this.orbit.target.set(0.018, 0, 0.145)
+    const distance =
+      this.defaultDistance *
+      Math.max(1, 1.2 / this.camera.aspect) *
+      (this.humanoid && this.canvas.clientWidth < 600 ? 1.12 : 1)
+    this.camera.position
+      .set(this.humanoid ? 0.86 : 0.67, this.humanoid ? -0.85 : -1, this.humanoid ? 0.15 : 0.35)
+      .normalize()
+      .multiplyScalar(distance)
+      .add(this.orbit.target)
     this.orbit.update()
     this.dirty = true
   }
@@ -204,25 +236,34 @@ class View {
     const [qw, qx, qy, qz] = (this.w.d.qpos as Float64Array).slice(3, 7)
     this.baseShadow.position.set(x, y, 0.001)
     this.baseShadow.rotation.z = Math.atan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz))
-    this.baseShadow.material.uniforms.opacity.value = 0.2 + 0.12 * Math.max(0, 1 - z / 0.28)
+    this.baseShadow.material.uniforms.opacity.value = this.humanoid
+      ? 0.14
+      : 0.2 + 0.12 * Math.max(0, 1 - z / 0.28)
     const centers = this.w.d.geom_xpos
     for (const { id, mesh } of this.footShadows) {
       mesh.position.set(centers[id * 3], centers[id * 3 + 1], 0.002)
       // Contact fades with the physical foot height, never a painted pose.
       mesh.material.uniforms.opacity.value =
-        0.6 * Math.exp(-Math.max(0, centers[id * 3 + 2] - 0.022) * 24)
+        (this.humanoid ? 0.35 : 0.6) *
+        Math.exp(-Math.max(0, centers[id * 3 + 2] - (this.humanoid ? 0.005 : 0.022)) * 24)
     }
     this.renderer.render(this.scene, this.camera)
   }
 }
 
-export interface Go2Session {
+export interface PoseSession {
   activate(): void
   suspend(): void
 }
 
-export async function mountGo2(): Promise<Go2Session> {
-  const canvas = element<HTMLCanvasElement>('go2-canvas')
+export type Go2Session = PoseSession
+export async function mountGo2(): Promise<PoseSession> {
+  return mountPoseLab('go2')
+}
+export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
+  const { element, button, status, showError, clearError } = poseUI(kind)
+  const root = import.meta.env.BASE_URL + 'embodiments/' + kind
+  const canvas = element<HTMLCanvasElement>('canvas')
   status('loading', 'Loading model…')
   clearError()
   const engine = load({ locateFile: () => binary })
@@ -232,56 +273,63 @@ export async function mountGo2(): Promise<Go2Session> {
     bytes(root + '.xml'),
     bytes(root + '.glb'),
   ])
-  const spec = validateGo2Spec(JSON.parse(new TextDecoder().decode(meta)))
+  const raw = JSON.parse(new TextDecoder().decode(meta))
+  const spec = kind === 'go2' ? validateGo2Spec(raw) : validateG1Spec(raw)
   if (
     (await assetFingerprint(xml)) !== spec.xmlSha256 ||
     (await assetFingerprint(glb)) !== spec.glbSha256
   )
-    throw new Error('Go2 asset checksum mismatch.')
+    throw new Error('Embodiment asset checksum mismatch.')
   const model = await new GLTFLoader()
     .setMeshoptDecoder(MeshoptDecoder)
     .parseAsync(new Uint8Array(glb).buffer, '')
-  const world = new Go2World(mj, new TextDecoder().decode(xml), spec)
+  const world =
+    spec.id === 'go2'
+      ? new Go2World(mj, new TextDecoder().decode(xml), spec)
+      : new G1World(mj, new TextDecoder().decode(xml), spec)
   let view: View
   try {
-    view = new View(world, model.scene)
+    view = new View(world, model.scene, canvas)
   } catch (e) {
     world.dispose()
     throw e
   }
-  const cameraButton = document.querySelector<HTMLButtonElement>('#go2-camera')
+  const cameraButton = document.querySelector<HTMLButtonElement>('#' + kind + '-camera')
   if (cameraButton) cameraButton.onclick = () => view.resetCamera()
-  const gridButton = document.querySelector<HTMLButtonElement>('#go2-grid')
+  const gridButton = document.querySelector<HTMLButtonElement>('#' + kind + '-grid')
   if (gridButton)
     gridButton.onclick = () => {
       const visible = gridButton.getAttribute('aria-pressed') !== 'true'
       gridButton.setAttribute('aria-pressed', String(visible))
       view.setGrid(visible)
     }
-  element('go2-joints').replaceChildren()
+  element('joints').replaceChildren()
   const rows = spec.actuatorNames.map((name) => {
     const row = document.createElement('tr')
     const label = document.createElement('th')
     label.scope = 'row'
-    label.textContent = name
+    label.textContent = world instanceof G1World ? name.replace(/_joint$/, '') : name
+    if (world instanceof G1World) label.title = name
     const cells = Array.from({ length: 3 }, () => document.createElement('td'))
     row.append(label, ...cells)
-    element('go2-joints').append(row)
+    element('joints').append(row)
     return cells
   })
   function measure() {
     const { z, tilt } = world.pose
-    element('go2-height').textContent = z.toFixed(3) + ' m'
-    element('go2-tilt').textContent = ((tilt * 180) / Math.PI).toFixed(1) + '°'
-    element('go2-feet').textContent = world.footContacts + ' / 4'
-    element('go2-time').textContent = world.time.toFixed(2) + ' s'
-    element('go2-torque').textContent =
-      Math.max(...Array.from(world.d.ctrl as Float64Array, Math.abs)).toFixed(2) + ' N·m'
+    element('height').textContent = z.toFixed(3) + ' m'
+    element('tilt').textContent = ((tilt * 180) / Math.PI).toFixed(1) + '°'
+    element('feet').textContent = world.footContacts + (kind === 'g1' ? ' / 2' : ' / 4')
+    if (world instanceof G1World) element('pads').textContent = world.padContacts + ' / 8'
+    element('time').textContent = world.time.toFixed(2) + ' s'
+    const forces = world instanceof G1World ? world.d.actuator_force : world.d.ctrl
+    element('torque').textContent =
+      Math.max(...Array.from(forces as Float64Array, Math.abs)).toFixed(2) + ' N·m'
     const joints = world.joints
     for (let i = 0; i < rows.length; i++) {
       rows[i][0].textContent = joints[i].toFixed(3)
       rows[i][1].textContent = world.targets[i].toFixed(3)
-      rows[i][2].textContent = world.d.ctrl[i].toFixed(2)
+      rows[i][2].textContent = forces[i].toFixed(2)
     }
   }
   let movement: Generator<void, void, unknown> | undefined
@@ -299,7 +347,7 @@ export async function mountGo2(): Promise<Go2Session> {
     paused = false
     remainder = 0
     last = performance.now()
-    status('running', target === 'stand' ? 'Standing…' : 'Crouching…')
+    status('running', target === 'stand' ? 'Standing…' : kind === 'g1' ? 'Squatting…' : 'Crouching…')
   }
   button('stand').onclick = () => start('stand')
   button('crouch').onclick = () => start('crouch')
@@ -309,7 +357,7 @@ export async function mountGo2(): Promise<Go2Session> {
     last = performance.now()
     status(
       paused ? 'paused' : 'running',
-      paused ? 'Paused' : action === 'stand' ? 'Standing…' : 'Crouching…',
+      paused ? 'Paused' : action === 'stand' ? 'Standing…' : kind === 'g1' ? 'Squatting…' : 'Crouching…',
     )
   }
   function reset() {
@@ -323,14 +371,14 @@ export async function mountGo2(): Promise<Go2Session> {
       clearError()
       status('ready', 'Ready · standing')
     } catch (e) {
-      showGo2Error(e)
+      showError(e)
     }
   }
   button('reset').onclick = reset
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault()
     movement = undefined
-    showGo2Error(new Error('WebGL context lost. Reload this lab.'))
+    showError(new Error('WebGL context lost. Reload this lab.'))
   })
   status('ready', 'Ready · standing')
   measure()
@@ -344,7 +392,14 @@ export async function mountGo2(): Promise<Go2Session> {
           const next = movement.next()
           if (next.done) {
             movement = undefined
-            status('done', action === 'stand' ? 'Stand complete' : 'Crouch complete')
+            status(
+              'done',
+              action === 'stand'
+                ? 'Stand complete'
+                : kind === 'g1'
+                  ? 'Squat complete'
+                  : 'Crouch complete',
+            )
             measure()
             break
           }
@@ -353,7 +408,7 @@ export async function mountGo2(): Promise<Go2Session> {
         }
       } catch (e) {
         movement = undefined
-        showGo2Error(e)
+        showError(e)
       }
     }
     return advanced
@@ -394,7 +449,7 @@ export async function mountGo2(): Promise<Go2Session> {
         clearError()
         status('ready', 'Ready · standing')
       } catch (e) {
-        showGo2Error(e)
+        showError(e)
       }
     },
   }
