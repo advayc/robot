@@ -1,4 +1,6 @@
 import './styles.css'
+import './embodiments/workbench.css'
+import type { Go2Session } from './embodiments/main'
 import { Stage, type View } from './scene/stage'
 import { Director } from './sim/director'
 import { Client } from './model/client'
@@ -77,6 +79,9 @@ class Lab {
   private isLoading = true
   private panel: Panel = 'commands'
   private robot: Robot = 'biped'
+  private go2Active = false
+  private go2Starting = false
+  private go2Session?: Go2Session
   private variant: 4 | 6 = 4
   private loaded = false
   private examplePage = 0
@@ -92,7 +97,7 @@ class Lab {
     (run) => void this.runControllerTrial(run),
   )
   private get available() {
-    return !this.isLoading && !this.running && this.loaded
+    return !this.isLoading && !this.running && this.loaded && !this.go2Active
   }
 
   async start() {
@@ -102,6 +107,7 @@ class Lab {
     await Promise.all([this.change('biped'), this.lessons.initialize()])
     this.loaded = true
     this.state('ready')
+    if (new URLSearchParams(location.search).get('robot') === 'go2') await this.openGo2()
   }
 
   private state(status: State) {
@@ -118,12 +124,74 @@ class Lab {
     button('clear').disabled = this.touring || this.controllerTrial
     prompt.readOnly = this.touring || this.controllerTrial
     for (const id of ['reset', 'shuffle', 'variant']) button(id).disabled = this.isLoading
-    robots.forEach((el) => (el.disabled = this.isLoading))
+    robots.forEach((el) => (el.disabled = this.isLoading || this.go2Starting))
+    button('select-go2').disabled = this.isLoading || this.go2Starting
+    panels.forEach((el) => {
+      if (el.closest('#bar')) el.disabled = this.go2Active
+    })
     all<HTMLButtonElement>('.example').forEach((el) => (el.disabled = !this.available))
     button('more').disabled = !this.available
     this.lessons.availableForTraining(this.available)
     this.controller.refresh()
     setIcon('pause', status === 'paused' ? 'play' : 'pause', status === 'paused' ? 'Resume' : 'Pause')
+  }
+
+  private selectGo2InUrl(on: boolean) {
+    const url = new URL(location.href)
+    if (on) url.searchParams.set('robot', 'go2')
+    else if (url.searchParams.get('robot') === 'go2') url.searchParams.delete('robot')
+    history.replaceState(history.state, '', url)
+  }
+
+  private async openGo2() {
+    if (this.isLoading || this.go2Starting || this.go2Active) return
+    this.cancel()
+    this.show('commands', false)
+    this.go2Active = true
+    this.go2Starting = true
+    this.selectGo2InUrl(true)
+    byId('viewer').hidden = true
+    byId('rail').hidden = true
+    byId('go2-stage').hidden = false
+    byId('go2-rail').hidden = false
+    robots.forEach((el) => pressed(el, false))
+    pressed(button('select-go2'), true)
+    this.state('ready')
+    try {
+      if (!this.go2Session) {
+        byId('go2-loading').hidden = false
+        const { mountGo2 } = await import('./embodiments/main')
+        this.go2Session = await mountGo2()
+      }
+      this.go2Session.activate()
+    } catch (e) {
+      const notice = byId('go2-error')
+      notice.textContent = errorText(e)
+      notice.hidden = false
+      const status = byId('model-state')
+      status.dataset.state = 'error'
+      status.textContent = 'Unavailable'
+      for (const id of ['go2-stand', 'go2-crouch', 'go2-pause', 'go2-reset']) button(id).disabled = true
+    } finally {
+      byId('go2-loading').hidden = true
+      this.go2Starting = false
+      this.state('ready')
+      if (matchMedia('(max-width:800px)').matches) window.scrollTo(0, 0)
+    }
+  }
+
+  private async leaveGo2(kind: Robot) {
+    if (!this.go2Active || this.go2Starting) return
+    this.go2Session?.suspend()
+    this.go2Active = false
+    this.selectGo2InUrl(false)
+    byId('go2-stage').hidden = true
+    byId('go2-rail').hidden = true
+    byId('viewer').hidden = false
+    byId('rail').hidden = false
+    pressed(button('select-go2'), false)
+    this.stage.resize()
+    await this.change(kind)
   }
 
   private async change(kind: Robot, tour = false) {
@@ -139,6 +207,7 @@ class Lab {
     button('variant').querySelector('span')!.textContent = this.variant + ' servos'
     button('trail').hidden = kind === 'arms'
     robots.forEach((el) => pressed(el, el.dataset.robot === kind))
+    pressed(button('select-go2'), false)
     this.examplePage = 0
     this.suggestions()
     this.input(startCommands[kind])
@@ -241,7 +310,7 @@ class Lab {
   }
   private show(panel: Panel, scroll = true) {
     this.panel = panel
-    for (const el of all('.pane')) el.hidden = el.id !== panel
+    for (const el of all('#rail .pane')) el.hidden = el.id !== panel
     panels.forEach((btn) => {
       if (btn.closest('#bar')) pressed(btn, btn.dataset.panel === panel)
     })
@@ -459,6 +528,10 @@ class Lab {
   }
 
   private frame = (now: number) => {
+    if (this.go2Active) {
+      requestAnimationFrame(this.frame)
+      return
+    }
     if (this.world && !this.isLoading) {
       if (this.moved) {
         this.moved = false
@@ -522,11 +595,16 @@ class Lab {
       (el) =>
         (el.onclick = () => {
           const kind = el.dataset.robot as Robot
-          if (this.isLoading) return
+          if (this.isLoading || this.go2Starting) return
+          if (this.go2Active) {
+            void this.leaveGo2(kind).catch((e) => reportStartup(errorText(e)))
+            return
+          }
           if (this.robot !== kind || this.touring)
             void this.change(kind).catch((e) => reportStartup(errorText(e)))
         }),
     )
+    button('select-go2').onclick = () => void this.openGo2()
     panels.forEach(
       (el) =>
         (el.onclick = () => {
@@ -598,6 +676,18 @@ class Lab {
     }
     window.addEventListener('keydown', (e) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return
+      if (this.go2Active) {
+        if (e.target instanceof HTMLElement && e.target.matches('input,select,textarea,button,a')) return
+        if (e.key === ' ') {
+          if (!button('go2-pause').disabled) {
+            e.preventDefault()
+            button('go2-pause').click()
+          }
+        } else if (e.key.toLowerCase() === 'r' && !button('go2-reset').disabled) {
+          button('go2-reset').click()
+        }
+        return
+      }
       if (e.key === 'Escape') {
         if (document.body.classList.contains('expanded')) this.full()
         else if (this.panel !== 'commands') this.show('commands')

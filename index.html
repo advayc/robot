@@ -18,7 +18,7 @@
     </script>
     <meta
       name="description"
-      content="Drive four simulated robots with natural language and train new routines locally."
+      content="Drive four robots with natural language, test the Unitree Go2, and train new routines locally."
     />
     <link rel="canonical" href="https://robots.advay.ca/" />
     <meta property="og:type" content="website" />
@@ -26,7 +26,7 @@
     <meta property="og:title" content="Robot simulator" />
     <meta
       property="og:description"
-      content="Drive four simulated robots with natural language and train new routines locally."
+      content="Drive four robots with natural language, test the Unitree Go2, and train new routines locally."
     />
     <meta property="og:url" content="https://robots.advay.ca/" />
     <meta property="og:image" content="https://robots.advay.ca/brand/share.png" />
@@ -51,6 +51,7 @@
         <button data-robot="biped" aria-pressed="true">Biped</button>
         <button data-robot="quad" aria-pressed="false">Quadruped</button>
         <button data-robot="spot" aria-pressed="false">Spot</button>
+        <button id="select-go2" type="button" aria-pressed="false" disabled>Go2</button>
         <button data-robot="arms" aria-pressed="false">Twin arms</button>
       </nav>
       <div class="header-tools">
@@ -440,6 +441,8 @@ Walk to the red marker, then wave.</textarea>
           <p class="explain">
             The two walkers were reconstructed from the original Arduino sketches. Dimensions and masses
             are estimates. Spot and the two Franka Panda arms use models adapted from MuJoCo Menagerie.
+            Select Go2 for the official Unitree body in a pose-only physics workbench; language commands
+            and learned locomotion are not yet enabled for that model.
           </p>
           <h3>Controls</h3>
           <dl class="shortcuts">
@@ -478,6 +481,111 @@ Walk to the red marker, then wave.</textarea>
           <a href="licenses/index.txt" target="_blank" rel="noopener"
             >Models and licenses<i data-icon="arrowUpRight"></i
           ></a>
+        </section>
+      </aside>
+      <section class="viewer go2-stage" id="go2-stage" aria-label="Unitree Go2 3D simulation" hidden>
+        <canvas
+          id="go2-canvas"
+          tabindex="0"
+          aria-label="Orbit or zoom the Unitree Go2 physical model."
+        ></canvas>
+        <div class="caption">
+          <h1>Go2</h1>
+          <p>Unitree Robotics &middot; 12 torque actuators</p>
+        </div>
+        <div class="view-options toolbar" role="group" aria-label="Go2 viewer">
+          <button
+            class="icon switch"
+            id="go2-grid"
+            type="button"
+            aria-pressed="true"
+            aria-label="Show Go2 grid"
+            title="Toggle grid"
+          >
+            <i data-icon="grid2X2"></i>
+          </button>
+          <button
+            class="icon"
+            id="go2-camera"
+            type="button"
+            aria-label="Reset Go2 camera"
+            title="Reset camera"
+          >
+            <i data-icon="orbit"></i>
+          </button>
+        </div>
+        <div class="go2-stage-note" id="go2-loading" role="status">
+          <span class="loader"></span>Loading Go2 model
+        </div>
+        <div class="go2-transport" aria-label="Simulation time">
+          <span>Simulated time</span><strong id="go2-time">0.00 s</strong>
+        </div>
+      </section>
+      <aside id="go2-rail" aria-label="Go2 pose workbench" hidden>
+        <section class="go2-pane">
+          <div class="pane-title">
+            <h2>Pose control</h2>
+            <span class="status" id="model-state" role="status" data-state="loading">Loading model…</span>
+          </div>
+          <p class="go2-tag">PHYSICS TEST · PD CONTROLLER</p>
+          <p class="explain">
+            Run a torque-driven pose on the official Unitree Go2 model. Pose tests only: language and learned
+            locomotion are not enabled for this body.
+          </p>
+          <div class="go2-actions">
+            <button type="button" id="go2-stand" class="go2-primary" disabled>Stand</button>
+            <button type="button" id="go2-crouch" disabled>Crouch</button>
+            <button type="button" id="go2-pause" disabled>Pause</button>
+            <button type="button" id="go2-reset" disabled>Reset</button>
+          </div>
+          <p id="go2-error" role="alert" hidden></p>
+          <div class="go2-divider"></div>
+          <h3>Live measurements</h3>
+          <dl class="go2-readings">
+            <div>
+              <dt>Body height</dt>
+              <dd id="go2-height">—</dd>
+            </div>
+            <div>
+              <dt>Body tilt</dt>
+              <dd id="go2-tilt">—</dd>
+            </div>
+            <div>
+              <dt>Foot contacts</dt>
+              <dd id="go2-feet">—</dd>
+            </div>
+            <div>
+              <dt>Peak motor torque</dt>
+              <dd id="go2-torque">—</dd>
+            </div>
+          </dl>
+          <h3 class="go2-table-title">Joint feedback</h3>
+          <div
+            class="go2-joint-scroll"
+            role="region"
+            aria-label="Scrollable Go2 joint feedback"
+            tabindex="0"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Motor</th>
+                  <th scope="col">Actual (rad)</th>
+                  <th scope="col">Target (rad)</th>
+                  <th scope="col">N·m</th>
+                </tr>
+              </thead>
+              <tbody id="go2-joints"></tbody>
+            </table>
+          </div>
+          <div class="go2-controller-note">
+            <h3>Pose-only embodiment</h3>
+            <p>
+              Language commands and learned locomotion are not available for Go2 yet. Select another robot
+              to use the instruction, teaching and policy workbench.
+            </p>
+            <a href="./embodiments">Model details and license <i data-icon="arrowUpRight"></i></a>
+          </div>
         </section>
       </aside>
     </main>

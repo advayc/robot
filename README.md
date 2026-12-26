@@ -50,7 +50,7 @@ The optional [learned locomotion controller](docs/continuous-browser.md) drives 
 
 You can now redirect a running instruction at the next movement boundary without resetting the world and add painted-marker keep-clear constraints. See the [phase 2 commands](docs/phase2-control.md), [training and Colab guide](docs/locomotion.md), [development evidence and limits](docs/phase1-2-preview.md), and [60 fps recording instructions](film/README.md#phase-1–2-development-demos).
 
-The separate [Unitree Go2 embodiment lab](https://robots.advay.ca/embodiments) demonstrates the new body's simulated torque-controlled stand, crouch and return-to-stand. It is a physics lab, not a trained VLA/locomotion policy or a CUDA benchmark.
+Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for the original Unitree body’s simulated torque-controlled stand, crouch and return-to-stand. The same controller is available in the [embodiment details lab](https://robots.advay.ca/embodiments). This pose-only body includes all 398,432 official visual triangles, with calibrated material rendering and live contact shading. It is not a trained Go2 VLA/locomotion policy or a CUDA benchmark.
 
 ## How learned movement works
 

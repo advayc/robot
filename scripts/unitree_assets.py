@@ -116,6 +116,7 @@ def main():
     spec = {
         "schema": 1, "id": "go2", "name": "Unitree Go2", "sourceRevision": REV,
         "sourcePath": FOLDER, "license": "BSD-3-Clause", "xmlSha256": sha(xml), "glbSha256": sha(glb),
+        "visualTriangles": int(sum(source_model.mesh_facenum[source_model.geom_dataid[g]] for g in np.flatnonzero(source_model.geom_group == 2))),
         "nq": model.nq, "nv": model.nv, "nu": model.nu, "timestep": model.opt.timestep,
         "jointNames": names, "actuatorNames": aids, "qposIndices": qpos_indices.tolist(), "dofIndices": dof_indices.tolist(),
         "jointMin": model.jnt_range[jids, 0].tolist(), "jointMax": model.jnt_range[jids, 1].tolist(),

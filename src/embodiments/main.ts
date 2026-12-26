@@ -1,4 +1,3 @@
-import './embodiment.css'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -6,15 +5,15 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import load from '@mujoco/mujoco'
 import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { floor, contact } from '../scene/floor'
 import { Go2World, assetFingerprint, validateGo2Spec, type PoseTarget } from './go2'
 
 const element = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const button = (id: string) => element<HTMLButtonElement>('go2-' + id)
-const canvas = element<HTMLCanvasElement>('go2-canvas')
 const root = import.meta.env.BASE_URL + 'embodiments/go2'
-const state = element('model-state')
 type State = 'loading' | 'ready' | 'running' | 'paused' | 'done' | 'error'
 const status = (tag: State, text: string) => {
+  const state = element('model-state')
   state.dataset.state = tag
   state.textContent = text
   const idle = tag === 'ready' || tag === 'done'
@@ -29,7 +28,7 @@ async function bytes(path: string) {
   if (!reply.ok) throw new Error('Could not load embodiment asset.')
   return new Uint8Array(await reply.arrayBuffer())
 }
-function error(e: unknown) {
+export function showGo2Error(e: unknown) {
   const notice = element('go2-error')
   notice.textContent = e instanceof Error ? e.message : String(e)
   notice.hidden = false
@@ -42,58 +41,72 @@ function clearError() {
 class View {
   private renderer: T.WebGLRenderer
   private scene = new T.Scene()
-  private camera = new T.PerspectiveCamera(34, 1, 0.02, 30)
+  private camera = new T.PerspectiveCamera(31, 1, 0.02, 30)
   private orbit: OrbitControls
   private links = new Map<number, T.Group>()
   private dirty = true
-  private floor: T.Mesh
-  private grid: T.GridHelper
-  private light = new T.DirectionalLight(0xfff8ec, 2.6)
+  private floor = floor(0.52, 0.1)
+  private footShadows: { id: number; mesh: ReturnType<typeof contact> }[] = []
+  private baseShadow = contact(0.87, 0.46, 0.23)
+  private light = new T.DirectionalLight(0xfff7ec, 2.5)
+  private canvas = element<HTMLCanvasElement>('go2-canvas')
+  private defaultDistance = 1.28
+  private framing = true
   constructor(
     private w: Go2World,
     model: T.Group,
   ) {
+    const canvas = this.canvas
     this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio))
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = T.PCFShadowMap
     this.renderer.outputColorSpace = T.SRGBColorSpace
     this.renderer.toneMapping = T.NeutralToneMapping
-    this.renderer.toneMappingExposure = 0.9
+    this.renderer.toneMappingExposure = 0.82
     const pmrem = new T.PMREMGenerator(this.renderer)
     const environment = new RoomEnvironment()
     this.scene.environment = pmrem.fromScene(environment, 0.04).texture
-    this.scene.environmentIntensity = 0.6
+    this.scene.environmentIntensity = 0.5
     environment.dispose()
     pmrem.dispose()
-    this.scene.add(new T.HemisphereLight(0xf3f6ff, 0xb7bdc7, 1.2))
-    this.light.position.set(1.2, -1.4, 2.4)
+    this.scene.add(new T.HemisphereLight(0xf4f5f7, 0xb9c1cb, 0.58))
+    this.light.position.set(0.8, -1.6, 1.7)
     this.light.castShadow = true
     this.light.shadow.mapSize.set(1024, 1024)
-    this.light.shadow.camera.left = -1.2
-    this.light.shadow.camera.right = 1.2
-    this.light.shadow.camera.top = 1.2
-    this.light.shadow.camera.bottom = -1.2
+    this.light.shadow.camera.left = -0.72
+    this.light.shadow.camera.right = 0.72
+    this.light.shadow.camera.top = 0.72
+    this.light.shadow.camera.bottom = -0.72
     this.light.shadow.camera.near = 0.1
     this.light.shadow.camera.far = 5
-    this.light.shadow.normalBias = 0.005
+    this.light.shadow.normalBias = 0.0015
+    this.light.shadow.bias = -0.00014
+    this.light.shadow.intensity = 0.93
     this.scene.add(this.light, this.light.target)
-    const back = new T.DirectionalLight(0xc6dfff, 1.1)
-    back.position.set(-0.7, 1, 1.2)
+    const back = new T.DirectionalLight(0xd2e0f3, 1.05)
+    back.position.set(-1.1, 1.2, 1.0)
     this.scene.add(back)
-    this.floor = new T.Mesh(
-      new T.PlaneGeometry(12, 12),
-      new T.MeshStandardMaterial({ color: 0xe6ebef, roughness: 1 }),
-    )
-    this.floor.receiveShadow = true
-    this.scene.add(this.floor)
-    this.grid = new T.GridHelper(4, 40, 0x8995a5, 0xb9c2d0)
-    this.grid.rotation.x = Math.PI / 2
-    this.grid.position.z = 0.0006
-    ;(this.grid.material as T.LineBasicMaterial).transparent = true
-    ;(this.grid.material as T.LineBasicMaterial).opacity = 0.36
-    this.scene.add(this.grid)
+    this.scene.add(this.floor.group, this.baseShadow)
+    this.baseShadow.position.z = 0.001
+    for (const id of w.feet) {
+      const mesh = contact(0.125, 0.105, 0.52)
+      mesh.position.z = 0.002
+      this.scene.add(mesh)
+      this.footShadows.push({ id, mesh })
+    }
 
+    // Preserve every triangle from the pinned official Menagerie visual model.
+    // Its four CAD material classes are rendered with distinct physical surface
+    // responses, rather than one uniform shiny, blue-tinted finish.
+    const materialSettings: Record<string, { color: number; metalness: number; roughness: number }> = {
+      gray: { color: 0x858b96, metalness: 0.1, roughness: 0.48 },
+      metal: { color: 0xbec4ca, metalness: 0.72, roughness: 0.36 },
+      black: { color: 0x1b1d20, metalness: 0.04, roughness: 0.63 },
+      white: { color: 0xf1f1f0, metalness: 0.02, roughness: 0.5 },
+    }
+    const adjusted = new Set<T.Material>()
+    let triangleCount = 0
     const parts = new Map<string, T.Group>()
     model.traverse((node) => {
       if (!(node instanceof T.Mesh)) return
@@ -101,9 +114,23 @@ class View {
       if (!w.bodies.has(name)) throw new Error('Unexpected visual mesh body ' + name)
       if (!parts.has(name)) parts.set(name, new T.Group())
       const mesh = node.clone()
+      triangleCount += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (adjusted.has(material)) continue
+        const setting = materialSettings[material.name]
+        if (!(material instanceof T.MeshStandardMaterial) || !setting)
+          throw new Error('Unexpected Go2 visual material ' + material.name)
+        material.color.setHex(setting.color)
+        material.metalness = setting.metalness
+        material.roughness = setting.roughness
+        adjusted.add(material)
+      }
       mesh.castShadow = mesh.receiveShadow = true
       parts.get(name)!.add(mesh)
     })
+    if (triangleCount !== w.spec.visualTriangles || adjusted.size !== 4)
+      throw new Error('The visual model does not match the complete official Go2 mesh.')
+    canvas.dataset.visualTriangles = String(triangleCount)
     if (parts.size !== w.bodies.size)
       throw new Error('The visual asset is missing one or more physical links.')
     for (const [name, part] of parts) {
@@ -112,21 +139,25 @@ class View {
     }
     canvas.dataset.mappedBodies = String(this.links.size)
     this.camera.up.set(0, 0, 1)
-    this.camera.position.set(1.18, -1.12, 0.77)
+    this.camera.position.set(0.78, -1.0, 0.51)
     this.orbit = new OrbitControls(this.camera, canvas)
-    this.orbit.target.set(0, 0, 0.2)
+    this.orbit.target.set(0.018, 0, 0.145)
     this.orbit.enableDamping = true
     this.orbit.dampingFactor = 0.12
     this.orbit.minDistance = 0.55
     this.orbit.maxDistance = 3.4
     this.orbit.maxPolarAngle = Math.PI / 2 - 0.04
+    this.orbit.enablePan = true
+    this.orbit.addEventListener('start', () => (this.framing = false))
+    this.orbit.rotateSpeed = 0.75
     this.orbit.update()
     new ResizeObserver(() => this.resize()).observe(canvas)
     const matchTheme = () => {
       const dark = document.documentElement.dataset.theme === 'dark'
-      this.scene.background = new T.Color(dark ? 0x25303b : 0xebeff2)
-      ;(this.floor.material as T.MeshStandardMaterial).color.setHex(dark ? 0x26323e : 0xe6ebef)
-      ;(this.grid.material as T.LineBasicMaterial).opacity = dark ? 0.22 : 0.36
+      this.scene.background = new T.Color(dark ? 0x1c2530 : 0xe0e5ec)
+      this.floor.setDark(dark)
+      this.baseShadow.material.uniforms.dark.value = +dark
+      for (const foot of this.footShadows) foot.mesh.material.uniforms.dark.value = +dark
       this.dirty = true
     }
     new MutationObserver(matchTheme).observe(document.documentElement, {
@@ -136,11 +167,25 @@ class View {
     matchTheme()
     this.resize()
   }
-  private resize() {
-    const width = canvas.clientWidth,
-      height = canvas.clientHeight
+  resetCamera() {
+    this.framing = true
+    this.orbit.target.set(0.018, 0, 0.145)
+    const distance = this.defaultDistance * Math.max(1, 1.2 / this.camera.aspect)
+    this.camera.position.set(0.67, -1, 0.35).normalize().multiplyScalar(distance).add(this.orbit.target)
+    this.orbit.update()
+    this.dirty = true
+  }
+  setGrid(visible: boolean) {
+    this.floor.uniforms.grid.value = +visible
+    this.dirty = true
+  }
+  resize() {
+    const width = this.canvas.clientWidth,
+      height = this.canvas.clientHeight
     if (!width || !height) return
+    const previous = this.camera.aspect
     this.camera.aspect = width / height
+    if (this.framing && Math.abs(previous - this.camera.aspect) > 0.02) this.resetCamera()
     this.camera.updateProjectionMatrix()
     this.renderer.setSize(width, height, false)
     this.dirty = true
@@ -155,11 +200,31 @@ class View {
       link.position.fromArray(p, 3 * i)
       link.quaternion.set(q[i * 4 + 1], q[i * 4 + 2], q[i * 4 + 3], q[i * 4])
     }
+    const { x, y, z } = this.w.pose
+    const [qw, qx, qy, qz] = (this.w.d.qpos as Float64Array).slice(3, 7)
+    this.baseShadow.position.set(x, y, 0.001)
+    this.baseShadow.rotation.z = Math.atan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz))
+    this.baseShadow.material.uniforms.opacity.value = 0.2 + 0.12 * Math.max(0, 1 - z / 0.28)
+    const centers = this.w.d.geom_xpos
+    for (const { id, mesh } of this.footShadows) {
+      mesh.position.set(centers[id * 3], centers[id * 3 + 1], 0.002)
+      // Contact fades with the physical foot height, never a painted pose.
+      mesh.material.uniforms.opacity.value =
+        0.6 * Math.exp(-Math.max(0, centers[id * 3 + 2] - 0.022) * 24)
+    }
     this.renderer.render(this.scene, this.camera)
   }
 }
 
-async function main() {
+export interface Go2Session {
+  activate(): void
+  suspend(): void
+}
+
+export async function mountGo2(): Promise<Go2Session> {
+  const canvas = element<HTMLCanvasElement>('go2-canvas')
+  status('loading', 'Loading model…')
+  clearError()
   const engine = load({ locateFile: () => binary })
   const [mj, meta, xml, glb] = await Promise.all([
     engine,
@@ -177,7 +242,23 @@ async function main() {
     .setMeshoptDecoder(MeshoptDecoder)
     .parseAsync(new Uint8Array(glb).buffer, '')
   const world = new Go2World(mj, new TextDecoder().decode(xml), spec)
-  const view = new View(world, model.scene)
+  let view: View
+  try {
+    view = new View(world, model.scene)
+  } catch (e) {
+    world.dispose()
+    throw e
+  }
+  const cameraButton = document.querySelector<HTMLButtonElement>('#go2-camera')
+  if (cameraButton) cameraButton.onclick = () => view.resetCamera()
+  const gridButton = document.querySelector<HTMLButtonElement>('#go2-grid')
+  if (gridButton)
+    gridButton.onclick = () => {
+      const visible = gridButton.getAttribute('aria-pressed') !== 'true'
+      gridButton.setAttribute('aria-pressed', String(visible))
+      view.setGrid(visible)
+    }
+  element('go2-joints').replaceChildren()
   const rows = spec.actuatorNames.map((name) => {
     const row = document.createElement('tr')
     const label = document.createElement('th')
@@ -208,8 +289,10 @@ async function main() {
   let paused = false
   let last = performance.now()
   let remainder = 0
+  let active = false
+  let animation = 0
   function start(target: PoseTarget) {
-    if (movement) return
+    if (movement || !active) return
     action = target
     clearError()
     movement = world.move(target)
@@ -229,7 +312,7 @@ async function main() {
       paused ? 'Paused' : action === 'stand' ? 'Standing…' : 'Crouching…',
     )
   }
-  button('reset').onclick = () => {
+  function reset() {
     movement = undefined
     paused = false
     remainder = 0
@@ -240,21 +323,19 @@ async function main() {
       clearError()
       status('ready', 'Ready · standing')
     } catch (e) {
-      error(e)
+      showGo2Error(e)
     }
   }
+  button('reset').onclick = reset
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault()
     movement = undefined
-    error(new Error('WebGL context lost. Reload this lab.'))
+    showGo2Error(new Error('WebGL context lost. Reload this lab.'))
   })
   status('ready', 'Ready · standing')
   measure()
-  view.draw()
   let measuredAt = 0
-  function frame(now: number) {
-    const elapsed = Math.min(0.12, Math.max(0, (now - last) / 1000))
-    last = now
+  function advance(elapsed: number) {
     let advanced = false
     if (movement && !paused) {
       remainder += elapsed
@@ -272,16 +353,49 @@ async function main() {
         }
       } catch (e) {
         movement = undefined
-        error(e)
+        showGo2Error(e)
       }
     }
+    return advanced
+  }
+  function frame(now: number) {
+    if (!active) return
+    const elapsed = Math.min(0.12, Math.max(0, (now - last) / 1000))
+    last = now
+    const advanced = advance(elapsed)
     if (advanced && now - measuredAt > 75) {
       measure()
       measuredAt = now
     }
     view.draw(advanced)
-    requestAnimationFrame(frame)
+    animation = requestAnimationFrame(frame)
   }
-  requestAnimationFrame(frame)
+  return {
+    activate() {
+      if (active) return
+      active = true
+      view.resize()
+      view.resetCamera()
+      view.draw(true)
+      last = performance.now()
+      animation = requestAnimationFrame(frame)
+    },
+    suspend() {
+      active = false
+      cancelAnimationFrame(animation)
+      // Return to a verified upright home state when leaving this embodiment.
+      // No detached motion continues in the hidden simulator.
+      movement = undefined
+      paused = false
+      remainder = 0
+      try {
+        world.reset()
+        measure()
+        clearError()
+        status('ready', 'Ready · standing')
+      } catch (e) {
+        showGo2Error(e)
+      }
+    },
+  }
 }
-main().catch(error)

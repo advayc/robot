@@ -8,6 +8,7 @@ export interface Go2Spec {
   sourceRevision: string
   xmlSha256: string
   glbSha256: string
+  visualTriangles: number
   nq: 19
   nv: 18
   nu: 12
@@ -41,6 +42,7 @@ export function validateGo2Spec(raw: unknown): Go2Spec {
   const m = raw as Go2Spec
   expects(m.schema === 1 && m.id === 'go2' && m.nq === 19 && m.nv === 18 && m.nu === 12, 'dimensions')
   expects(m.name === 'Unitree Go2' && /^[0-9a-f]{40}$/.test(m.sourceRevision), 'model identity')
+  expects(m.visualTriangles === 398432, 'complete visual triangle count')
   expects(digest.test(m.xmlSha256) && digest.test(m.glbSha256), 'checksums')
   expects(typeof m.timestep === 'number' && m.timestep >= 0.001 && m.timestep <= 0.01, 'timestep')
   for (const k of ['jointNames', 'actuatorNames'] as const)

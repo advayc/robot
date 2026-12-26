@@ -1,9 +1,13 @@
 # Unitree Go2 embodiment lab
 
-Open `/embodiments` on the deployed site (or `embodiments.html` in a local build).
-This is a deliberately separate physical-test workbench, not another body shoehorned
-into the old four-way VLA. The **Go2** model renders 13 actual model link bodies
-with their current MuJoCo transforms and has 12 original torque actuators.
+Select **Go2** in the main simulator robot selector (direct entry: `/?robot=go2`).
+The Go2 viewer and pose controls replace the ordinary instruction workbench in the
+same page, navigation and theme. Switching to another robot stops the Go2 action,
+settles its home pose and restores the normal language/learning workbench. The
+model details route `/embodiments` uses the same controller and renderer. This is a
+pose-only physical test, not an additional trained VLA robot. The **Go2** model
+renders 13 actual MuJoCo link bodies with all 398,432 visual triangles from the
+pinned official source and has 12 original torque actuators.
 
 Use **Crouch** and **Stand** to run a two-second physics test (one-second
 quintic transition and one-second settle); **Pause** freezes simulation time and
@@ -25,7 +29,15 @@ height, tilt, and measured floor contacts of the four named feet.
   (inline hulls if necessary), adds the workbench ground plane and simulation
   timestep, sets the motor torque values to zero in the initial keyframe, and
   places the original visual meshes in a compressed body-local GLB.
-  Mesh colors are approximated; the original geometry and link mapping are preserved.
+  The original geometry and link mapping are preserved: the upstream model
+  contains 33 visual geoms and 398,432 instantiated visual triangles; the browser
+  checks the full triangle count and all 13 named body mappings before showing it.
+  Four original material classes are visually calibrated for brushed metal,
+  gray shell, dark polymer and white markings, with separate metalness and
+  roughness. They are approximate PBR appearances, not a manufacturer's
+  photogrammetric textures. The workbench uses a close responsive camera,
+  common simulator metric floor and physically positioned foot/root contact
+  shading from the live model, in addition to real mesh shadows.
 - Offline checksums bind the physics model and visual asset to their manifest.
   The GLB contains no external assets.
 
@@ -76,6 +88,10 @@ about unknown disturbances or terrain.
 exercises the rendered web page with the actual browser physics engine,
 asset load, joint table, pause/resume, controls, accessible interface and
 mobile viewport. Network traffic is restricted to the local site.
+`CHROMIUM_PATH=/path/to/chromium node tests/go2-workbench.mjs` additionally
+checks the primary selection, complete mesh count, actual pose controls, camera
+and theme, switching to an ordinary language-controlled body, returning to Go2
+with a fresh settled state, and mobile layout.
 
 The G1 and H1 official Menagerie models are compatible source candidates,
 but are not added to the workbench until their own physical joint/actuator
