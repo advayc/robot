@@ -71,13 +71,33 @@ The optional `--backend warp --device cuda:0` path uses official MuJoCo Warp
 CUDA-batched worlds on a shared model (separate data per world) and PyTorch tensor
 interop, with explicit reset masks and stability/capacity checks. Install
 `requirements-locomotion-warp.txt`; do not request Warp when no CUDA device is
-available. A native CUDA device is required; no silent fallback. CPU-only
-development machine has no NVIDIA driver, so the Warp package/API was inspected,
-but CUDA runtime, memory use, throughput and model rollouts **have not been verified**.
+available. A native CUDA device is required; no silent fallback. The local CPU
+development machine has no NVIDIA driver; a separate bounded Colab GPU run verified
+this path on an actual NVIDIA Tesla T4 (see below).
 The repo's native and browser physics are MuJoCo 4.2.0. Current mjlab 1.6.2 pins
 MuJoCo and MuJoCo Warp ~3.11.0 and torch <2.16; direct matching Warp 4.2.0 avoids
 an unvalidated physics downgrade. mjlab task-manager integration remains a follow-up
 after compatibility and trajectory equivalence are proven, not a claimed feature.
+
+### Verified Colab T4 integration run
+
+A public-source Colab checkout pinned to
+`dce95ad0a385d6bf24a805ba085f3a516fa27510` ran on an NVIDIA Tesla T4 with
+PyTorch 2.14.1+cu130, MuJoCo 4.2.0 and Warp 1.20.1. CUDA was detected and
+Warp compiled actual kernels on `cuda:0`. Four parallel worlds, horizon 64,
+and one PPO update produced 256 policy transitions (reported mean step reward
+2.417956, validation 8/8). The exact exported ONNX then passed all 16 separate
+native CPU MuJoCo held-out forward/stand trials. Its SHA-256 was
+`3c94805ad546ba45b4b66c1231a36a8c0e47f71efd85bbf877dac8fca1dc2d1e`;
+the recovered seven-member result archive SHA-256 was
+`7e50bbb11db03cd532020dfecd56fee85e15f89bb2e92f05c52a86f6b2158ea3`.
+The archive includes the exact model, manifest, evaluation, history and
+latest/best checkpoints; it is not bundled with the earlier CPU pilot models.
+
+This was an intentionally bounded **real GPU training-path integration check**, not
+a training-from-scratch result, a throughput benchmark, or a claim that the
+included CPU pilots were trained on CUDA. Broader training budgets, hardware
+comparisons, and memory scaling remain future validation.
 
 Reference upstream docs: [MuJoCo Warp API](https://mujoco.readthedocs.io/en/stable/mjwarp/api.html),
 [mjlab architecture](https://mujocolab.github.io/mjlab/main/source/architecture_overview.html).

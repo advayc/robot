@@ -283,9 +283,11 @@
             <div>
               <dt>MuJoCo Warp · batched physics</dt>
               <dd>
-                The opt-in Warp backend uses CUDA to simulate parallel worlds. The repository includes
-                this path; native NVIDIA hardware validation and throughput are separate from the
-                published CPU tests.
+                The opt-in Warp backend uses CUDA to simulate parallel worlds. A real Colab NVIDIA
+                Tesla T4 check compiled Warp CUDA kernels and completed one PPO update across four
+                worlds (256 transitions). Its exact ONNX export passed 16/16 separate CPU MuJoCo
+                holdout trials. This is a small integration proof, not a GPU speed benchmark or
+                evidence that the earlier bundled CPU policies were trained on CUDA.
               </dd>
             </div>
             <div>
