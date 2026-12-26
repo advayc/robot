@@ -17,7 +17,11 @@
     "examples/scenes.py": "555ca6342aacc90b912e72652e351389c31091a6",
     "examples/configs/sphere.yaml": "29eb667a3d7879f701a9becdcf32299ba5b68350",
     "examples/configs/beam-stiffness-ratio.yaml": "e57ea7cf0159f6bd21c4e0f2a90b07fecd8690e6",
-    "examples/configs/beam-mass-ratio.yaml": "11dd6dccbe885e285bc4da3f9630f91a002c77ea"
+    "examples/configs/beam-mass-ratio.yaml": "11dd6dccbe885e285bc4da3f9630f91a002c77ea",
+    "train.yaml": "c6cd3063d9b5ed3e9efcdb1e5affabc515615d52",
+    "nedo/nn/fused.py": "c62027cd2a6423b69789d28c4a2a9b1216378bea",
+    "nedo/solver/solver.py": "8b2a096ab64209c7eabb0b3da11d73211f84c260",
+    "nedo/scene.py": "6576a7968e52c5bc092ebac5920d1d5c8bc51697"
   },
   "testedUpstreamEnvironment": {
     "os": "Linux with NVIDIA CUDA 12 GPU",
@@ -46,6 +50,20 @@
       "https://github.com/Dolorousrtur/HOOD",
       "https://github.com/Dolorousrtur/ContourCraft",
       "https://github.com/isantesteban/vto-dataset"
+    ],
+    "documentedInferenceCommands": true,
+    "privateNoncommercialInferenceIntendedByAuthors": "strongly inferred from published checkpoint and official README inference instructions; not a separate weight-specific rights grant",
+    "separateWeightLicenseFound": false,
+    "explicitPrivateEvaluationWeightRightsVerified": false,
+    "modelConfigInspected": false,
+    "missingConventionalTextPathsAtPin": [
+      "checkpoints/README.md",
+      "checkpoints/LICENSE",
+      "checkpoints/LICENSE.txt",
+      "checkpoints/NOTICE",
+      "checkpoints/MODEL_CARD.md",
+      "MODEL_CARD.md",
+      "NOTICE"
     ]
   },
   "assetFreeProceduralSources": [
@@ -61,5 +79,37 @@
   "newtonIntegration": "https://github.com/newton-physics/newton-neural/pull/8",
   "releaseEligible": false,
   "proposedSmokePlanSha256": "4abd145bb2f17a44f137c6fa45e5ae7253ed1d106294657313f45dc801fb36d6",
-  "proposedSmokePlanParsed": true
+  "proposedSmokePlanParsed": true,
+  "runtimeFollowup": {
+    "decision": "no-go-unmodified-official-inference-on-T4",
+    "priorProjectColabVerifiedOtherWorkloadsOnly": {
+      "gpu": "Tesla T4",
+      "computeCapability": "7.5",
+      "python": "3.13.18",
+      "torch": "2.14.1+cu130",
+      "toolkit": "13.4",
+      "cudaDriverCapability": "13.0"
+    },
+    "documentedTrainingDefaultNetwork": {
+      "width": 96,
+      "depth": 1
+    },
+    "fusedInferenceTritonMandatoryForMatchingNetwork": true,
+    "graphDisableAvoidsFusedInference": false,
+    "warpCuda12PlatformCompatibleInPrinciple": true,
+    "tritonDocumentedMinCudaComputeCapability": "8.0",
+    "supportedGpuCandidatesNotTested": [
+      "A100 (SM80)",
+      "L4 (SM89)"
+    ],
+    "runtimePreflightExecuted": false,
+    "checkpointFetched": false,
+    "externalGpuUsed": false,
+    "officialSources": [
+      "https://developer.nvidia.com/cuda/gpus",
+      "https://nvidia.github.io/warp/v1.18/user_guide/compatibility.html",
+      "https://github.com/triton-lang/triton#compatibility",
+      "https://research.google.com/colaboratory/faq.html"
+    ]
+  }
 }
