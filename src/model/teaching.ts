@@ -49,7 +49,7 @@ export function validateLesson(row: Lesson): Lesson {
   if (conditional(row.phrase))
     throw new Error('Use an ordinary cue and put any condition in the routine.')
   const parsed = parse(row.phrase)
-  if (parsed.length !== 1 || parsed[0].repeat !== 1)
+  if (parsed.length !== 1 || parsed[0].repeat !== 1 || parsed[0].avoid)
     throw new Error('Use a single cue for the new phrase. Put steps and repetitions in the routine.')
   const phrase = parsed[0].text
   if (/^(?:stop|halt|abort|cancel|freeze|do not move|stay still)$/.test(phrase))
@@ -70,6 +70,8 @@ export function validateLesson(row: Lesson): Lesson {
     const plan = row.plan.trim()
     const branch = conditional(plan)
     const commands = branch ? [...parse(branch.yes), ...(branch.no ? parse(branch.no) : [])] : parse(plan)
+    if (row.robot === 'arms' && commands.some((s) => s.avoid))
+      throw new Error('Keep-clear routes are only available to walking robots.')
     if (commands.some((s) => s.text === phrase))
       throw new Error('A routine can’t call itself. Use basic instructions in the routine.')
     return { ...common, plan }

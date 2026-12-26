@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "test": "tsx --test tests/*.test.ts",
+    "dev": "node scripts/next-dev.mjs",
+    "build": "node scripts/build-browser.mjs && next build",
+    "preview": "python3 scripts/serve.py --no-open",
+    "test": "node --import tsx --test tests/*.test.ts",
     "verify": "npm run build && npm test",
     "test:browser": "npm run build && node tests/browser.mjs",
     "benchmark": "tsx scripts/benchmark.ts",
@@ -17,10 +17,11 @@
     "film": "node film/render.mjs",
     "demo": "npm run build && node film/record.mjs",
     "bundle": "npm run build && python3 scripts/package.py",
-    "lint": "prettier --check src tests/*.ts tests/*.mjs scripts/*.mjs scripts/*.ts film/*.mjs film/*.ts index.html vite.config.ts",
+    "lint": "prettier --check src tests/*.ts tests/*.mjs scripts/*.mjs scripts/*.ts film/*.mjs film/*.ts index.html app next.config.mjs vite.config.ts",
     "record": "node tests/record.mjs",
     "test:catalog": "tsx tests/catalog.ts",
-    "test:portable": "node tests/portable.mjs"
+    "test:portable": "node tests/portable.mjs",
+    "test:site": "node tests/next-site.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
@@ -29,7 +30,10 @@
     "@mujoco/mujoco": "^4.2.0",
     "lucide": "^1.96.0",
     "onnxruntime-web": "^1.31.1",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -43,6 +47,9 @@
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "esbuild": "0.28.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0"
   }
 }

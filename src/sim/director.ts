@@ -1,4 +1,5 @@
 import { perform } from '../model/movement'
+import { detour, segmentClearance } from '../model/detour'
 import { contextualize, describe, isQuestion } from '../model/dialogue'
 import { type Clause, angleOf, lengthOf, handedness, parse, conditional } from '../model/commands'
 import {
@@ -11,6 +12,7 @@ import {
   type Skill,
   type Crop,
   names,
+  halfSpan,
   cube,
   cubeColors,
   pads,
@@ -29,6 +31,8 @@ export interface Output {
   onDecision?(decision: Decision, clause: Clause, index: number, total: number): void
   answer?(text: string): void
   check?(): void
+  /** Optional explicitly validated continuous movement policy. False retains the existing gait. */
+  learnedMotion?(decision: Decision, clause: Clause, io: Output): Promise<boolean>
 }
 export const armSkills: Skill[] = [
   'go',
@@ -153,7 +157,7 @@ export class Director {
       for (let repeat = 0; repeat < clause.repeat; repeat++) {
         const command = contextualize(clause.text, this.subject, this.destination)
         const predict = async (text = command) => {
-          const d = await this.read(text, io, basic || text !== command)
+          const d = await this.read(text, io, basic || !!clause.avoid || text !== command)
           io.onDecision?.(d, clause, index, steps.length)
           return d
         }
@@ -176,6 +180,8 @@ export class Director {
           continue
         }
         const skill = d.skill
+        if (clause.avoid && (skill !== 'go' || this.w.kind === 'arms'))
+          throw new Error('Keep-clear routes require a walking robot and a named destination.')
         if (skill === 'unknown' || d.confidence < 0.5)
           throw new Error(
             'I’m unsure about “' + clause.text + '”. Try a shorter motion or name a target.',
@@ -282,11 +288,17 @@ export class Director {
       { text } = clause,
       m = this.leg,
       kind = this.w.kind
+    if (skill === 'stand' && (await io.learnedMotion?.(d, clause, io))) return
     if (gestures.includes(skill)) {
       await io.play(m.gesture(skill, /\bleft\b/.test(text) ? 1 : -1, /both|hands|arms/.test(text)))
       return
     }
+    if (clause.avoid) {
+      await this.avoid(d, clause, io, predict)
+      return
+    }
     await io.play(m.ready())
+    if (await io.learnedMotion?.(d, clause, io)) return
     if (skill === 'forward' || skill === 'back' || skill === 'slideLeft' || skill === 'slideRight') {
       const lateral =
         skill === 'slideLeft' || skill === 'slideRight'
@@ -340,7 +352,9 @@ export class Director {
       leg = this.leg
     const tolerance = stride[w.kind] * 0.47
     let d = first
+    let stalled = 0
     for (let k = 0; k < 100; k++) {
+      const before = w.pose
       const goal = this.goal(d)
       const error = distance(w.pose, goal)
       const angle = wrap(direction(w.pose, goal) - w.pose.yaw)
@@ -364,10 +378,110 @@ export class Director {
         io.motor?.(d, d.motor)
         await io.play(leg.motor(d.motor))
       }
-      d = await observe()
+      const after = w.pose
+      if (
+        distance(before, after) < stride[w.kind] * 0.02 &&
+        Math.abs(wrap(after.yaw - before.yaw)) < 0.006
+      ) {
+        if (++stalled >= 8) {
+          await io.play(leg.settle())
+          throw new Error('The robot is not making progress. Reposition the marker or reset its pose.')
+        }
+      } else stalled = 0
+      d = await this.reobserve(first, observe, io)
     }
     await io.play(leg.settle())
     throw new Error('I couldn’t finish the route in 100 strides. Try a closer marker.')
+  }
+
+  /** Keep the selected identity during visual tracking. Never reuse an old location when
+   * the network loses or changes the target. A bounded fresh-view retry may recover it. */
+  private async reobserve(first: Decision, observe: () => Promise<Decision>, io: Output, avoid?: Color) {
+    for (let tries = 0; tries < 3; tries++) {
+      io.check?.()
+      const next = await observe()
+      const match = first.targets.every((p, i) => !p || p.color === next.targets[i]?.color)
+      const clear = !avoid || next.objects.some((p) => p.color === avoid)
+      if (next.confidence >= 0.5 && next.skill === first.skill && match && clear) return next
+    }
+    await io.play(this.leg.settle())
+    throw new Error('Lost visual tracking. Stopped rather than moving toward a stale marker.')
+  }
+
+  /** A bounded painted-marker detour, not general obstacle sensing. Recompute the
+   * route from observed centers after each MuJoCo gait chunk. */
+  private async avoid(
+    first: Decision,
+    clause: Clause,
+    io: Output,
+    observe: (text?: string) => Promise<Decision>,
+  ) {
+    const { w, leg } = this,
+      kind = w.kind,
+      color = clause.avoid!,
+      target = resolve(first),
+      expected = clause.text.match(/\b(red|blue|green|yellow|purple|orange)\b/)?.[0]
+    if (target.color !== expected) throw new Error('I could not identify that destination reliably.')
+    if (!first.objects.some((p) => p.color === color))
+      throw new Error('I can’t see the keep-clear ' + color + ' marker.')
+    const radius = halfSpan[kind] * 0.1 + stepSize[kind] * 1.5,
+      margin = stride[kind] * 0.45,
+      limit = halfSpan[kind],
+      tolerance = stride[kind] * 0.42
+    let d = first
+    let stalled = 0
+    for (let i = 0; i < 180; i++) {
+      io.check?.()
+      const before = w.pose,
+        goal = resolve(d),
+        marker = d.objects.find((p) => p.color === color)!
+      const route = detour(before, goal, marker, radius, limit, margin)
+      if (distance(before, goal) < tolerance) {
+        await io.play(leg.settle())
+        io.answer?.('Reached ' + goal.color + ' while keeping clear of ' + color + '.')
+        return
+      }
+      if (i === 0) {
+        io.answer?.('Tracking ' + goal.color + '; keeping clear of the ' + color + ' floor marker.')
+        await io.play(leg.ready())
+      }
+      const waypoint = route[0],
+        angle = wrap(direction(before, waypoint) - before.yaw),
+        turn = angle > 0 ? 'L' : 'R'
+      const action: Motor =
+        Math.abs(angle) > 0.43
+          ? `turn${turn}`
+          : Math.abs(angle) > 0.13
+            ? `adjust${turn}`
+            : Math.abs(angle) > 0.08
+              ? `trim${turn}`
+              : distance(before, waypoint) > stride[kind] * 1.2
+                ? 'walk'
+                : 'creep'
+      io.motor?.(d, action)
+      // Do not deliberately enter a keep-clear region. The guard uses the last
+      // observed center; a user can still drag a marker between observations.
+      function* guarded(): Frames {
+        for (const label of leg.motor(action)) {
+          if (distance(w.pose, marker) < radius)
+            throw new Error('The route came too close to the keep-clear marker. Stopped.')
+          yield label
+        }
+        if (segmentClearance(before, w.pose, marker) < radius)
+          throw new Error('The route came too close to the keep-clear marker. Stopped.')
+      }
+      await io.play(guarded())
+      if (
+        distance(before, w.pose) < stride[kind] * 0.02 &&
+        Math.abs(wrap(w.pose.yaw - before.yaw)) < 0.006
+      ) {
+        if (++stalled >= 8)
+          throw new Error('No progress on the keep-clear route. Reposition the markers.')
+      } else stalled = 0
+      d = await this.reobserve(first, () => observe(), io, color)
+    }
+    await io.play(leg.settle())
+    throw new Error('The keep-clear route took too long. Try a closer destination.')
   }
 
   private goal(d: Decision): Point {

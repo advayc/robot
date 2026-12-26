@@ -1,0 +1,121 @@
+{
+  "warmstart_control_rmse": {
+    "forward": 0.0002335863114432237,
+    "back": 0.0002335863114432237,
+    "slideLeft": 0.00033133332527946065,
+    "slideRight": 0.00033133332527946065,
+    "left": 0.00030267492492800057,
+    "right": 0.00030267492492800057
+  },
+  "validation": {
+    "seed": 913,
+    "episodes_per_skill": 3,
+    "tests": {
+      "forward": {
+        "command": [
+          0.13899090909090908,
+          0,
+          0
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.13831204175949097,
+        "samples": [
+          {
+            "forward_m": 0.4326862692832947,
+            "lateral_m": -0.01072712242603302,
+            "yaw_rad": -0.0690450668334961,
+            "max_tilt_rad": 0.043518032878637314,
+            "min_height_m": 0.09335508197546005,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.4236288368701935,
+            "lateral_m": 0.02224109321832657,
+            "yaw_rad": 0.040123820304870605,
+            "max_tilt_rad": 0.043267957866191864,
+            "min_height_m": 0.09325867146253586,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.4299960136413574,
+            "lateral_m": 0.007014565169811249,
+            "yaw_rad": 0.0230331402271986,
+            "max_tilt_rad": 0.05227828025817871,
+            "min_height_m": 0.09311770647764206,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      },
+      "stand": {
+        "command": [
+          0,
+          0,
+          0
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.0027323460672050714,
+        "samples": [
+          {
+            "forward_m": -8.704440915607847e-06,
+            "lateral_m": -1.126059032685589e-07,
+            "yaw_rad": 0.0007203221321105957,
+            "max_tilt_rad": 0.0,
+            "min_height_m": 0.09797419607639313,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 8.211600652430207e-05,
+            "lateral_m": -8.105052984319627e-08,
+            "yaw_rad": 0.0020807981491088867,
+            "max_tilt_rad": 0.0,
+            "min_height_m": 0.09797371923923492,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": -0.0003592387947719544,
+            "lateral_m": 1.2434611562639475e-08,
+            "yaw_rad": -0.0008022785186767578,
+            "max_tilt_rad": 0.0,
+            "min_height_m": 0.09797445684671402,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      }
+    },
+    "supportedSkills": [
+      "forward",
+      "stand"
+    ],
+    "total_trials": 6,
+    "total_passed": 6,
+    "score": -0.07052219391334802
+  },
+  "settings": {
+    "robot": "quad4",
+    "control_steps": 4,
+    "prior": true,
+    "modes": [
+      "forward",
+      "stand"
+    ],
+    "seed": 42,
+    "backend": "cpu",
+    "worlds": 8,
+    "horizon": 128
+  },
+  "device": "cpu",
+  "mujoco": "4.2.0",
+  "torch": "2.6.0+cpu"
+}

@@ -1,5 +1,5 @@
 import type { Robot } from '../sim/physics'
-import type { Skill } from './types'
+import type { Color, Skill } from './types'
 
 const numbers: Record<string, number> = {
   zero: 0,
@@ -84,6 +84,8 @@ export interface Clause {
   repeat: number
   measure?: number
   unit?: string
+  /** An explicit painted marker to keep clear of while walking to a goal. */
+  avoid?: Color
 }
 
 /** Handle sequence, repetition and physical units separately from neural task selection. */
@@ -109,6 +111,9 @@ export function parse(input: string): Clause[] {
       /\b(\d+)\s+(push[ -]?ups|spins|bows|waves|laps)\b/g,
       (_, n, action) => action + ' ' + n + ' times',
     )
+    .replace(/,\s*(?=(?:while )?avoiding\b|(?:and )?(?:stay|steer) clear of\b)/g, ' ')
+    .replace(new RegExp('\\b(?:first|next|finally),\\s+(?=(?:' + verbs + ')\\b)', 'g'), '')
+    .replace(/\band\s+(?=(?:stay|steer) clear of\b)/g, ' & ')
     .replace(/\bafter that\b/g, 'then')
     .replace(/\band\s+then\b/g, 'then')
     .replace(/\bfollowed by\b/g, 'then')
@@ -123,7 +128,7 @@ export function parse(input: string): Clause[] {
   const parts = paired.split(/\s*(?:\bthen\b|[;,\n]|[.!?](?=\s|$))\s*/g).filter(Boolean)
   const result: Clause[] = []
   for (let part of parts) {
-    part = part.replace(/^and\s+/, '')
+    part = part.replace(/^(?:and\s+)?(?:(?:first|next|finally)\s*:?\s+)?/, '')
     const after = part.split(/\s+after\s+/)
     const ordered = after.length === 2 ? after.reverse() : part.split(/\s+before\s+/)
     for (const command of ordered) {
@@ -132,7 +137,23 @@ export function parse(input: string): Clause[] {
         ? (({ twice: 2, thrice: 3, once: 1 } as Record<string, number>)[repeat[0]] ?? parseInt(repeat[0]))
         : 1
       if (n < 1 || n > 12) throw new Error('Use between 1 and 12 repetitions.')
-      const text = command.replace(/\b(twice|thrice|once|\d+\s+times?)\b/, '').trim()
+      let text = command.replace(/\b(twice|thrice|once|\d+\s+times?)\b/, '').trim()
+      const avoid = text.match(
+        /\s+(?:(?:while )?avoiding|(?:and )?(?:stay|steer) clear of)\s+(?:the )?(red|blue|green|yellow|purple|orange)(?: marker| target| pad)?$/,
+      )
+      if (avoid) {
+        text = text.slice(0, avoid.index).trim()
+        if (
+          !/^(?:(?:please|robot)\s+)*(?:go|walk|move|trot|head|return|travel)\s+(?:to|towards?|over to)\b/.test(
+            text,
+          )
+        )
+          throw new Error('Use a destination with avoidance, e.g. “walk to red avoiding blue”.')
+        const goal = text.match(/\b(red|blue|green|yellow|purple|orange)\b/g)
+        if (goal?.length !== 1 || goal[0] === avoid[1])
+          throw new Error('Name a different destination and keep-clear marker.')
+      } else if (/\b(?:avoid|avoiding|clear of)\b/.test(text))
+        throw new Error('Name one keep-clear marker, e.g. “walk to red avoiding blue”.')
       if ((text.match(/\b(?:red|blue|green|yellow|purple|orange)\b/g)?.length ?? 0) > 2)
         throw new Error('Use “then” between instructions that name more than two targets.')
       const amount = text.match(
@@ -146,6 +167,7 @@ export function parse(input: string): Clause[] {
           repeat: n,
           measure: amount ? Number(amount[1] ?? amount[3]) : undefined,
           unit: amount?.[2] ?? amount?.[4],
+          ...(avoid ? { avoid: avoid[1] as Color } : {}),
         })
     }
   }

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fdfdfc" />
+    <script>
+      try {
+        const saved = localStorage.getItem('robot.theme')
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch {}
+    </script>
+    <title>Robot · Embodiment lab</title>
+    <meta
+      name="description"
+      content="Explore the actual Unitree Go2 MuJoCo model and measured, torque-limited pose control before training a locomotion policy."
+    />
+    <link rel="icon" href="./brand/mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="./about" aria-label="About Robot">robot</a>
+      <nav aria-label="Pages">
+        <a href="./">Simulator</a>
+        <a href="./learn" class="hide-small">Learn</a>
+        <a aria-current="page" href="./embodiments">Embodiments</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap embodiment-main">
+      <div class="lab-intro">
+        <p class="eyebrow">Embodiment lab · 01</p>
+        <h1>Get to know a new body.</h1>
+        <p class="lead">
+          Test a real robot model in simulation before teaching it to move with a learned policy.
+        </p>
+      </div>
+      <div class="embodiment-layout">
+        <section class="body-stage" aria-label="Unitree Go2 3D simulation">
+          <div class="stage-title">
+            <div>
+              <p class="eyebrow">Unitree Robotics · Menagerie</p>
+              <h2>Go2</h2>
+              <p>Quadruped · 12 torque actuators</p>
+            </div>
+            <span class="mode-tag">PHYSICS TEST</span>
+          </div>
+          <canvas
+            id="go2-canvas"
+            tabindex="0"
+            aria-label="Unitree Go2 physical simulation. Drag to orbit or use zoom."
+          ></canvas>
+          <div class="stage-footer">
+            <span id="model-state" role="status" data-state="loading">Loading model…</span>
+            <span class="number" id="go2-time">0.00 s</span>
+          </div>
+        </section>
+        <aside class="control-rail" aria-label="Pose controls and live observations">
+          <div class="control-section">
+            <p class="eyebrow">Controller</p>
+            <h2>Test a pose.</h2>
+            <p>
+              Each motor applies torque using measured joint position and velocity. No joint or body is
+              teleported during a run.
+            </p>
+            <div class="pose-actions">
+              <button type="button" id="go2-stand" class="action primary" disabled>Stand</button>
+              <button type="button" id="go2-crouch" class="action" disabled>Crouch</button>
+              <button type="button" id="go2-pause" class="action" disabled>Pause</button>
+              <button type="button" id="go2-reset" class="action" disabled>Reset</button>
+            </div>
+            <p id="go2-error" role="alert" hidden></p>
+          </div>
+          <div class="control-section">
+            <p class="eyebrow">Live measurements</p>
+            <dl class="go2-metrics">
+              <div>
+                <dt>Body height</dt>
+                <dd id="go2-height">—</dd>
+              </div>
+              <div>
+                <dt>Body tilt</dt>
+                <dd id="go2-tilt">—</dd>
+              </div>
+              <div>
+                <dt>Foot contacts</dt>
+                <dd id="go2-feet">—</dd>
+              </div>
+              <div>
+                <dt>Peak applied torque</dt>
+                <dd id="go2-torque">—</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="control-section">
+            <p class="eyebrow">Actual / commanded</p>
+            <h2>Joint feedback</h2>
+            <div class="joint-scroll" role="region" aria-label="Scrollable joint feedback" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Motor</th>
+                    <th scope="col">Actual (rad)</th>
+                    <th scope="col">Target (rad)</th>
+                    <th scope="col">N·m</th>
+                  </tr>
+                </thead>
+                <tbody id="go2-joints"></tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <section class="embodiment-note">
+        <div>
+          <p class="eyebrow">Model source</p>
+          <h2>Real model. Limited controller.</h2>
+        </div>
+        <div>
+          <p>
+            Based on the
+            <a
+              href="https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/unitree_go2"
+              >official Unitree Go2 MuJoCo Menagerie description</a
+            >, distributed under <a href="./licenses/unitree-go2.txt">BSD-3-Clause</a>. The original motor
+            torque limits, inertial bodies and collision shapes are retained. Visual meshes are condensed
+            for the browser.
+          </p>
+          <p>
+            This is an isolated simulation stand/crouch test, not a learned locomotion policy. Language
+            control, policy transfer and physical hardware control are not enabled for this embodiment.
+          </p>
+        </div>
+      </section>
+      <a class="button" href="./?robot=go2">Open Go2 in the main simulator</a>
+    </main>
+    <script type="module" src="/src/browser/embodiments.ts"></script>
+  </body>
+</html>

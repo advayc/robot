@@ -3,6 +3,7 @@ import { chromium } from 'playwright'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
+import { buildBrowser } from '../scripts/build-browser.mjs'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 
@@ -13,6 +14,7 @@ const root = 'artifacts/film/' + edition
 const width = board ? 960 : settings.width,
   height = board ? 540 : settings.height
 const url = process.env.ROBOT_SERVER
+if (!url) await buildBrowser()
 const server = url
   ? null
   : await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false, watch: null } })

@@ -18,9 +18,17 @@ npm run build
 npm start
 ```
 
-The launcher opens [127.0.0.1:5193](http://127.0.0.1:5193/) or prints another loopback address if that port is busy. Keep the terminal open, then press Ctrl+C to stop. `npm run dev` runs Vite during development. After changing code or public assets, run `npm run build` to refresh the launcher’s copy. Opening `index.html` directly cannot start the model worker.
+The launcher opens [127.0.0.1:5193](http://127.0.0.1:5193/) or prints another loopback address if that port is busy. Keep the terminal open, then press Ctrl+C to stop. `npm run dev` runs Next.js during development and watches the browser runtime bundles. After changing code or public assets, run `npm run build` to refresh the launcher’s copy. Opening `index.html` directly cannot start the model worker.
 
 Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the top bar switches themes. Robot follows your system setting until you pick a theme. Your selection and taught examples are stored in this browser for this site. The simulator runs locally. Training on your computer requires no online account.
+
+## Site architecture and deployment
+
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+
+Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel runs the same Next.js build and hosts only the generated `dist/` files. In `vercel.json`, `framework: null` selects static hosting (the Other preset); the Next.js server preset instead expects a server routes manifest, which is deliberately not part of the portable export. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
+
+Run `npm run test:site` after the build to check the Next routes, loaded diagrams, local theme, UI interactions, and browser simulation.
 
 ## Try a command
 
@@ -35,6 +43,38 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 - Try *Which marker is closest?* Drag a floor marker, ask again, then try *If red is closer than blue, wave, otherwise march* with the biped. The policy sees the change through its overhead RGB image. Its calibrated camera stays the same in dark mode.
 - For the arms, reset the scene and try *Sort all three cubes*. Each hand grips a real simulated block. **Follow** brings the camera close to the working gripper.
 - Drag to orbit, right-drag to pan and scroll to zoom. **1**, **2** and **3** change views. **Space** pauses or resumes, **Esc** stops, and **R** resets. **Inspect joints** shows the actual and commanded joint values, the last decision and the raw camera image.
+
+## Phase 1–2 development preview
+
+The optional [learned locomotion controller](docs/continuous-browser.md) drives actual MuJoCo joint targets from live state using a matching exported PPO model. Reset a walker, choose **Teach → Load bundled policy**, inspect its qualification, then explicitly enable the supported skills. Try `Walk forward 20 cm, then stand` on the six-servo quadruped. Existing movement remains the default.
+
+You can now redirect a running instruction at the next movement boundary without resetting the world and add painted-marker keep-clear constraints. See the [phase 2 commands](docs/phase2-control.md), [training and Colab guide](docs/locomotion.md), [development evidence and limits](docs/phase1-2-preview.md), and [60 fps recording instructions](film/README.md#phase-1–2-development-demos).
+
+Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for the original Unitree body’s simulated torque-controlled stand, crouch and return-to-stand. The same controller is available in the [embodiment details lab](https://robots.advay.ca/embodiments). This pose-only body includes all 398,432 official visual triangles, with calibrated material rendering and live contact shading. It is not a trained Go2 VLA/locomotion policy or a CUDA benchmark.
+
+## How learned movement works
+
+![Control loop showing the VLA and planner choosing a fitted-gait or opt-in ONNX PPO controller, with MuJoCo and feedback closing the loop](public/media/diagrams/control-loop.svg)
+
+[Editable Excalidraw diagram](public/media/diagrams/control-loop.excalidraw) · [Browser controller guide](docs/continuous-browser.md) · [Natural-language planner guide](docs/phase2-control.md)
+
+The VLA and planner still choose a skill and target. The optional PPO model reads live simulated joint and base state at its control interval and produces continuous bounded actuator positions. MuJoCo advances the robot under gravity and contacts; feedback informs the next control. Matching robot/ONNX checks and per-skill qualifications gate use, and the legacy controller remains the default.
+
+![Training pipeline showing Colab CUDA and optional Warp worlds, checkpoints and ONNX export, held-out qualification, then local browser WebGPU or WASM and MuJoCo WASM](public/media/diagrams/training-pipeline.svg)
+
+[Editable Excalidraw diagram](public/media/diagrams/training-pipeline.excalidraw) · [Detailed training instructions](docs/locomotion.md) · [Colab notebook](notebooks/Learned_locomotion.ipynb) · [Open in Colab](https://colab.research.google.com/github/advayc/vla-sim/blob/main/notebooks/Learned_locomotion.ipynb)
+
+| Layer | What it does |
+| --- | --- |
+| **NVIDIA CUDA / PyTorch** | Explicitly selected training device for PPO model and optimizer. |
+| **MuJoCo Warp** | Optional CUDA-batched physics backend. CPU MuJoCo remains available for reproducible diagnostics. |
+| **ONNX Runtime Web** | Local browser inference via WebGPU when available, with WASM fallback. Browser MuJoCo itself stays WASM. |
+
+To create a Colab kit, run `python scripts/package_locomotion.py`. Open the notebook, select a GPU runtime, upload `artifacts/Robot-locomotion-training.zip` (or fetch an exact public revision in the notebook), start with the bounded budget, and download the matching ONNX/JSON, checkpoints and evaluation before disconnecting. A real Colab Tesla T4 run compiled Warp CUDA kernels, processed 256 policy transitions across four worlds, completed one PPO update, and produced an exact export that passed 16/16 separate native CPU MuJoCo holdout trials. [Run evidence and checksums](docs/locomotion.md#verified-colab-t4-integration-run). This is a bounded GPU training-path proof, not a speed or train-from-scratch benchmark. Browser WebGPU and the earlier CPU policy artifacts are separate evidence.
+
+The [phase 1–2 evidence report](docs/phase1-2-preview.md) describes the tested capabilities and what remains out of scope. On the site, see [Learned control and GPU training](https://robots.advay.ca/learn#learned-control).
+
+Both diagrams are editable vector Excalidraw scenes. Their SVG previews are generated from the same scene geometry; run `python scripts/learning_diagrams.py` to reproduce them.
 
 ## Make it yours
 

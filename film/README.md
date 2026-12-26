@@ -62,3 +62,17 @@ Early cuts established camera distance, timing and synchronized contact sounds. 
 The launch edit shows three workbench commands in order: the twin arms build a tower, Spot bows twice, and the biped faces red and taps its foot twice. It uses eased zooms over [the dark background](dark.png) and a [plucked-synth score](score.py). Watch the [launch edit](../public/media/robot-launch.mp4).
 
 After building the app, run `node film/record.mjs --launch`, then `.venv/bin/python film/promo.py` to cut the film, generate the score and render the site poster. The edit XML, shot clips, score and cue files live in `artifacts/film/promo-v04/`.
+
+## Phase 1–2 development demos
+
+The preview adds independently sampled **60 fps**, 1920 × 1080, silent MP4s with the existing dark backdrop, rounded framing and eased zoom, with no external title, subtitle, footer, logo or development labels. The language shots operate the actual production UI, capture every 16/17 ms video-clock increment, and assert the visible final outcome and measured pose. The learned-motion studio shot runs the actual six-servo quadruped ONNX actor in the browser and records the resulting actuator targets; it then replays those targets through fixed-step MuJoCo, confirms the final qpos to 1e-7 and renders 60 temporal samples per simulated second. It is a deterministic replay of a real rollout, not live UI footage or a manually animated pose. The video clips are generated outputs under the ignored `artifacts/film/phase-demos/` folder.
+
+```sh
+npm ci
+npm run build
+node film/phase-record.mjs
+node film/phase-stage-record.mjs
+python film/phase-finish.py
+```
+
+Use `SHOT=learned-policy-ui`, `SHOT=learned-turn-ui`, `SHOT=language-redirect` or `SHOT=language-detour` with the screen recorder for individual language shots. `--board` renders lower-rate framing checks only; these are not final 60 fps clips. Set `CHROME_EXECUTABLE` for an installed compatible Chromium or use the repository's usual Playwright Chromium. `DEMO_LIGHTWEIGHT=1` disables the optional ambient detail pass through the UI for slower software renderers. The screen sequence deliberately shows 4× simulator playback where selected. The finish script checks native frame counts, dimensions and frame rates, decodes all output frames, retains actual capture cadence, and adds no soundtrack or frame interpolation. Per-shot JSON files include capture clock, simulator status, measured coordinates and whether an independently captured frame matched the previous one.

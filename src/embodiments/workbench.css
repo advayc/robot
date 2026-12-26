@@ -1,0 +1,232 @@
+/* Pose-only Go2 selection is part of the same workbench grid, theme and header. */
+#go2-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -4px;
+}
+#go2-canvas:active {
+  cursor: grabbing;
+}
+#go2-stage .caption p {
+  white-space: normal;
+}
+.go2-stage-note,
+.go2-transport {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.go2-stage-note {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 16px;
+}
+.go2-transport {
+  bottom: 21px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 15px;
+  white-space: nowrap;
+  color: var(--slate);
+  pointer-events: none;
+}
+.go2-transport strong {
+  font: 550 13px var(--mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#go2-rail {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-left: 1px solid var(--line);
+}
+.go2-pane {
+  padding: clamp(23px, 3.25vh, 42px) clamp(20px, 2.05vw, 30px);
+}
+.go2-pane .pane-title {
+  margin-bottom: 16px;
+}
+.go2-pane .pane-title h2 {
+  font-size: clamp(22px, 1.8vw, 29px);
+}
+#model-state {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.go2-tag {
+  color: var(--slate);
+  font: 550 10px/1.6 var(--mono);
+  letter-spacing: 0.055em;
+  margin-bottom: 10px;
+}
+.go2-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.go2-actions button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--cloud);
+  border: 1px solid var(--button-edge);
+  font-size: 14px;
+  font-weight: 600;
+}
+.go2-actions button:not(:disabled):hover {
+  background: var(--pressed);
+}
+.go2-actions button.go2-primary {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+.go2-actions button.go2-primary:not(:disabled):hover {
+  background: var(--hover);
+}
+.go2-actions button:disabled {
+  opacity: 0.5;
+}
+.go2-divider {
+  border-top: 1px solid var(--line);
+  margin: 23px 0 20px;
+}
+.go2-readings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.go2-readings div {
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: var(--cloud);
+  border: 1px solid var(--line);
+}
+.go2-readings dt {
+  font-size: 11px;
+  color: var(--slate);
+}
+.go2-readings dd {
+  font: 560 16px/1.45 var(--mono);
+  margin-top: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.go2-table-title {
+  margin: 23px 0 9px;
+}
+.go2-joint-scroll {
+  max-height: 160px;
+  overflow: auto;
+  border-bottom: 1px solid var(--line);
+}
+.go2-joint-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.go2-joint-scroll :is(th, td) {
+  text-align: right;
+  padding: 6px 3px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.go2-joint-scroll :is(th, td):first-child {
+  text-align: left;
+}
+.go2-joint-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  color: var(--slate);
+  z-index: 1;
+}
+.go2-joint-scroll td {
+  font-family: var(--mono);
+}
+.go2-controller-note {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  color: var(--slate);
+}
+.go2-controller-note h3 {
+  font-size: 13px;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+.go2-controller-note p {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.go2-controller-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 9px;
+  font-size: 12px;
+  font-weight: 550;
+}
+#go2-error {
+  margin-top: 12px;
+  color: var(--alert);
+  font-size: 13px;
+}
+#bar button:disabled {
+  cursor: default;
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  #bar {
+    gap: 24px;
+  }
+  #bar nav {
+    gap: 14px;
+  }
+  #model-state {
+    font-size: 11px;
+  }
+}
+@media (max-width: 800px) {
+  #go2-rail {
+    overflow: visible;
+    border-left: 0;
+  }
+  .go2-pane {
+    max-width: 600px;
+    margin: auto;
+    padding: 24px var(--pad) 36px;
+  }
+  #go2-stage .caption p {
+    max-width: 230px;
+  }
+  .go2-transport {
+    bottom: 15px;
+  }
+  #bar nav {
+    gap: 6px;
+    font-size: clamp(11px, 3.5vw, 14px);
+  }
+  #bar nav button {
+    white-space: nowrap;
+  }
+  .go2-joint-scroll {
+    max-height: 210px;
+  }
+}

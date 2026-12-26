@@ -2,8 +2,10 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
+import { buildBrowser } from '../scripts/build-browser.mjs'
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
+await buildBrowser()
 const server = await createServer({
   server: { host: '127.0.0.1', port: 0, open: false, hmr: false, watch: null },
 })

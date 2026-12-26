@@ -41,6 +41,12 @@ export class World {
     this.reset()
     this.neutral = this.ctrl.slice()
   }
+  /** Bind imported locomotion weights to the exact source model, not just its joint count. */
+  async modelFingerprint() {
+    if (!globalThis.crypto?.subtle) throw new Error('Model verification requires a secure origin.')
+    const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(this.xml))
+    return Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, '0')).join('')
+  }
   sandbox() {
     return new World(this.engine, this.kind, this.xml, this.library)
   }

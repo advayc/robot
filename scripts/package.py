@@ -73,22 +73,17 @@ if __name__ == "__main__":
     opts = p.parse_args()
     OUT.mkdir(exist_ok=True)
     if opts.target != "training":
+        if not (ROOT / "dist/index.html").is_file() or not (ROOT / "dist/runtime/index.js").is_file():
+            raise FileNotFoundError("Build the complete Next site with npm run build first.")
         pack(
             "Robot-local",
             [
                 "Robot.command",
                 "scripts/serve.py",
                 "examples/tuned.onnx",
-                "dist/index.html",
-                "dist/about.html",
-                "dist/learn.html",
-                "dist/manifest.webmanifest",
-                "dist/brand/*",
-                "dist/media/launch-poster.jpg",
-                "dist/assets/*",
-                "dist/model/*",
-                "dist/robots/*",
-                "dist/licenses/*",
+                # Next exports static HTML, browser chunks, fonts, models,
+                # route payloads and all other public assets into dist/.
+                "dist/**/*",
             ],
             INSTRUCTIONS,
         )

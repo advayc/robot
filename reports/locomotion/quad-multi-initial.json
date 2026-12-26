@@ -1,0 +1,336 @@
+{
+  "warmstart_control_rmse": {
+    "forward": 0.00028973994949628635,
+    "back": 0.00028973994949628635,
+    "slideLeft": 0.0003867759797075069,
+    "slideRight": 0.00038677597970750686,
+    "left": 0.00033048219545723574,
+    "right": 0.00033048219545723574
+  },
+  "validation": {
+    "seed": 913,
+    "episodes_per_skill": 3,
+    "tests": {
+      "forward": {
+        "command": [
+          0.13233090909090908,
+          0,
+          0
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.22204767167568207,
+        "samples": [
+          {
+            "forward_m": 0.34804823994636536,
+            "lateral_m": 0.013988316059112549,
+            "yaw_rad": 0.02566838264465332,
+            "max_tilt_rad": 0.0721425712108612,
+            "min_height_m": 0.09478358179330826,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.3979259431362152,
+            "lateral_m": 0.01986698806285858,
+            "yaw_rad": 0.046001311391592026,
+            "max_tilt_rad": 0.07376255095005035,
+            "min_height_m": 0.09481988102197647,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.396987646818161,
+            "lateral_m": 0.025638356804847717,
+            "yaw_rad": 0.07555413246154785,
+            "max_tilt_rad": 0.0732414647936821,
+            "min_height_m": 0.0947577953338623,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      },
+      "stand": {
+        "command": [
+          0,
+          0,
+          0
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.0025625957641750574,
+        "samples": [
+          {
+            "forward_m": 0.0003274341579526663,
+            "lateral_m": 3.991881385445595e-07,
+            "yaw_rad": 0.0013384819030761719,
+            "max_tilt_rad": 0.0,
+            "min_height_m": 0.0979611948132515,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": -1.1938796887989156e-05,
+            "lateral_m": -1.950866135302931e-10,
+            "yaw_rad": 5.984306335449219e-05,
+            "max_tilt_rad": 0.0,
+            "min_height_m": 0.09796170145273209,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.0002312527212779969,
+            "lateral_m": 5.01469912705943e-07,
+            "yaw_rad": -0.00046455860137939453,
+            "max_tilt_rad": 0.0,
+            "min_height_m": 0.09796308726072311,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      },
+      "back": {
+        "command": [
+          -0.13233090909090908,
+          0,
+          0
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.15922074019908905,
+        "samples": [
+          {
+            "forward_m": -0.39390644431114197,
+            "lateral_m": 0.016485080122947693,
+            "yaw_rad": -0.03460848331451416,
+            "max_tilt_rad": 0.07296235859394073,
+            "min_height_m": 0.09470847249031067,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": -0.40277498960494995,
+            "lateral_m": 0.009006902575492859,
+            "yaw_rad": 0.003644227981567383,
+            "max_tilt_rad": 0.07169713824987411,
+            "min_height_m": 0.0948176383972168,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": -0.4110671579837799,
+            "lateral_m": 0.025424793362617493,
+            "yaw_rad": -0.08848899602890015,
+            "max_tilt_rad": 0.06987342238426208,
+            "min_height_m": 0.09474898874759674,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      },
+      "slideLeft": {
+        "command": [
+          0,
+          0.038854545454545454,
+          0
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.4502829611301422,
+        "samples": [
+          {
+            "forward_m": 0.02864280715584755,
+            "lateral_m": 0.10444356501102448,
+            "yaw_rad": -0.11252570152282715,
+            "max_tilt_rad": 0.04011760279536247,
+            "min_height_m": 0.09435755759477615,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.01088997907936573,
+            "lateral_m": 0.11915924400091171,
+            "yaw_rad": -0.06861424446105957,
+            "max_tilt_rad": 0.04411134868860245,
+            "min_height_m": 0.0943446010351181,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.03510158509016037,
+            "lateral_m": 0.10691140592098236,
+            "yaw_rad": -0.16534006595611572,
+            "max_tilt_rad": 0.038344088941812515,
+            "min_height_m": 0.09428142756223679,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      },
+      "slideRight": {
+        "command": [
+          0,
+          -0.038854545454545454,
+          0
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.28347885608673096,
+        "samples": [
+          {
+            "forward_m": 0.01872286945581436,
+            "lateral_m": -0.11823441088199615,
+            "yaw_rad": 0.0010650159092620015,
+            "max_tilt_rad": 0.03843105956912041,
+            "min_height_m": 0.09439394623041153,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.030810393393039703,
+            "lateral_m": -0.11760451644659042,
+            "yaw_rad": 0.053299546241760254,
+            "max_tilt_rad": 0.03587481379508972,
+            "min_height_m": 0.09429237246513367,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": 0.014229856431484222,
+            "lateral_m": -0.12162931263446808,
+            "yaw_rad": -0.08670616149902344,
+            "max_tilt_rad": 0.04477143660187721,
+            "min_height_m": 0.09433118253946304,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      },
+      "left": {
+        "command": [
+          0,
+          0,
+          0.9175854545454545
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.17449645698070526,
+        "samples": [
+          {
+            "forward_m": -0.008304907009005547,
+            "lateral_m": -0.005517214071005583,
+            "yaw_rad": 2.857974052429199,
+            "max_tilt_rad": 0.05936753377318382,
+            "min_height_m": 0.09455736726522446,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": -0.012681078165769577,
+            "lateral_m": 0.002851111814379692,
+            "yaw_rad": 2.9054884910583496,
+            "max_tilt_rad": 0.06044670566916466,
+            "min_height_m": 0.09454342722892761,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": -0.015071660280227661,
+            "lateral_m": -0.001502515864558518,
+            "yaw_rad": 2.9136064052581787,
+            "max_tilt_rad": 0.05768618732690811,
+            "min_height_m": 0.09448307752609253,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      },
+      "right": {
+        "command": [
+          0,
+          0,
+          -0.9175854545454545
+        ],
+        "seconds": 3.3000000000000003,
+        "trials": 3,
+        "passed": 3,
+        "qualified": true,
+        "score": -0.2251749038696289,
+        "samples": [
+          {
+            "forward_m": -0.01951177790760994,
+            "lateral_m": 0.0006256420165300369,
+            "yaw_rad": -2.870612144470215,
+            "max_tilt_rad": 0.057863734662532806,
+            "min_height_m": 0.09449298679828644,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": -0.006886722519993782,
+            "lateral_m": 0.009342396631836891,
+            "yaw_rad": -2.9084229469299316,
+            "max_tilt_rad": 0.056861504912376404,
+            "min_height_m": 0.0945722907781601,
+            "fell": false,
+            "pass_gate": true
+          },
+          {
+            "forward_m": -0.021982822567224503,
+            "lateral_m": -0.0031562792137265205,
+            "yaw_rad": -2.908172607421875,
+            "max_tilt_rad": 0.05834920331835747,
+            "min_height_m": 0.09459926933050156,
+            "fell": false,
+            "pass_gate": true
+          }
+        ]
+      }
+    },
+    "supportedSkills": [
+      "forward",
+      "stand",
+      "back",
+      "slideLeft",
+      "slideRight",
+      "left",
+      "right"
+    ],
+    "total_trials": 21,
+    "total_passed": 21,
+    "score": -0.2167520265294505
+  },
+  "settings": {
+    "robot": "quad",
+    "control_steps": 4,
+    "prior": true,
+    "modes": [
+      "forward",
+      "stand",
+      "back",
+      "slideLeft",
+      "slideRight",
+      "left",
+      "right"
+    ],
+    "seed": 67,
+    "backend": "cpu",
+    "worlds": 12,
+    "horizon": 192
+  },
+  "device": "cpu",
+  "mujoco": "4.2.0",
+  "torch": "2.6.0+cpu"
+}

@@ -1,0 +1,60 @@
+/**
+ * Compile the existing browser-only simulator as independent ES modules.
+ * Next owns routing, metadata, HTML, static export and deployment; this small
+ * explicit bundling step keeps Emscripten/ONNX Web Workers out of server
+ * modules and gives them stable same-origin entry points even in a portable ZIP.
+ */
+import { build, context } from 'esbuild'
+import { createRequire } from 'node:module'
+import { mkdir, rm } from 'node:fs/promises'
+
+const require = createRequire(import.meta.url)
+const outdir = 'public/runtime'
+
+const options = {
+  entryPoints: {
+    index: 'src/main.ts',
+    about: 'src/site/about.ts',
+    learn: 'src/site/learn.ts',
+    embodiments: 'src/browser/embodiments.ts',
+    'policy-worker': 'src/model/worker.ts',
+    'locomotion-worker': 'src/model/locomotion-worker.ts',
+  },
+  bundle: true,
+  splitting: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  outdir,
+  assetNames: 'assets/[name]-[hash]',
+  chunkNames: 'chunks/[name]-[hash]',
+  publicPath: '/runtime',
+  minify: true,
+  define: { 'import.meta.env.BASE_URL': '"/"' },
+  // Emscripten's conditional Node branch must remain unreachable in browser
+  // execution. Do not polyfill or bundle Node APIs into the simulator.
+  external: ['node:*', 'module', 'fs', 'path', 'url', 'os', 'worker_threads'],
+  loader: { '.wasm': 'file', '.woff2': 'file', '.woff': 'file' },
+  plugins: [
+    {
+      name: 'browser-binary-url',
+      setup(builder) {
+        builder.onResolve({ filter: /\?url$/ }, ({ path }) => ({
+          path: require.resolve(path.slice(0, -4)),
+        }))
+      },
+    },
+  ],
+}
+
+export async function buildBrowser({ watch = false } = {}) {
+  await rm(outdir, { recursive: true, force: true })
+  await mkdir(outdir, { recursive: true })
+  if (!watch) return build(options)
+  const session = await context(options)
+  await session.rebuild()
+  await session.watch()
+  return session
+}
+
+if (process.argv[1] && new URL(process.argv[1], 'file:').href === import.meta.url) await buildBrowser()

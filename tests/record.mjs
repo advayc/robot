@@ -1,6 +1,6 @@
 import { chromium } from 'playwright'
 import { existsSync } from 'node:fs'
-import { preview } from 'vite'
+import { preview } from '../scripts/preview.mjs'
 import { mkdir, readFile } from 'node:fs/promises'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
 const channel =

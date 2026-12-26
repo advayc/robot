@@ -2,7 +2,7 @@ import type { Decision, Inference, Observation } from './types'
 
 /** Keep text encoding off the physics/rendering thread. Requests never leave this origin. */
 export class Client implements Inference {
-  private worker = new Worker(new URL('./worker.ts', import.meta.url), {
+  private worker = new Worker(new URL('/runtime/policy-worker.js', window.location.origin), {
     type: 'module',
     name: 'robot-policy',
   })

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "kind": "robot-locomotion-policy",
+  "robot": "biped",
+  "modelSha256": "1f0c3d0c7b3a017b7870604fbae573eacfdc39c475109da4095641909c89ca3b",
+  "nq": 14,
+  "nv": 13,
+  "nu": 7,
+  "jointNames": [
+    "right_hip",
+    "right_foot",
+    "left_hip",
+    "left_foot",
+    "left_hand",
+    "right_hand",
+    "neck"
+  ],
+  "qposIndices": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "dofIndices": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "neutralHeight": 0.08199007352846084,
+  "neutralControls": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "actionScales": [
+    0.9,
+    1.1,
+    0.9,
+    1.1,
+    1.6,
+    1.6,
+    1.4
+  ],
+  "controlMin": [
+    -0.9,
+    -1.1,
+    -0.9,
+    -1.1,
+    -2.65,
+    -2.65,
+    -1.4
+  ],
+  "controlMax": [
+    0.9,
+    1.1,
+    0.9,
+    1.1,
+    1.6,
+    1.6,
+    1.4
+  ],
+  "controlIntervalSteps": 2,
+  "timestep": 0.0025,
+  "period": 0.67,
+  "speedScale": 0.05942089552238806,
+  "observationSize": 29,
+  "inputName": "observation",
+  "outputName": "controls",
+  "commandLimits": [
+    0.05942089552238806,
+    0.03235970149253731,
+    1.0336253731343281
+  ],
+  "recommendedCommand": [
+    0.05942089552238806,
+    0.0,
+    0.0
+  ],
+  "modelFile": "biped-ppo.onnx",
+  "onnxSha256": "0d2b0571cbd2faf83cd15f84bcff907edc5fcffbdd3dc1e021dddbb9cd7c3a27",
+  "supportedSkills": [
+    "forward",
+    "stand"
+  ],
+  "validation": {
+    "qualified": true,
+    "episodes": 16,
+    "summary": "16/16 trials on a held-out CPU MuJoCo simulation using exported ONNX; qualified skills: forward, stand"
+  }
+}
