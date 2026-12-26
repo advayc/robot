@@ -1,0 +1,12 @@
+{
+  "commit": "844da6f601adb4f859a0e28c2790d0c85e251d75",
+  "files": {
+    "training/humanoid_sports/g1_dribble_curriculum.py": "903b43792ce5aa802b275c4bc19d25164a2c8811092ba73a2a4732b8d16cd1eb",
+    "training/humanoid_sports/g1_dribble_warp.py": "4adf70200e7f23916c736ebc2e63cbca9d62db99a559ba5fc73306fd33699f95",
+    "training/humanoid_sports/g1_dribble_chain_warp.py": "29d18e780fe2dddf5c5e69af2eeb6a8c42a8a5b75764bc441df2b2a48d6d7a07",
+    "training/humanoid_sports/warp_step_capture.py": "cf61ebf918446858830024da4579efb100ed2a1af63ff4c2737dc6c9841b3b0f",
+    "training/humanoid_sports/colab_process.py": "a9f49904ed5e3bd6efaeccf5745f2a2141361f44d5058caccb21266d5a9644ad",
+    "public/arena/g1-basketball-dribble.xml": "19d001dad70997e4095a27d204b8276939749a373d5d75292be2c26195d9fbcd",
+    "docs/evidence/regulation-dribble/chain-oracle-native.json": "cbee288fdea754a10099344163309c17da34fe776e7fee7dc66d8e6c649c53c3"
+  }
+}

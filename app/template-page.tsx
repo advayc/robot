@@ -15,8 +15,11 @@ type Page =
   | 'humanoid-defense'
   | 'humanoid-pass'
   | 'carry'
+  | 'reciprocal'
   | 'humanoid-badminton'
   | 'g1-locomotion'
+  | 'dodgeball'
+  | 'soccer'
 
 function template(page: Page) {
   // These are first-party, version-controlled DOM templates; never interpolate
@@ -46,9 +49,16 @@ export function pageMetadata(page: Page): Metadata {
   const path =
     page === 'index'
       ? '/'
-      : page === 'badminton' || page === 'basketball' || page === 'carry' || page === 'humanoid-badminton'
+      : page === 'badminton' ||
+          page === 'basketball' ||
+          page === 'carry' ||
+          page === 'reciprocal' ||
+          page === 'humanoid-badminton' ||
+          page === 'dodgeball' ||
+          page === 'soccer'
         ? '/arena/' + page
         : '/' + page
+
   const image = meta('og:image') ?? 'https://robots.advay.ca/brand/share.png'
   return {
     title,

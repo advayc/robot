@@ -1,0 +1,622 @@
+{
+  "sourceSha256": "19d001dad70997e4095a27d204b8276939749a373d5d75292be2c26195d9fbcd",
+  "derivedModelSha256": "8d741f470bb0e01bed9bbe029ec0082d8069b17959cbe476ac0a32f770b13ede",
+  "ballMassKg": 0.14,
+  "ballRadiusM": 0.0889,
+  "search": [
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        -0.35,
+        0.0
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.403537767555999,
+        0.0,
+        0.9331808441019608
+      ],
+      "kinematicContactDistance": [
+        -0.00025622555089876986,
+        -0.00024381578828150396
+      ],
+      "contactNormalZ": [
+        0.9593298399066671,
+        0.9568952230975327
+      ],
+      "contactNormalX": [
+        0.0015266263556617716,
+        -0.0015139677669199292
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 283,
+      "longestBothContactS": 0.482,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.6930904469824053,
+        -0.0002272612798511018,
+        0.0772943489304887
+      ],
+      "ballFinalSpeedMps": 3.4756049393500206,
+      "peakTiltRad": 0.03954744021821644,
+      "minPelvisM": 0.7846146834183443,
+      "maxForceRatio": 0.2565229205852311,
+      "finalRootSpeedMps": 0.002341853399471671,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        0.35,
+        0.0
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.38635757679717386,
+        0.0,
+        0.778135167140319
+      ],
+      "kinematicContactDistance": [
+        -0.0003008021662406629,
+        -0.00020146156882536181
+      ],
+      "contactNormalZ": [
+        0.3894125891886303,
+        0.4075258060465587
+      ],
+      "contactNormalX": [
+        -0.0009035218280288115,
+        0.000818361324238124
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 290,
+      "longestBothContactS": 0.58,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.4652254473893922,
+        0.00046331417152775905,
+        0.08195898295144714
+      ],
+      "ballFinalSpeedMps": 3.110137310941014,
+      "peakTiltRad": 0.03821110329332231,
+      "minPelvisM": 0.7846067029790711,
+      "maxForceRatio": 0.24765656613051815,
+      "finalRootSpeedMps": 0.00324711714695883,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        -0.55,
+        0.0
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.39686642342958295,
+        0.0,
+        0.9646470707630618
+      ],
+      "kinematicContactDistance": [
+        -0.0002480843955663947,
+        -0.00025188091280305136
+      ],
+      "contactNormalZ": [
+        0.9907924756605082,
+        0.9908168558789335
+      ],
+      "contactNormalX": [
+        4.330364894622718e-06,
+        6.512754009077496e-06
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 280,
+      "longestBothContactS": 0.466,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.7250616572878967,
+        1.5101510529030778e-05,
+        0.08116416509327166
+      ],
+      "ballFinalSpeedMps": 3.5694208833181684,
+      "peakTiltRad": 0.03969184471382341,
+      "minPelvisM": 0.7846140070062357,
+      "maxForceRatio": 0.2564769259226613,
+      "finalRootSpeedMps": 0.0019935915278457075,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        0.55,
+        0.0
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.36807209836551846,
+        0.0,
+        0.7313653713565115
+      ],
+      "kinematicContactDistance": [
+        0.01793695197113508,
+        0.017886298415413657
+      ],
+      "contactNormalZ": [
+        0.06517460410580574,
+        0.07771249254743387
+      ],
+      "contactNormalX": [
+        0.003817961567128833,
+        -0.0038265778748010973
+      ],
+      "firstHandContactS": null,
+      "bothContactTicks": 0,
+      "longestBothContactS": 0.0,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.36807209836551846,
+        0.0,
+        0.07881492853054352
+      ],
+      "ballFinalSpeedMps": 3.114201412983533,
+      "peakTiltRad": 0.03764938509831868,
+      "minPelvisM": 0.7845923953130696,
+      "maxForceRatio": 0.23257863686010405,
+      "finalRootSpeedMps": 0.004050138868634624,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        -0.3,
+        0.18
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.41759978788268587,
+        0.0,
+        0.9286331216961169
+      ],
+      "kinematicContactDistance": [
+        -0.00024283605438786549,
+        -0.0002570661473135505
+      ],
+      "contactNormalZ": [
+        0.908951621708285,
+        0.9116396096425313
+      ],
+      "contactNormalX": [
+        0.0010270695093107626,
+        -0.0010470079398019459
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 396,
+      "longestBothContactS": 0.73,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.693228853861041,
+        0.0009698271454553315,
+        0.0793378337090241
+      ],
+      "ballFinalSpeedMps": 3.457275638737841,
+      "peakTiltRad": 0.039652793930998124,
+      "minPelvisM": 0.7846164113598874,
+      "maxForceRatio": 0.2577492516271401,
+      "finalRootSpeedMps": 0.004419164652955809,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        0.3,
+        0.18
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.4074647619142326,
+        0.0,
+        0.7736090499080864
+      ],
+      "kinematicContactDistance": [
+        0.003160471334892556,
+        0.0031563109710444764
+      ],
+      "contactNormalZ": [
+        0.20614958764310787,
+        0.20604065825006312
+      ],
+      "contactNormalX": [
+        0.02283963048937096,
+        0.022845843351096518
+      ],
+      "firstHandContactS": null,
+      "bothContactTicks": 0,
+      "longestBothContactS": 0.0,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.4074647619142326,
+        0.0,
+        0.07742204843825713
+      ],
+      "ballFinalSpeedMps": 3.2131407349141865,
+      "peakTiltRad": 0.03850706740431691,
+      "minPelvisM": 0.7845982823213935,
+      "maxForceRatio": 0.23659295775359523,
+      "finalRootSpeedMps": 0.003885221466633521,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        -0.3,
+        -0.18
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.3827989164468179,
+        0.0,
+        0.9212906293078854
+      ],
+      "kinematicContactDistance": [
+        -0.00026910842479595243,
+        -0.00023087179402590807
+      ],
+      "contactNormalZ": [
+        0.9504418407000078,
+        0.9481444085996328
+      ],
+      "contactNormalX": [
+        0.0026350790588892097,
+        -0.0024955167907680154
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 503,
+      "longestBothContactS": 0.9400000000000001,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.659711530538574,
+        -1.3143139334332784e-05,
+        0.07587073447990868
+      ],
+      "ballFinalSpeedMps": 3.4375455266680848,
+      "peakTiltRad": 0.03929142953770438,
+      "minPelvisM": 0.7846101456877518,
+      "maxForceRatio": 0.25410140061390496,
+      "finalRootSpeedMps": 0.003985268568133751,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        0.3,
+        -0.18
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.36164486317669275,
+        0.0,
+        0.8138905289621464
+      ],
+      "kinematicContactDistance": [
+        -0.00026312736280706406,
+        -0.00023673496083123635
+      ],
+      "contactNormalZ": [
+        0.5444023917926614,
+        0.5464679976169775
+      ],
+      "contactNormalX": [
+        -0.0072978106370718806,
+        0.007091777164404763
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 262,
+      "longestBothContactS": 0.524,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.23249893534161595,
+        0.0003299723590439322,
+        0.07937649277834656
+      ],
+      "ballFinalSpeedMps": 3.2181864154860897,
+      "peakTiltRad": 0.03815057752536007,
+      "minPelvisM": 0.784605388022027,
+      "maxForceRatio": 0.24624283354921053,
+      "finalRootSpeedMps": 0.0029987626525120234,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        -0.48,
+        0.25
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.4197778112666179,
+        0.0,
+        0.9623298795446117
+      ],
+      "kinematicContactDistance": [
+        -0.0002391401218118927,
+        -0.00026089169118037603
+      ],
+      "contactNormalZ": [
+        0.9583247817139039,
+        0.9591764313993546
+      ],
+      "contactNormalX": [
+        0.0017629650331425623,
+        -0.0018100491540561454
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 296,
+      "longestBothContactS": 0.492,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.7438219626447578,
+        0.00010430838827084319,
+        0.0785760059863449
+      ],
+      "ballFinalSpeedMps": 3.551491434490603,
+      "peakTiltRad": 0.039862996485501734,
+      "minPelvisM": 0.784616973663584,
+      "maxForceRatio": 0.25868235396086836,
+      "finalRootSpeedMps": 0.0027137319441700425,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        0.48,
+        0.25
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.3932083145929991,
+        0.0,
+        0.747799269940661
+      ],
+      "kinematicContactDistance": [
+        0.03074194512463696,
+        0.030748213282120088
+      ],
+      "contactNormalZ": [
+        0.04205871891485689,
+        0.04097815301294398
+      ],
+      "contactNormalX": [
+        0.0008479257897444694,
+        -0.0008438536736086136
+      ],
+      "firstHandContactS": null,
+      "bothContactTicks": 0,
+      "longestBothContactS": 0.0,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.3932083145929991,
+        0.0,
+        0.08084011065957744
+      ],
+      "ballFinalSpeedMps": 3.157259640541326,
+      "peakTiltRad": 0.03807911689032628,
+      "minPelvisM": 0.7845956420171939,
+      "maxForceRatio": 0.234572761276675,
+      "finalRootSpeedMps": 0.004047436102197875,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        -0.48,
+        -0.25
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.37448245125427027,
+        0.0,
+        0.9454821585449146
+      ],
+      "kinematicContactDistance": [
+        -0.0002482473029805504,
+        -0.0002517813502274924
+      ],
+      "contactNormalZ": [
+        0.9909434015389221,
+        0.9907517680688658
+      ],
+      "contactNormalX": [
+        0.00018103423661849414,
+        -0.0001770978378317537
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 340,
+      "longestBothContactS": 0.596,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.6699582554906682,
+        -0.002175396230445604,
+        0.07496476729360653
+      ],
+      "ballFinalSpeedMps": 3.501410439086691,
+      "peakTiltRad": 0.039360861780704186,
+      "minPelvisM": 0.7846113098904246,
+      "maxForceRatio": 0.25365420468055794,
+      "finalRootSpeedMps": 0.0032583199386312036,
+      "passed": false
+    },
+    {
+      "params": [
+        -0.85,
+        1.5,
+        0,
+        0.6,
+        0.15,
+        0.48,
+        -0.25
+      ],
+      "dropHeightM": 0.025,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "initialBall": [
+        0.3483064148377194,
+        0.0,
+        0.7733612469718182
+      ],
+      "kinematicContactDistance": [
+        -0.0002492623749599382,
+        -0.00025071667077150583
+      ],
+      "contactNormalZ": [
+        0.43390748886672204,
+        0.4328447645247154
+      ],
+      "contactNormalX": [
+        0.000904688588672122,
+        -0.0009118835984391199
+      ],
+      "firstHandContactS": 0.07199999999999207,
+      "bothContactTicks": 228,
+      "longestBothContactS": 0.456,
+      "finalHands": 0,
+      "finalPads": 8,
+      "floorTicks": 1,
+      "ballOtherContactGeoms": [],
+      "ballEnd": [
+        0.2535736994474505,
+        -0.0004113822044578748,
+        0.0765923715333314
+      ],
+      "ballFinalSpeedMps": 3.095462721292048,
+      "peakTiltRad": 0.037587531716367625,
+      "minPelvisM": 0.7846006403570817,
+      "maxForceRatio": 0.24271335700571992,
+      "finalRootSpeedMps": 0.0019513935032833994,
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "heldOut": []
+}

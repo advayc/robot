@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "name": "g1-learned-rgb",
+      "elementCount": 35,
+      "arrows": 7,
+      "texts": 20,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1029 633.16",
+      "excalidrawSha256": "fffc8b24e6b8b0ee18ecd4b98ada821102f38c48aee16581f4652a640b581fb8",
+      "svgSha256": "8a81c549e5ce824dfb67ddf5fdac84e22a9a6a18e041646f70b1befe8a50781e"
+    },
+    {
+      "name": "g1-visibility-v2",
+      "elementCount": 27,
+      "arrows": 5,
+      "texts": 15,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1029 617.16",
+      "excalidrawSha256": "89d1c3f9c73213a8835b26c8214db0e7fbbc70c911c1cd8395729a64473fd889",
+      "svgSha256": "1d4b8a10e676096f4a3098cfae695eec00358aa04fa8776ed20e07c20db2f7b2"
+    },
+    {
+      "name": "g1-badminton-side-on-return",
+      "elementCount": 27,
+      "arrows": 5,
+      "texts": 15,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1028 606",
+      "excalidrawSha256": "9c7b5d6f856e36d93267d390f8046648e20948a6a20fa123d1181488b6f56cd5",
+      "svgSha256": "24735448f4bb01e5b326cfc79f2faf4f110dde76acdb78f2cc5dda74ef86dd4e"
+    }
+  ],
+  "editor": "Official @excalidraw/excalidraw 0.18.1 restore + exportToSvg in actual headless Chromium",
+  "scope": "Exact element IDs, normalized text, complete original line layout and visually inspected exported diagrams preserved"
+}

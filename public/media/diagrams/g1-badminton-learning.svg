@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img" aria-labelledby="title desc">
+<title id="title">G1 badminton learning gates</title>
+<desc id="desc">Two physically distinct model paths. The 2ms return teacher is not the official 5ms locomotion actor. Each learned deployment needs independent native and browser tests.</desc>
+<rect width="1080" height="610" fill="#fdfdfc"/>
+<text x="40" y="41.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">BADMINTON / STAGED LEARNING GATES</tspan>
+</text>
+<rect x="40" y="76" width="292" height="115" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="55" y="112.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">2ms sports model</tspan>
+</text>
+<text x="55" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Real racket, shuttle, drag</tspan>
+<tspan x="55" dy="23.94">Physics intercept search</tspan>
+</text>
+<rect x="394" y="76" width="292" height="115" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="409" y="112.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">Teacher qualification</tspan>
+</text>
+<text x="409" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">23/24 train, 12/12 narrow gate</tspan>
+<tspan x="409" dy="23.94">Independent medium 1/4 pilot</tspan>
+</text>
+<rect x="748" y="76" width="292" height="115" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="763" y="112.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">Student gate</tspan>
+</text>
+<text x="763" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">MLP 3/24; retrieval 7/24</tspan>
+<tspan x="763" dy="23.94">Reject unqualified deployment</tspan>
+</text>
+<polyline points="332,134 394,134" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M385.22 138.79 L394 134 L385.22 129.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="686,134 748,134" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M739.22 138.79 L748 134 L739.22 129.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="253" width="292" height="116" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="55" y="289.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">5ms official actor</tspan>
+</text>
+<text x="55" y="320.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Pinned 98→29 trained actor</tspan>
+<tspan x="55" dy="23.94">Real wrist racket</tspan>
+</text>
+<rect x="394" y="253" width="292" height="116" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="409" y="289.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">Physical footwork gate</tspan>
+</text>
+<text x="409" y="320.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">8/8 independent move + settle</tspan>
+<tspan x="409" dy="23.94">No fall, respawn or grip claim</tspan>
+</text>
+<rect x="748" y="253" width="292" height="116" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="763" y="289.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">Arm readiness gate</tspan>
+</text>
+<text x="763" y="320.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">10/20% low posture passes</tspan>
+<tspan x="763" dy="23.94">30% failed · no swing</tspan>
+</text>
+<polyline points="332,311 394,311" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M385.22 315.79 L394 311 L385.22 306.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="686,311 748,311" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M739.22 315.79 L748 311 L739.22 306.21" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="433" width="1000" height="135" rx="12" fill="#f6f8f8" stroke="#c8d0d6" stroke-width="2"/>
+<text x="55" y="469.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="55" dy="0">Promotion rule</tspan>
+</text>
+<text x="55" y="500.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="55" dy="0">Every evaluation is a new physical episode. Teacher search, learned proposals and learned policies are distinct.</tspan>
+<tspan x="55" dy="23.94">A score requires active racket contact, net clearance, legal landing and physical recovery.</tspan>
+<tspan x="55" dy="23.94">No browser-ready learned rally, no learned whole-body sports match, and no GPU-training claim yet.</tspan>
+</text>
+<polyline points="894,369 894,433" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M889.21 424.22 L894 433 L898.79 424.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

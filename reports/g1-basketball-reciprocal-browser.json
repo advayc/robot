@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-production-browser-route-verification",
+  "route": "/arena/reciprocal",
+  "baseTree": "0440fc0",
+  "publicPR6Base": "2160ab8428bf1ac4c7aabfdcbd8e90499a97e85b",
+  "modelSha256": "5a70af44a71c329c0d12184c2adf41c43f96b5528e6944226ac6983105fde5d6",
+  "backend": "Actual Chromium /tmp/chromium, production Next static export, actual MuJoCo WASM",
+  "physicalBodiesMapped": 60,
+  "players": 2,
+  "scenarioOptions": 41,
+  "cases": [
+    {
+      "scenario": "nominal",
+      "command": "exchange",
+      "success": true,
+      "physicalSeconds": 10.400000000000142
+    },
+    {
+      "scenario": "nominal",
+      "command": "no-return-release",
+      "success": false,
+      "physicalSeconds": 10.400000000000142
+    },
+    {
+      "scenario": "stress-8000",
+      "command": "exchange",
+      "success": false,
+      "physicalSeconds": 9.239999999999755
+    },
+    {
+      "scenario": "nominal",
+      "command": "exchange-repeat",
+      "success": true,
+      "physicalSeconds": 10.400000000000142
+    }
+  ],
+  "checks": [
+    "actual nominal free flight .100/.112s and grip2.896/2.914s",
+    "actual negative and stress outcome",
+    "both transfers real 8/8 final pads",
+    "exported actual run result",
+    "repeat reset",
+    "mobile 390x844 no horizontal overflow",
+    "no unexpected external requests/page errors"
+  ],
+  "observedLog": "Actual reciprocal route ready: two G1 CAD bodies, 60 real bindings, 41 reset cases\nActual route nominal #exchange-start success true physical elapsed 10.400000000000142\nActual route nominal #exchange-negative success false physical elapsed 10.400000000000142\nActual route stress-8000 #exchange-start success false physical elapsed 9.239999999999755\nActual route nominal #exchange-start success true physical elapsed 10.400000000000142\nReciprocal live browser, repeat, actual negative/stress, export and mobile all passed.\n"
+}

@@ -1,0 +1,54 @@
+{
+  "shortPass": {
+    "status": "Short pass · physical recovery",
+    "time": 5,
+    "forwardBall": 0.385,
+    "episodes": 1,
+    "floorTicks": 606,
+    "otherContact": "none",
+    "feet": "● ● · 2/2 swings",
+    "force": 62,
+    "tilt": 2.8
+  },
+  "neutral": {
+    "status": "Neutral · no foot contact",
+    "time": 5,
+    "forwardBall": 0,
+    "episodes": 0,
+    "floorTicks": 662,
+    "otherContact": "none",
+    "feet": "● ● · 0/0 swings",
+    "force": 27.7,
+    "tilt": 0.9
+  },
+  "dribble": {
+    "status": "Close dribble · physical recovery",
+    "time": 7,
+    "forwardBall": 0.704,
+    "episodes": 7,
+    "floorTicks": 734,
+    "otherContact": "none",
+    "feet": "● ● · 9/8 swings",
+    "force": 49.9,
+    "tilt": 2.3
+  },
+  "incomplete": {
+    "status": "Incomplete physical skill",
+    "time": 7,
+    "forwardBall": 0.643,
+    "episodes": 8,
+    "floorTicks": 760,
+    "otherContact": "none",
+    "feet": "● ● · 9/8 swings",
+    "force": 53.6,
+    "tilt": 2.4
+  },
+  "pausedWithoutAdvancing": true,
+  "renderPausedPhysicsContinuesAndRedraws": true,
+  "mobileWidths": [
+    390,
+    320
+  ],
+  "axe": 0,
+  "errors": []
+}

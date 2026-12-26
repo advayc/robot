@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "scope": "Opposite-facing actual articulated teammates, exploratory uncalibrated ball-hand material; no robust game claim",
+  "stages": {
+    "teammate_facing_adaptive_bank": {
+      "calibration": 6,
+      "heldout": 16,
+      "selected": {
+        "best": 3,
+        "profile": [
+          1.5,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "scores": [
+          0.0,
+          1.1415034237603758,
+          0.0,
+          2.235235280412023,
+          0.0,
+          1.1024862189344626,
+          0.0
+        ]
+      },
+      "results": {
+        "selected": {
+          "strict": 1,
+          "recovered": 16,
+          "medianSecondVerticalMps": 1.3401739001722908,
+          "medianSecondHorizontalMps": 0.3560806712898597
+        },
+        "static": {
+          "strict": 0,
+          "recovered": 15,
+          "medianSecondVerticalMps": null,
+          "medianSecondHorizontalMps": null
+        },
+        "fixedB": {
+          "strict": 0,
+          "recovered": 10,
+          "medianSecondVerticalMps": null,
+          "medianSecondHorizontalMps": null
+        }
+      }
+    },
+    "teammate_withdraw_bank": {
+      "calibration": 6,
+      "heldout": 16,
+      "selected": {
+        "best": 0,
+        "profile": [
+          0.25,
+          0.08,
+          0.08,
+          0.25,
+          0.0
+        ],
+        "scores": [
+          2.2668565573229618,
+          2.2668565573229618,
+          2.2668565573229618,
+          2.2668565573229618,
+          2.2668565573229618,
+          2.2668565573229618
+        ]
+      },
+      "results": {
+        "selected": {
+          "strict": 2,
+          "recovered": 14,
+          "medianSecondVerticalMps": 1.3794888130875107,
+          "medianSecondHorizontalMps": 0.6031167756655562
+        },
+        "static": {
+          "strict": 2,
+          "recovered": 14,
+          "medianSecondVerticalMps": 1.3794888130875107,
+          "medianSecondHorizontalMps": 0.6031167756655562
+        },
+        "fixedB": {
+          "strict": 0,
+          "recovered": 12,
+          "medianSecondVerticalMps": null,
+          "medianSecondHorizontalMps": null
+        }
+      }
+    },
+    "teammate_impulse_bank": {
+      "calibration": 6,
+      "heldout": 16,
+      "selected": {
+        "best": 5,
+        "profile": [
+          0.6,
+          0.0
+        ],
+        "scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.1929551265111125,
+          0.0
+        ]
+      },
+      "results": {
+        "selected": {
+          "strict": 0,
+          "recovered": 15,
+          "medianSecondVerticalMps": null,
+          "medianSecondHorizontalMps": null
+        },
+        "static": {
+          "strict": 3,
+          "recovered": 15,
+          "medianSecondVerticalMps": 1.4922219814020692,
+          "medianSecondHorizontalMps": 0.3373104858895117
+        },
+        "fixedB": {
+          "strict": 0,
+          "recovered": 13,
+          "medianSecondVerticalMps": null,
+          "medianSecondHorizontalMps": null
+        }
+      }
+    }
+  }
+}

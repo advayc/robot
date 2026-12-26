@@ -1,0 +1,504 @@
+{
+  "passed": true,
+  "actualWorld": "MuJoCo WASM in production browser",
+  "renderingPausedDuringPhysics": true,
+  "currentStateRedrawn": true,
+  "highQualityDefaultObserved": true,
+  "mappedBodies": 60,
+  "triangles": 786540,
+  "scenariosPerMode": 41,
+  "mobileNoOverflow": true,
+  "errors": [],
+  "evidence": [
+    {
+      "scenario": "nominal",
+      "selector": "#exchange-start",
+      "result": {
+        "scenario": "nominal",
+        "mode": "carry-pass",
+        "first": {
+          "success": true,
+          "valid": true,
+          "freeFlightS": 0.0560000000000187,
+          "airborneTravelM": 0.07381282565964989,
+          "horizontalTravelM": 0.021818655267595632,
+          "meanFreeFlightAccelerationMps2": -9.809999999999999,
+          "exclusiveReceiverDualHoldS": 2.834,
+          "initialSenderDualFraction": 1,
+          "floorContactTicks": 0,
+          "forbiddenContactTicks": 0,
+          "finalBallSpeedMps": 0.00552531733627263,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalPalmForcesN": [
+            3.9481489483842136,
+            3.881843674600118
+          ],
+          "maxRootTiltsRad": [
+            0.10522124281226096,
+            0.06612451415327524
+          ],
+          "maxActuatorExcessNm": 0,
+          "peakPalmForcesN": [
+            [
+              54.06786547892401,
+              43.9641244018962
+            ],
+            [
+              43.36103838098353,
+              48.54994313005622
+            ]
+          ],
+          "lastSenderContactS": 15.040000000001692,
+          "firstReceiverContactS": 15.09600000000171,
+          "startTimeS": 13.200000000001078,
+          "endTimeS": 18.000000000000902
+        },
+        "acquisition": {
+          "success": true,
+          "actualSeconds": 0.6000000000000004,
+          "bilateralLoadedGroundedFractionLast200ms": 1,
+          "finalPalmForcesN": [
+            4.108331851936271,
+            4.150511719961717
+          ],
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalBallSpeedMps": 0.001305329249698283,
+          "finalRootSpeedsMps": [
+            0.0020153678265027158,
+            0.0024128425460310946
+          ],
+          "floorTicks": 0,
+          "forbiddenTicks": 0,
+          "receiverContactTicks": 0,
+          "maxActuatorExcessNm": 0,
+          "minRootHeightM": 0.7845973562685367,
+          "maxRootTiltRad": 0.047102546676882726
+        },
+        "possession": {
+          "success": true,
+          "ticks": 6300,
+          "ballAdvanceM": 0.037799067559752264,
+          "rootAdvanceM": 0.03810954826470822,
+          "swingFootAdvanceM": 0.0525154412766246,
+          "maxSwingClearanceM": 0.023477009384395165,
+          "supportedSwingS": 0.31,
+          "maxStanceSlipM": 0.0040916319208720246,
+          "maxBallRelativeDriftM": 0.00760845856244752,
+          "bothHandsFraction": 1,
+          "anyHandFraction": 1,
+          "floorTicks": 0,
+          "forbiddenTicks": 0,
+          "receiverContactTicks": 0,
+          "maxRootTiltRad": [
+            0.09826161867621223,
+            0.037404573439732317
+          ],
+          "minRootHeightM": [
+            0.7592266456666644,
+            0.7845972720285663
+          ],
+          "maxActuatorExcessNm": 0,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalRootSpeedMps": 0.00040930133380966854,
+          "elapsedSeconds": 13.200000000001078
+        },
+        "success": true,
+        "valid": true,
+        "ballRespawns": 0,
+        "elapsedSeconds": 18.000000000000902
+      },
+      "wallMilliseconds": 24217
+    },
+    {
+      "scenario": "nominal",
+      "selector": "#exchange-negative",
+      "result": {
+        "scenario": "nominal",
+        "mode": "carry-no-step",
+        "acquisition": {
+          "success": true,
+          "actualSeconds": 0.6000000000000004,
+          "bilateralLoadedGroundedFractionLast200ms": 1,
+          "finalPalmForcesN": [
+            4.108331851936271,
+            4.150511719961717
+          ],
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalBallSpeedMps": 0.001305329249698283,
+          "finalRootSpeedsMps": [
+            0.0020153678265027158,
+            0.0024128425460310946
+          ],
+          "floorTicks": 0,
+          "forbiddenTicks": 0,
+          "receiverContactTicks": 0,
+          "maxActuatorExcessNm": 0,
+          "minRootHeightM": 0.7845973562685367,
+          "maxRootTiltRad": 0.047102546676882726
+        },
+        "possession": {
+          "success": false,
+          "ticks": 6300,
+          "ballAdvanceM": 0.0001322562904950697,
+          "rootAdvanceM": 0.00017886989056618147,
+          "swingFootAdvanceM": -0.0000028202388084032384,
+          "maxSwingClearanceM": 0,
+          "supportedSwingS": 0,
+          "maxStanceSlipM": 0.000011553726836154068,
+          "maxBallRelativeDriftM": 0.0001559116986186224,
+          "bothHandsFraction": 1,
+          "anyHandFraction": 1,
+          "floorTicks": 0,
+          "forbiddenTicks": 0,
+          "receiverContactTicks": 0,
+          "maxRootTiltRad": [
+            0.04646271085402545,
+            0.037404573439732317
+          ],
+          "minRootHeightM": [
+            0.7846596579562015,
+            0.7845972720285663
+          ],
+          "maxActuatorExcessNm": 0,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalRootSpeedMps": 5.066148026103561e-9,
+          "elapsedSeconds": 13.200000000001078
+        },
+        "success": false,
+        "valid": true,
+        "ballRespawns": 0,
+        "elapsedSeconds": 13.200000000001078
+      },
+      "wallMilliseconds": 16107
+    },
+    {
+      "scenario": "nominal",
+      "selector": "#exchange-carry-no-release",
+      "result": {
+        "scenario": "nominal",
+        "mode": "carry-no-release",
+        "first": {
+          "success": false,
+          "valid": true,
+          "freeFlightS": null,
+          "airborneTravelM": null,
+          "horizontalTravelM": null,
+          "meanFreeFlightAccelerationMps2": null,
+          "exclusiveReceiverDualHoldS": 0,
+          "initialSenderDualFraction": 1,
+          "floorContactTicks": 0,
+          "forbiddenContactTicks": 0,
+          "finalBallSpeedMps": 0.000008315159741584565,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalPalmForcesN": [
+            0,
+            0
+          ],
+          "maxRootTiltsRad": [
+            0.05461807520559752,
+            0.037713640968752994
+          ],
+          "maxActuatorExcessNm": 0,
+          "peakPalmForcesN": [
+            [
+              4.0761664012109105,
+              4.4221192791403885
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "lastSenderContactS": 18.000000000000902,
+          "firstReceiverContactS": null,
+          "startTimeS": 13.200000000001078,
+          "endTimeS": 18.000000000000902
+        },
+        "acquisition": {
+          "success": true,
+          "actualSeconds": 0.6000000000000004,
+          "bilateralLoadedGroundedFractionLast200ms": 1,
+          "finalPalmForcesN": [
+            4.108331851936271,
+            4.150511719961717
+          ],
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalBallSpeedMps": 0.001305329249698283,
+          "finalRootSpeedsMps": [
+            0.0020153678265027158,
+            0.0024128425460310946
+          ],
+          "floorTicks": 0,
+          "forbiddenTicks": 0,
+          "receiverContactTicks": 0,
+          "maxActuatorExcessNm": 0,
+          "minRootHeightM": 0.7845973562685367,
+          "maxRootTiltRad": 0.047102546676882726
+        },
+        "possession": {
+          "success": true,
+          "ticks": 6300,
+          "ballAdvanceM": 0.037799067559752264,
+          "rootAdvanceM": 0.03810954826470822,
+          "swingFootAdvanceM": 0.0525154412766246,
+          "maxSwingClearanceM": 0.023477009384395165,
+          "supportedSwingS": 0.31,
+          "maxStanceSlipM": 0.0040916319208720246,
+          "maxBallRelativeDriftM": 0.00760845856244752,
+          "bothHandsFraction": 1,
+          "anyHandFraction": 1,
+          "floorTicks": 0,
+          "forbiddenTicks": 0,
+          "receiverContactTicks": 0,
+          "maxRootTiltRad": [
+            0.09826161867621223,
+            0.037404573439732317
+          ],
+          "minRootHeightM": [
+            0.7592266456666644,
+            0.7845972720285663
+          ],
+          "maxActuatorExcessNm": 0,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalRootSpeedMps": 0.00040930133380966854,
+          "elapsedSeconds": 13.200000000001078
+        },
+        "success": false,
+        "valid": true,
+        "ballRespawns": 0,
+        "elapsedSeconds": 18.000000000000902
+      },
+      "wallMilliseconds": 24514
+    },
+    {
+      "scenario": "carry-stress-2200",
+      "selector": "#exchange-start",
+      "result": {
+        "scenario": "carry-stress-2200",
+        "mode": "carry-pass",
+        "first": {
+          "success": true,
+          "valid": true,
+          "freeFlightS": 0.06400000000002137,
+          "airborneTravelM": 0.08303534234065496,
+          "horizontalTravelM": 0.02515193549968986,
+          "meanFreeFlightAccelerationMps2": -9.809999999999999,
+          "exclusiveReceiverDualHoldS": 2.836,
+          "initialSenderDualFraction": 1,
+          "floorContactTicks": 0,
+          "forbiddenContactTicks": 0,
+          "finalBallSpeedMps": 0.005385379051565064,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalPalmForcesN": [
+            3.940300705005301,
+            3.876292022442998
+          ],
+          "maxRootTiltsRad": [
+            0.10891832680196253,
+            0.06586966398976436
+          ],
+          "maxActuatorExcessNm": 0,
+          "peakPalmForcesN": [
+            [
+              55.08851457252375,
+              42.66303649800726
+            ],
+            [
+              63.888873265673666,
+              50.77125925232459
+            ]
+          ],
+          "lastSenderContactS": 15.03400000000169,
+          "firstReceiverContactS": 15.098000000001711,
+          "startTimeS": 13.200000000001078,
+          "endTimeS": 18.000000000000902
+        },
+        "acquisition": {
+          "success": true,
+          "actualSeconds": 0.6000000000000004,
+          "bilateralLoadedGroundedFractionLast200ms": 1,
+          "finalPalmForcesN": [
+            4.510579274685361,
+            4.493203335584622
+          ],
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalBallSpeedMps": 0.0016438461954410234,
+          "finalRootSpeedsMps": [
+            0.00224284322276757,
+            0.0024128425460309758
+          ],
+          "floorTicks": 0,
+          "forbiddenTicks": 0,
+          "receiverContactTicks": 0,
+          "maxActuatorExcessNm": 0,
+          "minRootHeightM": 0.7845973562685367,
+          "maxRootTiltRad": 0.04719462869389062
+        },
+        "possession": {
+          "success": true,
+          "ticks": 6300,
+          "ballAdvanceM": 0.038224345569119855,
+          "rootAdvanceM": 0.03815612527666072,
+          "swingFootAdvanceM": 0.05251726728676757,
+          "maxSwingClearanceM": 0.0234763748182779,
+          "supportedSwingS": 0.31,
+          "maxStanceSlipM": 0.0040924054479217825,
+          "maxBallRelativeDriftM": 0.007907791254329779,
+          "bothHandsFraction": 1,
+          "anyHandFraction": 1,
+          "floorTicks": 0,
+          "forbiddenTicks": 0,
+          "receiverContactTicks": 0,
+          "maxRootTiltRad": [
+            0.0982187491099311,
+            0.037404573439732317
+          ],
+          "minRootHeightM": [
+            0.7592267272331974,
+            0.7845972720285663
+          ],
+          "maxActuatorExcessNm": 0,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalRootSpeedMps": 0.0004136852626808589,
+          "elapsedSeconds": 13.200000000001078
+        },
+        "success": true,
+        "valid": true,
+        "ballRespawns": 0,
+        "elapsedSeconds": 18.000000000000902
+      },
+      "wallMilliseconds": 24080
+    },
+    {
+      "scenario": "nominal",
+      "selector": "#exchange-start",
+      "result": {
+        "scenario": "nominal",
+        "mode": "exchange",
+        "first": {
+          "success": true,
+          "valid": true,
+          "freeFlightS": 0.10000000000000009,
+          "airborneTravelM": 0.1416753566181031,
+          "horizontalTravelM": 0.03728715022720197,
+          "meanFreeFlightAccelerationMps2": -9.809999999999981,
+          "exclusiveReceiverDualHoldS": 2.896,
+          "initialSenderDualFraction": 1,
+          "floorContactTicks": 0,
+          "forbiddenContactTicks": 0,
+          "finalBallSpeedMps": 0.005969344149130248,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalPalmForcesN": [
+            4.6733941711540945,
+            4.43574649807876
+          ],
+          "maxRootTiltsRad": [
+            0.07612029124224283,
+            0.06545069798836335
+          ],
+          "maxActuatorExcessNm": 0,
+          "peakPalmForcesN": [
+            [
+              54.25205379169576,
+              45.21969452599908
+            ],
+            [
+              41.6190596160616,
+              55.683780817381994
+            ]
+          ],
+          "lastSenderContactS": 1.8040000000000014,
+          "firstReceiverContactS": 1.9040000000000015,
+          "startTimeS": 0,
+          "endTimeS": 4.799999999999693
+        },
+        "preparation": {
+          "bothHolderHandsFraction": 0.82,
+          "anyHolderHandFraction": 0.975,
+          "passed": true
+        },
+        "second": {
+          "success": true,
+          "valid": true,
+          "freeFlightS": 0.11199999999998766,
+          "airborneTravelM": 0.1627466870571505,
+          "horizontalTravelM": 0.04211801332686471,
+          "meanFreeFlightAccelerationMps2": -9.80999999999998,
+          "exclusiveReceiverDualHoldS": 2.914,
+          "initialSenderDualFraction": 1,
+          "floorContactTicks": 0,
+          "forbiddenContactTicks": 0,
+          "finalBallSpeedMps": 0.006678140812500382,
+          "finalPads": [
+            8,
+            8
+          ],
+          "finalPalmForcesN": [
+            4.601324031602279,
+            4.585785034102661
+          ],
+          "maxRootTiltsRad": [
+            0.06343325260145265,
+            0.0789951512579729
+          ],
+          "maxActuatorExcessNm": 0,
+          "peakPalmForcesN": [
+            [
+              46.083802534497416,
+              46.0394541975244
+            ],
+            [
+              45.560753478572416,
+              47.72757392713309
+            ]
+          ],
+          "lastSenderContactS": 7.37599999999941,
+          "firstReceiverContactS": 7.487999999999397,
+          "startTimeS": 5.599999999999605,
+          "endTimeS": 10.400000000000142
+        },
+        "success": true,
+        "valid": true,
+        "ballRespawns": 0,
+        "elapsedSeconds": 10.400000000000142
+      },
+      "wallMilliseconds": 16097
+    }
+  ]
+}

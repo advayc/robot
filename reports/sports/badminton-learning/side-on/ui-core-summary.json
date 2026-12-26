@@ -1,0 +1,43 @@
+{
+  "scope": "Actual incremental solver used by browser worker, executed here in Node without rendering; separate full UI acceptance pending. No live browser or realtime claim.",
+  "modelSha256": "548b0ba156d122a7874f09e089d95e9e49152a96ad0e5861b13e840a770b66f2",
+  "sourceBankSha256": "3eb385d343b2a86cce075d0f7f0d5facaad4d7c75ffa568d2c80ac2b155de053",
+  "sharedCoreReportSha256": "11efecce7f87e8835b110cbbd12086492f3951281aa1e77c0b5b28a3f52f0906",
+  "resultObjectsCanonicalSha256": "a8e799e774b52e76bb6845ab114a274ad1454574b562e919ad5e4ff18f4a882b",
+  "exactResultAndTraceEquality": true,
+  "matchedCases": 24,
+  "sampleCallbacksPer3s": 180,
+  "actualTicksPer3s": 6000,
+  "physicsHz": 2000,
+  "measuredStandaloneCoreRatios": [
+    1.17,
+    1.039,
+    1.042
+  ],
+  "browserVerified": true,
+  "actualBrowser": {
+    "qualifiedProductionBase": "e7c8fd1",
+    "testedSource": "1e8697d",
+    "build": "Actual Next 16.5.3 static export, 21 pages, /arena/badminton-return present",
+    "engine": "Chromium headless SwiftShader; shared machine",
+    "actualNominalLegal": true,
+    "actualMatchedPassiveLegal": false,
+    "actualHeldoutMissIndex": 3,
+    "allActuallyObserved": [
+      "14 articulated fingers",
+      "2 physical palms",
+      "28 source CAD body groups",
+      "2000 Hz physical solver",
+      "3.00s nominal physical duration",
+      "exact nominal scoring, actual energy, retained grip and recovery",
+      "physical pause/resume time frozen",
+      "passive control and authentic heldout miss",
+      "network requests blocked outside localhost/blob/data; no errors",
+      "390px viewport no horizontal overflow",
+      "zero WCAG A/AA axe violations"
+    ],
+    "measuredRenderedNominalSimWallRatio": 0.31,
+    "liveRealtime": false,
+    "screenshotSha256": "574d0ed9efda2d45582da8ec9366e08dfe49a760b1f567246e4594be3b09934c"
+  }
+}

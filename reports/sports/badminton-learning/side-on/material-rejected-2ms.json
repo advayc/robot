@@ -1,0 +1,146 @@
+[
+  {
+    "dt": 0.002,
+    "tc": 0.015,
+    "damping": 0.26,
+    "drop": 0.12,
+    "offset": [
+      0.015,
+      -0.018
+    ],
+    "override": true,
+    "initialSpeedMps": 2.0,
+    "incidentSpeedMps": 2.3894342841217364,
+    "reboundSpeedMps": 1.0116787156272804,
+    "COR": 0.4233967522564172,
+    "penetrationM": 0.005477698965919197,
+    "touchTicks": 6,
+    "valid": true
+  },
+  {
+    "dt": 0.002,
+    "tc": 0.015,
+    "damping": 0.26,
+    "drop": 0.12,
+    "offset": [
+      0.015,
+      -0.018
+    ],
+    "override": true,
+    "initialSpeedMps": 3.0,
+    "incidentSpeedMps": 3.2516344881440546,
+    "reboundSpeedMps": 1.5576483784283748,
+    "COR": 0.47903550786774884,
+    "penetrationM": 0.008453827556444514,
+    "touchTicks": 6,
+    "valid": true
+  },
+  {
+    "dt": 0.002,
+    "tc": 0.015,
+    "damping": 0.26,
+    "drop": 0.12,
+    "offset": [
+      0.015,
+      -0.018
+    ],
+    "override": true,
+    "initialSpeedMps": 4.0,
+    "incidentSpeedMps": 4.155843253001653,
+    "reboundSpeedMps": 1.8004995064485836,
+    "COR": 0.43324528786020294,
+    "penetrationM": 0.009607407998026939,
+    "touchTicks": 6,
+    "valid": true
+  },
+  {
+    "dt": 0.002,
+    "tc": 0.015,
+    "damping": 0.26,
+    "drop": 0.12,
+    "offset": [
+      0.015,
+      -0.018
+    ],
+    "override": true,
+    "initialSpeedMps": 5.0,
+    "incidentSpeedMps": 5.09447652498769,
+    "reboundSpeedMps": 2.3626230509485855,
+    "COR": 0.46376169158111774,
+    "penetrationM": 0.01265778254122961,
+    "touchTicks": 6,
+    "valid": true
+  },
+  {
+    "dt": 0.002,
+    "tc": 0.015,
+    "damping": 0.26,
+    "drop": 0.12,
+    "offset": [
+      0.015,
+      -0.018
+    ],
+    "override": true,
+    "initialSpeedMps": 6.0,
+    "incidentSpeedMps": 6.0410636442686565,
+    "reboundSpeedMps": 2.48681151968827,
+    "COR": 0.4116512697308834,
+    "penetrationM": 0.013087354602643394,
+    "touchTicks": 6,
+    "valid": true
+  },
+  {
+    "dt": 0.002,
+    "tc": 0.015,
+    "damping": 0.26,
+    "drop": 0.12,
+    "offset": [
+      0.015,
+      -0.018
+    ],
+    "override": true,
+    "initialSpeedMps": 8.0,
+    "incidentSpeedMps": 7.958933933033586,
+    "reboundSpeedMps": null,
+    "COR": null,
+    "penetrationM": 0.015669363713008193,
+    "touchTicks": 1493,
+    "valid": true
+  },
+  {
+    "dt": 0.002,
+    "tc": 0.015,
+    "damping": 0.26,
+    "drop": 0.12,
+    "offset": [
+      0.015,
+      -0.018
+    ],
+    "override": true,
+    "initialSpeedMps": 10.0,
+    "incidentSpeedMps": 9.89971254294632,
+    "reboundSpeedMps": 2.9448498131727563,
+    "COR": 0.2974682143948717,
+    "penetrationM": 0.01724628853642308,
+    "touchTicks": 986,
+    "valid": true
+  },
+  {
+    "dt": 0.002,
+    "tc": 0.015,
+    "damping": 0.26,
+    "drop": 0.12,
+    "offset": [
+      0.015,
+      -0.018
+    ],
+    "override": true,
+    "initialSpeedMps": 12.0,
+    "incidentSpeedMps": 11.813694426659335,
+    "reboundSpeedMps": null,
+    "COR": null,
+    "penetrationM": 0.03105074490969436,
+    "touchTicks": 4,
+    "valid": true
+  }
+]

@@ -1,0 +1,683 @@
+{
+  "runtime": "actual ONNX Runtime WASM + MuJoCo WASM",
+  "matchedTrials": [
+    {
+      "case": 0,
+      "voluntary": false,
+      "qualified": false,
+      "time": 5,
+      "rootDisplacement": [
+        -0.01159296453936114,
+        -0.0003890244727379464,
+        -0.01556343541466898
+      ],
+      "ballDisplacement": [
+        -3.9966031036890928,
+        0,
+        -0.0005269454107274113
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "finalRootSpeed": 0.00020736257734579386
+    },
+    {
+      "case": 0,
+      "voluntary": true,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05321074868827921,
+        0.7566283287337221,
+        -0.015517399663144027
+      ],
+      "ballDisplacement": [
+        -3.996603103689571,
+        0,
+        -0.0005269454104650934
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051464,
+      "peakTilt": 0.05520741797383049,
+      "forceRatio": 0.3413053548661341,
+      "finalRootSpeed": 0.01839592132756834
+    },
+    {
+      "case": 1,
+      "voluntary": false,
+      "qualified": false,
+      "time": 5,
+      "rootDisplacement": [
+        -0.01159296453936114,
+        -0.0003890244727379464,
+        -0.01556343541466898
+      ],
+      "ballDisplacement": [
+        -3.746815409708513,
+        0,
+        -0.0005269454107269811
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "finalRootSpeed": 0.00020736257734579386
+    },
+    {
+      "case": 1,
+      "voluntary": true,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05321074868827921,
+        0.7566283287337221,
+        -0.015517399663144027
+      ],
+      "ballDisplacement": [
+        -3.7468154097089696,
+        0,
+        -0.0005269454104649685
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051464,
+      "peakTilt": 0.05520741797383049,
+      "forceRatio": 0.3413053548661341,
+      "finalRootSpeed": 0.01839592132756834
+    },
+    {
+      "case": 2,
+      "voluntary": false,
+      "qualified": false,
+      "time": 5,
+      "rootDisplacement": [
+        -0.01159296453936114,
+        -0.0003890244727379464,
+        -0.01556343541466898
+      ],
+      "ballDisplacement": [
+        -4.246390797669653,
+        0,
+        -0.0005269454107269811
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "finalRootSpeed": 0.00020736257734579386
+    },
+    {
+      "case": 2,
+      "voluntary": true,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05321074868827921,
+        0.7566283287337221,
+        -0.015517399663144027
+      ],
+      "ballDisplacement": [
+        -4.246390797670175,
+        0,
+        -0.0005269454104646215
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051464,
+      "peakTilt": 0.05520741797383049,
+      "forceRatio": 0.3413053548661341,
+      "finalRootSpeed": 0.01839592132756834
+    },
+    {
+      "case": 3,
+      "voluntary": false,
+      "qualified": false,
+      "time": 5,
+      "rootDisplacement": [
+        -0.011600545536163446,
+        -0.00039273277980810586,
+        -0.015563477331216435
+      ],
+      "ballDisplacement": [
+        -1.438078948130899,
+        -0.05062730215450902,
+        -0.0005269454108026289
+      ],
+      "ballFloorContactTicks": 987,
+      "ballRobotContactTicks": 75,
+      "ballRobotContactGeoms": [
+        "left_foot1_collision",
+        "left_foot2_collision",
+        "left_linkage_brace_collision",
+        "right_linkage_brace_collision"
+      ],
+      "firstBallRobotContactTime": 1.68,
+      "ballCrossedPassiveLane": false,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "finalRootSpeed": 0.0002067880994460575
+    },
+    {
+      "case": 3,
+      "voluntary": true,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05321074868827921,
+        0.7566283287337221,
+        -0.015517399663144027
+      ],
+      "ballDisplacement": [
+        -3.996603103689571,
+        0,
+        -0.0005269454104647603
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051464,
+      "peakTilt": 0.05520741797383049,
+      "forceRatio": 0.3413053548661341,
+      "finalRootSpeed": 0.01839592132756834
+    },
+    {
+      "case": 4,
+      "voluntary": false,
+      "qualified": false,
+      "time": 5,
+      "rootDisplacement": [
+        -0.011600470285629263,
+        -0.00038884220974254655,
+        -0.015563443171393798
+      ],
+      "ballDisplacement": [
+        -1.5368770678507384,
+        0.04949369618662899,
+        -0.0005269454107336285
+      ],
+      "ballFloorContactTicks": 987,
+      "ballRobotContactTicks": 58,
+      "ballRobotContactGeoms": [
+        "left_linkage_brace_collision",
+        "right_foot6_collision",
+        "right_foot7_collision",
+        "right_linkage_brace_collision"
+      ],
+      "firstBallRobotContactTime": 1.675,
+      "ballCrossedPassiveLane": false,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "finalRootSpeed": 0.00020713893841404566
+    },
+    {
+      "case": 4,
+      "voluntary": true,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05321074868827921,
+        0.7566283287337221,
+        -0.015517399663144027
+      ],
+      "ballDisplacement": [
+        -3.996603103689571,
+        0,
+        -0.0005269454104647603
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051464,
+      "peakTilt": 0.05520741797383049,
+      "forceRatio": 0.3413053548661341,
+      "finalRootSpeed": 0.01839592132756834
+    },
+    {
+      "case": 5,
+      "voluntary": false,
+      "qualified": false,
+      "time": 5,
+      "rootDisplacement": [
+        -0.011602047944019232,
+        -0.00039065643655512443,
+        -0.015563433827274431
+      ],
+      "ballDisplacement": [
+        -1.8378676410945962,
+        -0.06480475572086504,
+        -0.0005269454108293714
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 48,
+      "ballRobotContactGeoms": [
+        "left_linkage_brace_collision",
+        "right_linkage_brace_collision"
+      ],
+      "firstBallRobotContactTime": 1.81,
+      "ballCrossedPassiveLane": false,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "finalRootSpeed": 0.0002063560221296118
+    },
+    {
+      "case": 5,
+      "voluntary": true,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05321074868827921,
+        0.7566283287337221,
+        -0.015517399663144027
+      ],
+      "ballDisplacement": [
+        -4.496178491650757,
+        0,
+        -0.0005269454104650656
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051464,
+      "peakTilt": 0.05520741797383049,
+      "forceRatio": 0.3413053548661341,
+      "finalRootSpeed": 0.01839592132756834
+    },
+    {
+      "case": 6,
+      "voluntary": false,
+      "qualified": false,
+      "time": 5,
+      "rootDisplacement": [
+        -0.011600589765899566,
+        -0.00038999715041840435,
+        -0.015563449989259959
+      ],
+      "ballDisplacement": [
+        -1.4870758636835273,
+        0.05990940045348827,
+        -0.0005269454107701965
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 50,
+      "ballRobotContactGeoms": [
+        "left_linkage_brace_collision",
+        "right_foot7_collision",
+        "right_linkage_brace_collision"
+      ],
+      "firstBallRobotContactTime": 1.745,
+      "ballCrossedPassiveLane": false,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "finalRootSpeed": 0.00020742432376535925
+    },
+    {
+      "case": 6,
+      "voluntary": true,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05321074868827921,
+        0.7566283287337221,
+        -0.015517399663144027
+      ],
+      "ballDisplacement": [
+        -3.6469003321167257,
+        0,
+        -0.0005269454104646215
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051464,
+      "peakTilt": 0.05520741797383049,
+      "forceRatio": 0.3413053548661341,
+      "finalRootSpeed": 0.01839592132756834
+    },
+    {
+      "case": 7,
+      "voluntary": false,
+      "qualified": false,
+      "time": 5,
+      "rootDisplacement": [
+        -0.011598043762468488,
+        -0.00038984841384833666,
+        -0.015563437320034845
+      ],
+      "ballDisplacement": [
+        -2.4912506875701976,
+        0.0632301590403577,
+        -0.0005269454106377469
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 23,
+      "ballRobotContactGeoms": [
+        "left_linkage_brace_collision",
+        "right_linkage_brace_collision"
+      ],
+      "firstBallRobotContactTime": 1.7750000000000001,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        0,
+        0
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7823537214533888,
+      "peakTilt": 0.014875633628036117,
+      "forceRatio": 0.27700200385800733,
+      "finalRootSpeed": 0.0002068667183909592
+    },
+    {
+      "case": 7,
+      "voluntary": true,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05321074868827921,
+        0.7566283287337221,
+        -0.015517399663144027
+      ],
+      "ballDisplacement": [
+        -4.246390797670175,
+        0,
+        -0.0005269454104646215
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051464,
+      "peakTilt": 0.05520741797383049,
+      "forceRatio": 0.3413053548661341,
+      "finalRootSpeed": 0.01839592132756834
+    }
+  ],
+  "perturbations": [
+    {
+      "case": 0,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05699321050000075,
+        0.7563528273930424,
+        -0.015517399789565789
+      ],
+      "ballDisplacement": [
+        -3.996603103689571,
+        0,
+        -0.0005269454104650934
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051462,
+      "peakTilt": 0.055207417973830566,
+      "forceRatio": 0.3413053548661109,
+      "finalRootSpeed": 0.018395957351144562
+    },
+    {
+      "case": 1,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.04942695962461863,
+        0.7568849239212229,
+        -0.015517399501447038
+      ],
+      "ballDisplacement": [
+        -3.996603103689571,
+        0,
+        -0.0005269454104650934
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740326501051454,
+      "peakTilt": 0.05520741797383081,
+      "forceRatio": 0.34130535486612257,
+      "finalRootSpeed": 0.018395919675834677
+    },
+    {
+      "case": 2,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05356256478185825,
+        0.7568831637401532,
+        -0.015517358841712459
+      ],
+      "ballDisplacement": [
+        -3.996603103689571,
+        0,
+        -0.0005269454104650934
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        6,
+        5
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740175116617227,
+      "peakTilt": 0.055212732028740115,
+      "forceRatio": 0.3412296621695566,
+      "finalRootSpeed": 0.018390718415470866
+    },
+    {
+      "case": 3,
+      "qualified": true,
+      "time": 5,
+      "rootDisplacement": [
+        -0.05365795923530074,
+        0.7581667762259481,
+        -0.015518112434384279
+      ],
+      "ballDisplacement": [
+        -3.996603103689571,
+        0,
+        -0.0005269454104650934
+      ],
+      "ballFloorContactTicks": 1000,
+      "ballRobotContactTicks": 0,
+      "ballRobotContactGeoms": [],
+      "firstBallRobotContactTime": null,
+      "ballCrossedPassiveLane": true,
+      "supportedSwingCounts": [
+        5,
+        4
+      ],
+      "finalFootContacts": [
+        true,
+        true
+      ],
+      "minHeight": 0.7740476582442744,
+      "peakTilt": 0.055202211643011805,
+      "forceRatio": 0.34139391322964,
+      "finalRootSpeed": 0.018724911101765804
+    }
+  ]
+}

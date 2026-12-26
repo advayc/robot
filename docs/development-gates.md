@@ -5,9 +5,9 @@ Robot is a browser simulation research project. A verified solver, attractive re
 | Area | Reproducible progress | What must pass before a stronger claim |
 | --- | --- | --- |
 | Learned robot movement | Opt-in matching ONNX policies for four small walker models, actual native held-outs and browser replay; official Go2 pose controls; G1 finite supported steps without a reset between two steps and separately attributed Unitree official learned velocity actor with matching physics/ABI. | Disturbed Go2/G1 movement, ball-aware learned walking, more robust learned skills and independent multi-terrain holdout; exact model/observation/action ABI and browser closed-loop validation. |
-| Natural-language robot interaction | Existing VLA classes, composed commands, re-observed redirections, and painted-marker keep-clear constraints. | Whole-body learned G1 command routing, semantic and safety constraints under new scenes, independent grounded instructions. Painted markings are not hard collision obstacles. |
-| Physical humanoid sports | A calibrated scripted scaled G1 basketball shot, actual regulation-size-ball possession step and paired standard-size-volleyball experimental two-touch exchange, and experimental G1 wrist-racket badminton with weak held-out reliability. The stationary shot/racket mechanisms remain separate benchmarks. | Stable motion while possessing a ball, repeated real dribble/return, physically accurate regulation equipment and full court use; independent multi-agent rollout without ball respawns or teleports, real held-out scoring/contact chronology and recovery. No staged animation or prerecorded policy trajectory presented as live gameplay. |
-| Learned sports and GPU training | Actual bounded NVIDIA T4 MuJoCo Warp probes and pilots; CPU CEM research, external pretrained Brunson native and WASM closed-loop comparisons, full failure banks. | A reproducible improved policy with independent native and exact browser holdouts; report misses, force limits, reset behavior, actual CUDA execution, resource use, and the comparison against a fixed baseline. Numeric ONNX agreement alone does not imply sports rollout parity. |
+| Natural-language robot interaction | Existing VLA classes, composed commands, re-observed redirections and painted-marker keep-clear; separate official learned G1 bounded language/actual planar RGB marker feedback with conditional and measured-distance commands. | General learned G1 language/perception weights and semantic/safety constraints under new scenes. The planar symbolic bridge is not head-camera perception. Painted markings are not hard collision obstacles. |
+| Physical humanoid sports | A calibrated scripted scaled G1 basketball shot, actual regulation-size-ball possession step and two-player reciprocal close basketball exchange, voluntary learned foam lane clearing, paired standard-size-volleyball experimental two-touch exchange, and experimental G1 wrist-racket badminton with weak held-out reliability. The stationary shot/racket mechanisms remain separate benchmarks. | Stable motion while possessing a ball, repeated real dribble/return, physically accurate regulation equipment and full court use; independent multi-agent rollout without ball respawns or teleports, real held-out scoring/contact chronology and recovery. No staged animation or prerecorded policy trajectory presented as live gameplay. |
+| Learned sports and GPU training | Actual bounded NVIDIA T4 MuJoCo Warp probes and pilots; CPU CEM research, external pretrained Brunson native/WASM comparisons and failed actual T4 warm-start; measured finite one/two-cycle regulation-ball curriculum, full failure banks. | A reproducible improved policy with independent native and exact browser holdouts; report misses, force limits, reset behavior, actual CUDA execution, resource use, and the comparison against a fixed baseline. Numeric ONNX agreement alone does not imply sports rollout parity. |
 | Training lab | Interactive explicit CPU/CUDA config, generated notebook, training checkpoints and report import; verified recorded results, not simulated training curves. | User-visible measured whole-body sports experiments and multi-stage curriculum, robust export/versioning and independent evaluation. |
 | Flexible/deformable physics | Native and WASM conventional elastic/contact solver with recorded stiffness comparison. | Separate pinned, licensed NeDO or alternative learned solver experiment, equal physical task and accuracy/compute comparison. No current learned-physics claim. |
 | Production browser and local launcher | Next static export, same-origin local assets and worker runtime; true independent extracted ZIP browser tests. | Every added route, source diagram, offline dependency, mobile layout and exact physical replay covered by current regression suite. Preserve legacy controls. |
@@ -24,11 +24,19 @@ Robot is a browser simulation research project. A verified solver, attractive re
 
 - [Movement and natural language](phase1-2-preview.md)
 - [Official G1 model and steps](g1.md)
+- [Bounded language and real rendered RGB](g1-grounded-language.md)
 - [Separate attributed official learned velocity baseline](g1-official-velocity.md)
 - [Basketball physical possession](g1-basketball-carry.md) and [measured timing](g1-basketball-timing.md)
+- [Actual reciprocal basketball](g1-basketball-reciprocal.md)
+- [Voluntary physical foam-ball footwork](g1-foam-dodgeball-defense.md)
 - [Physical standard-ball volleyball](humanoid-pass.md)
 - [Experimental G1 badminton research and failures](g1-badminton-research.md)
-- [Attribution, native/WASM dribble failures and warm-start recipe](brunson-dribble-research.md)
+- [Badminton readiness and moving physical free-racket grip](g1-free-racket-grip.md)
+- [Attribution, native/WASM dribble failures and actual T4 warm-start](brunson-dribble-research.md)
+- [Finite regulation-ball dribble research](regulation-dribble-curriculum.md)
+- [Compatible learned teacher and failed standing-volley](volleyball-learned-base.md)
+- [Articulated hand compatibility and failed sports gates](articulated-volley.md)
+- [Audited low-height physical double-tap research](volleyball-two-taps.md)
 - [Whole-body volleyball reference PPO recipe](volleyball-reference.md)
 - [Interactive training lab](training-lab.md)
 - [Conventional deformables and future learned solver](deformables.md)

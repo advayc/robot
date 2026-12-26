@@ -1,0 +1,34 @@
+@import '../learned-g1/learned.css';
+.learned-readings > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#learned-other-contact {
+  overflow-wrap: anywhere;
+}
+#learned-scenario {
+  min-height: 2.5rem;
+  min-width: 3rem;
+  padding: 0.35rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+}
+
+.soccer-frozen:not([hidden]) {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  background: #18232e;
+  color: #fff;
+  border-radius: 0.45rem;
+  font: 600 0.78rem var(--display);
+  padding: 0.55rem 0.8rem;
+  text-align: center;
+  pointer-events: none;
+}

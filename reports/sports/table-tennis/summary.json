@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 1,
+  "scope": "Historical numerical pilots rejected for broad table energy passivity. Distinct actual matching-timestep passive model achieves narrow staged native/WASM return drill and independent exact same-live-actor score/clearance parity. No full match, browser release or realtime performance claim.",
+  "physicalModelSha256": "89af28e774aa3b27786aa28e32b61de7c065a67be6c05bd372395b10dca54311",
+  "gripModelSha256": "cf3cc6a40cbe48d9b001c001fa3ee4264d25f3856ee7cf6eaf4eba756b68ca61",
+  "tableMaterialSha256": "4d88bc7720f053034ee04e400b5bc911d0a988ead7cf15802520c3a6849033de",
+  "tableBounce": {
+    "independent": 6,
+    "qualified": true,
+    "reboundHeightM": 0.23452030700906715
+  },
+  "movingGrip": {
+    "trials": 12,
+    "activeQualified": 8,
+    "fixedPhysicalHold": 0,
+    "initialRejected": 4
+  },
+  "contactPilot": {
+    "trials": 24,
+    "physicalFaceContacts": 24,
+    "activeOwnBounceGripRecovery": 21,
+    "strictContact": 8,
+    "legal": 0
+  },
+  "contactIndependent": {
+    "trials": 12,
+    "qualifiedMovingGrip": 11,
+    "active": {
+      "strictContact": 2,
+      "actualPaddleContact": 3,
+      "ownBounce": 3,
+      "retainedGrip": 11,
+      "recovered": 11,
+      "legalReturn": 0
+    },
+    "passive": {
+      "strictContact": 0,
+      "actualPaddleContact": 0,
+      "ownBounce": 0,
+      "retainedGrip": 11,
+      "recovered": 11,
+      "legalReturn": 0
+    }
+  },
+  "rawEvidenceManifest": [
+    {
+      "path": "contact-independent.json",
+      "sha256": "ed5cea7b18c0e4aca1cab0be4d25f9c3facdd88f3b888a67d0873a407919059e",
+      "bytes": 2489824
+    },
+    {
+      "path": "contact-pilot.json",
+      "sha256": "ae02a127041ea3e177dee2e6498016ad117a525487e175ce066c96e4505154d5",
+      "bytes": 2284074
+    },
+    {
+      "path": "direct-contract/g1-table-tennis.json",
+      "sha256": "5da28b0cf72b9e8dcb45ea8ede5df7376508dfc4f7d76ae0fd5e71409bba958b",
+      "bytes": 8296
+    },
+    {
+      "path": "direct-contract/g1-table-tennis.xml",
+      "sha256": "ef2a5b93c489ac5796b95c98c5c011b868678aa8516119f107bfff5f560fc56e",
+      "bytes": 326054
+    },
+    {
+      "path": "direct-contract/independent-cases.json",
+      "sha256": "f7c9dd6c476b4b93108a15ed2d6db49b73a043bc0020fab2486eca06c56e3b5b",
+      "bytes": 93522
+    },
+    {
+      "path": "direct-contract/independent-native-same-actor.json.gz",
+      "sha256": "c339b79f1e74631dac83fae417898fae9302ce372ae2071450d28099975fd3e5",
+      "bytes": 497360
+    },
+    {
+      "path": "direct-contract/independent-parity-summary.json",
+      "sha256": "ae5d89718760af8c962344b1bf74b5c3df6a314d3a2baa76cff2cbe35a362409",
+      "bytes": 10508
+    },
+    {
+      "path": "direct-contract/independent-wasm.json.gz",
+      "sha256": "ec5c04768aaae8bdc631ca5c08c02ed36d922318f174c95ca194e51e2af0ae1d",
+      "bytes": 211903
+    },
+    {
+      "path": "direct-contract/native-controls.json.gz",
+      "sha256": "556dc3ff957b237d1ac90fcc961dfda3354fdeb179a62f726292b81f51602578",
+      "bytes": 360001
+    },
+    {
+      "path": "direct-contract/native-same-actor.json",
+      "sha256": "90272f6ccc1f67bd61be976f0e060783b356fe59ca4b845d8e0425a839cb73df",
+      "bytes": 93802
+    },
+    {
+      "path": "direct-contract/nominal-native-replay.json",
+      "sha256": "584d32f3e7b82019fe4024aac2ca3e7fcce94f298cc43ef89c1a80aa6dfc974c",
+      "bytes": 96354
+    },
+    {
+      "path": "direct-contract/nominal-parity-summary.json",
+      "sha256": "a19c389979921eeec974e8aedc670438227d954c9f5f4ff0b4d18785956d8fe4",
+      "bytes": 495
+    },
+    {
+      "path": "direct-contract/nominal-wasm-replay.json",
+      "sha256": "0a0a7910aa8d46baecbec49e50f1cbdd768c3e61cffc98e75ae68c84cb160797",
+      "bytes": 33007
+    },
+    {
+      "path": "direct-contract/wasm-controls.json.gz",
+      "sha256": "9df5a26589f0147c8e301e98f19958319e3fc0f5b332bb93f5821716e84c42ff",
+      "bytes": 358631
+    },
+    {
+      "path": "direct-independent-manual-native.json",
+      "sha256": "2fc3a188889a618077b6e57ffda6f0b34b8cce4b86247e566e2d8696dec0632f",
+      "bytes": 2762951
+    },
+    {
+      "path": "direct-nominal-calibration.json",
+      "sha256": "b7758239c6b1d92aa805c328b31822335d962642fa47c6bb5dbff766d4b49af7",
+      "bytes": 97458
+    },
+    {
+      "path": "fast-feed-bank.json.gz",
+      "sha256": "9ad22ac9bde6611ce4709b54ce30e7d79d89bf6b2b29a19002de3b760fbbb375",
+      "bytes": 227976
+    },
+    {
+      "path": "fast-motion-calibration.json.gz",
+      "sha256": "d8c8c2af6a33903ac7fcb887a620554c52e20e9464f3595e44bd41c646861dc4",
+      "bytes": 579726
+    },
+    {
+      "path": "grip-calibration.json",
+      "sha256": "dcf4424c5ecd4f78a93004a532d3184ee8a811b132b91e16bb5682491234c9b8",
+      "bytes": 25280
+    },
+    {
+      "path": "grip-independent.json",
+      "sha256": "05a076fd8a139f26bd745b4356f9943615608f16cbd91bb90ca30f132c7a92ca",
+      "bytes": 55984
+    },
+    {
+      "path": "motion-calibration.json.gz",
+      "sha256": "2920f2912a819800bafb333b5c60c30bdb09ca2ccc6f16078e992cccda7d67c5",
+      "bytes": 674736
+    },
+    {
+      "path": "qualified-direct-paddle-material.json",
+      "sha256": "56b1c826fbccfe6430474de048f8825725f9ad1612587b15211fa12577522fa1",
+      "bytes": 65738
+    },
+    {
+      "path": "qualified-direct-table-material.json",
+      "sha256": "08165dbd6d7adb62a46dd24951685f7f36a79f3376e10267342da6944edb0ad6",
+      "bytes": 46526
+    },
+    {
+      "path": "random-motion-calibration.json.gz",
+      "sha256": "aa4588e09c54d6e87647af08dbef03cea1a29350a970b8eb5690c6185f135017",
+      "bytes": 1295788
+    },
+    {
+      "path": "rejected-direct-paddle-material-v1.json",
+      "sha256": "ca55542d8e9a92c12924949bde69a4bf4668d4ce39eb6d3faf137a8f7d6e0d0b",
+      "bytes": 57313
+    },
+    {
+      "path": "rejected-fine-regulation-only-table-material.json",
+      "sha256": "b8dc38ccdeb6fb4400e203b56ca50d5358effd328091a17496730bfb325f090a",
+      "bytes": 2541
+    },
+    {
+      "path": "rejected-fine-solver-replay.json.gz",
+      "sha256": "7e6c11a7f29ea3983dfc65adc751ad8f4e9ceb8ea058cef76c506e63798ec5b3",
+      "bytes": 256262
+    },
+    {
+      "path": "rejected-nonpassive-inverse-contact.json.gz",
+      "sha256": "7a15b969f32b124dc729186658776831737c2669dd74925bce6bd15ad9023302",
+      "bytes": 22457
+    },
+    {
+      "path": "rejected-orientation-feedback.json.gz",
+      "sha256": "d8d47ec348d04b7b94dff630a2545d464c96abc81f3580b493538e5b2df3aa35",
+      "bytes": 527229
+    },
+    {
+      "path": "rejected-paddle-material-v1.json",
+      "sha256": "8f63c28c583cf144db14c2c9a982f43c5f38bd9468046415a5ac611668f7c8c9",
+      "bytes": 88052
+    },
+    {
+      "path": "rejected-paddle-material-v2.json",
+      "sha256": "d416b48095cd07c75ef3f409c824de2aebbdac96e98ffbcb9f7f316717efe09b",
+      "bytes": 3475
+    },
+    {
+      "path": "rejected-table-material-energy-stress.json",
+      "sha256": "06252c0408a8d0863275912d0ac4bdef568810ef5bcfee6a39ccab65d90a28b2",
+      "bytes": 4243
+    },
+    {
+      "path": "table-material-qualified.json",
+      "sha256": "4d88bc7720f053034ee04e400b5bc911d0a988ead7cf15802520c3a6849033de",
+      "bytes": 2546
+    }
+  ],
+  "historicalNumericalPilot": {
+    "regulationOnlyMaterialRejectedForSports": true,
+    "maxHistoricalNormalRestitution": 1.844314618600303,
+    "maxFineRegulationOnlyNormalRestitution": 1.0434490518432462
+  },
+  "directPhysical": {
+    "modelSha256": "ef2a5b93c489ac5796b95c98c5c011b868678aa8516119f107bfff5f560fc56e",
+    "tableMaterialSha256": "08165dbd6d7adb62a46dd24951685f7f36a79f3376e10267342da6944edb0ad6",
+    "paddleMaterialSha256": "56b1c826fbccfe6430474de048f8825725f9ad1612587b15211fa12577522fa1",
+    "physicsDt": 0.00025,
+    "nominalLegalReturn": true,
+    "nominalNativeClearanceM": 0.11293582784011526,
+    "nominalLanding": {
+      "t": 1.339250000000031,
+      "position": [
+        -0.04554365384825854,
+        2.506413076856506,
+        0.7791393057294119
+      ]
+    },
+    "nominalActualTableRebounds": [
+      {
+        "incidentVz": 4.430849125966954,
+        "reboundVz": 4.162477994144366,
+        "COR": 0.9394312186687195
+      },
+      {
+        "incidentVz": 2.974027741855952,
+        "reboundVz": 2.793732801872059,
+        "COR": 0.939376846608909
+      }
+    ],
+    "independentManualNative": {
+      "trials": 12,
+      "qualifiedMovingGrip": 12,
+      "active": {
+        "strictContact": 12,
+        "actualPaddleContact": 12,
+        "ownBounce": 12,
+        "retainedGrip": 12,
+        "recovered": 12,
+        "legalReturn": 11
+      },
+      "passive": {
+        "strictContact": 0,
+        "actualPaddleContact": 0,
+        "ownBounce": 0,
+        "retainedGrip": 12,
+        "recovered": 12,
+        "legalReturn": 0
+      }
+    },
+    "nominalParity": {
+      "qualificationToleranceM": 0.02,
+      "manualActorNativeClearanceM": 0.11293582784011526,
+      "wasmClearanceM": 0.13664390081929847,
+      "manualActorDeltaM": 0.023708072979183217,
+      "manualActorQuantitativePass": false,
+      "sameLiveActorNativeClearanceM": 0.1365679279873714,
+      "sameLiveActorDeltaM": 7.59728319270625e-05,
+      "sameLiveActorQuantitativePass": true,
+      "nativeAndWasmLegal": true,
+      "scope": "Actual nominal native/WASM solver runs; independent paired same-actor gate still pending."
+    },
+    "independentSameActorParity": {
+      "modelSha256": "ef2a5b93c489ac5796b95c98c5c011b868678aa8516119f107bfff5f560fc56e",
+      "seed": 926107,
+      "contexts": 12,
+      "physicsCasesCompared": 24,
+      "legalClassificationMatches": 24,
+      "allEnergyValid": 24,
+      "allGripRetained": 24,
+      "allRecovered": 24,
+      "nativeActiveLegal": 11,
+      "wasmActiveLegal": 11,
+      "nativePassiveLegal": 0,
+      "wasmPassiveLegal": 0,
+      "clearanceToleranceM": 0.02,
+      "clearanceCompared": 11,
+      "clearancePass": 11,
+      "clearanceMissing": 0,
+      "maxClearanceDeltaM": 0.002592155901885551,
+      "maxLandingDeltaM": 0.0062338742331116285,
+      "rows": [
+        {
+          "index": 0,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 1.2975828407313372e-06,
+          "clearancePass": true,
+          "landingDeltaM": 6.3158165960584286e-06
+        },
+        {
+          "index": 0,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 1,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 7.319595034527282e-07,
+          "clearancePass": true,
+          "landingDeltaM": 7.689732481234831e-06
+        },
+        {
+          "index": 1,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 2,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 0.0003632071945069981,
+          "clearancePass": true,
+          "landingDeltaM": 0.0032202571128978484
+        },
+        {
+          "index": 2,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 3,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 4.706543852273093e-05,
+          "clearancePass": true,
+          "landingDeltaM": 0.0005779699900348335
+        },
+        {
+          "index": 3,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 4,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 0.0004651577051097977,
+          "clearancePass": true,
+          "landingDeltaM": 0.0014446742607709625
+        },
+        {
+          "index": 4,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 5,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 0.002592155901885551,
+          "clearancePass": true,
+          "landingDeltaM": 0.0062338742331116285
+        },
+        {
+          "index": 5,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 6,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 0.00032133916666032825,
+          "clearancePass": true,
+          "landingDeltaM": 0.003851518635254699
+        },
+        {
+          "index": 6,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 7,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 9.803782348849488e-05,
+          "clearancePass": true,
+          "landingDeltaM": 0.0004595511722832484
+        },
+        {
+          "index": 7,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 8,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 8,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 9,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 0.00012705943231905437,
+          "clearancePass": true,
+          "landingDeltaM": 0.0002762103857401347
+        },
+        {
+          "index": 9,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 10,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 4.6383041320652296e-05,
+          "clearancePass": true,
+          "landingDeltaM": 0.00010145893384577732
+        },
+        {
+          "index": 10,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        },
+        {
+          "index": 11,
+          "mode": "active",
+          "legalMatch": true,
+          "nativeLegal": true,
+          "wasmLegal": true,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": 8.967173770191295e-07,
+          "clearancePass": true,
+          "landingDeltaM": 9.237262099653794e-06
+        },
+        {
+          "index": 11,
+          "mode": "passive",
+          "legalMatch": true,
+          "nativeLegal": false,
+          "wasmLegal": false,
+          "nativeEnergyValid": true,
+          "wasmEnergyValid": true,
+          "nativeGrip": true,
+          "wasmGrip": true,
+          "nativeRecovered": true,
+          "wasmRecovered": true,
+          "clearanceDeltaM": null,
+          "clearancePass": true,
+          "landingDeltaM": null
+        }
+      ],
+      "qualified": true
+    }
+  }
+}

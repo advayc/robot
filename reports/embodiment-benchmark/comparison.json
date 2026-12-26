@@ -1,0 +1,948 @@
+{
+  "schemaVersion": 1,
+  "kind": "embodiment-recovery-native-wasm-comparison",
+  "configSha256": "c256df2d3df1ee70f4e57b95ed68de40b46d02e0d15fbdba533f9552c322a38f",
+  "nativeReportSha256": "619a21b88776612eaab3c5b1bfa9b947194fe2ae13800b0103d7649fedf47dd4",
+  "wasmReportSha256": "383a853e31a73f83316963cbe8dced56ee6c061558044d51a15284d01e65c5c9",
+  "sourceCommit": "8943bbeeb29bd18e0be733cba9704318a1c75f54",
+  "sourceTree": "c48270c650c996272dd4716b0d15896d7b900959",
+  "seed": 20270119,
+  "scope": "Same velocity reset disturbance and stationary hold task; not same impulse or body-scale difficulty, no learned sports or real hardware claims.",
+  "releaseEligible": false,
+  "parityThresholds": {
+    "sameDecision": true,
+    "maxRootTrajectoryDifferenceM": 0.03,
+    "maxPeakTiltDifferenceRad": 0.04,
+    "maxFinalHeightRatioDifference": 0.03,
+    "maxFinalSpeedDifferenceMps": 0.04
+  },
+  "deviceNote": "Recorded wall times include controller/inference, solver and diagnostics on shared CPU under concurrent work; no renderer, no GPU, not a throughput ranking. Native ONNX reference and WASM ONNX runtime are different inference implementations.",
+  "models": [
+    {
+      "id": "g1-official",
+      "nativeQualified": 13,
+      "wasmQualified": 13,
+      "trials": 13,
+      "matchedDecisions": 13,
+      "parityPassed": 13,
+      "maxRootTrajectoryDifferenceM": 1.2031168909775724e-08,
+      "maxPeakTiltDifferenceRad": 1.6019551952323186e-08,
+      "maxFinalHeightRatioDifference": 1.1957631551595682e-09,
+      "maxFinalSpeedDifferenceMps": 6.141475976422428e-08,
+      "nativeFailures": [],
+      "wasmFailures": [],
+      "timing": {
+        "native": {
+          "physicalSeconds": 38.99999999999917,
+          "trialWallSeconds": 7.055450020983699,
+          "preparationWallSeconds": 2.317574900967884
+        },
+        "wasm": {
+          "physicalSeconds": 38.99999999999917,
+          "trialWallSeconds": 3.1119304220000004,
+          "preparationWallSeconds": 1.6161168289999996
+        }
+      },
+      "cases": [
+        {
+          "id": "nominal",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 7.1339694888306296e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.798319357638859e-09,
+          "finalHeightRatioDifference": 6.201984481535305e-10,
+          "finalSpeedDifferenceMps": 1.9736446374668364e-08,
+          "initialRootVelocityDifference": 2.9411695480491096e-07,
+          "parityPass": true
+        },
+        {
+          "id": "axis-forward",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 8.029787074286578e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 3.497317647288556e-09,
+          "finalHeightRatioDifference": 7.670375445911759e-10,
+          "finalSpeedDifferenceMps": 1.5762951591517717e-08,
+          "initialRootVelocityDifference": 2.9411695480495193e-07,
+          "parityPass": true
+        },
+        {
+          "id": "axis-back",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.0741637591206947e-08,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.688658483351869e-09,
+          "finalHeightRatioDifference": 2.8314550704067187e-10,
+          "finalSpeedDifferenceMps": 6.141475976422428e-08,
+          "initialRootVelocityDifference": 2.9411695480495193e-07,
+          "parityPass": true
+        },
+        {
+          "id": "axis-left",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 8.358127203903651e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 6.455495775090081e-09,
+          "finalHeightRatioDifference": 1.1957631551595682e-09,
+          "finalSpeedDifferenceMps": 1.7421659478000957e-09,
+          "initialRootVelocityDifference": 2.9411695480505246e-07,
+          "parityPass": true
+        },
+        {
+          "id": "axis-right",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.2031168909775724e-08,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.6019551952323186e-08,
+          "finalHeightRatioDifference": 4.478256654394386e-10,
+          "finalSpeedDifferenceMps": 1.7208538992372654e-08,
+          "initialRootVelocityDifference": 2.9411695480505246e-07,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-1",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.1015077572795374e-08,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.900304805503409e-09,
+          "finalHeightRatioDifference": 3.1829594515642157e-10,
+          "finalSpeedDifferenceMps": 7.4488153804243805e-09,
+          "initialRootVelocityDifference": 2.941169548157923e-07,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-2",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 5.56803628008289e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.5768765837987955e-09,
+          "finalHeightRatioDifference": 7.047415984118288e-10,
+          "finalSpeedDifferenceMps": 5.459323644148024e-08,
+          "initialRootVelocityDifference": 2.9411695480277574e-07,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-3",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 9.828910505552383e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.926028805193658e-09,
+          "finalHeightRatioDifference": 4.938894848649511e-10,
+          "finalSpeedDifferenceMps": 5.4066207083418305e-08,
+          "initialRootVelocityDifference": 2.941169548157923e-07,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-4",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 7.124038823874333e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 8.108368837467239e-10,
+          "finalHeightRatioDifference": 2.3182555874967647e-10,
+          "finalSpeedDifferenceMps": 2.1166560173102762e-08,
+          "initialRootVelocityDifference": 2.941169548154689e-07,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-5",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.1805546361193034e-08,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.1299955159083108e-08,
+          "finalHeightRatioDifference": 1.251820869185849e-10,
+          "finalSpeedDifferenceMps": 3.6011302067000175e-08,
+          "initialRootVelocityDifference": 2.941169548157923e-07,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-6",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.1100074438680735e-08,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.65096660648123e-09,
+          "finalHeightRatioDifference": 6.383019668376733e-10,
+          "finalSpeedDifferenceMps": 6.957299447706358e-09,
+          "initialRootVelocityDifference": 2.9411695480287294e-07,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-7",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.1580801289502028e-08,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.2888576178538003e-09,
+          "finalHeightRatioDifference": 1.8169787896482603e-10,
+          "finalSpeedDifferenceMps": 4.823005611559331e-09,
+          "initialRootVelocityDifference": 2.9411695480287294e-07,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-8",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 7.900113146190278e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 6.251448726735109e-09,
+          "finalHeightRatioDifference": 1.0834966257533551e-10,
+          "finalSpeedDifferenceMps": 2.6846098630912106e-08,
+          "initialRootVelocityDifference": 2.9411695480287294e-07,
+          "parityPass": true
+        }
+      ]
+    },
+    {
+      "id": "go2-pd",
+      "nativeQualified": 13,
+      "wasmQualified": 13,
+      "trials": 13,
+      "matchedDecisions": 13,
+      "parityPassed": 13,
+      "maxRootTrajectoryDifferenceM": 7.5943055520202e-16,
+      "maxPeakTiltDifferenceRad": 6.938893903907228e-16,
+      "maxFinalHeightRatioDifference": 1.887379141862766e-15,
+      "maxFinalSpeedDifferenceMps": 5.54474543536243e-15,
+      "nativeFailures": [],
+      "wasmFailures": [],
+      "timing": {
+        "native": {
+          "physicalSeconds": 39.00000000000147,
+          "trialWallSeconds": 6.98674744796881,
+          "preparationWallSeconds": 0.5466255799983628
+        },
+        "wasm": {
+          "physicalSeconds": 39.00000000000147,
+          "trialWallSeconds": 1.2250510280000024,
+          "preparationWallSeconds": 0.6101030830000027
+        }
+      },
+      "cases": [
+        {
+          "id": "nominal",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.0179245627828493e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.8622937353617317e-16,
+          "finalHeightRatioDifference": 0.0,
+          "finalSpeedDifferenceMps": 1.0852050594950535e-15,
+          "initialRootVelocityDifference": 5.281706607801931e-15,
+          "parityPass": true
+        },
+        {
+          "id": "axis-forward",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.0602244865237742e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 3.191891195797325e-16,
+          "finalHeightRatioDifference": 2.220446049250313e-16,
+          "finalSpeedDifferenceMps": 2.901975534874701e-15,
+          "initialRootVelocityDifference": 5.2813283962796e-15,
+          "parityPass": true
+        },
+        {
+          "id": "axis-back",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.647476530693911e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.8041124150158794e-16,
+          "finalHeightRatioDifference": 6.661338147750939e-16,
+          "finalSpeedDifferenceMps": 3.534390662085496e-15,
+          "initialRootVelocityDifference": 5.2813283962796e-15,
+          "parityPass": true
+        },
+        {
+          "id": "axis-left",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 7.5943055520202e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.620504062164855e-16,
+          "finalHeightRatioDifference": 1.4432899320127035e-15,
+          "finalSpeedDifferenceMps": 5.54474543536243e-15,
+          "initialRootVelocityDifference": 5.281146192801061e-15,
+          "parityPass": true
+        },
+        {
+          "id": "axis-right",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 3.549536837792765e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 4.9439619065339e-16,
+          "finalHeightRatioDifference": 0.0,
+          "finalSpeedDifferenceMps": 2.8635947779687143e-15,
+          "initialRootVelocityDifference": 5.281146192801061e-15,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-1",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 5.718422268511229e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.480654570646834e-16,
+          "finalHeightRatioDifference": 1.887379141862766e-15,
+          "finalSpeedDifferenceMps": 1.2223295292601577e-15,
+          "initialRootVelocityDifference": 5.280570430793113e-15,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-2",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.8587794896666067e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.204170427930421e-16,
+          "finalHeightRatioDifference": 0.0,
+          "finalSpeedDifferenceMps": 4.2431878323478944e-15,
+          "initialRootVelocityDifference": 5.282962224739497e-15,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-3",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 4.008159244246627e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.325601071248798e-16,
+          "finalHeightRatioDifference": 2.220446049250313e-16,
+          "finalSpeedDifferenceMps": 1.3283102916206158e-15,
+          "initialRootVelocityDifference": 5.281139135506716e-15,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-4",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.6918118857167055e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.8908485888147197e-16,
+          "finalHeightRatioDifference": 2.220446049250313e-16,
+          "finalSpeedDifferenceMps": 5.643543358330172e-16,
+          "initialRootVelocityDifference": 5.280570430793113e-15,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-5",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.3868174014342004e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 8.673617379884035e-17,
+          "finalHeightRatioDifference": 0.0,
+          "finalSpeedDifferenceMps": 1.4544843194436163e-15,
+          "initialRootVelocityDifference": 5.282214834257739e-15,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-6",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.08029439511548e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 6.002143226879753e-16,
+          "finalHeightRatioDifference": 0.0,
+          "finalSpeedDifferenceMps": 1.9783979142429242e-16,
+          "initialRootVelocityDifference": 5.282429036242433e-15,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-7",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.3338962167422874e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 6.938893903907228e-16,
+          "finalHeightRatioDifference": 4.440892098500626e-16,
+          "finalSpeedDifferenceMps": 4.708690035104546e-16,
+          "initialRootVelocityDifference": 5.282429036242433e-15,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-8",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.2930042917083715e-16,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.914335439641036e-16,
+          "finalHeightRatioDifference": 2.220446049250313e-16,
+          "finalSpeedDifferenceMps": 1.4913200882538113e-16,
+          "initialRootVelocityDifference": 5.281682709821495e-15,
+          "parityPass": true
+        }
+      ]
+    },
+    {
+      "id": "spot-ppo",
+      "nativeQualified": 6,
+      "wasmQualified": 6,
+      "trials": 13,
+      "matchedDecisions": 13,
+      "parityPassed": 13,
+      "maxRootTrajectoryDifferenceM": 1.562569732780494e-07,
+      "maxPeakTiltDifferenceRad": 2.883093094992184e-09,
+      "maxFinalHeightRatioDifference": 2.2513045205840854e-08,
+      "maxFinalSpeedDifferenceMps": 1.2008531333814604e-08,
+      "nativeFailures": [
+        {
+          "id": "axis-back",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "axis-right",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-3",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-5",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-6",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-7",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-8",
+          "failed": [
+            "ground"
+          ]
+        }
+      ],
+      "wasmFailures": [
+        {
+          "id": "axis-back",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "axis-right",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-3",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-5",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-6",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-7",
+          "failed": [
+            "ground"
+          ]
+        },
+        {
+          "id": "seeded-8",
+          "failed": [
+            "ground"
+          ]
+        }
+      ],
+      "timing": {
+        "native": {
+          "physicalSeconds": 39.00000000000297,
+          "trialWallSeconds": 29.622576281995862,
+          "preparationWallSeconds": 14.364926650028792
+        },
+        "wasm": {
+          "physicalSeconds": 39.00000000000296,
+          "trialWallSeconds": 3.253580638999996,
+          "preparationWallSeconds": 2.3135170659999984
+        }
+      },
+      "cases": [
+        {
+          "id": "nominal",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.9192807200833102e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 3.2652242921201585e-10,
+          "finalHeightRatioDifference": 3.5903591211194907e-10,
+          "finalSpeedDifferenceMps": 3.4978292705843683e-09,
+          "initialRootVelocityDifference": 2.1933057959788213e-08,
+          "parityPass": true
+        },
+        {
+          "id": "axis-forward",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.251071054631438e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.422394243684292e-10,
+          "finalHeightRatioDifference": 1.5584655788103419e-10,
+          "finalSpeedDifferenceMps": 2.575888621327016e-10,
+          "initialRootVelocityDifference": 2.1933057953711463e-08,
+          "parityPass": true
+        },
+        {
+          "id": "axis-back",
+          "nativeQualified": false,
+          "wasmQualified": false,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.67596847348468e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.883093094992184e-09,
+          "finalHeightRatioDifference": 2.015200228910885e-10,
+          "finalSpeedDifferenceMps": 3.2901140366824178e-09,
+          "initialRootVelocityDifference": 2.1933057953711463e-08,
+          "parityPass": true
+        },
+        {
+          "id": "axis-left",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.9619709848435323e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.664422155129742e-09,
+          "finalHeightRatioDifference": 1.7448853473212012e-10,
+          "finalSpeedDifferenceMps": 8.634061553387806e-09,
+          "initialRootVelocityDifference": 2.193305795906226e-08,
+          "parityPass": true
+        },
+        {
+          "id": "axis-right",
+          "nativeQualified": false,
+          "wasmQualified": false,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.410770690597668e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.749076747493584e-10,
+          "finalHeightRatioDifference": 7.712497307466037e-11,
+          "finalSpeedDifferenceMps": 2.497092298128084e-09,
+          "initialRootVelocityDifference": 2.193305795906226e-08,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-1",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.3385798699733975e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 9.198135196217261e-10,
+          "finalHeightRatioDifference": 3.9478531554948404e-11,
+          "finalSpeedDifferenceMps": 2.322240756028743e-09,
+          "initialRootVelocityDifference": 2.193305795487939e-08,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-2",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 3.536627738627849e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 3.808842234664933e-10,
+          "finalHeightRatioDifference": 3.329814202146508e-11,
+          "finalSpeedDifferenceMps": 3.0107244176034997e-09,
+          "initialRootVelocityDifference": 2.193305796146217e-08,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-3",
+          "nativeQualified": false,
+          "wasmQualified": false,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.9848657732867346e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 3.2994783988327114e-11,
+          "finalHeightRatioDifference": 3.785343594131518e-09,
+          "finalSpeedDifferenceMps": 1.2008531333814604e-08,
+          "initialRootVelocityDifference": 2.193305795398591e-08,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-4",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 2.7708889171395303e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.852194128602717e-10,
+          "finalHeightRatioDifference": 1.6823786808117802e-10,
+          "finalSpeedDifferenceMps": 1.4971444787029164e-10,
+          "initialRootVelocityDifference": 2.193305795487939e-08,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-5",
+          "nativeQualified": false,
+          "wasmQualified": false,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.8258220432459498e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 4.756579331799404e-10,
+          "finalHeightRatioDifference": 2.2780854980197773e-10,
+          "finalSpeedDifferenceMps": 6.673003850876658e-10,
+          "initialRootVelocityDifference": 2.1933057963245716e-08,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-6",
+          "nativeQualified": false,
+          "wasmQualified": false,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.562569732780494e-07,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.373680349498919e-10,
+          "finalHeightRatioDifference": 2.2513045205840854e-08,
+          "finalSpeedDifferenceMps": 8.314652208928075e-10,
+          "initialRootVelocityDifference": 2.1933057953258347e-08,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-7",
+          "nativeQualified": false,
+          "wasmQualified": false,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.910678230430729e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.449971440998677e-10,
+          "finalHeightRatioDifference": 3.2555957929503165e-10,
+          "finalSpeedDifferenceMps": 2.5028594930094628e-09,
+          "initialRootVelocityDifference": 2.1933057953258347e-08,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-8",
+          "nativeQualified": false,
+          "wasmQualified": false,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 3.0286996790485875e-09,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 6.60928381468473e-10,
+          "finalHeightRatioDifference": 1.5635248651335587e-10,
+          "finalSpeedDifferenceMps": 2.343603568589342e-09,
+          "initialRootVelocityDifference": 2.1933057965728293e-08,
+          "parityPass": true
+        }
+      ]
+    },
+    {
+      "id": "quad-t4-ppo",
+      "nativeQualified": 13,
+      "wasmQualified": 13,
+      "trials": 13,
+      "matchedDecisions": 13,
+      "parityPassed": 13,
+      "maxRootTrajectoryDifferenceM": 1.4104290862500742e-11,
+      "maxPeakTiltDifferenceRad": 1.816834378255694e-11,
+      "maxFinalHeightRatioDifference": 2.7133850721838826e-13,
+      "maxFinalSpeedDifferenceMps": 6.821372883322914e-10,
+      "nativeFailures": [],
+      "wasmFailures": [],
+      "timing": {
+        "native": {
+          "physicalSeconds": 39.00000000000199,
+          "trialWallSeconds": 29.051233290010714,
+          "preparationWallSeconds": 15.648971062037162
+        },
+        "wasm": {
+          "physicalSeconds": 39.000000000002,
+          "trialWallSeconds": 2.4310421069999997,
+          "preparationWallSeconds": 1.1700732650000008
+        }
+      },
+      "cases": [
+        {
+          "id": "nominal",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.122731205847183e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 8.31725663234261e-13,
+          "finalHeightRatioDifference": 3.7969627442180354e-14,
+          "finalSpeedDifferenceMps": 4.189493261856636e-10,
+          "initialRootVelocityDifference": 2.2214964791454165e-10,
+          "parityPass": true
+        },
+        {
+          "id": "axis-forward",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.010470421522309e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.7633388347572387e-11,
+          "finalHeightRatioDifference": 6.0285110237146e-14,
+          "finalSpeedDifferenceMps": 1.2360866562081962e-11,
+          "initialRootVelocityDifference": 2.2214965461460618e-10,
+          "parityPass": true
+        },
+        {
+          "id": "axis-back",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 9.142266045399224e-12,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.816834378255694e-11,
+          "finalHeightRatioDifference": 2.7533531010703882e-14,
+          "finalSpeedDifferenceMps": 1.200622426456542e-10,
+          "initialRootVelocityDifference": 2.2214965461460618e-10,
+          "parityPass": true
+        },
+        {
+          "id": "axis-left",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.0289849072886567e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 8.90364171279856e-14,
+          "finalHeightRatioDifference": 4.3853809472693683e-14,
+          "finalSpeedDifferenceMps": 1.211169805127952e-10,
+          "initialRootVelocityDifference": 2.2214964791463277e-10,
+          "parityPass": true
+        },
+        {
+          "id": "axis-right",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.119611127025869e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 4.5928538749961945e-14,
+          "finalHeightRatioDifference": 4.54081217071689e-14,
+          "finalSpeedDifferenceMps": 1.5865513582264713e-10,
+          "initialRootVelocityDifference": 2.2214964791463277e-10,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-1",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.1027731333146266e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 4.024357832654174e-12,
+          "finalHeightRatioDifference": 1.8762769116165146e-14,
+          "finalSpeedDifferenceMps": 2.7633759611621865e-10,
+          "initialRootVelocityDifference": 2.2214965664675586e-10,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-2",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 9.16960823303726e-12,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.709273127024514e-12,
+          "finalHeightRatioDifference": 1.170175067954915e-13,
+          "finalSpeedDifferenceMps": 4.0504351890742474e-10,
+          "initialRootVelocityDifference": 2.2214964772067918e-10,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-3",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.1097134863973768e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 6.5744971316020195e-12,
+          "finalHeightRatioDifference": 2.0539125955565396e-14,
+          "finalSpeedDifferenceMps": 5.411292231362677e-11,
+          "initialRootVelocityDifference": 2.2214965664675586e-10,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-4",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 6.80520442169629e-12,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 5.000057822206888e-12,
+          "finalHeightRatioDifference": 8.37108160567368e-14,
+          "finalSpeedDifferenceMps": 1.3561704688934417e-10,
+          "initialRootVelocityDifference": 2.221496566464893e-10,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-5",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.0715867156275874e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.039146195648156e-12,
+          "finalHeightRatioDifference": 9.103828801926284e-15,
+          "finalSpeedDifferenceMps": 2.233045803118599e-10,
+          "initialRootVelocityDifference": 2.2214965664675586e-10,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-6",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 9.495267407020834e-12,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 3.4462970671667037e-12,
+          "finalHeightRatioDifference": 7.904787935331115e-14,
+          "finalSpeedDifferenceMps": 2.0934310247756535e-11,
+          "initialRootVelocityDifference": 2.2214965426730713e-10,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-7",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.069744449089382e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 1.4856779001481968e-13,
+          "finalHeightRatioDifference": 3.3306690738754696e-16,
+          "finalSpeedDifferenceMps": 6.821372883322914e-10,
+          "initialRootVelocityDifference": 2.2214965426730713e-10,
+          "parityPass": true
+        },
+        {
+          "id": "seeded-8",
+          "nativeQualified": true,
+          "wasmQualified": true,
+          "sameDecision": true,
+          "criteriaDifferences": [],
+          "maxRootTrajectoryDifferenceM": 1.4104290862500742e-11,
+          "maxSampledSupportFractionDifference": 0.0,
+          "peakTiltDifferenceRad": 2.3023588244242e-12,
+          "finalHeightRatioDifference": 2.7133850721838826e-13,
+          "finalSpeedDifferenceMps": 2.395580986185031e-10,
+          "initialRootVelocityDifference": 2.2214965426730713e-10,
+          "parityPass": true
+        }
+      ]
+    }
+  ]
+}

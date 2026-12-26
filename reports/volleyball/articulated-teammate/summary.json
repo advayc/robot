@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "scope": "Separate actual teammate transfer, low-height standing practice with uncalibrated exploratory hand material; no regulation game",
+  "modelSha256": "8c4c611baa616217b07080aa547642fc4c17efea9d78da91f7e00a113edecaf7",
+  "nativeWasmNominal": true,
+  "parallel": {
+    "seed": 62039,
+    "count": 16,
+    "active": 2,
+    "fixed": 0,
+    "recovered": {
+      "active": 13,
+      "fixed": 5
+    }
+  },
+  "adaptive": {
+    "seed": 73109,
+    "calibrationSeed": 80263,
+    "count": 16,
+    "selectedProfile": [
+      1.5,
+      1.0,
+      1.0,
+      0.0
+    ],
+    "selected": 8,
+    "static": 3,
+    "fixedB": 0,
+    "recovered": {
+      "selected": 9,
+      "static": 14,
+      "fixedB": 4
+    }
+  },
+  "oppositeFacing": {
+    "seed": 41117,
+    "count": 16,
+    "active": 1,
+    "fixed": 0,
+    "recovered": {
+      "active": 15,
+      "fixed": 15
+    },
+    "nominalCandidate": {
+      "context": [
+        0.03,
+        0.0,
+        0.3,
+        -0.3
+      ],
+      "second": [
+        -0.3,
+        -0.4,
+        0.0,
+        0.0,
+        0.12,
+        0.12
+      ],
+      "fade": 0.25,
+      "early": 0.08,
+      "avoid": 0.2,
+      "initialOverlap": false,
+      "firstContacts": {
+        "right_articulated_palm": 32,
+        "right_hand_index_0_link_collision": 32,
+        "B_right_articulated_palm": 98,
+        "B_right_hand_middle_0_link_collision": 98,
+        "B_right_hand_index_0_link_collision": 98,
+        "B_right_hand_index_1_link_collision": 99,
+        "floor": 234,
+        "net_ball_surface": 733
+      },
+      "episodes": [
+        {
+          "side": 0,
+          "first": 32,
+          "last": 34,
+          "geoms": [
+            "right_articulated_palm",
+            "right_hand_index_0_link_collision"
+          ],
+          "pos": [
+            0.49386317317970135,
+            -0.22992591026034748,
+            1.1516432536911811
+          ],
+          "vel": [
+            -0.09846546598677203,
+            -0.39920297135107474,
+            1.5797646956313363
+          ]
+        },
+        {
+          "side": 1,
+          "first": 98,
+          "last": 100,
+          "geoms": [
+            "B_right_articulated_palm",
+            "B_right_hand_index_0_link_collision",
+            "B_right_hand_index_1_link_collision",
+            "B_right_hand_middle_0_link_collision"
+          ],
+          "pos": [
+            0.46384482821238865,
+            -0.35357368926061183,
+            1.1672365833616718
+          ],
+          "vel": [
+            0.12983727523068594,
+            0.3332904798885489,
+            1.658730652191267
+          ]
+        }
+      ],
+      "flights": [
+        {
+          "first": 35,
+          "last": 97,
+          "accel": -9.81000000000001,
+          "vzStart": 1.5307146956313362,
+          "maxZ": 1.274913604992195
+        },
+        {
+          "first": 101,
+          "last": 233,
+          "accel": -9.809999999999995,
+          "vzStart": 1.609680652191267,
+          "maxZ": 1.3033418909732308
+        }
+      ],
+      "releaseA": {
+        "step": 35,
+        "vel": [
+          -0.09846546598677203,
+          -0.39920297135107474,
+          1.5307146956313362
+        ],
+        "pos": [
+          0.4933708458497675,
+          -0.23192192511710286,
+          1.1592968271693378
+        ]
+      },
+      "releaseB": {
+        "step": 101,
+        "vel": [
+          0.12983727523068594,
+          0.3332904798885489,
+          1.609680652191267
+        ],
+        "pos": [
+          0.46449401458854206,
+          -0.3519072368611691,
+          1.175284986622628
+        ]
+      },
+      "contactFault": false,
+      "recovered": true,
+      "rootDrift": [
+        0.07515601113442671,
+        0.06898591963406196
+      ],
+      "cleanTeammatePass": true,
+      "valid": true,
+      "minHeight": [
+        0.7476901187716991,
+        0.7627890654765441
+      ],
+      "peakTilt": [
+        0.17380754747881222,
+        0.21917907005204074
+      ],
+      "support": [
+        1200,
+        1200
+      ],
+      "steps": 1200,
+      "peakForce": 1.0,
+      "robotCollision": false,
+      "warning": false,
+      "firstRobotCollision": null,
+      "sep": 0.65,
+      "xoff": 1.0,
+      "rollB": 0.2,
+      "yawB": 3.141592653589793
+    }
+  },
+  "sourceDefaultControlPasses": 0
+}

@@ -49,3 +49,20 @@ python -m training.humanoid_sports.validate_dribble_world --out .cache/ball-cali
 ```
 
 Native and WASM tests used MuJoCo 4.2.0. The [Colab warm-start notebook](../notebooks/Brunson_warmstart.ipynb) pins the upstream matching JAX/MJX/Brax package versions and requires actual CUDA; it aborts rather than silently moving to CPU. It transfers only safe verified numeric actor tensors and observation moments, checks inference parity, and initializes fresh critic/optimizer. It wraps the actual author environment so loss becomes a terminal event rather than mid-episode respawn. It uses source rewards/curriculum with artificial pushes/kicks disabled, fixed bounded 1–8 PPO updates (1,280–10,240 control transitions), and a 20-minute timeout with durable logs. A 100M synthetic count stabilizes actor normalization moments during this small pilot because the original checkpoint count is absent. Evaluation on a distinct seed bank precedes any integration. The notebook and actual pinned API source are inspected and script syntax tested; **a successful GPU PPO run has not yet been demonstrated**, and no training outcome is claimed.
+
+## Actual NVIDIA T4 warm-start pilot (not promoted)
+
+The bounded warm-start notebook subsequently ran in an isolated Python 3.12 environment on a real NVIDIA Tesla T4. JAX/JAXlib 0.10.2, Brax 0.14.2, MuJoCo/MJX 3.12.0 and Playground 0.2.0 reported `cuda:0`. Exact MIT source and numeric checkpoint pins were verified; no external pickle was loaded. Numeric NPZ→Brax action delta was 1.39×10⁻⁶. A fresh critic and optimizer performed one requested PPO update across 32 worlds, for 1,280 control transitions; elapsed training 725.49 s including setup/evaluation. Maximum actor-weight change 0.0004011. Ball loss remained terminal instead of in-episode respawn.
+
+The independent post-training CPU-native bank used that runtime's MuJoCo 3.12.0 and exact source model/ABI, not the earlier local MuJoCo 4.2.0 reproduction. All cases are retained (including neutral controls).
+
+| Actual bank | Seeds | Credited cycles / crossovers | Full 20 s |
+|---|---|---:|---:|
+| External actor reproduction in this environment | 1000–1005 | 62 / 62 | 0/6 |
+| Frozen external actor, independent holdout | 2000–2005 | 34 / 34 | 0/6 |
+| T4 warm-start candidate, same held-out seeds | 2000–2005 | 15 / 15 | 0/6 |
+| Matched neutral controls | same per bank | 0 / 0 | 0/6 |
+
+All episodes were valid, with zero falls, zero ball respawns and zero recorded actuator-range overruns. Candidate cycle count fell from 34 to 15; it did **not** improve. The earlier native/WASM divergence is not resolved. No candidate actor tensors or private notebook/log paths are published. This confirms an actual GPU training path and preserves the failed held-out comparison, not learned continuous dribbling.
+
+[Exact result](evidence/brunson-t4/result.json) · [Actual numerical progress](evidence/brunson-t4/progress.jsonl) · [All native evaluation episodes and raw-log checksums](evidence/brunson-t4/native-paired-evaluation.json). The source owner's original archive remains separate; `python scripts/summarize_brunson_gpu.py SOURCE_LOG_FOLDER OUTPUT_JSON` reproduces the path-free summary. The failed candidate is not bundled or enabled. No hardware deployment.

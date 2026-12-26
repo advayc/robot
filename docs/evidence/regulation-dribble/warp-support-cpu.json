@@ -1,0 +1,25 @@
+{
+  "backend": "Warp CPU API support proof, not CUDA",
+  "mujoco": "4.2.0",
+  "warp": "1.20.1",
+  "jacobianMaxAbsDelta": 8.450128181347605e-07,
+  "armJacobianMaxAbsDelta": 8.194065969913122e-07,
+  "nativeFloorContactForce": [
+    425.32183043878234,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "warpFloorContactForce": [
+    425.32183837890625,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "forceMaxAbsDelta": 7.94012390770149e-06,
+  "passed": true
+}

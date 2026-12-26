@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "scope": "Curated actual research evidence: separate 2ms return, 5ms source actor post-settle readiness, and separate 43-actuator free-racket grip. No full match, no CUDA training for these new experiments.",
+  "returnTeacher": {
+    "train": {
+      "narrow": {
+        "contexts": 24,
+        "legalAndRecovered": 23,
+        "physicalRollouts": 280
+      },
+      "medium": {
+        "contexts": 0,
+        "legalAndRecovered": 0,
+        "physicalRollouts": 0
+      },
+      "broad": {
+        "contexts": 0,
+        "legalAndRecovered": 0,
+        "physicalRollouts": 0
+      }
+    },
+    "teacherGate": {
+      "narrow": {
+        "contexts": 12,
+        "legalAndRecovered": 12,
+        "physicalRollouts": 69
+      },
+      "medium": {
+        "contexts": 0,
+        "legalAndRecovered": 0,
+        "physicalRollouts": 0
+      },
+      "broad": {
+        "contexts": 0,
+        "legalAndRecovered": 0,
+        "physicalRollouts": 0
+      }
+    }
+  },
+  "analyticFeedbackHoldout": {
+    "narrow": {
+      "trials": 24,
+      "legalAndRecovered": 4,
+      "active": 24,
+      "recovered": 24
+    },
+    "medium": {
+      "trials": 12,
+      "legalAndRecovered": 2,
+      "active": 9,
+      "recovered": 12
+    },
+    "broad": {
+      "trials": 12,
+      "legalAndRecovered": 1,
+      "active": 7,
+      "recovered": 12
+    }
+  },
+  "learnedStudent": {
+    "mlp": {
+      "narrow": {
+        "trials": 24,
+        "legalAndRecovered": 3,
+        "active": 24,
+        "recovered": 24
+      }
+    },
+    "retrieval": {
+      "prior": {
+        "narrow": {
+          "trials": 24,
+          "qualified": 5,
+          "active": 24,
+          "recovered": 24
+        }
+      },
+      "learned_retrieval": {
+        "narrow": {
+          "trials": 24,
+          "qualified": 7,
+          "active": 23,
+          "recovered": 24
+        }
+      },
+      "learned_retrieval_feedback": {
+        "narrow": {
+          "trials": 24,
+          "qualified": 7,
+          "active": 24,
+          "recovered": 24
+        }
+      }
+    },
+    "ranker": {
+      "unlearned": {
+        "narrow": {
+          "trials": 24,
+          "singlePass": 7,
+          "legalAndRecovered": 13,
+          "physicalQueries": 92,
+          "actualExecutionRollouts": 24
+        }
+      },
+      "learned": {
+        "narrow": {
+          "trials": 24,
+          "singlePass": 4,
+          "legalAndRecovered": 8,
+          "physicalQueries": 116,
+          "actualExecutionRollouts": 24
+        }
+      }
+    }
+  },
+  "officialToolFootwork": {
+    "fixed": {
+      "trials": 3,
+      "qualified": 3
+    },
+    "independent": {
+      "trials": 8,
+      "qualified": 8
+    }
+  },
+  "readinessFunctional": {
+    "10pct": {
+      "trials": 12,
+      "qualified": 12
+    },
+    "20pct": {
+      "trials": 12,
+      "qualified": 12
+    },
+    "30pct": {
+      "trials": 12,
+      "qualified": 0
+    }
+  },
+  "rejectedPPO": {
+    "unconstrained": {
+      "qualifiedTrials": 0,
+      "trials": 12
+    },
+    "anchored": {
+      "qualifiedTrials": 0,
+      "trials": 12,
+      "pairedAnchorQualifiedTrials": 0,
+      "recovered": 12
+    }
+  },
+  "freeGrip": {
+    "modelSha256": "2170f9f7fd8c68e11034979539938ce8e4ed2144c02fc476f64e1ec6ba15afdf",
+    "actorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+    "seatedStatic": {
+      "calibrated": {
+        "contexts": 1,
+        "activeQualified": 1,
+        "activePhysicalHold": 1,
+        "fixedPhysicalHold": 0
+      },
+      "narrow": {
+        "contexts": 12,
+        "activeQualified": 10,
+        "activePhysicalHold": 10,
+        "fixedPhysicalHold": 0
+      },
+      "broad": {
+        "contexts": 8,
+        "activeQualified": 6,
+        "activePhysicalHold": 6,
+        "fixedPhysicalHold": 0
+      }
+    },
+    "movingNative": {
+      "narrow": {
+        "trials": 12,
+        "activeQualifiedMovingGrip": 10,
+        "fixedPhysicalHold": 0,
+        "activeInitialRejected": 2
+      },
+      "broad": {
+        "trials": 8,
+        "activeQualifiedMovingGrip": 2,
+        "fixedPhysicalHold": 0,
+        "activeInitialRejected": 5
+      }
+    },
+    "movingWASM": {
+      "narrow": {
+        "trials": 12,
+        "activeQualifiedMovingGrip": 10,
+        "fixedPhysicalHold": 0
+      },
+      "broad": {
+        "trials": 8,
+        "activeQualifiedMovingGrip": 2,
+        "fixedPhysicalHold": 0
+      }
+    },
+    "decisionsCompared": 40,
+    "movingMatches": 40,
+    "holdMatches": 40,
+    "recoveryMatches": 40,
+    "overlapMatches": 40,
+    "maxRootPositionDifferenceM": 0.0015142535396979503,
+    "maxHoldDifferenceSeconds": 0
+  },
+  "rawEvidenceManifest": [
+    {
+      "path": "checkpoints/mean-gate-only-rejected-functional-f030.npz",
+      "sha256": "6dc7559988eec502fccb243112345b2334e0e4ba7360dca5a42147733c5d83d2",
+      "bytes": 148299
+    },
+    {
+      "path": "checkpoints/qualified-distilled-ready-f010.npz",
+      "sha256": "c155f558da209627cbbc862896d8d6dd7a623a7960733c11f93be5b80c2a4266",
+      "bytes": 148371
+    },
+    {
+      "path": "checkpoints/qualified-distilled-ready-f020.npz",
+      "sha256": "0295eb649fe610d6b267d2b8a4243f290572bb69d3da72c471e928fbda4f47d3",
+      "bytes": 148355
+    },
+    {
+      "path": "cpu-retrieval.json",
+      "sha256": "f841fb0933edefc11b9e225e9a85fc881b481a49d155187ee968003f3cb4059c",
+      "bytes": 114331
+    },
+    {
+      "path": "distilled-ready-f010.json",
+      "sha256": "dddea7329145fd20eb7585485a2c8cea2fe5ff9b648a61a00bf9482765b364fd",
+      "bytes": 32567
+    },
+    {
+      "path": "distilled-ready-f020.json",
+      "sha256": "c2cc7ecc1eb2874dd98d62ab5791d4c31d3ab419d3b822e86051e0ca98830a14",
+      "bytes": 32542
+    },
+    {
+      "path": "distilled-ready-f030-mean-gate.json",
+      "sha256": "32b7770ef08402d32f22a86b84c46b0cafbf56d7e5b2628fb7ada481a16d7d2d",
+      "bytes": 32546
+    },
+    {
+      "path": "grip/calibration-candidates.json",
+      "sha256": "3804db55ce2a0a28056b88526b74191202f4aa2881226afe0d47ea4fb6bd6aed",
+      "bytes": 7137
+    },
+    {
+      "path": "grip/free-racket-grip-native.json",
+      "sha256": "29dea6aa7287411d0a302868b2877a685547dbebe39bfe622e1d07c931520d14",
+      "bytes": 100419
+    },
+    {
+      "path": "grip/free-racket-grip-wasm.json",
+      "sha256": "13f54878ad1c315167736e9cf3cd791a821642919978a0732e8ad63f827ef6b3",
+      "bytes": 50757
+    },
+    {
+      "path": "grip/free-racket-grip.json",
+      "sha256": "5036915622af0dde5d5015f62e3226542e65f248032618f7e9512b03eadd252d",
+      "bytes": 160965
+    },
+    {
+      "path": "grip/free-racket-grip.xml",
+      "sha256": "2170f9f7fd8c68e11034979539938ce8e4ed2144c02fc476f64e1ec6ba15afdf",
+      "bytes": 329879
+    },
+    {
+      "path": "grip/independent-seated-grip.json",
+      "sha256": "473567a50b944d0b86636f404e415e61bded553b8b377aa58caed89b42e14d7b",
+      "bytes": 94770
+    },
+    {
+      "path": "grip/moving-calibration.json",
+      "sha256": "1d4b662478cbe9d6292035f76cb99fd758d012f80e007d04de1fbcae10e5cce5",
+      "bytes": 9150
+    },
+    {
+      "path": "grip/rejected-initial-reference-hold.json",
+      "sha256": "c530a61931734c8a13a2e5b3a273446c86877e2eb857d9b537a781c2027e37b3",
+      "bytes": 90678
+    },
+    {
+      "path": "official-tool-footwork.json",
+      "sha256": "cda1ce11cfd568f4d2fea1d7ed37fbf322c6b22cfd364f2f1c271684522e8736",
+      "bytes": 13799
+    },
+    {
+      "path": "reactive-analytic.json",
+      "sha256": "c96d62141ed7c872aa105669e9de7a8e1844ce4bcc0dfda5bb9a5cdf4a2d7973",
+      "bytes": 187810
+    },
+    {
+      "path": "ready-functional-f010.json",
+      "sha256": "41dd9ea9112e71332166a9ca667d82c08ad914dff05951f005b12520ac3ef9d6",
+      "bytes": 17565
+    },
+    {
+      "path": "ready-functional-f020.json",
+      "sha256": "5d9bb1ef1b5dafc31bfee8caea6b4b85b91f7298d3fd3c5906ca0e2b6a95095c",
+      "bytes": 17527
+    },
+    {
+      "path": "ready-teacher-f010.json",
+      "sha256": "83521cd0d445a0b5ac99ed9e845cf93330a432761b70422d0b789ce5e887041a",
+      "bytes": 32770
+    },
+    {
+      "path": "ready-teacher-f020.json",
+      "sha256": "c83d7e233a42ca5d5816bbab999d4b817688c6db2876e62ad3d627809e41ccf3",
+      "bytes": 32832
+    },
+    {
+      "path": "ready-teacher-f030-mean-gate.json",
+      "sha256": "bf2607029df78480654db1bace72863cd874530169ce1c98fb48fb02db5f2d41",
+      "bytes": 32790
+    },
+    {
+      "path": "rejected-anchor-ready-teacher-f030.json",
+      "sha256": "6f1066a41324c0a4e0cf1a0f85a46f2398a4ddc3f98e20c655faa4732ede2742",
+      "bytes": 64791
+    },
+    {
+      "path": "rejected-high-racket-step.json",
+      "sha256": "219aeaeb87ce0b35c8e67b5c4454cf4c8799a4c0a2eeba9e46927b04faa02999",
+      "bytes": 38333
+    },
+    {
+      "path": "rejected-learned-ranker.json",
+      "sha256": "90d889749506ecd3912c36869f057cb721dde790d70cf8b81cd663a83cee5ba2",
+      "bytes": 402264
+    },
+    {
+      "path": "rejected-mlp-student.json",
+      "sha256": "a83e6985c08d285e81ef7b6fc5e9f7eadef5e7b8da307e46e779dcd456d08420",
+      "bytes": 43139
+    },
+    {
+      "path": "rejected-ready-functional-f030.json",
+      "sha256": "e9635a3387c0e21dda1d57a448744ec6bd14612e926654ab33c6d1038bb56e66",
+      "bytes": 17526
+    },
+    {
+      "path": "rejected-ready-ppo-f030-anchored.json",
+      "sha256": "7eb4a49f5acdbf33a4036b826d1a69c90fead285b222e8cc4bc235ee9b7e50d8",
+      "bytes": 98278
+    },
+    {
+      "path": "rejected-ready-ppo-f030-unconstrained.json",
+      "sha256": "0099b6fbe7b84fed59c94918aec555c038ffa40a8173ff9a962c1a9c94dac468",
+      "bytes": 81392
+    },
+    {
+      "path": "rejected-ready-ppo-v1.json",
+      "sha256": "96272de8a8cd779dd3b41dac0ebb61f1f36505a85fb32f4047ac8ef4600964a2",
+      "bytes": 13634
+    },
+    {
+      "path": "rejected-ready-teacher-f040.json",
+      "sha256": "f221ec2c9835a1de5fb8ddadd866b366886d94ba1bc082988685a7c46e744509",
+      "bytes": 32730
+    },
+    {
+      "path": "rejected-ready-teacher-v1.json",
+      "sha256": "a6f36ceee7c7bf8ec10159b0e28b5af1541f41b6f275a18efc4d1263c7b78bd3",
+      "bytes": 30134
+    },
+    {
+      "path": "rejected-ready-teacher-v2.json",
+      "sha256": "116cf5633f05ff3eddf42c4f402b90a27eed15a6cfa512b6ed9fd281fa8e6f9e",
+      "bytes": 32634
+    },
+    {
+      "path": "teacher-narrow.json",
+      "sha256": "02a55eca34de2e1f6676ef897a950ae00567a6927ed7d8e836cbfcd4f21569ea",
+      "bytes": 564729
+    },
+    {
+      "path": "teacher-pilot-v1.json",
+      "sha256": "60db21c311115604a069295f1cfd953e630ace2a021ee8f4e3bdb847cb175e55",
+      "bytes": 330385
+    }
+  ]
+}

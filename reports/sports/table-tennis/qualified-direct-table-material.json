@@ -1,0 +1,1913 @@
+{
+  "sourceReference": "https://db.ittf.com/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf#page=39",
+  "targetBounceMeters": [
+    0.23,
+    0.26
+  ],
+  "tableDropHeightM": 0.3,
+  "material": {
+    "directStiffness": 800000,
+    "directDamping": 35,
+    "physicsDt": 0.00025
+  },
+  "calibration": {
+    "timeConstant": -800000,
+    "damping": -35,
+    "dt": 0.00025,
+    "dropHeight": 0.3,
+    "xy": [
+      0,
+      1.6
+    ],
+    "bounceHeight": 0.2459263454469696,
+    "COR": 0.9376426207193514,
+    "maxPenetration": 0.002568263720072156,
+    "valid": true
+  },
+  "energyCalibration": [
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.15,
+      "xy": [
+        0,
+        1.6
+      ],
+      "bounceHeight": 0.12753663883396985,
+      "COR": 0.9373589750681104,
+      "maxPenetration": 0.0018402649881918143,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        0,
+        1.6
+      ],
+      "bounceHeight": 0.2459263454469696,
+      "COR": 0.9376426207193514,
+      "maxPenetration": 0.002568263720072156,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.8,
+      "xy": [
+        0,
+        1.6
+      ],
+      "bounceHeight": 0.5876263859552107,
+      "COR": 0.939802785383694,
+      "maxPenetration": 0.004046578839153964,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 1.4,
+      "xy": [
+        0,
+        1.6
+      ],
+      "bounceHeight": 0.910914870860192,
+      "COR": 0.9397382337731406,
+      "maxPenetration": 0.005143963138875468,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 2.2,
+      "xy": [
+        0,
+        1.6
+      ],
+      "bounceHeight": 1.237505622162142,
+      "COR": 0.9390496456171359,
+      "maxPenetration": 0.006109174226308772,
+      "valid": true
+    }
+  ],
+  "independentDrops": [
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.34,
+        1.15
+      ],
+      "bounceHeight": 0.2459263454469696,
+      "COR": 0.9376426207193514,
+      "maxPenetration": 0.002568263720072156,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        0.43,
+        1.38
+      ],
+      "bounceHeight": 0.2459263454469696,
+      "COR": 0.9376426207193514,
+      "maxPenetration": 0.002568263720072156,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.5,
+        1.79
+      ],
+      "bounceHeight": 0.2459263454469696,
+      "COR": 0.9376426207193514,
+      "maxPenetration": 0.002568263720072156,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        0.33,
+        2.78
+      ],
+      "bounceHeight": 0.2459263454469696,
+      "COR": 0.9376426207193514,
+      "maxPenetration": 0.002568263720072156,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        -0.42,
+        3.08
+      ],
+      "bounceHeight": 0.2459263454469696,
+      "COR": 0.9376426207193514,
+      "maxPenetration": 0.002568263720072156,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.3,
+      "xy": [
+        0.48,
+        3.31
+      ],
+      "bounceHeight": 0.2459263454469696,
+      "COR": 0.9376426207193514,
+      "maxPenetration": 0.002568263720072156,
+      "valid": true
+    }
+  ],
+  "independentEnergyStress": [
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.22,
+      "xy": [
+        -0.34,
+        1.15
+      ],
+      "bounceHeight": 0.18392586820225834,
+      "COR": 0.93874278456104,
+      "maxPenetration": 0.0022045940866815272,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.45,
+      "xy": [
+        0.43,
+        1.38
+      ],
+      "bounceHeight": 0.3560789863246492,
+      "COR": 0.9373895719463857,
+      "maxPenetration": 0.0031215708277942122,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 0.65,
+      "xy": [
+        -0.5,
+        1.79
+      ],
+      "bounceHeight": 0.4929670699252078,
+      "COR": 0.9394776234313527,
+      "maxPenetration": 0.0036777612068243093,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 1.0,
+      "xy": [
+        0.33,
+        2.78
+      ],
+      "bounceHeight": 0.7085280213332312,
+      "COR": 0.9419376736649192,
+      "maxPenetration": 0.004500614504655581,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 1.8,
+      "xy": [
+        -0.42,
+        3.08
+      ],
+      "bounceHeight": 1.1031819256121047,
+      "COR": 0.9476163722431564,
+      "maxPenetration": 0.00575776363067762,
+      "valid": true
+    },
+    {
+      "timeConstant": -800000,
+      "damping": -35,
+      "dt": 0.00025,
+      "dropHeight": 2.5,
+      "xy": [
+        0.48,
+        3.31
+      ],
+      "bounceHeight": 1.3389230296303152,
+      "COR": 0.9398590296784134,
+      "maxPenetration": 0.006428272055412659,
+      "valid": true
+    }
+  ],
+  "qualified": true,
+  "allCalibrationCandidates": [
+    {
+      "stiffness": 800000,
+      "damping": 35,
+      "cases": [
+        {
+          "timeConstant": -800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.12753663883396985,
+          "COR": 0.9373589750681104,
+          "maxPenetration": 0.0018402649881918143,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.2459263454469696,
+          "COR": 0.9376426207193514,
+          "maxPenetration": 0.002568263720072156,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5876263859552107,
+          "COR": 0.939802785383694,
+          "maxPenetration": 0.004046578839153964,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.910914870860192,
+          "COR": 0.9397382337731406,
+          "maxPenetration": 0.005143963138875468,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.237505622162142,
+          "COR": 0.9390496456171359,
+          "maxPenetration": 0.006109174226308772,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.0009263454469695953
+    },
+    {
+      "stiffness": 1200000,
+      "damping": 45,
+      "cases": [
+        {
+          "timeConstant": -1200000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.1276674208479789,
+          "COR": 0.9385111360491386,
+          "maxPenetration": 0.0015056383109904037,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.24612497622665688,
+          "COR": 0.9385073962996159,
+          "maxPenetration": 0.0020997015236697003,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5797430593642123,
+          "COR": 0.9325340500238721,
+          "maxPenetration": 0.0032754155033552224,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8948449555097735,
+          "COR": 0.9299942405244412,
+          "maxPenetration": 0.004173352799605984,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.223675361943785,
+          "COR": 0.9331266498642989,
+          "maxPenetration": 0.005000219821789026,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.0011249762266568875
+    },
+    {
+      "stiffness": 1800000,
+      "damping": 55,
+      "cases": [
+        {
+          "timeConstant": -1800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.128014707245131,
+          "COR": 0.9396789726001658,
+          "maxPenetration": 0.0012322734373700073,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.2466382732930861,
+          "COR": 0.9394176263914592,
+          "maxPenetration": 0.001717757318154739,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5747862331268399,
+          "COR": 0.9281425183392009,
+          "maxPenetration": 0.002672927571261946,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8902148446122724,
+          "COR": 0.9272175849178842,
+          "maxPenetration": 0.0034052698198803466,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.2248808150819304,
+          "COR": 0.9336041149134772,
+          "maxPenetration": 0.004081680736527621,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.0016382732930861066
+    },
+    {
+      "stiffness": 1800000,
+      "damping": 65,
+      "cases": [
+        {
+          "timeConstant": -1800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.1252422548208402,
+          "COR": 0.9292542697909187,
+          "maxPenetration": 0.0012248202372757977,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.24134560294965415,
+          "COR": 0.9289357195664442,
+          "maxPenetration": 0.0017073001982329805,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5599773527381589,
+          "COR": 0.9151619816119139,
+          "maxPenetration": 0.0026551923046037873,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.873004278807302,
+          "COR": 0.9171011833726729,
+          "maxPenetration": 0.0033828470435602054,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.2019231858598163,
+          "COR": 0.9233096730715056,
+          "maxPenetration": 0.00405564668056449,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.0036543970503458423
+    },
+    {
+      "stiffness": 1200000,
+      "damping": 55,
+      "cases": [
+        {
+          "timeConstant": -1200000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.1243068948381394,
+          "COR": 0.9258450040571551,
+          "maxPenetration": 0.0014947008822352725,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.23972624704270842,
+          "COR": 0.9258095613711655,
+          "maxPenetration": 0.002084330207607815,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5624216103038779,
+          "COR": 0.9173888073625002,
+          "maxPenetration": 0.0032495583001767303,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8691113101327421,
+          "COR": 0.9148708728008639,
+          "maxPenetration": 0.00414064454009036,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1958331613070252,
+          "COR": 0.9206316980363919,
+          "maxPenetration": 0.004962134734463858,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.005273752957291572
+    },
+    {
+      "stiffness": 1800000,
+      "damping": 45,
+      "cases": [
+        {
+          "timeConstant": -1800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.1308365199860321,
+          "COR": 0.9501800250664296,
+          "maxPenetration": 0.0012397698062606433,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.2520218551658868,
+          "COR": 0.949976107797026,
+          "maxPenetration": 0.0017282753932991446,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5899056479912002,
+          "COR": 0.9412629731655037,
+          "maxPenetration": 0.0026907626712116273,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.9076409699673242,
+          "COR": 0.9373964460259413,
+          "maxPenetration": 0.0034278188426939693,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.2481036403080086,
+          "COR": 0.9439669271371818,
+          "maxPenetration": 0.004107863711606791,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.007021855165886826
+    },
+    {
+      "stiffness": 800000,
+      "damping": 45,
+      "cases": [
+        {
+          "timeConstant": -800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.1230803157990329,
+          "COR": 0.9205207711066845,
+          "maxPenetration": 0.001824719841825112,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.23745457815232876,
+          "COR": 0.9207938255235417,
+          "maxPenetration": 0.002546413955444443,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5684495919840178,
+          "COR": 0.923110719960967,
+          "maxPenetration": 0.004003940865565575,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8823642296537497,
+          "COR": 0.9230454798351326,
+          "maxPenetration": 0.005090054449200215,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -45,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.200128143395817,
+          "COR": 0.9223112530805676,
+          "maxPenetration": 0.006055367148146279,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.007545421847671235
+    },
+    {
+      "stiffness": 1200000,
+      "damping": 35,
+      "cases": [
+        {
+          "timeConstant": -1200000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.13110363606299638,
+          "COR": 0.9513003732113502,
+          "maxPenetration": 0.0015166589769200212,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.25266187591413747,
+          "COR": 0.9513270467090224,
+          "maxPenetration": 0.0021151900752695296,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5974935889245276,
+          "COR": 0.9478751124628393,
+          "maxPenetration": 0.0033052761830290323,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.921162103135353,
+          "COR": 0.9453162220113098,
+          "maxPenetration": 0.004206303496119529,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.2519346953848423,
+          "COR": 0.9457340346498461,
+          "maxPenetration": 0.005038590644752455,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.007661875914137473
+    },
+    {
+      "stiffness": 1800000,
+      "damping": 75,
+      "cases": [
+        {
+          "timeConstant": -1800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.12251870419038714,
+          "COR": 0.9189063332081953,
+          "maxPenetration": 0.0012174100217511585,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.23614306428083334,
+          "COR": 0.9185308750212081,
+          "maxPenetration": 0.0016969037665995057,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5486424121586406,
+          "COR": 0.9051351657357525,
+          "maxPenetration": 0.0026375564456729006,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8560103507798851,
+          "COR": 0.9070480790680877,
+          "maxPenetration": 0.0033605499841795894,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1792328615205112,
+          "COR": 0.9130843185304119,
+          "maxPenetration": 0.004029760913087516,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.008856935719166653
+    },
+    {
+      "stiffness": 1200000,
+      "damping": 65,
+      "cases": [
+        {
+          "timeConstant": -1200000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.1210212828798526,
+          "COR": 0.9133032756496053,
+          "maxPenetration": 0.0014838461593640606,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.23346409071156862,
+          "COR": 0.9132337089294377,
+          "maxPenetration": 0.002069075378606594,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5455240844188574,
+          "COR": 0.9024389677529145,
+          "maxPenetration": 0.0032238913644279388,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8482980947427621,
+          "COR": 0.9025307837112849,
+          "maxPenetration": 0.004108177214415504,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1684109198211796,
+          "COR": 0.9082500962526501,
+          "maxPenetration": 0.00492433359866809,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.011535909288431373
+    },
+    {
+      "stiffness": 1800000,
+      "damping": 35,
+      "cases": [
+        {
+          "timeConstant": -1800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.13370813690619568,
+          "COR": 0.9607569839719973,
+          "maxPenetration": 0.0012473095286059943,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.25749690940842185,
+          "COR": 0.9606106449633522,
+          "maxPenetration": 0.001738854691308328,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.6053374016669071,
+          "COR": 0.9545225837645006,
+          "maxPenetration": 0.0027086980310414843,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.9292369040982262,
+          "COR": 0.9499238079048228,
+          "maxPenetration": 0.0034504946427295347,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -35,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.2715889768538318,
+          "COR": 0.9543973517481663,
+          "maxPenetration": 0.0041341962378398656,
+          "valid": true
+        }
+      ],
+      "passed": true,
+      "score": 0.012496909408421852
+    },
+    {
+      "stiffness": 800000,
+      "damping": 55,
+      "cases": [
+        {
+          "timeConstant": -800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.1187642191301266,
+          "COR": 0.9039345648902005,
+          "maxPenetration": 0.001809318841438673,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.22923924584471103,
+          "COR": 0.9041936110444986,
+          "maxPenetration": 0.002524766433591924,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5497814045634153,
+          "COR": 0.9066511704952839,
+          "maxPenetration": 0.003961775287611574,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8545009914502362,
+          "COR": 0.906584842025038,
+          "maxPenetration": 0.005036744233184592,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -55,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1635821564757047,
+          "COR": 0.9058122992180341,
+          "maxPenetration": 0.00600205191933359,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.015760754155288964
+    },
+    {
+      "stiffness": 1800000,
+      "damping": 90,
+      "cases": [
+        {
+          "timeConstant": -1800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.11852403743650054,
+          "COR": 0.903529211870374,
+          "maxPenetration": 0.0012063748925970341,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.22850688902770092,
+          "COR": 0.9030690918691546,
+          "maxPenetration": 0.0016814223275098128,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5319485811535904,
+          "COR": 0.8902191821097296,
+          "maxPenetration": 0.0026112881183606718,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.830928259621845,
+          "COR": 0.8920888349747498,
+          "maxPenetration": 0.0033273389588583113,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1457032404460836,
+          "COR": 0.8978772959357858,
+          "maxPenetration": 0.003991208926745565,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.01649311097229908
+    },
+    {
+      "stiffness": 1200000,
+      "damping": 75,
+      "cases": [
+        {
+          "timeConstant": -1200000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.11780970829715633,
+          "COR": 0.9008867455919692,
+          "maxPenetration": 0.0014730736136091827,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.22733683926457296,
+          "COR": 0.9007802990479645,
+          "maxPenetration": 0.002053936578514187,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5302125842133107,
+          "COR": 0.8887347742590942,
+          "maxPenetration": 0.003198413507830594,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8280214428590302,
+          "COR": 0.8904119922503209,
+          "maxPenetration": 0.0040759493259816815,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1414110466627099,
+          "COR": 0.895982677071229,
+          "maxPenetration": 0.004886814638113607,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.017663160735427036
+    },
+    {
+      "stiffness": 800000,
+      "damping": 65,
+      "cases": [
+        {
+          "timeConstant": -800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.11491828210349243,
+          "COR": 0.8889109367575355,
+          "maxPenetration": 0.0017940607727640334,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.22196624177434868,
+          "COR": 0.8892697592886962,
+          "maxPenetration": 0.002503319474239235,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5316155246975922,
+          "COR": 0.8904238985059187,
+          "maxPenetration": 0.003920077196441302,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8273209162607333,
+          "COR": 0.8903562201862295,
+          "maxPenetration": 0.004984026274623937,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -65,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1278612921452726,
+          "COR": 0.8895502023535741,
+          "maxPenetration": 0.005949224508484369,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.02303375822565132
+    },
+    {
+      "stiffness": 1800000,
+      "damping": 105,
+      "cases": [
+        {
+          "timeConstant": -1800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.11463670696327045,
+          "COR": 0.8883268960618123,
+          "maxPenetration": 0.0011954354467927086,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.2210697059215936,
+          "COR": 0.8877831379133582,
+          "maxPenetration": 0.0016660759426765648,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5156176270601982,
+          "COR": 0.8754481312211533,
+          "maxPenetration": 0.0025852410749430954,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.806339351869654,
+          "COR": 0.8772763076605998,
+          "maxPenetration": 0.003294407829736584,
+          "valid": true
+        },
+        {
+          "timeConstant": -1800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1127861991850998,
+          "COR": 0.8828293575360009,
+          "maxPenetration": 0.003952987056393603,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.023930294078406383
+    },
+    {
+      "stiffness": 1200000,
+      "damping": 90,
+      "cases": [
+        {
+          "timeConstant": -1200000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.11312867106619807,
+          "COR": 0.8824972888872324,
+          "maxPenetration": 0.0014570677265726417,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.2183959391404984,
+          "COR": 0.8823312133712284,
+          "maxPenetration": 0.0020314449306690074,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.510426998175975,
+          "COR": 0.870791645006156,
+          "maxPenetration": 0.003160548660002399,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.798252801930954,
+          "COR": 0.8724377791574943,
+          "maxPenetration": 0.00402805318044544,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.1017074195590753,
+          "COR": 0.8777972631268975,
+          "maxPenetration": 0.004831061409427823,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.026604060859501594
+    },
+    {
+      "stiffness": 800000,
+      "damping": 75,
+      "cases": [
+        {
+          "timeConstant": -800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.11146960974762489,
+          "COR": 0.8752334303560642,
+          "maxPenetration": 0.0017789444301175295,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.21540567261417656,
+          "COR": 0.8756153074529446,
+          "maxPenetration": 0.002482071408280856,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.5139450333313778,
+          "COR": 0.8744285166936623,
+          "maxPenetration": 0.0038788417262694275,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.8008187876785935,
+          "COR": 0.8743593502512377,
+          "maxPenetration": 0.004931894411699084,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -75,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.0929633318220726,
+          "COR": 0.8735245353984518,
+          "maxPenetration": 0.005896880910372243,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.029594327385823432
+    },
+    {
+      "stiffness": 1200000,
+      "damping": 105,
+      "cases": [
+        {
+          "timeConstant": -1200000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.10860810340757067,
+          "COR": 0.8643908499426687,
+          "maxPenetration": 0.0014412437890081453,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.20975008103321316,
+          "COR": 0.8641607147425316,
+          "maxPenetration": 0.002009210873672146,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.4912035076972221,
+          "COR": 0.8530913723838399,
+          "maxPenetration": 0.003123102609452061,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.7692597312080769,
+          "COR": 0.8547107692186419,
+          "maxPenetration": 0.003980687416191536,
+          "valid": true
+        },
+        {
+          "timeConstant": -1200000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.0629636595118492,
+          "COR": 0.8598726437171783,
+          "maxPenetration": 0.004775933161957707,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.035249918966786836
+    },
+    {
+      "stiffness": 800000,
+      "damping": 90,
+      "cases": [
+        {
+          "timeConstant": -800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.10646079487762596,
+          "COR": 0.8550040607030527,
+          "maxPenetration": 0.0017565330360006792,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.20586311362186507,
+          "COR": 0.8554108427979199,
+          "maxPenetration": 0.002450568610630227,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.48835275933544375,
+          "COR": 0.8508690454097602,
+          "maxPenetration": 0.003817845396666214,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.7623239246043279,
+          "COR": 0.8507976232895538,
+          "maxPenetration": 0.004854782200493207,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -90,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 1.0421522916800077,
+          "COR": 0.8499281269374913,
+          "maxPenetration": 0.0058192639647162425,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.03913688637813492
+    },
+    {
+      "stiffness": 800000,
+      "damping": 105,
+      "cases": [
+        {
+          "timeConstant": -800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.15,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.10164503004932025,
+          "COR": 0.8351216619057245,
+          "maxPenetration": 0.001734433829167742,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.3,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.19667248253766392,
+          "COR": 0.835542380328896,
+          "maxPenetration": 0.0024195040461301442,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 0.8,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.4638341872455254,
+          "COR": 0.827827766835144,
+          "maxPenetration": 0.0037578630237252997,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 1.4,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.7253191716434244,
+          "COR": 0.8277543377841099,
+          "maxPenetration": 0.004778954586615952,
+          "valid": true
+        },
+        {
+          "timeConstant": -800000,
+          "damping": -105,
+          "dt": 0.00025,
+          "dropHeight": 2.2,
+          "xy": [
+            0,
+            1.6
+          ],
+          "bounceHeight": 0.9949190129237087,
+          "COR": 0.8276883742761828,
+          "maxPenetration": 0.0057427133301470035,
+          "valid": true
+        }
+      ],
+      "passed": false,
+      "score": 0.04832751746233607
+    }
+  ],
+  "scope": "Distinct direct passive finer physical solver table material, official drop plus broader actual energy conservation. No manual velocity edits."
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot · Dodgeball footwork practice</title>
+    <meta
+      name="description"
+      content="A genuine articulated G1 practices voluntary lateral footwork beside a freely rolling soft foam ball, with matched neutral outcomes."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
+      <nav aria-label="Pages">
+        <a href="/">Simulator</a><a href="/learn" class="hide-small">Learn</a
+        ><a href="/arena" aria-current="page">Arena</a
+        ><a href="/training" class="hide-small">Training lab</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap learned-main">
+      <p class="eyebrow">Arena · Physical skill practice</p>
+      <h1>Dodgeball footwork.</h1>
+      <p class="lead">
+        Replay a passive rolling foam-ball lane with the same human-shaped G1. Compare neutral standing
+        with a voluntary learned sideways step and grounded recovery. The actual ball stays free
+        throughout the trial.
+      </p>
+      <nav class="arena-sports" aria-label="Choose sport">
+        <a href="/arena">Humanoid basketball</a>
+        <a href="/arena/carry">Ball possession</a>
+        <a href="/arena/reciprocal">Two-player exchange</a>
+        <a href="/arena/humanoid-badminton">G1 badminton research</a>
+        <a aria-current="page" href="/arena/dodgeball">Dodgeball footwork</a>
+        <a href="/humanoid-pass">Volleyball transfer</a>
+        <a href="/arena/soccer">Soccer ground practice</a>
+        <a href="/arena/table-tennis">Table tennis return</a>
+      </nav>
+      <section class="learned-stage" aria-label="Actual foam-ball defensive footwork simulator">
+        <div class="learned-view">
+          <canvas
+            id="learned-canvas"
+            tabindex="0"
+            aria-label="Articulated Unitree G1 and freely rolling foam dodgeball on a practice court. Drag to orbit and zoom."
+          ></canvas>
+          <div class="learned-overlay">
+            <div class="learned-pill">
+              <strong>Unitree G1</strong
+              ><span id="learned-status" role="status" data-state="loading">Loading actual physics…</span
+              ><span>7-inch · 140 g foam proxy</span>
+            </div>
+            <div class="learned-pill">
+              <strong id="learned-command">Voluntary sidestep</strong
+              ><span>Lateral · <span id="learned-distance">0.00 m</span></span
+              ><span id="learned-time">0.00 s</span>
+            </div>
+          </div>
+        </div>
+        <div class="learned-readings" aria-label="Measured actual solver state">
+          <span>Ball and robot · <strong id="learned-ball-contact">0 ticks</strong></span>
+          <span>Ball and floor · <strong id="learned-ball-floor">0 ticks</strong></span>
+          <span>Feet · <strong id="learned-contacts">○ ○ · 0/0 swings</strong></span>
+          <span>Peak tilt · <strong id="learned-tilt">0°</strong></span>
+          <span>Peak force · <strong id="learned-force">0%</strong></span
+          ><span id="learned-rate">1× target</span>
+          <span id="learned-launch">Measured launch · loading…</span>
+        </div>
+        <div class="learned-toolbar">
+          <div class="learned-commands" aria-label="Matched comparison">
+            <button class="button" type="button" data-defense="sidestep" aria-pressed="true" disabled>
+              Voluntary sidestep
+            </button>
+            <button class="button" type="button" data-defense="neutral" aria-pressed="false" disabled>
+              Neutral stand
+            </button>
+          </div>
+          <label for="learned-scenario">Lane</label>
+          <select id="learned-scenario" disabled>
+            <option value="0">1</option>
+            <option value="1">2</option>
+            <option value="2">3</option>
+            <option value="3">4</option>
+            <option value="4">5</option>
+            <option value="5">6</option>
+            <option value="6">7</option>
+            <option value="7">8</option>
+          </select>
+          <button class="button primary" id="learned-start" type="button" disabled>Start</button>
+          <button class="button" id="learned-pause" type="button" disabled>Pause</button>
+          <button class="button" id="learned-reset" type="button" disabled>Reset</button>
+        </div>
+        <p id="learned-error" role="alert" hidden></p>
+      </section>
+      <section class="learned-detail">
+        <div>
+          <p class="eyebrow">Contact and recovery</p>
+          <h2>Same ball, two conditions.</h2>
+        </div>
+        <div>
+          <p>
+            Eight paired passive lane setups were run with the exact same freely rolling ball: the
+            voluntary sidestep passed with no contact, real supporting feet and recovered balance in all
+            eight. Five neutral comparisons had physical contact; the other three rolled through
+            naturally. Four more initial-state perturbations also passed. Native MuJoCo and actual
+            browser-compatible ONNX/MuJoCo WASM reproduce every trial.
+          </p>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-foam-dodgeball.svg"
+              width="1080"
+              height="600"
+              alt="Fixed passive foam ball and voluntary sidestep versus neutral stand, exact official G1 actor, physical contact and recovery gates."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-foam-dodgeball.excalidraw"
+                >Editable Excalidraw practice diagram</a
+              >
+            </figcaption>
+          </figure>
+          <p>
+            The body uses Unitree’s attributed
+            <a href="/g1-locomotion">official trained walking actor</a>; the side step is a fixed
+            voluntary cue, not a trained ball-reading or catching policy. The compliant sphere
+            approximates a real 7-inch foam ball under normal gravity. No actual game, catching or team
+            play is claimed. Playback targets true 1× solver time and identifies device lag rather than
+            skipping dynamics.
+          </p>
+          <p>
+            <a href="/arena">Back to Arena</a> ·
+            <a href="https://www.dodgeballcanada.org/product-page/foam-dodgeball-1"
+              >Foam equipment specification</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

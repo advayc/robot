@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "name": "articulated-volley",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1020 604.68"
+    },
+    {
+      "name": "g1-badminton-learning",
+      "elementCount": 27,
+      "arrows": 5,
+      "texts": 15,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1024 572"
+    },
+    {
+      "name": "g1-basketball-reciprocal",
+      "elementCount": 23,
+      "arrows": 7,
+      "texts": 8,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1104 374"
+    },
+    {
+      "name": "g1-foam-dodgeball",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1032 591.42"
+    },
+    {
+      "name": "g1-free-racket-grip",
+      "elementCount": 28,
+      "arrows": 6,
+      "texts": 15,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1024 554"
+    },
+    {
+      "name": "g1-grounded-language",
+      "elementCount": 31,
+      "arrows": 7,
+      "texts": 17,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1028 603.42"
+    },
+    {
+      "name": "standing-volley",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1024 590.68"
+    },
+    {
+      "name": "volley-two-taps",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1020 594.68"
+    },
+    {
+      "name": "volley-upward-tap",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1020 592.68"
+    },
+    {
+      "name": "regulation-dribble-curriculum",
+      "elementCount": 21,
+      "arrows": 7,
+      "texts": 7,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1219 445.6160151159147"
+    },
+    {
+      "name": "g1-basketball-pass",
+      "elementCount": 20,
+      "arrows": 6,
+      "texts": 7,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1184 374"
+    }
+  ],
+  "editor": "Excalidraw 0.18.1, actual Chromium restore/exportToSvg"
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded ballistic feedback research only, exploratory uncalibrated hand material, no gameplay or GPU promotion",
+  "calibrationSeed": 99871,
+  "calibrationContexts": 9,
+  "profiles": 7,
+  "selected": {
+    "best": 4,
+    "profile": [
+      0.2,
+      0.15,
+      2.0,
+      -3.0,
+      1.0
+    ],
+    "scores": [
+      3.3032267830809157,
+      0.0,
+      1.6239713599811163,
+      2.476392014753146,
+      3.3690347798181968,
+      2.4954046416777076,
+      1.5890299509406602
+    ]
+  },
+  "heldoutSeed": 35719,
+  "count": 16,
+  "results": {
+    "selected": {
+      "strictCount": 5,
+      "recovered": 11,
+      "medianSecondHorizontalMps": 1.3126856462462606,
+      "strictAndSecondHorizontalBelow1": 1
+    },
+    "staticSecond": {
+      "strictCount": 3,
+      "recovered": 11,
+      "medianSecondHorizontalMps": 1.141010899092935,
+      "strictAndSecondHorizontalBelow1": 0
+    },
+    "noSecond": {
+      "strictCount": 0,
+      "recovered": 7,
+      "medianSecondHorizontalMps": null,
+      "strictAndSecondHorizontalBelow1": 0
+    }
+  }
+}
