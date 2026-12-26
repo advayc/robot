@@ -70,15 +70,23 @@ The same G1 page now also offers an **experimental read-only trained RGB diagnos
 
 [Editable Excalidraw](public/media/diagrams/g1-learned-rgb.excalidraw) · [V1 heldout and real browser evidence](reports/visual-grounder/README.md).
 
-Separate V2 visibility-veto **research only** locked a new predeclared protocol and frozen model before generating an independent 192-render / 576-decision bank. The V2 gate yielded 395 correct, 181 abstentions and zero false visible/absent on that bank, versus prior combined 408 correct, 165 abstentions and three false visible. It met its locked coverage gates but traded accuracy/coverage for caution; it is not a guarantee beyond the bank. V2 cannot add or relocate a target and is not integrated into the live controls. No learned movement, learned language conditionals or general VLA claim.
+Separate V2 visibility-veto research locked a new predeclared protocol and frozen model before generating an independent 192-render / 576-decision bank. The V2 gate yielded 395 correct, 181 abstentions and zero false visible/absent on that bank, versus prior combined 408 correct, 165 abstentions and three false visible. It met its locked coverage gates but traded accuracy/coverage for caution; it is not a guarantee beyond the bank. V2 cannot add or relocate a target. The exact frozen artifact is now an optional read-only diagnostic selector alongside V1; the plain deterministic baseline remains default. Actual production Chromium independently replayed 11 fresh displayed WebGL RGB scenes, matched all UI results, and rejected learned/diagnostic language motion at time and displacement zero. V2 matched the previous combined outputs on four simple browser challenges; its three additional vetoes are evidence from the independent native bank, not a demonstrated browser-specific improvement. No learned movement, learned language conditionals or general VLA claim.
 
 ![Independent V2 visibility veto and measured tradeoff](public/media/diagrams/g1-visibility-v2.svg)
 
 [Editable Excalidraw](public/media/diagrams/g1-visibility-v2.excalidraw) · [Frozen V2 protocol and actual result](reports/visual-grounder-v2/RESULTS.md).
 
+![Read-only live V2 diagnostic and action guard](public/media/diagrams/g1-visibility-v2-diagnostic.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-visibility-v2-diagnostic.excalidraw) · [Actual V2 production browser proof](reports/visual-grounder-v2/DIAGNOSTIC_CANDIDATE.md).
+
 ![G1 pose controller and measured feedback](public/media/diagrams/g1-pose.svg)
 
 [Editable Excalidraw scene](public/media/diagrams/g1-pose.excalidraw) · [Pose validation details](docs/g1.md)
+
+## Qualification boundary and remaining work
+
+[Final qualification notes](docs/final-qualification-notes.md) preserve actual negative multi-step possession, regulation-height shooting, longer airborne pass and wider free-racket tests. Independent native V2 shadow studies remain inert/read-only, and the exact upstream NeDO T4/Triton and checkpoint-rights gates remain unexecuted. The verified draft PR11 runtime is unchanged by this source-only evidence closure. Full sports games, learned action grounding and a neural physics solver are not yet qualified.
 
 ## Humanoid sports practice
 
@@ -273,7 +281,11 @@ The research ladder uses version-locked actual reports, SHA-256 checks, matched 
 Open **Deformables** from the training lab (or `/flex`). The interactive
 elastic mesh and rigid ball use actual MuJoCo 4.2 finite-element and contact
 dynamics, with measured stiffness comparison, reset, pause and report export.
-This is a conventional baseline, **not** NeDO or learned physics.
+This is a conventional baseline, **not** NeDO or learned physics. [Pinned NeDO research prerequisites and actual portable conventional trajectory](docs/nedo-qualification-plan.md) retain independent native/WASM mesh and ball measurements and an unexecuted asset-free proposed CUDA smoke. No checkpoint or learned solver is bundled. The exact medium-material trial has 61 full 81-vertex frames and 1,501 free-ball poses, with all stored coordinates matching independently between native CPU and WASM CPU to nine decimals; 1,246 contact ticks agree, peak sag 18.81478 cm, zero anchor drift. These measurements are conventional MuJoCo, not NeDO. Official NeDO source audit confirms CUDA-only branch and a proposed 300-step procedural smoke, untouched and unexecuted until rights and environment are verified.
+
+![Conventional flex trajectory parity and separate unexecuted NeDO gates](public/media/diagrams/flex-qualification.svg)
+
+[Editable Excalidraw](public/media/diagrams/flex-qualification.excalidraw) · [Source audit and actual raw comparison](docs/nedo-qualification-plan.md).
 
 ![Elastic net conventional solver architecture](public/media/diagrams/flex-baseline.svg)
 

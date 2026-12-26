@@ -7,14 +7,19 @@ import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
 import { OfficialG1World, verifyPolicy, type VelocityCommand } from './world'
 import { OfficialG1View, loadOfficialVisual } from './view'
 import { parseInstruction } from './language'
-import { acceptInstruction, type LanguageRun, type GroundedPose } from './language-runner'
-import { readMarkers, SENSOR_SIZE, type SceneReading } from './marker-sensor'
+import { type LanguageRun, type GroundedPose } from './language-runner'
+import { SENSOR_SIZE, type SceneReading } from './marker-sensor'
+import { loadGrounder, type LearnedMarkerGrounder } from './learned-marker-grounder'
+import { loadVisibilityGate, type VisibilityGate } from './visibility-gate'
 import {
-  loadGrounder,
-  conservativeLearnedReading,
-  enforceDiagnosticOnly,
-  type LearnedMarkerGrounder,
-} from './learned-marker-grounder'
+  readGroundingFrame,
+  cameraPreviewPixels,
+  grounderDescription,
+  isDiagnostic,
+  acceptGroundingInstruction,
+  type GroundingMode,
+  type MarkerChallenge,
+} from './diagnostic-grounding'
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById('learned-' + id) as T
@@ -24,8 +29,9 @@ let world: OfficialG1World | undefined,
   chosen: VelocityCommand | undefined
 let languageRun: LanguageRun | undefined
 let learnedGrounder: LearnedMarkerGrounder | undefined
-let groundingMode: 'baseline' | 'learned' = 'baseline'
-let markerChallenge: 'plain' | 'dim' | 'clutter' = 'plain'
+let visibilityGate: VisibilityGate | undefined
+let groundingMode: GroundingMode = 'baseline'
+let markerChallenge: MarkerChallenge = 'plain'
 const grounderSelect = el<HTMLSelectElement>('grounder')
 const challengeSelect = el<HTMLSelectElement>('marker-challenge')
 let running = false,
@@ -52,6 +58,8 @@ function refresh() {
   el<HTMLInputElement>('language-input').disabled = !ready || faulted
   el<HTMLInputElement>('cover-red').disabled = !ready || faulted
   grounderSelect.disabled = !ready || faulted || running || !learnedGrounder
+  const optionV2 = grounderSelect.querySelector<HTMLOptionElement>('option[value=visibility-v2]')
+  if (optionV2) optionV2.disabled = !learnedGrounder || !visibilityGate
   challengeSelect.disabled = !ready || faulted || running
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-velocity]')) {
     b.disabled = !ready || faulted || !!languageRun || world!.time >= 18
@@ -152,26 +160,14 @@ function currentPose(): GroundedPose {
 }
 function observe(): SceneReading {
   if (!view) throw new Error('The RGB marker camera is not available.')
-  const pixels = view.observeMarkers(),
-    baseline = readMarkers(pixels)
-  if (groundingMode === 'learned' && !learnedGrounder)
-    throw new Error('Learned RGB grounder unavailable. No learned observation selected.')
-  const reading =
-    groundingMode === 'learned'
-      ? conservativeLearnedReading(learnedGrounder!.read(pixels), baseline)
-      : baseline
-  el('grounding-engine').textContent =
-    groundingMode === 'learned'
-      ? 'Learned RGB locator + baseline veto · read-only'
-      : 'Deterministic RGB baseline'
+  const pixels = view.observeMarkers()
+  const reading = readGroundingFrame(pixels, groundingMode, learnedGrounder, visibilityGate)
+  el('grounding-engine').textContent = grounderDescription(groundingMode)
   const canvas = el<HTMLCanvasElement>('sensor-preview')
   const ctx = canvas.getContext('2d')
   if (ctx) {
     // WebGL readback is bottom-up, so flip only for the displayed preview.
-    const topDown = new Uint8ClampedArray(pixels.length),
-      stride = SENSOR_SIZE * 4
-    for (let y = 0; y < SENSOR_SIZE; y++)
-      topDown.set(pixels.subarray(y * stride, (y + 1) * stride), (SENSOR_SIZE - 1 - y) * stride)
+    const topDown = cameraPreviewPixels(pixels)
     ctx.putImageData(new ImageData(topDown, SENSOR_SIZE, SENSOR_SIZE), 0, 0)
   }
   const info = reading.markers.map((m) => m.color + ' ' + m.range.toFixed(2) + ' m')
@@ -205,17 +201,22 @@ function submitLanguage(input: string) {
   if (!world || faulted) return
   try {
     const instruction = parseInstruction(input)
-    enforceDiagnosticOnly(instruction, groundingMode, markerChallenge)
     if (instruction.kind !== 'query' && instruction.kind !== 'stop' && running)
       throw new Error(
         'A motion is already running. Use “stop”, or finish/reset the current bounded session before starting another plan.',
       )
-    const decision = acceptInstruction(instruction, observe, currentPose(), Math.max(0, 18 - world.time))
+    const decision = acceptGroundingInstruction(
+      instruction,
+      groundingMode,
+      markerChallenge,
+      observe,
+      currentPose(),
+      Math.max(0, 18 - world.time),
+    )
     if (decision.kind === 'answer') {
       feedback(
-        (groundingMode === 'learned' || markerChallenge !== 'plain'
-          ? 'Diagnostic RGB reading only: '
-          : '') + decision.text,
+        (isDiagnostic(groundingMode, markerChallenge) ? 'Diagnostic RGB reading only: ' : '') +
+          decision.text,
       )
       return
     }
@@ -245,7 +246,17 @@ el<HTMLFormElement>('language-form').addEventListener('submit', (e) => {
 btn('scene-read').addEventListener('click', () => submitLanguage('what can you see'))
 grounderSelect.addEventListener('change', () => {
   if (!view || faulted || running) return
-  groundingMode = grounderSelect.value === 'learned' ? 'learned' : 'baseline'
+  const v = grounderSelect.value
+  if (v !== 'baseline' && v !== 'learned' && v !== 'visibility-v2') return
+  if (
+    (v === 'learned' && !learnedGrounder) ||
+    (v === 'visibility-v2' && (!learnedGrounder || !visibilityGate))
+  ) {
+    grounderSelect.value = groundingMode
+    feedback('Requested learned RGB diagnostic unavailable. Selection unchanged.')
+    return
+  }
+  groundingMode = v
   try {
     observe()
     feedback('Marker grounder changed. Fresh RGB frame read.')
@@ -392,8 +403,20 @@ async function init() {
     try {
       learnedGrounder = await loadGrounder(await get('/policies/visual-grounder/marker-grounder.json'))
       el('model-status').textContent = 'Learned locator ready · diagnostic queries only'
+      try {
+        visibilityGate = await loadVisibilityGate(
+          await get('/policies/visual-grounder/visibility-gate-v2.json'),
+        )
+        el('model-status').textContent =
+          'Learned locator ready · diagnostic queries only · V2 visibility veto ready'
+      } catch {
+        visibilityGate = undefined
+        el('model-status').textContent =
+          'Learned locator ready · diagnostic queries only · V2 unavailable'
+      }
     } catch {
       learnedGrounder = undefined
+      visibilityGate = undefined
       el('model-status').textContent =
         'Learned locator unavailable · deterministic baseline remains available'
     }

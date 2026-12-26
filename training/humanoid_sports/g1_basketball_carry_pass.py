@@ -27,7 +27,7 @@ class CarryPassCourt(ReciprocalCourt):
         if abs(self.spacing_offset)>.10:raise ValueError("Bounded physical receiver spacing offset")
         if settle_seconds not in (0.,.6):raise ValueError("Only predeclared .6-second physical acquisition")
         self.settle_seconds=settle_seconds
-    def run(self,seed=0,*,stress=False,negative=None,trace=None):
+    def run(self,seed=0,*,stress=False,negative=None,trace=None,carry_only=False):
         if negative not in (None,"no-release","fixed-prepared-receiver","no-step"):raise ValueError("Unknown continuation negative")
         c,m,d=self.court,self.m,self.d;plan=self.plan;initial=c.contract["sourceCradle"]["initial"]
         rng=np.random.default_rng(seed)
@@ -111,6 +111,7 @@ class CarryPassCourt(ReciprocalCourt):
                          "anyHandFraction":anyhold/max(ticks,1),"floorTicks":floorcount,"forbiddenTicks":forbidden,"receiverContactTicks":receiverContact,"maxRootTiltRad":diag["tilt"].tolist(),
                          "minRootHeightM":diag["height"].tolist(),"maxActuatorExcessNm":diag["maxExcess"],"finalPads":diag["pads"],"finalRootSpeedMps":root_speed,"elapsedSeconds":float(d.time)}}
         if not carry_ok:return result
+        if carry_only:return {**result,"success":True,"passAttempted":False,"carryOnly":True}
         # Same model and same d: no state assignment here.
         transferred=c.run(seed,stress=stress,negative=negative,trace=trace,continuation=True)
         return {**result,"success":transferred["success"],"valid":transferred["valid"],"transfer":transferred}

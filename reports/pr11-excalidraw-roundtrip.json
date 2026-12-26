@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "name": "g1-visibility-v2-diagnostic",
+      "elementCount": 34,
+      "arrows": 6,
+      "texts": 20,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1029 628.16",
+      "excalidrawSha256": "c72d35884df23ab5293a3965311c69f6abf9be7f69aafb9cab0a6d86346888ab",
+      "svgSha256": "6902ee3327aeabb27450a91ac142b1879390dcd55627586a1a3701408ff1dde2"
+    },
+    {
+      "name": "flex-qualification",
+      "elementCount": 29,
+      "arrows": 5,
+      "texts": 17,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1029 699.42",
+      "excalidrawSha256": "111ec363009de1ded17facf5a1d4cdadd130a9827c2725b02d9a94db92acecb7",
+      "svgSha256": "0d66ee7df79f935ae0f4acbf9fa3062185544c914b25953f0fb5dd82b8fe8d77"
+    }
+  ],
+  "editor": "Official @excalidraw/excalidraw 0.18.1 restore and exportToSvg in actual Chromium",
+  "scope": "Exact element IDs, normalized text, complete original line layout and visually inspected exports preserved after shortening wrapped V2 label"
+}
