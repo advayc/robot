@@ -1,6 +1,6 @@
-# Robot Arena · Basketball practice
+# Practice benchmarks · Stationary basketball and racket drills
 
-Open the [Arena](https://robots.advay.ca/arena) from the main simulator. This first sports task is a
+Open the [Practice benchmarks](https://robots.advay.ca/arena) from the main simulator. This first sports task is a
 single purpose-built, simulated shooting trainer with a motor-driven paddle.
 It is not a basketball-playing humanoid or a full match. It needs no remote
 service: the XML, browser physics, renderer and small policy ship with the site.
@@ -41,13 +41,17 @@ are task-specific. The local coach grammar supports manual/learned shooting,
 distance, pause/resume and resets. It rejects unsupported instructions rather
 than claiming open-ended natural language understanding.
 
+## Other sport modes
+
+Choose [Badminton](https://robots.advay.ca/arena/badminton) in the Practice benchmark selector for a separate real racket/shuttle task. Its [training and physical scoring contract](../training/sports/BADMINTON.md) is distinct from basketball.
+
 ## Supported vs planned
 
 | Available now | Not yet supported |
 |---|---|
 | Real basketball shooting and collision scene | Full regulation court and rules |
 | Bounded motor and learned one-action policy | Whole-body passing, catching, dribbling, dunking |
-| Manual / learned attempts, 2-point scoreboard, reset | Badminton, dodgeball, soccer and other sports |
+| Manual / learned attempts, 2-point scoreboard, reset | Dodgeball, soccer and other sports |
 | Local structured coach commands | General VLA sports coaching, opposition, team tactics |
 | Responsive offline browser court, slow motion, camera views | Multi-agent training, self-play and tournaments |
 

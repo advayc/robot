@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" role="img" aria-labelledby="title desc">
+<title id="title">Badminton: learning a simulated return</title>
+<desc id="desc">A planar incoming serve conditions a two-action polynomial controller. A physical racket stroke contacts a free shuttle under simplified quadratic aerodynamic drag. A legal return requires active contact, net clearance and an in-bounds landing. Cross-entropy reward updates coefficients; independent holdout selects evidence.</desc>
+<rect width="1080" height="640" fill="#fdfdfc"/>
+<text x="40" y="43.6" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="start">
+<tspan x="40" dy="0">03 /  BADMINTON RETURN SKILL</tspan>
+</text>
+<rect x="42" y="79" width="282" height="112" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="57" y="115.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">1. Serve context</tspan>
+</text>
+<text x="57" y="146.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Incoming speed 6–9 m/s</tspan>
+<tspan x="57" dy="23.94">Height 2.5–2.9 m</tspan>
+</text>
+<rect x="394" y="79" width="286" height="112" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="409" y="115.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">2. Learned policy</tspan>
+</text>
+<text x="409" y="146.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">Six coefficients</tspan>
+<tspan x="409" dy="23.94">Height + stroke delay</tspan>
+</text>
+<rect x="748" y="79" width="290" height="112" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="763" y="115.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">3. Actuated racket</tspan>
+</text>
+<text x="763" y="146.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">Set height; start stroke</tspan>
+<tspan x="763" dy="23.94">Motor moves racket face</tspan>
+</text>
+<polyline points="324,136 394,136" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M385.22 140.79 L394 136 L385.22 131.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="680,136 748,136" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M739.22 140.79 L748 136 L739.22 131.21" fill="none" stroke="#52606c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="748" y="261" width="290" height="128" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="763" y="297.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">4. MuJoCo</tspan>
+</text>
+<text x="763" y="328.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">Free shuttle contact</tspan>
+<tspan x="763" dy="23.94">Gravity + quadratic drag</tspan>
+<tspan x="763" dy="23.94">Solid net and floor</tspan>
+</text>
+<polyline points="893,191 893,261" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M888.21 252.22 L893 261 L897.79 252.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="394" y="261" width="286" height="128" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="409" y="297.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">5. Measure return</tspan>
+</text>
+<text x="409" y="328.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">Active racket contact</tspan>
+<tspan x="409" dy="23.94">Clear net; legal landing</tspan>
+<tspan x="409" dy="23.94">No teleporting</tspan>
+</text>
+<polyline points="748,325 680,325" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M688.78 320.21 L680 325 L688.78 329.79" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="261" width="282" height="128" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="57" y="297.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">6. Reward</tspan>
+</text>
+<text x="57" y="328.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Bonus for legal return</tspan>
+<tspan x="57" dy="23.94">Shape landing error</tspan>
+<tspan x="57" dy="23.94">Penalize missed contact</tspan>
+</text>
+<polyline points="394,325 324,325" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M332.78 320.21 L324 325 L332.78 329.79" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="183,389 183,435 537,435 537,460" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M532.21 451.22 L537 460 L541.79 451.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="394" y="460" width="286" height="120" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="409" y="496.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="409" dy="0">7. CEM training</tspan>
+</text>
+<text x="409" y="527.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="409" dy="0">Sample coefficients</tspan>
+<tspan x="409" dy="23.94">Keep higher rewards</tspan>
+<tspan x="409" dy="23.94">Update distribution</tspan>
+</text>
+<polyline points="394,520 20,520 20,64 537,64 537,79" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M532.21 70.22 L537 79 L541.79 70.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="748" y="460" width="290" height="120" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="763" y="496.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="763" dy="0">8. Held-out test</tspan>
+</text>
+<text x="763" y="527.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="763" dy="0">Unseen random serves</tspan>
+<tspan x="763" dy="23.94">Compare fixed + random</tspan>
+<tspan x="763" dy="23.94">Save every trial</tspan>
+</text>
+<polyline points="680,520 748,520" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M739.22 524.79 L748 520 L739.22 515.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="616.2" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="start">
+<tspan x="42" dy="0">Task scope: planar stationary racket robot / simplified shuttle drag / no humanoid gameplay</tspan>
+</text>
+</svg>

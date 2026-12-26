@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fdfdfc" />
+    <title>Robot · Deformable physics lab</title>
+    <meta
+      name="description"
+      content="Run a real MuJoCo elastic net, vary stiffness and measure ball contact and net deflection."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="./about" aria-label="Robot home">robot</a>
+      <nav aria-label="Pages">
+        <a href="./">Simulator</a><a href="./arena" class="hide-small">Practice</a
+        ><a href="./training" class="hide-small">Training</a
+        ><a href="./flex" aria-current="page">Deformables</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch color theme"></button>
+    </header>
+    <main id="main" class="wrap flex-main">
+      <header class="flex-intro">
+        <p class="eyebrow">Physical simulation · 05 / Deformable objects</p>
+        <h1>Catch with a flexible net.</h1>
+        <p class="lead">
+          Drop a rigid ball into an elastic sheet. Compare material stiffness, observe measured mesh
+          deformation and verify the actual collision in a MuJoCo finite-element simulation.
+        </p>
+      </header>
+      <div class="flex-layout">
+        <section aria-label="Live deformable physics" class="flex-scene">
+          <div class="flex-scene-head">
+            <div>
+              <p class="eyebrow">Live solver</p>
+              <h2>Elastic catch surface</h2>
+              <p>81 vertices · 128 triangles · 32 pinned boundary points</p>
+            </div>
+            <p class="flex-chip">MuJoCo 4.2 · WASM</p>
+          </div>
+          <div class="flex-viewport">
+            <canvas
+              id="flex-canvas"
+              tabindex="0"
+              aria-label="Deformable elastic net and rigid ball; drag to orbit or scroll to zoom."
+            ></canvas>
+            <p id="flex-status" data-state="loading" role="status">Loading physics…</p>
+            <div class="flex-cameras">
+              <button type="button" data-camera="perspective" aria-pressed="true">Perspective</button
+              ><button type="button" data-camera="side" aria-pressed="false">Side</button
+              ><button type="button" data-camera="top" aria-pressed="false">Top</button>
+            </div>
+          </div>
+          <dl class="flex-telemetry">
+            <div>
+              <dt>Simulated time</dt>
+              <dd id="flex-time">0.00 s</dd>
+            </div>
+            <div>
+              <dt>Center deflection</dt>
+              <dd id="flex-sag">0.0 cm</dd>
+            </div>
+            <div>
+              <dt>Peak deflection</dt>
+              <dd id="flex-peak">0.0 cm</dd>
+            </div>
+            <div>
+              <dt>Ball / mesh contact</dt>
+              <dd id="flex-contact">No</dd>
+            </div>
+          </dl>
+        </section>
+        <aside class="flex-controls" aria-labelledby="flex-config">
+          <p class="eyebrow">Experiment controls</p>
+          <h2 id="flex-config">Choose the material</h2>
+          <label for="flex-material">Elastic modulus</label
+          ><select id="flex-material" disabled>
+            <option value="soft">Soft · 10 kPa</option>
+            <option value="medium" selected>Medium · 40 kPa</option>
+            <option value="firm">Firm · 150 kPa</option>
+          </select>
+          <p class="flex-small">
+            A simplified homogeneous sheet with the same geometry, thickness and mass at each stiffness.
+            Not calibrated to a commercial fabric.
+          </p>
+          <label for="flex-height"
+            >Drop height <output id="flex-height-value" for="flex-height">0.37 m</output></label
+          ><input id="flex-height" type="range" min=".2" max=".55" step=".01" value=".37" disabled />
+          <p class="flex-small">Height of the ball's bottom above the undeformed net.</p>
+          <div class="flex-buttons">
+            <button id="flex-run" class="button primary" disabled>Drop ball</button
+            ><button id="flex-pause" class="button" disabled>Pause</button
+            ><button id="flex-reset" class="button" disabled>Reset</button>
+          </div>
+          <p class="flex-small" id="flex-result">
+            A trial simulates three seconds. Physics is advanced only when you start. Anchors stay fixed;
+            no animation keyframes track the ball.
+          </p>
+          <button id="flex-download" class="button" disabled>Download measured trial</button>
+        </aside>
+      </div>
+      <section class="flex-section">
+        <p class="eyebrow">Measured comparisons</p>
+        <h2>Stiffness changes the response.</h2>
+        <p>
+          These are recorded native MuJoCo 4.2 reference runs for a 0.37 m drop, not live chart
+          predictions. Recreate them above, change the height and inspect the actual measured deflection.
+        </p>
+        <div class="flex-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Elastic modulus</th>
+                <th>Peak center deflection</th>
+                <th>Contact steps</th>
+                <th>Anchor drift</th>
+              </tr>
+            </thead>
+            <tbody id="flex-baselines">
+              <tr>
+                <td colspan="5">Loading recorded trials…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="flex-small">
+          Contact steps count solver steps with at least one non-positive-distance contact involving the
+          ball and flex. They do not count individual impacts. No claim of zero penetration, physical
+          material calibration, GPU speed or neural generalization.
+        </p>
+        <a class="button" href="./flex/baseline-report.json" download>Download reference report</a>
+        <a class="button" href="./flex/net.xml" download>Download model XML</a>
+      </section>
+      <section class="flex-section">
+        <p class="eyebrow">Architecture</p>
+        <h2>Deformable physics, not a neural claim.</h2>
+        <figure class="flex-diagram">
+          <img
+            src="./media/diagrams/flex-baseline.svg"
+            alt="MuJoCo finite-element net, free rigid ball, fixed timestep physics, vertex mesh and measured contact; independent future NeDO comparison not connected."
+          />
+          <figcaption>
+            <a href="./media/diagrams/flex-baseline.excalidraw" download>Editable Excalidraw diagram</a>
+          </figcaption>
+        </figure>
+        <p>
+          The renderer takes the actual MuJoCo vertex positions and draws the indexed surface on each
+          frame. Gravity, contact and elastic forces are solved in MuJoCo WebAssembly. The published
+          <a href="https://github.com/zhojyu/nedo">NeDO research</a> uses a learned iterative solver and a
+          separate CUDA runtime; it is not installed or executed here. This scene establishes a
+          reproducible conventional baseline before comparing with NeDO on compatible, licensed assets.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap flex-footer">
+      <a href="./">Simulator</a><a href="./arena">Practice</a><a href="./training">Training lab</a
+      ><a href="https://github.com/advayc/vla-sim">Source</a>
+    </footer>
+    <script type="module" src="/src/flex/main.ts"></script>
+  </body>
+</html>

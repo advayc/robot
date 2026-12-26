@@ -39,6 +39,17 @@ timestep configuration, zero torque at reset, and a simulation-only
 PD pose controller. Original joint limits and motor torque limits retained.
 No manufacturer endorsement, learned controller or physical hardware control.
 
+UNITREE G1 EMBODIMENT LAB
+
+Official Unitree Robotics G1 29-DoF from MuJoCo Menagerie, pinned above:
+https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/unitree_g1
+Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD.
+BSD 3-Clause, see unitree-g1.txt.
+Changes include compact collision XML, named original sole contact pads, full
+visual mesh GLB conversion, approximate PBR materials, and shallow pose test
+targets. Original position actuators, gains, control and force limits retained.
+No manufacturer endorsement, learned controller or physical hardware control.
+
 TEXT ENCODER AND TRAINING
 
 Sentence Transformers all-MiniLM-L6-v2, Apache 2.0, see apache-2.0.txt

@@ -383,3 +383,74 @@ body:has(.arena-main) .skip:not(:focus) {
   opacity: 0;
   pointer-events: none;
 }
+
+.arena-sports {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+}
+.arena-sports a {
+  display: block;
+  padding: 0.66rem 1rem;
+  border: 1px solid var(--strong-line);
+  border-radius: 7px;
+  font-weight: 650;
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+.arena-sports a[aria-current='page'] {
+  background: var(--surface);
+  border-color: var(--accent-ink);
+  color: var(--ink);
+}
+.arena-sports a:hover {
+  color: var(--ink);
+  border-color: var(--accent-ink);
+}
+.badminton-main .arena-control .field-row {
+  margin-top: 0.55rem;
+}
+.badminton-main .arena-control {
+  padding: 0.85rem 1.1rem;
+}
+.badminton-main .arena-control .configuration {
+  margin: 0.65rem 0 0.15rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.badminton-main .arena-viewport {
+  height: clamp(350px, 45vw, 570px);
+}
+.badminton-main .match-score {
+  gap: 0.5rem;
+}
+.badminton-main .match-score > div {
+  min-width: 3.1rem;
+}
+.badminton-main .court-title p:last-child {
+  text-wrap: balance;
+}
+@media (max-width: 52rem) {
+  .badminton-main .arena-viewport {
+    height: clamp(300px, 67vw, 500px);
+  }
+}
+
+.badminton-main .telemetry-strip {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 28rem) {
+  .badminton-main .telemetry-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .badminton-main .match-score {
+    gap: 0.2rem;
+  }
+  .badminton-main .match-score > div {
+    min-width: 2.55rem;
+  }
+}

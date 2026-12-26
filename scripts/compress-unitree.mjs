@@ -11,7 +11,9 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
   'meshopt.decoder': MeshoptDecoder,
   'meshopt.encoder': MeshoptEncoder,
 })
-const path = 'public/embodiments/go2.glb'
+const kind = process.argv[2] ?? 'go2'
+if (!['go2', 'g1'].includes(kind)) throw new Error('Unsupported embodiment')
+const path = 'public/embodiments/' + kind + '.glb'
 const doc = await io.read(path)
 for (const material of doc.getRoot().listMaterials()) {
   const srgb = material.getBaseColorFactor()
@@ -25,7 +27,7 @@ await doc.transform(
   meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 16 }),
 )
 await io.write(path, doc)
-const meta = 'public/embodiments/go2.json'
+const meta = 'public/embodiments/' + kind + '.json'
 const spec = JSON.parse(await readFile(meta, 'utf8'))
 spec.glbSha256 = createHash('sha256')
   .update(await readFile(path))

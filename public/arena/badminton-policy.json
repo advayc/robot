@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "kind": "badminton-return-policy",
+  "method": "cross-entropy-contextual-bandit",
+  "modelSha256": "0ca448acff7d30a609ec7fe914cacfe064af75f4a77c2478cd8419d78536d870",
+  "coefficients": [
+    [
+      2.086795187331139,
+      0.035690067493944294,
+      0.17894068840002877
+    ],
+    [
+      0.30105328836559236,
+      0.00805978016915425,
+      0.008046316998694885
+    ]
+  ],
+  "observation": [
+    {
+      "name": "incomingSpeedMps",
+      "min": 6.0,
+      "max": 9.0,
+      "center": 7.5,
+      "scale": 1.5
+    },
+    {
+      "name": "incomingHeightMeters",
+      "min": 2.5,
+      "max": 2.9,
+      "center": 2.7,
+      "scale": 0.2
+    }
+  ],
+  "action": [
+    {
+      "name": "racketHeightMeters",
+      "min": 1.45,
+      "max": 2.5
+    },
+    {
+      "name": "strokeDelaySeconds",
+      "min": 0.08,
+      "max": 0.42
+    }
+  ],
+  "trainingBackend": {
+    "backend": "cpu-mujoco",
+    "mujoco": "4.2.0",
+    "device": "cpu"
+  },
+  "physicsContract": {
+    "timestep": 0.002,
+    "maxSteps": 1500,
+    "dragCoefficient": 0.001,
+    "initialX": 0.8,
+    "initialVerticalVelocity": 0.1,
+    "netTop": 1.55,
+    "shuttleRadius": 0.025,
+    "activeStrokeMinVelocity": 0.15,
+    "strokeStopPosition": 0.4,
+    "landingMinX": 0.05,
+    "landingMaxX": 4.2,
+    "landingMaxAbsY": 1.475
+  }
+}

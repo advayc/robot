@@ -18,7 +18,7 @@
     </script>
     <meta
       name="description"
-      content="Drive four robots with natural language, test the Unitree Go2, and train new routines locally."
+      content="Drive four robots with natural language, test the Unitree Go2 and G1, and train new routines locally."
     />
     <link rel="canonical" href="https://robots.advay.ca/" />
     <meta property="og:type" content="website" />
@@ -26,7 +26,7 @@
     <meta property="og:title" content="Robot simulator" />
     <meta
       property="og:description"
-      content="Drive four robots with natural language, test the Unitree Go2, and train new routines locally."
+      content="Drive four robots with natural language, test the Unitree Go2 and G1, and train new routines locally."
     />
     <meta property="og:url" content="https://robots.advay.ca/" />
     <meta property="og:image" content="https://robots.advay.ca/brand/share.png" />
@@ -52,10 +52,11 @@
         <button data-robot="quad" aria-pressed="false">Quadruped</button>
         <button data-robot="spot" aria-pressed="false">Spot</button>
         <button id="select-go2" type="button" aria-pressed="false" disabled>Go2</button>
+        <button id="select-g1" type="button" aria-pressed="false" disabled>G1</button>
         <button data-robot="arms" aria-pressed="false">Twin arms</button>
       </nav>
       <div class="header-tools">
-        <a class="arena-link" href="./arena">Arena</a>
+        <a class="arena-link" href="./arena">Practice</a>
         <button class="wide-tool" id="train" data-panel="teach">
           <i data-icon="graduationCap"></i>Teach
         </button>
@@ -443,8 +444,8 @@ Walk to the red marker, then wave.</textarea>
           <p class="explain">
             The two walkers were reconstructed from the original Arduino sketches. Dimensions and masses
             are estimates. Spot and the two Franka Panda arms use models adapted from MuJoCo Menagerie.
-            Select Go2 for the official Unitree body in a pose-only physics workbench; language commands
-            and learned locomotion are not yet enabled for that model.
+            Select Go2 or G1 for the official Unitree bodies in a pose-only physics workbench; language
+            commands and learned locomotion are not yet enabled for those models.
           </p>
           <h3>Controls</h3>
           <dl class="shortcuts">
@@ -531,8 +532,8 @@ Walk to the red marker, then wave.</textarea>
           </div>
           <p class="go2-tag">PHYSICS TEST · PD CONTROLLER</p>
           <p class="explain">
-            Run a torque-driven pose on the official Unitree Go2 model. Pose tests only: language and learned
-            locomotion are not enabled for this body.
+            Run a torque-driven pose on the official Unitree Go2 model. Pose tests only: language and
+            learned locomotion are not enabled for this body.
           </p>
           <div class="go2-actions">
             <button type="button" id="go2-stand" class="go2-primary" disabled>Stand</button>
@@ -587,6 +588,117 @@ Walk to the red marker, then wave.</textarea>
               to use the instruction, teaching and policy workbench.
             </p>
             <a href="./embodiments">Model details and license <i data-icon="arrowUpRight"></i></a>
+          </div>
+        </section>
+      </aside>
+      <section class="viewer go2-stage" id="g1-stage" aria-label="Unitree G1 3D simulation" hidden>
+        <canvas
+          id="g1-canvas"
+          tabindex="0"
+          aria-label="Orbit or zoom the Unitree G1 physical model."
+        ></canvas>
+        <div class="caption">
+          <h1>G1</h1>
+          <p>Unitree Robotics &middot; 29 position servos</p>
+        </div>
+        <div class="view-options toolbar" role="group" aria-label="G1 viewer">
+          <button
+            class="icon switch"
+            id="g1-grid"
+            type="button"
+            aria-pressed="true"
+            aria-label="Show G1 grid"
+            title="Toggle grid"
+          >
+            <i data-icon="grid2X2"></i>
+          </button>
+          <button
+            class="icon"
+            id="g1-camera"
+            type="button"
+            aria-label="Reset G1 camera"
+            title="Reset camera"
+          >
+            <i data-icon="orbit"></i>
+          </button>
+        </div>
+        <div class="go2-stage-note" id="g1-loading" role="status">
+          <span class="loader"></span>Loading G1 model
+        </div>
+        <div class="go2-transport" aria-label="Simulation time">
+          <span>Simulated time</span><strong id="g1-time">0.00 s</strong>
+        </div>
+      </section>
+      <aside id="g1-rail" aria-label="G1 pose workbench" hidden>
+        <section class="go2-pane">
+          <div class="pane-title">
+            <h2>Pose control</h2>
+            <span class="status" id="g1-state" role="status" data-state="loading">Loading model…</span>
+          </div>
+          <p class="go2-tag">PHYSICS TEST · POSITION SERVOS</p>
+          <p class="explain">
+            Try a bounded standing pose on the original 29-joint G1. Pose tests only: language and learned
+            locomotion are not enabled for this body.
+          </p>
+          <div class="go2-actions">
+            <button type="button" id="g1-stand" class="go2-primary" disabled>Stand</button>
+            <button type="button" id="g1-crouch" disabled>Squat</button>
+            <button type="button" id="g1-pause" disabled>Pause</button>
+            <button type="button" id="g1-reset" disabled>Reset</button>
+          </div>
+          <p id="g1-error" role="alert" hidden></p>
+          <div class="go2-divider"></div>
+          <h3>Live measurements</h3>
+          <dl class="go2-readings">
+            <div>
+              <dt>Pelvis height</dt>
+              <dd id="g1-height">—</dd>
+            </div>
+            <div>
+              <dt>Body tilt</dt>
+              <dd id="g1-tilt">—</dd>
+            </div>
+            <div>
+              <dt>Foot contacts</dt>
+              <dd id="g1-feet">—</dd>
+            </div>
+            <div>
+              <dt>Sole pad contacts</dt>
+              <dd id="g1-pads">—</dd>
+            </div>
+            <div>
+              <dt>Peak applied torque</dt>
+              <dd id="g1-torque">—</dd>
+            </div>
+          </dl>
+          <h3 class="go2-table-title">Joint feedback</h3>
+          <div
+            class="go2-joint-scroll"
+            role="region"
+            aria-label="Scrollable G1 joint feedback"
+            tabindex="0"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Motor</th>
+                  <th scope="col">Actual (rad)</th>
+                  <th scope="col">Target (rad)</th>
+                  <th scope="col">N·m</th>
+                </tr>
+              </thead>
+              <tbody id="g1-joints"></tbody>
+            </table>
+          </div>
+          <div class="go2-controller-note">
+            <h3>Pose-only embodiment</h3>
+            <p>
+              G1 uses its original force-limited position servos and measured floor contact. Select
+              another robot to use language commands, teaching and learned policies.
+            </p>
+            <a href="./licenses/unitree-g1.txt"
+              >Official G1 model license <i data-icon="arrowUpRight"></i
+            ></a>
           </div>
         </section>
       </aside>

@@ -1,0 +1,240 @@
+@import '../site/site.css';
+.flex-main {
+  padding-block: 3.2rem 4rem;
+}
+.flex-intro {
+  max-width: 49rem;
+  margin-bottom: 2rem;
+}
+.flex-intro h1 {
+  font-size: clamp(2.7rem, 5vw, 4.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  margin: 0.4rem 0 1rem;
+}
+.flex-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.flex-scene,
+.flex-controls {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  min-width: 0;
+}
+.flex-scene-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 1.1rem 1.3rem;
+}
+.flex-scene-head h2,
+.flex-controls h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+  margin: 0.1rem 0;
+}
+.flex-scene-head p:not(.eyebrow),
+.flex-small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.flex-chip {
+  border: 1px solid var(--strong-line);
+  border-radius: 20px;
+  padding: 0.2rem 0.65rem;
+  white-space: nowrap;
+}
+.flex-viewport {
+  position: relative;
+  aspect-ratio: 1.4;
+  background: var(--viewer);
+}
+.flex-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#flex-status {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  border: 1px solid var(--strong-line);
+  background: var(--page);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.flex-cameras {
+  display: flex;
+  gap: 0.2rem;
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  padding: 0.25rem;
+  background: var(--page);
+  border: 1px solid var(--strong-line);
+  border-radius: 7px;
+}
+.flex-cameras button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  padding: 0.35rem 0.55rem;
+  border-radius: 5px;
+  font: 600 0.75rem var(--body);
+  cursor: pointer;
+}
+.flex-cameras button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+}
+.flex-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+}
+.flex-telemetry div {
+  padding: 0.8rem 0.85rem;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.flex-telemetry div:last-child {
+  border: 0;
+}
+.flex-telemetry dt {
+  font-size: 0.73rem;
+  color: var(--muted);
+}
+.flex-telemetry dd {
+  font: 700 1.1rem var(--display);
+  margin: 0.2rem 0 0;
+}
+.flex-controls {
+  padding: 1.2rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.flex-controls label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.87rem;
+}
+.flex-controls select {
+  height: 2.65rem;
+  background: var(--page);
+  border: 1px solid var(--strong-line);
+  border-radius: 7px;
+  color: var(--ink);
+  padding: 0.25rem 0.6rem;
+  font: 500 0.92rem var(--body);
+}
+.flex-controls input {
+  accent-color: var(--accent);
+  width: 100%;
+}
+.flex-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.flex-buttons button {
+  padding-inline: 0.8rem;
+}
+.flex-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.flex-section {
+  margin-top: 3.2rem;
+}
+.flex-section h2 {
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  margin: 0.2rem 0 0.6rem;
+  letter-spacing: -0.04em;
+}
+.flex-section > p {
+  max-width: 64rem;
+  margin: 0.6rem 0;
+}
+.flex-scroll {
+  overflow-x: auto;
+}
+.flex-section table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.flex-section th,
+.flex-section td {
+  padding: 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.flex-section th {
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+.flex-diagram {
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.65rem;
+  background: var(--surface);
+}
+.flex-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.flex-diagram figcaption {
+  margin: 0.5rem;
+  font-size: 0.85rem;
+}
+.flex-footer {
+  display: flex;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+@media (max-width: 800px) {
+  .flex-layout {
+    grid-template-columns: 1fr;
+  }
+  .flex-main {
+    padding-block: 2rem;
+  }
+  .flex-scene-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .flex-telemetry {
+    grid-template-columns: 1fr 1fr;
+  }
+  .flex-telemetry div {
+    border-bottom: 1px solid var(--line);
+  }
+  .flex-viewport {
+    aspect-ratio: 1.1;
+  }
+}
+
+.flex-main .eyebrow {
+  font: 600 0.75rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
+}
