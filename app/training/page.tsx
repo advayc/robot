@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Metadata } from 'next'
 import TrainingLab from './training-lab'
+import { loadPinnedResearchEvidence } from './research-evidence'
+import { loadRecoveryEvidence } from './recovery-evidence'
 import type { Notebook } from '../../src/training-lab/config'
 
 export const metadata: Metadata = {
@@ -31,7 +33,12 @@ export default function TrainingPage() {
   return (
     <>
       <link rel="stylesheet" href="/runtime/about.css" precedence="high" />
-      <TrainingLab runs={runs} notebook={notebook} />
+      <TrainingLab
+        runs={runs}
+        notebook={notebook}
+        research={loadPinnedResearchEvidence()}
+        recovery={loadRecoveryEvidence()}
+      />
     </>
   )
 }

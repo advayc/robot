@@ -29,6 +29,8 @@ const options = {
     'g1-locomotion': 'src/embodiments/learned-g1/main.ts',
     dodgeball: 'src/embodiments/learned-dodgeball/main.ts',
     soccer: 'src/embodiments/learned-soccer/main.ts',
+    'table-tennis': 'src/arena/table-tennis/main.ts',
+    'table-tennis-worker': 'src/arena/table-tennis/worker.ts',
     'policy-worker': 'src/model/worker.ts',
     'locomotion-worker': 'src/model/locomotion-worker.ts',
   },

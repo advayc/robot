@@ -41,8 +41,11 @@
     "test:reciprocal": "node tests/g1-basketball-reciprocal-browser.mjs",
     "test:triple-world": "node --import tsx tests/g1-basketball-triple-world.mjs",
     "test:triple": "node tests/g1-basketball-triple-browser.mjs",
+    "test:carry-pass-world": "node --import tsx tests/g1-basketball-carry-pass-world.mjs",
+    "test:carry-pass": "node tests/g1-basketball-carry-pass-browser.mjs",
     "test:soccer": "node tests/g1-soccer-ground-browser.mjs",
-    "test:foam-receive": "node tests/g1-foam-aligned-catch-wasm.mjs"
+    "test:foam-receive": "node tests/g1-foam-aligned-catch-wasm.mjs",
+    "test:table-tennis": "node tests/table-tennis-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",

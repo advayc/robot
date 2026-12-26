@@ -60,6 +60,7 @@ try {
     ['arena/dodgeball', /Dodgeball footwork practice/],
     ['arena/reciprocal', /Reciprocal basketball/],
     ['arena/soccer', /Soccer ground practice/],
+    ['arena/table-tennis', /G1 Table Tennis/],
     ['training', /Robot training lab/],
     ['arena/badminton', /Robot · Arena \/ Badminton/],
     ['flex', /Deformable physics lab/],
@@ -158,6 +159,8 @@ try {
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-players'), '2')
   assert.equal(await page.locator('a[href$="g1-basketball-reciprocal.excalidraw"]').count(), 1)
   assert.equal(await page.locator('a[href$="g1-basketball-triple.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('a[href$="g1-basketball-carry-pass.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('#exchange-length option[value="carry"]').count(), 1)
   assert.equal(await page.locator('#exchange-length').inputValue(), 'two')
   assert.equal(await page.locator('#exchange-render-pause').getAttribute('aria-pressed'), 'false')
   assert.equal(await page.locator('#exchange-performance').getAttribute('aria-pressed'), 'false')
@@ -179,16 +182,31 @@ try {
   await page.setViewportSize({width:320,height:850})
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Soccer/mobile fit')
   await page.setViewportSize({width:1240,height:850})
+  await visit('arena/table-tennis')
+  await page.waitForFunction(() => ['ready','error'].includes(document.querySelector('#tt-status')?.dataset.state), null, {timeout:180000})
+  assert.equal(await page.locator('#tt-status').getAttribute('data-state'),'ready')
+  const ttCanvas=page.locator('#tt-canvas')
+  assert.equal(await ttCanvas.getAttribute('data-actual-finger-bodies'),'14')
+  assert.equal(await ttCanvas.getAttribute('data-actual-palms'),'2')
+  assert.equal(await ttCanvas.getAttribute('data-mapped-cad-bodies'),'28')
+  assert.equal(await ttCanvas.getAttribute('data-physics-hz'),'4000')
+  await page.setViewportSize({width:390,height:850})
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Table tennis/mobile fit')
+  await page.setViewportSize({width:1240,height:850})
   await visit('arena/badminton')
   await page.waitForURL(origin + '/arena/badminton')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   assert.equal(await page.locator('a[href$="badminton-return.excalidraw"]').count(), 1)
   assert.equal(await page.locator('header a[href="/training"]').count(), 1)
   await visit('training')
-  await page.waitForFunction(() => document.querySelector('.lab-metrics')?.innerText.includes('16/16'))
+  await page.waitForFunction(() => document.querySelector('.lab-metrics:not(.recovery-overview)')?.innerText.includes('16/16'))
   await page.getByLabel('Recorded experiment').selectOption('multi')
-  assert.match(await page.locator('.lab-metrics').innerText(), /56\/56/)
+  assert.match(await page.locator('.lab-metrics:not(.recovery-overview)').innerText(), /56\/56/)
   assert.equal(await page.locator('header a[href="/flex"]').count(), 1)
+  assert.ok(await page.getByRole('region',{name:'Evidence before promotion'}).isVisible())
+  const recovery = page.getByRole('region',{name:'Same reset task, different bodies'})
+  assert.match(await recovery.locator('.recovery-overview').innerText(), /52\/52/)
+  assert.match(await recovery.locator('.recovery-table').innerText(), /6\/13/)
   await visit('flex')
   await page.waitForFunction(() => document.querySelector('#flex-status')?.dataset.state === 'ready')
   assert.match(await page.locator('#flex-baselines').innerText(), /26.79 cm/)
@@ -213,7 +231,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Learned G1 mobile fit')
   assert.deepEqual(errors, [])
   console.log(
-    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, official learned G1, Humanoid Arena, paired contact, standard-ball exchange, possession, G1 badminton research, reciprocal plus optional triple basketball, Dodgeball footwork, Soccer, Badminton, Training and Deformables: passed',
+    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, official learned G1, Humanoid Arena, paired contact, standard-ball exchange, possession, G1 badminton research, reciprocal plus optional triple/acquired basketball, Dodgeball footwork, Soccer, Table tennis, Badminton, Training evidence and Deformables: passed',
   )
 } finally {
   await browser.close()

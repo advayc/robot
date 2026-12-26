@@ -164,3 +164,5 @@ done
 node scripts/compare_table_return_backends.mjs /tmp/table-paired-gate
 cmp /tmp/table-paired-gate/independent-parity-summary.json reports/sports/table-tennis/direct-contract/independent-parity-summary.json
 ```
+
+The separate [actual table-tennis UI](g1-table-tennis-ui.md) subsequently qualified the same exact narrow return contract with real production browser legal/passive/one-heldout-miss outcomes. The research logs above describe the earlier source-only qualification, not gameplay, and the new route honestly exposes slower measured physical time.
