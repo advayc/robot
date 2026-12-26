@@ -6,6 +6,9 @@ import * as ort from 'onnxruntime-web/wasm'
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
 import { OfficialG1World, verifyPolicy, type VelocityCommand } from './world'
 import { OfficialG1View, loadOfficialVisual } from './view'
+import { parseInstruction } from './language'
+import { acceptInstruction, type LanguageRun, type GroundedPose } from './language-runner'
+import { readMarkers, SENSOR_SIZE, type SceneReading } from './marker-sensor'
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById('learned-' + id) as T
@@ -13,6 +16,7 @@ const btn = (id: string) => el<HTMLButtonElement>(id)
 let world: OfficialG1World | undefined,
   view: OfficialG1View | undefined,
   chosen: VelocityCommand | undefined
+let languageRun: LanguageRun | undefined
 let running = false,
   faulted = false,
   paused = false,
@@ -32,8 +36,12 @@ function refresh() {
   btn('pause').disabled = !ready || !running
   btn('pause').textContent = paused ? 'Resume' : 'Pause'
   btn('reset').disabled = !ready
+  btn('language-run').disabled = !ready || faulted
+  btn('scene-read').disabled = !ready || faulted
+  el<HTMLInputElement>('language-input').disabled = !ready || faulted
+  el<HTMLInputElement>('cover-red').disabled = !ready || faulted
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-velocity]')) {
-    b.disabled = !ready || faulted || world!.time >= 18
+    b.disabled = !ready || faulted || !!languageRun || world!.time >= 18
     b.setAttribute('aria-pressed', String(b.dataset.velocity === chosen?.id))
   }
 }
@@ -49,24 +57,35 @@ function readings() {
   el('force').textContent = (100 * r.forceRatio).toFixed(1) + '%'
   el('rate').textContent = running && !paused && acc > 0.2 ? '1× target · device lag' : '1× target'
   el('command').textContent = chosen?.label ?? 'Stand'
+  el('plan-progress').textContent = languageRun?.message ?? 'No active language plan.'
 }
 function reset() {
   if (!world || !view) return
   generation++
   faulted = false
+  languageRun = undefined
   running = paused = false
   acc = 0
   world.reset()
   chosen = world.policy.commands[1]
   view.resetCamera()
+  el<HTMLInputElement>('cover-red').checked = false
+  view.setRedOccluded(false)
   view.draw()
   readings()
   el('error').hidden = true
   status('ready', 'Ready · official learned policy')
+  el('language-feedback').textContent = 'Type a bounded motion or read the marker scene.'
+  try {
+    observe()
+  } catch {
+    el('scene-reading').textContent = 'RGB marker sensor unavailable.'
+  }
   refresh()
 }
 function error(e: unknown) {
   faulted = true
+  languageRun = undefined
   generation++
   running = paused = false
   el('error').hidden = false
@@ -97,13 +116,114 @@ btn('pause').addEventListener('click', togglePause)
 btn('reset').addEventListener('click', reset)
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-velocity]'))
   b.addEventListener('click', () => {
-    if (!world || faulted || world.time >= 18) return
+    if (!world || faulted || languageRun || world.time >= 18) return
     chosen = world.policy.commands.find((c) => c.id === b.dataset.velocity)
     refresh()
     readings()
   })
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && running && !paused) togglePause()
+})
+function currentPose(): GroundedPose {
+  if (!world) throw new Error('The physical model is not ready.')
+  const q = world.d.qpos
+  return {
+    x: q[0],
+    y: q[1],
+    yaw: Math.atan2(2 * (q[3] * q[6] + q[4] * q[5]), 1 - 2 * (q[5] * q[5] + q[6] * q[6])),
+    linearSpeed: Math.hypot(world.d.qvel[0], world.d.qvel[1]),
+  }
+}
+function observe(): SceneReading {
+  if (!view) throw new Error('The RGB marker camera is not available.')
+  const pixels = view.observeMarkers(),
+    reading = readMarkers(pixels)
+  const canvas = el<HTMLCanvasElement>('sensor-preview')
+  const ctx = canvas.getContext('2d')
+  if (ctx) {
+    // WebGL readback is bottom-up, so flip only for the displayed preview.
+    const topDown = new Uint8ClampedArray(pixels.length),
+      stride = SENSOR_SIZE * 4
+    for (let y = 0; y < SENSOR_SIZE; y++)
+      topDown.set(pixels.subarray(y * stride, (y + 1) * stride), (SENSOR_SIZE - 1 - y) * stride)
+    ctx.putImageData(new ImageData(topDown, SENSOR_SIZE, SENSOR_SIZE), 0, 0)
+  }
+  const info = reading.markers.map((m) => m.color + ' ' + m.range.toFixed(2) + ' m')
+  if (reading.uncertain.length) info.push('uncertain ' + reading.uncertain.join(', '))
+  el('scene-reading').textContent = info.join(' · ') || 'No marker detected'
+  el('scene-time').textContent = 'Last RGB frame · ' + (world?.time ?? 0).toFixed(2) + ' s'
+  return reading
+}
+function feedback(text: string) {
+  el('language-feedback').textContent = text
+}
+function stopLanguage() {
+  if (!world) return
+  world.cancelPendingStep()
+  generation++
+  languageRun = undefined
+  chosen = world.policy.commands[0]
+  acc = 0
+  last = performance.now()
+  feedback(
+    running
+      ? paused
+        ? 'Stand selected. Simulation remains paused until you resume.'
+        : 'Standing controller selected; current motion cancelled.'
+      : 'The simulation is stopped; stand is selected.',
+  )
+  readings()
+  refresh()
+}
+function submitLanguage(input: string) {
+  if (!world || faulted) return
+  try {
+    const instruction = parseInstruction(input)
+    if (instruction.kind !== 'query' && instruction.kind !== 'stop' && running)
+      throw new Error(
+        'A motion is already running. Use “stop”, or finish/reset the current bounded session before starting another plan.',
+      )
+    const decision = acceptInstruction(instruction, observe, currentPose(), Math.max(0, 18 - world.time))
+    if (decision.kind === 'answer') {
+      feedback(decision.text)
+      return
+    }
+    if (decision.kind === 'stop') {
+      stopLanguage()
+      return
+    }
+    languageRun = decision.runner
+    // Do not reset the solver, policy phase or previous action. This session
+    // takes exclusive command selection only while the bounded plan executes.
+    feedback(decision.text)
+    running = true
+    paused = false
+    acc = 0
+    last = performance.now()
+    status('running', 'Grounded language plan')
+    refresh()
+    readings()
+  } catch (e) {
+    feedback(e instanceof Error ? e.message : String(e))
+  }
+}
+el<HTMLFormElement>('language-form').addEventListener('submit', (e) => {
+  e.preventDefault()
+  submitLanguage(el<HTMLInputElement>('language-input').value)
+})
+btn('scene-read').addEventListener('click', () => submitLanguage('what can you see'))
+el<HTMLInputElement>('cover-red').addEventListener('change', (e) => {
+  if (!view || faulted) return
+  const covered = (e.target as HTMLInputElement).checked
+  view.setRedOccluded(covered)
+  try {
+    observe()
+    if (!languageRun)
+      feedback(covered ? 'Red marker covered; scene re-read.' : 'Red marker uncovered; scene re-read.')
+  } catch (err) {
+    feedback(err instanceof Error ? err.message : String(err))
+  }
+  drawNeeded = true
 })
 async function advance() {
   if (!world || !view || !chosen || pending || !running || paused) return
@@ -112,11 +232,42 @@ async function advance() {
   try {
     let work = 0
     while (acc >= 0.02 && running && !paused && world.time < 21 && epoch === generation && work++ < 10) {
-      if (world.time >= 18) {
+      const active = languageRun
+      if (active) {
+        const command = active.command(currentPose(), observe)
+        if (!command && active.done) {
+          running = false
+          chosen = world.policy.commands[0]
+          feedback(active.message)
+          languageRun = undefined
+          // A timed/distance request may not have needed image feedback while
+          // moving; update the preview from the final physical pose.
+          try {
+            observe()
+          } catch {
+            el('scene-reading').textContent = 'RGB camera unavailable.'
+          }
+          readings()
+          status(
+            'done',
+            active.failed ? 'Plan stopped · see feedback' : 'Language plan complete · standing',
+          )
+          refresh()
+          drawNeeded = true
+          break
+        }
+        chosen = world.policy.commands.find((c) => c.id === command)
+        if (!chosen) throw new Error('Unsupported internal language command.')
+        refresh()
+      } else if (world.time >= 18) {
         chosen = world.policy.commands[0]
         refresh()
       }
       const ok = await world.step(chosen)
+      if (active) {
+        if (ok && epoch === generation && languageRun === active) active.committed()
+        else active.cancelled()
+      }
       if (ok && epoch === generation) {
         acc = Math.max(0, acc - 0.02)
         drawNeeded = true
@@ -124,6 +275,10 @@ async function advance() {
     }
     if (epoch === generation && world.time >= 21) {
       running = false
+      if (languageRun) {
+        feedback('The physical session limit was reached; no language completion is claimed.')
+        languageRun = undefined
+      }
       readings()
       status('done', 'Session complete · standing')
       refresh()

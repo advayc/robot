@@ -35,7 +35,10 @@
     "test:g1-two-step": "node tests/g1-two-step-browser.mjs",
     "test:g1-carry": "node tests/g1-basketball-carry-browser.mjs",
     "test:humanoid-badminton": "node tests/humanoid-badminton-browser.mjs",
-    "test:g1-learned": "node tests/g1-official-learned-browser.mjs"
+    "test:g1-learned": "node tests/g1-official-learned-browser.mjs",
+    "test:g1-grounded-language": "node tests/g1-grounded-language-browser.mjs",
+    "test:g1-dodgeball": "node tests/g1-foam-dodgeball-browser.mjs",
+    "test:reciprocal": "node tests/g1-basketball-reciprocal-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",

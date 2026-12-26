@@ -1,0 +1,1435 @@
+{
+  "schemaVersion": 1,
+  "kind": "scaled-standing-volley-feasibility",
+  "sourceModelSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+  "actorSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+  "modelSha256": "2d01606165c2df10a8fec9702033818897306d4edc688c6e7aec4ca5e186a727",
+  "physicsDt": 0.005,
+  "controlDt": 0.02,
+  "gravityMps2": -9.81,
+  "netHeightM": 1.0,
+  "netPlaneX": 0.75,
+  "ballRadiusM": 0.105,
+  "ballMassKg": 0.27,
+  "scope": "Deterministic prepared-arm standing practice; not regulation volleyball or a trained ball-aware actor.",
+  "preparation": {
+    "minHeightM": 0.7750306712196705,
+    "peakTiltRad": 0.10444088960022739,
+    "peakForceFraction": 0.2743518655139983,
+    "target": [
+      -2.4,
+      -0.5,
+      -0.024422093213153213,
+      0.8,
+      -0.026921598016208234,
+      0.027579378404504487,
+      -0.02154320043361011
+    ],
+    "actual": [
+      -1.5948097412357933,
+      -0.38887855846715874,
+      0.000761923220985679,
+      0.8986210884963326,
+      -0.026563155857085696,
+      0.04470704394167389,
+      -0.018462451820548124
+    ],
+    "handCenterM": [
+      0.3054534025372091,
+      -0.2018321792440516,
+      1.302924785200391
+    ],
+    "seconds": 6.0,
+    "normalizedTargetCap": 5.0
+  },
+  "holdoutSeed": 78241,
+  "holdoutActivePasses": 3,
+  "holdoutFixedPasses": 5,
+  "holdoutCount": 12,
+  "trials": [
+    {
+      "index": 0,
+      "split": "calibration",
+      "active": {
+        "context": [
+          -0.6,
+          -0.25,
+          0.12,
+          2.5,
+          0.7,
+          1.4
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 55,
+          "floor": 143
+        },
+        "lastHandStep": 55,
+        "lastHandVelocityMps": [
+          2.461619012253916,
+          0.45572832701617727,
+          -0.9009880491641711
+        ],
+        "crossing": {
+          "step": 85,
+          "timeS": 0.4201233926221688,
+          "positionM": [
+            0.75,
+            -0.19441669667835795,
+            1.1946038303043147
+          ]
+        },
+        "landing": {
+          "step": 143,
+          "positionM": [
+            1.4755565011933922,
+            -0.06015225989347776,
+            0.08159745756034827
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999983,
+        "minHeightM": 0.7174474487495025,
+        "peakTiltRad": 0.22300371576771924,
+        "peakForceFraction": 1.0,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      },
+      "fixed": {
+        "context": [
+          -0.6,
+          -0.25,
+          0.12,
+          2.5,
+          0.7,
+          1.4
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 55,
+          "net_top": 99,
+          "floor": 157
+        },
+        "lastHandStep": 58,
+        "lastHandVelocityMps": [
+          2.0589714666115126,
+          0.3325340130541347,
+          -0.7328356618806986
+        ],
+        "crossing": {
+          "step": 90,
+          "timeS": 0.4489125143287401,
+          "positionM": [
+            0.75,
+            -0.20213314323940665,
+            1.1769631344698388
+          ]
+        },
+        "landing": {
+          "step": 157,
+          "positionM": [
+            1.4611036335776246,
+            -0.08160553119272335,
+            0.08222416733512294
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999981,
+        "minHeightM": 0.7747445645081378,
+        "peakTiltRad": 0.10255183786090544,
+        "peakForceFraction": 0.6096338687818619,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      }
+    },
+    {
+      "index": 1,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.5911121061666248,
+          -0.2586604067939023,
+          0.1158336067754115,
+          2.502616219130073,
+          0.6823593296160827,
+          1.3776336212381803
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "net_top": 87,
+          "floor": 167
+        },
+        "lastHandStep": null,
+        "lastHandVelocityMps": null,
+        "crossing": {
+          "step": 83,
+          "timeS": 0.41383041303449125,
+          "positionM": [
+            0.75,
+            -0.1781115428249932,
+            1.1386851464376309
+          ]
+        },
+        "landing": {
+          "step": 167,
+          "positionM": [
+            1.710124762439108,
+            0.03220104400419342,
+            0.0830388319194578
+          ]
+        },
+        "postHandFreeFlightGravityMps2": null,
+        "minHeightM": 0.7183935553012394,
+        "peakTiltRad": 0.22011711634690645,
+        "peakForceFraction": 1.0,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.5911121061666248,
+          -0.2586604067939023,
+          0.1158336067754115,
+          2.502616219130073,
+          0.6823593296160827,
+          1.3776336212381803
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 55,
+          "floor": 146
+        },
+        "lastHandStep": 56,
+        "lastHandVelocityMps": [
+          2.229499619533509,
+          0.2858578400330838,
+          -0.7820751597851077
+        ],
+        "crossing": {
+          "step": 87,
+          "timeS": 0.431274971589754,
+          "positionM": [
+            0.75,
+            -0.22945871149177516,
+            1.1837319943749143
+          ]
+        },
+        "landing": {
+          "step": 146,
+          "positionM": [
+            1.4157636672628104,
+            -0.1441195394761211,
+            0.0800533636794289
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999992,
+        "minHeightM": 0.7748198604574004,
+        "peakTiltRad": 0.10190945216768323,
+        "peakForceFraction": 0.652820285842154,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      }
+    },
+    {
+      "index": 2,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.6086695289151424,
+          -0.25518110489329887,
+          0.11320419513404265,
+          2.496629877148416,
+          0.6893831324781543,
+          1.4046886909238059
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 54,
+          "net_top": 94,
+          "floor": 156
+        },
+        "lastHandStep": 54,
+        "lastHandVelocityMps": [
+          2.3408831215999024,
+          0.382429142169551,
+          -0.8152314983047471
+        ],
+        "crossing": {
+          "step": 87,
+          "timeS": 0.4322912266828399,
+          "positionM": [
+            0.75,
+            -0.21034971371783076,
+            1.167836961977172
+          ]
+        },
+        "landing": {
+          "step": 156,
+          "positionM": [
+            1.5379339353167603,
+            -0.0964670548118311,
+            0.08177628215706975
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999993,
+        "minHeightM": 0.7164003784134998,
+        "peakTiltRad": 0.22284208290894655,
+        "peakForceFraction": 0.9733461051416844,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.6086695289151424,
+          -0.25518110489329887,
+          0.11320419513404265,
+          2.496629877148416,
+          0.6893831324781543,
+          1.4046886909238059
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 55,
+          "net_top": 99,
+          "floor": 167
+        },
+        "lastHandStep": 59,
+        "lastHandVelocityMps": [
+          2.00393357432055,
+          0.21570904590774642,
+          -0.6980172733820154
+        ],
+        "crossing": {
+          "step": 92,
+          "timeS": 0.45845311905000946,
+          "positionM": [
+            0.75,
+            -0.2285292083601941,
+            1.1643073524076655
+          ]
+        },
+        "landing": {
+          "step": 167,
+          "positionM": [
+            1.5879050016134224,
+            -0.12865920315242682,
+            0.08240866012040952
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.81,
+        "minHeightM": 0.7746635220669634,
+        "peakTiltRad": 0.10331958234339084,
+        "peakForceFraction": 0.687566410961207,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      }
+    },
+    {
+      "index": 3,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.5916811342653201,
+          -0.25919990256072134,
+          0.1110596040467899,
+          2.5295827936633484,
+          0.7219168381339386,
+          1.4199783718153345
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "net_top": 89,
+          "floor": 152
+        },
+        "lastHandStep": null,
+        "lastHandVelocityMps": null,
+        "crossing": {
+          "step": 82,
+          "timeS": 0.40964373031152784,
+          "positionM": [
+            0.75,
+            -0.16530337525688227,
+            1.1625168287533074
+          ]
+        },
+        "landing": {
+          "step": 152,
+          "positionM": [
+            1.6224382392058967,
+            0.05295634585817375,
+            0.08258225523234164
+          ]
+        },
+        "postHandFreeFlightGravityMps2": null,
+        "minHeightM": 0.7183935553012394,
+        "peakTiltRad": 0.22011711634690645,
+        "peakForceFraction": 1.0,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.5916811342653201,
+          -0.25919990256072134,
+          0.1110596040467899,
+          2.5295827936633484,
+          0.7219168381339386,
+          1.4199783718153345
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 55,
+          "floor": 143
+        },
+        "lastHandStep": 55,
+        "lastHandVelocityMps": [
+          2.33006633682513,
+          0.5556317928237565,
+          -0.9013435922773108
+        ],
+        "crossing": {
+          "step": 85,
+          "timeS": 0.42160099601298034,
+          "positionM": [
+            0.75,
+            -0.18188020230004964,
+            1.1874980976650624
+          ]
+        },
+        "landing": {
+          "step": 143,
+          "positionM": [
+            1.433363947643426,
+            -0.01896548035586994,
+            0.08115374514445499
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999983,
+        "minHeightM": 0.7749006242045237,
+        "peakTiltRad": 0.10094050921269315,
+        "peakForceFraction": 0.5320481938568029,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      }
+    },
+    {
+      "index": 4,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.5914126952837213,
+          -0.24496044130049285,
+          0.1193231829807161,
+          2.5228740524173063,
+          0.6782646072347881,
+          1.3959797971289893
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "net_top": 88,
+          "floor": 156
+        },
+        "lastHandStep": null,
+        "lastHandVelocityMps": null,
+        "crossing": {
+          "step": 83,
+          "timeS": 0.41062663899289803,
+          "positionM": [
+            0.75,
+            -0.16827910452788425,
+            1.1583375690422344
+          ]
+        },
+        "landing": {
+          "step": 156,
+          "positionM": [
+            1.6203682606591228,
+            0.03087505859301208,
+            0.08253634154579642
+          ]
+        },
+        "postHandFreeFlightGravityMps2": null,
+        "minHeightM": 0.7183935553012394,
+        "peakTiltRad": 0.22011711634690645,
+        "peakForceFraction": 1.0,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.5914126952837213,
+          -0.24496044130049285,
+          0.1193231829807161,
+          2.5228740524173063,
+          0.6782646072347881,
+          1.3959797971289893
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 55,
+          "floor": 146
+        },
+        "lastHandStep": 56,
+        "lastHandVelocityMps": [
+          2.239803148404753,
+          0.43157557839681016,
+          -0.7902408701805266
+        ],
+        "crossing": {
+          "step": 86,
+          "timeS": 0.42823237729120145,
+          "positionM": [
+            0.75,
+            -0.19492879685208153,
+            1.1978273922630984
+          ]
+        },
+        "landing": {
+          "step": 146,
+          "positionM": [
+            1.425681139576885,
+            -0.06478459607805948,
+            0.08058458380753054
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999988,
+        "minHeightM": 0.7748694505845076,
+        "peakTiltRad": 0.10140311044777298,
+        "peakForceFraction": 0.5276463534545383,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      }
+    },
+    {
+      "index": 5,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.5977043874739777,
+          -0.2584612891802541,
+          0.11165516398214874,
+          2.530770516835926,
+          0.7165400687161831,
+          1.3970942285037053
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "net_top": 87,
+          "floor": 161
+        },
+        "lastHandStep": null,
+        "lastHandVelocityMps": null,
+        "crossing": {
+          "step": 83,
+          "timeS": 0.41183148689428956,
+          "positionM": [
+            0.75,
+            -0.16519970650558263,
+            1.1479053347689638
+          ]
+        },
+        "landing": {
+          "step": 161,
+          "positionM": [
+            1.6434750251886978,
+            0.04421622515555335,
+            0.08422349484852519
+          ]
+        },
+        "postHandFreeFlightGravityMps2": null,
+        "minHeightM": 0.7183935553012394,
+        "peakTiltRad": 0.22011711634690645,
+        "peakForceFraction": 1.0,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.5977043874739777,
+          -0.2584612891802541,
+          0.11165516398214874,
+          2.530770516835926,
+          0.7165400687161831,
+          1.3970942285037053
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 54,
+          "floor": 148
+        },
+        "lastHandStep": 56,
+        "lastHandVelocityMps": [
+          2.109809180753914,
+          0.3335125557386863,
+          -0.6806149155556451
+        ],
+        "crossing": {
+          "step": 89,
+          "timeS": 0.44062837377693875,
+          "positionM": [
+            0.75,
+            -0.21092110162407765,
+            1.18274492582603
+          ]
+        },
+        "landing": {
+          "step": 148,
+          "positionM": [
+            1.3814373495617092,
+            -0.11114197742759427,
+            0.07989077046549875
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999992,
+        "minHeightM": 0.7747338356234114,
+        "peakTiltRad": 0.10265031990676038,
+        "peakForceFraction": 0.6541779011220201,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      }
+    },
+    {
+      "index": 6,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.5928513634286826,
+          -0.2532529839274443,
+          0.11928813534717007,
+          2.5014743841196743,
+          0.7190709421452419,
+          1.3886357233738167
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 54,
+          "floor": 144
+        },
+        "lastHandStep": 54,
+        "lastHandVelocityMps": [
+          2.4256107405505123,
+          0.45512058749540396,
+          -0.8339414925030596
+        ],
+        "crossing": {
+          "step": 84,
+          "timeS": 0.4193970938283204,
+          "positionM": [
+            0.75,
+            -0.19426206745227909,
+            1.1973364208079245
+          ]
+        },
+        "landing": {
+          "step": 144,
+          "positionM": [
+            1.4787859273682076,
+            -0.057582184975759905,
+            0.07910367502129916
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999988,
+        "minHeightM": 0.7162281317037361,
+        "peakTiltRad": 0.22313232064844638,
+        "peakForceFraction": 0.9682146234816233,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      },
+      "fixed": {
+        "context": [
+          -0.5928513634286826,
+          -0.2532529839274443,
+          0.11928813534717007,
+          2.5014743841196743,
+          0.7190709421452419,
+          1.3886357233738167
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 54,
+          "net_top": 97,
+          "floor": 162
+        },
+        "lastHandStep": 56,
+        "lastHandVelocityMps": [
+          2.0530609405783586,
+          0.3674538097681443,
+          -0.7088015296617528
+        ],
+        "crossing": {
+          "step": 90,
+          "timeS": 0.4469015367849356,
+          "positionM": [
+            0.75,
+            -0.19660842066591247,
+            1.1684468065286087
+          ]
+        },
+        "landing": {
+          "step": 162,
+          "positionM": [
+            1.5590463496554097,
+            -0.06242600091627425,
+            0.0829899158038688
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999992,
+        "minHeightM": 0.7747394997740461,
+        "peakTiltRad": 0.10259409957241986,
+        "peakForceFraction": 0.5926078469999454,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      }
+    },
+    {
+      "index": 7,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.5919734631303184,
+          -0.2538916079858516,
+          0.12673981606228701,
+          2.5315273203798783,
+          0.6824100742276932,
+          1.4214555432251301
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "floor": 138
+        },
+        "lastHandStep": null,
+        "lastHandVelocityMps": null,
+        "crossing": {
+          "step": 82,
+          "timeS": 0.4094445484544766,
+          "positionM": [
+            0.75,
+            -0.17631470252696058,
+            1.1793201559678537
+          ]
+        },
+        "landing": {
+          "step": 138,
+          "positionM": [
+            1.4597744551571954,
+            0.015015343461269808,
+            0.07905329125660131
+          ]
+        },
+        "postHandFreeFlightGravityMps2": null,
+        "minHeightM": 0.7183935553012394,
+        "peakTiltRad": 0.22011711634690645,
+        "peakForceFraction": 1.0,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.5919734631303184,
+          -0.2538916079858516,
+          0.12673981606228701,
+          2.5315273203798783,
+          0.6824100742276932,
+          1.4214555432251301
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "floor": 138
+        },
+        "lastHandStep": null,
+        "lastHandVelocityMps": null,
+        "crossing": {
+          "step": 82,
+          "timeS": 0.4094445484544766,
+          "positionM": [
+            0.75,
+            -0.17631470252696058,
+            1.1793201559678537
+          ]
+        },
+        "landing": {
+          "step": 138,
+          "positionM": [
+            1.4597744551571954,
+            0.015015343461269808,
+            0.07905329125660131
+          ]
+        },
+        "postHandFreeFlightGravityMps2": null,
+        "minHeightM": 0.7748649734773385,
+        "peakTiltRad": 0.10096660985886469,
+        "peakForceFraction": 0.38281478249929335,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      }
+    },
+    {
+      "index": 8,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.5985879099014842,
+          -0.23884081503090365,
+          0.11818805932993044,
+          2.4993015860801306,
+          0.700054897695731,
+          1.3922876736478982
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 52,
+          "floor": 149
+        },
+        "lastHandStep": 53,
+        "lastHandVelocityMps": [
+          2.103839255858579,
+          0.2868187898951855,
+          -0.48906303805817003
+        ],
+        "crossing": {
+          "step": 90,
+          "timeS": 0.4476216087153463,
+          "positionM": [
+            0.75,
+            -0.20618217458829086,
+            1.187806561012305
+          ]
+        },
+        "landing": {
+          "step": 149,
+          "positionM": [
+            1.3754471732548856,
+            -0.12099203765361394,
+            0.08085947523292439
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.80999999999999,
+        "minHeightM": 0.718735177184869,
+        "peakTiltRad": 0.21680189023535107,
+        "peakForceFraction": 0.9410527518512551,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      },
+      "fixed": {
+        "context": [
+          -0.5985879099014842,
+          -0.23884081503090365,
+          0.11818805932993044,
+          2.4993015860801306,
+          0.700054897695731,
+          1.3922876736478982
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 53,
+          "net_top": 98,
+          "floor": 174
+        },
+        "lastHandStep": 57,
+        "lastHandVelocityMps": [
+          1.9340931116465188,
+          0.30332090572719106,
+          -0.6463141523871625
+        ],
+        "crossing": {
+          "step": 93,
+          "timeS": 0.46228414626824127,
+          "positionM": [
+            0.75,
+            -0.19556188136570088,
+            1.154965701177004
+          ]
+        },
+        "landing": {
+          "step": 174,
+          "positionM": [
+            1.6337038483414486,
+            -0.0661096828984876,
+            0.08425357172860681
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999988,
+        "minHeightM": 0.7746283142687171,
+        "peakTiltRad": 0.10361703825645985,
+        "peakForceFraction": 0.5871540726437768,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      }
+    },
+    {
+      "index": 9,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.5914987924086691,
+          -0.2464835410843049,
+          0.11683236710532462,
+          2.534953939981004,
+          0.7131417429899207,
+          1.3758416507982378
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 52,
+          "floor": 144
+        },
+        "lastHandStep": 52,
+        "lastHandVelocityMps": [
+          2.349770682223491,
+          0.43114092501066975,
+          -0.7116950575023966
+        ],
+        "crossing": {
+          "step": 85,
+          "timeS": 0.4208170893542734,
+          "positionM": [
+            0.75,
+            -0.19497404257914874,
+            1.1965694886331013
+          ]
+        },
+        "landing": {
+          "step": 144,
+          "positionM": [
+            1.4527058390157683,
+            -0.066098586156857,
+            0.08036337515531314
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999986,
+        "minHeightM": 0.7164856793412511,
+        "peakTiltRad": 0.22340251714684486,
+        "peakForceFraction": 0.9803402855023539,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      },
+      "fixed": {
+        "context": [
+          -0.5914987924086691,
+          -0.2464835410843049,
+          0.11683236710532462,
+          2.534953939981004,
+          0.7131417429899207,
+          1.3758416507982378
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 53,
+          "net_top": 98,
+          "floor": 155
+        },
+        "lastHandStep": 56,
+        "lastHandVelocityMps": [
+          2.0511330543009274,
+          0.3459594086104998,
+          -0.6820253967928552
+        ],
+        "crossing": {
+          "step": 89,
+          "timeS": 0.443121069192774,
+          "positionM": [
+            0.75,
+            -0.1982881091549672,
+            1.179195825233537
+          ]
+        },
+        "landing": {
+          "step": 155,
+          "positionM": [
+            1.441190550356581,
+            -0.07355928404357415,
+            0.08347249838619973
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999999,
+        "minHeightM": 0.7746930144139571,
+        "peakTiltRad": 0.10301949030339125,
+        "peakForceFraction": 0.6040631307706423,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      }
+    },
+    {
+      "index": 10,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.6023641444764446,
+          -0.24519102769945267,
+          0.12457783114365022,
+          2.4836559325064567,
+          0.7222085907807669,
+          1.3854125466644043
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 52,
+          "net_top": 98,
+          "floor": 169
+        },
+        "lastHandStep": 53,
+        "lastHandVelocityMps": [
+          2.0390223466802215,
+          0.3468289981501778,
+          -0.5287814278257803
+        ],
+        "crossing": {
+          "step": 92,
+          "timeS": 0.4574984120699975,
+          "positionM": [
+            0.75,
+            -0.19193219738450695,
+            1.1611242978709801
+          ]
+        },
+        "landing": {
+          "step": 169,
+          "positionM": [
+            1.6091268298738974,
+            -0.08034788115950345,
+            0.08379508429327338
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999992,
+        "minHeightM": 0.7181251752029624,
+        "peakTiltRad": 0.2181538763612431,
+        "peakForceFraction": 0.9900093892366658,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.6023641444764446,
+          -0.24519102769945267,
+          0.12457783114365022,
+          2.4836559325064567,
+          0.7222085907807669,
+          1.3854125466644043
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 54,
+          "net_top": 99,
+          "floor": 171
+        },
+        "lastHandStep": 58,
+        "lastHandVelocityMps": [
+          1.9449099053116894,
+          0.30928931131083115,
+          -0.6416982820107574
+        ],
+        "crossing": {
+          "step": 93,
+          "timeS": 0.463932295494128,
+          "positionM": [
+            0.75,
+            -0.1924539494656515,
+            1.1625184580226884
+          ]
+        },
+        "landing": {
+          "step": 171,
+          "positionM": [
+            1.5976551232889362,
+            -0.06302606974946257,
+            0.0835916140452737
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999985,
+        "minHeightM": 0.7746341880261597,
+        "peakTiltRad": 0.10354896607563054,
+        "peakForceFraction": 0.633856884880429,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      }
+    },
+    {
+      "index": 11,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.600810462433288,
+          -0.2561801123827767,
+          0.11871201126949016,
+          2.5283171521911916,
+          0.6804938986347991,
+          1.3854498107124016
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "net_top": 87,
+          "floor": 163
+        },
+        "lastHandStep": null,
+        "lastHandVelocityMps": null,
+        "crossing": {
+          "step": 83,
+          "timeS": 0.4134596243157663,
+          "positionM": [
+            0.75,
+            -0.17665553994811165,
+            1.1457939551822478
+          ]
+        },
+        "landing": {
+          "step": 163,
+          "positionM": [
+            1.6512603002702915,
+            0.026373794441728163,
+            0.08376099216505978
+          ]
+        },
+        "postHandFreeFlightGravityMps2": null,
+        "minHeightM": 0.7183935553012394,
+        "peakTiltRad": 0.22011711634690645,
+        "peakForceFraction": 1.0,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.600810462433288,
+          -0.2561801123827767,
+          0.11871201126949016,
+          2.5283171521911916,
+          0.6804938986347991,
+          1.3854498107124016
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 55,
+          "floor": 146
+        },
+        "lastHandStep": 56,
+        "lastHandVelocityMps": [
+          2.246360421742612,
+          0.31465646867169383,
+          -0.8022838078994887
+        ],
+        "crossing": {
+          "step": 87,
+          "timeS": 0.43128469701848693,
+          "positionM": [
+            0.75,
+            -0.22288313774829124,
+            1.1854593511073246
+          ]
+        },
+        "landing": {
+          "step": 146,
+          "positionM": [
+            1.4207634085026293,
+            -0.12894588196599016,
+            0.07946368075208775
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999988,
+        "minHeightM": 0.7748310945488873,
+        "peakTiltRad": 0.10179991614167297,
+        "peakForceFraction": 0.6193320790666996,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": true
+      }
+    },
+    {
+      "index": 12,
+      "split": "heldout",
+      "active": {
+        "context": [
+          -0.6087527874285164,
+          -0.2407311179370858,
+          0.11169405520128815,
+          2.5223080715838604,
+          0.6773643681933764,
+          1.3919646815757138
+        ],
+        "motion": [
+          0.4,
+          -0.6,
+          0.0,
+          0.08,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 52,
+          "net_top": 99,
+          "floor": 161
+        },
+        "lastHandStep": 54,
+        "lastHandVelocityMps": [
+          2.0656243482921703,
+          0.1774307062818803,
+          -0.5068458167114748
+        ],
+        "crossing": {
+          "step": 91,
+          "timeS": 0.4530865417078364,
+          "positionM": [
+            0.75,
+            -0.23338432201842094,
+            1.1741592710267732
+          ]
+        },
+        "landing": {
+          "step": 161,
+          "positionM": [
+            1.5035876887512207,
+            -0.16528685161112797,
+            0.082345497361626
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999997,
+        "minHeightM": 0.7200979583581445,
+        "peakTiltRad": 0.21548276116280546,
+        "peakForceFraction": 1.0,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      },
+      "fixed": {
+        "context": [
+          -0.6087527874285164,
+          -0.2407311179370858,
+          0.11169405520128815,
+          2.5223080715838604,
+          0.6773643681933764,
+          1.3919646815757138
+        ],
+        "motion": [
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.25
+        ],
+        "initialOverlap": false,
+        "firstContacts": {
+          "right_hand_collision": 53,
+          "net_top": 99,
+          "floor": 174
+        },
+        "lastHandStep": 58,
+        "lastHandVelocityMps": [
+          1.9312632323928411,
+          0.20720826680960272,
+          -0.6272144438038036
+        ],
+        "crossing": {
+          "step": 93,
+          "timeS": 0.4647333586487908,
+          "positionM": [
+            0.75,
+            -0.2220195067586152,
+            1.15633112055215
+          ]
+        },
+        "landing": {
+          "step": 174,
+          "positionM": [
+            1.638247000015915,
+            -0.12218891920643878,
+            0.08380820053962187
+          ]
+        },
+        "postHandFreeFlightGravityMps2": -9.809999999999997,
+        "minHeightM": 0.774561340682481,
+        "peakTiltRad": 0.10424592901489514,
+        "peakForceFraction": 0.6655009399660962,
+        "recovered": true,
+        "valid": true,
+        "cleanPass": false
+      }
+    }
+  ]
+}

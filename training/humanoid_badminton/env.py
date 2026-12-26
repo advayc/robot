@@ -177,7 +177,7 @@ class HumanoidBadminton:
             self.drag();mj.mj_step(self.model,self.data)
 
     def run(self,snapshot,serve_position,serve_velocity,swing_arm,start=.45,duration=.3,
-            recover_start=1.0,recover_duration=.75,leg_delta=.05,trace=False):
+            recover_start=1.0,recover_duration=.75,leg_delta=.05,trace=False,feedback=None,feedback_until=.28,joint_controller=None):
         m,d=self.model,self.data
         self.reset(snapshot,serve_position,serve_velocity)
         pre=snapshot["ctrl"];swing=pre.copy();swing[22:29]=swing_arm
@@ -197,8 +197,23 @@ class HumanoidBadminton:
         last_x=d.site_xpos[self.racket].copy()
         for tick in range(STEPS):
             t=tick*DT
+            # Optional measured shuttle-state feedback before committing a
+            # strike. Once the stroke begins, no unphysical changes or
+            # intervention in the actual ball motion are allowed.
+            if feedback is not None and tick % CONTROL_STEPS == 0 and t<min(start,feedback_until):
+                choice=np.asarray(feedback(d.qpos[36:39].copy(),d.qvel[35:38].copy(),t),dtype=float)
+                if choice.shape!=(9,) or not np.isfinite(choice).all():raise ValueError("invalid flight-conditioned control")
+                swing[22:29]=choice[:7];self.check_ctrl(swing)
+                start=max(t+CONTROL_STEPS*DT,float(choice[7]));duration=float(choice[8])
+                if not (.14<=duration<=.65 and start<=.86):raise ValueError("flight-conditioned timing outside bounded envelope")
+                recover_start=max(1.,start+duration+.1)
             a=cubic((t-start)/duration);b=cubic((t-recover_start)/recover_duration)
-            d.ctrl[:]=(pre+(swing-pre)*a)*(1-b)+pre*b
+            if joint_controller is None:
+                d.ctrl[:]=(pre+(swing-pre)*a)*(1-b)+pre*b
+            elif tick%CONTROL_STEPS==0:
+                control=np.asarray(joint_controller(self,t),dtype=float)
+                if control.shape!=(29,):raise ValueError("29 actual joint targets required")
+                self.check_ctrl(control);d.ctrl[:]=control
             self.drag()
             before_v=self.shuttle_com_velocity()
             drag_force=d.xfrc_applied[self.shuttle,:3].copy()

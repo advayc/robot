@@ -6,7 +6,7 @@
     <title>Robot · Learned G1 locomotion</title>
     <meta
       name="description"
-      content="Execute Unitree's attributed official pre-trained G1 walking policy with real MuJoCo dynamics, ONNX Runtime WASM and live movement commands."
+      content="Execute Unitree's attributed pre-trained G1 walking policy with actual MuJoCo dynamics, bounded natural-language motion and rendered RGB marker grounding."
     />
   </head>
   <body>
@@ -24,8 +24,8 @@
       <h1>Walk with G1.</h1>
       <p class="lead">
         The complete Unitree G1 body, controlled by Unitree's own licensed trained velocity policy. Choose
-        a live movement command and watch the robot's feet make real physical contact, with no animation
-        or root translation.
+        a live movement command or type a bounded instruction, then watch the robot's feet make real
+        physical contact, with no animation or root translation.
       </p>
       <section class="learned-stage" aria-label="Physical learned G1 locomotion simulator">
         <div class="learned-view">
@@ -74,6 +74,54 @@
           ><button class="button" id="learned-pause" type="button" disabled>Pause</button
           ><button class="button" id="learned-reset" type="button" disabled>Reset</button>
         </div>
+        <section class="learned-language" aria-label="Grounded language commands">
+          <div class="learned-language-control">
+            <p class="eyebrow">Grounded local language</p>
+            <h2>Tell G1 what to do.</h2>
+            <form id="learned-language-form">
+              <label for="learned-language-input">Bounded motion or scene question</label>
+              <div class="learned-language-input">
+                <input
+                  id="learned-language-input"
+                  maxlength="280"
+                  autocomplete="off"
+                  placeholder="Walk toward red marker"
+                  disabled
+                />
+                <button class="button primary" id="learned-language-run" type="submit" disabled>
+                  Run
+                </button>
+              </div>
+            </form>
+            <p class="learned-example">
+              Try “walk forward for 2 seconds then strafe left”, “walk forward 0.5 meters”, “walk toward
+              red marker”, “where is blue?”, or “stop”.
+            </p>
+            <p id="learned-language-feedback" role="status">Loading language controls…</p>
+            <p id="learned-plan-progress">No active language plan.</p>
+          </div>
+          <div class="learned-sensor">
+            <p class="eyebrow">Actual planar RGB sensor</p>
+            <canvas
+              id="learned-sensor-preview"
+              width="128"
+              height="128"
+              aria-label="Fresh robot-centered downward planar marker camera; top is forward, camera image left is robot left."
+            ></canvas>
+            <p id="learned-scene-reading">No frame yet</p>
+            <p id="learned-scene-time">No RGB frame captured</p>
+            <button class="button" id="learned-scene-read" type="button" disabled>Read scene</button>
+            <label class="learned-cover"
+              ><input id="learned-cover-red" type="checkbox" disabled /> Cover red marker (visual
+              only)</label
+            >
+            <p class="learned-sensor-note">
+              Paint-marker layer only, not obstacle detection. The neutral cover creates actual RGB
+              occlusion without adding a collision object. Color patches are visual floor references, not
+              movable objects.
+            </p>
+          </div>
+        </section>
         <p id="learned-error" role="alert" hidden></p>
       </section>
       <section class="learned-detail">
@@ -100,6 +148,30 @@
             zero-density meshes from the physics file changed no measured qpos (exact full-versus-compact
             parity).
           </p>
+          <p>
+            <strong>Grounded language:</strong> a strict local parser maps supported words to the six
+            tested velocity commands. For a marker approach the robot reads a rendered 128 × 128 RGB
+            top-down paint-marker camera, measures range and alignment, and reobserves during walking;
+            ambiguous, clipped, missing, or out-of-envelope markers cause a stop. Distance requests use
+            actual free-base displacement, not a scripted animation. A bounded plan returns to standing,
+            preserves the learned actor's phase and prior actions, and reports a failed goal without
+            silently switching skills. This is a grounded symbolic controller on top of the official
+            trained locomotion policy, not the compact-robot multimodal classifier and not a newly trained
+            G1 vision-language-action model.
+          </p>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-grounded-language.svg"
+              width="1080"
+              height="620"
+              alt="Strict language parser and actual planar RGB marker sensor feed bounded goal controller, official learned gait, and real MuJoCo displacement feedback."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-grounded-language.excalidraw"
+                >Editable language controller diagram</a
+              >
+            </figcaption>
+          </figure>
           <figure class="learned-diagram">
             <img
               src="/media/diagrams/g1-official-velocity.svg"

@@ -11,7 +11,7 @@ import { createInterface } from 'node:readline'
 import { chromium } from 'playwright'
 
 const segment = process.env.ROBOT_PORTABLE_SEGMENT ?? 'all'
-assert.ok(['all', 'core', 'motion'].includes(segment), 'Choose all, core, or motion')
+assert.ok(['all', 'core', 'motion', 'team', 'team-dodgeball'].includes(segment), 'Choose all, core, motion, team, or team-dodgeball')
 const root = await mkdtemp(join(tmpdir(), 'Robot install '))
 const cwd = join(root, 'Robot')
 const env = { ...process.env, ROBOT_NO_OPEN: '1' }
@@ -77,7 +77,7 @@ try {
     }
     return r.continue()
   })
-  if (segment !== 'motion') {
+  if (segment === 'all' || segment === 'core') {
   await page.goto(url)
   await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'ready')
   await page.selectOption('#speed', '4')
@@ -199,7 +199,7 @@ try {
   assert.deepEqual(errors, [])
   console.log('Portable core segment passed: actual legacy tour, adapted arms, physical sports, benchmarks, flex and G1 poses; no off-origin/page errors.')
   }
-  if (segment !== 'core') {
+  if (segment === 'all' || segment === 'motion') {
   // A fresh G1 page separates the long independent linked-step test from
   // earlier pose actions and releases the previous high-detail WebGL context.
   await visit('?robot=g1')
@@ -245,7 +245,108 @@ try {
   assert.deepEqual(errors, [])
   console.log('Portable motion segment passed: both linked steps and attributed live learned velocity commands; no off-origin/page errors.')
   }
-  if (segment === 'all') console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, standard-ball volleyball exchange, physical basketball possession, G1 badminton research, basketball benchmark, badminton return, deformables, G1 poses, linked two-step movement, official learned G1 live command changes, and recorded Training Lab evidence passed.')
+  if (segment === 'all' || segment === 'team') {
+    // PR7 incremental live feature checks from the exact independent ZIP.
+    await visit('g1-locomotion')
+    await page.waitForFunction(() => ['ready','error'].includes(document.querySelector('#learned-status')?.dataset.state), null, {timeout:180000})
+    assert.equal(await page.locator('#learned-status').getAttribute('data-state'), 'ready')
+    const counts = () => page.locator('#learned-sensor-preview').evaluate(canvas => {
+      const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data
+      const count={red:0,green:0,blue:0}
+      for(let i=0;i<rgba.length;i+=4) {
+        const [r,g,b]=[rgba[i],rgba[i+1],rgba[i+2]]
+        if (r>100 && r>g*1.4 && r>b*1.4) count.red++
+        if (g>100 && g>r*1.4 && g>b*1.4) count.green++
+        if (b>100 && b>r*1.4 && b>g*1.4) count.blue++
+      }
+      return count
+    })
+    const submit = async text => {
+      await page.locator('#learned-language-input').fill(text)
+      await page.locator('#learned-language-run').click()
+    }
+    const initial=await counts()
+    assert.ok(Object.values(initial).every(n=>n>15), JSON.stringify(initial))
+    await page.locator('#learned-cover-red').check()
+    assert.equal((await counts()).red,0)
+    await submit('walk toward red marker')
+    assert.match(await page.locator('#learned-language-feedback').textContent(), /not visible/)
+    assert.equal(parseFloat(await page.locator('#learned-time').textContent()),0)
+    await page.locator('#learned-cover-red').uncheck()
+    await submit('if red is visible, walk toward red marker, otherwise stand')
+    await page.waitForFunction(() => ['done','error'].includes(document.querySelector('#learned-status')?.dataset.state), null, {timeout:240000})
+    assert.equal(await page.locator('#learned-status').getAttribute('data-state'),'done',await page.locator('#learned-error').textContent())
+    assert.match(await page.locator('#learned-language-feedback').textContent(), /Plan complete.*Stopped near the red marker/)
+    const goal=Number.parseFloat(await page.locator('#learned-distance').textContent())
+    assert.ok(goal>.7 && goal<1.15)
+    console.log('Actual offline rendered RGB, occlusion rejection and learned conditional approach passed')
+    await visit('arena/reciprocal')
+    await page.waitForFunction(() => ['ready','error'].includes(document.querySelector('#arena-status')?.dataset.state), null, {timeout:180000})
+    assert.equal(await page.locator('#arena-status').getAttribute('data-state'), 'ready')
+    assert.equal(await page.locator('#gym-canvas').getAttribute('data-mapped-bodies'), '60')
+    await page.locator('#exchange-scenario').selectOption('nominal')
+    await page.locator('#exchange-start').click()
+    await page.waitForFunction(() => ['done','error'].includes(document.querySelector('#arena-status')?.dataset.state), null, {timeout:300000})
+    assert.equal(await page.locator('#arena-status').getAttribute('data-state'), 'done')
+    const reciprocalDownload = page.waitForEvent('download')
+    await page.locator('#exchange-export').click()
+    const reciprocal = JSON.parse(await readFile(await (await reciprocalDownload).path(), 'utf8'))
+    assert.equal(reciprocal.success, true)
+    assert.equal(reciprocal.first.success,true)
+    assert.equal(reciprocal.second.success,true)
+    assert.equal(reciprocal.ballRespawns,0)
+    assert.ok(Math.abs(reciprocal.elapsedSeconds-10.4)<1e-6)
+    assert.deepEqual(reciprocal.second.finalPads,[8,8])
+    assert.equal(reciprocal.first.floorContactTicks+reciprocal.second.floorContactTicks,0)
+    await page.locator('#exchange-negative').click()
+    await page.waitForFunction(() => ['done','error'].includes(document.querySelector('#arena-status')?.dataset.state), null, {timeout:300000})
+    const negativeDownload = page.waitForEvent('download')
+    await page.locator('#exchange-export').click()
+    const negative = JSON.parse(await readFile(await (await negativeDownload).path(),'utf8'))
+    assert.equal(negative.success,false)
+    assert.equal(negative.first.success,true)
+    assert.equal(negative.second.success,false)
+    assert.equal(negative.ballRespawns,0)
+    console.log('Actual offline reciprocal transfers and matched no-return negative passed')
+    assert.deepEqual(errors, [])
+  }
+  if (segment === 'all' || segment === 'team' || segment === 'team-dodgeball') {
+    await visit('arena/dodgeball')
+    await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
+    const foamLane = page.locator('#learned-scenario')
+    const foamCanvas = page.locator('#learned-canvas')
+    const assertFoamLaunch = async mode => {
+      assert.equal(await foamLane.inputValue(), '3')
+      assert.equal(await foamCanvas.getAttribute('data-launch-lane'), '3')
+      assert.equal(await foamCanvas.getAttribute('data-launch-mode'), mode)
+      assert.deepEqual(JSON.parse(await foamCanvas.getAttribute('data-launch-position')), [1.45, .045, .0889])
+      assert.deepEqual(JSON.parse(await foamCanvas.getAttribute('data-launch-velocity')), [-.8, 0, 0])
+      assert.equal(await page.locator(`[data-defense="${mode}"]`).getAttribute('aria-pressed'), 'true')
+    }
+    await foamLane.selectOption({value:'3'})
+    await assertFoamLaunch('sidestep')
+    await page.locator('#learned-start').click()
+    await page.waitForFunction(() => ['done','error'].includes(document.querySelector('#learned-status')?.dataset.state), null, {timeout:240000})
+    assert.match(await page.locator('#learned-status').textContent(), /Lane clear/)
+    await assertFoamLaunch('sidestep')
+    assert.equal(await page.locator('#learned-time').textContent(), '5.00 s')
+    assert.equal(await page.locator('#learned-ball-contact').textContent(), '0 ticks')
+    assert.equal(await page.locator('#learned-ball-floor').textContent(), '1000 ticks')
+    assert.match(await page.locator('#learned-contacts').textContent(), /● ● · 6\/5 swings/)
+    await page.locator('[data-defense="neutral"]').click()
+    await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
+    await assertFoamLaunch('neutral')
+    assert.equal(await page.locator('#learned-time').textContent(),'0.00 s')
+    await page.locator('#learned-start').click()
+    await page.waitForFunction(() => ['done','error'].includes(document.querySelector('#learned-status')?.dataset.state), null, {timeout:240000})
+    assert.match(await page.locator('#learned-status').textContent(), /physical contact/)
+    await assertFoamLaunch('neutral')
+    assert.equal(await page.locator('#learned-time').textContent(),'5.00 s')
+    assert.equal(await page.locator('#learned-ball-contact').textContent(),'75 ticks')
+    console.log('Actual offline matched free-foam lane: voluntary avoidance and neutral physical contact passed')
+    assert.deepEqual(errors, [])
+  }
+  if (segment === 'all') console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, standard-ball volleyball exchange, physical basketball possession, G1 badminton research, basketball benchmark, badminton return, deformables, G1 poses, linked two-step movement, official learned G1 live command changes, actual grounded RGB language, reciprocal physical basketball, matched dodgeball footwork, and recorded Training Lab evidence passed.')
 } finally {
   await browser?.close()
   if (server?.exitCode === null) {

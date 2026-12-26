@@ -1,0 +1,2574 @@
+{
+  "schemaVersion": 1,
+  "method": "Analytic measured bounded correction over exact previously functional learned anchor",
+  "priorCheckpointSha256": "0295eb649fe610d6b267d2b8a4243f290572bb69d3da72c471e928fbda4f47d3",
+  "modifiedSportsModelSha256": "f1ddd7f570da54785d4fe9e957ddc55a62bc5964d155d158c34cb3a88b84b5d9",
+  "readyFraction": 0.3,
+  "trainSeed": 716131,
+  "evalSeed": 519713,
+  "training": [
+    {
+      "seed": 1337280039,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.4061239429397683,
+          0.02983057554630886,
+          -0.02190983892512477
+        ],
+        "supported_swings": [
+          7,
+          17
+        ],
+        "min_height": 0.777338933198084,
+        "max_tilt": 0.20900981972629398,
+        "target": [
+          -2.4294332352779815,
+          -0.040814086542686256,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 198.68450481953707,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.20756288862097072,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.12106520231211201,
+        "target_distance_m": 0.6891874294323366,
+        "arm_max_absolute_error_rad": 0.3199417453951089,
+        "racket_goal_z": 0.2940463857719337,
+        "racket_pose_error_m": 0.2644732369760378,
+        "heading_rad": -0.08125010675377012
+      },
+      "parameters": [
+        0.4,
+        0.6,
+        0.1,
+        1.0
+      ]
+    },
+    {
+      "seed": 984573608,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.7125359606335617,
+          0.055011562898890545,
+          -0.019232312444856903
+        ],
+        "supported_swings": [
+          8,
+          19
+        ],
+        "min_height": 0.7767841387001996,
+        "max_tilt": 0.1893212141015606,
+        "target": [
+          -2.0464630424539347,
+          0.08113706682889199,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 173.72474302726965,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.1992282651897821,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.10752452293723017,
+        "target_distance_m": 0.6095591256942686,
+        "arm_max_absolute_error_rad": 0.3071231114107377,
+        "racket_goal_z": 0.278649841890958,
+        "racket_pose_error_m": 0.2881657441954507,
+        "heading_rad": -0.11665274736766637
+      },
+      "parameters": [
+        0.4,
+        0.6,
+        0.1,
+        1.0
+      ]
+    },
+    {
+      "seed": 733132084,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8766416296285517,
+          0.4921937650728739,
+          -0.019694570648460252
+        ],
+        "supported_swings": [
+          9,
+          18
+        ],
+        "min_height": 0.7760959669641645,
+        "max_tilt": 0.2012046694451218,
+        "target": [
+          -1.9669921602295601,
+          0.457862217427494,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 254.41935460946584,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.20006710192329985,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.11245290085533088,
+        "target_distance_m": 0.6944828936674067,
+        "arm_max_absolute_error_rad": 0.30753845219428033,
+        "racket_goal_z": 0.2926610975047204,
+        "racket_pose_error_m": 0.26513034422828313,
+        "heading_rad": -0.03549428215077942
+      },
+      "parameters": [
+        0.4,
+        0.6,
+        0.1,
+        1.0
+      ]
+    },
+    {
+      "seed": 1223361133,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.855997339420008,
+          0.41576880427334767,
+          -0.006838761683784167
+        ],
+        "supported_swings": [
+          10,
+          15
+        ],
+        "min_height": 0.7775327999854473,
+        "max_tilt": 0.21995815356500406,
+        "target": [
+          -2.02616740638234,
+          0.3421609831925807,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 222.59440175012205,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.22591723620037668,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.3217137769862444,
+        "target_distance_m": 0.7358555064141838,
+        "arm_max_absolute_error_rad": 0.7515309346489267,
+        "racket_goal_z": 0.2767691864256076,
+        "racket_pose_error_m": 0.31221386700176385,
+        "heading_rad": -0.08718883912656493
+      },
+      "parameters": [
+        0.4,
+        0.6,
+        0.1,
+        1.0
+      ]
+    },
+    {
+      "seed": 1337280039,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.44885005073585305,
+          -0.02099942638426663,
+          -0.02123992785219153
+        ],
+        "supported_swings": [
+          13,
+          9
+        ],
+        "min_height": 0.7739222586910557,
+        "max_tilt": 0.19976904668865889,
+        "target": [
+          -2.4294332352779815,
+          -0.040814086542686256,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 220.1573104059931,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.20347118552747528,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.07757082239289828,
+        "target_distance_m": 0.7285527883717847,
+        "arm_max_absolute_error_rad": 0.19012181664738553,
+        "racket_goal_z": 0.27180254154621664,
+        "racket_pose_error_m": 0.18353367390591732,
+        "heading_rad": -0.15479980422213388
+      },
+      "parameters": [
+        0.4,
+        0.8,
+        0.14,
+        1.0
+      ]
+    },
+    {
+      "seed": 984573608,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.7798194815963884,
+          0.015132768892328929,
+          -0.021201598329076976
+        ],
+        "supported_swings": [
+          12,
+          18
+        ],
+        "min_height": 0.7780496424029754,
+        "max_tilt": 0.18513670830922774,
+        "target": [
+          -2.0464630424539347,
+          0.08113706682889199,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 193.19243047521445,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.17875594142304296,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.1125976243827559,
+        "target_distance_m": 0.679495857001332,
+        "arm_max_absolute_error_rad": 0.3261726413860047,
+        "racket_goal_z": 0.2689592289926887,
+        "racket_pose_error_m": 0.2943097426732134,
+        "heading_rad": -0.0945250234035626
+      },
+      "parameters": [
+        0.4,
+        0.8,
+        0.14,
+        1.0
+      ]
+    },
+    {
+      "seed": 733132084,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.9230616741169304,
+          0.4851272327307299,
+          -0.01856310357084301
+        ],
+        "supported_swings": [
+          11,
+          18
+        ],
+        "min_height": 0.7758363424178182,
+        "max_tilt": 0.18598528873324147,
+        "target": [
+          -1.9669921602295601,
+          0.457862217427494,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 265.47964634049885,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.2421489526868012,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.21512064915340523,
+        "target_distance_m": 0.7405559119947855,
+        "arm_max_absolute_error_rad": 0.39795811069410275,
+        "racket_goal_z": 0.2784727814501382,
+        "racket_pose_error_m": 0.09746996849880074,
+        "heading_rad": -0.014815187330469163
+      },
+      "parameters": [
+        0.4,
+        0.8,
+        0.14,
+        1.0
+      ]
+    },
+    {
+      "seed": 1223361133,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.894487347335079,
+          0.459036819790759,
+          -0.008046789613118555
+        ],
+        "supported_swings": [
+          9,
+          15
+        ],
+        "min_height": 0.7776104959885117,
+        "max_tilt": 0.20614207595703535,
+        "target": [
+          -2.02616740638234,
+          0.3421609831925807,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 254.5507186509256,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.3039533068853977,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.39017130472342165,
+        "target_distance_m": 0.7794669400351625,
+        "arm_max_absolute_error_rad": 0.9677971500863265,
+        "racket_goal_z": 0.3171382135465156,
+        "racket_pose_error_m": 0.511955615207064,
+        "heading_rad": 0.014271843686767781
+      },
+      "parameters": [
+        0.4,
+        0.8,
+        0.14,
+        1.0
+      ]
+    },
+    {
+      "seed": 1337280039,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.4178288782916224,
+          0.014094840134817635,
+          -0.020055899594173643
+        ],
+        "supported_swings": [
+          7,
+          15
+        ],
+        "min_height": 0.7768617262525513,
+        "max_tilt": 0.2128982378291285,
+        "target": [
+          -2.4294332352779815,
+          -0.040814086542686256,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 208.81358041286825,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21315285406467593,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.10395940285525526,
+        "target_distance_m": 0.6994207926909428,
+        "arm_max_absolute_error_rad": 0.29530338634641806,
+        "racket_goal_z": 0.29479458992719215,
+        "racket_pose_error_m": 0.28200365658269566,
+        "heading_rad": -0.12715322244442132
+      },
+      "parameters": [
+        0.7,
+        0.8,
+        0.14,
+        1.3
+      ]
+    },
+    {
+      "seed": 984573608,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.731235926406117,
+          0.054088603393059986,
+          -0.021478569222292077
+        ],
+        "supported_swings": [
+          11,
+          13
+        ],
+        "min_height": 0.7726534596983189,
+        "max_tilt": 0.20061008976964256,
+        "target": [
+          -2.0464630424539347,
+          0.08113706682889199,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 187.94207166430567,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.2184274073872654,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.143675757244829,
+        "target_distance_m": 0.6282814774304681,
+        "arm_max_absolute_error_rad": 0.3704968716826689,
+        "racket_goal_z": 0.29213604599424614,
+        "racket_pose_error_m": 0.2486193547687249,
+        "heading_rad": -0.15978465954256943
+      },
+      "parameters": [
+        0.7,
+        0.8,
+        0.14,
+        1.3
+      ]
+    },
+    {
+      "seed": 733132084,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.876967941442683,
+          0.44958429388274807,
+          -0.019599338484832196
+        ],
+        "supported_swings": [
+          9,
+          17
+        ],
+        "min_height": 0.7742951377446229,
+        "max_tilt": 0.20761397572014237,
+        "target": [
+          -1.9669921602295601,
+          0.457862217427494,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 257.0982416369405,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.20808022129750803,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.08460434550015729,
+        "target_distance_m": 0.6940094716436965,
+        "arm_max_absolute_error_rad": 0.23680001475610932,
+        "racket_goal_z": 0.29166262284137645,
+        "racket_pose_error_m": 0.261411267183426,
+        "heading_rad": -0.11192449077732579
+      },
+      "parameters": [
+        0.7,
+        0.8,
+        0.14,
+        1.3
+      ]
+    },
+    {
+      "seed": 1223361133,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8562934446555335,
+          0.4609499240587585,
+          -0.009984880247091987
+        ],
+        "supported_swings": [
+          11,
+          12
+        ],
+        "min_height": 0.7770802481154696,
+        "max_tilt": 0.2257167604598888,
+        "target": [
+          -2.02616740638234,
+          0.3421609831925807,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 245.24236795196265,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.27783189636598865,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.34009852742123997,
+        "target_distance_m": 0.7420308017698687,
+        "arm_max_absolute_error_rad": 0.8189073295642606,
+        "racket_goal_z": 0.31633165151789505,
+        "racket_pose_error_m": 0.4220291599181776,
+        "heading_rad": -0.01327563953597833
+      },
+      "parameters": [
+        0.7,
+        0.8,
+        0.14,
+        1.3
+      ]
+    },
+    {
+      "seed": 1337280039,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.4442577397893588,
+          0.004539870319212758,
+          -0.02039960790986639
+        ],
+        "supported_swings": [
+          8,
+          12
+        ],
+        "min_height": 0.7759423733575496,
+        "max_tilt": 0.21070255963570073,
+        "target": [
+          -2.4294332352779815,
+          -0.040814086542686256,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 217.59619419300554,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21131280884882575,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.11263863364188377,
+        "target_distance_m": 0.725110756227591,
+        "arm_max_absolute_error_rad": 0.32784201352419345,
+        "racket_goal_z": 0.3005584683488917,
+        "racket_pose_error_m": 0.2948203318879292,
+        "heading_rad": -0.15077423883930494
+      },
+      "parameters": [
+        0.5,
+        1.0,
+        0.18,
+        1.3
+      ]
+    },
+    {
+      "seed": 984573608,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.7575506353814803,
+          0.0037273126483446484,
+          -0.019883209477577046
+        ],
+        "supported_swings": [
+          7,
+          6
+        ],
+        "min_height": 0.7727782881298668,
+        "max_tilt": 0.20010765755549736,
+        "target": [
+          -2.0464630424539347,
+          0.08113706682889199,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 185.18242284547765,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.22747325469993673,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.1399633567224051,
+        "target_distance_m": 0.6585788949230751,
+        "arm_max_absolute_error_rad": 0.24919161013995375,
+        "racket_goal_z": 0.26027417115578577,
+        "racket_pose_error_m": 0.1196564047302943,
+        "heading_rad": -0.2653826623422218
+      },
+      "parameters": [
+        0.5,
+        1.0,
+        0.18,
+        1.3
+      ]
+    },
+    {
+      "seed": 733132084,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.900380981297259,
+          0.4160875205637536,
+          -0.021787892649995477
+        ],
+        "supported_swings": [
+          11,
+          14
+        ],
+        "min_height": 0.7723249493688669,
+        "max_tilt": 0.20431282385186914,
+        "target": [
+          -1.9669921602295601,
+          0.457862217427494,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 263.41171547397585,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.20503799279503382,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.09886634637808943,
+        "target_distance_m": 0.718588442352168,
+        "arm_max_absolute_error_rad": 0.28480767356618225,
+        "racket_goal_z": 0.29157624480915617,
+        "racket_pose_error_m": 0.2850557432356285,
+        "heading_rad": -0.14225494062645888
+      },
+      "parameters": [
+        0.5,
+        1.0,
+        0.18,
+        1.3
+      ]
+    },
+    {
+      "seed": 1223361133,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8576899093154922,
+          0.5184675198158493,
+          -0.029478848373087452
+        ],
+        "supported_swings": [
+          7,
+          15
+        ],
+        "min_height": 0.7705211516269126,
+        "max_tilt": 0.2199292183404626,
+        "target": [
+          -2.02616740638234,
+          0.3421609831925807,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 236.80488784125788,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21225203887008753,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.17063546419833017,
+        "target_distance_m": 0.7547387327143874,
+        "arm_max_absolute_error_rad": 0.39719203317606033,
+        "racket_goal_z": 0.3022263041620773,
+        "racket_pose_error_m": 0.2365372784768997,
+        "heading_rad": 0.19588334570853533
+      },
+      "parameters": [
+        0.5,
+        1.0,
+        0.18,
+        1.3
+      ]
+    },
+    {
+      "seed": 1337280039,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.47445256674768777,
+          0.08719291269138515,
+          -0.020225049426818575
+        ],
+        "supported_swings": [
+          8,
+          13
+        ],
+        "min_height": 0.7770839852624964,
+        "max_tilt": 0.19139880593694972,
+        "target": [
+          -2.4294332352779815,
+          -0.040814086542686256,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 216.72976825909632,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.24544298482838411,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.21082720542716474,
+        "target_distance_m": 0.7646761369029363,
+        "arm_max_absolute_error_rad": 0.4018581769917254,
+        "racket_goal_z": 0.2880771431817201,
+        "racket_pose_error_m": 0.10685040789149244,
+        "heading_rad": -0.042293092255970735
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 984573608,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.776284584144985,
+          0.15914754885728133,
+          -0.023166512337122747
+        ],
+        "supported_swings": [
+          10,
+          16
+        ],
+        "min_height": 0.7768334876628773,
+        "max_tilt": 0.1803367040970616,
+        "target": [
+          -2.0464630424539347,
+          0.08113706682889199,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 199.85814768467947,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21407627216524627,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.24648934844649456,
+        "target_distance_m": 0.6772554941827946,
+        "arm_max_absolute_error_rad": 0.5309420706536939,
+        "racket_goal_z": 0.27739322644238223,
+        "racket_pose_error_m": 0.22280722326074107,
+        "heading_rad": -0.011142244464664426
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 733132084,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8590403725536584,
+          0.5642384623110117,
+          -0.01985698736668917
+        ],
+        "supported_swings": [
+          6,
+          13
+        ],
+        "min_height": 0.776929290771499,
+        "max_tilt": 0.1848026826736857,
+        "target": [
+          -1.9669921602295601,
+          0.457862217427494,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 249.6589579068112,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.24611592761032708,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.20760308575375688,
+        "target_distance_m": 0.6843507075007753,
+        "arm_max_absolute_error_rad": 0.3883949502339271,
+        "racket_goal_z": 0.28501152017210885,
+        "racket_pose_error_m": 0.09883299927397407,
+        "heading_rad": 0.01409334417487049
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 1223361133,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8669469611961367,
+          0.46635544233812337,
+          -0.015683322657164767
+        ],
+        "supported_swings": [
+          15,
+          12
+        ],
+        "min_height": 0.7732272894487234,
+        "max_tilt": 0.22212829774770784,
+        "target": [
+          -2.02616740638234,
+          0.3421609831925807,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 269.436108407257,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21289505292553884,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.21248510638110535,
+        "target_distance_m": 0.7534210157568032,
+        "arm_max_absolute_error_rad": 0.5514031144583401,
+        "racket_goal_z": 0.2637259059019475,
+        "racket_pose_error_m": 0.41439155946525064,
+        "heading_rad": -0.04768097447134414
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 1337280039,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.5327473283359703,
+          0.007870177723972738,
+          -0.01760203777157776
+        ],
+        "supported_swings": [
+          14,
+          10
+        ],
+        "min_height": 0.7786596253066189,
+        "max_tilt": 0.18498069221677937,
+        "target": [
+          -2.4294332352779815,
+          -0.040814086542686256,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 243.75131748433077,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.2064462450443999,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.13319982935104732,
+        "target_distance_m": 0.8136383874298596,
+        "arm_max_absolute_error_rad": 0.28170030677027835,
+        "racket_goal_z": 0.30953083114023056,
+        "racket_pose_error_m": 0.24445068036967366,
+        "heading_rad": -0.057087193301027156
+      },
+      "parameters": [
+        0.8,
+        0.8,
+        0.18,
+        0.8
+      ]
+    },
+    {
+      "seed": 984573608,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.7323608851872667,
+          0.19809382361475303,
+          -0.009397317755497236
+        ],
+        "supported_swings": [
+          8,
+          17
+        ],
+        "min_height": 0.775714122646544,
+        "max_tilt": 0.17577092304676872,
+        "target": [
+          -2.0464630424539347,
+          0.08113706682889199,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 180.88039877302035,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.18572738761093027,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.2432144651740872,
+        "target_distance_m": 0.6396080166257879,
+        "arm_max_absolute_error_rad": 0.614810300176221,
+        "racket_goal_z": 0.24216547010674666,
+        "racket_pose_error_m": 0.3336184681407427,
+        "heading_rad": 0.055994152378695296
+      },
+      "parameters": [
+        0.8,
+        0.8,
+        0.18,
+        0.8
+      ]
+    },
+    {
+      "seed": 733132084,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.9319480327687051,
+          0.8120298661331388,
+          -0.017979244960390273
+        ],
+        "supported_swings": [
+          8,
+          20
+        ],
+        "min_height": 0.7712816315071611,
+        "max_tilt": 0.17181834700785167,
+        "target": [
+          -1.9669921602295601,
+          0.457862217427494,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 277.2954988009891,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.16838522751663576,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.1795745541274459,
+        "target_distance_m": 0.8284600992672875,
+        "arm_max_absolute_error_rad": 0.4606406622835828,
+        "racket_goal_z": 0.253597926787955,
+        "racket_pose_error_m": 0.29037573501754455,
+        "heading_rad": 0.20300562357914045
+      },
+      "parameters": [
+        0.8,
+        0.8,
+        0.18,
+        0.8
+      ]
+    },
+    {
+      "seed": 1223361133,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.9426752370131573,
+          0.41040797550418323,
+          0.0017191635140041406
+        ],
+        "supported_swings": [
+          9,
+          18
+        ],
+        "min_height": 0.7721302847118393,
+        "max_tilt": 0.20230169107415966,
+        "target": [
+          -2.02616740638234,
+          0.3421609831925807,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 255.6749129500905,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.2255161732323755,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.2728609367166194,
+        "target_distance_m": 0.8216817672326101,
+        "arm_max_absolute_error_rad": 0.7917765950964323,
+        "racket_goal_z": 0.26311192868080757,
+        "racket_pose_error_m": 0.5061539701383002,
+        "heading_rad": -0.10232459573275852
+      },
+      "parameters": [
+        0.8,
+        0.8,
+        0.18,
+        0.8
+      ]
+    },
+    {
+      "seed": 1337280039,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.36740622769792486,
+          0.018000714786121613,
+          -0.022492424195668548
+        ],
+        "supported_swings": [
+          8,
+          9
+        ],
+        "min_height": 0.7775075758043315,
+        "max_tilt": 0.21634107827158225,
+        "target": [
+          -2.4294332352779815,
+          -0.040814086542686256,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 189.68572279734198,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21562977814392492,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.1115842879126894,
+        "target_distance_m": 0.649507868865579,
+        "arm_max_absolute_error_rad": 0.3042605331195196,
+        "racket_goal_z": 0.28290421128827137,
+        "racket_pose_error_m": 0.2735465772123691,
+        "heading_rad": -0.02860423552447114
+      },
+      "parameters": [
+        0.3,
+        0.9,
+        0.1,
+        1.3
+      ]
+    },
+    {
+      "seed": 984573608,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.6917499774554583,
+          0.07202807463363886,
+          -0.015617102296966667
+        ],
+        "supported_swings": [
+          3,
+          14
+        ],
+        "min_height": 0.7777404144129824,
+        "max_tilt": 0.20993429812278053,
+        "target": [
+          -2.0464630424539347,
+          0.08113706682889199,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 168.8351241321534,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21867404692641146,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.18424713703735165,
+        "target_distance_m": 0.5882835460300936,
+        "arm_max_absolute_error_rad": 0.4910040180890183,
+        "racket_goal_z": 0.28862129376189744,
+        "racket_pose_error_m": 0.30540251498728926,
+        "heading_rad": -0.11086222276295842
+      },
+      "parameters": [
+        0.3,
+        0.9,
+        0.1,
+        1.3
+      ]
+    },
+    {
+      "seed": 733132084,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8291730234411532,
+          0.479559007130889,
+          -0.019085750468067375
+        ],
+        "supported_swings": [
+          6,
+          14
+        ],
+        "min_height": 0.776929290771499,
+        "max_tilt": 0.2154596932651501,
+        "target": [
+          -1.9669921602295601,
+          0.457862217427494,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 232.0243779082511,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21503980459924438,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.12225824664301906,
+        "target_distance_m": 0.6465293460250974,
+        "arm_max_absolute_error_rad": 0.33136101270246826,
+        "racket_goal_z": 0.29443971679012887,
+        "racket_pose_error_m": 0.2808437252438778,
+        "heading_rad": -0.0267064550738014
+      },
+      "parameters": [
+        0.3,
+        0.9,
+        0.1,
+        1.3
+      ]
+    },
+    {
+      "seed": 1223361133,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8122669891226284,
+          0.4386446667200468,
+          -0.012106999174736899
+        ],
+        "supported_swings": [
+          11,
+          10
+        ],
+        "min_height": 0.7777250290291823,
+        "max_tilt": 0.22490560061424428,
+        "target": [
+          -2.02616740638234,
+          0.3421609831925807,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 219.88321663504527,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.23008317103831644,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.3121457280178201,
+        "target_distance_m": 0.6951625839336575,
+        "arm_max_absolute_error_rad": 0.7030824943474987,
+        "racket_goal_z": 0.2936182684108785,
+        "racket_pose_error_m": 0.27162993245461015,
+        "heading_rad": -0.06619884422984139
+      },
+      "parameters": [
+        0.3,
+        0.9,
+        0.1,
+        1.3
+      ]
+    },
+    {
+      "seed": 1337280039,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.4431903443042815,
+          0.01750702242090025,
+          -0.020748166414834235
+        ],
+        "supported_swings": [
+          9,
+          15
+        ],
+        "min_height": 0.777444217015411,
+        "max_tilt": 0.2172472740395323,
+        "target": [
+          -2.4294332352779815,
+          -0.040814086542686256,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 216.38058393549278,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.20757724652431314,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.11505065119968631,
+        "target_distance_m": 0.7249732336569578,
+        "arm_max_absolute_error_rad": 0.3149875241413534,
+        "racket_goal_z": 0.2919573252800664,
+        "racket_pose_error_m": 0.28067505858946,
+        "heading_rad": -0.10803036159737484
+      },
+      "parameters": [
+        0.6,
+        1.0,
+        0.22,
+        1.5
+      ]
+    },
+    {
+      "seed": 984573608,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.7483068969686146,
+          0.053019696259575796,
+          -0.01583236534324084
+        ],
+        "supported_swings": [
+          12,
+          10
+        ],
+        "min_height": 0.7751395342298129,
+        "max_tilt": 0.21684120529252585,
+        "target": [
+          -2.0464630424539347,
+          0.08113706682889199,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 187.92855210044863,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.23120958574493428,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.19875406592315792,
+        "target_distance_m": 0.6453827246763663,
+        "arm_max_absolute_error_rad": 0.40052713112989924,
+        "racket_goal_z": 0.2667102305643388,
+        "racket_pose_error_m": 0.17732735549112452,
+        "heading_rad": -0.20060173072157403
+      },
+      "parameters": [
+        0.6,
+        1.0,
+        0.22,
+        1.5
+      ]
+    },
+    {
+      "seed": 733132084,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8931788714396947,
+          0.4309544014970465,
+          -0.020068048849165132
+        ],
+        "supported_swings": [
+          14,
+          12
+        ],
+        "min_height": 0.7757311663182495,
+        "max_tilt": 0.21356506900153197,
+        "target": [
+          -1.9669921602295601,
+          0.457862217427494,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 257.11001457941103,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.20770384643343692,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.14257580397591887,
+        "target_distance_m": 0.7106806067287335,
+        "arm_max_absolute_error_rad": 0.37173039160620136,
+        "racket_goal_z": 0.27879623864109404,
+        "racket_pose_error_m": 0.2505625836821286,
+        "heading_rad": -0.11776119777709111
+      },
+      "parameters": [
+        0.6,
+        1.0,
+        0.22,
+        1.5
+      ]
+    },
+    {
+      "seed": 1223361133,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.8863815363910941,
+          0.43551765887618743,
+          -0.006089012974352936
+        ],
+        "supported_swings": [
+          10,
+          9
+        ],
+        "min_height": 0.7770933371111487,
+        "max_tilt": 0.23179586770719762,
+        "target": [
+          -2.02616740638234,
+          0.3421609831925807,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 258.2636108138901,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.274520459683047,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.34753417640392603,
+        "target_distance_m": 0.7682423829883223,
+        "arm_max_absolute_error_rad": 0.8421415323969949,
+        "racket_goal_z": 0.3182422304743365,
+        "racket_pose_error_m": 0.4373700466812444,
+        "heading_rad": -0.0438757809570085
+      },
+      "parameters": [
+        0.6,
+        1.0,
+        0.22,
+        1.5
+      ]
+    }
+  ],
+  "selectedParameters": [
+    0.5,
+    0.6,
+    0.14,
+    0.7
+  ],
+  "independent": [
+    {
+      "seed": 460447377,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.38226361043579793,
+          0.5763265722497682,
+          -0.017276522118822357
+        ],
+        "supported_swings": [
+          7,
+          20
+        ],
+        "min_height": 0.7780345300402857,
+        "max_tilt": 0.1817407202307516,
+        "target": [
+          -2.5005604798808534,
+          0.43860187020489005,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 265.4885532288281,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.2408555137371925,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.15004366830698487,
+        "target_distance_m": 0.7456535662771139,
+        "arm_max_absolute_error_rad": 0.28581307548114016,
+        "racket_goal_z": 0.3022552152007854,
+        "racket_pose_error_m": 0.12918026239478783,
+        "heading_rad": 0.031683103002081846
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 475496795,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          1.1299497279102377,
+          0.5189397003978118,
+          -0.020010402527619764
+        ],
+        "supported_swings": [
+          13,
+          24
+        ],
+        "min_height": 0.7741671735860708,
+        "max_tilt": 0.2046898992702253,
+        "target": [
+          -1.771164459455378,
+          0.3551451330880424,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 280.3781500437445,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.23189395111913447,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.20301516224356167,
+        "target_distance_m": 0.7687660129988213,
+        "arm_max_absolute_error_rad": 0.39353788078977847,
+        "racket_goal_z": 0.29587842833195094,
+        "racket_pose_error_m": 0.14538932856113432,
+        "heading_rad": 0.028828599107756966
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 787054983,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.9919579795101174,
+          -0.21408288176836815,
+          -0.008668819278109918
+        ],
+        "supported_swings": [
+          9,
+          14
+        ],
+        "min_height": 0.7737472364349627,
+        "max_tilt": 0.23304323141534064,
+        "target": [
+          -1.8834861191786803,
+          -0.34867856289003685,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 245.40910050582275,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.2176204031925889,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.32992479901115257,
+        "target_distance_m": 0.7378245981932346,
+        "arm_max_absolute_error_rad": 0.7642076241475846,
+        "racket_goal_z": 0.28335029927607724,
+        "racket_pose_error_m": 0.3054312146633657,
+        "heading_rad": -0.0848788898533145
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 2048310908,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.4798724431111183,
+          0.4012720397683633,
+          -0.024131060287097328
+        ],
+        "supported_swings": [
+          7,
+          9
+        ],
+        "min_height": 0.7753249322257063,
+        "max_tilt": 0.21968153483812858,
+        "target": [
+          -2.432505115437806,
+          0.24938694805231065,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 241.2612810749962,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.22145644988859775,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.21409201721893026,
+        "target_distance_m": 0.7773600342599382,
+        "arm_max_absolute_error_rad": 0.4498923112473994,
+        "racket_goal_z": 0.3060456340621599,
+        "racket_pose_error_m": 0.19390010521545528,
+        "heading_rad": -0.006954825706351914
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 1349190136,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.6356731777864357,
+          -0.2321315208474397,
+          -0.011946946952937854
+        ],
+        "supported_swings": [
+          6,
+          22
+        ],
+        "min_height": 0.7789681113241245,
+        "max_tilt": 0.18286866678312075,
+        "target": [
+          -2.2196091395794504,
+          -0.48791012677635415,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 253.08245048679785,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.2106088556533094,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.16426899211701393,
+        "target_distance_m": 0.7502305261984036,
+        "arm_max_absolute_error_rad": 0.4794641527016553,
+        "racket_goal_z": 0.2972201647439324,
+        "racket_pose_error_m": 0.35417188640452796,
+        "heading_rad": 0.08055938985727457
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 1219520720,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.7339875914220857,
+          -0.06759494590102233,
+          -0.014463204064238178
+        ],
+        "supported_swings": [
+          15,
+          8
+        ],
+        "min_height": 0.7788454032260179,
+        "max_tilt": 0.2298919954904511,
+        "target": [
+          -2.228298908874855,
+          -0.2508597762195981,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 259.58909572879907,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.2841947526783053,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.3763215939916155,
+        "target_distance_m": 0.8327036427183133,
+        "arm_max_absolute_error_rad": 0.94848687717707,
+        "racket_goal_z": 0.30446806115554675,
+        "racket_pose_error_m": 0.505157348261256,
+        "heading_rad": -0.05500121788253202
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 1094405880,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          1.1217246686211002,
+          0.535915674543705,
+          -0.017852958725215307
+        ],
+        "supported_swings": [
+          10,
+          16
+        ],
+        "min_height": 0.7739067841642346,
+        "max_tilt": 0.19559824689548244,
+        "target": [
+          -1.7984918485694292,
+          0.4559419092358231,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 294.9232383684126,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21533242770065925,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.1849281268634359,
+        "target_distance_m": 0.7743573377263429,
+        "arm_max_absolute_error_rad": 0.3778056376221466,
+        "racket_goal_z": 0.2919031529169614,
+        "racket_pose_error_m": 0.1776439644495874,
+        "heading_rad": 0.006471473723185724
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 694122641,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.7964256772931255,
+          0.10058537368138701,
+          -0.026622803191930666
+        ],
+        "supported_swings": [
+          5,
+          15
+        ],
+        "min_height": 0.7729292227371798,
+        "max_tilt": 0.1879370368756412,
+        "target": [
+          -1.9731157732447022,
+          -0.03812070434715853,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 187.689088621875,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.22252439864515905,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.21061617804402663,
+        "target_distance_m": 0.6348787167771311,
+        "arm_max_absolute_error_rad": 0.40394421515144696,
+        "racket_goal_z": 0.2753310338480768,
+        "racket_pose_error_m": 0.13415330817064558,
+        "heading_rad": -0.014579204249529595
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 2032250096,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          1.0199961226967809,
+          0.1898603034297736,
+          -0.02319992330334164
+        ],
+        "supported_swings": [
+          8,
+          21
+        ],
+        "min_height": 0.7740293765536395,
+        "max_tilt": 0.21213260635421308,
+        "target": [
+          -1.7579503696895067,
+          0.08205484518824646,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 215.99049197185394,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.22501077134635983,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.2492960610050708,
+        "target_distance_m": 0.6371332781505826,
+        "arm_max_absolute_error_rad": 0.5184296566139921,
+        "racket_goal_z": 0.28166833539580893,
+        "racket_pose_error_m": 0.1630941547809738,
+        "heading_rad": -0.035239033911999895
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 1799561270,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          1.0034165349007618,
+          -0.05766496468143073,
+          -0.020908609227949015
+        ],
+        "supported_swings": [
+          4,
+          12
+        ],
+        "min_height": 0.7756551729358625,
+        "max_tilt": 0.17210716038976245,
+        "target": [
+          -1.8669728315507068,
+          -0.21833272940491,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 247.75654292293518,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.19208610699054823,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.26146703859613346,
+        "target_distance_m": 0.7380887276727559,
+        "arm_max_absolute_error_rad": 0.6763955120134224,
+        "racket_goal_z": 0.29013764765377187,
+        "racket_pose_error_m": 0.3571664355169128,
+        "heading_rad": 0.015411154301715585
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 1855860573,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          1.0500382420168877,
+          -0.15099991737364854,
+          -0.02376120444636154
+        ],
+        "supported_swings": [
+          12,
+          15
+        ],
+        "min_height": 0.7749942560900858,
+        "max_tilt": 0.2162198268596156,
+        "target": [
+          -1.7814105402464486,
+          -0.34483761801026247,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 249.30407067549987,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.22882347208076503,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.2441717321130917,
+        "target_distance_m": 0.7084811197458077,
+        "arm_max_absolute_error_rad": 0.5044137981626429,
+        "racket_goal_z": 0.2917111976839585,
+        "racket_pose_error_m": 0.16555764501762182,
+        "heading_rad": -0.037008871532338825
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    },
+    {
+      "seed": 1231229858,
+      "qualified": false,
+      "result": {
+        "score": false,
+        "hit": false,
+        "active": false,
+        "net_hit": false,
+        "clearance": null,
+        "landing": [
+          5.0,
+          2.0
+        ],
+        "recovered": false,
+        "fell": false,
+        "outside": false,
+        "valid": true,
+        "time": 8.0,
+        "root_displacement_m": [
+          0.5899873391969088,
+          -0.3214008202118046,
+          -0.02307327238378576
+        ],
+        "supported_swings": [
+          15,
+          26
+        ],
+        "min_height": 0.7766143099352386,
+        "max_tilt": 0.19816596086805446,
+        "target": [
+          -2.294192199141871,
+          -0.48855360134721415,
+          0.8
+        ],
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "energy_j": 254.27832827651818,
+        "free_samples": 245,
+        "max_free_acceleration_error": 8.79296635503124e-14,
+        "racket_z": 0.21704440200263508,
+        "ready_fraction": 0.3,
+        "arm_mean_absolute_error_rad": 0.17333609295870392,
+        "target_distance_m": 0.7529672282089346,
+        "arm_max_absolute_error_rad": 0.3154817490011018,
+        "racket_goal_z": 0.26229391404960783,
+        "racket_pose_error_m": 0.11093476613857549,
+        "heading_rad": -0.03131740435601164
+      },
+      "parameters": [
+        0.5,
+        0.6,
+        0.14,
+        0.7
+      ]
+    }
+  ],
+  "qualifiedTrials": 0,
+  "functionalTeacherQualified": false,
+  "scope": "Actual post-settle arm posture/3D racket reach, not a strike, rally or learned whole-body gait."
+}

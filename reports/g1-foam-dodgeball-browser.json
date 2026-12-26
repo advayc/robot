@@ -1,0 +1,75 @@
+{
+  "avoided": {
+    "state": "Lane clear \u00b7 supported recovery",
+    "launchLane": 3,
+    "launchMode": "sidestep",
+    "launchPosition": [
+      1.45,
+      0.045,
+      0.0889
+    ],
+    "launchVelocity": [
+      -0.8,
+      0,
+      0
+    ],
+    "time": 5,
+    "lateral": 0.76,
+    "bodyContactTicks": 0,
+    "floorContactTicks": 1000,
+    "feet": "\u25cf \u25cf \u00b7 6/5 swings",
+    "force": 34.1,
+    "tilt": 3.2
+  },
+  "neutral": {
+    "state": "Neutral \u00b7 physical contact",
+    "launchLane": 3,
+    "launchMode": "neutral",
+    "launchPosition": [
+      1.45,
+      0.045,
+      0.0889
+    ],
+    "launchVelocity": [
+      -0.8,
+      0,
+      0
+    ],
+    "time": 5,
+    "lateral": 0,
+    "bodyContactTicks": 75,
+    "floorContactTicks": 987,
+    "feet": "\u25cf \u25cf \u00b7 0/0 swings",
+    "force": 27.7,
+    "tilt": 0.9
+  },
+  "naturallyPassed": {
+    "state": "Neutral \u00b7 ball passed naturally",
+    "launchLane": 0,
+    "launchMode": "neutral",
+    "launchPosition": [
+      1.5,
+      0,
+      0.0889
+    ],
+    "launchVelocity": [
+      -0.8,
+      0,
+      0
+    ],
+    "time": 5,
+    "lateral": 0,
+    "bodyContactTicks": 0,
+    "floorContactTicks": 1000,
+    "feet": "\u25cf \u25cf \u00b7 0/0 swings",
+    "force": 27.7,
+    "tilt": 0.9
+  },
+  "pausedWithoutAdvancing": true,
+  "mobileWidths": [
+    390,
+    320
+  ],
+  "axe": 0,
+  "errors": []
+}

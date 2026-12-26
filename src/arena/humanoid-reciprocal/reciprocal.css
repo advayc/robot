@@ -1,0 +1,64 @@
+.exchange-stage .gym-toolbar {
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.exchange-stage .exchange-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink, #292d31);
+  font-size: 12px;
+  font-weight: 600;
+}
+.exchange-stage .exchange-select select {
+  font: inherit;
+  background: var(--panel, #f2f3f5);
+  color: inherit;
+  border: 1px solid var(--line, #d7dbe0);
+  border-radius: 8px;
+  padding: 8px 10px;
+  max-width: 250px;
+}
+.exchange-stage .gym-actions {
+  flex-wrap: wrap;
+}
+.exchange-stage .exchange-result {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted, #59616a);
+}
+.exchange-stage .exchange-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+.exchange-stage .exchange-proof > div {
+  border: 1px solid var(--line, #e3e5e7);
+  border-radius: 10px;
+  padding: 12px;
+}
+.exchange-stage .exchange-proof dt {
+  font-size: 11px;
+  color: var(--muted, #59616a);
+  margin-bottom: 4px;
+}
+.exchange-stage .exchange-proof dd {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+@media (max-width: 650px) {
+  .exchange-stage .exchange-proof {
+    grid-template-columns: 1fr;
+  }
+  .exchange-stage .exchange-select {
+    flex-wrap: wrap;
+  }
+  .exchange-stage .exchange-select select {
+    max-width: 100%;
+  }
+}

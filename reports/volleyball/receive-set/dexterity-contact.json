@@ -1,0 +1,1973 @@
+{
+  "schemaVersion": 1,
+  "kind": "articulated-finger-contact-probe",
+  "scope": "Actual palm/index and finger actuation, low hand height, not upward volleyball set.",
+  "seed": 41987,
+  "prepare": {
+    "minHeightM": 0.7800748670398995,
+    "peakTiltRad": 0.0319403569702979,
+    "peakForceFraction": 1.0,
+    "rootDriftM": 0.014832515084769272,
+    "actualArmQpos": [
+      [
+        -0.0879677057873317,
+        0.2343151696115424,
+        -0.052168816932279295,
+        0.49512833874372014,
+        -0.0001466540712828449,
+        0.06064393752810252,
+        0.0029915920544185876
+      ],
+      [
+        -0.09027222525878566,
+        -0.23094230504890817,
+        0.053489499139477044,
+        0.49318060617621184,
+        0.0003944973108036746,
+        0.05999092560668593,
+        -0.008553655873474014
+      ]
+    ],
+    "palmsM": [
+      [
+        0.26340129612236074,
+        0.2148560869557362,
+        0.7399748349234408
+      ],
+      [
+        0.2478066727508424,
+        -0.20304552668432616,
+        0.7455923547361158
+      ]
+    ],
+    "fingerTipsM": [
+      [
+        [
+          0.28612565890919206,
+          0.16409450575416828,
+          0.7098283665605026
+        ],
+        [
+          0.3609016541595257,
+          0.21106475087062432,
+          0.7101664735665226
+        ],
+        [
+          0.33072842437830796,
+          0.22519668224275033,
+          0.663918611775264
+        ]
+      ],
+      [
+        [
+          0.2745895424397191,
+          -0.15506626331326584,
+          0.7142713847763944
+        ],
+        [
+          0.3455756653019994,
+          -0.2078452154361315,
+          0.716579291716945
+        ],
+        [
+          0.31456760361325653,
+          -0.2204808986952886,
+          0.6704507797218526
+        ]
+      ]
+    ],
+    "rightIndexOriginM": [
+      0.3455756653019994,
+      -0.2078452154361315,
+      0.716579291716945
+    ]
+  },
+  "activeFingerContacts": 12,
+  "fixedFingerContacts": 12,
+  "heldoutCount": 12,
+  "rows": [
+    {
+      "index": 0,
+      "active": {
+        "context": [
+          0.0,
+          0.0,
+          0.25,
+          -0.3
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 25,
+          "right_hand_index_0_link_collision": 26,
+          "floor": 100
+        },
+        "episodes": [
+          {
+            "first": 25,
+            "last": 38,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.37697664938200864,
+              -0.20849783088909524,
+              0.810179503475944
+            ],
+            "velocityMps": [
+              0.5139139729352633,
+              0.030406273826118938,
+              -0.7917354928333524
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 33,
+          "velocityMps": [
+            0.4451889519407907,
+            -0.021677637723659167,
+            -0.7229411349578809
+          ]
+        },
+        "maxVz": -0.7229411349578809,
+        "apex": 0.8292027419850232,
+        "fingerMotionRad": 1.4067512284760149,
+        "recovered": true,
+        "rootDriftM": 0.01430701497076538,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798946973156556,
+        "peakTiltRad": 0.03385212965827525,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          0.0,
+          0.0,
+          0.25,
+          -0.3
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 25,
+          "right_hand_index_0_link_collision": 26,
+          "right_hand_index_1_link_collision": 47,
+          "floor": 108,
+          "net_ball_surface": 202
+        },
+        "episodes": [
+          {
+            "first": 25,
+            "last": 53,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision",
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.4233742738229641,
+              -0.2090451596093832,
+              0.7438537408531358
+            ],
+            "velocityMps": [
+              0.6700772454105997,
+              -0.004317905189916857,
+              -1.0771114437760823
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 33,
+          "velocityMps": [
+            0.44192461430933444,
+            -0.015721822311819723,
+            -0.7292739460433799
+          ]
+        },
+        "maxVz": -0.7292739460433799,
+        "apex": 0.8289321788932063,
+        "fingerMotionRad": 5.454058769248177e-05,
+        "recovered": true,
+        "rootDriftM": 0.014290992213996524,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798735141372123,
+        "peakTiltRad": 0.034885825517388044,
+        "peakForceFraction": 0.394957600815468
+      }
+    },
+    {
+      "index": 1,
+      "active": {
+        "context": [
+          -0.01636502835637418,
+          -0.016916763963624973,
+          0.2449812245991257,
+          -0.275359424739492
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 44,
+          "floor": 103,
+          "net_ball_surface": 290
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 37,
+            "geoms": [
+              "right_articulated_palm"
+            ],
+            "positionM": [
+              0.3567278905444135,
+              -0.23610416997966377,
+              0.8234223443632581
+            ],
+            "velocityMps": [
+              0.4111124776566611,
+              -0.17192283827214727,
+              -0.7278764243957141
+            ]
+          },
+          {
+            "first": 44,
+            "last": 44,
+            "geoms": [
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.37130616878971046,
+              -0.24211406220099133,
+              0.7915208503929284
+            ],
+            "velocityMps": [
+              0.448980783119421,
+              -0.17044141463262233,
+              -0.9829902476916729
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 33,
+          "velocityMps": [
+            0.39956940663036444,
+            -0.1691451459152185,
+            -0.6216521618392523
+          ]
+        },
+        "maxVz": -0.6216521618392523,
+        "apex": 0.837561422193351,
+        "fingerMotionRad": 1.4067756017788136,
+        "recovered": true,
+        "rootDriftM": 0.014303782590937427,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798618854095332,
+        "peakTiltRad": 0.03411602565314343,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          -0.01636502835637418,
+          -0.016916763963624973,
+          0.2449812245991257,
+          -0.275359424739492
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 37,
+          "right_hand_index_1_link_collision": 55,
+          "floor": 110,
+          "net_ball_surface": 272
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 32,
+            "geoms": [
+              "right_articulated_palm"
+            ],
+            "positionM": [
+              0.3465135754717828,
+              -0.2315263953773129,
+              0.8402293627627853
+            ],
+            "velocityMps": [
+              0.39712127521961926,
+              -0.16070669639173704,
+              -0.5846270830618949
+            ]
+          },
+          {
+            "first": 37,
+            "last": 49,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3874879498945264,
+              -0.2489752973362605,
+              0.7767645501581594
+            ],
+            "velocityMps": [
+              0.5611507842543311,
+              -0.25322218545262,
+              -0.8878222576825388
+            ]
+          },
+          {
+            "first": 55,
+            "last": 57,
+            "geoms": [
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.4103583880776662,
+              -0.2595493823192692,
+              0.7343328984255946
+            ],
+            "velocityMps": [
+              0.5943111831207009,
+              -0.28907706575306735,
+              -1.1243647438033137
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 33,
+          "velocityMps": [
+            0.39712127521961926,
+            -0.16070669639173704,
+            -0.633677083061895
+          ]
+        },
+        "maxVz": -0.633677083061895,
+        "apex": 0.8370609773474758,
+        "fingerMotionRad": 0.00010231739095273715,
+        "recovered": true,
+        "rootDriftM": 0.014277704187532887,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.779826663444478,
+        "peakTiltRad": 0.03559032081573763,
+        "peakForceFraction": 0.3743244924293923
+      }
+    },
+    {
+      "index": 2,
+      "active": {
+        "context": [
+          -0.008296654484428996,
+          -0.0005106365102501575,
+          0.255150064116546,
+          -0.2992962070899017
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 25,
+          "right_hand_index_0_link_collision": 39,
+          "floor": 104,
+          "net_ball_surface": 275
+        },
+        "episodes": [
+          {
+            "first": 25,
+            "last": 42,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3761968130852233,
+              -0.2089417860906901,
+              0.8028206295913812
+            ],
+            "velocityMps": [
+              0.5262904645120561,
+              0.04253820981179684,
+              -0.8232112702716962
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 35,
+          "velocityMps": [
+            0.4225624456894292,
+            -0.016698322410931762,
+            -0.7104662124038352
+          ]
+        },
+        "maxVz": -0.7104662124038352,
+        "apex": 0.8303939119074174,
+        "fingerMotionRad": 1.4067606417252172,
+        "recovered": true,
+        "rootDriftM": 0.014308708125534137,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798858213836896,
+        "peakTiltRad": 0.03392398244841096,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          -0.008296654484428996,
+          -0.0005106365102501575,
+          0.255150064116546,
+          -0.2992962070899017
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 25,
+          "right_hand_index_0_link_collision": 37,
+          "right_hand_index_1_link_collision": 50,
+          "floor": 111,
+          "net_ball_surface": 202
+        },
+        "episodes": [
+          {
+            "first": 25,
+            "last": 56,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision",
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.42130307198657246,
+              -0.2089951445537044,
+              0.7410919645303401
+            ],
+            "velocityMps": [
+              0.6862021966543447,
+              -0.002162596440315695,
+              -1.0667188506120509
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 35,
+          "velocityMps": [
+            0.4203463153519907,
+            -0.00708562618235794,
+            -0.7182612326099563
+          ]
+        },
+        "maxVz": -0.7182612326099563,
+        "apex": 0.8299733697698838,
+        "fingerMotionRad": 5.799458537092082e-05,
+        "recovered": true,
+        "rootDriftM": 0.014285619515495715,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798653870121686,
+        "peakTiltRad": 0.03512668450066877,
+        "peakForceFraction": 0.38733438012986393
+      }
+    },
+    {
+      "index": 3,
+      "active": {
+        "context": [
+          0.018307528827674818,
+          -0.005117368256741539,
+          0.2506870670535575,
+          -0.27859002319825377
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 27,
+          "right_hand_index_0_link_collision": 27,
+          "floor": 99,
+          "net_ball_surface": 279
+        },
+        "episodes": [
+          {
+            "first": 27,
+            "last": 38,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3881419335264996,
+              -0.21223176744580263,
+              0.8011510511401617
+            ],
+            "velocityMps": [
+              0.4399222041178989,
+              0.038930509672040654,
+              -0.8489997844508275
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 36,
+          "velocityMps": [
+            0.42778668768808126,
+            0.024228971960992975,
+            -0.8044012946230736
+          ]
+        },
+        "maxVz": -0.8044012946230736,
+        "apex": 0.8096633065355312,
+        "fingerMotionRad": 1.4156108282100315,
+        "recovered": true,
+        "rootDriftM": 0.014301328121040242,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798904908555728,
+        "peakTiltRad": 0.033806478834838845,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          0.018307528827674818,
+          -0.005117368256741539,
+          0.2506870670535575,
+          -0.27859002319825377
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 27,
+          "right_hand_index_0_link_collision": 27,
+          "right_hand_index_1_link_collision": 45,
+          "floor": 107
+        },
+        "episodes": [
+          {
+            "first": 27,
+            "last": 51,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision",
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.42256916827060964,
+              -0.21345085675414974,
+              0.7471800068236184
+            ],
+            "velocityMps": [
+              0.5959096091462084,
+              -0.007907523307787715,
+              -1.0182893586801514
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 42,
+          "velocityMps": [
+            0.5027536028972318,
+            -0.0014467714808945433,
+            -0.8279145964261924
+          ]
+        },
+        "maxVz": -0.8279145964261924,
+        "apex": 0.7890735238235614,
+        "fingerMotionRad": 0.00011249924251284883,
+        "recovered": true,
+        "rootDriftM": 0.014286675396970457,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798592097857792,
+        "peakTiltRad": 0.035206517858232714,
+        "peakForceFraction": 0.4760896498051711
+      }
+    },
+    {
+      "index": 4,
+      "active": {
+        "context": [
+          0.00902286366661362,
+          -0.011924152279147449,
+          0.25309723031493286,
+          -0.30762430301310095
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 26,
+          "right_hand_index_0_link_collision": 27,
+          "floor": 98,
+          "net_ball_surface": 273
+        },
+        "episodes": [
+          {
+            "first": 26,
+            "last": 37,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.38213703342517025,
+              -0.22457592774567864,
+              0.8066675200185419
+            ],
+            "velocityMps": [
+              0.49438826641997313,
+              -0.06955233652850858,
+              -0.8793767907483012
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 34,
+          "velocityMps": [
+            0.48446442334299605,
+            -0.07672148161515574,
+            -0.7831370517862013
+          ]
+        },
+        "maxVz": -0.7831370517862013,
+        "apex": 0.8196315244901454,
+        "fingerMotionRad": 1.4067444107142832,
+        "recovered": true,
+        "rootDriftM": 0.014303075990709487,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798917305764871,
+        "peakTiltRad": 0.03391479553676834,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          0.00902286366661362,
+          -0.011924152279147449,
+          0.25309723031493286,
+          -0.30762430301310095
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 26,
+          "right_hand_index_0_link_collision": 27,
+          "right_hand_index_1_link_collision": 48,
+          "floor": 106
+        },
+        "episodes": [
+          {
+            "first": 26,
+            "last": 43,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.39703908067434757,
+              -0.22874553201091422,
+              0.7861539079948217
+            ],
+            "velocityMps": [
+              0.5635674130863149,
+              -0.12114736106178131,
+              -0.8567099953776318
+            ]
+          },
+          {
+            "first": 48,
+            "last": 51,
+            "geoms": [
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.4207185738065477,
+              -0.23402677971211466,
+              0.7461046124486946
+            ],
+            "velocityMps": [
+              0.6297050809619542,
+              -0.14850955737240296,
+              -1.0586972892687756
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 39,
+          "velocityMps": [
+            0.5102833608621224,
+            -0.10786314640165998,
+            -0.8115119793413567
+          ]
+        },
+        "maxVz": -0.8115119793413567,
+        "apex": 0.8025723842561564,
+        "fingerMotionRad": 9.428424458009353e-05,
+        "recovered": true,
+        "rootDriftM": 0.014284498662203063,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.779852108737749,
+        "peakTiltRad": 0.035135344681497156,
+        "peakForceFraction": 0.39540866480296827
+      }
+    },
+    {
+      "index": 5,
+      "active": {
+        "context": [
+          -0.01043261857762913,
+          -0.006425485591935152,
+          0.2504336800262846,
+          -0.2974661914767426
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 40,
+          "floor": 104,
+          "net_ball_surface": 273
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 43,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.37669838060978045,
+              -0.2199260293076611,
+              0.7980428156139651
+            ],
+            "velocityMps": [
+              0.5150897731683118,
+              -0.026461780893574295,
+              -0.8671422026431718
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 34,
+          "velocityMps": [
+            0.41383851433351293,
+            -0.06596313941583776,
+            -0.6731124420306912
+          ]
+        },
+        "maxVz": -0.6731124420306912,
+        "apex": 0.8337878044205608,
+        "fingerMotionRad": 1.406768713635066,
+        "recovered": true,
+        "rootDriftM": 0.01430777832340717,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798760722470459,
+        "peakTiltRad": 0.034012911799683895,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          -0.01043261857762913,
+          -0.006425485591935152,
+          0.2504336800262846,
+          -0.2974661914767426
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 37,
+          "right_hand_index_1_link_collision": 52,
+          "floor": 111,
+          "net_ball_surface": 203
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 47,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3902566371139248,
+              -0.22193521255051063,
+              0.7856201544095532
+            ],
+            "velocityMps": [
+              0.6165299864773031,
+              -0.0878421702004233,
+              -0.8169696021420373
+            ]
+          },
+          {
+            "first": 52,
+            "last": 56,
+            "geoms": [
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.41940903217839676,
+              -0.22630019746978416,
+              0.7417143968285432
+            ],
+            "velocityMps": [
+              0.685386752047478,
+              -0.10965055104204623,
+              -1.0560628259084521
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 34,
+          "velocityMps": [
+            0.4089487965725258,
+            -0.05632696425012253,
+            -0.6831813389423365
+          ]
+        },
+        "maxVz": -0.6831813389423365,
+        "apex": 0.8333391217268178,
+        "fingerMotionRad": 8.160930285129241e-05,
+        "recovered": true,
+        "rootDriftM": 0.014282790934731882,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798512466289762,
+        "peakTiltRad": 0.03523358754520397,
+        "peakForceFraction": 0.3632942118693229
+      }
+    },
+    {
+      "index": 6,
+      "active": {
+        "context": [
+          -0.0024744390706242436,
+          -0.007021833547284353,
+          0.2567126681524334,
+          -0.31801370353629327
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 26,
+          "right_hand_index_0_link_collision": 26,
+          "floor": 100,
+          "net_ball_surface": 272
+        },
+        "episodes": [
+          {
+            "first": 26,
+            "last": 32,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3601948016671205,
+              -0.21764402687351633,
+              0.8345169802988632
+            ],
+            "velocityMps": [
+              0.5131954379373109,
+              -0.08456922202736164,
+              -0.6188078604085434
+            ]
+          },
+          {
+            "first": 41,
+            "last": 41,
+            "geoms": [
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.38345226815414013,
+              -0.22135722087651333,
+              0.796189894480371
+            ],
+            "velocityMps": [
+              0.545929793905462,
+              -0.06608502438048325,
+              -0.9491542804301046
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 33,
+          "velocityMps": [
+            0.5131954379373109,
+            -0.08456922202736164,
+            -0.6678578604085434
+          ]
+        },
+        "maxVz": -0.6678578604085434,
+        "apex": 0.8311776909968205,
+        "fingerMotionRad": 1.4067527649641198,
+        "recovered": true,
+        "rootDriftM": 0.014305090056926985,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798862782423045,
+        "peakTiltRad": 0.03403504946855554,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          -0.0024744390706242436,
+          -0.007021833547284353,
+          0.2567126681524334,
+          -0.31801370353629327
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 26,
+          "right_hand_index_0_link_collision": 26,
+          "right_hand_index_1_link_collision": 49,
+          "floor": 108,
+          "net_ball_surface": 201
+        },
+        "episodes": [
+          {
+            "first": 26,
+            "last": 44,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3925800379795251,
+              -0.2223553378559612,
+              0.789127053893508
+            ],
+            "velocityMps": [
+              0.6099349838272714,
+              -0.09048859634762586,
+              -0.8346759722056818
+            ]
+          },
+          {
+            "first": 49,
+            "last": 53,
+            "geoms": [
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.4213861814219948,
+              -0.2268180757737209,
+              0.7444323625182727
+            ],
+            "velocityMps": [
+              0.6758651292923595,
+              -0.11119639625290384,
+              -1.0739511078594246
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 33,
+          "velocityMps": [
+            0.5025299173548489,
+            -0.07929714086670875,
+            -0.6680508666913744
+          ]
+        },
+        "maxVz": -0.6680508666913744,
+        "apex": 0.8309695914900854,
+        "fingerMotionRad": 8.093388634048943e-05,
+        "recovered": true,
+        "rootDriftM": 0.01428611801670411,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798594524923567,
+        "peakTiltRad": 0.03503352472100268,
+        "peakForceFraction": 0.4173802265094544
+      }
+    },
+    {
+      "index": 7,
+      "active": {
+        "context": [
+          0.002972454557247324,
+          0.004509874239795795,
+          0.2413575007673703,
+          -0.2892698098134659
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 33,
+          "floor": 101,
+          "net_ball_surface": 272
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 40,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3867175082074487,
+              -0.20009435342411958,
+              0.7967428613436697
+            ],
+            "velocityMps": [
+              0.5278867704684596,
+              0.09625907759188619,
+              -0.8730249905770224
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 32,
+          "velocityMps": [
+            0.41998091131059884,
+            0.01385227872796054,
+            -0.7405190039278595
+          ]
+        },
+        "maxVz": -0.7405190039278595,
+        "apex": 0.8280222668669075,
+        "fingerMotionRad": 1.406747354498888,
+        "recovered": true,
+        "rootDriftM": 0.014308717806557939,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7799031118174425,
+        "peakTiltRad": 0.033776442652501425,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          0.002972454557247324,
+          0.004509874239795795,
+          0.2413575007673703,
+          -0.2892698098134659
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 32,
+          "right_hand_index_1_link_collision": 45,
+          "floor": 107,
+          "net_ball_surface": 203
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 53,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision",
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.4278566465874399,
+              -0.1971241045481263,
+              0.7370579899506359
+            ],
+            "velocityMps": [
+              0.6572020095420322,
+              0.06522982186039543,
+              -1.1278617680366776
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 43,
+          "velocityMps": [
+            0.5866567777739676,
+            0.05257331740649726,
+            -0.8688722948071046
+          ]
+        },
+        "maxVz": -0.8688722948071046,
+        "apex": 0.7867378667018101,
+        "fingerMotionRad": 4.471696181783945e-05,
+        "recovered": true,
+        "rootDriftM": 0.01429587417460937,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798852953700546,
+        "peakTiltRad": 0.03470087027833532,
+        "peakForceFraction": 0.3776322711032895
+      }
+    },
+    {
+      "index": 8,
+      "active": {
+        "context": [
+          0.0007111838735690368,
+          -0.01775461938262484,
+          0.24720251334252424,
+          -0.3394242450138258
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 32,
+          "floor": 98,
+          "net_ball_surface": 280
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 34,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3690704383256214,
+              -0.23306866955010158,
+              0.8191485500335155
+            ],
+            "velocityMps": [
+              0.48341464970333614,
+              -0.13395620324536395,
+              -0.7569537450181278
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 35,
+          "velocityMps": [
+            0.48341464970333614,
+            -0.13395620324536395,
+            -0.8060037450181279
+          ]
+        },
+        "maxVz": -0.8060037450181279,
+        "apex": 0.8151185313084248,
+        "fingerMotionRad": 1.4067607040231065,
+        "recovered": true,
+        "rootDriftM": 0.014313169093256525,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798817845339591,
+        "peakTiltRad": 0.03400518831219966,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          0.0007111838735690368,
+          -0.01775461938262484,
+          0.24720251334252424,
+          -0.3394242450138258
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 29,
+          "right_hand_index_1_link_collision": 49,
+          "floor": 105
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 42,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.39044795190582415,
+              -0.24066137963665699,
+              0.788772000825458
+            ],
+            "velocityMps": [
+              0.5690347403983059,
+              -0.20501458351112223,
+              -0.8474178441041916
+            ]
+          },
+          {
+            "first": 49,
+            "last": 52,
+            "geoms": [
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.41973147320988685,
+              -0.2515894972200643,
+              0.7361347792816709
+            ],
+            "velocityMps": [
+              0.6151434330835693,
+              -0.24673337147228055,
+              -1.144235354833474
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 32,
+          "velocityMps": [
+            0.46022866370091653,
+            -0.15526479437058535,
+            -0.6892601668602268
+          ]
+        },
+        "maxVz": -0.6892601668602268,
+        "apex": 0.8274783225208191,
+        "fingerMotionRad": 0.00010847956973035853,
+        "recovered": true,
+        "rootDriftM": 0.014286538287887087,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798423425198978,
+        "peakTiltRad": 0.03518322902034312,
+        "peakForceFraction": 0.3636992589428785
+      }
+    },
+    {
+      "index": 9,
+      "active": {
+        "context": [
+          -0.015955489697322855,
+          -0.01284004468875584,
+          0.24851473492197187,
+          -0.27720369334136297
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 43,
+          "floor": 104,
+          "net_ball_surface": 278
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 38,
+            "geoms": [
+              "right_articulated_palm"
+            ],
+            "positionM": [
+              0.35895817106174127,
+              -0.22974079774233777,
+              0.8223411981814182
+            ],
+            "velocityMps": [
+              0.42881064249090006,
+              -0.13471216994405413,
+              -0.746881088648646
+            ]
+          },
+          {
+            "first": 43,
+            "last": 44,
+            "geoms": [
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3722175162763671,
+              -0.23362231814425036,
+              0.79576064055145
+            ],
+            "velocityMps": [
+              0.4749091709823184,
+              -0.11704087741661084,
+              -0.9264503323400622
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 35,
+          "velocityMps": [
+            0.40965328909896287,
+            -0.1285716582240193,
+            -0.6750854584653732
+          ]
+        },
+        "maxVz": -0.6750854584653732,
+        "apex": 0.8331636964726563,
+        "fingerMotionRad": 1.406773174598267,
+        "recovered": true,
+        "rootDriftM": 0.01430611036461537,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798662564271578,
+        "peakTiltRad": 0.03407631490388868,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          -0.015955489697322855,
+          -0.01284004468875584,
+          0.24851473492197187,
+          -0.27720369334136297
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 38,
+          "right_hand_index_1_link_collision": 54,
+          "floor": 111
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 48,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.386172657087465,
+              -0.23774411050810493,
+              0.7844959520974801
+            ],
+            "velocityMps": [
+              0.6002826788035328,
+              -0.19555023744082947,
+              -0.8273745377665294
+            ]
+          },
+          {
+            "first": 54,
+            "last": 56,
+            "geoms": [
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.41075118552292833,
+              -0.2459624832198653,
+              0.7445807206473203
+            ],
+            "velocityMps": [
+              0.6476703565973081,
+              -0.2294338367613797,
+              -1.0515009986163553
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 35,
+          "velocityMps": [
+            0.40339550868324114,
+            -0.11765532537238589,
+            -0.6879631973695703
+          ]
+        },
+        "maxVz": -0.6879631973695703,
+        "apex": 0.8325507225036433,
+        "fingerMotionRad": 9.950063891391333e-05,
+        "recovered": true,
+        "rootDriftM": 0.014278133382086278,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798367040239281,
+        "peakTiltRad": 0.03539527538427606,
+        "peakForceFraction": 0.359894669856903
+      }
+    },
+    {
+      "index": 10,
+      "active": {
+        "context": [
+          -0.010094997786346661,
+          0.0022349432748836142,
+          0.24738605244509615,
+          -0.29532975789362764
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 25,
+          "floor": 104,
+          "net_ball_surface": 275
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 42,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3759506198818642,
+              -0.2045520003523833,
+              0.8023764375136752
+            ],
+            "velocityMps": [
+              0.5284502670544052,
+              0.06727395397345572,
+              -0.8043856587511563
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 34,
+          "velocityMps": [
+            0.412420047426798,
+            0.0006133190130150512,
+            -0.6701557665271886
+          ]
+        },
+        "maxVz": -0.6701557665271886,
+        "apex": 0.8327884301020784,
+        "fingerMotionRad": 1.406766445586081,
+        "recovered": true,
+        "rootDriftM": 0.014316545262969532,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798866867194696,
+        "peakTiltRad": 0.03389182214298803,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          -0.010094997786346661,
+          0.0022349432748836142,
+          0.24738605244509615,
+          -0.29532975789362764
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 24,
+          "right_hand_index_0_link_collision": 25,
+          "right_hand_index_1_link_collision": 50,
+          "floor": 110
+        },
+        "episodes": [
+          {
+            "first": 24,
+            "last": 55,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision",
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.4174540675167429,
+              -0.2025846039211262,
+              0.7463564950458403
+            ],
+            "velocityMps": [
+              0.6802797405527599,
+              0.03381950436391112,
+              -1.0299832162694973
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 34,
+          "velocityMps": [
+            0.40998580751379887,
+            0.009863873655784592,
+            -0.6768016132895927
+          ]
+        },
+        "maxVz": -0.6768016132895927,
+        "apex": 0.8324612593143085,
+        "fingerMotionRad": 4.8894906810519954e-05,
+        "recovered": true,
+        "rootDriftM": 0.01428975623783178,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798708734567673,
+        "peakTiltRad": 0.034996130339441024,
+        "peakForceFraction": 0.38623461697852146
+      }
+    },
+    {
+      "index": 11,
+      "active": {
+        "context": [
+          -0.00386990465431869,
+          0.007103962969450346,
+          0.2403290430537091,
+          -0.33444954730556414
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 23,
+          "right_hand_index_0_link_collision": 23,
+          "floor": 102,
+          "net_ball_surface": 274
+        },
+        "episodes": [
+          {
+            "first": 23,
+            "last": 30,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.35770237714768305,
+              -0.19927032088308383,
+              0.8367635572022607
+            ],
+            "velocityMps": [
+              0.41927131374782906,
+              0.04118139574112994,
+              -0.603936246003512
+            ]
+          },
+          {
+            "first": 35,
+            "last": 40,
+            "geoms": [
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.38119139491757115,
+              -0.19537757394051272,
+              0.7994711707665012
+            ],
+            "velocityMps": [
+              0.518826822285085,
+              0.12795631943845012,
+              -0.81347348627309
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 31,
+          "velocityMps": [
+            0.41927131374782906,
+            0.04118139574112994,
+            -0.6529862460035121
+          ]
+        },
+        "maxVz": -0.6529862460035121,
+        "apex": 0.8334986259722431,
+        "fingerMotionRad": 1.4067562119435355,
+        "recovered": true,
+        "rootDriftM": 0.014313330418311449,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798959730062746,
+        "peakTiltRad": 0.03376714840409726,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          -0.00386990465431869,
+          0.007103962969450346,
+          0.2403290430537091,
+          -0.33444954730556414
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 23,
+          "right_hand_index_0_link_collision": 23,
+          "right_hand_index_1_link_collision": 46,
+          "floor": 108,
+          "net_ball_surface": 204
+        },
+        "episodes": [
+          {
+            "first": 23,
+            "last": 54,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision",
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.4242793166002603,
+              -0.18890724160507008,
+              0.7355741069826134
+            ],
+            "velocityMps": [
+              0.6601141448560689,
+              0.1137893949864013,
+              -1.100525496977597
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 31,
+          "velocityMps": [
+            0.41816803298636174,
+            0.047165615768883846,
+            -0.6569161901722591
+          ]
+        },
+        "maxVz": -0.6569161901722591,
+        "apex": 0.8333398154884409,
+        "fingerMotionRad": 4.87200100343403e-05,
+        "recovered": true,
+        "rootDriftM": 0.014297344798439544,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798832162513684,
+        "peakTiltRad": 0.03482797079341173,
+        "peakForceFraction": 0.40131256107353774
+      }
+    },
+    {
+      "index": 12,
+      "active": {
+        "context": [
+          -0.00966482791231456,
+          0.016142726153646866,
+          0.25716798806343805,
+          -0.2943409994128753
+        ],
+        "motion": [
+          1.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 26,
+          "right_hand_index_0_link_collision": 26,
+          "floor": 106,
+          "net_ball_surface": 281
+        },
+        "episodes": [
+          {
+            "first": 26,
+            "last": 33,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.3532566237999103,
+              -0.18647977379939995,
+              0.8370441856560068
+            ],
+            "velocityMps": [
+              0.45080490927221334,
+              0.1410084608014846,
+              -0.5917120512836067
+            ]
+          },
+          {
+            "first": 41,
+            "last": 45,
+            "geoms": [
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.38188208013843633,
+              -0.17506690746070944,
+              0.7892092228133387
+            ],
+            "velocityMps": [
+              0.5233376398268424,
+              0.29202122978261474,
+              -0.8306955722441749
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 34,
+          "velocityMps": [
+            0.45080490927221334,
+            0.1410084608014846,
+            -0.6407620512836067
+          ]
+        },
+        "maxVz": -0.6407620512836067,
+        "apex": 0.8338403753995888,
+        "fingerMotionRad": 1.4067442220600836,
+        "recovered": true,
+        "rootDriftM": 0.014308906635913807,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7799089156774971,
+        "peakTiltRad": 0.0336155654556913,
+        "peakForceFraction": 1.0
+      },
+      "fixed": {
+        "context": [
+          -0.00966482791231456,
+          0.016142726153646866,
+          0.25716798806343805,
+          -0.2943409994128753
+        ],
+        "motion": [
+          0.0,
+          0.08,
+          0.15,
+          0.0,
+          0.0
+        ],
+        "initialOverlap": false,
+        "contacts": {
+          "right_articulated_palm": 26,
+          "right_hand_index_0_link_collision": 26,
+          "right_hand_index_1_link_collision": 41,
+          "floor": 109
+        },
+        "episodes": [
+          {
+            "first": 26,
+            "last": 33,
+            "geoms": [
+              "right_articulated_palm",
+              "right_hand_index_0_link_collision"
+            ],
+            "positionM": [
+              0.35324141371585016,
+              -0.18629967536907135,
+              0.83695342903266
+            ],
+            "velocityMps": [
+              0.45029497728100104,
+              0.1458564656506995,
+              -0.5940984393889406
+            ]
+          },
+          {
+            "first": 41,
+            "last": 51,
+            "geoms": [
+              "right_hand_index_0_link_collision",
+              "right_hand_index_1_link_collision"
+            ],
+            "positionM": [
+              0.3993624275656876,
+              -0.17047849508489574,
+              0.7633269736297634
+            ],
+            "velocityMps": [
+              0.6050586022566178,
+              0.21406429711967492,
+              -0.930532529953597
+            ]
+          }
+        ],
+        "firstRelease": {
+          "step": 34,
+          "velocityMps": [
+            0.45029497728100104,
+            0.1458564656506995,
+            -0.6431484393889406
+          ]
+        },
+        "maxVz": -0.6431484393889406,
+        "apex": 0.8337376868357154,
+        "fingerMotionRad": 5.510500716772759e-05,
+        "recovered": true,
+        "rootDriftM": 0.01429441200010297,
+        "supportFraction": 1.0,
+        "valid": true,
+        "physicalFingerContact": true,
+        "upwardSet": false,
+        "minHeightM": 0.7798939431049535,
+        "peakTiltRad": 0.03473105543111805,
+        "peakForceFraction": 0.42646105425967457
+      }
+    }
+  ]
+}

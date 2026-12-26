@@ -57,6 +57,8 @@ try {
     ['arena/basketball', /Robot · Arena \/ Shooting benchmark/],
     ['arena/carry', /Robot · Basketball possession/],
     ['arena/humanoid-badminton', /Robot · G1 Badminton Research/],
+    ['arena/dodgeball', /Dodgeball footwork practice/],
+    ['arena/reciprocal', /Reciprocal basketball/],
     ['training', /Robot training lab/],
     ['arena/badminton', /Robot · Arena \/ Badminton/],
     ['flex', /Deformable physics lab/],
@@ -149,6 +151,21 @@ try {
   await page.setViewportSize({ width: 390, height: 850 })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Experimental G1 badminton/mobile fit')
   await page.setViewportSize({ width: 1240, height: 850 })
+  await visit('arena/reciprocal')
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-mapped-bodies'), '60')
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-players'), '2')
+  assert.equal(await page.locator('a[href$="g1-basketball-reciprocal.excalidraw"]').count(), 1)
+  await page.setViewportSize({ width: 390, height: 850 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Reciprocal basketball/mobile fit')
+  await page.setViewportSize({ width: 1240, height: 850 })
+  await visit('arena/dodgeball')
+  await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
+  assert.equal(await page.locator('#learned-canvas').getAttribute('data-visual-triangles'), '393270')
+  assert.equal(await page.locator('a[href$="g1-foam-dodgeball.excalidraw"]').count(), 1)
+  await page.setViewportSize({ width: 320, height: 850 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Physical dodgeball/mobile fit')
+  await page.setViewportSize({ width: 1240, height: 850 })
   await visit('arena/badminton')
   await page.waitForURL(origin + '/arena/badminton')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
@@ -174,10 +191,16 @@ try {
   await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
   assert.equal(await page.locator('#learned-canvas').getAttribute('data-visual-triangles'), '393270')
   assert.equal(await page.locator('a[href$="g1-official-velocity.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('a[href$="g1-grounded-language.excalidraw"]').count(), 1)
+  assert.ok(await page.locator('#learned-sensor-preview').count())
+  await page.locator('#learned-language-input').fill('where is red target?')
+  await page.locator('#learned-language-run').click()
+  assert.match(await page.locator('#learned-language-feedback').textContent(), /red marker:/)
+  assert.equal(Number.parseFloat(await page.locator('#learned-time').textContent()), 0)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Learned G1 mobile fit')
   assert.deepEqual(errors, [])
   console.log(
-    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, official learned G1, Humanoid Arena, paired contact, standard-ball exchange, possession, G1 badminton research, Badminton, Training and Deformables: passed',
+    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, G1, official learned G1, Humanoid Arena, paired contact, standard-ball exchange, possession, G1 badminton research, reciprocal basketball, Dodgeball footwork, Badminton, Training and Deformables: passed',
   )
 } finally {
   await browser.close()

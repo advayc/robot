@@ -1,0 +1,6 @@
+# Install a compatible NVIDIA CUDA PyTorch separately in the selected runtime.
+mujoco>=4.0.1,<4.3
+mujoco-warp>=4.0.1,<4.3
+warp-lang>=1.15,<2
+numpy>=1.26
+onnx>=1.17

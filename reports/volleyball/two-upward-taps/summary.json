@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "scope": "One-player low-height two-tap research, uncalibrated exploratory ball-hand contact material; no regulation sports or third hit claim",
+  "material": {
+    "stiffness": 35000,
+    "damping": 22,
+    "source": "separate sensitivity, not externally calibrated"
+  },
+  "strongUpwardTap": {
+    "seed": 39017,
+    "count": 16,
+    "active": 15,
+    "fixed": 0,
+    "recovered": {
+      "active": 16,
+      "fixed": 16
+    },
+    "medianInitialVerticalMps": {
+      "active": 1.4446889569436423,
+      "fixed": 0.661874136701625
+    },
+    "medianHorizontalMps": {
+      "active": 0.3770065678912591,
+      "fixed": 0.184467884309148
+    },
+    "medianApexGainM": {
+      "active": 0.11001959354154622,
+      "fixed": 0.024013439569113726
+    }
+  },
+  "twoTaps": {
+    "seed": 83517,
+    "count": 16,
+    "initialActive": 9,
+    "initialFixed": 2,
+    "strictActive": 5,
+    "strictFixed": 2,
+    "recovered": {
+      "active": 11,
+      "fixed": 8
+    },
+    "strictActiveIds": [
+      2,
+      5,
+      13,
+      14,
+      15
+    ],
+    "strictFixedIds": [
+      1,
+      10
+    ],
+    "nominal": {
+      "context": [
+        0.03,
+        0.0,
+        0.3,
+        -0.3
+      ],
+      "motion": [
+        -0.4,
+        -0.6,
+        0.06,
+        0.12,
+        -0.25,
+        0.0,
+        0.35,
+        0.2,
+        -0.8,
+        1.0,
+        0.12,
+        0.45
+      ],
+      "initialOverlap": false,
+      "contacts": {
+        "right_articulated_palm": 32,
+        "right_hand_index_0_link_collision": 32,
+        "floor": 217
+      },
+      "episodes": [
+        {
+          "first": 32,
+          "last": 34,
+          "geoms": [
+            "right_articulated_palm",
+            "right_hand_index_0_link_collision"
+          ],
+          "pos": [
+            0.4938632032189329,
+            -0.2299259584727372,
+            1.1516432767998166
+          ],
+          "vel": [
+            -0.09846595996492133,
+            -0.39920281859870377,
+            1.579765613180434
+          ]
+        },
+        {
+          "first": 89,
+          "last": 91,
+          "geoms": [
+            "right_articulated_palm"
+          ],
+          "pos": [
+            0.4500657471553749,
+            -0.3480511480987353,
+            1.2270063211969044
+          ],
+          "vel": [
+            -1.3884888278400902,
+            -0.7447854817691776,
+            1.280447084077044
+          ]
+        }
+      ],
+      "firstRelease": {
+        "step": 35,
+        "vel": [
+          -0.09846595996492133,
+          -0.39920281859870377,
+          1.530715613180434
+        ]
+      },
+      "flights": [
+        {
+          "first": 35,
+          "last": 88,
+          "accel": -9.809999999999999,
+          "vzStart": 1.530715613180434,
+          "maxZ": 1.2749137749086858
+        },
+        {
+          "first": 92,
+          "last": 216,
+          "accel": -9.80999999999999,
+          "vzStart": 1.231397084077044,
+          "maxZ": 1.3073816921269201
+        }
+      ],
+      "maxVz": 1.530715613180434,
+      "apex": 1.3073816921269201,
+      "recovered": true,
+      "rootDriftM": 0.059722707440738904,
+      "supportFraction": 0.9983333333333333,
+      "valid": true,
+      "minHeightM": 0.7573523099318592,
+      "peakTiltRad": 0.20379060283572287,
+      "peakForceFraction": 1.0
+    },
+    "orientationSweepCount": 25
+  }
+}

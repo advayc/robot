@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robot · Reciprocal basketball</title>
+    <meta
+      name="description"
+      content="Two actual free-base G1 humanoids exchange a regulation basketball through continuous physical MuJoCo motion, without resetting the ball."
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
+      <nav aria-label="Pages">
+        <a href="/">Simulator</a><a href="/learn" class="hide-small">Learn</a>
+        <a aria-current="page" href="/arena">Arena</a
+        ><a href="/training" class="hide-small">Training lab</a>
+        <a href="/flex" class="hide-small">Deformables</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main id="main" class="wrap arena-main humanoid-arena exchange-stage">
+      <div class="gym-intro">
+        <div>
+          <p class="eyebrow">Robot Arena · Basketball</p>
+          <h1>Pass. Catch. Return.</h1>
+          <p class="lead">
+            Two articulated Unitree G1s physically exchange a regulation basketball, catch it with real
+            hands and return it without resetting the ball.
+          </p>
+        </div>
+        <span class="gym-tag">LIVE · 1× TARGET</span>
+      </div>
+      <nav class="arena-sports" aria-label="Choose sport">
+        <a href="/arena">Humanoid basketball</a><a href="/arena/carry">Ball possession</a>
+        <a aria-current="page" href="/arena/reciprocal">Two-player exchange</a>
+        <a href="/arena/humanoid-badminton">G1 badminton research</a>
+        <a href="/arena/dodgeball">Dodgeball footwork</a>
+        <a href="/arena/basketball">Shooting benchmark</a
+        ><a href="/arena/badminton">Badminton benchmark</a>
+        <a href="/humanoid-pass">Volleyball transfer</a
+        ><a href="/humanoid-defense">Paired contact drill</a>
+      </nav>
+      <section class="gym-stage" aria-label="Two real G1 robots physically exchanging a basketball">
+        <div class="gym-view">
+          <canvas
+            id="gym-canvas"
+            tabindex="0"
+            aria-label="Two official articulated G1 bodies and one actual regulation basketball in the MuJoCo gym. Drag to orbit or use camera controls."
+          ></canvas>
+          <div class="gym-overlay">
+            <div class="gym-player">
+              <strong>Blue ↔ Coral</strong><span>Reciprocal ball control</span>
+              <span id="arena-status" role="status" data-state="loading">Loading physics…</span>
+            </div>
+            <dl class="gym-score" aria-label="Measured physical transfer">
+              <div>
+                <dt>Transfers</dt>
+                <dd id="exchange-count">0 / 2</dd>
+              </div>
+              <div>
+                <dt>Free flight</dt>
+                <dd id="exchange-flight">—</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="gym-bottom">
+            <div class="gym-readings" aria-label="Measured solver state">
+              <span id="exchange-blue">Blue · —</span><span id="exchange-coral">Coral · —</span>
+              <span>Grip · <strong id="exchange-grip">0.000 s</strong></span>
+              <span id="exchange-time">0.00 s</span><span id="exchange-rate">1× target</span>
+            </div>
+            <div class="gym-camera" aria-label="Gym camera">
+              <button id="gym-camera-wide" type="button" aria-pressed="false">Wide</button>
+              <button id="gym-camera-court" type="button" aria-pressed="false">Court</button>
+              <button id="gym-camera-close" type="button" aria-pressed="false">Close</button>
+              <button id="gym-camera-side" type="button" aria-pressed="true">Side</button>
+              <button id="gym-camera-top" type="button" aria-pressed="false">Top</button>
+            </div>
+          </div>
+        </div>
+        <div class="gym-toolbar">
+          <div class="gym-actions">
+            <button class="button primary" type="button" id="exchange-start" disabled>
+              Play exchange
+            </button>
+            <button class="button" type="button" id="exchange-single" disabled>One pass</button>
+            <button class="button" type="button" id="exchange-negative" disabled>
+              No return release
+            </button>
+            <button class="button" type="button" id="exchange-fixed" disabled>
+              Fixed return receiver
+            </button>
+            <button class="button" type="button" id="exchange-pause" disabled>Pause</button>
+            <button class="button" type="button" id="exchange-reset" disabled>Reset</button>
+            <button class="button" type="button" id="exchange-export" disabled>Export result</button>
+          </div>
+          <label class="exchange-select"
+            >Verified reset
+            <select id="exchange-scenario" disabled>
+              <option>Loading…</option>
+            </select>
+          </label>
+          <span>Stage · <strong id="exchange-stage">ready</strong> · 500 Hz physical solver</span>
+        </div>
+        <p id="exchange-result" class="exchange-result" role="status">
+          Loading the physical scene and verified reset bank.
+        </p>
+        <p id="gym-error" role="alert" hidden></p>
+      </section>
+      <section class="gym-details">
+        <div>
+          <p class="eyebrow">The physical skill</p>
+          <h2>Two players. One free ball.</h2>
+        </div>
+        <div>
+          <p>
+            Every robot mesh follows its own actual articulated MuJoCo body. Both players keep the
+            original 29 force-limited servos, a free base, real hand/wrist contacts and gravity −9.81
+            m/s². The 0.24 m diameter / 0.62 kg basketball is initialized once. The ball is never welded,
+            reattached, replaced or teleported between passes.
+          </p>
+          <p>
+            The sender swings and releases; the other player absorbs the actual contact and captures the
+            ball. After a brief physical preparation, their roles reverse in the same continuously
+            evolving simulation. The manual controls and each outcome gate use the same physical solver
+            time, not a recorded animation.
+          </p>
+          <dl class="exchange-proof">
+            <div>
+              <dt>Calibrated return bank</dt>
+              <dd>19/20</dd>
+            </div>
+            <div>
+              <dt>Wider stress bank</dt>
+              <dd>9/20</dd>
+            </div>
+            <div>
+              <dt>Nominal solver time</dt>
+              <dd>10.4 s</dd>
+            </div>
+          </dl>
+          <p>
+            <strong>Limits:</strong> this is a close-range underhand transfer. The first nominal airborne
+            travel is 0.142 m, only 0.037 m forward. Wider perturbations can fail; no-return-release and
+            fixed receiver controls are available to see that physics. This is a bounded two-player
+            physical drill, not a complete basketball match, court-length pass, legal running dribble or
+            learned entire sport.
+          </p>
+          <figure class="arena-diagram">
+            <img
+              src="/media/diagrams/g1-basketball-reciprocal.svg"
+              width="1160"
+              height="430"
+              alt="Physical two-hand cradle, A-to-B free flight and catch, servo-only preparation, B-to-A return, exclusive catch and independent physical outcome gates."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-basketball-reciprocal.excalidraw"
+                >Editable Excalidraw controller diagram</a
+              >
+            </figcaption>
+          </figure>
+          <p><a href="/arena">Back to humanoid basketball practice</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

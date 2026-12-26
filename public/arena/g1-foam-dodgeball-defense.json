@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "kind": "simulation-only-foam-dodgeball-voluntary-lane-clear",
+  "sourcePhysicsSha256": "e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f",
+  "physicsSha256": "318ec00c5bb8fc3ef609ba46bede26088941741873031b080277d0d8e94f3af1",
+  "officialCheckpointSha256": "2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28",
+  "ball": {
+    "name": "foam_ball",
+    "radiusM": 0.0889,
+    "massKg": 0.14,
+    "materialProxy": "rigid sphere, compliant contact; no claim of calibrated foam deformation or bounce",
+    "equipmentSource": "https://www.dodgeballcanada.org/product-page/foam-dodgeball-1"
+  },
+  "physicsDt": 0.005,
+  "actorDt": 0.02,
+  "cue": {
+    "startSeconds": 0.2,
+    "endSeconds": 2.65,
+    "velocityCommand": [
+      0,
+      0.4,
+      0
+    ],
+    "otherwise": [
+      0,
+      0,
+      0
+    ],
+    "durationSeconds": 5
+  },
+  "scenarios": [
+    {
+      "startX": 1.5,
+      "laneY": 0,
+      "rollSpeed": 0.8
+    },
+    {
+      "startX": 1.3,
+      "laneY": 0,
+      "rollSpeed": 0.75
+    },
+    {
+      "startX": 1.65,
+      "laneY": 0,
+      "rollSpeed": 0.85
+    },
+    {
+      "startX": 1.45,
+      "laneY": 0.045,
+      "rollSpeed": 0.8
+    },
+    {
+      "startX": 1.45,
+      "laneY": -0.045,
+      "rollSpeed": 0.8
+    },
+    {
+      "startX": 1.7,
+      "laneY": 0.035,
+      "rollSpeed": 0.9
+    },
+    {
+      "startX": 1.35,
+      "laneY": -0.035,
+      "rollSpeed": 0.73
+    },
+    {
+      "startX": 1.55,
+      "laneY": 0.015,
+      "rollSpeed": 0.85
+    }
+  ],
+  "perturbations": [
+    {
+      "startX": 1.5,
+      "laneY": 0.025,
+      "rollSpeed": 0.8,
+      "initialYaw": 0.005
+    },
+    {
+      "startX": 1.5,
+      "laneY": 0.025,
+      "rollSpeed": 0.8,
+      "initialYaw": -0.005
+    },
+    {
+      "startX": 1.5,
+      "laneY": 0.025,
+      "rollSpeed": 0.8,
+      "leftKnee": 0.001
+    },
+    {
+      "startX": 1.5,
+      "laneY": 0.025,
+      "rollSpeed": 0.8,
+      "leftKnee": -0.001
+    }
+  ],
+  "native": {
+    "defensePassed": 8,
+    "neutralContactCount": 5,
+    "neutralNaturalMisses": 3,
+    "perturbationsPassed": 4,
+    "parkedBallQposMaxDifference": 0.0
+  },
+  "scope": "Voluntary learned lateral footwork with fixed benign sports cue. No throwing, aiming, targeting, autonomous opponent strategy, hardware, full dodgeball match or learned sports policy."
+}

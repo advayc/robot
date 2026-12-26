@@ -24,7 +24,7 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 
 ## Site architecture and deployment
 
-The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/humanoid-badminton`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/reciprocal`, `/arena/dodgeball`, `/arena/humanoid-badminton`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
 
 Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel runs the same Next.js build and hosts only the generated `dist/` files. In `vercel.json`, `framework: null` selects static hosting (the Other preset); the Next.js server preset instead expects a server routes manifest, which is deliberately not part of the portable export. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
 
@@ -56,6 +56,14 @@ Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for t
 
 [Editable Excalidraw](public/media/diagrams/g1-official-velocity.excalidraw) · [Exact attributed controller and limitations](docs/g1-official-velocity.md).
 
+### Grounded language on actual learned G1
+
+The same [official learned G1 page](https://robots.advay.ca/g1-locomotion) now accepts a bounded, fail-closed language grammar for known velocity commands, measured distances, read-only questions, simple conditions and a visible marker straight ahead. A 128 × 128 actual robot-centered downward planar RGB render supplies color-component positions; the controller uses pixels, not layout coordinates. In production Chromium, the conditional red approach travelled 0.91 m and stopped 0.47 m away in 5.00 simulated seconds. A following 0.50 m request measured 0.51 m with no intermediate reset. A real neutral render cover removed red pixels from the camera; an early cover during approach caused learned stand at 2.10 s and 0.26 m actual displacement, with an explicit failed-goal report. Invalid clauses/read-only queries did not advance simulation. This symbolic language/visual bridge uses the unchanged attributed learned actor, not newly trained perception/VLA weights or physical obstacle avoidance.
+
+![Bounded language and actual planar RGB feedback](public/media/diagrams/g1-grounded-language.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-grounded-language.excalidraw) · [Actual browser evidence and limits](docs/g1-grounded-language.md).
+
 ![G1 pose controller and measured feedback](public/media/diagrams/g1-pose.svg)
 
 [Editable Excalidraw scene](public/media/diagrams/g1-pose.excalidraw) · [Pose validation details](docs/g1.md)
@@ -79,6 +87,24 @@ Separate CPU trajectory-parameter CEM research (136 actual training/selection ro
 [Editable Excalidraw](public/media/diagrams/g1-basketball-possession.excalidraw) · [Exact source and evidence](docs/g1-basketball-carry.md).
 
 The separate [attributed Brunson learned-dribble research](docs/brunson-dribble-research.md) evaluates an external MIT-licensed actor without mid-episode ball respawns. The complete native six-seed bank includes two 20-second successes and four early losses (106 credited cycles); the exact browser-WASM path only credits nine cycles and no complete episode despite close isolated ONNX inference parity. The pinned reproducibility scripts and all failures are retained. No live learned dribble route, bundled external weights, or claim of a newly trained robust dribble is warranted. Separately, the possession court uses a regulation-height hoop and ball with actual native drop rebound calibration; it is not the upstream actor's world.
+
+A subsequent actual T4 warm-start PPO pilot of that attributed actor completed 1,280 control transitions, but degraded paired independent native performance from 34 to 15 physical cycles with no full-duration episodes in either bank. No candidate weights are shipped. Our separate [regulation-ball physical dribble curriculum](docs/regulation-dribble-curriculum.md) achieved one cycle in 17/20 independent trials against 10/20 calibrated fixed control; a second distinct rebound-strike stage attained two cycles in only 2/20 against 0/20 fixed feedback, then lost the ball. A [separate exact 48-case native/WASM oracle](docs/g1-dribble-chain-cuda.md) also confirms sparse extra cycles in the predeclared calibrated/stress banks and a separate actual Tesla T4 probe matched 16/16 native cycle classifications. One bounded CUDA CEM generation across 20 physical training/selection worlds retained the original parameters, with the same 16/16 paired repeat holdout and no improvement. No full-duration episode or GPU improvement is claimed. These are measured but weak finite skills, not sustained dribbling or legal moving play. Source, case banks and editable research diagrams remain separate from the live arena.
+
+### Reciprocal physical basketball exchange
+
+[Try two-player exchange](https://robots.advay.ca/arena/reciprocal). Two original free-base 29-servo G1s pass the same unbound regulation ball from Blue to Coral and return it to Blue without any intermediate state reset. Real first/second free flights are .100/.112 s and exclusive held contact 2.896/2.914 s; both bodies recover with real sole contacts. Native and WASM agree on every one of 49 paired decisions: nominal1/1, calibrated19/20, wider stress9/20, no-return0/4, fixed receiver1/4. Actual Chromium nominal/repeat, no-return and stress failure, physical export and mobile verified. Close-range practice only, not a full game or a generalizable learned basketball policy.
+
+![Physical two-player reciprocal ball exchange](public/media/diagrams/g1-basketball-reciprocal.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-basketball-reciprocal.excalidraw) · [Exact two-player source and independent evidence](docs/g1-basketball-reciprocal.md).
+
+### Learned G1 foam-ball footwork practice
+
+[Try Dodgeball footwork](https://robots.advay.ca/arena/dodgeball). The same licensed official G1 actor executes a voluntary sidestep away from a premarked lane as a genuinely free rolling 7-inch 140 g foam proxy passes. Eight matched native/actual WASM sidesteps give zero ball contact and recovered support, with 5/8 neutral trials physically contacting legs/feet and three naturally passing. Four additional perturbed trials pass. This is a voluntary lane-clear cue (not ball-aware reaction or a catch). Real sidestep ~0.757 m and supported swings 6/5, original force limits, Earth gravity and 1000 solver ticks in 5 s. Physical catching and broader sport remain unqualified: earlier palm-only and articulated trials failed sustained retention, and a separately audited wrist/palm nominal three-second hold passed only 8/12 independent perturbations (four floor escapes). No catch UI. Retain failed trials.
+
+![Actual foam-ball physical avoidance comparison](public/media/diagrams/g1-foam-dodgeball.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-foam-dodgeball.excalidraw) · [Exact source physical limitations](docs/g1-foam-dodgeball-defense.md).
 
 ### Paired articulated humanoid volleyball defense
 
@@ -104,6 +130,8 @@ The new **two-touch exchange** mode adds an actual Coral arm return over the sam
 
 ![Active two-touch practice exchange](public/media/diagrams/humanoid-exchange.svg)
 
+**Learned sports foundation (research):** the [licensed G1 frozen-teacher compatible court](docs/volleyball-learned-base.md) preserves the qualified 98→29 actor and original 5 ms model. Actual native/WASM zero-residual tests retain all six commands, plus passive volleyball hand/net contact. A bounded CUDA-only ball-aware residual curriculum is prepared; no trained sports result or live learned match is claimed. The separate [scaled standing-volley research](docs/standing-volley.md) preserves 0/200 initial directional trials and active 3/12 versus fixed 5/12, and later 9/24 vs fixed 8/24 selector outcomes; no reliable improvement. The [source-derived articulated hand model](docs/articulated-volley.md) isolates 29 learned actor channels from 14 independent finger motors, preserves six native/WASM locomotion commands, and measures real active finger motion and contacts (12/12 active and 12/12 fixed low-hand contacts), but no qualified upward two-release set. [Exploratory uncalibrated hand material](docs/volleyball-upward-tap.md) gives 16/16 low upward releases versus fixed 15/16 (median apex gain .052/.021 m), all 48 second-contact attempts fail before floor and 60 further schedules fail recovery. A [stricter subsequent low two-tap experiment](docs/volleyball-two-taps.md) improves first-tap gate to 15/16 versus 0/16 fixed (median apex .110/.024 m), but audited two contacts plus recovery qualify only 5/16 active versus 2/16 control. An [adaptive measured-ball feedback follow-on](docs/volleyball-adaptive-intercept.md) records strict5/16 versus static3/16 and no-second0/16; horizontal release worsened, so no advancement. No production material, third hit, sustained volley or learned sport claim.
+
 ## Stationary sports-physics practice benchmarks (not humanoid games)
 
 [Open the basketball shot benchmark](https://robots.advay.ca/arena/basketball) to shoot with manual power or a bundled learned one-action policy, change hoop distance, compare actual makes and misses, and review the shot trajectory. The same free ball, motor-driven paddle, collision geometry and exact scoring rule are used by browser MuJoCo and native sports training. This is a narrow simulation shooting skill, not humanoid basketball or multi-agent competition. These stationary drills are separate calibration and policy benchmarks, not the new articulated G1 Arena. General humanoid walking, sports understanding and team gameplay require additional physical training and verification.
@@ -121,6 +149,12 @@ The shipped CPU-trained shot policy passed 60/60 independent holdouts (fixed 48/
 ![G1 research racket contact and verification](public/media/diagrams/g1-badminton-return.svg)
 
 [Editable Excalidraw](public/media/diagrams/g1-badminton-return.excalidraw) · [Exact native/WASM report and research limitations](docs/g1-badminton-research.md).
+
+Further [native readiness research](docs/g1-badminton-learning.md) retains small 10%/20% post-settle residuals that satisfy strict functional tracking 12/12 each, but only at very low racket heights; 30%, both larger readiness PPO pilots and learned ranker fail the intended advancement gates. No new CUDA execution or failed actor weight is shipped. A separate [articulated free-racket grip](docs/g1-free-racket-grip.md) uses actual 14 source finger servos and a physically free 88 g racket, not a fixed joint: independent moving grip 10/12 narrow and 2/8 broad versus fixed 0/20, exact native/WASM 40/40 outcome agreement and 1.514 mm max endpoint difference. This is real moving grip with an initial seated racket; not autonomous pickup, trained strike, or browser gameplay.
+
+![Measured free racket physical grip](public/media/diagrams/g1-free-racket-grip.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-free-racket-grip.excalidraw) · [Curated actual research summary](reports/sports/badminton-learning/learning-summary.json).
 
 ### Badminton return practice
 

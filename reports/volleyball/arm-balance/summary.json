@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exploratory hand/ball pair, not calibrated or production; bounded native standing upward tap only",
+  "contactPair": {
+    "stiffness": 35000,
+    "damping": 22,
+    "solimp": [
+      0.95,
+      0.99,
+      0.001
+    ],
+    "friction": [
+      0.7,
+      0.7,
+      0.015,
+      0.001,
+      0.001
+    ]
+  },
+  "heldoutSeed": 73731,
+  "count": 16,
+  "activeCleanUpwardRelease": 16,
+  "fixedCleanUpwardRelease": 15,
+  "allRecovered": true,
+  "medianStartVerticalVelocityMps": {
+    "active": 0.9856103778826413,
+    "fixed": 0.6189071705233151
+  },
+  "medianApexGainM": {
+    "active": 0.05199744617746671,
+    "fixed": 0.021099466084015472
+  },
+  "medianHorizontalReleaseSpeedMps": {
+    "active": 0.7762245572915734,
+    "fixed": 0.6548470611733777
+  },
+  "secondBeforeFloorTrials": 48,
+  "secondBeforeFloorSuccesses": 0
+}

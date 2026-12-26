@@ -1,0 +1,60 @@
+{
+  "dex_contact": {
+    "trials": 28,
+    "valid": 27,
+    "recovered": 16,
+    "maxMeasuredPostContactVzMps": 0.6692015187833736
+  },
+  "dex_contact_oriented": {
+    "trials": 28,
+    "valid": 12,
+    "recovered": 0,
+    "maxMeasuredPostContactVzMps": 1.0222402649112097
+  },
+  "dex_contact_oriented_bounded": {
+    "trials": 28,
+    "valid": 28,
+    "recovered": 28,
+    "maxMeasuredPostContactVzMps": -0.29613557893197545
+  },
+  "dex_pose": {
+    "trials": 54,
+    "valid": 0
+  },
+  "dex_pose_sequential": {
+    "trials": 24,
+    "valid": 11
+  },
+  "dex_wrist": {
+    "trials": 32,
+    "valid": 9
+  },
+  "rubber_ik": {
+    "trials": 24,
+    "valid": 24,
+    "recovered": 13,
+    "maxMeasuredPostContactVzMps": 0.5142976390652886
+  },
+  "rubber_pose": {
+    "trials": 54,
+    "valid": 12
+  },
+  "rubber_swing": {
+    "trials": 40,
+    "valid": 28,
+    "recovered": 8,
+    "maxMeasuredPostContactVzMps": 0.8787638546253969
+  },
+  "rubber_swing_extended": {
+    "trials": 32,
+    "valid": 25,
+    "recovered": 9,
+    "maxMeasuredPostContactVzMps": 1.5508107641038917
+  },
+  "rubber_swing_single": {
+    "trials": 32,
+    "valid": 28,
+    "recovered": 16,
+    "maxMeasuredPostContactVzMps": 1.273897069622278
+  }
+}
