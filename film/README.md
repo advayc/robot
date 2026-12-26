@@ -56,3 +56,9 @@ Use `npm run film -- --board` for five stills per shot. Set `SHOT=arms` to regen
 The local edit lives under `artifacts/film/v04/`. `edit.xml` is a Final Cut Pro 7 interchange sequence with two video tracks and one audio track. Its absolute file URLs point to the machine that generated it. Regenerate locally or relink after moving the folder. Each shot has `camera.mp4`, `type.mov`, `motors.wav`, `mixed.mov` and `rollout.json`. The rollout contains the prompt, decisions, event times, sample measurements and final pose. `cues.json` lists contact times and sound levels. FFmpeg decoded the export and the XML check found all 12 linked media files. Import in a desktop editing application has not been tested.
 
 Early cuts established camera distance, timing and synchronized contact sounds. Revision 04 updates the captions and renders the four shots from the current simulation. It is the version included here. There is no external footage or generated imagery in either recording.
+
+## Launch edit
+
+The launch edit reframes four scenes from the workbench recording with animated zooms, a dark grid background and an original instrumental. Watch the [launch edit](../public/media/robot-launch.mp4).
+
+Run `python film/promo.py` to render the picture using the development requirements and FFmpeg. Run `python film/promo.py --music /path/to/score.wav` to mix the soundtrack. The edit XML, shot clips, score and cue files live in `artifacts/film/promo-v01/`. The title and framing of each shot can be adjusted in the render script.
