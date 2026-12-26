@@ -1,0 +1,34 @@
+{
+  "phrases": {
+    "n": 92,
+    "intent_correct": 91,
+    "slots_correct": 92,
+    "intent_errors": [
+      [
+        "return to standing",
+        "stand",
+        "home",
+        0.781
+      ]
+    ],
+    "slot_errors": []
+  },
+  "objects": {
+    "n": 1920,
+    "missing": 0,
+    "median_error_pixels": 0.14274469390511513,
+    "p95_error_pixels": 0.45220474675297734,
+    "within_1px": 1917
+  },
+  "steering": {
+    "n": 20000,
+    "teacher_agreement": 0.9938499927520752
+  },
+  "intervention": {
+    "command": "walk over to the blue circle",
+    "mirrored_frames": 128,
+    "reflected_xy_within_1px": 128,
+    "changed_motor_action": 128,
+    "false_targets_on_blank": 0
+  }
+}

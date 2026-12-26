@@ -1,0 +1,120 @@
+{
+  "base_sha256": "4fd652ec637119b2aaf2e870f22d35847d1cf2c9688f7c89fad3984d135e64fc",
+  "output": "examples/tuned.onnx",
+  "output_sha256": "51e15dab8d57d053df0e9ffc95325bcee6a6807c4ed9b5506aa12b814f343969",
+  "example_files": [
+    "examples/teaching.jsonl",
+    "examples/poses.jsonl",
+    "examples/editor.jsonl"
+  ],
+  "recordings": [
+    {
+      "body": "arms",
+      "instruction": "sort all cubes",
+      "decisions": 1,
+      "frames_rgb": 1,
+      "joint_samples": 322,
+      "sample_hz": 20
+    },
+    {
+      "body": "biped",
+      "instruction": "walk to blue",
+      "decisions": 13,
+      "frames_rgb": 13,
+      "joint_samples": 161,
+      "sample_hz": 20
+    },
+    {
+      "body": "quad",
+      "instruction": "go to red then face green",
+      "decisions": 14,
+      "frames_rgb": 13,
+      "joint_samples": 133,
+      "sample_hz": 20
+    },
+    {
+      "body": "spot",
+      "instruction": "face yellow then go to red",
+      "decisions": 19,
+      "frames_rgb": 19,
+      "joint_samples": 160,
+      "sample_hz": 20
+    }
+  ],
+  "training": {
+    "seed": 411,
+    "custom": 14,
+    "custom_routines": 8,
+    "custom_movements": 5,
+    "trainable_parameters": 150994,
+    "demonstrations": {
+      "recordings": 4,
+      "camera_observations": 47,
+      "steering_labels": 46,
+      "pick_place_cycles": 3,
+      "frames": 446,
+      "steps": 160
+    }
+  },
+  "training_recall": {
+    "examples": 14,
+    "recalled": 14,
+    "errors": []
+  },
+  "browser_without_saved_lessons": [
+    {
+      "body": "biped",
+      "instruction": "start the welcome ceremony",
+      "completed_actions": 2,
+      "simulation_seconds": 4.14
+    },
+    {
+      "body": "quad",
+      "instruction": "check the doors",
+      "completed_actions": 2,
+      "simulation_seconds": 11.0
+    },
+    {
+      "body": "spot",
+      "instruction": "show respect",
+      "completed_actions": 1,
+      "simulation_seconds": 1.94
+    },
+    {
+      "body": "arms",
+      "instruction": "please pack my order",
+      "completed_actions": 2,
+      "simulation_seconds": 16.15
+    },
+    {
+      "body": "biped",
+      "instruction": "take the oath",
+      "completed_actions": 1,
+      "simulation_seconds": 3.53
+    },
+    {
+      "body": "biped",
+      "instruction": "welcome to court",
+      "completed_actions": 1,
+      "simulation_seconds": 1.93
+    },
+    {
+      "body": "quad",
+      "instruction": "get set for a race",
+      "completed_actions": 1,
+      "simulation_seconds": 2.73
+    },
+    {
+      "body": "spot",
+      "instruction": "stretch your legs",
+      "completed_actions": 1,
+      "simulation_seconds": 2.73
+    },
+    {
+      "body": "arms",
+      "instruction": "conduct the orchestra",
+      "completed_actions": 1,
+      "simulation_seconds": 2.73
+    }
+  ]
+}

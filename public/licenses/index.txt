@@ -1,0 +1,61 @@
+Robot | Models, data and third-party notices
+
+The simulator runs locally. No manufacturer sponsors this project.
+The two Arduino models are reconstructions. The sketches describe actuators
+and motions. The dimensions, geometry, masses and fitted gaits are estimates.
+
+ARDUINO REFERENCE BUILDS
+
+Advay Chandorkar
+https://github.com/advayc/humanoid-robot/tree/afe1dd7a36fddb5fea9c571942a22f3e62fe8de4
+https://github.com/advayc/Quadruped/tree/ba2bcf95118af4df0004a5eaa2881d685d9d57d0
+See quadruped.txt for the MIT license on the four- and six-motor reference.
+Original procedural 3D geometry for the two Arduino walkers.
+
+SPOT AND TWIN PANDA MODELS
+
+Adapted from Google DeepMind's MuJoCo Menagerie
+https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435
+
+Boston Dynamics Spot, boston_dynamics_spot
+Based on the Spot ROS description. Copyright (c) 2021 Clearpath Robotics Inc.
+BSD 3-Clause, see spot.txt.
+Changes include visual mesh conversion, compact collision hulls, servo tuning
+and initial pose. The locomotion controller was written for this simulator.
+
+Franka Emika Panda, franka_emika_panda
+Derived from the Franka ROS description. Apache 2.0, see panda.txt.
+Changes include mesh conversion and contact simplification, two mirrored
+base placements, gripper control, actuator tuning and free cubes.
+
+TEXT ENCODER AND TRAINING
+
+Sentence Transformers all-MiniLM-L6-v2, Apache 2.0, see apache-2.0.txt
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+The local encoder uses the upstream quantized ONNX file and vocabulary.
+The small action, grounding and perception models were trained for Robot.
+
+HuRIC 2.1, Human Robot Interaction Corpus. Copyright 2020 Danilo Croce.
+Apache 2.0, see huric.txt. English frame annotations and commands were
+adapted to train movement and rejection of unsupported tasks.
+https://github.com/crux82/huric/tree/685c87c8d650cf4f0479843153ca48caa9c7bc46
+
+Franka Panda Pick-and-Place, av120. Dataset card specifies MIT.
+https://huggingface.co/datasets/av120/panda-pick-place-lerobot-14-24-53_01-06-2026
+Kinematics and commands in the public Parquet were transformed into relative
+height, transport and gripper motion for training. No source videos included.
+
+BROWSER RUNTIME
+
+The following notices accompany this page in the licenses directory.
+
+Three.js (MIT)                                     three.txt
+meshoptimizer (MIT)                                meshoptimizer.txt
+MuJoCo (Apache 2.0)                                mujoco.txt
+MuJoCo third-party software                         mujoco-third-party.txt
+ONNX Runtime Web (MIT)                              onnxruntime.txt
+ONNX Runtime third-party software                   onnxruntime-third-party.txt
+Lucide and Feather icons (ISC and MIT)              lucide.txt
+Manrope (SIL Open Font License 1.1)                 manrope.txt
+Public Sans (SIL Open Font License 1.1)             public-sans.txt
+JetBrains Mono (SIL Open Font License 1.1)          jetbrains-mono.txt

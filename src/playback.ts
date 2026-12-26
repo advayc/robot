@@ -1,0 +1,64 @@
+import type { World } from './sim/physics'
+import type { Frames } from './sim/motion'
+
+type Pending = { frames: Frames; resolve: () => void; reject: (e: unknown) => void }
+const aborted = () => new DOMException('Playback stopped.', 'AbortError')
+
+/** Keep simulation time independent of display Hz. Never skip physics ticks. */
+export class Playback {
+  private pending?: Pending
+  private remainder = 0
+  private last = 0
+  paused = false
+  speed = 1
+  label = ''
+  onStep?: (phase: string) => void
+  constructor(private world: World) {}
+
+  play(frames: Frames) {
+    if (this.pending) throw new Error('Another movement is running.')
+    this.last = performance.now()
+    return new Promise<void>((resolve, reject) => {
+      this.pending = { frames, resolve, reject }
+    })
+  }
+  cancel() {
+    this.pending?.reject(aborted())
+    this.pending = undefined
+    this.paused = false
+    this.label = ''
+    this.remainder = 0
+  }
+  tick(now: number) {
+    const p = this.pending
+    if (!p) return false
+    const elapsed = Math.min(0.12, Math.max(0, (now - this.last) / 1000))
+    this.last = now
+    if (this.paused) return false
+    this.remainder += elapsed * this.speed
+    let advanced = false
+    try {
+      const dt = this.world.dt
+      while (this.remainder >= dt) {
+        const f = p.frames.next()
+        if (f.done) {
+          this.pending = undefined
+          p.resolve()
+          return advanced
+        }
+        this.label = f.value
+        this.world.step()
+        this.onStep?.(this.label)
+        this.remainder -= dt
+        advanced = true
+        if (this.world.fallen || !Number.isFinite(this.world.pose.z))
+          throw new Error('The robot lost its balance. Reset the scene to stand it up.')
+      }
+    } catch (error) {
+      this.pending = undefined
+      this.remainder = 0
+      p.reject(error)
+    }
+    return advanced
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "n": 100,
+  "correct": {
+    "intent": 95,
+    "references": 99,
+    "comparison": 99,
+    "exact": 94
+  },
+  "exact_by_robot": {
+    "biped": 23,
+    "quad": 23,
+    "spot": 24,
+    "arms": 24
+  },
+  "errors": [
+    {
+      "robot": "biped",
+      "phrase": "quarter turn to the right please",
+      "expected": [
+        "right",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "left",
+        "",
+        "",
+        "none"
+      ],
+      "top_action": "left",
+      "confidence": 0.911
+    },
+    {
+      "robot": "biped",
+      "phrase": "what colors can you make out from there",
+      "expected": [
+        "describe",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "locate",
+        "",
+        "",
+        "none"
+      ],
+      "top_action": "locate",
+      "confidence": 0.669
+    },
+    {
+      "robot": "quad",
+      "phrase": "approach the nearer of blue and green",
+      "expected": [
+        "go",
+        "blue",
+        "green",
+        "nearer"
+      ],
+      "predicted": [
+        "face",
+        "blue",
+        "green",
+        "nearer"
+      ],
+      "top_action": "face",
+      "confidence": 0.7
+    },
+    {
+      "robot": "quad",
+      "phrase": "make a loud barking sound",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "wave",
+        "farthest",
+        "",
+        "none"
+      ],
+      "top_action": "wave",
+      "confidence": 0.569
+    },
+    {
+      "robot": "spot",
+      "phrase": "go stand near whichever is farther yellow or blue",
+      "expected": [
+        "go",
+        "yellow",
+        "blue",
+        "farther"
+      ],
+      "predicted": [
+        "go",
+        "yellow",
+        "blue",
+        "none"
+      ],
+      "top_action": "go",
+      "confidence": 1.0
+    },
+    {
+      "robot": "arms",
+      "phrase": "cut the cube in half",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "place",
+        "",
+        "",
+        "none"
+      ],
+      "top_action": "place",
+      "confidence": 0.994
+    }
+  ]
+}

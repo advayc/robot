@@ -1,0 +1,9 @@
+{"robot":"biped","phrase":"do the welcome ceremony","plan":"face green then wave both hands"}
+{"robot":"biped","phrase":"start our welcome ceremony","plan":"face green then wave both hands"}
+{"robot":"biped","phrase":"begin the welcome ceremony","plan":"face green then wave both hands"}
+{"robot":"quad","phrase":"check both doors","plan":"go to blue then face green"}
+{"robot":"quad","phrase":"check the doors","plan":"go to blue then face green"}
+{"robot":"spot","phrase":"show respect","skill":"bow"}
+{"robot":"spot","phrase":"pay your respects","skill":"bow"}
+{"robot":"arms","phrase":"pack my order","plan":"move red to purple then stack green on red"}
+{"robot":"arms","phrase":"pack up the order","plan":"move red to purple then stack green on red"}

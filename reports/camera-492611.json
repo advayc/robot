@@ -1,0 +1,2166 @@
+{
+  "seed": 492611,
+  "results": [
+    {
+      "body": "biped",
+      "seed": 492611,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 13,
+      "seconds": 8.04,
+      "missMm": 2.62
+    },
+    {
+      "body": "biped",
+      "seed": 496750,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 14,
+      "seconds": 8.71,
+      "missMm": 5.32
+    },
+    {
+      "body": "biped",
+      "seed": 500889,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 14,
+      "seconds": 8.04,
+      "missMm": 15.41
+    },
+    {
+      "body": "biped",
+      "seed": 505028,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 17,
+      "seconds": 10.05,
+      "missMm": 5.85
+    },
+    {
+      "body": "biped",
+      "seed": 509167,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 8.71,
+      "missMm": 2.88
+    },
+    {
+      "body": "biped",
+      "seed": 513306,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 4,
+      "seconds": 2.01,
+      "errorDegrees": 2.37
+    },
+    {
+      "body": "biped",
+      "seed": 517445,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 15,
+      "seconds": 8.71,
+      "missMm": 10.86
+    },
+    {
+      "body": "biped",
+      "seed": 521584,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 6,
+      "seconds": 2.68,
+      "errorDegrees": -2.02
+    },
+    {
+      "body": "biped",
+      "seed": 525723,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 14,
+      "seconds": 8.04,
+      "missMm": 3.34
+    },
+    {
+      "body": "biped",
+      "seed": 529862,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 13,
+      "seconds": 8.04,
+      "missMm": 12.33
+    },
+    {
+      "body": "biped",
+      "seed": 534001,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 8.04,
+      "missMm": 5.02
+    },
+    {
+      "body": "biped",
+      "seed": 538140,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 59,
+      "seconds": 36.18,
+      "missMm": 15.65
+    },
+    {
+      "body": "biped",
+      "seed": 542279,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 11,
+      "seconds": 6.7,
+      "missMm": 4.79
+    },
+    {
+      "body": "biped",
+      "seed": 546418,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 10,
+      "seconds": 6.03,
+      "missMm": 5.42
+    },
+    {
+      "body": "biped",
+      "seed": 550557,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 15,
+      "seconds": 8.71,
+      "missMm": 9.57
+    },
+    {
+      "body": "biped",
+      "seed": 554696,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 16,
+      "seconds": 9.38,
+      "missMm": 6.82
+    },
+    {
+      "body": "biped",
+      "seed": 558835,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 11,
+      "seconds": 6.7,
+      "missMm": 5.81
+    },
+    {
+      "body": "biped",
+      "seed": 562974,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 3,
+      "seconds": 1.34,
+      "errorDegrees": -0.49
+    },
+    {
+      "body": "biped",
+      "seed": 567113,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.7,
+      "missMm": 13.06
+    },
+    {
+      "body": "biped",
+      "seed": 571252,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 6,
+      "seconds": 2.68,
+      "errorDegrees": -2.37
+    },
+    {
+      "body": "biped",
+      "seed": 575391,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 15,
+      "seconds": 8.71,
+      "missMm": 2.43
+    },
+    {
+      "body": "biped",
+      "seed": 579530,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 13,
+      "seconds": 8.04,
+      "missMm": 12.34
+    },
+    {
+      "body": "biped",
+      "seed": 583669,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 8.04,
+      "missMm": 7.14
+    },
+    {
+      "body": "biped",
+      "seed": 587808,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 57,
+      "seconds": 34.84,
+      "missMm": 15.15
+    },
+    {
+      "body": "biped",
+      "seed": 591947,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 10,
+      "seconds": 6.03,
+      "missMm": 19.07
+    },
+    {
+      "body": "biped",
+      "seed": 596086,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 8,
+      "seconds": 4.69,
+      "missMm": 15.59
+    },
+    {
+      "body": "biped",
+      "seed": 600225,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 15,
+      "seconds": 8.71,
+      "missMm": 3.56
+    },
+    {
+      "body": "biped",
+      "seed": 604364,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 13,
+      "seconds": 7.37,
+      "missMm": 17.88
+    },
+    {
+      "body": "biped",
+      "seed": 608503,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 4.69,
+      "missMm": 12.01
+    },
+    {
+      "body": "biped",
+      "seed": 612642,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 6,
+      "seconds": 3.35,
+      "errorDegrees": 0.29
+    },
+    {
+      "body": "biped",
+      "seed": 616781,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.7,
+      "missMm": 12.79
+    },
+    {
+      "body": "biped",
+      "seed": 620920,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 6,
+      "seconds": 2.68,
+      "errorDegrees": 0.3
+    },
+    {
+      "body": "biped",
+      "seed": 625059,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 17,
+      "seconds": 10.05,
+      "missMm": 10
+    },
+    {
+      "body": "biped",
+      "seed": 629198,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 15,
+      "seconds": 9.38,
+      "missMm": 2.89
+    },
+    {
+      "body": "biped",
+      "seed": 633337,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.7,
+      "missMm": 10.22
+    },
+    {
+      "body": "biped",
+      "seed": 637476,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 54,
+      "seconds": 32.83,
+      "missMm": 19.1
+    },
+    {
+      "body": "biped",
+      "seed": 641615,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 10,
+      "seconds": 6.03,
+      "missMm": 18.13
+    },
+    {
+      "body": "biped",
+      "seed": 645754,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 17,
+      "seconds": 10.72,
+      "missMm": 18.32
+    },
+    {
+      "body": "biped",
+      "seed": 649893,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 11,
+      "seconds": 6.03,
+      "missMm": 15.17
+    },
+    {
+      "body": "biped",
+      "seed": 654032,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 16,
+      "seconds": 9.38,
+      "missMm": 14.34
+    },
+    {
+      "body": "biped",
+      "seed": 658171,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 9,
+      "seconds": 5.36,
+      "missMm": 7.46
+    },
+    {
+      "body": "biped",
+      "seed": 662310,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 7,
+      "seconds": 4.02,
+      "errorDegrees": 0.18
+    },
+    {
+      "body": "biped",
+      "seed": 666449,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.7,
+      "missMm": 8.23
+    },
+    {
+      "body": "biped",
+      "seed": 670588,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 7,
+      "seconds": 3.35,
+      "errorDegrees": -1.38
+    },
+    {
+      "body": "biped",
+      "seed": 674727,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 16,
+      "seconds": 9.38,
+      "missMm": 15.81
+    },
+    {
+      "body": "biped",
+      "seed": 678866,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 17,
+      "seconds": 10.72,
+      "missMm": 13.06
+    },
+    {
+      "body": "biped",
+      "seed": 683005,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.7,
+      "missMm": 12.03
+    },
+    {
+      "body": "biped",
+      "seed": 687144,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 58,
+      "seconds": 35.51,
+      "missMm": 19.45
+    },
+    {
+      "body": "quad4",
+      "seed": 691283,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 13,
+      "seconds": 6.6,
+      "missMm": 16.16
+    },
+    {
+      "body": "quad4",
+      "seed": 695422,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 14,
+      "seconds": 7.15,
+      "missMm": 19.45
+    },
+    {
+      "body": "quad4",
+      "seed": 699561,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 11,
+      "seconds": 4.95,
+      "missMm": 20.13
+    },
+    {
+      "body": "quad4",
+      "seed": 703700,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 28.51
+    },
+    {
+      "body": "quad4",
+      "seed": 707839,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.95,
+      "missMm": 25.1
+    },
+    {
+      "body": "quad4",
+      "seed": 711978,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 3,
+      "seconds": 1.1,
+      "errorDegrees": 1.77
+    },
+    {
+      "body": "quad4",
+      "seed": 716117,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.3,
+      "missMm": 18.85
+    },
+    {
+      "body": "quad4",
+      "seed": 720256,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 4,
+      "seconds": 1.1,
+      "errorDegrees": -0.64
+    },
+    {
+      "body": "quad4",
+      "seed": 724395,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 25.81
+    },
+    {
+      "body": "quad4",
+      "seed": 728534,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 11,
+      "seconds": 5.5,
+      "missMm": 12.29
+    },
+    {
+      "body": "quad4",
+      "seed": 732673,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.3,
+      "missMm": 11.29
+    },
+    {
+      "body": "quad4",
+      "seed": 736812,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 52,
+      "seconds": 25.85,
+      "missMm": 30.7
+    },
+    {
+      "body": "quad4",
+      "seed": 740951,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.95,
+      "missMm": 8.58
+    },
+    {
+      "body": "quad4",
+      "seed": 745090,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.05,
+      "missMm": 3.86
+    },
+    {
+      "body": "quad4",
+      "seed": 749229,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 15,
+      "seconds": 7.15,
+      "missMm": 4.83
+    },
+    {
+      "body": "quad4",
+      "seed": 753368,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 16,
+      "seconds": 7.7,
+      "missMm": 28.87
+    },
+    {
+      "body": "quad4",
+      "seed": 757507,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 11,
+      "seconds": 5.5,
+      "missMm": 5.98
+    },
+    {
+      "body": "quad4",
+      "seed": 761646,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 3,
+      "seconds": 1.1,
+      "errorDegrees": -2.95
+    },
+    {
+      "body": "quad4",
+      "seed": 765785,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 6.6,
+      "missMm": 7.25
+    },
+    {
+      "body": "quad4",
+      "seed": 769924,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 4,
+      "seconds": 1.1,
+      "errorDegrees": -0.81
+    },
+    {
+      "body": "quad4",
+      "seed": 774063,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.4,
+      "missMm": 33.16
+    },
+    {
+      "body": "quad4",
+      "seed": 778202,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.95,
+      "missMm": 4.35
+    },
+    {
+      "body": "quad4",
+      "seed": 782341,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.4,
+      "missMm": 19.37
+    },
+    {
+      "body": "quad4",
+      "seed": 786480,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 47,
+      "seconds": 23.1,
+      "missMm": 20.94
+    },
+    {
+      "body": "quad4",
+      "seed": 790619,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 7,
+      "seconds": 3.3,
+      "missMm": 8.37
+    },
+    {
+      "body": "quad4",
+      "seed": 794758,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.95,
+      "missMm": 33.98
+    },
+    {
+      "body": "quad4",
+      "seed": 798897,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.3,
+      "missMm": 25.2
+    },
+    {
+      "body": "quad4",
+      "seed": 803036,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 14,
+      "seconds": 6.6,
+      "missMm": 9.91
+    },
+    {
+      "body": "quad4",
+      "seed": 807175,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.85,
+      "missMm": 21.85
+    },
+    {
+      "body": "quad4",
+      "seed": 811314,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 9,
+      "seconds": 4.4,
+      "errorDegrees": -0.24
+    },
+    {
+      "body": "quad4",
+      "seed": 815453,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 7.47
+    },
+    {
+      "body": "quad4",
+      "seed": 819592,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 6,
+      "seconds": 2.2,
+      "errorDegrees": 0.86
+    },
+    {
+      "body": "quad4",
+      "seed": 823731,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 14,
+      "seconds": 6.6,
+      "missMm": 13.88
+    },
+    {
+      "body": "quad4",
+      "seed": 827870,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 14,
+      "seconds": 7.15,
+      "missMm": 24.55
+    },
+    {
+      "body": "quad4",
+      "seed": 832009,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 6.6,
+      "missMm": 23.75
+    },
+    {
+      "body": "quad4",
+      "seed": 836148,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 48,
+      "seconds": 23.65,
+      "missMm": 31.67
+    },
+    {
+      "body": "quad4",
+      "seed": 840287,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 9,
+      "seconds": 4.4,
+      "missMm": 4.07
+    },
+    {
+      "body": "quad4",
+      "seed": 844426,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.05,
+      "missMm": 14.37
+    },
+    {
+      "body": "quad4",
+      "seed": 848565,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.4,
+      "missMm": 9.95
+    },
+    {
+      "body": "quad4",
+      "seed": 852704,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 15,
+      "seconds": 7.15,
+      "missMm": 19.58
+    },
+    {
+      "body": "quad4",
+      "seed": 856843,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 9,
+      "seconds": 4.4,
+      "missMm": 29.65
+    },
+    {
+      "body": "quad4",
+      "seed": 860982,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 7,
+      "seconds": 3.3,
+      "errorDegrees": 0.1
+    },
+    {
+      "body": "quad4",
+      "seed": 865121,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 7,
+      "seconds": 2.75,
+      "missMm": 4.27
+    },
+    {
+      "body": "quad4",
+      "seed": 869260,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 4,
+      "seconds": 1.1,
+      "errorDegrees": 2.14
+    },
+    {
+      "body": "quad4",
+      "seed": 873399,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 29.79
+    },
+    {
+      "body": "quad4",
+      "seed": 877538,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 11,
+      "seconds": 5.5,
+      "missMm": 28.05
+    },
+    {
+      "body": "quad4",
+      "seed": 881677,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 11,
+      "seconds": 4.95,
+      "missMm": 31.74
+    },
+    {
+      "body": "quad4",
+      "seed": 885816,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 52,
+      "seconds": 25.85,
+      "missMm": 30.51
+    },
+    {
+      "body": "quad6",
+      "seed": 889955,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 13,
+      "seconds": 6.6,
+      "missMm": 18.24
+    },
+    {
+      "body": "quad6",
+      "seed": 894094,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.05,
+      "missMm": 21.86
+    },
+    {
+      "body": "quad6",
+      "seed": 898233,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 13,
+      "seconds": 6.05,
+      "missMm": 22.37
+    },
+    {
+      "body": "quad6",
+      "seed": 902372,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 15,
+      "seconds": 7.15,
+      "missMm": 26.18
+    },
+    {
+      "body": "quad6",
+      "seed": 906511,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 13,
+      "seconds": 6.6,
+      "missMm": 24.37
+    },
+    {
+      "body": "quad6",
+      "seed": 910650,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 5,
+      "seconds": 2.2,
+      "errorDegrees": 0.75
+    },
+    {
+      "body": "quad6",
+      "seed": 914789,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 6.6,
+      "missMm": 16.49
+    },
+    {
+      "body": "quad6",
+      "seed": 918928,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 5,
+      "seconds": 1.65,
+      "errorDegrees": -2.04
+    },
+    {
+      "body": "quad6",
+      "seed": 923067,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 17.96
+    },
+    {
+      "body": "quad6",
+      "seed": 927206,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.95,
+      "missMm": 4
+    },
+    {
+      "body": "quad6",
+      "seed": 931345,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 6.6,
+      "missMm": 4.9
+    },
+    {
+      "body": "quad6",
+      "seed": 935484,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 48,
+      "seconds": 23.65,
+      "missMm": 26.45
+    },
+    {
+      "body": "quad6",
+      "seed": 939623,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 9,
+      "seconds": 4.4,
+      "missMm": 26.63
+    },
+    {
+      "body": "quad6",
+      "seed": 943762,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.85,
+      "missMm": 29.14
+    },
+    {
+      "body": "quad6",
+      "seed": 947901,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 17,
+      "seconds": 8.25,
+      "missMm": 16.23
+    },
+    {
+      "body": "quad6",
+      "seed": 952040,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 11,
+      "seconds": 4.95,
+      "missMm": 14.05
+    },
+    {
+      "body": "quad6",
+      "seed": 956179,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 9,
+      "seconds": 4.4,
+      "missMm": 28.93
+    },
+    {
+      "body": "quad6",
+      "seed": 960318,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 4,
+      "seconds": 1.65,
+      "errorDegrees": 2.15
+    },
+    {
+      "body": "quad6",
+      "seed": 964457,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 28.77
+    },
+    {
+      "body": "quad6",
+      "seed": 968596,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 9,
+      "seconds": 3.85,
+      "errorDegrees": 1.25
+    },
+    {
+      "body": "quad6",
+      "seed": 972735,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.4,
+      "missMm": 22.97
+    },
+    {
+      "body": "quad6",
+      "seed": 976874,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 11,
+      "seconds": 5.5,
+      "missMm": 24.14
+    },
+    {
+      "body": "quad6",
+      "seed": 981013,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 6.9
+    },
+    {
+      "body": "quad6",
+      "seed": 985152,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 52,
+      "seconds": 25.85,
+      "missMm": 33.98
+    },
+    {
+      "body": "quad6",
+      "seed": 989291,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 6,
+      "seconds": 2.75,
+      "missMm": 28.65
+    },
+    {
+      "body": "quad6",
+      "seed": 993430,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 7,
+      "seconds": 3.3,
+      "missMm": 35.05
+    },
+    {
+      "body": "quad6",
+      "seed": 997569,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 11,
+      "seconds": 4.95,
+      "missMm": 7.98
+    },
+    {
+      "body": "quad6",
+      "seed": 1001708,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 13,
+      "seconds": 6.05,
+      "missMm": 15.24
+    },
+    {
+      "body": "quad6",
+      "seed": 1005847,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.85,
+      "missMm": 15.15
+    },
+    {
+      "body": "quad6",
+      "seed": 1009986,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 6,
+      "seconds": 2.75,
+      "errorDegrees": -2.78
+    },
+    {
+      "body": "quad6",
+      "seed": 1014125,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 28.46
+    },
+    {
+      "body": "quad6",
+      "seed": 1018264,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.3,
+      "errorDegrees": -0.28
+    },
+    {
+      "body": "quad6",
+      "seed": 1022403,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 16,
+      "seconds": 7.7,
+      "missMm": 8.33
+    },
+    {
+      "body": "quad6",
+      "seed": 1026542,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 11,
+      "seconds": 5.5,
+      "missMm": 28.74
+    },
+    {
+      "body": "quad6",
+      "seed": 1030681,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.3,
+      "missMm": 18.6
+    },
+    {
+      "body": "quad6",
+      "seed": 1034820,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 54,
+      "seconds": 26.95,
+      "missMm": 21.61
+    },
+    {
+      "body": "quad6",
+      "seed": 1038959,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 13,
+      "seconds": 6.6,
+      "missMm": 17.95
+    },
+    {
+      "body": "quad6",
+      "seed": 1043098,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 13,
+      "seconds": 6.6,
+      "missMm": 21.08
+    },
+    {
+      "body": "quad6",
+      "seed": 1047237,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 28.22
+    },
+    {
+      "body": "quad6",
+      "seed": 1051376,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 14,
+      "seconds": 6.6,
+      "missMm": 11.91
+    },
+    {
+      "body": "quad6",
+      "seed": 1055515,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.85,
+      "missMm": 8.08
+    },
+    {
+      "body": "quad6",
+      "seed": 1059654,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 5,
+      "seconds": 2.2,
+      "errorDegrees": 1.65
+    },
+    {
+      "body": "quad6",
+      "seed": 1063793,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.4,
+      "missMm": 13.44
+    },
+    {
+      "body": "quad6",
+      "seed": 1067932,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 7,
+      "seconds": 2.75,
+      "errorDegrees": -0.95
+    },
+    {
+      "body": "quad6",
+      "seed": 1072071,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.5,
+      "missMm": 28.87
+    },
+    {
+      "body": "quad6",
+      "seed": 1076210,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 12,
+      "seconds": 6.05,
+      "missMm": 9.84
+    },
+    {
+      "body": "quad6",
+      "seed": 1080349,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 9,
+      "seconds": 3.85,
+      "missMm": 26.25
+    },
+    {
+      "body": "quad6",
+      "seed": 1084488,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 54,
+      "seconds": 26.95,
+      "missMm": 27.1
+    },
+    {
+      "body": "spot",
+      "seed": 1088627,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 14,
+      "seconds": 5.88,
+      "missMm": 46.36
+    },
+    {
+      "body": "spot",
+      "seed": 1092766,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 18,
+      "seconds": 7.56,
+      "missMm": 74.5
+    },
+    {
+      "body": "spot",
+      "seed": 1096905,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 18,
+      "seconds": 7.14,
+      "missMm": 26.29
+    },
+    {
+      "body": "spot",
+      "seed": 1101044,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 18,
+      "seconds": 7.14,
+      "missMm": 16.78
+    },
+    {
+      "body": "spot",
+      "seed": 1105183,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 15,
+      "seconds": 6.3,
+      "missMm": 70.46
+    },
+    {
+      "body": "spot",
+      "seed": 1109322,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 5,
+      "seconds": 2.1,
+      "errorDegrees": -0.8
+    },
+    {
+      "body": "spot",
+      "seed": 1113461,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 5.46,
+      "missMm": 9.21
+    },
+    {
+      "body": "spot",
+      "seed": 1117600,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 5,
+      "seconds": 1.68,
+      "errorDegrees": 0.41
+    },
+    {
+      "body": "spot",
+      "seed": 1121739,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 18,
+      "seconds": 7.14,
+      "missMm": 50.14
+    },
+    {
+      "body": "spot",
+      "seed": 1125878,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 12,
+      "seconds": 5.04,
+      "missMm": 54.48
+    },
+    {
+      "body": "spot",
+      "seed": 1130017,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 5.46,
+      "missMm": 15.57
+    },
+    {
+      "body": "spot",
+      "seed": 1134156,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 70,
+      "seconds": 28.98,
+      "missMm": 29.48
+    },
+    {
+      "body": "spot",
+      "seed": 1138295,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 11,
+      "seconds": 4.62,
+      "missMm": 18.38
+    },
+    {
+      "body": "spot",
+      "seed": 1142434,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 14,
+      "seconds": 5.88,
+      "missMm": 30.49
+    },
+    {
+      "body": "spot",
+      "seed": 1146573,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 15,
+      "seconds": 5.88,
+      "missMm": 55.79
+    },
+    {
+      "body": "spot",
+      "seed": 1150712,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 15,
+      "seconds": 5.88,
+      "missMm": 40.63
+    },
+    {
+      "body": "spot",
+      "seed": 1154851,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 10,
+      "seconds": 4.2,
+      "missMm": 34.39
+    },
+    {
+      "body": "spot",
+      "seed": 1158990,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.36,
+      "errorDegrees": 1.09
+    },
+    {
+      "body": "spot",
+      "seed": 1163129,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 19,
+      "seconds": 7.56,
+      "missMm": 53.18
+    },
+    {
+      "body": "spot",
+      "seed": 1167268,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 8,
+      "seconds": 2.94,
+      "errorDegrees": 0.99
+    },
+    {
+      "body": "spot",
+      "seed": 1171407,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 17,
+      "seconds": 6.72,
+      "missMm": 30.35
+    },
+    {
+      "body": "spot",
+      "seed": 1175546,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 14,
+      "seconds": 5.88,
+      "missMm": 35.13
+    },
+    {
+      "body": "spot",
+      "seed": 1179685,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 22,
+      "seconds": 8.82,
+      "missMm": 32.69
+    },
+    {
+      "body": "spot",
+      "seed": 1183824,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 72,
+      "seconds": 29.82,
+      "missMm": 75.09
+    },
+    {
+      "body": "spot",
+      "seed": 1187963,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 11,
+      "seconds": 4.62,
+      "missMm": 120.56
+    },
+    {
+      "body": "spot",
+      "seed": 1192102,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 15,
+      "seconds": 6.3,
+      "missMm": 31.21
+    },
+    {
+      "body": "spot",
+      "seed": 1196241,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 12,
+      "seconds": 4.62,
+      "missMm": 46.42
+    },
+    {
+      "body": "spot",
+      "seed": 1200380,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 19,
+      "seconds": 7.56,
+      "missMm": 36.94
+    },
+    {
+      "body": "spot",
+      "seed": 1204519,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 11,
+      "seconds": 4.62,
+      "missMm": 102.68
+    },
+    {
+      "body": "spot",
+      "seed": 1208658,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.36,
+      "errorDegrees": 0.18
+    },
+    {
+      "body": "spot",
+      "seed": 1212797,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 15,
+      "seconds": 5.88,
+      "missMm": 36.87
+    },
+    {
+      "body": "spot",
+      "seed": 1216936,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 12,
+      "seconds": 4.62,
+      "errorDegrees": 0.8
+    },
+    {
+      "body": "spot",
+      "seed": 1221075,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 18,
+      "seconds": 7.14,
+      "missMm": 82.15
+    },
+    {
+      "body": "spot",
+      "seed": 1225214,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 19,
+      "seconds": 7.98,
+      "missMm": 33.25
+    },
+    {
+      "body": "spot",
+      "seed": 1229353,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 14,
+      "seconds": 5.46,
+      "missMm": 12.06
+    },
+    {
+      "body": "spot",
+      "seed": 1233492,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 81,
+      "seconds": 33.6,
+      "missMm": 62.66
+    },
+    {
+      "body": "spot",
+      "seed": 1237631,
+      "command": "visit the blue circle",
+      "ok": true,
+      "calls": 18,
+      "seconds": 7.56,
+      "missMm": 7.67
+    },
+    {
+      "body": "spot",
+      "seed": 1241770,
+      "command": "walk over to the red marker",
+      "ok": true,
+      "calls": 20,
+      "seconds": 8.4,
+      "missMm": 106.62
+    },
+    {
+      "body": "spot",
+      "seed": 1245909,
+      "command": "go to the closest target",
+      "ok": true,
+      "calls": 13,
+      "seconds": 5.04,
+      "missMm": 23.21
+    },
+    {
+      "body": "spot",
+      "seed": 1250048,
+      "command": "walk to the farthest marker",
+      "ok": true,
+      "calls": 20,
+      "seconds": 7.98,
+      "missMm": 85.16
+    },
+    {
+      "body": "spot",
+      "seed": 1254187,
+      "command": "stand between green and blue",
+      "ok": true,
+      "calls": 13,
+      "seconds": 5.46,
+      "missMm": 53.05
+    },
+    {
+      "body": "spot",
+      "seed": 1258326,
+      "command": "face the yellow marker",
+      "ok": true,
+      "calls": 8,
+      "seconds": 3.36,
+      "errorDegrees": 1.58
+    },
+    {
+      "body": "spot",
+      "seed": 1262465,
+      "command": "walk to the closer of red and blue",
+      "ok": true,
+      "calls": 15,
+      "seconds": 5.88,
+      "missMm": 19.47
+    },
+    {
+      "body": "spot",
+      "seed": 1266604,
+      "command": "face the farther of red and blue",
+      "ok": true,
+      "calls": 2,
+      "seconds": 0,
+      "errorDegrees": 0.67
+    },
+    {
+      "body": "spot",
+      "seed": 1270743,
+      "command": "go to the leftmost marker",
+      "ok": true,
+      "calls": 18,
+      "seconds": 7.14,
+      "missMm": 86.05
+    },
+    {
+      "body": "spot",
+      "seed": 1274882,
+      "command": "if red is closer than blue, walk to yellow, otherwise walk to green",
+      "ok": true,
+      "calls": 17,
+      "seconds": 7.14,
+      "missMm": 93.52
+    },
+    {
+      "body": "spot",
+      "seed": 1279021,
+      "command": "go to the marker nearest to blue",
+      "ok": true,
+      "calls": 17,
+      "seconds": 6.72,
+      "missMm": 64.68
+    },
+    {
+      "body": "spot",
+      "seed": 1283160,
+      "command": "visit every marker",
+      "ok": true,
+      "calls": 71,
+      "seconds": 29.4,
+      "missMm": 86.36
+    },
+    {
+      "body": "arms",
+      "seed": 1287299,
+      "command": "move red to yellow",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.644,
+      "missMm": 2.29
+    },
+    {
+      "body": "arms",
+      "seed": 1291438,
+      "command": "place blue on orange",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.63,
+      "missMm": 3.94
+    },
+    {
+      "body": "arms",
+      "seed": 1295577,
+      "command": "stack red on blue",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.464,
+      "missMm": 2.87
+    },
+    {
+      "body": "arms",
+      "seed": 1299716,
+      "command": "pick up green then put it on purple",
+      "ok": true,
+      "calls": 2,
+      "seconds": 7.546,
+      "missMm": 3.74
+    },
+    {
+      "body": "arms",
+      "seed": 1303855,
+      "command": "sort all three cubes",
+      "ok": true,
+      "calls": 1,
+      "seconds": 24.006,
+      "missMm": 0.69
+    },
+    {
+      "body": "arms",
+      "seed": 1307994,
+      "command": "move green to orange then stack blue on green",
+      "ok": true,
+      "calls": 2,
+      "seconds": 17.422,
+      "missMm": 3.7
+    },
+    {
+      "body": "arms",
+      "seed": 1312133,
+      "command": "build a tower of blocks",
+      "ok": true,
+      "calls": 3,
+      "seconds": 16.916,
+      "missMm": 1.36
+    },
+    {
+      "body": "arms",
+      "seed": 1316272,
+      "command": "build a tower then sort all three cubes",
+      "ok": true,
+      "calls": 8,
+      "seconds": 42.814,
+      "missMm": 5.35
+    },
+    {
+      "body": "arms",
+      "seed": 1320411,
+      "command": "move the nearest cube to orange",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.64,
+      "missMm": 4.41
+    },
+    {
+      "body": "arms",
+      "seed": 1324550,
+      "command": "take the leftmost cube to the rightmost pad",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.784,
+      "missMm": 3.26
+    },
+    {
+      "body": "arms",
+      "seed": 1328689,
+      "command": "stack red on blue then move red to yellow",
+      "ok": true,
+      "calls": 2,
+      "seconds": 17.062,
+      "missMm": 2.15
+    },
+    {
+      "body": "arms",
+      "seed": 1332828,
+      "command": "if you see green, move green to orange, otherwise move blue to yellow",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.634,
+      "missMm": 4.07
+    },
+    {
+      "body": "arms",
+      "seed": 1336967,
+      "command": "move red to yellow",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.576,
+      "missMm": 2.17
+    },
+    {
+      "body": "arms",
+      "seed": 1341106,
+      "command": "place blue on orange",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.752,
+      "missMm": 3.63
+    },
+    {
+      "body": "arms",
+      "seed": 1345245,
+      "command": "stack red on blue",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.452,
+      "missMm": 2.36
+    },
+    {
+      "body": "arms",
+      "seed": 1349384,
+      "command": "pick up green then put it on purple",
+      "ok": true,
+      "calls": 2,
+      "seconds": 8.776,
+      "missMm": 3.28
+    },
+    {
+      "body": "arms",
+      "seed": 1353523,
+      "command": "sort all three cubes",
+      "ok": true,
+      "calls": 1,
+      "seconds": 16.062,
+      "missMm": 4.39
+    },
+    {
+      "body": "arms",
+      "seed": 1357662,
+      "command": "move green to orange then stack blue on green",
+      "ok": true,
+      "calls": 2,
+      "seconds": 16.296,
+      "missMm": 2.36
+    },
+    {
+      "body": "arms",
+      "seed": 1361801,
+      "command": "build a tower of blocks",
+      "ok": true,
+      "calls": 3,
+      "seconds": 16.922,
+      "missMm": 6.27
+    },
+    {
+      "body": "arms",
+      "seed": 1365940,
+      "command": "build a tower then sort all three cubes",
+      "ok": true,
+      "calls": 8,
+      "seconds": 41.738,
+      "missMm": 2.89
+    },
+    {
+      "body": "arms",
+      "seed": 1370079,
+      "command": "move the nearest cube to orange",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.54,
+      "missMm": 0.87
+    },
+    {
+      "body": "arms",
+      "seed": 1374218,
+      "command": "take the leftmost cube to the rightmost pad",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.776,
+      "missMm": 3.79
+    },
+    {
+      "body": "arms",
+      "seed": 1378357,
+      "command": "stack red on blue then move red to yellow",
+      "ok": true,
+      "calls": 2,
+      "seconds": 17.23,
+      "missMm": 3.41
+    },
+    {
+      "body": "arms",
+      "seed": 1382496,
+      "command": "if you see green, move green to orange, otherwise move blue to yellow",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.774,
+      "missMm": 2.9
+    },
+    {
+      "body": "arms",
+      "seed": 1386635,
+      "command": "move red to yellow",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.634,
+      "missMm": 3.56
+    },
+    {
+      "body": "arms",
+      "seed": 1390774,
+      "command": "place blue on orange",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.626,
+      "missMm": 1.47
+    },
+    {
+      "body": "arms",
+      "seed": 1394913,
+      "command": "stack red on blue",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.452,
+      "missMm": 1.45
+    },
+    {
+      "body": "arms",
+      "seed": 1399052,
+      "command": "pick up green then put it on purple",
+      "ok": true,
+      "calls": 2,
+      "seconds": 8.634,
+      "missMm": 1.31
+    },
+    {
+      "body": "arms",
+      "seed": 1403191,
+      "command": "sort all three cubes",
+      "ok": true,
+      "calls": 1,
+      "seconds": 25.99,
+      "missMm": 2.9
+    },
+    {
+      "body": "arms",
+      "seed": 1407330,
+      "command": "move green to orange then stack blue on green",
+      "ok": true,
+      "calls": 2,
+      "seconds": 17.266,
+      "missMm": 1.71
+    },
+    {
+      "body": "arms",
+      "seed": 1411469,
+      "command": "build a tower of blocks",
+      "ok": true,
+      "calls": 3,
+      "seconds": 16.926,
+      "missMm": 1.71
+    },
+    {
+      "body": "arms",
+      "seed": 1415608,
+      "command": "build a tower then sort all three cubes",
+      "ok": true,
+      "calls": 8,
+      "seconds": 41.774,
+      "missMm": 3.67
+    },
+    {
+      "body": "arms",
+      "seed": 1419747,
+      "command": "move the nearest cube to orange",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.61,
+      "missMm": 3
+    },
+    {
+      "body": "arms",
+      "seed": 1423886,
+      "command": "take the leftmost cube to the rightmost pad",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.784,
+      "missMm": 4.41
+    },
+    {
+      "body": "arms",
+      "seed": 1428025,
+      "command": "stack red on blue then move red to yellow",
+      "ok": true,
+      "calls": 2,
+      "seconds": 16.168,
+      "missMm": 3.07
+    },
+    {
+      "body": "arms",
+      "seed": 1432164,
+      "command": "if you see green, move green to orange, otherwise move blue to yellow",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.63,
+      "missMm": 3.31
+    },
+    {
+      "body": "arms",
+      "seed": 1436303,
+      "command": "move red to yellow",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.626,
+      "missMm": 1.69
+    },
+    {
+      "body": "arms",
+      "seed": 1440442,
+      "command": "place blue on orange",
+      "ok": true,
+      "calls": 1,
+      "seconds": 7.51,
+      "missMm": 2.69
+    },
+    {
+      "body": "arms",
+      "seed": 1444581,
+      "command": "stack red on blue",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.472,
+      "missMm": 2.01
+    },
+    {
+      "body": "arms",
+      "seed": 1448720,
+      "command": "pick up green then put it on purple",
+      "ok": true,
+      "calls": 2,
+      "seconds": 8.774,
+      "missMm": 3.5
+    },
+    {
+      "body": "arms",
+      "seed": 1452859,
+      "command": "sort all three cubes",
+      "ok": true,
+      "calls": 1,
+      "seconds": 23.734,
+      "missMm": 2.18
+    },
+    {
+      "body": "arms",
+      "seed": 1456998,
+      "command": "move green to orange then stack blue on green",
+      "ok": true,
+      "calls": 2,
+      "seconds": 16.148,
+      "missMm": 3.16
+    },
+    {
+      "body": "arms",
+      "seed": 1461137,
+      "command": "build a tower of blocks",
+      "ok": true,
+      "calls": 3,
+      "seconds": 16.94,
+      "missMm": 0.63
+    },
+    {
+      "body": "arms",
+      "seed": 1465276,
+      "command": "build a tower then sort all three cubes",
+      "ok": true,
+      "calls": 8,
+      "seconds": 41.694,
+      "missMm": 2.92
+    },
+    {
+      "body": "arms",
+      "seed": 1469415,
+      "command": "move the nearest cube to orange",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.626,
+      "missMm": 3.73
+    },
+    {
+      "body": "arms",
+      "seed": 1473554,
+      "command": "take the leftmost cube to the rightmost pad",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.774,
+      "missMm": 2.91
+    },
+    {
+      "body": "arms",
+      "seed": 1477693,
+      "command": "stack red on blue then move red to yellow",
+      "ok": true,
+      "calls": 2,
+      "seconds": 17.024,
+      "missMm": 1.43
+    },
+    {
+      "body": "arms",
+      "seed": 1481832,
+      "command": "if you see green, move green to orange, otherwise move blue to yellow",
+      "ok": true,
+      "calls": 1,
+      "seconds": 8.626,
+      "missMm": 3.17
+    }
+  ],
+  "errors": []
+}

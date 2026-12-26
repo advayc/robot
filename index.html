@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fdfdfc" />
+    <script>
+      // Set the page and browser chrome before the first paint, even on a cold start.
+      let preference
+      try {
+        preference = localStorage.getItem('robot.theme')
+      } catch {}
+      const dark =
+        preference === 'dark' ||
+        (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#12171d' : '#fdfdfc'
+    </script>
+    <meta
+      name="description"
+      content="Drive four simulated robots with natural language and train new routines locally."
+    />
+    <link rel="icon" href="data:," />
+    <title>Robot — Motion lab</title>
+  </head>
+  <body>
+    <header id="bar">
+      <span class="brand">robot</span>
+      <nav aria-label="Choose a robot">
+        <button data-robot="biped" aria-pressed="true">Biped</button>
+        <button data-robot="quad" aria-pressed="false">Quadruped</button>
+        <button data-robot="spot" aria-pressed="false">Spot</button>
+        <button data-robot="arms" aria-pressed="false">Twin arms</button>
+      </nav>
+      <div class="header-tools">
+        <button class="wide-tool" id="train" data-panel="teach">
+          <i data-icon="graduationCap"></i>Teach
+        </button>
+        <button
+          type="button"
+          class="icon"
+          id="theme"
+          aria-label="Switch to dark mode"
+          title="Switch to dark mode"
+        >
+          <i data-icon="moon"></i>
+        </button>
+        <button class="icon" data-panel="guide" aria-label="Open the guide" title="Guide">
+          <i data-icon="circleHelp"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="viewer" id="viewer" aria-label="3D simulation">
+        <canvas
+          id="scene"
+          tabindex="0"
+          aria-label="Orbit the robot with drag, zoom with the wheel, or use the camera buttons."
+        ></canvas>
+        <div class="caption">
+          <h1 id="name">Biped</h1>
+          <p id="description">Arduino &middot; 7 servos</p>
+          <button
+            id="variant"
+            hidden
+            title="Switch between the four and six motor versions"
+            aria-label="Change quadruped configuration"
+          >
+            <span>4 servos</span><i data-icon="repeat2"></i>
+          </button>
+        </div>
+        <div class="view-options toolbar">
+          <button
+            aria-pressed="true"
+            id="grid"
+            class="icon switch"
+            title="Toggle grid"
+            aria-label="Show grid"
+          >
+            <i data-icon="grid2X2"></i>
+          </button>
+          <button
+            aria-pressed="true"
+            id="trail"
+            class="icon switch"
+            title="Toggle path"
+            aria-label="Show path"
+          >
+            <i data-icon="route"></i>
+          </button>
+          <button id="full" class="icon" title="Expand viewer" aria-label="Expand viewer">
+            <i data-icon="maximize"></i>
+          </button>
+        </div>
+        <div id="loading" role="status">
+          <span class="loader"></span><span id="load-text">Loading simulation</span>
+        </div>
+        <div id="film-status" hidden>
+          <span></span
+          ><button class="icon" id="film-stop" title="End demonstration" aria-label="End demonstration">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <div class="transport">
+          <div class="toolbar">
+            <button class="icon" id="reset" title="Reset scene (R)" aria-label="Reset scene">
+              <i data-icon="rotateCcw"></i>
+            </button>
+            <button class="icon" id="shuffle" title="Shuffle targets" aria-label="Shuffle targets">
+              <i data-icon="shuffle"></i>
+            </button>
+          </div>
+          <div class="toolbar cameras" role="group" aria-label="Camera">
+            <button data-view="orbit" aria-pressed="true" aria-label="Orbit" title="Orbit (1)">
+              <i data-icon="orbit"></i><span>Orbit</span>
+            </button>
+            <button data-view="top" aria-pressed="false" aria-label="Overhead" title="Overhead (2)">
+              <i data-icon="scan"></i><span>Overhead</span>
+            </button>
+            <button data-view="follow" aria-pressed="false" aria-label="Follow" title="Follow (3)">
+              <i data-icon="focus"></i><span>Follow</span>
+            </button>
+          </div>
+          <div class="toolbar toggles">
+            <button class="icon" id="pause" title="Pause (Space)" aria-label="Pause" disabled>
+              <i data-icon="pause"></i>
+            </button>
+            <label class="speed">
+              <select id="speed" aria-label="Simulation speed" title="Simulation speed">
+                <option value="0.5">0.5×</option>
+                <option selected value="1">1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+              <i data-icon="chevronDown"></i>
+            </label>
+          </div>
+        </div>
+      </section>
+      <aside id="rail" aria-label="Workbench">
+        <section id="commands" class="pane">
+          <div class="pane-title">
+            <h2>Instructions</h2>
+            <span class="status" id="status" role="status" data-state="loading">Loading</span>
+          </div>
+          <form class="prompt" id="command-form">
+            <label class="visually-hidden" for="prompt">Instruction</label>
+            <textarea
+              id="prompt"
+              maxlength="600"
+              rows="2"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Tell the robot what to do…"
+              enterkeyhint="go"
+            >
+Walk to the red marker, then wave.</textarea>
+            <div class="prompt-bar">
+              <button type="button" id="clear" class="text muted" title="Clear instruction">Clear</button>
+              <button id="stop" class="primary" type="button" hidden>
+                <i data-icon="square"></i>Stop
+              </button>
+              <button id="run" class="primary" type="submit" disabled><i data-icon="play"></i>Run</button>
+            </div>
+          </form>
+          <div id="progress" hidden role="status">
+            <span id="activity"></span><span id="phase"></span>
+          </div>
+          <p id="answer" role="status" hidden></p>
+          <p id="problem" role="alert" hidden></p>
+          <section class="examples">
+            <div class="row-title">
+              <h3>Try a command</h3>
+              <button id="more" class="text"><i data-icon="refreshCw"></i>More</button>
+            </div>
+            <div id="suggestions"></div>
+          </section>
+          <section class="observe">
+            <div class="row-title">
+              <h3>Robot vision</h3>
+              <button class="text" data-panel="inspect">
+                Inspect joints<i data-icon="arrowUpRight"></i>
+              </button>
+            </div>
+            <div class="readout">
+              <button
+                id="map"
+                aria-label="Switch to overhead camera"
+                title="Show overhead view and drag markers"
+              >
+                <canvas id="sensor" width="288" height="288"></canvas>
+              </button>
+              <dl class="metrics">
+                <div>
+                  <dt id="lbl-a">Position X</dt>
+                  <dd id="coord-a">0.000 m</dd>
+                </div>
+                <div>
+                  <dt id="lbl-b">Position Y</dt>
+                  <dd id="coord-b">0.000 m</dd>
+                </div>
+                <div>
+                  <dt id="lbl-c">Heading</dt>
+                  <dd id="coord-c">0.0°</dd>
+                </div>
+                <div>
+                  <dt>Sim time</dt>
+                  <dd id="time">0.00 s</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+          <button id="tour" class="tour" disabled>
+            <i data-icon="clapperboard"></i>Watch live demo<i data-icon="arrowRight"></i>
+          </button>
+        </section>
+        <section id="inspect" class="pane" hidden>
+          <button class="back text" data-panel="commands">
+            <i data-icon="chevronLeft"></i>Instructions
+          </button>
+          <div class="pane-title"><h2>Joint inspector</h2></div>
+          <p class="explain">
+            Point to a joint to locate it on the model. Select it to keep it highlighted.
+          </p>
+          <button id="save-run" class="secondary" disabled>
+            <i data-icon="download"></i>Save demonstration
+          </button>
+          <p class="explain recording-note">
+            After a run, save its camera frames, actions and 20 Hz joint samples for training. The next
+            run replaces this one.
+          </p>
+          <div class="joint-header"><span>Joint</span><span>Target</span><span>Actual</span></div>
+          <div id="joints"></div>
+          <h3>Last decision</h3>
+          <p class="explain" id="last-decision">Run a command to see the policy’s output.</p>
+          <div class="row-title">
+            <h3>Model camera</h3>
+            <span class="number">96 × 96 RGB</span>
+          </div>
+          <canvas id="raw" width="96" height="96" aria-label="Raw overhead camera input"></canvas>
+          <p class="explain">
+            The policy sees targets and blocks from above. It receives the robot’s position and heading
+            separately.
+          </p>
+        </section>
+        <section id="teach" class="pane" hidden>
+          <button class="back text" data-panel="commands">
+            <i data-icon="chevronLeft"></i>Instructions
+          </button>
+          <div class="pane-title">
+            <h2>Teach <span id="student">Biped</span></h2>
+          </div>
+          <p class="explain">
+            Train a new cue from one or more examples. Your examples stay in this browser.
+          </p>
+          <form id="teach-form">
+            <label for="cue">When I say</label>
+            <input
+              id="cue"
+              maxlength="130"
+              required
+              placeholder="Start the welcome ceremony"
+              autocomplete="off"
+            />
+            <label for="action">Respond with</label>
+            <select id="action"></select>
+            <div id="sequence">
+              <label for="routine" class="visually-hidden">Actions to perform</label>
+              <textarea
+                rows="3"
+                id="routine"
+                maxlength="600"
+                required
+                placeholder="Face green, then wave both hands"
+              ></textarea>
+              <button type="button" class="text" id="copy">Use current instruction</button>
+            </div>
+            <div id="pose-editor" hidden>
+              <p class="explain">
+                Adjust one or more joints, then save a pose. The movement starts and ends at rest. Your
+                preview runs in a separate simulation.
+              </p>
+              <div class="pose-title">
+                <label for="pose-joint">Joint</label
+                ><button class="text" type="button" id="pose-rest">Return to rest</button>
+              </div>
+              <select id="pose-joint"></select>
+              <div class="pose-adjust">
+                <label for="pose-angle" class="visually-hidden">Joint position</label>
+                <input id="pose-angle" type="range" step="1" />
+                <output for="pose-angle" id="pose-number" class="number">0°</output>
+              </div>
+              <div class="pose-title">
+                <label for="pose-seconds">Time to reach pose</label>
+                <select id="pose-seconds">
+                  <option value="0.4">0.4 s</option>
+                  <option selected value="0.8">0.8 s</option>
+                  <option value="1.2">1.2 s</option>
+                  <option value="1.6">1.6 s</option>
+                  <option value="2">2 s</option>
+                </select>
+              </div>
+              <div class="pose-title">
+                <button type="button" class="secondary" id="pose-add">Add pose</button>
+                <span id="pose-count" class="number" role="status">0 / 10 poses</span>
+              </div>
+              <div class="pose-title">
+                <button type="button" class="text" id="pose-undo">Undo last pose</button
+                ><button type="button" class="text" id="pose-preview">Preview</button>
+              </div>
+              <p id="pose-notice" class="explain" role="status" hidden></p>
+            </div>
+            <button class="primary" type="submit" id="learn">
+              <i data-icon="graduationCap"></i>Train locally
+            </button>
+          </form>
+          <div id="teach-outcome" role="status" hidden></div>
+          <div class="row-title">
+            <h3>My examples</h3>
+            <button class="text" id="export" disabled>Export all<i data-icon="download"></i></button>
+          </div>
+          <div id="saved"></div>
+          <h3>Fine-tuned model</h3>
+          <p class="explain">
+            Export your examples to fine-tune the neural policy in Python. Import the resulting ONNX file
+            here, or load a JSONL file of examples.
+          </p>
+          <p class="model-name" id="model-name">Using the built-in policy</p>
+          <div class="files">
+            <button class="secondary" id="import"><i data-icon="upload"></i>Import file</button>
+            <input id="file" type="file" accept=".onnx,.jsonl" hidden />
+            <button id="revert" class="text" hidden>Restore original</button>
+          </div>
+          <p id="file-result" role="status" hidden></p>
+        </section>
+        <section id="guide" class="pane" hidden>
+          <button class="back text" data-panel="commands">
+            <i data-icon="chevronLeft"></i>Instructions
+          </button>
+          <div class="pane-title"><h2>Using Robot</h2></div>
+          <p class="explain">
+            Choose a body, type an instruction and press Enter. Use “then” for a sequence, or “twice” to
+            repeat a motion.
+          </p>
+          <h3>Walking</h3>
+          <p class="explain">
+            Try “turn right 45 degrees, then walk forward 20 cm” or “stand between green and blue”. Drag a
+            marker to move the goal, even mid-walk. Shuffle to try a fresh layout. Steps and angles are
+            approximate.
+          </p>
+          <h3>Ask about the scene</h3>
+          <p class="explain">
+            Ask “Where is blue?” or “Which marker is closest?” Follow up with “go there” to use that
+            answer. Try “If red is closer than blue, wave, otherwise march” or “Visit every marker”. Left
+            and right are relative to the robot. Visual measurements are estimates.
+          </p>
+          <h3>Manipulation</h3>
+          <p class="explain">
+            The arms can lift red, green and blue cubes. Try “move green to purple” or “stack red on
+            blue”. Sorting pairs red with yellow, green with purple and blue with orange. Try “build a
+            tower, then sort all the cubes” from a clear surface.
+          </p>
+          <h3>Teach a movement</h3>
+          <p class="explain">
+            Open Teach, give the motion a name and choose “A new joint movement”. Adjust a joint, add a
+            pose and repeat. Preview it before training. Smaller angles help the walkers balance.
+          </p>
+          <h3>What the model sees</h3>
+          <p class="explain">
+            A local vision-language-action policy reads your text, a top-down image and the robot’s pose.
+            It picks tasks, targets and movements. MuJoCo simulates the joints, contact and gravity.
+          </p>
+          <p class="explain">
+            The map adds a heading arrow to the camera feed. Inspect joints to see the raw image. The
+            camera keeps the same lighting in light and dark mode. The model works with this scene’s
+            colored targets and a limited set of skills. It can misunderstand unfamiliar commands.
+          </p>
+          <h3>The robots</h3>
+          <p class="explain">
+            The two walkers were reconstructed from the original Arduino sketches. Dimensions and masses
+            are estimates. Spot and the two Franka Panda arms use models adapted from MuJoCo Menagerie.
+          </p>
+          <h3>Controls</h3>
+          <dl class="shortcuts">
+            <div>
+              <dt>Orbit or zoom</dt>
+              <dd>Drag or scroll</dd>
+            </div>
+            <div>
+              <dt>Pan</dt>
+              <dd>Right drag</dd>
+            </div>
+            <div>
+              <dt>Run an instruction</dt>
+              <dd>Enter</dd>
+            </div>
+            <div>
+              <dt>Pause or resume</dt>
+              <dd>Space</dd>
+            </div>
+            <div>
+              <dt>Camera views</dt>
+              <dd>1 / 2 / 3</dd>
+            </div>
+            <div>
+              <dt>Stop or go back</dt>
+              <dd>Esc</dd>
+            </div>
+            <div>
+              <dt>Reset</dt>
+              <dd>R</dd>
+            </div>
+          </dl>
+          <label class="quality"
+            ><input id="quality" type="checkbox" checked /> Detailed ambient shadows</label
+          >
+          <a href="licenses/index.txt" target="_blank" rel="noopener"
+            >Models and licenses<i data-icon="arrowUpRight"></i
+          ></a>
+        </section>
+      </aside>
+    </main>
+    <noscript>Robot needs JavaScript and WebGL 2 to run the simulation.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

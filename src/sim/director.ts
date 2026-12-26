@@ -1,0 +1,395 @@
+import { perform } from '../model/movement'
+import { contextualize, describe, isQuestion } from '../model/dialogue'
+import { type Clause, angleOf, lengthOf, handedness, parse, conditional } from '../model/commands'
+import {
+  type Decision,
+  type Color,
+  type Motor,
+  type Observation,
+  type Inference,
+  type ObjectPoint,
+  type Skill,
+  type Crop,
+  names,
+  cube,
+  cubeColors,
+  pads,
+} from '../model/types'
+import { comparison, ground, itinerary, predicate, selected, spatial } from '../model/spatial'
+import { Arms } from './arms'
+import { distance, direction, wrap, type Point, type World } from './physics'
+import { Locomotion, hold, stepSize, stride, type Frames } from './motion'
+
+export interface Output {
+  camera(): Uint8Array
+  observe?(observation: Observation): (d: Decision) => void
+  motor?(decision: Decision, motor: Motor): void
+  detail?(crop: Crop): Uint8Array
+  play(frames: Frames): Promise<void>
+  onDecision?(decision: Decision, clause: Clause, index: number, total: number): void
+  answer?(text: string): void
+  check?(): void
+}
+export const armSkills: Skill[] = [
+  'go',
+  'face',
+  'wave',
+  'dance',
+  'look',
+  'home',
+  'stand',
+  'pick',
+  'place',
+  'stack',
+  'transfer',
+  'sort',
+  'open',
+  'close',
+  'stop',
+  'wait',
+  'locate',
+  'describe',
+  'tower',
+  'salute',
+]
+export const mobileSkills: Skill[] = [
+  'go',
+  'face',
+  'orbit',
+  'between',
+  'patrol',
+  'home',
+  'forward',
+  'back',
+  'left',
+  'right',
+  'spin',
+  'slideLeft',
+  'slideRight',
+  'wave',
+  'dance',
+  'march',
+  'tap',
+  'shake',
+  'look',
+  'stand',
+  'stop',
+  'wait',
+  'locate',
+  'describe',
+  'route',
+]
+const gestures: Skill[] = [
+  'wave',
+  'dance',
+  'march',
+  'tap',
+  'tiptoe',
+  'bow',
+  'sit',
+  'stand',
+  'shake',
+  'pushup',
+  'look',
+  'salute',
+]
+
+export function allowed(kind: World['kind']): Skill[] {
+  return kind === 'arms'
+    ? armSkills
+    : [
+        ...mobileSkills,
+        ...(kind === 'biped'
+          ? (['tiptoe', 'salute', 'pushup'] as Skill[])
+          : (['bow', 'sit', 'pushup'] as Skill[])),
+      ]
+}
+
+function resolve(d: Decision, n = 0): ObjectPoint {
+  const target = d.targets[n]
+  if (!target) {
+    if (d.references[n])
+      throw new Error(
+        'I can’t see ' +
+          (d.references[n] === 'orange' ? 'an ' : 'a ') +
+          d.references[n] +
+          ' target in this scene.',
+      )
+    throw new Error(n ? 'Please include a second target.' : 'Which target? Try naming a visible color.')
+  }
+  return target
+}
+
+export class Director {
+  w: World
+  policy: Inference
+  leg: Locomotion
+  arms: Arms
+  private subject?: Color
+  private destination?: Color
+  constructor(world: World, policy: Inference) {
+    this.w = world
+    this.policy = policy
+    this.leg = new Locomotion(world)
+    this.arms = new Arms(world)
+  }
+
+  async run(input: string, io: Output, basic = false): Promise<number> {
+    const branch = conditional(input)
+    if (branch) {
+      const d = await this.read(branch.predicate, io, true)
+      const { yes, answer } = predicate(d, this.w, branch.predicate)
+      const point = selected(d, this.w)
+      if (point) this.subject = this.destination = point.color
+      const follow = yes ? branch.yes : branch.no
+      io.answer?.(answer + (follow ? '' : ' No action requested.'))
+      if (!follow) return 1
+      return this.run(follow, io, basic)
+    }
+    const steps = parse(input)
+    let executed = 0
+    for (const [index, clause] of steps.entries()) {
+      io.check?.()
+      for (let repeat = 0; repeat < clause.repeat; repeat++) {
+        const command = contextualize(clause.text, this.subject, this.destination)
+        const predict = async (text = command) => {
+          const d = await this.read(text, io, basic || text !== command)
+          io.onDecision?.(d, clause, index, steps.length)
+          return d
+        }
+        const d = await predict()
+        if (isQuestion(command) && !['describe', 'locate'].includes(d.skill)) {
+          throw new Error('I can describe visible objects and their positions. Try “Where is blue?”')
+        }
+        if (d.movement && !basic && d.confidence >= 0.5) {
+          if (this.arms.held)
+            throw new Error('Put down the held block before playing a learned movement.')
+          await io.play(this.leg.ready())
+          await io.play(perform(this.w, d.movement))
+          executed++
+          continue
+        }
+        if (d.program && !basic && d.confidence >= 0.5) {
+          const nested = await this.run(d.program, io, true)
+          executed += nested
+          if (executed > 48) throw new Error('Split longer routines into shorter commands.')
+          continue
+        }
+        const skill = d.skill
+        if (skill === 'unknown' || d.confidence < 0.5)
+          throw new Error(
+            'I’m unsure about “' + clause.text + '”. Try a shorter motion or name a target.',
+          )
+        if (!allowed(this.w.kind).includes(skill))
+          throw new Error(
+            names[this.w.kind] + ' can’t do that task. Try another robot or one of the examples.',
+          )
+        if (skill === 'stop') return executed
+        if (skill === 'locate' || skill === 'describe') {
+          io.answer?.(describe(this.w, d, command))
+          const target = selected(d, this.w)
+          if (target) this.subject = this.destination = target.color
+          executed++
+          continue
+        }
+        for (let j = 0; j < d.references.length; j++) if (d.references[j]) resolve(d, j)
+        const chosen = selected(d, this.w)
+        const carried = this.arms.held?.object.color
+        if (skill === 'wait') {
+          if (clause.unit && !/^(?:s|seconds?|secs?)$/.test(clause.unit))
+            throw new Error('Use seconds for waits.')
+          if ((clause.measure ?? 1) > 30) throw new Error('Use waits of 30 seconds or less.')
+          await io.play(hold(this.w, clause.measure ?? 1))
+        } else if (this.w.kind === 'arms') {
+          if (skill === 'tower') {
+            if (this.arms.held || this.arms.top)
+              throw new Error('Start with three separate cubes. Sort or reset the scene first.')
+            const row = d.objects.filter(cube).sort((p, q) => p.y - q.y)
+            if (row.length !== 3) throw new Error('I need a clear view of all three cubes.')
+            const [left, middle, right] = row
+            // Reobserve the middle layer before aiming the final grasp.
+            for (const [source, target] of [
+              [left, middle],
+              [right, left],
+            ]) {
+              const step = await predict('stack ' + source.color + ' on ' + target.color)
+              if (
+                step.targets[0]?.color !== source.color ||
+                step.targets[1]?.color !== target.color ||
+                !['stack', 'transfer'].includes(step.skill)
+              )
+                throw new Error('I lost sight of a block while building the tower.')
+              await io.play(this.arms.run(step, ''))
+            }
+            this.subject = this.destination = right.color
+          } else {
+            let next = d
+            if (skill === 'sort') {
+              for (let i = 0; i < 2 && this.arms.top; i++) {
+                const name = this.arms.top
+                const color = pads[cubeColors.indexOf(name)]
+                const step = await predict('move ' + name + ' to ' + color)
+                if (
+                  step.targets[0]?.color !== name ||
+                  step.targets[1]?.color !== color ||
+                  step.skill !== 'transfer'
+                )
+                  throw new Error('I need to see the top cube and its pad.')
+                await io.play(this.arms.run(step, ''))
+                next = await predict()
+              }
+            }
+            await io.play(this.arms.run(next, clause.text))
+          }
+        } else {
+          await this.mobile(d, clause, io, predict)
+        }
+        if (carried && skill === 'place') {
+          this.subject = carried
+          this.destination = chosen?.color ?? carried
+        } else if (chosen) {
+          this.subject = chosen.color
+          this.destination =
+            skill === 'transfer' || skill === 'stack' || skill === 'patrol'
+              ? (d.targets[1]?.color ?? this.subject)
+              : this.subject
+        }
+        executed++
+      }
+    }
+    return executed
+  }
+
+  private async read(text: string, io: Output, basic: boolean) {
+    io.check?.()
+    const observation = { basic, text, pose: this.w.pose, robot: this.w.kind, pixels: io.camera() }
+    const record = io.observe?.(observation)
+    const raw = await this.policy.predict(observation)
+    io.check?.()
+    const d = await ground(raw, text, this.w, this.policy, io.detail, io.check)
+    io.check?.()
+    record?.(d)
+    return d
+  }
+
+  private async mobile(
+    d: Decision,
+    clause: Clause,
+    io: Output,
+    predict: (text?: string) => Promise<Decision>,
+  ) {
+    const { skill } = d,
+      { text } = clause,
+      m = this.leg,
+      kind = this.w.kind
+    if (gestures.includes(skill)) {
+      await io.play(m.gesture(skill, /\bleft\b/.test(text) ? 1 : -1, /both|hands|arms/.test(text)))
+      return
+    }
+    await io.play(m.ready())
+    if (skill === 'forward' || skill === 'back' || skill === 'slideLeft' || skill === 'slideRight') {
+      const lateral =
+        skill === 'slideLeft' || skill === 'slideRight'
+          ? handedness(text, skill === 'slideLeft' ? 1 : -1)
+          : 0
+      const step = lateral ? (kind === 'spot' ? 0.114 : 0.0215) : stride[kind]
+      await io.play(m.travel(lengthOf(clause, step, kind, !!lateral), skill === 'back', lateral))
+    } else if (skill === 'left' || skill === 'right' || skill === 'spin') {
+      await io.play(m.turn(angleOf(clause, skill)))
+    } else if (skill === 'orbit') {
+      await this.orbit(resolve(d), handedness(text, 1), io)
+    } else if (skill === 'route') {
+      const route = itinerary(this.w.pose, d.objects)
+      if (!route.length) throw new Error('I can’t see any markers from here.')
+      io.answer?.('Shortest route · ' + route.map((p) => p.color).join(' → ') + '.')
+      for (const point of route) {
+        const observe = () => predict('go to the ' + point.color + ' marker')
+        await this.navigate(await observe(), io, observe)
+        this.subject = this.destination = point.color
+      }
+    } else if (skill === 'patrol') {
+      const a = resolve(d),
+        b = resolve(d, 1)
+      const points = [a, b]
+      if (/back|patrol|shuttle/.test(text)) points.push(a)
+      for (const point of points) {
+        const command = 'go to the ' + point.color + ' marker'
+        const observe = () => predict(command)
+        await this.navigate(await observe(), io, observe)
+      }
+    } else {
+      // Spatial references are grounded once, then visually tracked by identity.
+      // Re-selecting “farthest” mid-route would make the destination alternate.
+      if (d.targets[1] && skill !== 'between' && !comparison(d) && !spatial(d.references[0]))
+        throw new Error('Use “then” to visit two targets or say which is closer.')
+      if (d.references.some(spatial) || comparison(d)) {
+        const key = skill === 'face' ? 'face ' : skill === 'between' ? 'go between ' : 'go to '
+        const name =
+          key +
+          (selected(d, this.w) ?? resolve(d)).color +
+          (skill === 'between' ? ' and ' + resolve(d, 1).color : '')
+        await this.navigate(await predict(name), io, () => predict(name))
+      } else await this.navigate(d, io, predict)
+      if (skill === 'home') await io.play(m.turn(wrap(-this.w.pose.yaw)))
+    }
+  }
+
+  /** Re-render and replan after each action chunk. No scene coordinates enter the network. */
+  private async navigate(first: Decision, io: Output, observe: () => Promise<Decision>) {
+    const w = this.w,
+      leg = this.leg
+    const tolerance = stride[w.kind] * 0.47
+    let d = first
+    for (let k = 0; k < 100; k++) {
+      const goal = this.goal(d)
+      const error = distance(w.pose, goal)
+      const angle = wrap(direction(w.pose, goal) - w.pose.yaw)
+      const face = d.skill === 'face'
+      const arrived = face ? Math.abs(angle) < 0.05 || error < 0.004 : error < tolerance
+      if (arrived) {
+        io.motor?.(d, 'hold')
+        await io.play(leg.settle())
+        if (w.kind !== 'spot') return
+        const after = face
+          ? Math.abs(wrap(direction(w.pose, goal) - w.pose.yaw)) < 0.085
+          : distance(w.pose, goal) < tolerance * 1.35
+        if (after || error < 0.004) return
+      } else if (d.motor === 'hold') {
+        // A premature stop is rechecked against measured position.
+        const turn = angle > 0 ? 'L' : 'R'
+        const action: Motor = Math.abs(angle) > 0.1 ? `adjust${turn}` : face ? `trim${turn}` : 'creep'
+        io.motor?.(d, action)
+        await io.play(leg.motor(action))
+      } else {
+        io.motor?.(d, d.motor)
+        await io.play(leg.motor(d.motor))
+      }
+      d = await observe()
+    }
+    await io.play(leg.settle())
+    throw new Error('I couldn’t finish the route in 100 strides. Try a closer marker.')
+  }
+
+  private goal(d: Decision): Point {
+    if (d.skill === 'home') return { x: 0, y: 0 }
+    const a = resolve(d)
+    if (d.skill !== 'between') return a
+    const b = resolve(d, 1)
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+  }
+
+  private async orbit(c: Point, sign: number, io: Output) {
+    const w = this.w,
+      m = this.leg
+    const start = direction(c, w.pose),
+      radius = Math.max(stride[w.kind] * 3.8, Math.min(distance(c, w.pose), stride[w.kind] * 5.2))
+    const segments = 10
+    for (let i = 0; i <= segments; i++) {
+      const a = start + (i * sign * 2 * Math.PI) / segments
+      const goal = { x: c.x + radius * Math.cos(a), y: c.y + radius * Math.sin(a) }
+      if (distance(w.pose, goal) < stepSize[w.kind] * 0.7) continue
+      await io.play(m.turn(wrap(direction(w.pose, goal) - w.pose.yaw)))
+      await io.play(m.travel(distance(w.pose, goal)))
+    }
+  }
+}

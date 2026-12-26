@@ -1,0 +1,1 @@
+{"robot":"biped","phrase":"take the oath","motion":{"joints":["right_hip","right_foot","left_hip","left_foot","left_hand","right_hand","neck"],"neutral":[0,0,0,0,0,0,0],"poses":[{"seconds":0.8,"targets":[0,0,0,0,-0.12,-1.68,-0.2]},{"seconds":0.9,"targets":[0,0,0,0,-0.12,-2.45,-0.4]},{"seconds":0.7,"targets":[0,0,0,0,-0.12,-2.45,0.22]}]}}

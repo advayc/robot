@@ -1,0 +1,7 @@
+-r requirements.txt
+pyarrow==27.0.0
+trimesh==5.2.6
+fast-simplification==0.2.0
+pillow==13.0.0
+pytest==9.2.0
+ruff==0.17.8

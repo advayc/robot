@@ -1,0 +1,57 @@
+# Robot
+
+Give a robot an instruction, change the scene and watch what its joints do. Robot runs a shared vision–language–action policy in a browser. Three.js draws the workbench, ONNX Runtime Web runs inference in a worker, and MuJoCo simulates the motors, contacts and gravity. The models, tokenization data, fonts and geometry ship with the project.
+
+[Watch the workbench demo](media/robot-demo.mp4) · [Watch the four-robot film](media/robot-v04.mp4) · [Teach a new task](docs/training.md) · [How it works](docs/research.md) · [Results](docs/validation.md)
+
+[![Twin arms sorting colored cubes in the simulator](media/preview.jpg)](media/robot-demo.mp4)
+
+## Run it
+
+**On a Mac**, double-click `Robot.command` in the project folder. The first launch from a source checkout uses npm to install dependencies and build the site. With a prebuilt local ZIP, extract the full folder first. Its launcher only needs Python 3.9 or newer.
+
+**From source**, use Node 24, npm, Python 3.9+ and a modern browser with WebGL 2 and WebAssembly SIMD.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+The launcher opens [127.0.0.1:5193](http://127.0.0.1:5193/) or prints another loopback address if that port is busy. Keep the terminal open, then press Ctrl+C to stop. `npm run dev` runs Vite during development. After changing code or public assets, run `npm run build` to refresh the launcher’s copy. Opening `index.html` directly cannot start the model worker.
+
+Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the top bar switches themes. Robot follows your system setting until you pick a theme. Your selection and taught examples are stored in this browser for this site. The simulator runs locally. Training on your computer requires no online account.
+
+## Try a command
+
+| Robot | Try typing |
+| --- | --- |
+| [Biped](https://github.com/advayc/humanoid-robot) | Walk to the red marker, then wave both hands. |
+| [Quadruped](https://github.com/advayc/Quadruped) | Turn right 45 degrees, walk forward 20 cm, then bow. |
+| Boston Dynamics Spot | Trot forward 1 m, then give me your left paw. |
+| Twin Franka Panda arms | Place blue on yellow, then stack red on blue. |
+
+- Choose **Quadruped** and click **4 servos** to switch between the four- and six-motor builds.
+- Try *Which marker is closest?* Drag a floor marker, ask again, then try *If red is closer than blue, wave, otherwise march* with the biped. The policy sees the change through its overhead RGB image. Its calibrated camera stays the same in dark mode.
+- For the arms, reset the scene and try *Sort all three cubes*. Each hand grips a real simulated block. **Follow** brings the camera close to the working gripper.
+- Drag to orbit, right-drag to pan and scroll to zoom. **1**, **2** and **3** change views. **Space** pauses or resumes, **Esc** stops, and **R** resets. **Inspect joints** shows the actual and commanded joint values, the last decision and the raw camera image.
+
+## Make it yours
+
+**Try an already fine-tuned model.** Open **Teach → Import file**, select [examples/tuned.onnx](examples/tuned.onnx) from the checkout or local ZIP and return to **Instructions**. Try *Take the oath* with the biped or *Conduct the orchestra* with the arms. **Restore original** switches back. [See the training run and test commands](reports/adaptation.json).
+
+In **Teach**, name a cue such as *Greet the room*. Enter *Walk forward 10 cm, then wave both hands* as a custom routine and choose **Train locally**. Click the saved cue to run it. To create a new movement, select **A new joint movement**, set one or more joint targets, add poses and preview the result. **Export all** saves the examples as JSONL. **Inspect joints → Save demonstration** records the last completed run with camera observations and joint samples.
+
+The browser fits a small personal classifier and motion trajectories. For neural fine-tuning, the [Python guide](docs/training.md) and [notebook](notebooks/Fine_tune.ipynb) start from the [checkpoint](checkpoints/policy.safetensors) and export a replacement ONNX file for **Teach → Import file**. The optional Colab path runs in Google’s cloud and requires uploading the training ZIP there.
+
+Run `npm run bundle` to create `artifacts/Robot-local.zip` and `artifacts/Robot-training.zip`. The simulator archive contains the built site and a loopback launcher. The training archive contains the notebook, weights, replay data and sample lessons. Neither package includes your saved browser examples or personal demonstration files.
+
+## Scope and evidence
+
+The task-specific policy learns from [HuRIC commands](https://github.com/crux82/huric), [simulated Panda demonstrations](https://huggingface.co/datasets/av120/panda-pick-place-lerobot-14-24-53_01-06-2026), generated instructions and synthetic observations. It combines learned perception, task choice, steering and gripper profiles with explicit sequencing, target checks, fitted gaits and inverse kinematics. It works with a limited vocabulary of objects, skills and spatial relationships.
+
+The raw network got all labels right for 94 of 100 author-written test phrases. The complete simulator passed 300 seeded trials using its rendered camera. These trials repeat known prompts across changed scenes. See [validation](docs/validation.md) for tolerances, failures and reproduction commands.
+
+The two Arduino builds approximate the original sketches. Their dimensions, masses and motor responses are estimates. Spot and the arms use adapted MuJoCo Menagerie assets. Everything runs in simulation on a flat floor. No code sends commands to physical robots.
+
+[Source notes and licenses](public/licenses/index.txt) · [Data preparation](training/replay/README.md) · [Video production](film/README.md)

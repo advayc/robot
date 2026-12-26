@@ -1,0 +1,98 @@
+// Smoke test the shipped ZIP outside the repository. No npm tree, vite or
+// Python ML packages are required in the extracted folder.
+import assert from 'node:assert/strict'
+import { execFileSync, spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { resolve, join } from 'node:path'
+import { once } from 'node:events'
+import { createInterface } from 'node:readline'
+import { chromium } from 'playwright'
+
+const root = await mkdtemp(join(tmpdir(), 'Robot install '))
+const cwd = join(root, 'Robot')
+const env = { ...process.env, ROBOT_NO_OPEN: '1' }
+let server, browser
+try {
+  execFileSync('unzip', ['-q', resolve('artifacts/Robot-local.zip'), '-d', root])
+  assert.equal(existsSync(join(cwd, 'node_modules')), false)
+  const [launch, ...args] =
+    process.platform === 'darwin' ? [join(cwd, 'Robot.command')] : ['python3', 'scripts/serve.py']
+  server = spawn(launch, [...args, '--port', '0'], { cwd, env, stdio: ['ignore', 'pipe', 'inherit'] })
+  let url
+  for await (const line of createInterface({ input: server.stdout })) {
+    url = line.match(/http:\/\/127\.0\.0\.1:\d+\//)?.[0]
+    if (url) break
+  }
+  assert.ok(url, 'The launcher did not print a loopback URL')
+  const again = execFileSync(launch, [...args, '--port', new URL(url).port], {
+    cwd,
+    env,
+    encoding: 'utf8',
+    timeout: 5000,
+  })
+  assert.ok(again.includes('already running at ' + url))
+  const home = await fetch(url)
+  assert.equal(home.status, 200)
+  assert.equal(home.headers.get('X-Robot-Lab'), 'local')
+  for (const path of ['scripts/serve.py', 'model/', 'checkpoints/policy.safetensors']) {
+    assert.equal((await fetch(url + path)).status, 404, path)
+  }
+  const errors = []
+  const channel =
+    process.env.CHROME_CHANNEL ?? (existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined)
+  browser = await chromium.launch({ channel, args: ['--enable-unsafe-swiftshader'] })
+  const context = await browser.newContext({
+    viewport: { width: 1240, height: 800 },
+    reducedMotion: 'reduce',
+  })
+  const page = await context.newPage()
+  page.setDefaultTimeout(60000)
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('response', (r) => {
+    if (r.status() >= 400) errors.push([r.status(), r.url()])
+  })
+  await context.route('**/*', (r) => {
+    const resource = new URL(r.request().url())
+    if (!resource.href.startsWith(url) && !['data:', 'blob:'].includes(resource.protocol)) {
+      errors.push(resource.href)
+      return r.abort()
+    }
+    return r.continue()
+  })
+  await page.goto(url)
+  await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'ready')
+  await page.selectOption('#speed', '4')
+  await page.click('#tour')
+  await page.waitForFunction(
+    () =>
+      document.querySelector('#status').dataset.state === 'error' ||
+      (document.querySelector('#name').textContent === 'Twin arms' &&
+        document.querySelector('#status').dataset.state === 'done' &&
+        document.querySelector('#film-status').hidden),
+    null,
+    { timeout: 210000 },
+  )
+  assert.equal(await page.textContent('#problem'), '')
+  await page.click('#reset')
+  await page.click('#train')
+  await page.locator('#file').setInputFiles(join(cwd, 'examples/tuned.onnx'))
+  await page.waitForSelector('#revert')
+  await page.click('#teach .back')
+  await page.fill('#prompt', 'conduct the orchestra')
+  await page.click('#run')
+  await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'done')
+  assert.ok(Math.abs(parseFloat(await page.textContent('#time')) - 2.73) < 0.025)
+  assert.equal(await page.textContent('#problem'), '')
+  assert.deepEqual(errors, [])
+  console.log('Standalone launcher, port reuse, offline tour and adapted arm motion passed.')
+} finally {
+  await browser?.close()
+  if (server?.exitCode === null) {
+    const stopped = once(server, 'exit')
+    server.kill()
+    await stopped
+  }
+  await rm(root, { force: true, recursive: true })
+}

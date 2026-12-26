@@ -1,0 +1,1196 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T01:39:45.050Z",
+  "title": "Design System: Robot",
+  "extensions": {
+    "colorMeta": {
+      "action": {
+        "role": "primary",
+        "displayName": "Run vermilion · light",
+        "tonalRamp": [
+          "oklch(15% 0.20317 33.22)",
+          "oklch(26% 0.20317 33.22)",
+          "oklch(38% 0.20317 33.22)",
+          "oklch(49% 0.20317 33.22)",
+          "oklch(61% 0.20317 33.22)",
+          "oklch(72% 0.20317 33.22)",
+          "oklch(84% 0.20317 33.22)",
+          "oklch(95% 0.20317 33.22)"
+        ]
+      },
+      "on-action": {
+        "role": "primary",
+        "displayName": "White action text · light",
+        "tonalRamp": [
+          "oklch(15% 0.00000 0.00)",
+          "oklch(26% 0.00000 0.00)",
+          "oklch(38% 0.00000 0.00)",
+          "oklch(49% 0.00000 0.00)",
+          "oklch(61% 0.00000 0.00)",
+          "oklch(72% 0.00000 0.00)",
+          "oklch(84% 0.00000 0.00)",
+          "oklch(95% 0.00000 0.00)"
+        ]
+      },
+      "hover": {
+        "role": "primary",
+        "displayName": "Deep vermilion · light",
+        "tonalRamp": [
+          "oklch(15% 0.17499 33.44)",
+          "oklch(26% 0.17499 33.44)",
+          "oklch(38% 0.17499 33.44)",
+          "oklch(49% 0.17499 33.44)",
+          "oklch(61% 0.17499 33.44)",
+          "oklch(72% 0.17499 33.44)",
+          "oklch(84% 0.17499 33.44)",
+          "oklch(95% 0.17499 33.44)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus red · light",
+        "tonalRamp": [
+          "oklch(15% 0.17441 33.65)",
+          "oklch(26% 0.17441 33.65)",
+          "oklch(38% 0.17441 33.65)",
+          "oklch(49% 0.17441 33.65)",
+          "oklch(61% 0.17441 33.65)",
+          "oklch(72% 0.17441 33.65)",
+          "oklch(84% 0.17441 33.65)",
+          "oklch(95% 0.17441 33.65)"
+        ]
+      },
+      "alert": {
+        "role": "secondary",
+        "displayName": "Error rust · light",
+        "tonalRamp": [
+          "oklch(15% 0.15526 33.67)",
+          "oklch(26% 0.15526 33.67)",
+          "oklch(38% 0.15526 33.67)",
+          "oklch(49% 0.15526 33.67)",
+          "oklch(61% 0.15526 33.67)",
+          "oklch(72% 0.15526 33.67)",
+          "oklch(84% 0.15526 33.67)",
+          "oklch(95% 0.15526 33.67)"
+        ]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Confirmation green · light",
+        "tonalRamp": [
+          "oklch(15% 0.11374 159.56)",
+          "oklch(26% 0.11374 159.56)",
+          "oklch(38% 0.11374 159.56)",
+          "oklch(49% 0.11374 159.56)",
+          "oklch(61% 0.11374 159.56)",
+          "oklch(72% 0.11374 159.56)",
+          "oklch(84% 0.11374 159.56)",
+          "oklch(95% 0.11374 159.56)"
+        ]
+      },
+      "ready": {
+        "role": "secondary",
+        "displayName": "Ready green · light",
+        "tonalRamp": [
+          "oklch(15% 0.13323 160.58)",
+          "oklch(26% 0.13323 160.58)",
+          "oklch(38% 0.13323 160.58)",
+          "oklch(49% 0.13323 160.58)",
+          "oklch(61% 0.13323 160.58)",
+          "oklch(72% 0.13323 160.58)",
+          "oklch(84% 0.13323 160.58)",
+          "oklch(95% 0.13323 160.58)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal ink · light",
+        "tonalRamp": [
+          "oklch(15% 0.01672 248.49)",
+          "oklch(26% 0.01672 248.49)",
+          "oklch(38% 0.01672 248.49)",
+          "oklch(49% 0.01672 248.49)",
+          "oklch(61% 0.01672 248.49)",
+          "oklch(72% 0.01672 248.49)",
+          "oklch(84% 0.01672 248.49)",
+          "oklch(95% 0.01672 248.49)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate text · light",
+        "tonalRamp": [
+          "oklch(15% 0.02596 244.20)",
+          "oklch(26% 0.02596 244.20)",
+          "oklch(38% 0.02596 244.20)",
+          "oklch(49% 0.02596 244.20)",
+          "oklch(61% 0.02596 244.20)",
+          "oklch(72% 0.02596 244.20)",
+          "oklch(84% 0.02596 244.20)",
+          "oklch(95% 0.02596 244.20)"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Idle gray · light",
+        "tonalRamp": [
+          "oklch(15% 0.01940 242.67)",
+          "oklch(26% 0.01940 242.67)",
+          "oklch(38% 0.01940 242.67)",
+          "oklch(49% 0.01940 242.67)",
+          "oklch(61% 0.01940 242.67)",
+          "oklch(72% 0.01940 242.67)",
+          "oklch(84% 0.01940 242.67)",
+          "oklch(95% 0.01940 242.67)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Pale divider · light",
+        "tonalRamp": [
+          "oklch(15% 0.00595 239.83)",
+          "oklch(26% 0.00595 239.83)",
+          "oklch(38% 0.00595 239.83)",
+          "oklch(49% 0.00595 239.83)",
+          "oklch(61% 0.00595 239.83)",
+          "oklch(72% 0.00595 239.83)",
+          "oklch(84% 0.00595 239.83)",
+          "oklch(95% 0.00595 239.83)"
+        ]
+      },
+      "cloud": {
+        "role": "neutral",
+        "displayName": "Cloud gray · light",
+        "tonalRamp": [
+          "oklch(15% 0.00253 228.78)",
+          "oklch(26% 0.00253 228.78)",
+          "oklch(38% 0.00253 228.78)",
+          "oklch(49% 0.00253 228.78)",
+          "oklch(61% 0.00253 228.78)",
+          "oklch(72% 0.00253 228.78)",
+          "oklch(84% 0.00253 228.78)",
+          "oklch(95% 0.00253 228.78)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm paper · light",
+        "tonalRamp": [
+          "oklch(15% 0.00132 106.42)",
+          "oklch(26% 0.00132 106.42)",
+          "oklch(38% 0.00132 106.42)",
+          "oklch(49% 0.00132 106.42)",
+          "oklch(61% 0.00132 106.42)",
+          "oklch(72% 0.00132 106.42)",
+          "oklch(84% 0.00132 106.42)",
+          "oklch(95% 0.00132 106.42)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field white · light",
+        "tonalRamp": [
+          "oklch(15% 0.00000 0.00)",
+          "oklch(26% 0.00000 0.00)",
+          "oklch(38% 0.00000 0.00)",
+          "oklch(49% 0.00000 0.00)",
+          "oklch(61% 0.00000 0.00)",
+          "oklch(72% 0.00000 0.00)",
+          "oklch(84% 0.00000 0.00)",
+          "oklch(95% 0.00000 0.00)"
+        ]
+      },
+      "stop": {
+        "role": "neutral",
+        "displayName": "Stop charcoal · light",
+        "tonalRamp": [
+          "oklch(15% 0.01897 245.29)",
+          "oklch(26% 0.01897 245.29)",
+          "oklch(38% 0.01897 245.29)",
+          "oklch(49% 0.01897 245.29)",
+          "oklch(61% 0.01897 245.29)",
+          "oklch(72% 0.01897 245.29)",
+          "oklch(84% 0.01897 245.29)",
+          "oklch(95% 0.01897 245.29)"
+        ]
+      },
+      "stop-hover": {
+        "role": "neutral",
+        "displayName": "Deep charcoal · light",
+        "tonalRamp": [
+          "oklch(15% 0.01763 248.72)",
+          "oklch(26% 0.01763 248.72)",
+          "oklch(38% 0.01763 248.72)",
+          "oklch(49% 0.01763 248.72)",
+          "oklch(61% 0.01763 248.72)",
+          "oklch(72% 0.01763 248.72)",
+          "oklch(84% 0.01763 248.72)",
+          "oklch(95% 0.01763 248.72)"
+        ]
+      },
+      "prompt-edge": {
+        "role": "neutral",
+        "displayName": "Soft command border · light",
+        "tonalRamp": [
+          "oklch(15% 0.01502 244.76)",
+          "oklch(26% 0.01502 244.76)",
+          "oklch(38% 0.01502 244.76)",
+          "oklch(49% 0.01502 244.76)",
+          "oklch(61% 0.01502 244.76)",
+          "oklch(72% 0.01502 244.76)",
+          "oklch(84% 0.01502 244.76)",
+          "oklch(95% 0.01502 244.76)"
+        ]
+      },
+      "button-edge": {
+        "role": "neutral",
+        "displayName": "Light outline · light",
+        "tonalRamp": [
+          "oklch(15% 0.00775 241.68)",
+          "oklch(26% 0.00775 241.68)",
+          "oklch(38% 0.00775 241.68)",
+          "oklch(49% 0.00775 241.68)",
+          "oklch(61% 0.00775 241.68)",
+          "oklch(72% 0.00775 241.68)",
+          "oklch(84% 0.00775 241.68)",
+          "oklch(95% 0.00775 241.68)"
+        ]
+      },
+      "pressed": {
+        "role": "neutral",
+        "displayName": "Pressed gray · light",
+        "tonalRamp": [
+          "oklch(15% 0.00690 247.90)",
+          "oklch(26% 0.00690 247.90)",
+          "oklch(38% 0.00690 247.90)",
+          "oklch(49% 0.00690 247.90)",
+          "oklch(61% 0.00690 247.90)",
+          "oklch(72% 0.00690 247.90)",
+          "oklch(84% 0.00690 247.90)",
+          "oklch(95% 0.00690 247.90)"
+        ]
+      },
+      "disabled-ink": {
+        "role": "neutral",
+        "displayName": "Disabled slate · light",
+        "tonalRamp": [
+          "oklch(15% 0.02329 243.70)",
+          "oklch(26% 0.02329 243.70)",
+          "oklch(38% 0.02329 243.70)",
+          "oklch(49% 0.02329 243.70)",
+          "oklch(61% 0.02329 243.70)",
+          "oklch(72% 0.02329 243.70)",
+          "oklch(84% 0.02329 243.70)",
+          "oklch(95% 0.02329 243.70)"
+        ]
+      },
+      "disabled-fill": {
+        "role": "neutral",
+        "displayName": "Disabled gray · light",
+        "tonalRamp": [
+          "oklch(15% 0.00345 247.86)",
+          "oklch(26% 0.00345 247.86)",
+          "oklch(38% 0.00345 247.86)",
+          "oklch(49% 0.00345 247.86)",
+          "oklch(61% 0.00345 247.86)",
+          "oklch(72% 0.00345 247.86)",
+          "oklch(84% 0.00345 247.86)",
+          "oklch(95% 0.00345 247.86)"
+        ]
+      },
+      "status": {
+        "role": "neutral",
+        "displayName": "Status slate · light",
+        "tonalRamp": [
+          "oklch(15% 0.02243 243.39)",
+          "oklch(26% 0.02243 243.39)",
+          "oklch(38% 0.02243 243.39)",
+          "oklch(49% 0.02243 243.39)",
+          "oklch(61% 0.02243 243.39)",
+          "oklch(72% 0.02243 243.39)",
+          "oklch(84% 0.02243 243.39)",
+          "oklch(95% 0.02243 243.39)"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder slate · light",
+        "tonalRamp": [
+          "oklch(15% 0.02047 245.61)",
+          "oklch(26% 0.02047 245.61)",
+          "oklch(38% 0.02047 245.61)",
+          "oklch(49% 0.02047 245.61)",
+          "oklch(61% 0.02047 245.61)",
+          "oklch(72% 0.02047 245.61)",
+          "oklch(84% 0.02047 245.61)",
+          "oklch(95% 0.02047 245.61)"
+        ]
+      },
+      "viewer": {
+        "role": "neutral",
+        "displayName": "Drafting blue-gray · light",
+        "tonalRamp": [
+          "oklch(15% 0.01043 247.94)",
+          "oklch(26% 0.01043 247.94)",
+          "oklch(38% 0.01043 247.94)",
+          "oklch(49% 0.01043 247.94)",
+          "oklch(61% 0.01043 247.94)",
+          "oklch(72% 0.01043 247.94)",
+          "oklch(84% 0.01043 247.94)",
+          "oklch(95% 0.01043 247.94)"
+        ]
+      },
+      "reading": {
+        "role": "neutral",
+        "displayName": "Steel joint bar · light",
+        "tonalRamp": [
+          "oklch(15% 0.02444 242.03)",
+          "oklch(26% 0.02444 242.03)",
+          "oklch(38% 0.02444 242.03)",
+          "oklch(49% 0.02444 242.03)",
+          "oklch(61% 0.02444 242.03)",
+          "oklch(72% 0.02444 242.03)",
+          "oklch(84% 0.02444 242.03)",
+          "oklch(95% 0.02444 242.03)"
+        ]
+      },
+      "joint-wash": {
+        "role": "secondary",
+        "displayName": "Selected joint peach · light",
+        "tonalRamp": [
+          "oklch(15% 0.01818 43.23)",
+          "oklch(26% 0.01818 43.23)",
+          "oklch(38% 0.01818 43.23)",
+          "oklch(49% 0.01818 43.23)",
+          "oklch(61% 0.01818 43.23)",
+          "oklch(72% 0.01818 43.23)",
+          "oklch(84% 0.01818 43.23)",
+          "oklch(95% 0.01818 43.23)"
+        ]
+      },
+      "joint-ink": {
+        "role": "secondary",
+        "displayName": "Selected joint red · light",
+        "tonalRamp": [
+          "oklch(15% 0.14607 33.07)",
+          "oklch(26% 0.14607 33.07)",
+          "oklch(38% 0.14607 33.07)",
+          "oklch(49% 0.14607 33.07)",
+          "oklch(61% 0.14607 33.07)",
+          "oklch(72% 0.14607 33.07)",
+          "oklch(84% 0.14607 33.07)",
+          "oklch(95% 0.14607 33.07)"
+        ]
+      },
+      "horizon": {
+        "role": "neutral",
+        "displayName": "Pale horizon · light",
+        "tonalRamp": [
+          "oklch(15% 0.00590 239.82)",
+          "oklch(26% 0.00590 239.82)",
+          "oklch(38% 0.00590 239.82)",
+          "oklch(49% 0.00590 239.82)",
+          "oklch(61% 0.00590 239.82)",
+          "oklch(72% 0.00590 239.82)",
+          "oklch(84% 0.00590 239.82)",
+          "oklch(95% 0.00590 239.82)"
+        ]
+      },
+      "trail": {
+        "role": "neutral",
+        "displayName": "Slate path · light",
+        "tonalRamp": [
+          "oklch(15% 0.04782 259.97)",
+          "oklch(26% 0.04782 259.97)",
+          "oklch(38% 0.04782 259.97)",
+          "oklch(49% 0.04782 259.97)",
+          "oklch(61% 0.04782 259.97)",
+          "oklch(72% 0.04782 259.97)",
+          "oklch(84% 0.04782 259.97)",
+          "oklch(95% 0.04782 259.97)"
+        ]
+      },
+      "cast-shadow": {
+        "role": "neutral",
+        "displayName": "Blue shadow · light",
+        "tonalRamp": [
+          "oklch(15% 0.04216 253.04)",
+          "oklch(26% 0.04216 253.04)",
+          "oklch(38% 0.04216 253.04)",
+          "oklch(49% 0.04216 253.04)",
+          "oklch(61% 0.04216 253.04)",
+          "oklch(72% 0.04216 253.04)",
+          "oklch(84% 0.04216 253.04)",
+          "oklch(95% 0.04216 253.04)"
+        ]
+      },
+      "dark-action": {
+        "role": "primary",
+        "displayName": "Run coral · dark",
+        "tonalRamp": [
+          "oklch(15% 0.17166 36.03)",
+          "oklch(26% 0.17166 36.03)",
+          "oklch(38% 0.17166 36.03)",
+          "oklch(49% 0.17166 36.03)",
+          "oklch(61% 0.17166 36.03)",
+          "oklch(72% 0.17166 36.03)",
+          "oklch(84% 0.17166 36.03)",
+          "oklch(95% 0.17166 36.03)"
+        ]
+      },
+      "dark-on-action": {
+        "role": "primary",
+        "displayName": "Espresso action text · dark",
+        "tonalRamp": [
+          "oklch(15% 0.03009 37.14)",
+          "oklch(26% 0.03009 37.14)",
+          "oklch(38% 0.03009 37.14)",
+          "oklch(49% 0.03009 37.14)",
+          "oklch(61% 0.03009 37.14)",
+          "oklch(72% 0.03009 37.14)",
+          "oklch(84% 0.03009 37.14)",
+          "oklch(95% 0.03009 37.14)"
+        ]
+      },
+      "dark-hover": {
+        "role": "primary",
+        "displayName": "Apricot hover · dark",
+        "tonalRamp": [
+          "oklch(15% 0.13124 37.05)",
+          "oklch(26% 0.13124 37.05)",
+          "oklch(38% 0.13124 37.05)",
+          "oklch(49% 0.13124 37.05)",
+          "oklch(61% 0.13124 37.05)",
+          "oklch(72% 0.13124 37.05)",
+          "oklch(84% 0.13124 37.05)",
+          "oklch(95% 0.13124 37.05)"
+        ]
+      },
+      "dark-focus": {
+        "role": "primary",
+        "displayName": "Focus peach · dark",
+        "tonalRamp": [
+          "oklch(15% 0.13912 36.72)",
+          "oklch(26% 0.13912 36.72)",
+          "oklch(38% 0.13912 36.72)",
+          "oklch(49% 0.13912 36.72)",
+          "oklch(61% 0.13912 36.72)",
+          "oklch(72% 0.13912 36.72)",
+          "oklch(84% 0.13912 36.72)",
+          "oklch(95% 0.13912 36.72)"
+        ]
+      },
+      "dark-alert": {
+        "role": "secondary",
+        "displayName": "Error salmon · dark",
+        "tonalRamp": [
+          "oklch(15% 0.12689 34.74)",
+          "oklch(26% 0.12689 34.74)",
+          "oklch(38% 0.12689 34.74)",
+          "oklch(49% 0.12689 34.74)",
+          "oklch(61% 0.12689 34.74)",
+          "oklch(72% 0.12689 34.74)",
+          "oklch(84% 0.12689 34.74)",
+          "oklch(95% 0.12689 34.74)"
+        ]
+      },
+      "dark-success": {
+        "role": "secondary",
+        "displayName": "Confirmation mint · dark",
+        "tonalRamp": [
+          "oklch(15% 0.13819 162.23)",
+          "oklch(26% 0.13819 162.23)",
+          "oklch(38% 0.13819 162.23)",
+          "oklch(49% 0.13819 162.23)",
+          "oklch(61% 0.13819 162.23)",
+          "oklch(72% 0.13819 162.23)",
+          "oklch(84% 0.13819 162.23)",
+          "oklch(95% 0.13819 162.23)"
+        ]
+      },
+      "dark-ready": {
+        "role": "secondary",
+        "displayName": "Ready mint · dark",
+        "tonalRamp": [
+          "oklch(15% 0.14289 162.48)",
+          "oklch(26% 0.14289 162.48)",
+          "oklch(38% 0.14289 162.48)",
+          "oklch(49% 0.14289 162.48)",
+          "oklch(61% 0.14289 162.48)",
+          "oklch(72% 0.14289 162.48)",
+          "oklch(84% 0.14289 162.48)",
+          "oklch(95% 0.14289 162.48)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Pale ink · dark",
+        "tonalRamp": [
+          "oklch(15% 0.00794 253.85)",
+          "oklch(26% 0.00794 253.85)",
+          "oklch(38% 0.00794 253.85)",
+          "oklch(49% 0.00794 253.85)",
+          "oklch(61% 0.00794 253.85)",
+          "oklch(72% 0.00794 253.85)",
+          "oklch(84% 0.00794 253.85)",
+          "oklch(95% 0.00794 253.85)"
+        ]
+      },
+      "dark-slate": {
+        "role": "neutral",
+        "displayName": "Silver text · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02148 248.09)",
+          "oklch(26% 0.02148 248.09)",
+          "oklch(38% 0.02148 248.09)",
+          "oklch(49% 0.02148 248.09)",
+          "oklch(61% 0.02148 248.09)",
+          "oklch(72% 0.02148 248.09)",
+          "oklch(84% 0.02148 248.09)",
+          "oklch(95% 0.02148 248.09)"
+        ]
+      },
+      "dark-quiet": {
+        "role": "neutral",
+        "displayName": "Idle blue-gray · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02484 250.14)",
+          "oklch(26% 0.02484 250.14)",
+          "oklch(38% 0.02484 250.14)",
+          "oklch(49% 0.02484 250.14)",
+          "oklch(61% 0.02484 250.14)",
+          "oklch(72% 0.02484 250.14)",
+          "oklch(84% 0.02484 250.14)",
+          "oklch(95% 0.02484 250.14)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Slate divider · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02200 248.45)",
+          "oklch(26% 0.02200 248.45)",
+          "oklch(38% 0.02200 248.45)",
+          "oklch(49% 0.02200 248.45)",
+          "oklch(61% 0.02200 248.45)",
+          "oklch(72% 0.02200 248.45)",
+          "oklch(84% 0.02200 248.45)",
+          "oklch(95% 0.02200 248.45)"
+        ]
+      },
+      "dark-cloud": {
+        "role": "neutral",
+        "displayName": "Blue charcoal hover · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02227 251.29)",
+          "oklch(26% 0.02227 251.29)",
+          "oklch(38% 0.02227 251.29)",
+          "oklch(49% 0.02227 251.29)",
+          "oklch(61% 0.02227 251.29)",
+          "oklch(72% 0.02227 251.29)",
+          "oklch(84% 0.02227 251.29)",
+          "oklch(95% 0.02227 251.29)"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Near-black workbench · dark",
+        "tonalRamp": [
+          "oklch(15% 0.01429 253.16)",
+          "oklch(26% 0.01429 253.16)",
+          "oklch(38% 0.01429 253.16)",
+          "oklch(49% 0.01429 253.16)",
+          "oklch(61% 0.01429 253.16)",
+          "oklch(72% 0.01429 253.16)",
+          "oklch(84% 0.01429 253.16)",
+          "oklch(95% 0.01429 253.16)"
+        ]
+      },
+      "dark-field": {
+        "role": "neutral",
+        "displayName": "Field slate · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02064 251.64)",
+          "oklch(26% 0.02064 251.64)",
+          "oklch(38% 0.02064 251.64)",
+          "oklch(49% 0.02064 251.64)",
+          "oklch(61% 0.02064 251.64)",
+          "oklch(72% 0.02064 251.64)",
+          "oklch(84% 0.02064 251.64)",
+          "oklch(95% 0.02064 251.64)"
+        ]
+      },
+      "dark-stop": {
+        "role": "neutral",
+        "displayName": "Stop frost · dark",
+        "tonalRamp": [
+          "oklch(15% 0.01282 244.26)",
+          "oklch(26% 0.01282 244.26)",
+          "oklch(38% 0.01282 244.26)",
+          "oklch(49% 0.01282 244.26)",
+          "oklch(61% 0.01282 244.26)",
+          "oklch(72% 0.01282 244.26)",
+          "oklch(84% 0.01282 244.26)",
+          "oklch(95% 0.01282 244.26)"
+        ]
+      },
+      "dark-stop-hover": {
+        "role": "neutral",
+        "displayName": "White hover · dark",
+        "tonalRamp": [
+          "oklch(15% 0.00000 0.00)",
+          "oklch(26% 0.00000 0.00)",
+          "oklch(38% 0.00000 0.00)",
+          "oklch(49% 0.00000 0.00)",
+          "oklch(61% 0.00000 0.00)",
+          "oklch(72% 0.00000 0.00)",
+          "oklch(84% 0.00000 0.00)",
+          "oklch(95% 0.00000 0.00)"
+        ]
+      },
+      "dark-prompt-edge": {
+        "role": "neutral",
+        "displayName": "Blue-gray command border · dark",
+        "tonalRamp": [
+          "oklch(15% 0.03280 248.54)",
+          "oklch(26% 0.03280 248.54)",
+          "oklch(38% 0.03280 248.54)",
+          "oklch(49% 0.03280 248.54)",
+          "oklch(61% 0.03280 248.54)",
+          "oklch(72% 0.03280 248.54)",
+          "oklch(84% 0.03280 248.54)",
+          "oklch(95% 0.03280 248.54)"
+        ]
+      },
+      "dark-button-edge": {
+        "role": "neutral",
+        "displayName": "Dark outline · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02604 252.74)",
+          "oklch(26% 0.02604 252.74)",
+          "oklch(38% 0.02604 252.74)",
+          "oklch(49% 0.02604 252.74)",
+          "oklch(61% 0.02604 252.74)",
+          "oklch(72% 0.02604 252.74)",
+          "oklch(84% 0.02604 252.74)",
+          "oklch(95% 0.02604 252.74)"
+        ]
+      },
+      "dark-pressed": {
+        "role": "neutral",
+        "displayName": "Pressed slate · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02779 250.67)",
+          "oklch(26% 0.02779 250.67)",
+          "oklch(38% 0.02779 250.67)",
+          "oklch(49% 0.02779 250.67)",
+          "oklch(61% 0.02779 250.67)",
+          "oklch(72% 0.02779 250.67)",
+          "oklch(84% 0.02779 250.67)",
+          "oklch(95% 0.02779 250.67)"
+        ]
+      },
+      "dark-disabled-ink": {
+        "role": "neutral",
+        "displayName": "Disabled silver · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02638 246.31)",
+          "oklch(26% 0.02638 246.31)",
+          "oklch(38% 0.02638 246.31)",
+          "oklch(49% 0.02638 246.31)",
+          "oklch(61% 0.02638 246.31)",
+          "oklch(72% 0.02638 246.31)",
+          "oklch(84% 0.02638 246.31)",
+          "oklch(95% 0.02638 246.31)"
+        ]
+      },
+      "dark-disabled-fill": {
+        "role": "neutral",
+        "displayName": "Disabled charcoal · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02269 248.57)",
+          "oklch(26% 0.02269 248.57)",
+          "oklch(38% 0.02269 248.57)",
+          "oklch(49% 0.02269 248.57)",
+          "oklch(61% 0.02269 248.57)",
+          "oklch(72% 0.02269 248.57)",
+          "oklch(84% 0.02269 248.57)",
+          "oklch(95% 0.02269 248.57)"
+        ]
+      },
+      "dark-status": {
+        "role": "neutral",
+        "displayName": "Status silver · dark",
+        "tonalRamp": [
+          "oklch(15% 0.01847 245.43)",
+          "oklch(26% 0.01847 245.43)",
+          "oklch(38% 0.01847 245.43)",
+          "oklch(49% 0.01847 245.43)",
+          "oklch(61% 0.01847 245.43)",
+          "oklch(72% 0.01847 245.43)",
+          "oklch(84% 0.01847 245.43)",
+          "oklch(95% 0.01847 245.43)"
+        ]
+      },
+      "dark-placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder silver · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02574 248.18)",
+          "oklch(26% 0.02574 248.18)",
+          "oklch(38% 0.02574 248.18)",
+          "oklch(49% 0.02574 248.18)",
+          "oklch(61% 0.02574 248.18)",
+          "oklch(72% 0.02574 248.18)",
+          "oklch(84% 0.02574 248.18)",
+          "oklch(95% 0.02574 248.18)"
+        ]
+      },
+      "dark-viewer": {
+        "role": "neutral",
+        "displayName": "Deep slate · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02448 251.09)",
+          "oklch(26% 0.02448 251.09)",
+          "oklch(38% 0.02448 251.09)",
+          "oklch(49% 0.02448 251.09)",
+          "oklch(61% 0.02448 251.09)",
+          "oklch(72% 0.02448 251.09)",
+          "oklch(84% 0.02448 251.09)",
+          "oklch(95% 0.02448 251.09)"
+        ]
+      },
+      "dark-reading": {
+        "role": "neutral",
+        "displayName": "Blue joint bar · dark",
+        "tonalRamp": [
+          "oklch(15% 0.03966 245.94)",
+          "oklch(26% 0.03966 245.94)",
+          "oklch(38% 0.03966 245.94)",
+          "oklch(49% 0.03966 245.94)",
+          "oklch(61% 0.03966 245.94)",
+          "oklch(72% 0.03966 245.94)",
+          "oklch(84% 0.03966 245.94)",
+          "oklch(95% 0.03966 245.94)"
+        ]
+      },
+      "dark-joint-wash": {
+        "role": "secondary",
+        "displayName": "Selected joint brown · dark",
+        "tonalRamp": [
+          "oklch(15% 0.04171 35.79)",
+          "oklch(26% 0.04171 35.79)",
+          "oklch(38% 0.04171 35.79)",
+          "oklch(49% 0.04171 35.79)",
+          "oklch(61% 0.04171 35.79)",
+          "oklch(72% 0.04171 35.79)",
+          "oklch(84% 0.04171 35.79)",
+          "oklch(95% 0.04171 35.79)"
+        ]
+      },
+      "dark-joint-ink": {
+        "role": "secondary",
+        "displayName": "Selected joint peach text · dark",
+        "tonalRamp": [
+          "oklch(15% 0.09680 40.37)",
+          "oklch(26% 0.09680 40.37)",
+          "oklch(38% 0.09680 40.37)",
+          "oklch(49% 0.09680 40.37)",
+          "oklch(61% 0.09680 40.37)",
+          "oklch(72% 0.09680 40.37)",
+          "oklch(84% 0.09680 40.37)",
+          "oklch(95% 0.09680 40.37)"
+        ]
+      },
+      "dark-horizon": {
+        "role": "neutral",
+        "displayName": "Deep horizon · dark",
+        "tonalRamp": [
+          "oklch(15% 0.02146 257.28)",
+          "oklch(26% 0.02146 257.28)",
+          "oklch(38% 0.02146 257.28)",
+          "oklch(49% 0.02146 257.28)",
+          "oklch(61% 0.02146 257.28)",
+          "oklch(72% 0.02146 257.28)",
+          "oklch(84% 0.02146 257.28)",
+          "oklch(95% 0.02146 257.28)"
+        ]
+      },
+      "dark-trail": {
+        "role": "neutral",
+        "displayName": "Ice blue path · dark",
+        "tonalRamp": [
+          "oklch(15% 0.03273 254.01)",
+          "oklch(26% 0.03273 254.01)",
+          "oklch(38% 0.03273 254.01)",
+          "oklch(49% 0.03273 254.01)",
+          "oklch(61% 0.03273 254.01)",
+          "oklch(72% 0.03273 254.01)",
+          "oklch(84% 0.03273 254.01)",
+          "oklch(95% 0.03273 254.01)"
+        ]
+      },
+      "dark-cast-shadow": {
+        "role": "neutral",
+        "displayName": "Deep navy shadow · dark",
+        "tonalRamp": [
+          "oklch(15% 0.01804 244.98)",
+          "oklch(26% 0.01804 244.98)",
+          "oklch(38% 0.01804 244.98)",
+          "oklch(49% 0.01804 244.98)",
+          "oklch(61% 0.01804 244.98)",
+          "oklch(72% 0.01804 244.98)",
+          "oklch(84% 0.01804 244.98)",
+          "oklch(95% 0.01804 244.98)"
+        ]
+      },
+      "marker-red": {
+        "role": "secondary",
+        "displayName": "Target red",
+        "tonalRamp": [
+          "oklch(15% 0.19841 28.17)",
+          "oklch(26% 0.19841 28.17)",
+          "oklch(38% 0.19841 28.17)",
+          "oklch(49% 0.19841 28.17)",
+          "oklch(61% 0.19841 28.17)",
+          "oklch(72% 0.19841 28.17)",
+          "oklch(84% 0.19841 28.17)",
+          "oklch(95% 0.19841 28.17)"
+        ]
+      },
+      "marker-blue": {
+        "role": "secondary",
+        "displayName": "Target blue",
+        "tonalRamp": [
+          "oklch(15% 0.19234 260.07)",
+          "oklch(26% 0.19234 260.07)",
+          "oklch(38% 0.19234 260.07)",
+          "oklch(49% 0.19234 260.07)",
+          "oklch(61% 0.19234 260.07)",
+          "oklch(72% 0.19234 260.07)",
+          "oklch(84% 0.19234 260.07)",
+          "oklch(95% 0.19234 260.07)"
+        ]
+      },
+      "marker-green": {
+        "role": "secondary",
+        "displayName": "Target green",
+        "tonalRamp": [
+          "oklch(15% 0.15436 156.81)",
+          "oklch(26% 0.15436 156.81)",
+          "oklch(38% 0.15436 156.81)",
+          "oklch(49% 0.15436 156.81)",
+          "oklch(61% 0.15436 156.81)",
+          "oklch(72% 0.15436 156.81)",
+          "oklch(84% 0.15436 156.81)",
+          "oklch(95% 0.15436 156.81)"
+        ]
+      },
+      "marker-yellow": {
+        "role": "secondary",
+        "displayName": "Target yellow",
+        "tonalRamp": [
+          "oklch(15% 0.17377 93.28)",
+          "oklch(26% 0.17377 93.28)",
+          "oklch(38% 0.17377 93.28)",
+          "oklch(49% 0.17377 93.28)",
+          "oklch(61% 0.17377 93.28)",
+          "oklch(72% 0.17377 93.28)",
+          "oklch(84% 0.17377 93.28)",
+          "oklch(95% 0.17377 93.28)"
+        ]
+      },
+      "marker-purple": {
+        "role": "secondary",
+        "displayName": "Target purple",
+        "tonalRamp": [
+          "oklch(15% 0.19965 300.74)",
+          "oklch(26% 0.19965 300.74)",
+          "oklch(38% 0.19965 300.74)",
+          "oklch(49% 0.19965 300.74)",
+          "oklch(61% 0.19965 300.74)",
+          "oklch(72% 0.19965 300.74)",
+          "oklch(84% 0.19965 300.74)",
+          "oklch(95% 0.19965 300.74)"
+        ]
+      },
+      "marker-orange": {
+        "role": "secondary",
+        "displayName": "Target orange",
+        "tonalRamp": [
+          "oklch(15% 0.18071 51.84)",
+          "oklch(26% 0.18071 51.84)",
+          "oklch(38% 0.18071 51.84)",
+          "oklch(49% 0.18071 51.84)",
+          "oklch(61% 0.18071 51.84)",
+          "oklch(72% 0.18071 51.84)",
+          "oklch(84% 0.18071 51.84)",
+          "oklch(95% 0.18071 51.84)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Robot name",
+        "purpose": "Identify the assembly on the drafting surface."
+      },
+      "headline": {
+        "displayName": "Workbench heading",
+        "purpose": "Name the active pane."
+      },
+      "title": {
+        "displayName": "Section heading",
+        "purpose": "Group example commands, vision and teaching controls."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Set the base text and robot selection labels."
+      },
+      "command": {
+        "displayName": "Command",
+        "purpose": "Make the typed instruction easy to review."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "Name the inputs in Teach."
+      },
+      "action": {
+        "displayName": "Button label",
+        "purpose": "Set the primary and outlined action labels."
+      },
+      "example": {
+        "displayName": "Example command",
+        "purpose": "Show a runnable instruction as a full-width row."
+      },
+      "utility": {
+        "displayName": "Text action",
+        "purpose": "Pair an action with the section it affects."
+      },
+      "reading": {
+        "displayName": "Instrument reading",
+        "purpose": "Align measurements and units in a fixed-width face."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 4px 12px rgb(21 38 52 / 9%), 0 1px 2px rgb(21 38 52 / 9%)",
+        "purpose": "Separate the toolbars and live demonstration status from the light floor."
+      },
+      {
+        "name": "lift-dark",
+        "value": "0 4px 12px rgb(1 5 10 / 22%), 0 1px 2px rgb(1 5 10 / 24%), 0 0 0 1px rgb(201 224 251 / 9%)",
+        "purpose": "Separate floating tools from the dark floor with a soft shadow and a translucent rim."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Ease button presses, the selected underline, arrows and pane changes."
+      },
+      {
+        "name": "control",
+        "value": "0.17s",
+        "purpose": "Change button color, shadow and press scale."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.975)",
+        "purpose": "Confirm a press on an enabled button."
+      },
+      {
+        "name": "prompt-border",
+        "value": "0.2s",
+        "purpose": "Change the border as the command gains focus."
+      },
+      {
+        "name": "row-arrow",
+        "value": "0.25s",
+        "purpose": "Advance an example or demo arrow by 3px on hover."
+      },
+      {
+        "name": "reveal",
+        "value": "0.32s",
+        "purpose": "Lift a pane by 6px as opacity rises from 0.65 to 1. The active robot underline uses the same duration."
+      },
+      {
+        "name": "camera",
+        "value": "510ms",
+        "purpose": "Interpolate the camera eye and target with smootherstep. Skip the transition with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop-height",
+        "value": "825px"
+      },
+      {
+        "name": "short-desktop-height",
+        "value": "742px"
+      },
+      {
+        "name": "narrow-desktop-width",
+        "value": "1000px"
+      },
+      {
+        "name": "stacked-width",
+        "value": "800px"
+      },
+      {
+        "name": "short-stacked-height",
+        "value": "610px"
+      },
+      {
+        "name": "small-phone-width",
+        "value": "365px"
+      },
+      {
+        "name": "camera-labels-container-width",
+        "value": "670px"
+      },
+      {
+        "name": "biped-orbit-canvas-width",
+        "value": "488px"
+      },
+      {
+        "name": "compact-toolbar-container-width",
+        "value": "455px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Run",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Start a command from the field.",
+      "html": "<button type=\"button\" class=\"ds-run\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /></svg>Run</button>",
+      "css": ".ds-run { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-run:active:not(:disabled) { transform: scale(0.975); } .ds-run:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-run:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-run { font-size: 14px; line-height: 1.15; padding: 0 19px; min-height: 41px; border-radius: 8px; letter-spacing: -0.01em; font-weight: 640; color: var(--on-action, #fff); background: var(--action, #d83612); } .ds-run:hover:not(:disabled) { background: var(--hover, #b42e10); } .ds-run:disabled { color: var(--disabled-ink, #64717c); background: var(--disabled-fill, #ebedef); } @media (prefers-reduced-motion: reduce) { .ds-run, .ds-run *, .ds-run *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Stop",
+      "kind": "button",
+      "refersTo": "button-stop",
+      "description": "Replace Run while a command or demonstration is active.",
+      "html": "<button type=\"button\" class=\"ds-stop\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /></svg>Stop</button>",
+      "css": ".ds-stop { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-stop:active:not(:disabled) { transform: scale(0.975); } .ds-stop:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-stop:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-stop { font-size: 14px; line-height: 1.15; padding: 0 19px; min-height: 41px; border-radius: 8px; letter-spacing: -0.01em; font-weight: 640; color: var(--on-action, #fff); background: var(--action, #d83612); } .ds-stop { color: var(--paper, #fdfdfc); background: var(--stop, #29323a); } .ds-stop:hover:not(:disabled) { background: var(--stop-hover, #10171e); } .ds-stop:disabled { color: var(--disabled-ink, #64717c); background: var(--disabled-fill, #ebedef); } @media (prefers-reduced-motion: reduce) { .ds-stop, .ds-stop *, .ds-stop *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Save demonstration",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Export a completed run from the inspector.",
+      "html": "<button type=\"button\" class=\"ds-save\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" /></svg>Save demonstration</button>",
+      "css": ".ds-save { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-save:active:not(:disabled) { transform: scale(0.975); } .ds-save:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-save:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-save { font-size: 14px; line-height: 1.15; padding: 0 19px; min-height: 41px; border-radius: 8px; letter-spacing: -0.01em; font-weight: 640; border: 1px solid var(--button-edge, #d3d8dc); } .ds-save:hover { background: var(--cloud, #f3f5f6); } @media (prefers-reduced-motion: reduce) { .ds-save, .ds-save *, .ds-save *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Choose a robot",
+      "kind": "nav",
+      "refersTo": "robot-nav",
+      "description": "Keep the selected body visible with a heavier name and underline.",
+      "html": "<nav aria-label=\"Choose a robot\" class=\"ds-robots\"><button type=\"button\" aria-pressed=\"true\">Biped</button><button type=\"button\" aria-pressed=\"false\">Quadruped</button><button type=\"button\" aria-pressed=\"false\">Spot</button><button type=\"button\" aria-pressed=\"false\">Twin arms</button></nav>",
+      "css": ".ds-robots { display: flex; align-items: stretch; align-self: stretch; gap: clamp(19px, 2.65vw, 48px); } .ds-robots { height: var(--bar, 72px); border-bottom: 1px solid var(--line, #dfe3e6); background: var(--paper, #fdfdfc); } .ds-robots button { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-robots button:active:not(:disabled) { transform: scale(0.975); } .ds-robots button:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-robots button:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-robots button { position: relative; color: var(--slate, #52606c); font-weight: 530; padding: 0 1px; } .ds-robots button:hover { color: var(--ink, #1c232a); } .ds-robots button::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; transform: scaleX(0); background: var(--action, #d83612); transition: transform 0.32s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-robots button[aria-pressed=\"true\"] { color: var(--ink, #1c232a); font-weight: 690; } .ds-robots button[aria-pressed=\"true\"]::after { transform: scaleX(1); } @media(max-width:800px){ .ds-robots { gap:8px; justify-content: space-between; height: 42px; } .ds-robots button { font-size:14px; } } @media(max-width:365px){ .ds-robots button { font-size:13px; } } @media (prefers-reduced-motion: reduce) { .ds-robots, .ds-robots *, .ds-robots *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Camera toolbar",
+      "kind": "custom",
+      "refersTo": "toolbar",
+      "description": "Choose a camera without covering the assembly.",
+      "html": "<div class=\"ds-camera-frame\"><div class=\"ds-camera\" role=\"group\" aria-label=\"Camera\"><button type=\"button\" aria-pressed=\"true\" aria-label=\"Orbit\" title=\"Orbit\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.341 6.484A10 10 0 0 1 10.266 21.85\" /><path d=\"M3.659 17.516A10 10 0 0 1 13.74 2.152\" /><circle cx=\"12\" cy=\"12\" r=\"3\" /><circle cx=\"19\" cy=\"5\" r=\"2\" /><circle cx=\"5\" cy=\"19\" r=\"2\" /></svg><span>Orbit</span></button><button type=\"button\" aria-pressed=\"false\" aria-label=\"Overhead\" title=\"Overhead\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /><path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /></svg><span>Overhead</span></button><button type=\"button\" aria-pressed=\"false\" aria-label=\"Follow\" title=\"Follow\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\" /><path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /><path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /></svg><span>Follow</span></button></div></div>",
+      "css": ".ds-camera-frame { container-type: inline-size; } .ds-camera { display: flex; background: var(--paper, #fdfdfc); border-radius: 12px; box-shadow: var(--lift, 0 4px 12px rgb(21 38 52 / 9%), 0 1px 2px rgb(21 38 52 / 9%)); padding: 5px; align-items: center; gap: 2px; } .ds-camera { width: fit-content; } .ds-camera button { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-camera button:active:not(:disabled) { transform: scale(0.975); } .ds-camera button:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-camera button:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-camera button { height: 39px; padding: 0 14px; font-size: 13.5px; gap: 7px; border-radius: 8px; } .ds-camera button:hover { background: var(--cloud, #f3f5f6); } .ds-camera button[aria-pressed=\"true\"] { background: var(--ink, #1c232a); color: var(--paper, #fdfdfc); } @container (width < 670px) { .ds-camera button { padding: 0 10px; } .ds-camera span { display: none; } } @container (width < 455px) { .ds-camera { border-radius: 10px; padding: 4px; gap: 0; } .ds-camera button { padding: 0; width: 35px; height: 36px; } } @media (prefers-reduced-motion: reduce) { .ds-camera-frame, .ds-camera-frame *, .ds-camera-frame *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Instruction field",
+      "kind": "input",
+      "refersTo": "prompt",
+      "description": "Keep the instruction and its actions inside one focus border.",
+      "html": "<div class=\"ds-prompt\"><textarea aria-label=\"Instruction\" maxlength=\"600\" rows=\"2\" placeholder=\"Tell the robot what to do…\">Walk to the red marker, then wave.</textarea><div class=\"ds-actions\"><button type=\"button\" class=\"ds-clear\">Clear</button><button type=\"button\" class=\"ds-run\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /></svg>Run</button></div></div>",
+      "css": ".ds-prompt { border-radius: 13px; padding: 14px 13px 12px 16px; border: 1px solid var(--prompt-edge, #bbc4cc); background: var(--field, #fff); transition: border-color 0.2s; } .ds-prompt:focus-within { border-color: var(--ink, #1c232a); outline: 1px solid var(--ink, #1c232a); } .ds-prompt textarea { font: 400 16px/1.53 'Public Sans', sans-serif; color: var(--ink, #1c232a); caret-color: var(--action, #d83612); font-size: 16px; line-height: 1.53; display: block; width: 100%; resize: none; padding: 0; border: 0; background: transparent; border-radius: 0; outline: none; min-height: 49px; max-height: 130px; letter-spacing: -0.009em; } .ds-prompt textarea::placeholder { color: var(--placeholder, #68737d); opacity: 1; } .ds-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; } .ds-clear { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-clear:active:not(:disabled) { transform: scale(0.975); } .ds-clear:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-clear:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-clear { font-size: 13px; gap: 5px; line-height: 1.5; padding: 5px 0; font-weight: 550; border-radius: 2px; } .ds-clear { color: var(--slate, #52606c); } .ds-clear:hover:not(:disabled) { color: var(--hover, #b42e10); } .ds-run { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-run:active:not(:disabled) { transform: scale(0.975); } .ds-run:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-run:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-run { font-size: 14px; line-height: 1.15; padding: 0 19px; min-height: 41px; border-radius: 8px; letter-spacing: -0.01em; font-weight: 640; color: var(--on-action, #fff); background: var(--action, #d83612); } .ds-run:hover:not(:disabled) { background: var(--hover, #b42e10); } .ds-run:disabled { color: var(--disabled-ink, #64717c); background: var(--disabled-fill, #ebedef); } @media (prefers-reduced-motion: reduce) { .ds-prompt, .ds-prompt *, .ds-prompt *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Teaching field",
+      "kind": "input",
+      "refersTo": "teaching-field",
+      "description": "Name the cue for a local training example.",
+      "html": "<label class=\"ds-cue\">When I say<input type=\"text\" maxlength=\"130\" placeholder=\"Start the welcome ceremony\"></label>",
+      "css": ".ds-cue { display:grid; gap:8px; font:610 14px/1.5 'Public Sans',sans-serif; color:var(--ink, #1c232a); } .ds-cue input { font:400 16px/1.53 'Public Sans',sans-serif; color:var(--ink, #1c232a); caret-color:var(--action, #d83612); min-width:0; padding: 10px 12px; background: var(--field, #fff); border: 1px solid var(--prompt-edge, #bbc4cc); border-radius: 8px; } .ds-cue input:focus-visible { outline: 2px solid var(--ink, #1c232a); outline-offset: -1px; } .ds-cue input::placeholder { color: var(--placeholder, #68737d); opacity: 1; } @media (prefers-reduced-motion: reduce) { .ds-cue, .ds-cue *, .ds-cue *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Example command",
+      "kind": "button",
+      "refersTo": "example",
+      "description": "Run one of the selected body’s suggested commands.",
+      "html": "<button type=\"button\" class=\"ds-example\">Wave with both hands<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></button>",
+      "css": ".ds-example { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-example:active:not(:disabled) { transform: scale(0.975); } .ds-example:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-example:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-example { font-size: 14px; line-height: 1.4; min-height: 46px; font-weight: 470; gap: 12px; text-align: left; width: 100%; padding: 10px 0; justify-content: space-between; border-bottom: 1px solid var(--line, #dfe3e6); } .ds-example:hover { color: var(--hover, #b42e10); } .ds-example svg { width: 16px; height: 16px; color: var(--slate, #52606c); transition: transform 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-example:hover svg { transform: translateX(3px); color: currentColor; } @media (prefers-reduced-motion: reduce) { .ds-example, .ds-example *, .ds-example *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Joint reading",
+      "kind": "custom",
+      "refersTo": "joint-selected",
+      "description": "Show target, actual position and travel through the joint range.",
+      "html": "<div class=\"ds-joints\"><div class=\"ds-joint-head\"><span>Joint</span><span>Target</span><span>Actual</span></div><button type=\"button\" class=\"ds-joint\" aria-pressed=\"true\" style=\"--fraction: 34%\"><span>Left axis 4</span><span class=\"ds-reading\">-117.5°</span><span class=\"ds-reading\">-117.5°</span></button></div>",
+      "css": ".ds-joints { color:var(--ink, #1c232a); font: 400 15px/1.5 'Public Sans',sans-serif; } .ds-joint { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-joint:active:not(:disabled) { transform: scale(0.975); } .ds-joint:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-joint:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-joint { display: grid; grid-template-columns: minmax(0, 1fr) 65px 65px; align-items: center; text-align: right; gap: 6px; position: relative; width: 100%; border-top: 1px solid var(--line, #dfe3e6); font-size: 13px; min-height: 42px; font-weight: 520; } .ds-joint-head { display: grid; grid-template-columns: minmax(0, 1fr) 65px 65px; align-items: center; text-align: right; gap: 6px; color: var(--slate, #52606c); font-size: 13px; padding: 4px 0 8px; } .ds-joint span:first-child, .ds-joint-head span:first-child { text-align: left; } .ds-joint::after { content: ''; position: absolute; height: 2px; bottom: 0; left: 0; background: var(--reading, #94a3af); width: var(--fraction, 0); } .ds-joint:hover, .ds-joint[aria-pressed=\"true\"] { background: var(--joint-wash, #fff0ea); color: var(--joint-ink, #9c311c); } .ds-joint:hover::after, .ds-joint[aria-pressed=\"true\"]::after { background: var(--action, #d83612); } .ds-reading { font-family: var(--mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-weight: 500; font-size: 12px; color: var(--ink, #1c232a); white-space: nowrap; } @media (prefers-reduced-motion: reduce) { .ds-joints, .ds-joints *, .ds-joints *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Watch live demo",
+      "kind": "button",
+      "refersTo": "demo",
+      "description": "Offer a guided sequence at the end of the workbench.",
+      "html": "<button type=\"button\" class=\"ds-demo\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12.296 3.464 3.02 3.956\" /><path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\" /><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /><path d=\"m6.18 5.276 3.1 3.899\" /></svg>Watch live demo<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg></button>",
+      "css": ".ds-demo { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-demo:active:not(:disabled) { transform: scale(0.975); } .ds-demo:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-demo:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-demo { font-size: 14px; line-height: 1.4; min-height: 46px; font-weight: 470; gap: 12px; text-align: left; width: 100%; padding: 10px 0; justify-content: space-between; margin-top: auto; border: 1px solid var(--button-edge, #d3d8dc); justify-content: flex-start; gap: 10px; border-radius: 9px; padding: 12px 15px; font-weight: 580; min-height: 48px; } .ds-demo:hover { background: var(--cloud, #f3f5f6); } .ds-demo svg:last-child { width: 16px; height: 16px; color: var(--slate, #52606c); transition: transform 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); margin-left: auto; } .ds-demo:hover svg:last-child { transform: translateX(3px); color: currentColor; } @media (prefers-reduced-motion: reduce) { .ds-demo, .ds-demo *, .ds-demo *::after { transition: none !important; animation: none !important; } }"
+    },
+    {
+      "name": "Appearance button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "The moon offers dark mode and the sun offers light mode.",
+      "html": "<div class=\"ds-appearances\"><div class=\"ds-appearance-light\"><button class=\"ds-appearance\" type=\"button\" aria-label=\"Switch to dark mode\" title=\"Switch to dark mode\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" /></svg></button></div><div class=\"ds-appearance-dark\"><button class=\"ds-appearance\" type=\"button\" aria-label=\"Switch to light mode\" title=\"Switch to light mode\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" /></svg></button></div></div>",
+      "css": ".ds-appearances { display:inline-flex; } .ds-appearance-light { --paper: #fdfdfc; --ink: #1c232a; --cloud: #f3f5f6; --focus: #bd381b; --disabled: #737e87; background: var(--paper); padding: 8px; } .ds-appearance-dark { --paper: #12171d; --ink: #f1f5fa; --cloud: #232c36; --focus: #ff9273; --disabled: #8694a2; background: var(--paper); padding: 8px; } .ds-appearance { font: 400 15px/1.5 'Public Sans', sans-serif; color: var(--ink, #1c232a); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; background: none; font-weight: 550; line-height: 1.25; cursor: pointer; transition: background-color 0.17s, color 0.17s, box-shadow 0.17s, transform 0.17s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-appearance:active:not(:disabled) { transform: scale(0.975); } .ds-appearance:disabled { cursor: default; color: var(--disabled, #737e87); } .ds-appearance:focus-visible { outline: 3px solid var(--focus, #bd381b); outline-offset: 3px; } .ds-appearance { border-radius: 7px; width: 39px; height: 39px; flex: none; } .ds-appearance:hover:not(:disabled) { background: var(--cloud, #f3f5f6); } @media (prefers-reduced-motion: reduce) { .ds-appearances, .ds-appearances *, .ds-appearances *::after { transition: none !important; animation: none !important; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The maker kit assembly book",
+    "overview": "The live assembly is the illustration. Light catches the screw heads, the feet cast shadows onto a measured grid, and a white ring marks each destination. Keep the silhouette and the points of contact easy to see as the camera moves.\n\nThe adjacent page is for working. A builder can type a sentence, watch a joint turn and compare its target with its actual angle. Short headings, fine rules and steady columns of numbers keep that sequence easy to follow.",
+    "keyCharacteristics": [
+      "A blue-gray drafting surface and white workbench in light mode, a slate floor and near-black workbench in dark mode.",
+      "Geometric headings, plain instructions and aligned instrument readings.",
+      "A warm Run button and a neutral Stop button in the same place.",
+      "A visual link between a selected joint and its moving part."
+    ],
+    "rules": [
+      {
+        "name": "The Status Rule",
+        "body": "Pair every state dot with a word. Running and Paused share the same accent in either theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Camera Rule",
+        "body": "Keep the calibrated floor and grid in the model camera in both themes, even when the viewer grid is hidden. The bright sensor preview in dark mode shows the image the policy receives.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Rule",
+        "body": "Right-align target and actual values in equal columns. Use one decimal place for degrees and millimeters, two for seconds and three for meters.",
+        "section": "typography"
+      },
+      {
+        "name": "The Overlay Rule",
+        "body": "Reserve the two soft shadows for controls and demonstration status floating over the scene. Dark mode adds a fine translucent edge to those overlays. Keep the workbench flat and separate its rows with fine rules.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do check the feet, targets and lower controls together at the narrowest supported width.",
+      "Do keep a joint's values visible while its corresponding part is highlighted.",
+      "Do preserve the distinction between a measured outcome and the requested target.",
+      "Do switch the workbench, viewer and browser theme color together."
+    ],
+    "donts": [
+      "Don't use color alone to distinguish running from paused.",
+      "Don't draw the map's heading arrow into the raw camera input.",
+      "Don't tint the model camera or its targets when the theme changes.",
+      "Don't wrap each measurement or example in a separate raised panel."
+    ]
+  }
+}

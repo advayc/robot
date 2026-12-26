@@ -1,0 +1,121 @@
+"""Build portable simulator and training archives from explicit allowlists."""
+
+import argparse
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "artifacts"
+INSTRUCTIONS = """Robot motion lab
+
+On a Mac, double-click Robot.command. Leave its terminal open while you use the
+site. For another OS, run python3 scripts/serve.py from this folder. Python
+3.9+ and a WebGL 2 browser with WebAssembly SIMD support are needed. All models,
+fonts, scripts and meshes are included. No package manager or account is needed.
+
+Press Run for the first walk, or Watch live demo to see all four robots. The
+moon or sun in the header switches appearance. Your browser remembers the choice.
+The question mark opens the guide. Use Teach to save phrases or new joint motions.
+Export all saves them in a portable JSONL file. Export before changing browser,
+host or port if you want to keep your training.
+
+To try a fine-tuned example, choose Teach, then Import file. Select the file
+examples/tuned.onnx in this folder. Ask the biped to "take the oath" or the
+arms to "conduct the orchestra". Choose Restore original to switch back.
+
+On the keyboard use Enter to run, Space to pause, Esc to stop, and R to reset.
+This is an estimated simulation. No commands are sent to physical robots.
+"""
+TRAINING = """Robot training kit
+
+For local training, extract the archive. Start in docs/training.md with Python
+3.11 or open notebooks/Fine_tune.ipynb in your local Jupyter environment.
+The notebook also accepts this entire ZIP in an optional Google Colab session.
+Only use Colab if you want to upload the training materials to Google.
+
+The training kit is an offline subset of https://github.com/advayc/robot.
+Links to simulator source, media and browser tests refer to the full checkout.
+The kit includes the frozen encoder, policy, starter examples, public replay
+data and licenses. It does not include any private browser history or lessons.
+"""
+
+
+def pack(name, patterns, message=None):
+    files = set()
+    for pattern in patterns:
+        found = {p for p in ROOT.glob(pattern) if p.is_file() and not p.is_symlink()}
+        if not found:
+            raise FileNotFoundError(pattern)
+        files.update(found)
+    if any(f.suffix in (".log", ".pyc") or f.name.startswith(".") for f in files):
+        raise ValueError("Unexpected hidden file or cache in output.")
+    dest = OUT / f"{name}.zip"
+    with ZipFile(dest, "w", ZIP_DEFLATED, compresslevel=6) as bundle:
+        if message:
+            bundle.writestr("Robot/START HERE.txt", message)
+        for path in sorted(files):
+            bundle.write(path, Path("Robot") / path.relative_to(ROOT))
+    with ZipFile(dest) as bundle:
+        if bundle.testzip() is not None:
+            raise ValueError("Invalid archive")
+        print(
+            dest.relative_to(ROOT),
+            len(bundle.namelist()),
+            "files",
+            round(dest.stat().st_size / 1e6, 2),
+            "MB",
+        )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("target", choices=["all", "site", "training"], nargs="?", default="all")
+    opts = p.parse_args()
+    OUT.mkdir(exist_ok=True)
+    if opts.target != "training":
+        pack(
+            "Robot-local",
+            [
+                "Robot.command",
+                "scripts/serve.py",
+                "examples/tuned.onnx",
+                "dist/index.html",
+                "dist/assets/*",
+                "dist/model/*",
+                "dist/robots/*",
+                "dist/licenses/*",
+            ],
+            INSTRUCTIONS,
+        )
+    if opts.target != "site":
+        pack(
+            "Robot-training",
+            [
+                "training/*.py",
+                "training/replay/huric.jsonl",
+                "training/replay/panda.npz",
+                "training/replay/README.md",
+                "examples/teaching.jsonl",
+                "examples/poses.jsonl",
+                "examples/editor.jsonl",
+                "examples/tuned.onnx",
+                "notebooks/Fine_tune.ipynb",
+                "requirements.txt",
+                "checkpoints/policy.safetensors",
+                "checkpoints/training.json",
+                "checkpoints/gaits/*.json",
+                "public/model/*",
+                "public/robots/*.xml",
+                "public/licenses/*",
+                "docs/training.md",
+                "docs/research.md",
+                "docs/validation.md",
+                "reports/adaptation.json",
+                "reports/camera-492611.json",
+                "reports/camera-982047.json",
+                "reports/development.json",
+                "reports/phrases.json",
+                "reports/rollouts-601013.json",
+            ],
+            TRAINING,
+        )

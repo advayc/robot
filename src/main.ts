@@ -1,0 +1,518 @@
+import './styles.css'
+import { Stage, type View } from './scene/stage'
+import { Director } from './sim/director'
+import { Client } from './model/client'
+import { names, type Decision } from './model/types'
+import { loadWorld } from './sim/load'
+import type { Robot, World } from './sim/physics'
+import type { Clause } from './model/commands'
+import { Recording } from './recording'
+import { Playback } from './playback'
+import { Inspector } from './inspection'
+import { Lessons } from './lessons'
+import { demos, descriptions, examples, labels, startCommands } from './catalog'
+import {
+  all,
+  button,
+  byId,
+  errorText,
+  field,
+  icon,
+  makeButton,
+  message,
+  mountIcons,
+  pressed,
+  setIcon,
+} from './ui'
+
+mountIcons()
+const prompt = field('prompt')
+const speed = byId<HTMLSelectElement>('speed')
+const quality = byId<HTMLInputElement>('quality')
+const robots = all<HTMLButtonElement>('[data-robot]')
+const panels = all<HTMLButtonElement>('[data-panel]')
+const cameras = all<HTMLButtonElement>('[data-view]')
+type Panel = 'commands' | 'guide' | 'inspect' | 'teach'
+type State = 'loading' | 'ready' | 'running' | 'paused' | 'done' | 'error' | 'stopped'
+const statusText = {
+  loading: 'Loading',
+  ready: 'Ready',
+  running: 'Running',
+  paused: 'Paused',
+  done: 'Complete',
+  error: 'Check input',
+  stopped: 'Stopped',
+}
+
+function reportStartup(text: string) {
+  byId('loading').hidden = false
+  byId('loading').querySelector<HTMLElement>('.loader')!.hidden = true
+  byId('load-text').textContent = text
+  byId('status').textContent = 'Unavailable'
+  message('problem', text, true)
+}
+
+class Lab {
+  stage = new Stage(byId<HTMLCanvasElement>('scene'))
+  inspector = new Inspector(this.stage)
+  model = new Client()
+  lessons = new Lessons(
+    this.stage,
+    this.model,
+    (command) => this.quickRun(command),
+    () => this.inspector.capture(),
+  )
+  private world?: World
+  private driver!: Director
+  private playback!: Playback
+  private generation = 0
+  private running = false
+  private recording?: Recording
+  private isLoading = true
+  private panel: Panel = 'commands'
+  private robot: Robot = 'biped'
+  private variant: 4 | 6 = 4
+  private loaded = false
+  private examplePage = 0
+  private touring = false
+  private motion = ''
+  private phase = ''
+  private decisionCount = 0
+  private moved = false
+  private tourStep = 0
+  private get available() {
+    return !this.isLoading && !this.running && this.loaded
+  }
+
+  async start() {
+    this.register()
+    this.state('loading')
+    requestAnimationFrame(this.frame)
+    await Promise.all([this.change('biped'), this.lessons.initialize()])
+    this.loaded = true
+    this.state('ready')
+  }
+
+  private state(status: State) {
+    const statusEl = byId('status')
+    statusEl.dataset.state = status
+    statusEl.textContent = statusText[status]
+    const active = this.running || this.touring
+    button('run').disabled = !this.available || !prompt.value.trim()
+    button('run').hidden = active
+    button('stop').hidden = !active
+    button('pause').disabled = !this.running
+    button('save-run').disabled = !this.recording?.completed || !this.available
+    button('tour').disabled = !this.available
+    button('tour').hidden = this.touring
+    button('clear').disabled = this.running
+    prompt.readOnly = active
+    for (const id of ['reset', 'shuffle', 'variant']) button(id).disabled = this.isLoading
+    robots.forEach((el) => (el.disabled = this.isLoading))
+    all<HTMLButtonElement>('.example').forEach((el) => (el.disabled = !this.available))
+    button('more').disabled = !this.available
+    this.lessons.availableForTraining(this.available)
+    setIcon('pause', status === 'paused' ? 'play' : 'pause', status === 'paused' ? 'Resume' : 'Pause')
+  }
+
+  private async change(kind: Robot, tour = false) {
+    if (!tour) this.cancel()
+    this.isLoading = true
+    this.recording = undefined
+    this.robot = kind
+    this.state('loading')
+    byId('loading').hidden = false
+    byId('name').textContent = names[kind]
+    byId('description').textContent = descriptions[kind]
+    button('variant').hidden = kind !== 'quad'
+    button('variant').querySelector('span')!.textContent = this.variant + ' servos'
+    button('trail').hidden = kind === 'arms'
+    robots.forEach((el) => pressed(el, el.dataset.robot === kind))
+    this.examplePage = 0
+    this.suggestions()
+    this.input(startCommands[kind])
+    message('problem', '')
+    message('answer', '')
+    byId('progress').hidden = true
+    const w = await loadWorld(kind, this.variant)
+    await this.stage.mount(w)
+    this.world?.dispose()
+    this.world = w
+    this.playback = new Playback(w)
+    this.playback.speed = Number(speed.value)
+    this.driver = new Director(w, this.lessons.teacher)
+    this.inspector.bind(w)
+    this.lessons.bind(w)
+    this.view()
+    this.stage.render(performance.now())
+    byId('loading').hidden = true
+    this.isLoading = false
+    this.state(this.loaded ? 'ready' : 'loading')
+  }
+
+  private reset(shuffle: boolean) {
+    const w = this.world
+    if (!w || this.isLoading) return
+    this.cancel()
+    let cubes
+    if (shuffle && w.kind === 'arms') {
+      const lanes = [-0.145, 0, 0.145]
+      cubes = Array.from({ length: 3 }, () => {
+        const y = lanes.splice(Math.floor(Math.random() * lanes.length), 1)[0]
+        return { x: -0.105 + (Math.random() - 0.5) * 0.041, y: y + (Math.random() - 0.5) * 0.018 }
+      })
+    }
+    this.recording = undefined
+    w.reset(cubes)
+    this.driver = new Director(w, this.lessons.teacher)
+    this.lessons.teach(false)
+    this.stage.reset(shuffle)
+    this.inspector.reset()
+    this.view()
+    this.state('ready')
+    this.lessons.teach(this.panel === 'teach')
+    byId('progress').hidden = true
+    message('problem', '')
+    message('answer', '')
+  }
+
+  private suggestions() {
+    const k = this.robot,
+      offset = this.examplePage * 4
+    const suggestions = examples[k].slice(offset, offset + 4).map((text) => {
+      const item = makeButton(text, 'example', () => this.quickRun(text))
+      item.disabled = !this.available
+      item.append(icon('arrowRight'))
+      return item
+    })
+    byId('suggestions').replaceChildren(...suggestions)
+  }
+  private input(value: string) {
+    prompt.value = value
+    prompt.style.height = 'auto'
+    if (prompt.scrollHeight > 0) prompt.style.height = Math.min(130, prompt.scrollHeight) + 'px'
+    button('run').disabled = !this.available || !value.trim()
+  }
+  private edit(value: string) {
+    this.input(value)
+    if (this.available && byId('status').dataset.state === 'error') {
+      message('problem', '')
+      message('answer', '')
+      this.state('ready')
+    }
+  }
+  private show(panel: Panel, scroll = true) {
+    this.panel = panel
+    for (const el of all('.pane')) el.hidden = el.id !== panel
+    panels.forEach((btn) => {
+      if (btn.closest('#bar')) pressed(btn, btn.dataset.panel === panel)
+    })
+    byId('rail').scrollTop = 0
+    this.inspector.inspect(panel === 'inspect')
+    this.lessons.teach(panel === 'teach')
+    if (panel === 'commands') this.input(prompt.value)
+    if (scroll && matchMedia('(max-width:800px)').matches) {
+      const top = byId('viewer').offsetTop
+      if (window.scrollY > top) window.scrollTo(0, top)
+    }
+  }
+  private view(value?: View) {
+    if (value) this.stage.setView(value)
+    byId('viewer').classList.toggle('closeup', this.robot === 'arms' && this.stage.view === 'follow')
+    cameras.forEach((el) => pressed(el, el.dataset.view === this.stage.view))
+  }
+  private full() {
+    const active = document.body.classList.toggle('expanded')
+    setIcon('full', active ? 'minimize' : 'maximize', active ? 'Exit expanded view' : 'Expand viewer')
+    if (!active) window.scrollTo(0, 0)
+    this.stage.resize()
+  }
+  private pause() {
+    if (!this.running) return
+    this.playback.paused = !this.playback.paused
+    this.state(this.playback.paused ? 'paused' : 'running')
+  }
+  private cancel() {
+    const interrupted = this.running || this.touring
+    this.generation++
+    this.playback?.cancel()
+    this.running = false
+    this.touring = false
+    byId('film-status').hidden = true
+    if (interrupted) {
+      this.state('stopped')
+      this.progress('Stopped', '')
+    }
+  }
+  private progress(activity: string, phase: string) {
+    byId('progress').hidden = false
+    if (byId('activity').textContent !== activity) byId('activity').textContent = activity
+    if (byId('phase').textContent !== phase) byId('phase').textContent = phase
+  }
+  private quickRun(text: string) {
+    if (!this.available) return
+    this.show('commands')
+    this.input(text)
+    void this.run()
+  }
+  private onDecision = (d: Decision, _: Clause, index: number, total: number) => {
+    this.inspector.decision(d)
+    this.decisionCount++
+    this.motion = d.movement ? 'Learned movement' : d.program ? 'Learned routine' : labels[d.skill]
+    this.phase = total > 1 ? 'Step ' + (index + 1) + ' / ' + total : ''
+    this.progress(this.motion, this.phase)
+  }
+  private async run() {
+    const w = this.world
+    if (!w || !this.available) return false
+    const token = ++this.generation
+    const check = () => {
+      if (token !== this.generation) throw new DOMException('Interrupted', 'AbortError')
+    }
+    const recording = new Recording(w, prompt.value)
+    this.recording = recording
+    this.playback.onStep = (phase) => recording.sample(phase)
+    this.running = true
+    this.decisionCount = 0
+    this.playback.label = ''
+    this.motion = ''
+    this.phase = ''
+    if (matchMedia('(max-width:800px)').matches && document.activeElement === prompt) prompt.blur()
+    this.state('running')
+    this.progress('Reading instruction…', '')
+    message('problem', '')
+    message('answer', '')
+    const start = w.time
+    try {
+      const actions = await this.driver.run(prompt.value, {
+        camera: () => this.inspector.capture(),
+        answer: (text) => message('answer', text),
+        detail: (crop) => this.stage.sense(crop),
+        observe: (o) => recording.observe(o, this.stage.markers),
+        motor: (d, move) => recording.motor(d, move),
+        check,
+        onDecision: this.onDecision,
+        play: (frames) => {
+          check()
+          return this.playback.play(frames)
+        },
+      })
+      check()
+      this.running = false
+      recording.completed = !!actions && w.time > start
+      this.state(actions ? 'done' : 'stopped')
+      if (w.time === start && !byId('answer').hidden) byId('progress').hidden = true
+      else
+        this.progress(
+          actions ? actions + ' action' + (actions > 1 ? 's' : '') + ' completed' : 'Stopped',
+          (w.time - start).toFixed(2) + ' s',
+        )
+      return true
+    } catch (e) {
+      if (token !== this.generation) return false
+      this.running = false
+      this.state('error')
+      byId('progress').hidden = true
+      message('problem', errorText(e), true)
+      return false
+    } finally {
+      if (token === this.generation) {
+        this.inspector.capture()
+        this.inspector.update(performance.now(), true)
+      }
+    }
+  }
+
+  private async tour() {
+    if (!this.available) return
+    this.touring = true
+    this.show('commands')
+    for (const [i, shot] of demos.entries()) {
+      this.tourStep = i
+      await this.change(shot.robot, true)
+      if (!this.touring) return
+      this.input(shot.prompt)
+      byId('film-status').hidden = false
+      byId('film-status').querySelector('span')!.textContent =
+        this.tourStep + 1 + ' / ' + demos.length + '   ·   ' + shot.prompt
+      if (!(await this.run()) || !this.touring) break
+    }
+    if (!this.touring) return
+    this.touring = false
+    byId('film-status').hidden = true
+    this.state(byId('problem').hidden ? 'done' : 'error')
+  }
+
+  private frame = (now: number) => {
+    if (this.world && !this.isLoading) {
+      if (this.moved) {
+        this.moved = false
+        this.inspector.capture()
+        this.inspector.update(now, true)
+      }
+      const changed = this.playback.tick(now)
+      if (changed) {
+        this.stage.sync()
+        this.progress(
+          this.playback.label || this.motion,
+          this.phase || this.decisionCount + ' decision' + (this.decisionCount === 1 ? '' : 's'),
+        )
+      }
+      if (changed || this.stage.dirty || this.running) this.inspector.update(now)
+    }
+    this.lessons.tick(now)
+    this.stage.render(now)
+    requestAnimationFrame(this.frame)
+  }
+
+  private register() {
+    const system = window.matchMedia('(prefers-color-scheme: dark)')
+    const root = document.documentElement
+    const themeKey = 'robot.theme'
+    let explicit = false
+    try {
+      explicit = ['dark', 'light'].includes(localStorage.getItem(themeKey) ?? '')
+    } catch {
+      // Private windows may block storage. Keep the control usable in this tab.
+    }
+    const applyTheme = (dark: boolean) => {
+      root.dataset.theme = dark ? 'dark' : 'light'
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark
+        ? '#12171d'
+        : '#fdfdfc'
+      setIcon('theme', dark ? 'sun' : 'moon', dark ? 'Switch to light mode' : 'Switch to dark mode')
+      this.stage.setDark(dark)
+    }
+    applyTheme(root.dataset.theme === 'dark')
+    system.addEventListener('change', (e) => {
+      if (!explicit) applyTheme(e.matches)
+    })
+    window.addEventListener('storage', (e) => {
+      if (e.key !== themeKey && e.key !== null) return
+      explicit = e.newValue === 'dark' || e.newValue === 'light'
+      applyTheme(explicit ? e.newValue === 'dark' : system.matches)
+    })
+    button('theme').onclick = () => {
+      explicit = true
+      applyTheme(root.dataset.theme !== 'dark')
+      try {
+        localStorage.setItem(themeKey, root.dataset.theme!)
+      } catch {
+        // The active choice remains in effect until this tab closes.
+      }
+    }
+    this.stage.onInteract = () => this.view()
+    this.stage.onTargetsChanged = () => (this.moved = true)
+    robots.forEach(
+      (el) =>
+        (el.onclick = () => {
+          const kind = el.dataset.robot as Robot
+          if (this.isLoading) return
+          if (this.robot !== kind || this.touring)
+            void this.change(kind).catch((e) => reportStartup(errorText(e)))
+        }),
+    )
+    panels.forEach(
+      (el) =>
+        (el.onclick = () => {
+          const next = el.dataset.panel as Panel
+          this.show(next === this.panel ? 'commands' : next)
+        }),
+    )
+    cameras.forEach((el) => (el.onclick = () => this.view(el.dataset.view as View)))
+    button('variant').onclick = () => {
+      this.variant = this.variant === 4 ? 6 : 4
+      void this.change('quad').catch((e) => reportStartup(errorText(e)))
+    }
+    button('save-run').onclick = () => {
+      if (!this.recording?.completed) return
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(this.recording.export())], { type: 'application/json' }),
+      )
+      const anchor = document.createElement('a')
+      anchor.download = 'robot-' + this.robot + '-run.json'
+      anchor.href = url
+      anchor.click()
+      setTimeout(() => URL.revokeObjectURL(url), 5000)
+    }
+    button('map').onclick = () => this.view(this.stage.view === 'top' ? 'orbit' : 'top')
+    button('pause').onclick = () => this.pause()
+    speed.onchange = () => {
+      if (this.playback) this.playback.speed = Number(speed.value)
+    }
+    quality.onchange = () => {
+      this.stage.detail = quality.checked
+      this.stage.dirty = true
+    }
+    button('reset').onclick = () => this.reset(false)
+    button('shuffle').onclick = () => this.reset(true)
+    for (const id of ['trail', 'grid']) {
+      button(id).onclick = () => {
+        const enabled = button(id).getAttribute('aria-pressed') !== 'true'
+        pressed(button(id), enabled)
+        if (id === 'grid') this.stage.setGrid(enabled)
+        else this.stage.setTrace(enabled)
+      }
+    }
+    button('full').onclick = () => this.full()
+    button('clear').onclick = () => {
+      this.edit('')
+      prompt.focus()
+    }
+    button('stop').onclick = () => this.cancel()
+    button('more').onclick = () => {
+      this.examplePage = (this.examplePage + 1) % (examples[this.robot].length / 4)
+      this.suggestions()
+    }
+    button('tour').onclick = () =>
+      void this.tour().catch((e) => {
+        this.cancel()
+        message('problem', errorText(e), true)
+      })
+    button('film-stop').onclick = () => this.cancel()
+    prompt.oninput = () => this.edit(prompt.value)
+    byId('command-form').onsubmit = (e) => {
+      e.preventDefault()
+      void this.run()
+    }
+    prompt.onkeydown = (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault()
+        if (prompt.value.trim()) void this.run()
+      }
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return
+      if (e.key === 'Escape') {
+        if (document.body.classList.contains('expanded')) this.full()
+        else if (this.panel !== 'commands') this.show('commands')
+        else this.cancel()
+        return
+      }
+      if (e.target instanceof HTMLElement && e.target.matches('input,select,textarea,button,a')) return
+      if (e.key === ' ') {
+        e.preventDefault()
+        this.pause()
+      }
+      if (e.key.toLowerCase() === 'r') this.reset(false)
+      if (['1', '2', '3'].includes(e.key))
+        this.view((['orbit', 'top', 'follow'] as const)[Number(e.key) - 1])
+    })
+    byId('scene').addEventListener('webglcontextlost', (event) => {
+      event.preventDefault()
+      this.cancel()
+      reportStartup('The 3D display stopped. Reload the page to reinitialize WebGL.')
+    })
+  }
+}
+
+try {
+  await new Lab().start()
+} catch (e) {
+  console.error(e)
+  reportStartup(
+    'Could not start Robot. ' +
+      errorText(e) +
+      ' Use a recent browser with WebGL 2 and WebAssembly enabled.',
+  )
+}

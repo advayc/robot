@@ -1,0 +1,48 @@
+{
+  "name": "robot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "tsx --test tests/*.test.ts",
+    "verify": "npm run build && npm test",
+    "test:browser": "npm run build && node tests/browser.mjs",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "start": "python3 scripts/serve.py",
+    "test:camera": "node tests/camera.mjs",
+    "test:tuned": "node tests/tuned.mjs",
+    "film": "node film/render.mjs",
+    "demo": "npm run build && node film/record.mjs",
+    "bundle": "npm run build && python3 scripts/package.py",
+    "lint": "prettier --check src tests/*.ts tests/*.mjs scripts/*.mjs scripts/*.ts film/*.mjs film/*.ts index.html vite.config.ts",
+    "record": "node tests/record.mjs",
+    "test:catalog": "tsx tests/catalog.ts",
+    "test:portable": "node tests/portable.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/public-sans": "^6.0.0",
+    "@mujoco/mujoco": "^4.2.0",
+    "lucide": "^1.96.0",
+    "onnxruntime-web": "^1.31.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

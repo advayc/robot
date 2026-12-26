@@ -1,0 +1,17 @@
+.cache/
+.venv/
+node_modules/
+dist/
+coverage/
+artifacts/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.playwright/
+.impeccable/*
+!.impeccable/design.json
+.env*
+!.env.example

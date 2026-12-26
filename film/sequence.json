@@ -1,0 +1,44 @@
+{
+  "edition": "v04",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+    {
+      "id": "01-biped",
+      "robot": "biped",
+      "name": "Biped",
+      "source": "Arduino   /   7 servos",
+      "prompt": "Walk to red, then wave both hands.",
+      "caption": ["Walk to red,", "then wave both hands."],
+      "seconds": 6.5
+    },
+    {
+      "id": "02-quad",
+      "robot": "quad",
+      "name": "Quadruped",
+      "source": "Arduino   /   4 servos",
+      "prompt": "Turn right 45 degrees, walk forward 20 cm, then bow.",
+      "caption": ["Turn right 45 degrees,", "walk 20 cm, then bow."],
+      "seconds": 6.2
+    },
+    {
+      "id": "03-spot",
+      "robot": "spot",
+      "name": "Spot",
+      "source": "Boston Dynamics",
+      "prompt": "Trot forward 1 m, then give me your left paw.",
+      "caption": ["Trot forward 1 m,", "then give me your left paw."],
+      "seconds": 6.3
+    },
+    {
+      "id": "04-arms",
+      "robot": "arms",
+      "name": "Twin arms",
+      "source": "Franka Panda   /   2 × 7 axes",
+      "prompt": "Sort all three cubes.",
+      "caption": ["Sort all three cubes."],
+      "seconds": 9.4
+    }
+  ]
+}

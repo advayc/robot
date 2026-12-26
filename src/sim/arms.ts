@@ -1,0 +1,346 @@
+import { together, type Frames } from './motion'
+import { cube, cubeColors, pads, type ObjectPoint, type Decision, type Color } from '../model/types'
+import { clamp, distance, ease, type Point, type World } from './physics'
+export type XYZ = Point & { z: number }
+export type Side = 'left' | 'right'
+type Motion = Generator<string, void, void>
+const l1 = Math.hypot(0.316, 0.0825),
+  l2 = Math.hypot(0.384, 0.0825)
+const upper = Math.atan2(0.0825, 0.316),
+  lower = Math.atan2(0.0825, 0.384)
+const offset = (arm: Side) => (arm === 'left' ? 0 : 9)
+const baseY = (arm: Side) => (arm === 'left' ? -0.335 : 0.335)
+export const homeTCP = (arm: Side): XYZ => ({
+  x: -0.0192,
+  y: arm === 'left' ? -0.1379 : 0.1379,
+  z: 0.5147,
+})
+
+/** Down-facing analytic Panda IK. J3 and J5 remain zero, J7 cancels base yaw. */
+export function inverse(arm: Side, { x, y, z }: XYZ, grip: number) {
+  const a = Math.atan2(y - baseY(arm), x + 0.38)
+  const r = Math.hypot(x + 0.38, y - baseY(arm)) - 0.088
+  const h = z + 0.103 + 0.107 - 0.333
+  const c = (r * r + h * h - l1 * l1 - l2 * l2) / (2 * l1 * l2)
+  if (Math.abs(c) > 1) throw new Error('That location is outside the arm’s reach.')
+  const d = Math.acos(clamp(c, -1, 1))
+  const q2 = Math.atan2(r, h) - Math.atan2(l2 * Math.sin(d), l1 + l2 * c) - upper
+  const q4 = -d - upper - lower
+  if (q4 < -3.07 || q2 - q4 > 3.75 || Math.abs(q2) > 1.76)
+    throw new Error('This pose exceeds a Panda joint limit.')
+  return [a + (arm === 'left' ? -0.62 : 0.62), q2, 0, q4, 0, q2 - q4, Math.PI / 4 + a, grip, grip]
+}
+
+export function tcp(w: World, arm: Side): XYZ {
+  const i = arm === 'left' ? 0 : 3,
+    p = w.d.site_xpos
+  return { x: p[i], y: p[i + 1], z: p[i + 2] }
+}
+
+export function* reach(
+  w: World,
+  arm: Side,
+  point: XYZ,
+  grip: number,
+  duration: number,
+  label: string,
+  settle = 0.16,
+  curve?: (fraction: number) => number,
+): Motion {
+  const start = tcp(w, arm)
+  const initial = w.ctrl[offset(arm) + 7]
+  const n = Math.round(duration / w.dt)
+  const steps = n + Math.round(settle / w.dt)
+  for (let i = 1; i <= steps; i++) {
+    const u = Math.min(1, i / n),
+      t = curve ? curve(u) : ease(u)
+    const lerp = (a: number, b: number) => a + t * (b - a)
+    const target = { x: lerp(start.x, point.x), y: lerp(start.y, point.y), z: lerp(start.z, point.z) }
+    w.ctrl.set(inverse(arm, target, lerp(initial, grip)), offset(arm))
+    yield label
+  }
+}
+
+export function chooseArm(p: Point, goal?: Point): Side {
+  return p.y + (goal?.y ?? 0) < 0 ? 'left' : 'right'
+}
+
+// Phase-aligned imitation of gripper, relative height and transport progress.
+// Retarget endpoints to the observed source and goal. Project into a safe
+// approach, transport and release order so timing errors cannot skip a grasp.
+export class Profile {
+  data: Float32Array
+  constructor(data: Float32Array) {
+    this.data = data
+  }
+  at(t: number, j: number) {
+    const k = t * (this.data.length / 3 - 1),
+      i = Math.floor(k)
+    const a = this.data[i * 3 + j],
+      b = this.data[Math.ceil(k) * 3 + j]
+    return a + (k - i) * (b - a)
+  }
+  ramp(a: number, b: number, j: number) {
+    const base = this.at(a, j),
+      span = this.at(b, j) - base
+    return (f: number) => {
+      const learned = Math.abs(span) < 1e-4 ? f : clamp((this.at(a + (b - a) * f, j) - base) / span, 0, 1)
+      return 0.7 * learned + 0.3 * ease(f)
+    }
+  }
+  get high() {
+    return clamp(this.at(0.55, 1) + 0.023, 0.14, 0.205)
+  }
+  get closed() {
+    return clamp(this.at(0.55, 0), 0, 1) * 0.04
+  }
+  get open() {
+    return clamp(this.at(0.16, 0), 0, 1) * 0.04
+  }
+}
+
+// Retract the idle arm before the working wrist crosses the shared workspace.
+// Merely raising one hand above the other leaves their forearms in collision.
+function* clearPath(w: World, working: Side, ...points: Point[]): Motion {
+  const other = working === 'left' ? 'right' : 'left'
+  const side = other === 'left' ? -1 : 1
+  const now = tcp(w, other)
+  if (now.z > 0.46 && now.y * side > 0.35) return
+  if (now.z > 0.46 && points.every((p) => p.y * side < -0.095)) return
+  const target = { x: 0.028, y: side * 0.395, z: 0.515 }
+  yield* reach(w, other, target, w.ctrl[offset(other) + 7], 0.85, 'Make room', 0.18)
+}
+
+export function* grasp(w: World, arm: Side, from: Point, p: Profile, level = 0): Motion {
+  const start = { x: from.x, y: from.y, z: 0.023 + 0.045 * level }
+  yield* reach(w, arm, { ...start, z: p.high }, p.open, 0.9, 'Reach')
+  yield* reach(w, arm, start, p.open, 0.66, 'Align', 0.29, p.ramp(0.073, 0.3, 1))
+  yield* reach(w, arm, start, p.closed, 0.25, 'Grip', 0.14, p.ramp(0.27, 0.33, 0))
+  yield* reach(w, arm, { ...start, z: p.high }, p.closed, 0.67, 'Lift', 0.18, p.ramp(0.3, 0.48, 1))
+  if (w.d.qpos[offset(arm) + 7] < 0.009)
+    throw new Error('The gripper came up empty. Reset the cubes and try again.')
+}
+
+export function* release(w: World, arm: Side, to: Point, p: Profile, level = 0): Motion {
+  const start = tcp(w, arm)
+  const end = { x: to.x, y: to.y, z: 0.027 + level * 0.045 }
+  yield* reach(
+    w,
+    arm,
+    { ...end, z: p.high },
+    p.closed,
+    0.69 + distance(start, to) * 1.4,
+    'Transfer',
+    0.2,
+    p.ramp(0.413, 0.67, 2),
+  )
+  yield* reach(w, arm, end, p.closed, 0.63, 'Lower', 0.24, p.ramp(0.58, 0.788, 1))
+  yield* reach(w, arm, end, p.open, 0.22, 'Release', 0.15, p.ramp(0.79, 0.85, 0))
+  yield* reach(w, arm, { ...end, z: 0.196 }, p.open, 0.61, 'Retract', 0.14, p.ramp(0.84, 1, 1))
+  yield* reach(w, arm, homeTCP(arm), p.open, 0.94, 'Park')
+}
+
+export function* carry(
+  w: World,
+  arm: Side,
+  from: Point,
+  to: Point,
+  profile: Profile,
+  level = 0,
+  fromLevel = 0,
+): Motion {
+  yield* grasp(w, arm, from, profile, fromLevel)
+  yield* release(w, arm, to, profile, level)
+}
+
+const sides: Side[] = ['left', 'right']
+
+function placed(w: World, obj: ObjectPoint, target: Point, level = 0) {
+  // Ground truth is reserved for checking execution, never for aiming at a cube.
+  const actual = w.body(obj.color)
+  if (distance(actual, target) > 0.029 || Math.abs(actual.z - (0.0225 + 0.045 * level)) > 0.012) {
+    throw new Error('The cube missed the target. Try a clear pad or reset the scene.')
+  }
+}
+
+export class Arms {
+  held?: { arm: Side; object: ObjectPoint }
+  // An overhead image cannot show the bottom of a completed tower. Only
+  // successful releases add a relation. Reset creates a fresh arm controller.
+  private support = new Map<Color, Color>()
+  private level(color: Color) {
+    let current = this.support.get(color),
+      n = 0
+    while (current) {
+      if (++n > 2) throw new Error('Stack history is inconsistent. Reset the cubes.')
+      current = this.support.get(current)
+    }
+    return n
+  }
+  get top() {
+    const covered = new Set(this.support.values())
+    return Array.from(this.support.keys()).find((c) => !covered.has(c))
+  }
+  private verify(source: ObjectPoint, dest: ObjectPoint, level: number) {
+    placed(this.world, source, dest, level)
+    if (dest.color === source.color) return
+    if (cube(dest)) this.support.set(source.color, dest.color)
+    else this.support.delete(source.color)
+  }
+  world: World
+  constructor(world: World) {
+    this.world = world
+  }
+
+  *run(d: Decision, text: string): Frames {
+    const [a, b] = d.targets,
+      w = this.world,
+      p = new Profile(d.hand)
+    const whichever = /\bleft\b/.test(text) ? 'left' : /\bright\b/.test(text) ? 'right' : undefined
+    const active = whichever ? ([whichever] as Side[]) : sides
+    if (d.skill === 'open' || d.skill === 'close') {
+      if (this.held && d.skill === 'open' && active.includes(this.held.arm)) {
+        const { arm, object } = this.held
+        yield* release(w, arm, object, p, this.level(object.color))
+        this.held = undefined
+        return
+      }
+      yield* together(
+        ...active.map((arm) =>
+          reach(
+            w,
+            arm,
+            tcp(w, arm),
+            d.skill === 'open' ? p.open : p.closed,
+            0.36,
+            d.skill === 'open' ? 'Open' : 'Close',
+          ),
+        ),
+      )
+      return
+    }
+    if (d.skill === 'place' || (this.held && (d.skill === 'stack' || d.skill === 'transfer'))) {
+      if (!this.held) throw new Error('Pick up a cube before asking me to put it down.')
+      const { arm, object } = this.held
+      if (b && a?.color !== object.color)
+        throw new Error('Place the held cube before moving another one.')
+      const destination = b ?? a
+      const target = destination && destination.color !== object.color ? destination : object
+      const level =
+        target.color === object.color
+          ? this.level(object.color)
+          : cube(target)
+            ? this.level(target.color) + 1
+            : 0
+      if (
+        d.objects.some(
+          (o) =>
+            cube(o) &&
+            o.color !== object.color &&
+            o.color !== target.color &&
+            distance(o, target) < 0.063,
+        )
+      )
+        throw new Error('That pad is occupied.')
+      yield* clearPath(w, arm, target)
+      yield* release(w, arm, target, p, level)
+      this.held = undefined
+      this.verify(object, target, level)
+      return
+    }
+    if (this.held)
+      throw new Error(
+        'I’m holding the ' + this.held.object.color + ' cube. Tell me where to place it first.',
+      )
+    if (d.skill === 'home' || d.skill === 'stand') {
+      yield* together(...sides.map((arm) => reach(w, arm, homeTCP(arm), p.open, 1, 'Park')))
+      return
+    }
+    if (d.skill === 'sort') {
+      const jobs = cubeColors
+        .map((color, i) => ({
+          from: d.objects.find((o) => o.color === color),
+          to: d.objects.find((o) => o.color === pads[i]),
+        }))
+        .filter(({ from, to }) => !from || !to || distance(from, to) > 0.035)
+      if (jobs.some(({ from, to }) => !from || !to))
+        throw new Error('I need a clear view of all three cubes and pads.')
+      const work = jobs.map(({ from, to }) => ({ from: from!, to: to! }))
+      if (work.some((job) => d.objects.some((o) => cube(o) && distance(o, job.to) < 0.066)))
+        throw new Error('One of the destination pads is blocked.')
+      // The two outer lanes can run concurrently if their swept paths are disjoint.
+      const hi = work.find((j) => j.from.y > 0.1 && j.to.y > 0.1)
+      const lo = work.find((j) => j.from.y < -0.1 && j.to.y < -0.1)
+      if (hi && lo) {
+        yield* together(carry(w, 'left', lo.from, lo.to, p), carry(w, 'right', hi.from, hi.to, p))
+        placed(w, lo.from, lo.to)
+        placed(w, hi.from, hi.to)
+      }
+      for (const j of work) {
+        if (hi && lo && (j === hi || j === lo)) continue
+        const arm = chooseArm(j.from, j.to)
+        yield* clearPath(w, arm, j.from, j.to)
+        yield* carry(w, arm, j.from, j.to, p)
+        placed(w, j.from, j.to)
+      }
+      return
+    }
+    if (d.skill === 'salute') {
+      yield* together(
+        ...active.map((arm) =>
+          reach(
+            w,
+            arm,
+            { x: -0.13, y: arm === 'left' ? -0.19 : 0.19, z: 0.647 },
+            p.closed,
+            0.75,
+            'Salute',
+            0.62,
+          ),
+        ),
+      )
+      yield* together(...active.map((arm) => reach(w, arm, homeTCP(arm), p.open, 0.75, 'Park')))
+      return
+    }
+    if (d.skill === 'wave' || d.skill === 'dance' || d.skill === 'look') {
+      for (let j = 0; j < 4; j++) {
+        yield* together(
+          ...active.map((arm) => {
+            const point = homeTCP(arm)
+            point.y += (arm === 'left' ? -1 : 1) * (j % 2 === 0 ? 0.11 : -0.026)
+            point.z -= j % 2 === 0 ? 0.04 : 0.105
+            return reach(w, arm, point, j % 2 === 0 ? p.open : p.closed, 0.44, 'Wave', 0.04)
+          }),
+        )
+      }
+      yield* together(...active.map((arm) => reach(w, arm, homeTCP(arm), p.open, 0.54, 'Park')))
+      return
+    }
+    if (!a) throw new Error('Name a visible cube or a pad.')
+    const arm = whichever ?? chooseArm(a, b ?? undefined)
+    if (d.skill === 'go' || d.skill === 'face') {
+      yield* clearPath(w, arm, a)
+      yield* reach(w, arm, { ...a, z: 0.14 }, p.open, 0.9, 'Point')
+      return
+    }
+    if (!cube(a))
+      throw new Error('The ' + a.color + ' target is a flat pad. Try a red, blue or green cube.')
+    if (Array.from(this.support.values()).includes(a.color)) throw new Error('Move the top cube first.')
+    if (d.skill === 'pick') {
+      yield* clearPath(w, arm, a)
+      yield* grasp(w, arm, a, p, this.level(a.color))
+      this.held = { arm, object: a }
+      return
+    }
+    if (!b || b.color === a.color)
+      throw new Error('Choose a different destination, such as the purple pad.')
+    if (Array.from(this.support.values()).includes(b.color)) throw new Error('Move the top cube first.')
+    const stack = cube(b)
+    const level = stack ? this.level(b.color) + 1 : 0
+    if (!stack && d.objects.some((o) => cube(o) && distance(o, b) < 0.062))
+      throw new Error('That pad is already occupied.')
+    yield* clearPath(w, arm, a, b)
+    yield* carry(w, arm, a, b, p, level, this.level(a.color))
+    this.verify(a, b, level)
+  }
+}

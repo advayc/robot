@@ -1,0 +1,11 @@
+# Training and evaluation, tested on Python 3.11.
+numpy==2.4.6
+torch==2.16.0
+onnx==1.24.0
+onnxruntime==1.32.0
+onnxscript==0.7.2
+tokenizers==0.22.2
+safetensors==0.8.0
+mujoco==4.2.0
+scipy==1.17.1
+cma==4.6.0

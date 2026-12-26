@@ -1,0 +1,58 @@
+# Robot recordings
+
+Two exports show the same local policy and controllers. The [screen recording](../media/robot-demo.mp4) shows how to use the simulator. The [studio film](../media/robot-v04.mp4) isolates the motion and has mechanical sound effects. Both use 1920 × 1080 H.264 at 30 frames per second.
+
+## Screen recording
+
+[demo.mjs](demo.mjs) operates the production interface. It selects dark mode, teaches the biped *Greet the room*, chooses the six-servo quadruped, gives Spot a distance and a paw instruction, then follows a gripper while the two arms sort cubes.
+
+| Start | In the included recording |
+| --- | --- |
+| 0:00 | Switch the workbench from light to dark |
+| 0:02 | Train a custom phrase locally |
+| 0:07 | Run the new two-step greeting |
+| 0:14 | Change the quadruped to six servos, walk to blue and bow |
+| 0:22 | Give Spot a two-part instruction |
+| 0:30 | Sort three cubes and follow the gripper |
+
+[record.mjs](record.mjs) starts a disposable browser profile, blocks requests outside the local build and captures the full viewport. A temporary cursor indicates which controls are being used. The tab recorder dropped movement frames under load, so this export uses Playwright’s clock to advance the running app one video frame at a time. The page still runs its own model worker, camera and physics. The simulation uses 1× for teaching and 2× from the quadruped onward. Robot-loading waits are trimmed. The app is silent.
+
+With Node 24, local Chrome or Playwright Chromium, and FFmpeg with libx264 installed, run these commands at the repository root.
+
+```sh
+npm ci
+npm run build
+node film/record.mjs --board
+npm run demo
+```
+
+The board is a 6 fps framing check. The full take writes `media/robot-demo.mp4`. `artifacts/workbench/robot-demo.json` contains the edit points and click times. Each take also has a JSON file with the active robot, elapsed simulation time and phase per captured frame. The app’s inference runs asynchronously, so regenerating the video can change its duration by a few frames.
+
+## Studio film
+
+[sequence.json](sequence.json) is the shot list, exact instructions and title copy. [stage.ts](stage.ts) runs those instructions through the browser policy and records the actuator targets of each physics step. The render then resets the world, replays all steps, moves the camera and checks the final generalized positions to a maximum difference of 10⁻⁷. It hides unused markers for the solo shots. The captions show the playback multiplier and simulation time.
+
+| Film time | Subject | Motion | Source time | Film frames |
+| --- | --- | --- | ---: | ---: |
+| 0.0–6.5 s | Biped | Reach red and wave both hands | 9.5225 s | 195 |
+| 6.5–12.7 s | Four-servo quadruped | Turn, walk and bow | 6.6725 s | 186 |
+| 12.7–19.0 s | Spot | Trot and offer the left paw | 6.8300 s | 189 |
+| 19.0–28.4 s | Two Panda arms | Sort the outer pair together, then green | 16.7760 s | 282 |
+
+[render.mjs](render.mjs) exports a clean camera plate and an alpha title layer for each shot. [finish.py](finish.py) builds stereo 48 kHz foley from changes in simulated joint velocity and contact counts. The servo and impact sounds are synthesized approximations. There is no music or recorded hardware audio. The final AAC export measured −31.1 dBFS mean and −12.5 dBFS peak.
+
+After installing the [Python requirements](../docs/training.md), regenerate the editable sources with these commands.
+
+```sh
+npm run film
+.venv/bin/python film/finish.py
+.venv/bin/python film/verify.py
+```
+
+Use `npm run film -- --board` for five stills per shot. Set `SHOT=arms` to regenerate one camera pass. Run the finishing script only after all full-resolution passes exist. The verification script needs both movies and their generated capture logs. It decodes every frame, checks durations and media links, and measures image changes during each robot’s movement.
+
+### Editing and review
+
+The local edit lives under `artifacts/film/v04/`. `edit.xml` is a Final Cut Pro 7 interchange sequence with two video tracks and one audio track. Its absolute file URLs point to the machine that generated it. Regenerate locally or relink after moving the folder. Each shot has `camera.mp4`, `type.mov`, `motors.wav`, `mixed.mov` and `rollout.json`. The rollout contains the prompt, decisions, event times, sample measurements and final pose. `cues.json` lists contact times and sound levels. FFmpeg decoded the export and the XML check found all 12 linked media files. Import in a desktop editing application has not been tested.
+
+Early cuts established camera distance, timing and synchronized contact sounds. Revision 04 updates the captions and renders the four shots from the current simulation. It is the version included here. There is no external footage or generated imagery in either recording.

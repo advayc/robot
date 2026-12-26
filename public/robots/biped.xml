@@ -1,0 +1,55 @@
+<mujoco model="Arduino biped">
+  <!-- SI units, +X forward, +Y left. Zero is the calibrated home position. -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.0025" integrator="implicitfast" cone="elliptic" impratio="8" iterations="16"/>
+  <default>
+    <geom condim="3" solref="0.006 1" solimp=".94 .99 .001" friction=".85 .003 .0001" contype="1" conaffinity="2"/>
+    <joint type="hinge" damping=".0012" armature=".000028" range="-.9 .9"/>
+    <position kp="2.4" kv=".018" forcerange="-.20 .20" inheritrange="1"/>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 .01" contype="2" conaffinity="3" rgba=".78 .8 .81 1"/>
+    <body name="chassis" pos="0 0 .0821">
+      <freejoint/>
+      <inertial pos="0 0 .035" mass=".142" diaginertia=".00020 .00017 .00015"/>
+      <geom type="box" pos="0 0 .055" size=".028 .043 .052" rgba=".06 .22 .7 1"/>
+      <body name="right_leg" pos="0 -.027 0">
+        <joint name="right_hip" axis="0 0 1"/>
+        <geom type="box" pos="0 0 -.032" size=".013 .009 .031" mass=".021" rgba=".7 .02 .02 1"/>
+        <body name="right_sole" pos="0 0 -.067">
+          <joint name="right_foot" axis="1 0 0" range="-1.1 1.1"/>
+          <geom name="RF" type="box" pos="0 -.004 -.012" size=".034 .020 .003" mass=".014" rgba=".64 .02 .02 1"/>
+        </body>
+      </body>
+      <body name="left_leg" pos="0 .027 0">
+        <joint name="left_hip" axis="0 0 1"/>
+        <geom type="box" pos="0 0 -.032" size=".013 .009 .031" mass=".021" rgba=".7 .02 .02 1"/>
+        <body name="left_sole" pos="0 0 -.067">
+          <joint name="left_foot" axis="1 0 0" range="-1.1 1.1"/>
+          <geom name="LF" type="box" pos="0 .004 -.012" size=".034 .020 .003" mass=".014" rgba=".64 .02 .02 1"/>
+        </body>
+      </body>
+      <body name="left_arm" pos="0 .052 .092">
+        <joint name="left_hand" axis="0 1 0" range="-2.65 1.6"/>
+        <geom type="box" pos="0 0 -.036" size=".010 .002 .039" mass=".005" rgba=".98 .65 .02 1"/>
+      </body>
+      <body name="right_arm" pos="0 -.052 .092">
+        <joint name="right_hand" axis="0 1 0" range="-2.65 1.6"/>
+        <geom type="box" pos="0 0 -.036" size=".010 .002 .039" mass=".005" rgba=".98 .65 .02 1"/>
+      </body>
+      <body name="head" pos="0 0 .113">
+        <joint name="neck" axis="0 0 1" range="-1.4 1.4"/>
+        <geom type="box" pos="0 0 .029" size=".002 .032 .029" mass=".009" rgba=".95 .65 .01 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="right_hip"/>
+    <position joint="right_foot"/>
+    <position joint="left_hip"/>
+    <position joint="left_foot"/>
+    <position joint="left_hand"/>
+    <position joint="right_hand"/>
+    <position joint="neck"/>
+  </actuator>
+</mujoco>
