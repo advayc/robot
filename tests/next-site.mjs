@@ -52,7 +52,7 @@ try {
     const html = await reply.text()
     assert.match(html, title)
     assert.match(html, /_next\/static\//, 'Next prerendered page')
-    assert.match(html, /\/runtime\/\w+\.css/)
+    assert.match(html, /\/runtime\/[\w-]+\.css/)
   }
   assert.equal((await fetch(url + 'about/', { redirect: 'manual' })).status, 301)
   assert.equal((await fetch(url + 'scripts/serve.py')).status, 404)
