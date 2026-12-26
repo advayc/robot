@@ -45,6 +45,7 @@ class View {
   private camera = new T.PerspectiveCamera(34, 1, 0.02, 30)
   private orbit: OrbitControls
   private links = new Map<number, T.Group>()
+  private dirty = true
   private floor: T.Mesh
   private grid: T.GridHelper
   private light = new T.DirectionalLight(0xfff8ec, 2.6)
@@ -126,6 +127,7 @@ class View {
       this.scene.background = new T.Color(dark ? 0x25303b : 0xebeff2)
       ;(this.floor.material as T.MeshStandardMaterial).color.setHex(dark ? 0x26323e : 0xe6ebef)
       ;(this.grid.material as T.LineBasicMaterial).opacity = dark ? 0.22 : 0.36
+      this.dirty = true
     }
     new MutationObserver(matchTheme).observe(document.documentElement, {
       attributes: true,
@@ -141,15 +143,18 @@ class View {
     this.camera.aspect = width / height
     this.camera.updateProjectionMatrix()
     this.renderer.setSize(width, height, false)
+    this.dirty = true
   }
-  draw() {
+  draw(force = false) {
+    const cameraMoved = this.orbit.update()
+    if (!force && !this.dirty && !cameraMoved) return
+    this.dirty = false
     const p = this.w.d.xpos,
       q = this.w.d.xquat
     for (const [i, link] of this.links) {
       link.position.fromArray(p, 3 * i)
       link.quaternion.set(q[i * 4 + 1], q[i * 4 + 2], q[i * 4 + 3], q[i * 4])
     }
-    this.orbit.update()
     this.renderer.render(this.scene, this.camera)
   }
 }
@@ -231,6 +236,7 @@ async function main() {
     try {
       world.reset()
       measure()
+      view.draw(true)
       clearError()
       status('ready', 'Ready · standing')
     } catch (e) {
@@ -249,6 +255,7 @@ async function main() {
   function frame(now: number) {
     const elapsed = Math.min(0.12, Math.max(0, (now - last) / 1000))
     last = now
+    let advanced = false
     if (movement && !paused) {
       remainder += elapsed
       try {
@@ -261,17 +268,18 @@ async function main() {
             break
           }
           remainder -= world.dt
+          advanced = true
         }
       } catch (e) {
         movement = undefined
         error(e)
       }
     }
-    if (now - measuredAt > 75) {
+    if (advanced && now - measuredAt > 75) {
       measure()
       measuredAt = now
     }
-    view.draw()
+    view.draw(advanced)
     requestAnimationFrame(frame)
   }
   requestAnimationFrame(frame)

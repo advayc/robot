@@ -186,7 +186,7 @@ def compute_scene():
     s.text(290, 281, 300, "Next actuator targets", 17, GREEN)
     s.box(335, 344, 410, 104, "D. Held-out qualification", "Exact ONNX simulation trials\n+ supported skill report", ACCENT_BG, "#ddad9d", ACCENT)
     s.arrow([(887, 247), (887, 330), (540, 330), (540, 344)], color=ACCENT)
-    s.text(43, 326, 280, "MODEL + PHYSICS BOUND BY HASH", 16, MUTED)
+    s.text(43, 326, 280, "MODEL + PHYSICS HASHES", 16, MUTED)
     s.rect(27, 471, 1026, 151, "#f6f8f8", LINE)
     s.text(43, 478, 985, "BROWSER  /  LOCAL INFERENCE, NOT CUDA", 18, BLUE)
     s.box(46, 508, 291, 106, "E. Import pair", "ONNX and matching JSON\nValidate compatibility", BLUE_BG, "#9eb6cf", BLUE)

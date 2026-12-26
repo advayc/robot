@@ -53,7 +53,12 @@ python scripts/package_locomotion.py
 
 Open [Learned_locomotion.ipynb](../notebooks/Learned_locomotion.ipynb) on Colab,
 select a GPU runtime, upload `artifacts/Robot-locomotion-training.zip`, and follow
-the cells. The notebook starts with a bounded two-update diagnostic. Increase
+the cells. If uploading a file is unavailable, the first cell can fetch a public
+repository checkout pinned to an explicitly supplied 40-character commit SHA.
+The setup reuses Colab’s preinstalled CUDA-compatible PyTorch and installs other
+requirements into a fresh isolated `pip --target` directory—no global dependency
+installation or Python virtual environment creation is required. The notebook
+starts with a bounded two-update diagnostic. Increase
 the number of parallel worlds and PPO updates gradually only after checking GPU
 availability, stability and reward/validation curves. Download trained policy,
 report and checkpoints before disconnecting. Use the same bounded workflow

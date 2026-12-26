@@ -57,6 +57,7 @@ try {
     const png = await page.screenshot({ path: process.env.GO2_SCREENSHOT })
     assert.ok(png.byteLength > 25000)
   }
+  console.log('Rendered all 13 model bodies; auditing accessibility')
   assert.deepEqual(
     (await new AxeBuilder({ page }).analyze()).violations.map((v) => [
       v.id,
@@ -64,6 +65,7 @@ try {
     ]),
     [],
   )
+  console.log('Accessibility passed; crouch and pause')
   await page.locator('#go2-crouch').click()
   await state('running')
   await page.waitForFunction(() => parseFloat(document.querySelector('#go2-time').textContent) > 0.2)
@@ -75,6 +77,7 @@ try {
   await page.locator('#go2-pause').click()
   await state('done')
   const crouched = await sample()
+  console.log('Crouch:', JSON.stringify(crouched))
   assert.equal(crouched.feet, 4)
   assert.ok(crouched.height < initial.height - 0.06 && crouched.height > 0.14)
   assert.ok(crouched.tiltDegrees < 6)
@@ -83,6 +86,7 @@ try {
   await state('running')
   await state('done')
   const standing = await sample()
+  console.log('Stand:', JSON.stringify(standing))
   assert.equal(standing.feet, 4)
   assert.ok(Math.abs(standing.height - initial.height) < 0.015)
   assert.equal(standing.simTime, 4)
