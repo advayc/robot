@@ -40,6 +40,8 @@ try {
     ['about', /Robot.*plain-language/],
     ['learn', /How Robot works/],
     ['embodiments', /Embodiment lab/],
+    ['arena', /Robot · Arena/],
+    ['training', /Robot training lab/],
   ]) {
     const reply = await fetch(url + path)
     assert.equal(reply.status, 200, path)
@@ -82,9 +84,23 @@ try {
   assert.equal(await page.locator('#go2-canvas').getAttribute('data-mapped-bodies'), '13')
   assert.equal(await page.locator('#go2-joints tr').count(), 12)
   assert.match(await page.locator('.theme').getAttribute('aria-label'), /dark mode/)
+  await page.goto(url)
+  await page.waitForFunction(() => document.querySelector('#status')?.dataset.state === 'ready')
+  await page.setViewportSize({ width: 390, height: 850 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Main fit with Go2 + Arena')
+  await page.locator('a.arena-link').click()
+  await page.waitForURL(origin + '/arena')
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Arena/mobile fit')
+  await page.setViewportSize({ width: 1240, height: 850 })
+  await page.locator('header a[href="./training"]').click()
+  await page.waitForURL(origin + '/training')
+  await page.waitForFunction(() => document.querySelector('.lab-metrics')?.innerText.includes('16/16'))
+  await page.getByLabel('Recorded experiment').selectOption('multi')
+  assert.match(await page.locator('.lab-metrics').innerText(), /56\/56/)
   assert.deepEqual(errors, [])
   console.log(
-    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo and Go2: passed',
+    'Next export routes, theme, clean URLs, diagrams, tokenizer, worker, MuJoCo, Go2, Arena and Training: passed',
   )
 } finally {
   await browser.close()
