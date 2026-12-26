@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
-import { preview } from 'vite'
+import { preview } from '../scripts/preview.mjs'
 
 const fixture = process.env.ROBOT_LOCOMOTION_FIXTURE
 const qualified = process.env.ROBOT_LOCOMOTION_QUALIFIED_FIXTURE

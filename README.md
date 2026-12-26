@@ -18,9 +18,17 @@ npm run build
 npm start
 ```
 
-The launcher opens [127.0.0.1:5193](http://127.0.0.1:5193/) or prints another loopback address if that port is busy. Keep the terminal open, then press Ctrl+C to stop. `npm run dev` runs Vite during development. After changing code or public assets, run `npm run build` to refresh the launcher’s copy. Opening `index.html` directly cannot start the model worker.
+The launcher opens [127.0.0.1:5193](http://127.0.0.1:5193/) or prints another loopback address if that port is busy. Keep the terminal open, then press Ctrl+C to stop. `npm run dev` runs Next.js during development and watches the browser runtime bundles. After changing code or public assets, run `npm run build` to refresh the launcher’s copy. Opening `index.html` directly cannot start the model worker.
 
 Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the top bar switches themes. Robot follows your system setting until you pick a theme. Your selection and taught examples are stored in this browser for this site. The simulator runs locally. Training on your computer requires no online account.
+
+## Site architecture and deployment
+
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+
+Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel uses the Next framework preset and the same build command. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
+
+Run `npm run test:site` after the build to check the Next routes, loaded diagrams, local theme, UI interactions, and browser simulation.
 
 ## Try a command
 

@@ -5,6 +5,7 @@ import errno
 import functools
 import http.client
 import os
+from urllib.parse import urlsplit, urlunsplit
 import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -18,6 +19,7 @@ class Simulator(SimpleHTTPRequestHandler):
         **SimpleHTTPRequestHandler.extensions_map,
         ".wasm": "application/wasm",
         ".js": "text/javascript",
+        ".mjs": "text/javascript",
         ".glb": "model/gltf-binary",
         ".onnx": "application/octet-stream",
         ".woff2": "font/woff2",
@@ -27,9 +29,24 @@ class Simulator(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         # Match the hosted site's clean URLs, so /learn serves learn.html.
         resolved = super().translate_path(path)
-        if not os.path.exists(resolved) and os.path.isfile(resolved + ".html"):
-            return resolved + ".html"
+        # Next static exports can emit an /about/ directory containing RSC
+        # assets alongside about.html. Prefer the document, not a directory index.
+        html = resolved.rstrip(os.sep) + ".html"
+        if not os.path.isfile(resolved) and os.path.isfile(html):
+            return html
         return resolved
+
+    def send_head(self):
+        request = urlsplit(self.path)
+        if request.path != "/" and request.path.endswith("/") and self.translate_path(self.path).endswith(".html"):
+            # Keep relative links rooted consistently on all clean URLs.
+            location = urlunsplit(("", "", request.path.rstrip("/"), request.query, ""))
+            self.send_response(301)
+            self.send_header("Location", location)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+        return super().send_head()
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")

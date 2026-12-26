@@ -1,4 +1,4 @@
-// Smoke test the shipped ZIP outside the repository. No npm tree, vite or
+// Smoke test the shipped ZIP outside the repository. No npm tree, Next server or
 // Python ML packages are required in the extracted folder.
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
@@ -42,7 +42,11 @@ try {
   const errors = []
   const channel =
     process.env.CHROME_CHANNEL ?? (existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined)
-  browser = await chromium.launch({ channel, args: ['--enable-unsafe-swiftshader'] })
+  browser = await chromium.launch({
+    channel,
+    executablePath: process.env.CHROME_EXECUTABLE || undefined,
+    args: ['--enable-unsafe-swiftshader'],
+  })
   const context = await browser.newContext({
     viewport: { width: 1240, height: 800 },
     reducedMotion: 'reduce',

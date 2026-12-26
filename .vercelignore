@@ -5,3 +5,6 @@ checkpoints/
 /media/
 node_modules/
 dist/
+
+.next/
+public/runtime/

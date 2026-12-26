@@ -2,13 +2,12 @@
 // on the same qualified quadruped export without starting the Three.js renderer.
 // This is an inference-provider check, not a hardware benchmark.
 import assert from 'node:assert/strict'
-import { readdir } from 'node:fs/promises'
+import { access } from 'node:fs/promises'
 import { chromium } from 'playwright'
-import { preview } from 'vite'
+import { preview } from '../scripts/preview.mjs'
 
-const assets = await readdir('dist/assets')
-const worker = assets.find((name) => /^locomotion-worker-.*\.js$/.test(name))
-assert.ok(worker, 'build the browser app first')
+const worker = '/runtime/locomotion-worker.js'
+await access('dist' + worker)
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
 const origin = new URL(server.resolvedUrls.local[0]).origin
 
@@ -45,7 +44,7 @@ async function probe(gpu) {
           .then((r) => r.arrayBuffer())
           .then((b) => new Uint8Array(b)),
       ])
-      const engine = new Worker('/assets/' + worker, { type: 'module' })
+      const engine = new Worker(worker, { type: 'module' })
       let id = 0
       const req = (data) =>
         new Promise((resolve, reject) => {

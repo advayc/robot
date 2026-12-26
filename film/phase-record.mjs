@@ -11,7 +11,7 @@ import { once } from 'node:events'
 import { spawn } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import { preview } from 'vite'
+import { preview } from '../scripts/preview.mjs'
 import captureActions from './phase-actions.mjs'
 
 const config = JSON.parse(await readFile(process.argv[2] || 'film/phase-sequence.json', 'utf8'))

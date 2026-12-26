@@ -1,7 +1,7 @@
 // Fresh browser, no saved examples. Imported policy must contain the custom skills itself.
 import { existsSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
-import { preview } from 'vite'
+import { preview } from '../scripts/preview.mjs'
 import assert from 'node:assert/strict'
 const file = process.argv.slice(2).find((x) => !x.startsWith('--')) ?? 'artifacts/tuned/policy.onnx'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })

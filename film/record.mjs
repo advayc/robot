@@ -8,7 +8,7 @@ import { once } from 'node:events'
 import { spawn } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import { preview } from 'vite'
+import { preview } from '../scripts/preview.mjs'
 import captureLab from './demo.mjs'
 
 const proof = process.argv.includes('--proof')

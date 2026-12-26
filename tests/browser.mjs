@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
-import { preview } from 'vite'
+import { preview } from '../scripts/preview.mjs'
 import { AxeBuilder } from '@axe-core/playwright'
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })

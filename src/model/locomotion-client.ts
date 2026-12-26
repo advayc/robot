@@ -10,7 +10,7 @@ type Pending = {
 
 /** A dedicated, lazily-created worker keeps continuous inference separate from the VLA. */
 export class LocomotionClient {
-  private worker = new Worker(new URL('./locomotion-worker.ts', import.meta.url), {
+  private worker = new Worker(new URL('/runtime/locomotion-worker.js', window.location.origin), {
     type: 'module',
     name: 'robot-locomotion',
   })

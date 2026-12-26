@@ -2,6 +2,7 @@
 // browser MuJoCo/Three.js simulator, using the repository's studio capture pattern.
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
+import { buildBrowser } from '../scripts/build-browser.mjs'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { createHash } from 'node:crypto'
@@ -14,6 +15,7 @@ const root = 'artifacts/film/phase-demos'
 await mkdir(root, { recursive: true })
 const fps = 60
 const board = process.argv.includes('--board')
+await buildBrowser()
 const server = await createServer({
   server: { host: '127.0.0.1', port: 0, open: false, hmr: false, watch: null },
 })
