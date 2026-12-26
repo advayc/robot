@@ -1,0 +1,55 @@
+<mujoco model="Basketball shot trainer">
+  <compiler angle="degree"/>
+  <option timestep=".002" gravity="0 0 -9.81" integrator="Euler"/>
+  <default>
+    <geom friction=".6 .01 .001" solref=".008 1" solimp=".96 .99 .002"/>
+    <joint damping=".2" armature=".02"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 5"/>
+    <geom name="court" type="plane" size="7 4 .1" rgba=".78 .70 .59 1"/>
+    <body name="robot_base" pos="0 0 .4">
+      <geom name="base" type="box" size=".28 .25 .4" rgba=".25 .28 .34 1" contype="0" conaffinity="0"/>
+      <geom name="rail" type="capsule" fromto="0 0 .42 .25 0 .81" size=".08" rgba=".25 .28 .34 1" contype="0" conaffinity="0"/>
+      <body name="shooting_arm" pos="0 0 .5" quat="0.958819735 0 0.284015345 0">
+        <joint name="arm_slide" type="slide" axis="0 0 1" range="0 .40" limited="true"/>
+        <geom name="paddle" type="cylinder" size=".18 .025" mass=".5" rgba=".9 .9 .93 1"/>
+      </body>
+    </body>
+    <body name="ball" pos="0.078972660 0 1.021607232">
+      <freejoint name="ball_free"/>
+      <geom name="basketball" type="sphere" size="0.12" mass=".62" rgba=".97 .40 .09 1"/>
+    </body>
+    <body name="hoop" mocap="true" pos="2.6 0 2.15">
+      <geom name="rim_0" type="capsule" size=".013" fromto="0.29000000 0.00000000 0.00000000 0.28011849 0.07505752 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_1" type="capsule" size=".013" fromto="0.28011849 0.07505752 0.00000000 0.25114737 0.14500000 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_2" type="capsule" size=".013" fromto="0.25114737 0.14500000 0.00000000 0.20506097 0.20506097 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_3" type="capsule" size=".013" fromto="0.20506097 0.20506097 0.00000000 0.14500000 0.25114737 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_4" type="capsule" size=".013" fromto="0.14500000 0.25114737 0.00000000 0.07505752 0.28011849 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_5" type="capsule" size=".013" fromto="0.07505752 0.28011849 0.00000000 0.00000000 0.29000000 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_6" type="capsule" size=".013" fromto="0.00000000 0.29000000 0.00000000 -0.07505752 0.28011849 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_7" type="capsule" size=".013" fromto="-0.07505752 0.28011849 0.00000000 -0.14500000 0.25114737 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_8" type="capsule" size=".013" fromto="-0.14500000 0.25114737 0.00000000 -0.20506097 0.20506097 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_9" type="capsule" size=".013" fromto="-0.20506097 0.20506097 0.00000000 -0.25114737 0.14500000 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_10" type="capsule" size=".013" fromto="-0.25114737 0.14500000 0.00000000 -0.28011849 0.07505752 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_11" type="capsule" size=".013" fromto="-0.28011849 0.07505752 0.00000000 -0.29000000 0.00000000 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_12" type="capsule" size=".013" fromto="-0.29000000 0.00000000 0.00000000 -0.28011849 -0.07505752 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_13" type="capsule" size=".013" fromto="-0.28011849 -0.07505752 0.00000000 -0.25114737 -0.14500000 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_14" type="capsule" size=".013" fromto="-0.25114737 -0.14500000 0.00000000 -0.20506097 -0.20506097 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_15" type="capsule" size=".013" fromto="-0.20506097 -0.20506097 0.00000000 -0.14500000 -0.25114737 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_16" type="capsule" size=".013" fromto="-0.14500000 -0.25114737 0.00000000 -0.07505752 -0.28011849 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_17" type="capsule" size=".013" fromto="-0.07505752 -0.28011849 0.00000000 -0.00000000 -0.29000000 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_18" type="capsule" size=".013" fromto="-0.00000000 -0.29000000 0.00000000 0.07505752 -0.28011849 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_19" type="capsule" size=".013" fromto="0.07505752 -0.28011849 0.00000000 0.14500000 -0.25114737 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_20" type="capsule" size=".013" fromto="0.14500000 -0.25114737 0.00000000 0.20506097 -0.20506097 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_21" type="capsule" size=".013" fromto="0.20506097 -0.20506097 0.00000000 0.25114737 -0.14500000 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_22" type="capsule" size=".013" fromto="0.25114737 -0.14500000 0.00000000 0.28011849 -0.07505752 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="rim_23" type="capsule" size=".013" fromto="0.28011849 -0.07505752 0.00000000 0.29000000 -0.00000000 0.00000000" rgba=".94 .32 .06 1"/>
+      <geom name="backboard" type="box" pos=".46 0 .26" size=".025 .48 .33" rgba=".87 .92 .97 .6"/>
+      <geom name="pole" type="capsule" fromto=".53 0 -2.1 .53 0 .26" size=".045" rgba=".28 .31 .35 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="shot_motor" joint="arm_slide" ctrllimited="true" ctrlrange="0 1" gear="130"/>
+  </actuator>
+</mujoco>
