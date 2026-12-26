@@ -1,0 +1,46 @@
+{
+  "final-summary.json": {
+    "originalSha256": "11b64081e90762c540446e3779de7aca6b605b0a0202ce0876742883c45774da",
+    "originalBytes": 4188
+  },
+  "broader-results.json.gz": {
+    "originalSha256": "51b81de6477259ca81b9adccfba6fadfc86b4767c9f2c7bfef169da5d9062d83",
+    "originalBytes": 1432752
+  },
+  "broader-contexts.json": {
+    "originalSha256": "b279467acefe9933b73c706b0c7f73f6fe333e67c4a7d8f2070e0d58f9c6aafa",
+    "originalBytes": 39318
+  },
+  "holdout-results.json.gz": {
+    "originalSha256": "ed068c9205e06a4244663a624340cc64219aca0e6ab9e4e4c2c075446f524eb1",
+    "originalBytes": 2148445
+  },
+  "holdout-contexts.json": {
+    "originalSha256": "d597e607868130ea6e6d9d2e1330d99e06be10e9bfe2e6f75251ddc56ae18a39",
+    "originalBytes": 59113
+  },
+  "selected-before-holdout.json": {
+    "originalSha256": "cf5e3e83ab7bccebcc562afc27235eb20c8adc5af4fe8d6d64431fbf4b35b09c",
+    "originalBytes": 683
+  },
+  "train-results.json.gz": {
+    "originalSha256": "f6008bc0de957b98ef5be7cec4307b63130e48fee179615d76974b79d0a92928",
+    "originalBytes": 6082500
+  },
+  "train-contexts.json": {
+    "originalSha256": "cf75a57aaf5200d18ce40188e5d72f00f36c8d8ea29f9be040991a0771b7f799",
+    "originalBytes": 39435
+  },
+  "native-reference.json": {
+    "originalSha256": "f055667f426169d9ee507b73c65c7a4a9f6c3eab8877bbdf47786cf2c3ef0975",
+    "originalBytes": 50810
+  },
+  "reference-moving-grip.json": {
+    "originalSha256": "11385ecffe2e167ebdd67577b323a1cf5520b0cfe8acade08e82003592a2ba65",
+    "originalBytes": 2497
+  },
+  "protocol.json": {
+    "originalSha256": "fb769e6564aa7dafd120e00e12bf0e1b50cc28ad5a6c8182f357792d30b96328",
+    "originalBytes": 1525
+  }
+}

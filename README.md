@@ -84,6 +84,10 @@ Separate V2 visibility-veto research locked a new predeclared protocol and froze
 
 [Editable Excalidraw scene](public/media/diagrams/g1-pose.excalidraw) · [Pose validation details](docs/g1.md)
 
+## Qualification boundary and remaining work
+
+[Final qualification notes](docs/final-qualification-notes.md) preserve actual negative multi-step possession, regulation-height shooting, longer airborne pass and wider free-racket tests. Independent native V2 shadow studies remain inert/read-only, and the exact upstream NeDO T4/Triton and checkpoint-rights gates remain unexecuted. The verified draft PR11 runtime is unchanged by this source-only evidence closure. Full sports games, learned action grounding and a neural physics solver are not yet qualified.
+
 ## Humanoid sports practice
 
 [Open the humanoid Arena](https://robots.advay.ca/arena) for a genuine single-player Unitree G1 close-range basketball shot: the actual free-base, 29-servo articulated robot cradles a free ball in its two physical hands, executes bounded servo motion, releases the ball through contact and recovers its ready stance. The hoop is scaled to 1.05 m for this controlled practice setup, not regulation height. Browser and native MuJoCo use the exact model and calibrated scripted controller; gym finishes and jerseys are visual only. Native independent perturbations gave 11/12 score+recovery, 12/12 stable recovery; a negative no-swing test failed to score. This is scripted physical practice, not a learned humanoid policy or a team match.

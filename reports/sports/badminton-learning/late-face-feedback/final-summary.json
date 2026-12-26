@@ -1,0 +1,77 @@
+{
+  "qualified": false,
+  "reason": "No bounded evidence-driven feedback candidate improved actual development legality without physical regression; preserve original source and pause direction. No independent claim, no CUDA.",
+  "development": {
+    "baseline": {
+      "requests": 4,
+      "legal": 1,
+      "strictActiveImpact": 4,
+      "retainedRecovered": 4,
+      "actualImpactPassivity": 4,
+      "netOrBodyCollision": 2,
+      "actualFeedbackRequests": 0,
+      "maxActuallyRequestedWristCorrectionRad": 0.0,
+      "maxActuallyRequestedPhaseWarpSeconds": 0.0
+    },
+    "face": {
+      "requests": 4,
+      "legal": 0,
+      "strictActiveImpact": 4,
+      "retainedRecovered": 4,
+      "actualImpactPassivity": 4,
+      "netOrBodyCollision": 2,
+      "actualFeedbackRequests": 4,
+      "maxActuallyRequestedWristCorrectionRad": 0.06000000000000001,
+      "maxActuallyRequestedPhaseWarpSeconds": 0.0
+    },
+    "phase": {
+      "requests": 4,
+      "legal": 0,
+      "strictActiveImpact": 4,
+      "retainedRecovered": 4,
+      "actualImpactPassivity": 4,
+      "netOrBodyCollision": 3,
+      "actualFeedbackRequests": 4,
+      "maxActuallyRequestedWristCorrectionRad": 0.0,
+      "maxActuallyRequestedPhaseWarpSeconds": 0.022147166740285107
+    },
+    "combined": {
+      "requests": 4,
+      "legal": 0,
+      "strictActiveImpact": 4,
+      "retainedRecovered": 4,
+      "actualImpactPassivity": 4,
+      "netOrBodyCollision": 2,
+      "actualFeedbackRequests": 4,
+      "maxActuallyRequestedWristCorrectionRad": 0.060000000000000005,
+      "maxActuallyRequestedPhaseWarpSeconds": 0.022024290087641896
+    }
+  },
+  "protocol": {
+    "scope": "One bounded measured late-contact teacher pilot; four prior development physical feeds only for selection, fresh independent seeds never used for development. No learned or full-game claim.",
+    "developmentModes": [
+      "baseline",
+      "face",
+      "phase",
+      "combined"
+    ],
+    "developmentContexts": 4,
+    "independentSeed": 781101,
+    "independentContexts": 6,
+    "broaderSeed": 781203,
+    "broaderContexts": 2,
+    "goal": [
+      0.41,
+      1.55
+    ],
+    "sourceExactModelSha256": "548b0ba156d122a7874f09e089d95e9e49152a96ad0e5861b13e840a770b66f2",
+    "physicsDt": 0.0005,
+    "halfMillisecondMaterialUnchanged": true,
+    "maximumWristCorrectionRad": 0.06,
+    "maximumDesiredAngularErrorRad": 0.12,
+    "maximumTargetPhaseWarpSeconds": 0.025,
+    "maxWarpGain": 0.65,
+    "upwardVelocityTarget": 2.25,
+    "gate": "Hard actual legal increase on development without reduction of strict active impact/passivity/retained recovery. Otherwise stop immediately, preserve all negative cases. Fresh independent moderate must have legal increase and no physical regressions, broader non-regression, matched passive zero. No GPU."
+  }
+}

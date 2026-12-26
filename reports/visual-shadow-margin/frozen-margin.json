@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "method": "maximum actual V2 accepted-red Euclidean localization error on new calibration bank plus half pooled pixel; no search",
+  "calibrationSeeds": [
+    94201,
+    94202,
+    94203,
+    94204,
+    94205,
+    94206,
+    94207,
+    94208
+  ],
+  "heldoutSeeds": [
+    94301,
+    94302,
+    94303,
+    94304,
+    94305,
+    94306,
+    94307,
+    94308
+  ],
+  "visibilityModelSha256": "dc7926a263489224be669c0cc33179e9e50e91954821526a4f32a86fd80bfa7f",
+  "acceptedVisibleRedSamples": 1749,
+  "positiveEpisodes": 6,
+  "maxErrorM": 0.050966171558252726,
+  "marginM": 0.08377867155825272,
+  "eligibleForHoldout": true,
+  "protocol": {
+    "calibrationSeeds": [
+      94201,
+      94202,
+      94203,
+      94204,
+      94205,
+      94206,
+      94207,
+      94208
+    ],
+    "heldoutSeeds": [
+      94301,
+      94302,
+      94303,
+      94304,
+      94305,
+      94306,
+      94307,
+      94308
+    ],
+    "framesPerEpisode": 400,
+    "halfPooledPixelM": 0.0328125,
+    "maxMarginM": 0.1,
+    "minCalibrationCorrectRed": 200,
+    "minCalibrationEpisodes": 4,
+    "minPriorTrueRecommendations": 100,
+    "minPriorPositiveEpisodes": 4,
+    "minCandidatePositiveEpisodes": 4,
+    "minRelativeTrueCoverage": 0.8,
+    "unsafeRecommendations": 0,
+    "faultRecommendations": 0,
+    "scope": "bounded native shadow research only, no actuation, no learned motion qualification"
+  },
+  "perEpisode": [
+    {
+      "episode": 0,
+      "seed": 94201,
+      "rgbSha256": "3a459ccddda8df13d3fa72e75b8e1c23bf329ed148b2e815de4aa42535f772ed",
+      "truthVisibleAccepted": 400,
+      "maxErrorM": 0.028733497054626002,
+      "falseRed": [],
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.0877549769346635,
+          0.00960345177564972,
+          0.7840123943293134
+        ],
+        "rootDisplacementM": [
+          1.0877549769346635,
+          0.00960345177564972,
+          -0.01598760567068669
+        ],
+        "maxForceFraction": 0.6226071728772907,
+        "peakTiltRad": 0.0682533079820494,
+        "minHeightM": 0.7744790607483591,
+        "finalHorizontalSpeedMps": 0.0005122270815357028,
+        "swings": [
+          4,
+          6
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      }
+    },
+    {
+      "episode": 1,
+      "seed": 94202,
+      "rgbSha256": "ed5e63c093608aa66405421a86e62adf3a00ce6851881da9e5b57a06c3d5db76",
+      "truthVisibleAccepted": 396,
+      "maxErrorM": 0.03937726351742056,
+      "falseRed": [],
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.0778620601303397,
+          0.7403659244020966,
+          0.7843834497558322
+        ],
+        "rootDisplacementM": [
+          1.0778620601303397,
+          0.7403659244020966,
+          -0.01561655024416786
+        ],
+        "maxForceFraction": 0.6561153395748414,
+        "peakTiltRad": 0.04117906200967515,
+        "minHeightM": 0.7744610950320417,
+        "finalHorizontalSpeedMps": 0.011741323033132906,
+        "swings": [
+          8,
+          12
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      }
+    },
+    {
+      "episode": 2,
+      "seed": 94203,
+      "rgbSha256": "3bb954d7a85630888baccb80a545fae5059402e6a35acf616e424b7b51db2dd3",
+      "truthVisibleAccepted": 210,
+      "maxErrorM": 0.050966171558252726,
+      "falseRed": [],
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.4156852250412293,
+          0.6221267947609083,
+          0.7842330092859098
+        ],
+        "rootDisplacementM": [
+          1.4156852250412293,
+          0.6221267947609083,
+          -0.015766990714090268
+        ],
+        "maxForceFraction": 0.6424157312926456,
+        "peakTiltRad": 0.0436560951813814,
+        "minHeightM": 0.7745056760131406,
+        "finalHorizontalSpeedMps": 0.003777601355313899,
+        "swings": [
+          8,
+          10
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      }
+    },
+    {
+      "episode": 3,
+      "seed": 94204,
+      "rgbSha256": "d3555ec1e8ac82e92ba4e491d5cf9a8bece13b4887f551a45c7787e6934bfba0",
+      "truthVisibleAccepted": 290,
+      "maxErrorM": 0.025344347292256944,
+      "falseRed": [],
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          0.9618673705024953,
+          0.8170054667140965,
+          0.7843855183681594
+        ],
+        "rootDisplacementM": [
+          0.9618673705024953,
+          0.8170054667140965,
+          -0.015614481631840649
+        ],
+        "maxForceFraction": 0.6499824157279608,
+        "peakTiltRad": 0.040156332312214243,
+        "minHeightM": 0.7735985771263462,
+        "finalHorizontalSpeedMps": 0.011958884901953898,
+        "swings": [
+          8,
+          12
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      }
+    },
+    {
+      "episode": 4,
+      "seed": 94205,
+      "rgbSha256": "4cf3aecb2c68fc864a9dfc3aea8d93f87fc6670307fbfc9dad7d356478020020",
+      "truthVisibleAccepted": 0,
+      "maxErrorM": null,
+      "falseRed": [],
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.4590890919359711,
+          0.5034814725164647,
+          0.7842570365532078
+        ],
+        "rootDisplacementM": [
+          1.4590890919359711,
+          0.5034814725164647,
+          -0.01574296344679227
+        ],
+        "maxForceFraction": 0.627902904754121,
+        "peakTiltRad": 0.04576883198013151,
+        "minHeightM": 0.7742002572035285,
+        "finalHorizontalSpeedMps": 0.0033706883067912132,
+        "swings": [
+          8,
+          11
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      }
+    },
+    {
+      "episode": 5,
+      "seed": 94206,
+      "rgbSha256": "27051c2cf9bdd0e799d7b5985d8461547fed12bedc1e18eb06b58d274f249d8f",
+      "truthVisibleAccepted": 0,
+      "maxErrorM": null,
+      "falseRed": [],
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.1262031873412321,
+          0.7128645809045099,
+          0.7843865277473678
+        ],
+        "rootDisplacementM": [
+          1.1262031873412321,
+          0.7128645809045099,
+          -0.01561347225263221
+        ],
+        "maxForceFraction": 0.6624501855389352,
+        "peakTiltRad": 0.04117906200967515,
+        "minHeightM": 0.7744610950320417,
+        "finalHorizontalSpeedMps": 0.013016510368134386,
+        "swings": [
+          8,
+          10
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      }
+    },
+    {
+      "episode": 6,
+      "seed": 94207,
+      "rgbSha256": "7b2ae556417982922c998077848b6411889c8f23757f10e3b510b8fe42abd76c",
+      "truthVisibleAccepted": 339,
+      "maxErrorM": 0.025700753408083792,
+      "falseRed": [],
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          0.6689356099676457,
+          0.8238360555458927,
+          0.7843352729405864
+        ],
+        "rootDisplacementM": [
+          0.6689356099676457,
+          0.8238360555458927,
+          -0.015664727059413686
+        ],
+        "maxForceFraction": 0.6750327772724855,
+        "peakTiltRad": 0.047753853423692545,
+        "minHeightM": 0.7738572150638258,
+        "finalHorizontalSpeedMps": 0.002798960247058682,
+        "swings": [
+          8,
+          10
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      }
+    },
+    {
+      "episode": 7,
+      "seed": 94208,
+      "rgbSha256": "ac7982c4596cb9e965ce95885b310afbdc828b3b1c56ea07a064e7b1e8b7a928",
+      "truthVisibleAccepted": 114,
+      "maxErrorM": 0.025471050321140387,
+      "falseRed": [],
+      "physical": {
+        "initialRootM": [
+          0,
+          0,
+          0.8
+        ],
+        "finalRootM": [
+          1.3203230549311564,
+          0.6818078347508528,
+          0.7843186802595489
+        ],
+        "rootDisplacementM": [
+          1.3203230549311564,
+          0.6818078347508528,
+          -0.01568131974045117
+        ],
+        "maxForceFraction": 0.6499824157279608,
+        "peakTiltRad": 0.04961075819654821,
+        "minHeightM": 0.7735985771263462,
+        "finalHorizontalSpeedMps": 0.003687185658446598,
+        "swings": [
+          8,
+          10
+        ],
+        "finalContacts": [
+          true,
+          true
+        ],
+        "solverTime": 7.999999999999852
+      }
+    }
+  ]
+}

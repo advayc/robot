@@ -75,3 +75,26 @@ node scripts/verify_side_on_badminton_ui_core.mjs /tmp/badminton-side-on-replay 
 npm run build
 CHROMIUM_PATH=/path/to/chromium node tests/side-on-badminton-browser.mjs
 ```
+
+## Wider goal-conditioned residual pilot (rejected, source unchanged)
+
+A later independent physical design tested two declared near-net landing goals with fresh moderate and wider initial-feed/grip perturbations. The exact source actor and 0.5 ms passive material, strict cork/face, passivity, retained grip, recovery and actual net/landing gates were unchanged. Fixed baseline 2/8 legal development requests with 8/8 actual strict impacts; **ten bounded CEM candidate residuals each scored 0 or 1/8 legal**. All 88 actual training requests passed the strict active impact/grip/recovery validity gates, but no candidate met the predeclared improvement gate. Selection was frozen at zero residual before generating disjoint independent banks.
+
+- Fresh moderate seed 778991: 6/6 actual moving grips, 0/12 legal paired requests for both fixed and selected, 12/12 active physical impact/grip/recovery each.
+- Fresh broader seed 779003: 4/4 actual moving grips, 0/8 legal paired requests for both fixed and selected, 8/8 active physical impact/grip/recovery each.
+- Full fixed/selected result objects are exact repeats (because the selected residual is the fixed baseline). All ten matched passive controls scored zero; six passed actual normal passivity and four rim impacts were correctly rejected, all ten retained grip/recovered. No learned policy, broad accuracy, GPU success or improvement is claimed.
+
+Raw 139 physical rollouts including nominal/reference, all training candidates, both independent banks and passive negatives are preserved losslessly in the separately retained original local archive at `d686a379fe5a2c0bdb5372b1e0e9271de48bb42d`. The compact public [residual-pilot summary](../reports/sports/badminton-learning/side-on-residual-pilot/evidence-summary.json), exact contexts, protocol and original raw SHA inventory are included; large raw episode archives are not checked in. [Frozen protocol and source](../training/humanoid_badminton/train_side_on_residual.py). The earlier narrow 9/12 native/WASM return proof remains accurate for its narrow scope; these broader failures clarify its limits, not a regression in that same bank. Do not promote the failed residual or widen UI claims.
+
+### Bounded late-contact face/velocity feedback teacher (rejected; direction paused)
+
+The measured wider failures had genuine cork/face impact, but one near-zero outward lateral velocity and other actual net collisions. A single predeclared development pilot tried physically motivated feedback on the **same four development feeds** (not independent selection data): (1) bounded actual wrist angular-Jacobian face correction toward the incoming/desired-outgoing direction, (2) bounded actuator target-phase warp using observed shuttle/racket relative approach and upward racket velocity, and (3) combined. All controls remained limited to the original actual motor commands; actual 0.5 ms simulation time, gravity, drag, exact material, net and legality gates were unchanged.
+
+| Actual development trial | Legal | Strict cork-face/passivity / grip / recovery |
+| --- | ---: | ---: |
+| Exact fixed source | 1/4 | 4/4 |
+| Face residual | 0/4 | 4/4 |
+| Phase warp | 0/4 | 4/4 |
+| Combined | 0/4 | 4/4 |
+
+Feedback was actually applied in every modified trial (maximum bounded wrist target correction 0.06 rad, target-phase warp ≤22.15 ms); two variants produced real near-net negative-clearance cases. None passed the frozen strict improvement gate. The independent seeds were **never generated or tested** because the predeclared development gate failed. Preserve the qualified narrow fixed baseline, reject every feedback variant, and pause this direction rather than continuing unstructured sweeps or spending CUDA credits. All 16 development trajectories, telemetry and negatives were preserved in the separately retained original local archive at `2dbd2768e2590e519eb65284fe6d038d8288b28a`. The original [raw SHA inventory](../reports/sports/badminton-learning/late-face-feedback/raw-manifest.json), [compact exact summary](../reports/sports/badminton-learning/late-face-feedback/final-summary.json) and [source](../training/humanoid_badminton/late_face_feedback.py). No new gameplay or learned-skill claim.
