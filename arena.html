@@ -202,6 +202,13 @@
             </figcaption>
           </figure>
           <p>
+            <strong>Measured training evidence:</strong> the bundled CPU-trained policy passed 60/60
+            held-out shots and a separate real Tesla T4 CUDA evaluation passed 12/12. A two-iteration
+            CUDA CEM pilot ran real GPU physics but scored 9/12 on its separate CUDA and CPU holdouts,
+            below the fixed-power baseline's 10/12. The stronger CPU-trained policy stays bundled;
+            this is GPU integration evidence, not a speed or improvement claim.
+          </p>
+          <p>
             <strong>What's next:</strong> passing, catching, dribbling, additional sports, opposing robots
             and general learned language coaching. This first court uses a purpose-built simulation
             trainer and a simplified basket, not a regulation match or physical robot controller.

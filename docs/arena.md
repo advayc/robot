@@ -54,4 +54,4 @@ than claiming open-ended natural language understanding.
 The pretrained basketball policy is independent of the existing locomotion and
 language VLA models. The browser uses MuJoCo WASM and simple local policy
 evaluation; it does not run CUDA training. See the [sports training documentation](../training/sports/README.md)
-for the native MuJoCo CPU and optional CUDA/Warp workflow and measured results.
+for the native MuJoCo CPU and CUDA/Warp workflow and exact separate measured results. The shipped CPU-trained policy passed 60/60 independent CPU holdouts and 12/12 in a separate real Tesla T4 evaluation. A bounded GPU-trained pilot was worse than constant power on its 12-case holdout (9/12 versus 10/12 on both CUDA and CPU), so its coefficients are retained only as research evidence and do not replace the bundled policy.

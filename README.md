@@ -60,6 +60,8 @@ Select **Go2** in the [main simulator](https://robots.advay.ca/?robot=go2) for t
 
 [Editable Excalidraw diagram](public/media/diagrams/arena-shot.excalidraw) · [Arena architecture and supported skills](docs/arena.md)
 
+The shipped CPU-trained shot policy passed 60/60 independent holdouts (fixed 48/60, random 8/60). A real Colab Tesla T4 CUDA evaluation of those same coefficients passed 12/12. A separate bounded two-iteration CUDA CEM training pilot produced 9/12 on both CUDA and CPU holdouts, below the fixed baseline's 10/12; it verifies the GPU training path, not a better policy. The stronger CPU-trained policy remains bundled. See the [exact reports and reproducible training guide](training/sports/README.md#verified-tesla-t4-colab-integration-not-a-replacement-policy).
+
 ## How learned movement works
 
 ![Control loop showing the VLA and planner choosing a fitted-gait or opt-in ONNX PPO controller, with MuJoCo and feedback closing the loop](public/media/diagrams/control-loop.svg)

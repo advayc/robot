@@ -55,6 +55,33 @@ public Git commit containing the model and trainer. First run the CUDA evaluatio
 smoke (12 distances). Then use the bounded CEM smoke profile; the reference
 profile increases to the same budget as the CPU experiment. The GPU backend uses
 direct MuJoCo Warp with CUDA-compatible PyTorch for batched scoring and model
-state, logs the actual device, and fails if CUDA is missing. The shipped sports
-policy/report were trained and measured on CPU only. A successful CUDA test
-must provide a separate `cudaHoldout`; never label the CPU report as GPU.
+state, logs the actual device, and fails if CUDA is missing. The shipped sports policy and its reference 60-trial report remain CPU-trained.
+GPU results are kept separately; a CUDA evaluation does not change training provenance.
+
+### Verified Tesla T4 Colab integration (not a replacement policy)
+
+A bounded isolated Colab run used the exact public source revision
+`4d51b65a4946af89a557bfa788b424ac766e472a`, NVIDIA Tesla T4, MuJoCo 4.2.0,
+Warp 1.20.1 and PyTorch 2.14.1+cu130. Warp compiled and ran real CUDA physics
+kernels. First, the existing **CPU-trained** bundled policy was evaluated on a
+separate 12-distance CUDA holdout (seed 9317): 12/12 learned, 9/12 constant,
+2/12 uniform random. All 36 attempts had valid physics and paddle contact.
+This is GPU execution of the same CPU-trained policy, not GPU training of it.
+
+A distinct bounded GPU CEM smoke trained 2 iterations × 8 population × 4
+contexts (85 total training and selection rollouts, including the 3 initial
+validation rollouts). Recorded mean training reward rose from 0.6873967 to
+1.0481226, but the selected new policy scored **9/12** on the independent
+holdout (seed 8917) on **both** CUDA and native CPU MuJoCo, versus 10/12
+constant and 2/12 random. The short GPU run did not beat even the fixed
+baseline on that holdout. This verifies the actual batched CUDA training path,
+not policy improvement, training speed or broad robustness. The stronger
+60/60 CPU-trained reference remains the browser's bundled policy. The new
+GPU coefficients are published as research evidence only, outside `public/`.
+
+- [Exact GPU evaluation of CPU-trained policy](../../reports/sports/basketball-t4-cpu-policy-evaluation.json) — SHA-256 `c26e87d7c04d344a8b6b798e7057657551ce6a60b2eb9001ddef31f829041b5b`
+- [Exact bounded GPU training pilot report](../../reports/sports/basketball-t4-training-pilot-report.json) — SHA-256 `944cb903790fc548d55b6c60002760d8adf0a53a021192e388ef602b8ec1581f`
+- [Separate GPU pilot policy (not shipped)](../../reports/sports/basketball-t4-training-pilot-policy.json) — SHA-256 `71ce503463bdbd407d7da8a94a227043c9bb7b7ba49516a339373c7f08e9a3ea`
+
+Recovered original three-file evidence ZIP SHA-256:
+`fc592436c12fd5a8d74ddc0807c062c63f472fe7918943467dd2b638bb7258ef`.

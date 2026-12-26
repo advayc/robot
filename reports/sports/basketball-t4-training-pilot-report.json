@@ -1,0 +1,946 @@
+{
+  "schemaVersion": 1,
+  "kind": "basketball-shot-evaluation",
+  "modelSha256": "66f78cffe306038db181655848ebe1a1294e2b6c0c3daa258ac513fa5393a3fc",
+  "policy": {
+    "schemaVersion": 1,
+    "kind": "basketball-shot-policy",
+    "modelSha256": "66f78cffe306038db181655848ebe1a1294e2b6c0c3daa258ac513fa5393a3fc",
+    "method": "cross-entropy-contextual-bandit",
+    "coefficients": [
+      0.5072172323116926,
+      0.06701076227772668,
+      -0.017227228149296538
+    ],
+    "observation": {
+      "name": "hoopDistanceMeters",
+      "min": 2.2,
+      "max": 3.0,
+      "center": 2.6,
+      "scale": 0.4
+    },
+    "action": {
+      "name": "shot_motor",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "trainingBackend": {
+      "backend": "cuda-mujoco-warp",
+      "mujoco": "4.2.0",
+      "warp": "1.20.1",
+      "torch": "2.14.1+cu130",
+      "device": "Tesla T4"
+    },
+    "scoringRadiusMeters": 0.15699999999999997
+  },
+  "elapsedSeconds": 41.282,
+  "training": {
+    "seed": 7,
+    "contexts": [
+      2.2,
+      2.466666666666667,
+      2.7333333333333334,
+      3.0
+    ],
+    "validationContexts": [
+      2.3333333333333335,
+      2.6,
+      2.8666666666666667
+    ],
+    "population": 8,
+    "iterations": 2,
+    "initialCoefficients": [
+      0.5,
+      0.0,
+      0.0
+    ],
+    "history": [
+      {
+        "iteration": 1,
+        "mean_train_reward": 0.6873967423452996,
+        "best_train_reward": 1.8621907234191895,
+        "best_validation_reward": 1.8598703543345134,
+        "rollouts": 41
+      },
+      {
+        "iteration": 2,
+        "mean_train_reward": 1.0481226369738579,
+        "best_train_reward": 1.8621907234191895,
+        "best_validation_reward": 1.8598703543345134,
+        "rollouts": 41
+      }
+    ],
+    "initialValidationRollouts": 3,
+    "totalRollouts": 85
+  },
+  "cpuHoldout": {
+    "backend": {
+      "backend": "cpu-mujoco",
+      "mujoco": "4.2.0",
+      "device": "cpu"
+    },
+    "seed": 8917,
+    "learned": {
+      "scored": 9,
+      "trials": 12,
+      "contact_trials": 12,
+      "valid_trials": 12,
+      "mean_reward": 1.1479755178327322,
+      "mean_crossing_error_m": 0.8520244821672677,
+      "cases": [
+        {
+          "distance": 2.3786303817303525,
+          "power": 0.4648555411619082,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.386505815386202,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        },
+        {
+          "distance": 2.447209095079162,
+          "power": 0.4791070780072427,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.437065986009072,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        },
+        {
+          "distance": 2.2530033761702604,
+          "power": 0.4361217556978802,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.11251462141302593,
+          "peak_height": 2.3156535071195874,
+          "reward": 1.887485378586974,
+          "steps": 436,
+          "valid": true
+        },
+        {
+          "distance": 2.6418114822295387,
+          "power": 0.5140335515455562,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13827929240442627,
+          "peak_height": 2.573617637580918,
+          "reward": 1.8617207075955737,
+          "steps": 588,
+          "valid": true
+        },
+        {
+          "distance": 2.385343615264456,
+          "power": 0.46629535455400684,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.3959229478127666,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        },
+        {
+          "distance": 2.6810116713237693,
+          "power": 0.5200822393168604,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13568560127393736,
+          "peak_height": 2.5641307861833726,
+          "reward": 1.8643143987260626,
+          "steps": 568,
+          "valid": true
+        },
+        {
+          "distance": 2.635093952340409,
+          "power": 0.5129638085293864,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13841811515360236,
+          "peak_height": 2.566526805576441,
+          "reward": 1.8615818848463976,
+          "steps": 586,
+          "valid": true
+        },
+        {
+          "distance": 2.814532160743604,
+          "power": 0.5382017240283901,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13591384382302385,
+          "peak_height": 2.6307891060074797,
+          "reward": 1.8640861561769762,
+          "steps": 587,
+          "valid": true
+        },
+        {
+          "distance": 2.4967274242847877,
+          "power": 0.48876797061824595,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.14224061246477948,
+          "peak_height": 2.455629327092291,
+          "reward": 1.8577593875352205,
+          "steps": 675,
+          "valid": true
+        },
+        {
+          "distance": 2.4689089737418533,
+          "power": 0.4834056617239874,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.14254872040355782,
+          "peak_height": 2.46479910296783,
+          "reward": 1.8574512795964422,
+          "steps": 616,
+          "valid": true
+        },
+        {
+          "distance": 2.4536998216168886,
+          "power": 0.48040347143688844,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.14215481987204326,
+          "peak_height": 2.445563110483161,
+          "reward": 1.8578451801279567,
+          "steps": 632,
+          "valid": true
+        },
+        {
+          "distance": 2.8176051259160433,
+          "power": 0.5385735485367258,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13653815919881707,
+          "peak_height": 2.632671855219363,
+          "reward": 1.863461840801183,
+          "steps": 594,
+          "valid": true
+        }
+      ]
+    },
+    "constant": {
+      "scored": 10,
+      "trials": 12,
+      "contact_trials": 12,
+      "valid_trials": 12,
+      "mean_reward": 1.398543396684565,
+      "mean_crossing_error_m": 0.6014566033154352,
+      "cases": [
+        {
+          "distance": 2.3786303817303525,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13891664463740883,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.8610833553625912,
+          "steps": 569,
+          "valid": true
+        },
+        {
+          "distance": 2.447209095079162,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13019300743123718,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.8698069925687628,
+          "steps": 537,
+          "valid": true
+        },
+        {
+          "distance": 2.2530033761702604,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.10481990882995218,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.8951800911700478,
+          "steps": 512,
+          "valid": true
+        },
+        {
+          "distance": 2.6418114822295387,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.07940133050527365,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.9205986694947264,
+          "steps": 532,
+          "valid": true
+        },
+        {
+          "distance": 2.385343615264456,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13780555595103028,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.8621944440489697,
+          "steps": 562,
+          "valid": true
+        },
+        {
+          "distance": 2.6810116713237693,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13857630680229605,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.861423693197704,
+          "steps": 590,
+          "valid": true
+        },
+        {
+          "distance": 2.635093952340409,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.08669903162032,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.91330096837968,
+          "steps": 536,
+          "valid": true
+        },
+        {
+          "distance": 2.814532160743604,
+          "power": 0.5,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.5288399442100884,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        },
+        {
+          "distance": 2.4967274242847877,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13847993853140173,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.8615200614685983,
+          "steps": 578,
+          "valid": true
+        },
+        {
+          "distance": 2.4689089737418533,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13202773832117431,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.8679722616788257,
+          "steps": 536,
+          "valid": true
+        },
+        {
+          "distance": 2.4536998216168886,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13055977715512723,
+          "peak_height": 2.5288399442100884,
+          "reward": 1.8694402228448728,
+          "steps": 532,
+          "valid": true
+        },
+        {
+          "distance": 2.8176051259160433,
+          "power": 0.5,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.5288399442100884,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        }
+      ]
+    },
+    "uniform_random": {
+      "scored": 2,
+      "trials": 12,
+      "contact_trials": 12,
+      "valid_trials": 12,
+      "mean_reward": -1.1626242989394149,
+      "mean_crossing_error_m": 2.0282110788092433,
+      "cases": [
+        {
+          "distance": 2.3786303817303525,
+          "power": 0.4206996898317662,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13792602296702094,
+          "peak_height": 2.326254922948957,
+          "reward": 1.862073977032979,
+          "steps": 480,
+          "valid": true
+        },
+        {
+          "distance": 2.447209095079162,
+          "power": 0.33795982436192373,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 1.9920705318592073,
+          "reward": -1.1579294681407926,
+          "steps": 601,
+          "valid": true
+        },
+        {
+          "distance": 2.2530033761702604,
+          "power": 0.15768547412904343,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 1.4056841062176573,
+          "reward": -1.7443158937823426,
+          "steps": 482,
+          "valid": true
+        },
+        {
+          "distance": 2.6418114822295387,
+          "power": 0.04782675494762745,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 1.021607232,
+          "reward": -2.128392768,
+          "steps": 326,
+          "valid": true
+        },
+        {
+          "distance": 2.385343615264456,
+          "power": 0.8470165128116527,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 3.5534656783574716,
+          "peak_height": 3.534743161234799,
+          "reward": -3.0,
+          "steps": 647,
+          "valid": true
+        },
+        {
+          "distance": 2.6810116713237693,
+          "power": 0.4402743294071091,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13852109362280984,
+          "peak_height": 2.3052915075744407,
+          "reward": 1.8614789063771902,
+          "steps": 594,
+          "valid": true
+        },
+        {
+          "distance": 2.635093952340409,
+          "power": 0.4667387411380416,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 0.15828979393455223,
+          "peak_height": 2.398833118778944,
+          "reward": -0.15828979393455223,
+          "steps": 412,
+          "valid": true
+        },
+        {
+          "distance": 2.814532160743604,
+          "power": 0.39397901255740064,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 0.8848962523366293,
+          "peak_height": 2.1730611553619754,
+          "reward": -0.8848962523366293,
+          "steps": 315,
+          "valid": true
+        },
+        {
+          "distance": 2.4967274242847877,
+          "power": 0.8977916791432633,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 3.9926065780036053,
+          "peak_height": 3.740744713644075,
+          "reward": -3.0,
+          "steps": 680,
+          "valid": true
+        },
+        {
+          "distance": 2.4689089737418533,
+          "power": 0.040985709774966295,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 1.021607232,
+          "reward": -2.128392768,
+          "steps": 326,
+          "valid": true
+        },
+        {
+          "distance": 2.4536998216168886,
+          "power": 0.3895622003203294,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 0.5104106493199043,
+          "peak_height": 2.174836947495289,
+          "reward": -0.5104106493199043,
+          "steps": 317,
+          "valid": true
+        },
+        {
+          "distance": 2.8176051259160433,
+          "power": 0.8043496655212299,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 2.962416877168927,
+          "peak_height": 3.4726515876786417,
+          "reward": -2.962416877168927,
+          "steps": 638,
+          "valid": true
+        }
+      ]
+    }
+  },
+  "cudaHoldout": {
+    "backend": {
+      "backend": "cuda-mujoco-warp",
+      "mujoco": "4.2.0",
+      "warp": "1.20.1",
+      "torch": "2.14.1+cu130",
+      "device": "Tesla T4"
+    },
+    "seed": 8917,
+    "learned": {
+      "scored": 9,
+      "trials": 12,
+      "contact_trials": 12,
+      "valid_trials": 12,
+      "mean_reward": 1.1479922731717427,
+      "mean_crossing_error_m": 0.8520077268282572,
+      "cases": [
+        {
+          "distance": 2.3786303817303525,
+          "power": 0.4648555411619082,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.3865253925323486,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        },
+        {
+          "distance": 2.447209095079162,
+          "power": 0.4791070780072427,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.4370851516723633,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        },
+        {
+          "distance": 2.2530033761702604,
+          "power": 0.4361217556978802,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.11272072792053223,
+          "peak_height": 2.315669059753418,
+          "reward": 1.8872792720794678,
+          "steps": 436,
+          "valid": true
+        },
+        {
+          "distance": 2.6418114822295387,
+          "power": 0.5140335515455562,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13831090927124023,
+          "peak_height": 2.573641777038574,
+          "reward": 1.8616890907287598,
+          "steps": 589,
+          "valid": true
+        },
+        {
+          "distance": 2.385343615264456,
+          "power": 0.46629535455400684,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.395941972732544,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        },
+        {
+          "distance": 2.6810116713237693,
+          "power": 0.5200822393168604,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.1349196434020996,
+          "peak_height": 2.5641560554504395,
+          "reward": 1.8650803565979004,
+          "steps": 569,
+          "valid": true
+        },
+        {
+          "distance": 2.635093952340409,
+          "power": 0.5129638085293864,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13836169242858887,
+          "peak_height": 2.5665509700775146,
+          "reward": 1.8616383075714111,
+          "steps": 586,
+          "valid": true
+        },
+        {
+          "distance": 2.814532160743604,
+          "power": 0.5382017240283901,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.1364119052886963,
+          "peak_height": 2.6308155059814453,
+          "reward": 1.8635880947113037,
+          "steps": 587,
+          "valid": true
+        },
+        {
+          "distance": 2.4967274242847877,
+          "power": 0.48876797061824595,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.1426539421081543,
+          "peak_height": 2.455650806427002,
+          "reward": 1.8573460578918457,
+          "steps": 676,
+          "valid": true
+        },
+        {
+          "distance": 2.4689089737418533,
+          "power": 0.4834056617239874,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.14233803749084473,
+          "peak_height": 2.464820384979248,
+          "reward": 1.8576619625091553,
+          "steps": 618,
+          "valid": true
+        },
+        {
+          "distance": 2.4536998216168886,
+          "power": 0.48040347143688844,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.1427905559539795,
+          "peak_height": 2.4455835819244385,
+          "reward": 1.8572094440460205,
+          "steps": 632,
+          "valid": true
+        },
+        {
+          "distance": 2.8176051259160433,
+          "power": 0.5385735485367258,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13558530807495117,
+          "peak_height": 2.6326987743377686,
+          "reward": 1.8644146919250488,
+          "steps": 594,
+          "valid": true
+        }
+      ]
+    },
+    "constant": {
+      "scored": 10,
+      "trials": 12,
+      "contact_trials": 12,
+      "valid_trials": 12,
+      "mean_reward": 1.3983381191889446,
+      "mean_crossing_error_m": 0.6016618808110555,
+      "cases": [
+        {
+          "distance": 2.3786303817303525,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.1383514404296875,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.8616485595703125,
+          "steps": 569,
+          "valid": true
+        },
+        {
+          "distance": 2.447209095079162,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.12953567504882812,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.8704643249511719,
+          "steps": 537,
+          "valid": true
+        },
+        {
+          "distance": 2.2530033761702604,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.10492157936096191,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.895078420639038,
+          "steps": 512,
+          "valid": true
+        },
+        {
+          "distance": 2.6418114822295387,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.08095669746398926,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.9190433025360107,
+          "steps": 531,
+          "valid": true
+        },
+        {
+          "distance": 2.385343615264456,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13808250427246094,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.861917495727539,
+          "steps": 563,
+          "valid": true
+        },
+        {
+          "distance": 2.6810116713237693,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13805437088012695,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.861945629119873,
+          "steps": 591,
+          "valid": true
+        },
+        {
+          "distance": 2.635093952340409,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.0879526138305664,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.9120473861694336,
+          "steps": 535,
+          "valid": true
+        },
+        {
+          "distance": 2.814532160743604,
+          "power": 0.5,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.5288636684417725,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        },
+        {
+          "distance": 2.4967274242847877,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.1392683982849121,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.860731601715088,
+          "steps": 578,
+          "valid": true
+        },
+        {
+          "distance": 2.4689089737418533,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13216662406921387,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.8678333759307861,
+          "steps": 536,
+          "valid": true
+        },
+        {
+          "distance": 2.4536998216168886,
+          "power": 0.5,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13065266609191895,
+          "peak_height": 2.5288636684417725,
+          "reward": 1.869347333908081,
+          "steps": 532,
+          "valid": true
+        },
+        {
+          "distance": 2.8176051259160433,
+          "power": 0.5,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 2.5288636684417725,
+          "reward": -1.0,
+          "steps": 1500,
+          "valid": true
+        }
+      ]
+    },
+    "uniform_random": {
+      "scored": 2,
+      "trials": 12,
+      "contact_trials": 12,
+      "valid_trials": 12,
+      "mean_reward": -1.1626322170098622,
+      "mean_crossing_error_m": 2.0282337268193564,
+      "cases": [
+        {
+          "distance": 2.3786303817303525,
+          "power": 0.4206996898317662,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13777875900268555,
+          "peak_height": 2.326155185699463,
+          "reward": 1.8622212409973145,
+          "steps": 480,
+          "valid": true
+        },
+        {
+          "distance": 2.447209095079162,
+          "power": 0.33795982436192373,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 1.9920789003372192,
+          "reward": -1.1579211950302124,
+          "steps": 601,
+          "valid": true
+        },
+        {
+          "distance": 2.2530033761702604,
+          "power": 0.15768547412904343,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 1.4056830406188965,
+          "reward": -1.7443170547485352,
+          "steps": 482,
+          "valid": true
+        },
+        {
+          "distance": 2.6418114822295387,
+          "power": 0.04782675494762745,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 1.0216072797775269,
+          "reward": -2.1283926963806152,
+          "steps": 326,
+          "valid": true
+        },
+        {
+          "distance": 2.385343615264456,
+          "power": 0.8470165128116527,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 3.553537368774414,
+          "peak_height": 3.5348222255706787,
+          "reward": -3.0,
+          "steps": 647,
+          "valid": true
+        },
+        {
+          "distance": 2.6810116713237693,
+          "power": 0.4402743294071091,
+          "contact": true,
+          "scored": true,
+          "crossing_error": 0.13881325721740723,
+          "peak_height": 2.3053085803985596,
+          "reward": 1.8611867427825928,
+          "steps": 593,
+          "valid": true
+        },
+        {
+          "distance": 2.635093952340409,
+          "power": 0.4667387411380416,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 0.15829849243164062,
+          "peak_height": 2.398853063583374,
+          "reward": -0.15829849243164062,
+          "steps": 412,
+          "valid": true
+        },
+        {
+          "distance": 2.814532160743604,
+          "power": 0.39397901255740064,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 0.8848439455032349,
+          "peak_height": 2.1730735301971436,
+          "reward": -0.8848439455032349,
+          "steps": 315,
+          "valid": true
+        },
+        {
+          "distance": 2.4967274242847877,
+          "power": 0.8977916791432633,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 3.992704391479492,
+          "peak_height": 3.7408392429351807,
+          "reward": -3.0,
+          "steps": 680,
+          "valid": true
+        },
+        {
+          "distance": 2.4689089737418533,
+          "power": 0.040985709774966295,
+          "contact": true,
+          "scored": false,
+          "crossing_error": null,
+          "peak_height": 1.0216072797775269,
+          "reward": -2.1283926963806152,
+          "steps": 326,
+          "valid": true
+        },
+        {
+          "distance": 2.4536998216168886,
+          "power": 0.3895622003203294,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 0.5103636980056763,
+          "peak_height": 2.1748499870300293,
+          "reward": -0.5103636980056763,
+          "steps": 317,
+          "valid": true
+        },
+        {
+          "distance": 2.8176051259160433,
+          "power": 0.8043496655212299,
+          "contact": true,
+          "scored": false,
+          "crossing_error": 2.9624648094177246,
+          "peak_height": 3.472721815109253,
+          "reward": -2.9624648094177246,
+          "steps": 638,
+          "valid": true
+        }
+      ]
+    }
+  }
+}
