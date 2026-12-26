@@ -1,0 +1,32 @@
+{
+  "scope": "Independent native MuJoCo 4.2.0 and actual CPU WASM full trajectory rerun on integrated PR11 source; no NeDO or GPU execution.",
+  "actualMetricsAndSamplesExactlyEqualFrozenReference": true,
+  "sourceSha256": "579eb25f5a626812900264f6722dc76aa02292bc7664df28d1700a8d83ba2a22",
+  "referenceComparisonSha256": "98095d1782f89ba5c7fdfb3e06ca5a39d40393221a26200ae69936facb580838",
+  "rerunTraceSha256": {
+    "native": "35fa561000c2a3289a8f0ffacead9b8639689499eb8f02ca3faf62ba398e4771",
+    "wasm": "9da8d9275aa90598220875bc4b36e4739dc56f46aacfce9dd69c51d1dd8f343c"
+  },
+  "metrics": {
+    "vertexFrames": 61,
+    "verticesPerFrame": 81,
+    "rigidBallPoseTicks": 1501,
+    "maxVertexCoordinateDifferenceM": 0.0,
+    "maxBallPositionDifferenceM": 0.0,
+    "maxBallQuaternionComponentDifference": 0.0,
+    "maxSampledBallVelocityComponentDifference": 0.0,
+    "exactContactChronology": true,
+    "exactSampleContactFlags": true,
+    "peakCenterSagDifferenceM": 1.1102230246251565e-16,
+    "peakEdgeStretchDifference": 4.440892098500626e-16,
+    "nativePreContactGravityMps2": -9.809999999998986,
+    "wasmPreContactGravityMps2": -9.809999999998986
+  },
+  "nativeContactTicks": 1246,
+  "wasmContactTicks": 1246,
+  "nativeWallSeconds": 1.054468000002089,
+  "wasmWallSeconds": 1.2401388829999997,
+  "renderer": false,
+  "nedoExecuted": false,
+  "releaseEligible": false
+}

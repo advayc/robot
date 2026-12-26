@@ -110,6 +110,21 @@
             ></canvas>
             <p id="learned-scene-reading">No frame yet</p>
             <p id="learned-scene-time">No RGB frame captured</p>
+            <label for="learned-grounder">Grounding engine</label>
+            <select id="learned-grounder" disabled>
+              <option value="baseline">Deterministic RGB baseline</option>
+              <option value="learned">Learned RGB locator V1 · read-only</option>
+              <option value="visibility-v2" disabled>Learned V2 visibility veto · read-only</option>
+            </select>
+            <p id="learned-grounding-engine">Deterministic RGB baseline</p>
+            <p id="learned-model-status">Loading optional learned locator…</p>
+            <label for="learned-marker-challenge">Paint challenge</label>
+            <select id="learned-marker-challenge" disabled>
+              <option value="plain">Plain paint</option>
+              <option value="dim">Dim marker colors</option>
+              <option value="clutter">Dim + square distractor</option>
+            </select>
+
             <button class="button" id="learned-scene-read" type="button" disabled>Read scene</button>
             <label class="learned-cover"
               ><input id="learned-cover-red" type="checkbox" disabled /> Cover red marker (visual
@@ -118,7 +133,12 @@
             <p class="learned-sensor-note">
               Paint-marker layer only, not obstacle detection. The neutral cover creates actual RGB
               occlusion without adding a collision object. Color patches are visual floor references, not
-              movable objects.
+              movable objects. The optional learned locator reads the same actual RGB pixels, using
+              conservative ambiguity and baseline disagreement vetoes. It is a compact trained
+              planar-marker experiment, not a general VLM or hardware controller. The optional V2 gate may
+              only abstain on an earlier visible proposal; it cannot create a target or change its
+              position. Both learned engines and non-plain challenge modes permit queries and stop only,
+              not language-driven motion or conditional actions.
             </p>
           </div>
         </section>
@@ -159,6 +179,57 @@
             trained locomotion policy, not the compact-robot multimodal classifier and not a newly trained
             G1 vision-language-action model.
           </p>
+          <p>
+            <strong>Learned RGB diagnostic:</strong> trained on 320 native simulated camera images,
+            calibrated on 96, then frozen before 160 independent hidden camera scenes (480 color
+            decisions). The original RGB baseline got 249 correct, 62 abstentions, 28 incorrect visible
+            confirmations and 141 incorrect absences. Learned RGB got 353 correct, 126 abstentions, one
+            incorrect visible confirmation and no incorrect absences; the conservative combined gate got
+            351, 128, one and zero respectively. Among correctly localized visible targets, mean error was
+            1.11 cm for learned and 0.32 cm for baseline. The held-out false confirmation makes learned
+            motion and conditional execution unqualified. This is an explicitly read-only diagnostic
+            experiment on an isolated simulated paint layer.
+          </p>
+          <p>
+            <strong>Independent V2 visibility diagnostic:</strong> an additional 9×9 pooled RGB
+            shape/visibility MLP uses a frozen threshold and may only veto V1's visible proposals. A fresh
+            416/120/192 native-render train/calibration/held-out split (576 held-out color decisions)
+            produced: deterministic 325 correct, 66 abstain, 32 false visible and 153 false absent; frozen
+            V1 learned 412, 161, 3 and 0; frozen combined V1 408, 165, 3 and 0; with V2 395, 181, 0 and 0.
+            V2 retained 271/286 correct visible proposals (94.8% of combined V1 coverage), with additional
+            abstention and slightly fewer overall correct. This is only the independently rendered
+            research bank, not a safety guarantee or learned motion qualification. Both learned engines
+            remain query/stop-only. Actual production WebGL diagnostics independently replayed all 11
+            fresh scene readings; V2 matched the earlier combined V1 readings for the four simple browser
+            challenge scenes. Additional V2 veto evidence comes from the independent native research bank,
+            not a browser-specific performance claim.
+          </p>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-visibility-v2-diagnostic.svg"
+              width="1080"
+              height="650"
+              alt="Frozen V1 RGB proposals and their local visibility scores, V2 abstention-only gate and read-only diagnostic boundary."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-visibility-v2-diagnostic.excalidraw"
+                >Editable V2 visibility diagnostic diagram</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="learned-diagram">
+            <img
+              src="/media/diagrams/g1-learned-rgb.svg"
+              width="1080"
+              height="648"
+              alt="Supervised planar RGB center and fragment networks trained on actual renders, compared against the baseline and rejected for action dispatch after one holdout false confirmation."
+            />
+            <figcaption>
+              <a href="/media/diagrams/g1-learned-rgb.excalidraw"
+                >Editable learned RGB grounding diagram</a
+              >
+            </figcaption>
+          </figure>
           <figure class="learned-diagram">
             <img
               src="/media/diagrams/g1-grounded-language.svg"

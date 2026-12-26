@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="635" viewBox="0 0 1080 635" role="img" aria-labelledby="title desc">
+<title id="title">Evidence before promotion</title>
+<desc id="desc">An actual recorded experiment becomes a frozen source file with a SHA-256. Derive the measured value and its real denominator. Compare only matched controls and independent gates. Distinguish native, WASM, browser and real CUDA evidence; all failures remain research and no policy is automatically promoted.</desc>
+<rect width="1080" height="635" fill="#fdfdfc"/>
+<text x="42" y="40.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="42" dy="0">RESEARCH LADDER / MEASURE BEFORE PROMOTION</tspan>
+</text>
+<rect x="42" y="76" width="304" height="120" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="57" y="112.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">Actual experiment</tspan>
+</text>
+<text x="57" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Model, seed, device</tspan>
+<tspan x="57" dy="23.94">Physical solver and outcomes</tspan>
+</text>
+<rect x="390" y="76" width="300" height="120" rx="12" fill="#f3f5f6" stroke="#c8d0d6" stroke-width="2"/>
+<text x="405" y="112.7" fill="#1c232a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="405" dy="0">Freeze the record</tspan>
+</text>
+<text x="405" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="405" dy="0">Pinned public revision</tspan>
+<tspan x="405" dy="23.94">Exact report SHA-256</tspan>
+</text>
+<rect x="734" y="76" width="304" height="120" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="749" y="112.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="749" dy="0">Read observed metrics</tspan>
+</text>
+<text x="749" y="143.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="749" dy="0">Value and denominator</tspan>
+<tspan x="749" dy="23.94">No simulated success chart</tspan>
+</text>
+<polyline points="346,136 390,136" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M381.22 140.79 L390 136 L381.22 131.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="690,136 734,136" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M725.22 140.79 L734 136 L725.22 131.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="252" width="304" height="126" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="57" y="288.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">Matched baseline</tspan>
+</text>
+<text x="57" y="319.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Same model and inputs</tspan>
+<tspan x="57" dy="23.94">Keep the failures</tspan>
+</text>
+<rect x="390" y="252" width="300" height="126" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="405" y="288.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="405" dy="0">Independent holdout</tspan>
+</text>
+<text x="405" y="319.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="405" dy="0">Physical task gates</tspan>
+<tspan x="405" dy="23.94">Seed and trial count</tspan>
+</text>
+<rect x="734" y="252" width="304" height="126" rx="12" fill="#ebf3fa" stroke="#9eb6cf" stroke-width="2"/>
+<text x="749" y="288.7" fill="#315b85" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="749" dy="0">Distinct runtime proof</tspan>
+</text>
+<text x="749" y="319.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="749" dy="0">Native / WASM / browser</tspan>
+<tspan x="749" dy="23.94">Real CUDA where recorded</tspan>
+</text>
+<polyline points="885,196 885,222 193,222 193,252" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M188.21 243.22 L193 252 L197.79 243.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="346,315 390,315" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M381.22 319.79 L390 315 L381.22 310.21" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="690,315 734,315" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M725.22 319.79 L734 315 L725.22 310.21" fill="none" stroke="#315b85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="42" y="432" width="470" height="118" rx="12" fill="#fff2ec" stroke="#ddad9d" stroke-width="2"/>
+<text x="57" y="468.7" fill="#b42e10" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="57" dy="0">Failed or mixed? Preserve it</tspan>
+</text>
+<text x="57" y="499.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="57" dy="0">Exact files, gates and limitations</tspan>
+<tspan x="57" dy="23.94">Research dossier; no automatic release</tspan>
+</text>
+<rect x="568" y="432" width="470" height="118" rx="12" fill="#eaf7f1" stroke="#a5cbbb" stroke-width="2"/>
+<text x="583" y="468.7" fill="#17644a" font-family="Helvetica, Arial, sans-serif" font-size="23" text-anchor="start">
+<tspan x="583" dy="0">Bounded verified result</tspan>
+</text>
+<text x="583" y="499.1" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="start">
+<tspan x="583" dy="0">Only the declared scope is evidenced</tspan>
+<tspan x="583" dy="23.94">Separate promotion decision required</tspan>
+</text>
+<polyline points="885,378 885,404 277,404 277,432" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M272.21 423.22 L277 432 L281.79 423.22" fill="none" stroke="#b42e10" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="885,378 885,404 803,404 803,432" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M798.21 423.22 L803 432 L807.79 423.22" fill="none" stroke="#17644a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="601.2" fill="#52606c" font-family="Helvetica, Arial, sans-serif" font-size="18" text-anchor="start">
+<tspan x="42" dy="0">Evidence is not a leaderboard. A passing diagnostic does not qualify a game, arbitrary model or new policy.</tspan>
+</text>
+</svg>

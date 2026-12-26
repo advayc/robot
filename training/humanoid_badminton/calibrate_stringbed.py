@@ -21,7 +21,7 @@ CALIBRATED_TC=.020
 CALIBRATED_DAMP=.22
 DT=.005
 
-def trial(dt,tc,damping,drop,offset=(0.,0.),override=True):
+def trial(dt,tc,damping,drop,offset=(0.,0.),override=True,initial_speed=None):
     root=E.Element('mujoco',model='stringbed material calibration fixed jig')
     E.SubElement(root,'option',timestep=str(dt),gravity='0 0 -9.81',integrator='Euler',iterations='10',ls_iterations='20')
     asset=E.SubElement(root,'asset');world=E.SubElement(root,'worldbody')
@@ -34,7 +34,7 @@ def trial(dt,tc,damping,drop,offset=(0.,0.),override=True):
         contact=E.SubElement(root,'contact')
         for n in ('shuttle_cork','shuttle_skirt'):
             E.SubElement(contact,'pair',geom1='racket_face',geom2=n,condim='3',solref=f'{tc} {damping}',solimp='.96 .99 .002',friction='.4 .4 .01 .001 .001')
-    m=mj.MjModel.from_xml_string(E.tostring(root,encoding='unicode'));d=mj.MjData(m);mj.mj_forward(m,d)
+    m=mj.MjModel.from_xml_string(E.tostring(root,encoding='unicode'));d=mj.MjData(m);d.qvel[2]=-float(initial_speed or 0.);mj.mj_forward(m,d)
     bid=m.body('sports_shuttle').id;face=m.geom('racket_face').id
     pre=None;after=None;depth=0.;last=False;touch_count=0
     for _ in range(round(3/dt)):
@@ -50,7 +50,7 @@ def trial(dt,tc,damping,drop,offset=(0.,0.),override=True):
         if last and not touch and d.qvel[2]>0:after=float(d.qvel[2]);break
         last=touch
         if d.qpos[2]<.3:break
-    return {'dt':dt,'tc':tc,'damping':damping,'drop':drop,'offset':list(offset),'override':override,'incidentSpeedMps':pre,'reboundSpeedMps':after,
+    return {'dt':dt,'tc':tc,'damping':damping,'drop':drop,'offset':list(offset),'override':override,**({'initialSpeedMps':float(initial_speed)} if initial_speed is not None else {}),'incidentSpeedMps':pre,'reboundSpeedMps':after,
             'COR':None if not pre or after is None else after/pre,'penetrationM':float(depth),'touchTicks':touch_count,'valid':not any(w.number for w in d.warning)}
 
 def main():

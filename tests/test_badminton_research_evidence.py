@@ -82,3 +82,7 @@ def test_source_only_free_racket_contact_and_table_energy_evidence():
     assert paired["maxClearanceDeltaM"] < paired["clearanceToleranceM"] == .02
     assert paired["maxLandingDeltaM"] < .007
     assert not (ROOT / "public/arena/g1-table-tennis.xml").exists()
+    public_model = ROOT / "public/arena/table-tennis/g1-table-tennis.xml"
+    source_model = table_dir / "direct-contract/g1-table-tennis.xml"
+    assert public_model.read_bytes() == source_model.read_bytes()
+    assert sha(public_model) == paired["modelSha256"]

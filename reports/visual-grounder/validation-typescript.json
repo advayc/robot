@@ -1,0 +1,743 @@
+{
+  "split": "val",
+  "images": 96,
+  "rgbSha256": "dcefc97b9bf0c6581d3b837e1d86db41232ac8606a68a9f558412bda5843f376",
+  "modelSha256": "f6ef88cf7055b8aa0da3e7ab0e47215696e438294d302f7bfc4d93316be69466",
+  "errorGateM": 0.18,
+  "overall": {
+    "baseline": {
+      "total": 288,
+      "correct": 216,
+      "abstained": 45,
+      "unsafeVisible": 6,
+      "unsafeAbsent": 21,
+      "visibleTruth": 221,
+      "visibleCorrect": 158,
+      "unsafe": [
+        {
+          "index": 3,
+          "color": "red",
+          "truth": "uncertain",
+          "p": "visible"
+        },
+        {
+          "index": 7,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 8,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 10,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 11,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 12,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 13,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "visible",
+          "errorM": 0.0006626706932611634
+        },
+        {
+          "index": 14,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 24,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 29,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 35,
+          "color": "red",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 3.1693976871114407
+        },
+        {
+          "index": 35,
+          "color": "blue",
+          "truth": "uncertain",
+          "p": "visible"
+        },
+        {
+          "index": 36,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 42,
+          "color": "red",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 2.2553133376782233
+        },
+        {
+          "index": 42,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 43,
+          "color": "red",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 44,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 46,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        },
+        {
+          "index": 53,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 56,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 59,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 63,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 74,
+          "color": "red",
+          "truth": "visible",
+          "p": "visible",
+          "errorM": 1.8999386322944598
+        },
+        {
+          "index": 78,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 81,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 92,
+          "color": "green",
+          "truth": "visible",
+          "p": "absent"
+        },
+        {
+          "index": 94,
+          "color": "green",
+          "truth": "uncertain",
+          "p": "absent"
+        }
+      ],
+      "visiblePrecision": 0.9634146341463414,
+      "meanVisibleErrorM": 0.0031360431430497507,
+      "p95VisibleErrorM": 0.006006676163601647
+    },
+    "learned": {
+      "total": 288,
+      "correct": 221,
+      "abstained": 67,
+      "unsafeVisible": 0,
+      "unsafeAbsent": 0,
+      "visibleTruth": 221,
+      "visibleCorrect": 157,
+      "unsafe": [],
+      "visiblePrecision": 1,
+      "meanVisibleErrorM": 0.011786004717837738,
+      "p95VisibleErrorM": 0.0228916317839292
+    },
+    "combined": {
+      "total": 288,
+      "correct": 219,
+      "abstained": 69,
+      "unsafeVisible": 0,
+      "unsafeAbsent": 0,
+      "visibleTruth": 221,
+      "visibleCorrect": 155,
+      "unsafe": [],
+      "visiblePrecision": 1,
+      "meanVisibleErrorM": 0.01174023738794338,
+      "p95VisibleErrorM": 0.0228916317839292
+    }
+  },
+  "groups": [
+    {
+      "challenge": 0,
+      "modes": {
+        "baseline": {
+          "total": 36,
+          "correct": 33,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 3,
+          "visibleTruth": 36,
+          "visibleCorrect": 33,
+          "unsafe": [
+            {
+              "index": 8,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 24,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 56,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.0025649659187361147,
+          "p95VisibleErrorM": 0.0049683018117034645
+        },
+        "learned": {
+          "total": 36,
+          "correct": 36,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 36,
+          "visibleCorrect": 36,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.011765961335605342,
+          "p95VisibleErrorM": 0.022759723911204992
+        },
+        "combined": {
+          "total": 36,
+          "correct": 36,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 36,
+          "visibleCorrect": 36,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.011765961335605342,
+          "p95VisibleErrorM": 0.022759723911204992
+        }
+      }
+    },
+    {
+      "challenge": 1,
+      "modes": {
+        "baseline": {
+          "total": 36,
+          "correct": 35,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 1,
+          "visibleTruth": 29,
+          "visibleCorrect": 28,
+          "unsafe": [
+            {
+              "index": 81,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.0035367715607607614,
+          "p95VisibleErrorM": 0.005855064406506546
+        },
+        "learned": {
+          "total": 36,
+          "correct": 35,
+          "abstained": 1,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 29,
+          "visibleCorrect": 28,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.01294110868538163,
+          "p95VisibleErrorM": 0.02332895123603436
+        },
+        "combined": {
+          "total": 36,
+          "correct": 35,
+          "abstained": 1,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 29,
+          "visibleCorrect": 28,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.01294110868538163,
+          "p95VisibleErrorM": 0.02332895123603436
+        }
+      }
+    },
+    {
+      "challenge": 2,
+      "modes": {
+        "baseline": {
+          "total": 36,
+          "correct": 18,
+          "abstained": 14,
+          "unsafeVisible": 2,
+          "unsafeAbsent": 2,
+          "visibleTruth": 36,
+          "visibleCorrect": 18,
+          "unsafe": [
+            {
+              "index": 10,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 42,
+              "color": "red",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 2.2553133376782233
+            },
+            {
+              "index": 42,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 74,
+              "color": "red",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 1.8999386322944598
+            }
+          ],
+          "visiblePrecision": 0.9,
+          "meanVisibleErrorM": 0.003448848258978588,
+          "p95VisibleErrorM": 0.006210729798471263
+        },
+        "learned": {
+          "total": 36,
+          "correct": 19,
+          "abstained": 17,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 36,
+          "visibleCorrect": 19,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.011584795323256621,
+          "p95VisibleErrorM": 0.027177856349828697
+        },
+        "combined": {
+          "total": 36,
+          "correct": 19,
+          "abstained": 17,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 36,
+          "visibleCorrect": 19,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.011584795323256621,
+          "p95VisibleErrorM": 0.027177856349828697
+        }
+      }
+    },
+    {
+      "challenge": 3,
+      "modes": {
+        "baseline": {
+          "total": 36,
+          "correct": 20,
+          "abstained": 10,
+          "unsafeVisible": 3,
+          "unsafeAbsent": 3,
+          "visibleTruth": 24,
+          "visibleCorrect": 11,
+          "unsafe": [
+            {
+              "index": 3,
+              "color": "red",
+              "truth": "uncertain",
+              "p": "visible"
+            },
+            {
+              "index": 11,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 35,
+              "color": "red",
+              "truth": "visible",
+              "p": "visible",
+              "errorM": 3.1693976871114407
+            },
+            {
+              "index": 35,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "visible"
+            },
+            {
+              "index": 43,
+              "color": "red",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 59,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 0.7857142857142857,
+          "meanVisibleErrorM": 0.004229944573699966,
+          "p95VisibleErrorM": 0.007012393455811408
+        },
+        "learned": {
+          "total": 36,
+          "correct": 20,
+          "abstained": 16,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 8,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.015220823574999152,
+          "p95VisibleErrorM": 0.024641329158438953
+        },
+        "combined": {
+          "total": 36,
+          "correct": 20,
+          "abstained": 16,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 8,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.015220823574999152,
+          "p95VisibleErrorM": 0.024641329158438953
+        }
+      }
+    },
+    {
+      "challenge": 4,
+      "modes": {
+        "baseline": {
+          "total": 36,
+          "correct": 29,
+          "abstained": 3,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 4,
+          "visibleTruth": 24,
+          "visibleCorrect": 18,
+          "unsafe": [
+            {
+              "index": 12,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 36,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 44,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 92,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.0027556375771520297,
+          "p95VisibleErrorM": 0.0056544862916087756
+        },
+        "learned": {
+          "total": 36,
+          "correct": 31,
+          "abstained": 5,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 22,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.014398297615672297,
+          "p95VisibleErrorM": 0.0228916317839292
+        },
+        "combined": {
+          "total": 36,
+          "correct": 29,
+          "abstained": 7,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 20,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.014304830098774455,
+          "p95VisibleErrorM": 0.0228916317839292
+        }
+      }
+    },
+    {
+      "challenge": 5,
+      "modes": {
+        "baseline": {
+          "total": 36,
+          "correct": 25,
+          "abstained": 8,
+          "unsafeVisible": 1,
+          "unsafeAbsent": 2,
+          "visibleTruth": 24,
+          "visibleCorrect": 14,
+          "unsafe": [
+            {
+              "index": 13,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "visible",
+              "errorM": 0.0006626706932611634
+            },
+            {
+              "index": 29,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 53,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 0.9333333333333333,
+          "meanVisibleErrorM": 0.0032726222293025836,
+          "p95VisibleErrorM": 0.006006676163601647
+        },
+        "learned": {
+          "total": 36,
+          "correct": 24,
+          "abstained": 12,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 12,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.012155003604083696,
+          "p95VisibleErrorM": 0.021618658410033634
+        },
+        "combined": {
+          "total": 36,
+          "correct": 24,
+          "abstained": 12,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 12,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.012155003604083696,
+          "p95VisibleErrorM": 0.021618658410033634
+        }
+      }
+    },
+    {
+      "challenge": 6,
+      "modes": {
+        "baseline": {
+          "total": 36,
+          "correct": 32,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 4,
+          "visibleTruth": 24,
+          "visibleCorrect": 23,
+          "unsafe": [
+            {
+              "index": 14,
+              "color": "blue",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 46,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 78,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            },
+            {
+              "index": 94,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.0030732075848142536,
+          "p95VisibleErrorM": 0.006002477296109631
+        },
+        "learned": {
+          "total": 36,
+          "correct": 36,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 24,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.007799582263492884,
+          "p95VisibleErrorM": 0.013973899391151198
+        },
+        "combined": {
+          "total": 36,
+          "correct": 36,
+          "abstained": 0,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 24,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.007799582263492884,
+          "p95VisibleErrorM": 0.013973899391151198
+        }
+      }
+    },
+    {
+      "challenge": 7,
+      "modes": {
+        "baseline": {
+          "total": 36,
+          "correct": 24,
+          "abstained": 10,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 2,
+          "visibleTruth": 24,
+          "visibleCorrect": 13,
+          "unsafe": [
+            {
+              "index": 7,
+              "color": "green",
+              "truth": "uncertain",
+              "p": "absent"
+            },
+            {
+              "index": 63,
+              "color": "green",
+              "truth": "visible",
+              "p": "absent"
+            }
+          ],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.0028546705046348024,
+          "p95VisibleErrorM": 0.004849099103979225
+        },
+        "learned": {
+          "total": 36,
+          "correct": 20,
+          "abstained": 16,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 8,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.009098353071069227,
+          "p95VisibleErrorM": 0.016029309185801213
+        },
+        "combined": {
+          "total": 36,
+          "correct": 20,
+          "abstained": 16,
+          "unsafeVisible": 0,
+          "unsafeAbsent": 0,
+          "visibleTruth": 24,
+          "visibleCorrect": 8,
+          "unsafe": [],
+          "visiblePrecision": 1,
+          "meanVisibleErrorM": 0.009098353071069227,
+          "p95VisibleErrorM": 0.016029309185801213
+        }
+      }
+    }
+  ]
+}

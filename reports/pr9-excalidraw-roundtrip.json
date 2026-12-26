@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "name": "embodiment-recovery-benchmark",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1020 620.68"
+    },
+    {
+      "name": "g1-basketball-carry-pass",
+      "elementCount": 10,
+      "arrows": 2,
+      "texts": 4,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1114 309"
+    },
+    {
+      "name": "research-ladder",
+      "elementCount": 33,
+      "arrows": 7,
+      "texts": 18,
+      "layoutTextChanged": false,
+      "viewBox": "0 0 1020 611.68"
+    }
+  ],
+  "editor": "Excalidraw 0.18.1, actual Chromium restore/exportToSvg"
+}

@@ -24,7 +24,7 @@ Click **Run** on the biped or choose **Watch live demo**. The sun or moon in the
 
 ## Site architecture and deployment
 
-The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/reciprocal`, `/arena/dodgeball`, `/arena/soccer`, `/arena/humanoid-badminton`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
+The site uses the **Next.js App Router** with a static export. Its routes (`/`, `/about`, `/learn`, `/embodiments`, `/g1-locomotion`, `/arena`, `/arena/basketball`, `/arena/badminton`, `/arena/carry`, `/arena/reciprocal`, `/arena/dodgeball`, `/arena/soccer`, `/arena/table-tennis`, `/arena/humanoid-badminton`, `/arena/badminton-return`, `/humanoid-defense`, `/humanoid-pass`, `/training`, `/flex`) are prerendered into `dist/`. Three.js, MuJoCo, the dedicated ONNX workers, model and mesh assets all run locally in the browser. No Next.js server, account, external asset CDN, or server inference is required. The version-controlled HTML templates retain the simulator's established DOM controls; Next prerenders them, loads per-route CSS, then starts the browser runtime after hydration.
 
 Run `npm run build` to generate independent browser ES modules and binary assets before Next builds the site. `npm start` (or `npm run preview`) serves that same export on loopback through the portable Python launcher. `npm run bundle` includes the complete static export in the local ZIP. Vercel runs the same Next.js build and hosts only the generated `dist/` files. In `vercel.json`, `framework: null` selects static hosting (the Other preset); the Next.js server preset instead expects a server routes manifest, which is deliberately not part of the portable export. The separate Vite dev server is retained solely for source-based offline film, brand and camera diagnostics, not the website build, development server or production tests.
 
@@ -64,9 +64,29 @@ The same [official learned G1 page](https://robots.advay.ca/g1-locomotion) now a
 
 [Editable Excalidraw](public/media/diagrams/g1-grounded-language.excalidraw) · [Actual browser evidence and limits](docs/g1-grounded-language.md).
 
+The same G1 page now also offers an **experimental read-only trained RGB diagnostic**. Its frozen V1 locator/fragment MLPs use only actual camera pixels; on 160 independent rendered scenes (480 color decisions) combined inference produced 351 correct, 128 abstentions, one false visible and zero false absent. The real browser reproduced seven fresh displayed RGB images, regained some dim markers, rejected a covered marker and abstained on clutter. All language-driven movement and conditional requests in learned/nonplain-challenge modes are blocked before physics advances; the separate manually selected velocity demonstration remains independent of vision. Default plain deterministic vision and the original attributed learned gait remain unchanged, including its real 2.50 s conditional walking/standing test.
+
+![Frozen V1 RGB diagnostics and read-only guard](public/media/diagrams/g1-learned-rgb.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-learned-rgb.excalidraw) · [V1 heldout and real browser evidence](reports/visual-grounder/README.md).
+
+Separate V2 visibility-veto research locked a new predeclared protocol and frozen model before generating an independent 192-render / 576-decision bank. The V2 gate yielded 395 correct, 181 abstentions and zero false visible/absent on that bank, versus prior combined 408 correct, 165 abstentions and three false visible. It met its locked coverage gates but traded accuracy/coverage for caution; it is not a guarantee beyond the bank. V2 cannot add or relocate a target. The exact frozen artifact is now an optional read-only diagnostic selector alongside V1; the plain deterministic baseline remains default. Actual production Chromium independently replayed 11 fresh displayed WebGL RGB scenes, matched all UI results, and rejected learned/diagnostic language motion at time and displacement zero. V2 matched the previous combined outputs on four simple browser challenges; its three additional vetoes are evidence from the independent native bank, not a demonstrated browser-specific improvement. No learned movement, learned language conditionals or general VLA claim.
+
+![Independent V2 visibility veto and measured tradeoff](public/media/diagrams/g1-visibility-v2.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-visibility-v2.excalidraw) · [Frozen V2 protocol and actual result](reports/visual-grounder-v2/RESULTS.md).
+
+![Read-only live V2 diagnostic and action guard](public/media/diagrams/g1-visibility-v2-diagnostic.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-visibility-v2-diagnostic.excalidraw) · [Actual V2 production browser proof](reports/visual-grounder-v2/DIAGNOSTIC_CANDIDATE.md).
+
 ![G1 pose controller and measured feedback](public/media/diagrams/g1-pose.svg)
 
 [Editable Excalidraw scene](public/media/diagrams/g1-pose.excalidraw) · [Pose validation details](docs/g1.md)
+
+## Qualification boundary and remaining work
+
+[Final qualification notes](docs/final-qualification-notes.md) preserve actual negative multi-step possession, regulation-height shooting, longer airborne pass and wider free-racket tests. Independent native V2 shadow studies remain inert/read-only, and the exact upstream NeDO T4/Triton and checkpoint-rights gates remain unexecuted. The verified draft PR11 runtime is unchanged by this source-only evidence closure. Full sports games, learned action grounding and a neural physics solver are not yet qualified.
 
 ## Humanoid sports practice
 
@@ -95,6 +115,9 @@ A subsequent actual T4 warm-start PPO pilot of that attributed actor completed 1
 [Try two-player exchange](https://robots.advay.ca/arena/reciprocal). Two original free-base 29-servo G1s pass the same unbound regulation ball from Blue to Coral and return it to Blue without any intermediate state reset. Real first/second free flights are .100/.112 s and exclusive held contact 2.896/2.914 s; both bodies recover with real sole contacts. Native and WASM agree on every one of 49 paired decisions: nominal1/1, calibrated19/20, wider stress9/20, no-return0/4, fixed receiver1/4. Actual Chromium nominal/repeat, no-return and stress failure, physical export and mobile verified. Close-range practice only, not a full game or a generalizable learned basketball policy.
 
 Optional **three-transfer research** keeps the same ball and roles A→B→A→B through actuator-only preparation. Exact native/WASM 49/49 classifications; independent calibrated 15/20, wider stress 5/20 (third passes 15/15 and 5/6 conditional on prior reciprocal success), no-third-release 0/4, fixed-third receiver 1/4. Nominal elapsed 16.0 s. Actual production Chromium completed the nominal three-transfer and matched no-third-release negative, both 16.0 s, with the explicit optional 3D drawing freeze while physical solving and live measured metrics continued; the live drawing accurately resumed at current solver time. Full visual quality remains default, and the two-transfer default was separately rendered. Two-transfer remains the default; wider-stress robustness and full-game play are not established. [Source and raw evidence](docs/evidence/g1-triple/README.md) · [Editable Excalidraw](public/media/diagrams/g1-basketball-triple.excalidraw).
+
+Optional **acquire, step and pass** on the same route uses actual gravity-based cradle settlement, a supported possession step and physical airborne catch in one continuous paired world. Native/WASM 53/53 across qualification and negatives; acquired positives 20/20 calibrated and 20/20 wider matched independent resets (immediate-contact baseline 4/20 and 3/20). Actual 18s nominal solver duration, ball ~38mm and swing foot ~52.5mm advance, bilateral physical grip throughout carry. No-step/no-release physically fail their corresponding gates. Actual production Chromium verified nominal, both negatives, a wider held-out positive and unchanged two-transfer default with explicit rendering-only pause/live solver and accurate current-pose redraw. The default stays two-transfer. Close-range drill only, not legal dribble or full sport. [Source and raw evidence](docs/evidence/g1-carry-pass/README.md) · [Editable Excalidraw](public/media/diagrams/g1-basketball-carry-pass.excalidraw).
+
 
 ![Physical two-player reciprocal ball exchange](public/media/diagrams/g1-basketball-reciprocal.svg)
 
@@ -168,6 +191,14 @@ Further [native readiness research](docs/g1-badminton-learning.md) retains small
 
 [Editable Excalidraw](public/media/diagrams/g1-free-racket-grip.excalidraw) · [Curated actual research summary](reports/sports/badminton-learning/learning-summary.json).
 
+### Side-on free-racket humanoid return
+
+[Open the actual side-on free-racket practice](https://robots.advay.ca/arena/badminton-return). A measured physical side-on whole-body approach with seated free racket precedes an explicitly separate cold incoming feed. The unchanged official G1 velocity actor and bounded scripted strike use 14 articulated fingers, original force-limited joints, a genuinely free 88 g racket, actual cork/stringbed contacts and 5 g shuttle drag. At 0.5 ms solver resolution, independent native and actual WASM both achieved **9/12 legal active returns vs 0/12 matched passive**; 24/24 classifications agree, all retained grip and recovered, and max matching legal clearance discrepancy was 0.851 mm. Three heldout misses remain. Actual production Chromium passed the legal feed, no-score passive control, heldout miss, frozen-time pause/resume, mobile and accessibility gates. The live rendered headless run measured **0.31×**, not real-time; the worker preserves every 2,000 Hz tick and uses measured physical time. This is a narrow calibrated staged practice, not autonomous pickup, continuous rally, learned stroke or full game.
+
+![Side-on physical free-racket return and independent qualification](public/media/diagrams/g1-badminton-side-on-return.svg)
+
+[Editable Excalidraw](public/media/diagrams/g1-badminton-side-on-return.excalidraw) · [Exact physical, material and browser proof](docs/g1-badminton-side-on.md).
+
 ### Badminton return practice
 
 [Open the badminton return benchmark](https://robots.advay.ca/arena/badminton) from the Practice benchmark selector. Adjust an incoming planar serve's speed and height, then choose a manual racket height and stroke delay or use the bundled learned two-action policy. The browser uses the same MuJoCo contact, quadratic shuttle drag and active-strike/net-clearance/landing gates as the native training task. This is a stationary racket return skill, not whole-body badminton or full rallies. The bundled CPU-trained policy scored 51/60 independently randomized legal returns (85%) versus 40/60 fixed actions and 12/60 random actions. CPU and Node MuJoCo WASM agreed on all 180 held-out decisions across these three policies; nine learned attempts still failed. Badminton CUDA training is not implemented; basketball and locomotion have separate real T4 evidence.
@@ -212,7 +243,7 @@ Run `npm run bundle` to create `artifacts/Robot-local.zip` and `artifacts/Robot-
 
 ## Scope and evidence
 
-[Development milestones and qualification gates](docs/development-gates.md) distinguish real physical practice and measured research from unfinished continuous humanoid sports, learned motion, and learned physics.
+[Development milestones and qualification gates](docs/development-gates.md) distinguish real physical practice and measured research from unfinished continuous humanoid sports, learned motion, and learned physics. [Phase evidence and remaining work](docs/phase-evidence-map.md) tracks verified scopes, failed attempts and next candidate integration separately.
 
 The task-specific policy learns from [HuRIC commands](https://github.com/crux82/huric), [simulated Panda demonstrations](https://huggingface.co/datasets/av120/panda-pick-place-lerobot-14-24-53_01-06-2026), generated instructions and synthetic observations. It combines learned perception, task choice, steering and gripper profiles with explicit sequencing, target checks, fitted gaits and inverse kinematics. It works with a limited vocabulary of objects, skills and spatial relationships.
 
@@ -234,6 +265,14 @@ learning curves or CUDA claims in the browser.
 
 ![Training lab: configuration, CUDA or CPU training, checkpoint export, validation and browser inference](public/media/diagrams/training-lab.svg)
 
+The research ladder uses version-locked actual reports, SHA-256 checks, matched independent physical evidence and explicit failed outcomes. It separates native CPU, WASM, actual CUDA and browser verification without automatically promoting experimental policies. [Research ladder details and reproducibility](docs/training-lab.md#version-locked-research-ladder).
+
+![Research evidence ladder](public/media/diagrams/research-ladder.svg)
+
+[Cross-embodiment stationary recovery benchmark](docs/embodiment-recovery-benchmark.md): four exact source controllers, thirteen matched physical reset scenarios each, actual native and WASM decisions and trajectory parity, separate recorded wall timing and explicit failed cases. No cross-body leaderboard.
+
+![Physical recovery benchmark](public/media/diagrams/embodiment-recovery-benchmark.svg)
+
 [Editable Excalidraw diagram](public/media/diagrams/training-lab.excalidraw) ·
 [Reproduce the experiment and interpret evidence](docs/training-lab.md)
 
@@ -242,7 +281,11 @@ learning curves or CUDA claims in the browser.
 Open **Deformables** from the training lab (or `/flex`). The interactive
 elastic mesh and rigid ball use actual MuJoCo 4.2 finite-element and contact
 dynamics, with measured stiffness comparison, reset, pause and report export.
-This is a conventional baseline, **not** NeDO or learned physics.
+This is a conventional baseline, **not** NeDO or learned physics. [Pinned NeDO research prerequisites and actual portable conventional trajectory](docs/nedo-qualification-plan.md) retain independent native/WASM mesh and ball measurements and an unexecuted asset-free proposed CUDA smoke. No checkpoint or learned solver is bundled. The exact medium-material trial has 61 full 81-vertex frames and 1,501 free-ball poses, with all stored coordinates matching independently between native CPU and WASM CPU to nine decimals; 1,246 contact ticks agree, peak sag 18.81478 cm, zero anchor drift. These measurements are conventional MuJoCo, not NeDO. Official NeDO source audit confirms CUDA-only branch and a proposed 300-step procedural smoke, untouched and unexecuted until rights and environment are verified.
+
+![Conventional flex trajectory parity and separate unexecuted NeDO gates](public/media/diagrams/flex-qualification.svg)
+
+[Editable Excalidraw](public/media/diagrams/flex-qualification.excalidraw) · [Source audit and actual raw comparison](docs/nedo-qualification-plan.md).
 
 ![Elastic net conventional solver architecture](public/media/diagrams/flex-baseline.svg)
 
@@ -251,4 +294,4 @@ This is a conventional baseline, **not** NeDO or learned physics.
 
 ### Separate free-held racket research
 
-[Free racket active contact](docs/g1-free-racket-strike.md): 12/12 independent physical contact after moving grip vs 0/12 passive, but 0/12 legal returns; actual separately qualified stringbed contact material. [Table-tennis research](docs/g1-table-tennis-research.md): earlier apparently valid bounce was non-passive in stress tests and is rejected. New 0.25 ms passive material independently passes checks, actual staged native legal return 11/12 vs passive0/12, one real miss; actual same-live-ONNX independent native/WASM 24/24 legal classifications (each 11/12 active, 0/12 passive), all actual energy/grip/recovery, max clearance delta 2.592 mm versus fixed 20 mm gate, landing delta 6.234 mm. Prior manually reconstructed actor 2.37 cm nominal mismatch retained. Narrow staged free-paddle incoming-feed return, no released browser table-tennis mode or trained racket policy.
+[Free racket active contact](docs/g1-free-racket-strike.md): 12/12 independent physical contact after moving grip vs 0/12 passive, but 0/12 legal returns; actual separately qualified stringbed contact material. [Table-tennis research](docs/g1-table-tennis-research.md): earlier apparently valid bounce was non-passive in stress tests and is rejected. New 0.25 ms passive material independently passes checks, actual staged native legal return 11/12 vs passive0/12, one real miss; actual same-live-ONNX independent native/WASM 24/24 legal classifications (each 11/12 active, 0/12 passive), all actual energy/grip/recovery, max clearance delta 2.592 mm versus fixed 20 mm gate, landing delta 6.234 mm. Prior manually reconstructed actor 2.37 cm nominal mismatch retained. Narrow staged free-paddle incoming-feed return, not a trained racket policy. The separate [actual table-tennis practice route](https://robots.advay.ca/arena/table-tennis) uses the same pinned 4,000 Hz actual MuJoCo WASM solver, live exact ONNX actor and real articulated fingers/paddle bodies; actual Chromium legal/passive/held-out miss, energy/grip/recovery and mobile accessibility passed. The interface shows measured .30–.37× on shared software CPU and never pretends real-time motion. [UI source and exact timing evidence](docs/g1-table-tennis-ui.md). No opponent, service, continuous rally or full match.

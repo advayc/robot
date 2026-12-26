@@ -1,0 +1,18 @@
+"""Compare exact native / WASM live-actor strike decisions and continuous measurements."""
+from __future__ import annotations
+import argparse,json,gzip,math,hashlib
+from pathlib import Path
+
+def load(p):
+ raw=gzip.decompress(p.read_bytes()) if p.suffix=='.gz' else p.read_bytes();return json.loads(raw),hashlib.sha256(raw).hexdigest()
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--native',required=True,type=Path);p.add_argument('--wasm',required=True,type=Path);p.add_argument('--output',required=True,type=Path);a=p.parse_args();n,nsha=load(a.native);w,wsha=load(a.wasm);assert n['modelSha256']==w['modelSha256'] and n['seed']==w['caseSeed'];assert len(n['independent'])==len(w['results'])==12
+ rows=[]
+ for u,v in zip(n['independent'],w['results']):
+  assert u['index']==v['index'] and u['movingGrip']['qualifiedActualMovingGrip'] and v['movingGripQualified']
+  for label in ['active','passive']:
+   x,y=u[label],v[label];clear=x['clearanceM'];other=y['clearanceM'];ic=x['impactRelativeNormal'];jc=y['impactRelativeNormal'];rows.append({'index':u['index'],'type':label,'nativeLegal':x['legalReturn'],'wasmLegal':y['legalReturn'],'classificationMatch':x['legalReturn']==y['legalReturn'],'actualImpactPassivityBoth':x['actualImpactPassivity'] and y['actualImpactPassivity'],'gripRecoveryBoth':all(z[k] for z in [x,y] for k in ['retainedGrip','recovered']),'actualCorkFaceBoth':all(z['activePhysicalRacketContact'] and set(z['firstContactPair'] or [])=={'shuttle_cork','racket_face'} for z in [x,y]),'clearanceNullMatch':(clear is None)==(other is None),'clearanceDifferenceM':None if clear is None or other is None else abs(clear-other),'landingNullMatch':(x['landing'] is None)==(y['landing'] is None),'landingDifferenceM':None if x['landing'] is None or y['landing'] is None else math.dist(x['landing'],y['landing']),'normalCOrDifference':abs(ic['normalCOR']-jc['normalCOR'])})
+ def maximum(k,subset=rows):return max(r[k] for r in subset if r[k] is not None)
+ active=[r for r in rows if r['type']=='active'];passive=[r for r in rows if r['type']=='passive'];legal=[r for r in active if r['nativeLegal'] and r['wasmLegal']];gates={'all24Classifications':all(r['classificationMatch'] for r in rows),'all24Passivity':all(r['actualImpactPassivityBoth']for r in rows),'all24GripRecovery':all(r['gripRecoveryBoth']for r in rows),'all12ActualCorkFace':all(r['actualCorkFaceBoth'] for r in active),'all24ClearanceNullMatch':all(r['clearanceNullMatch']for r in rows),'clearanceWithin2cm':maximum('clearanceDifferenceM')<.02,'normalCORWithin002':maximum('normalCOrDifference')<.02,'noPassiveLegal':not any(r['nativeLegal'] or r['wasmLegal'] for r in passive)}
+ report={'qualifiedIndependentParity':all(gates.values()),'thresholds':{'clearanceDifferenceM':.02,'normalCOrDifference':.02},'gates':gates,'nativeSha256':nsha,'wasmSha256':wsha,'modelSha256':n['modelSha256'],'actorSha256':n['actorSha256'],'activeLegalBoth':len(legal),'passiveLegalBoth':sum(r['nativeLegal'] and r['wasmLegal']for r in passive),'activeMisses':[r['index']for r in active if not r['nativeLegal'] or not r['wasmLegal']],'maxClearanceDifferenceM':maximum('clearanceDifferenceM'),'maxNormalCOrDifference':maximum('normalCOrDifference'),'maxLegalLandingDifferenceM':maximum('landingDifferenceM',legal),'maxAllLandingDifferenceM':maximum('landingDifferenceM'),'scope':'Narrow measured cold feed with preceding actual moving grip. Later missed-shot trajectories may diverge; no full game or realtime claim.','cases':rows};a.output.write_text(json.dumps(report,indent=2)+'\n');assert report['qualifiedIndependentParity'];print(json.dumps({k:v for k,v in report.items()if k!='cases'},indent=2))
+if __name__=='__main__':main()

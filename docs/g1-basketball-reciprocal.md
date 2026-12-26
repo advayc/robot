@@ -70,3 +70,34 @@ Run `npm run test:triple-world` for the actual solver world check, and
 nominal and negative (after build). Editable diagram:
 [Excalidraw](../public/media/diagrams/g1-basketball-triple.excalidraw).
 [Independent raw evidence](evidence/g1-triple/README.md).
+
+### Acquire, step and pass (separate qualified physical mode)
+
+Select **Acquire, step and pass · physical research**. After a real 0.6s
+gravity-based cradle acquisition, Blue physically performs the supported
+12.6s possession step, then passes the same free ball to Coral in 4.8s.
+No intermediate state write, reset, weld or respawn. Both-grip load, actual
+ball and swing-foot displacement, supported swing and dual-hand-contact
+metrics are shown from the solver. The two-transfer mode remains default.
+No step and No pass release execute the original physical negative controls;
+they are not canned failures. Fixed receiver may physically catch a pass.
+
+Independent native and WASM acquired bank 53/53 exact classifications,
+20/20 calibrated and20/20 wider stress positive versus matched initial
+contact baseline 4/20 and3/20. No-step0/4, no-release0/4, fixed receiver2/4.
+Actual headless UI-world MuJoCo WASM nominal18.0s, no-step/no-release,
+wider-stress success and prior two-default10.4s all passed. Actual Next production build / TypeScript and Chromium acceptance
+passed: nominal acquired pass18.0 s, no-step failed at13.2 s without
+attempting the pass, no-release failed at18.0 s after a qualified step,
+wider held-out seed2200 passed18.0 s, and prior default passed10.4 s.
+The explicit optional rendering-only pause was selected for the real
+browser physics trials; live solver/metrics continued and the current
+physical CAD pose was accurately redrawn on resume. Initial/final pose
+acceptance, actual exports, 60 real body bindings, 786,540 visual
+triangles, 41 cases per mode, no external requests/errors and mobile
+no horizontal overflow verified. Not a full visual playback recording.
+Reproduce with `npm run test:carry-pass-world` and
+`npm run test:carry-pass` after production build.
+[Exact physical source and raw evidence](evidence/g1-carry-pass/README.md) ·
+[Editable Excalidraw](../public/media/diagrams/g1-basketball-carry-pass.excalidraw).
+Close-range possession practice only; no legal dribble or full game claim.

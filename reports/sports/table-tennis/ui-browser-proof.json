@@ -1,0 +1,50 @@
+{
+  "scope": "Actual integrated local Next static export, Chromium 158 software rendering, no external network. This proves narrow live physical return and honest measured throughput, not 1x rendering or full game.",
+  "integratedBase": "a488c71c6eff0a11a34f71a322480be927f3b9ed",
+  "uiSourceBeforeNavigation": "ef488d5dbdb21ee3c6fc19fe17f5a9a490fb80cf",
+  "build": "PASS 20 static routes, including /arena/table-tennis",
+  "browserAcceptance": {
+    "actualFingerBodies": 14,
+    "actualPalms": 2,
+    "mappedOriginalCadBodies": 28,
+    "physicsHz": 4000,
+    "calibratedActiveLegal": true,
+    "matchedPassiveLegal": false,
+    "heldoutCaseIndex8Legal": false,
+    "energyValid": true,
+    "actualGripRetained": true,
+    "actualRecovered": true,
+    "solverTimeSeconds": "3.00",
+    "desktopMeasuredRate": "0.30\u00d7 (slower)",
+    "visualCaptureRunMeasuredRate": "0.37\u00d7 (slower)",
+    "networkAndBrowserErrors": 0,
+    "mobileHorizontalOverflowPx": 0,
+    "wcag2a2aa21a21aaAxeViolations": 0
+  },
+  "screenshots": [
+    {
+      "path": "court-legal-recovered.png",
+      "sha256": "84bf988096cd11607428e916b2da88f9341b0afb2240748257df23fb573666a6",
+      "bytes": 309847,
+      "scope": "Actual completed legal return and physical recovery, not contact timestamp"
+    },
+    {
+      "path": "court-ready.png",
+      "sha256": "0a13871f37c782c52f756e536d70e4621881647a10b0ef8d02962dd81edfae63",
+      "bytes": 310349,
+      "scope": "Measured cold grip and real table before return"
+    },
+    {
+      "path": "mobile.png",
+      "sha256": "9cf9921b71510f28b9157ba65f8306492ad04e5ea03a7b8570011b8c0c71d9d2",
+      "bytes": 221787,
+      "scope": "Actual mobile layout after completed legal return"
+    },
+    {
+      "path": "player-grip.png",
+      "sha256": "69817daefb7047beff06d9ce78b1a744c2076cc49703019f2cc575f8ae7f2443",
+      "bytes": 317892,
+      "scope": "Actual articulated body and free paddle, player camera"
+    }
+  ]
+}

@@ -38,6 +38,14 @@ export class OfficialG1View {
   private markerPixels = new Uint8Array(SENSOR_SIZE * SENSOR_SIZE * 4)
   private readonly markerLayer = 3
   private readonly sensorBackground = new T.Color(0x000000)
+  private readonly markerPaint = new Map<
+    keyof typeof MARKER_PALETTE,
+    T.Mesh<T.CircleGeometry, T.MeshBasicMaterial>
+  >()
+  private readonly decoyPaint = new T.Mesh(
+    new T.PlaneGeometry(0.24, 0.24),
+    new T.MeshBasicMaterial({ color: 0xd92d3d, toneMapped: false }),
+  )
   private redCover = new T.Mesh(
     new T.PlaneGeometry(0.37, 0.37),
     new T.MeshBasicMaterial({ color: 0x939da6, toneMapped: false }),
@@ -100,8 +108,16 @@ export class OfficialG1View {
       mesh.position.set(patch.x, patch.y, 0.004)
       mesh.layers.enable(this.markerLayer)
       // The sensing/planning layer is given pixels only, not this layout.
+      this.markerPaint.set(patch.color, mesh)
       this.scene.add(mesh)
     }
+    // Square paint distractor is visually distinct from a target circle,
+    // rendered through the same actual sensor. No collision geometry.
+    this.decoyPaint.position.set(-0.85, -0.65, 0.007)
+    this.decoyPaint.rotation.z = 0.42
+    this.decoyPaint.layers.enable(this.markerLayer)
+    this.decoyPaint.visible = false
+    this.scene.add(this.decoyPaint)
 
     const theme = () => {
       const dark = document.documentElement.dataset.theme === 'dark'
@@ -164,6 +180,13 @@ export class OfficialG1View {
     this.resetCamera()
     new ResizeObserver(() => this.resize()).observe(canvas)
     this.resize()
+  }
+  setMarkerChallenge(challenge: 'plain' | 'dim' | 'clutter') {
+    const dim = { red: 0x59242a, green: 0x215a35, blue: 0x263c85 }
+    for (const [color, mesh] of this.markerPaint)
+      mesh.material.color.setHex(challenge === 'plain' ? MARKER_PALETTE[color] : dim[color])
+    this.decoyPaint.visible = challenge === 'clutter'
+    this.dirty = true
   }
   setRedOccluded(covered: boolean) {
     this.redCover.visible = covered

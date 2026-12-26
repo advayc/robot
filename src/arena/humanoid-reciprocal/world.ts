@@ -1,5 +1,11 @@
 import type { Engine } from '../../sim/physics'
 import type { MjData, MjModel } from '@mujoco/mujoco'
+import {
+  PairedCarryPhase,
+  type PairedCarryPlan,
+  type AcquisitionResult,
+  type PossessionResult,
+} from './carry-phase'
 
 export type PassContract = {
   schemaVersion: 1
@@ -58,6 +64,8 @@ export type Scenario = {
   expectedFirst: boolean
   expectedExchange: boolean
   expectedTriple?: boolean
+  expectedAcquisition?: boolean
+  expectedCarry?: boolean
 }
 export type CaseBank = {
   schemaVersion: 1
@@ -67,6 +75,16 @@ export type CaseBank = {
   scenarios: Scenario[]
 }
 export type ThirdBank = CaseBank & { thirdPolicySha256: string }
+export type CarryBank = {
+  schemaVersion: 1
+  kind: 'paired-acquired-carry-pass-reset-bank'
+  modelSha256: string
+  firstPassPolicySha256: string
+  carryPolicySha256: string
+  settleSeconds: number
+  spacingOffsetM: number
+  scenarios: Scenario[]
+}
 export type ExchangeMode =
   | 'exchange'
   | 'single'
@@ -76,9 +94,27 @@ export type ExchangeMode =
   | 'triple'
   | 'no-third-release'
   | 'fixed-third-receiver'
+  | 'carry-pass'
+  | 'carry-no-step'
+  | 'carry-no-release'
+  | 'carry-fixed-receiver'
 export const isTripleMode = (mode: ExchangeMode) =>
   mode === 'triple' || mode === 'no-third-release' || mode === 'fixed-third-receiver'
-type Phase = 'forward' | 'preparation' | 'return' | 'third-preparation' | 'third' | 'done'
+export const isCarryMode = (mode: ExchangeMode) =>
+  mode === 'carry-pass' ||
+  mode === 'carry-no-step' ||
+  mode === 'carry-no-release' ||
+  mode === 'carry-fixed-receiver'
+type Phase =
+  | 'forward'
+  | 'preparation'
+  | 'return'
+  | 'third-preparation'
+  | 'third'
+  | 'acquisition'
+  | 'carry'
+  | 'carry-transfer'
+  | 'done'
 type Contact = {
   named: [Set<number>, Set<number>]
   anatomical: [boolean, boolean]
@@ -155,7 +191,9 @@ export type TransferResult = {
 export type ExchangeResult = {
   scenario: string
   mode: ExchangeMode
-  first: TransferResult
+  first?: TransferResult
+  acquisition?: AcquisitionResult
+  possession?: PossessionResult
   preparation?: {
     bothHolderHandsFraction: number
     anyHolderHandFraction: number
@@ -209,6 +247,8 @@ export async function verifyExchangeAssets(
   bankBytes: Uint8Array,
   thirdBytes?: Uint8Array,
   thirdBankBytes?: Uint8Array,
+  carryPlanBytes?: Uint8Array,
+  carryBankBytes?: Uint8Array,
 ) {
   const parse = (v: Uint8Array) => JSON.parse(new TextDecoder().decode(v))
   const pass = parse(passBytes) as PassContract
@@ -326,12 +366,78 @@ export async function verifyExchangeAssets(
         'finite third transfer seeded initial state',
       )
   }
+  check(
+    (carryPlanBytes === undefined) === (carryBankBytes === undefined),
+    'paired optional acquired assets',
+  )
+  const carryPlan = carryPlanBytes ? (parse(carryPlanBytes) as PairedCarryPlan) : undefined
+  const carryBank = carryBankBytes ? (parse(carryBankBytes) as CarryBank) : undefined
+  if (carryPlan && carryBank && carryPlanBytes) {
+    const l = carryPlan.limits
+    check(
+      carryPlan.schema === 1 &&
+        carryPlan.kind === 'g1-basketball-possession-step-scripted' &&
+        carryPlan.modelSha256 === '19d001dad70997e4095a27d204b8276939749a373d5d75292be2c26195d9fbcd' &&
+        carryPlan.physicsDt === 0.002 &&
+        carryPlan.ballRadiusM === 0.12 &&
+        carryPlan.ballMassKg === 0.62 &&
+        carryPlan.gravity.join(',') === '0,0,-9.81' &&
+        carryPlan.actuatorNames.length === 29 &&
+        new Set(carryPlan.actuatorNames).size === 29 &&
+        carryPlan.stages.length === 13 &&
+        carryPlan.stages.every((s) => Number.isInteger(s.ticks) && s.ticks > 0 && finite(s.target, 29)) &&
+        carryPlan.stages.reduce((sum, s) => sum + s.ticks, 0) === 6300,
+      'exact bounded possession plan',
+    )
+    check(
+      l.minBallAdvanceM === 0.012 &&
+        l.minFootAdvanceM === 0.04 &&
+        l.minRootAdvanceM === 0.012 &&
+        l.minSupportedSwingS === 0.18 &&
+        l.minSwingClearanceM === 0.012 &&
+        l.maxBallRelativeHandDriftM === 0.025 &&
+        l.maxStanceSlipDuringSwingM === 0.02 &&
+        l.maxTiltRad === 0.18 &&
+        l.minPelvisM === 0.68 &&
+        l.maxFinalRootSpeedMps === 0.01 &&
+        l.minBothHandFraction === 0.99,
+      'unchanged physical possession thresholds',
+    )
+    check(
+      carryBank.schemaVersion === 1 &&
+        carryBank.kind === 'paired-acquired-carry-pass-reset-bank' &&
+        carryBank.modelSha256 === modelSha &&
+        carryBank.firstPassPolicySha256 === passSha &&
+        carryBank.carryPolicySha256 === (await digest(carryPlanBytes)) &&
+        carryBank.settleSeconds === 0.6 &&
+        Math.abs(carryBank.spacingOffsetM - 0.03696352992941471) < 1e-12 &&
+        carryBank.scenarios.length === 41 &&
+        carryBank.scenarios[0].id === 'nominal' &&
+        new Set(carryBank.scenarios.map((s) => s.id)).size === 41,
+      'exact acquired paired bank',
+    )
+    for (const s of carryBank.scenarios)
+      check(
+        finite(s.reset.qpos, 79) &&
+          finite(s.reset.qvel, 76) &&
+          finite(s.reset.ctrl, 58) &&
+          finite(s.senderTimingJitterS, 2) &&
+          s.senderTimingJitterS.every((v) => Math.abs(v) <= 0.015) &&
+          Number.isInteger(s.seed) &&
+          s.expectedAcquisition === true &&
+          s.expectedCarry === true &&
+          s.expectedFirst === true,
+        'qualified finite acquired reset',
+      )
+  }
   return {
     pass,
     reciprocal,
     bank,
     third,
     thirdBank,
+    carryPlan,
+    carryBank,
     xml: new TextDecoder().decode(xml),
   }
 }
@@ -348,6 +454,7 @@ export class ReciprocalWorld {
   private floor: number
   private ready: number[]
   private tracker!: PassTracker
+  private carryPhase?: PairedCarryPhase
   private prepPrevious: number[] = []
   private prepTarget: number[] = []
   private prepDiag = freshDiag()
@@ -376,6 +483,8 @@ export class ReciprocalWorld {
     readonly bank: CaseBank,
     readonly third?: ThirdContract,
     readonly thirdBank?: ThirdBank,
+    readonly carryPlan?: PairedCarryPlan,
+    readonly carryBank?: CarryBank,
   ) {
     this.m = engine.MjModel.from_xml_string(xml)
     this.d = new engine.MjData(this.m)
@@ -438,6 +547,12 @@ export class ReciprocalWorld {
           'identical original robot limits',
         )
       }
+      if (this.carryPlan)
+        for (let i = 0; i < 29; i++)
+          check(
+            engine.mj_id2name(m, 19, i) === this.carryPlan.actuatorNames[i],
+            'exact carry actuator mapping',
+          )
       this.reset(bank.scenarios[0], 'exchange')
     } catch (e) {
       this.dispose()
@@ -470,6 +585,15 @@ export class ReciprocalWorld {
   get thirdResult() {
     return this.thirdResultValue
   }
+  get carryTelemetry() {
+    return this.carryPhase?.telemetry
+  }
+  get acquisitionResult() {
+    return this.carryPhase?.acquisition
+  }
+  get possessionResult() {
+    return this.carryPhase?.carry
+  }
   get prepFraction() {
     return this.phaseTicks > 0 ? this.prepBoth / this.phaseTicks : 0
   }
@@ -487,14 +611,22 @@ export class ReciprocalWorld {
   }
   reset(scenario: Scenario, mode: ExchangeMode) {
     check(
-      (this.bank.scenarios.some((s) => s.id === scenario.id) ||
-        this.thirdBank?.scenarios.some((s) => s.id === scenario.id)) &&
-        (!isTripleMode(mode) || this.third !== undefined),
+      isCarryMode(mode)
+        ? Boolean(
+            this.carryPlan &&
+            this.carryBank?.scenarios.some((s) => s.id === scenario.id) &&
+            scenario.expectedAcquisition &&
+            scenario.expectedCarry,
+          )
+        : (this.bank.scenarios.some((s) => s.id === scenario.id) ||
+            this.thirdBank?.scenarios.some((s) => s.id === scenario.id)) &&
+            (!isTripleMode(mode) || this.third !== undefined),
       'known verified scenario',
     )
     this.scenario = scenario
     this.mode = mode
-    this.phase = 'forward'
+    this.phase = isCarryMode(mode) ? 'acquisition' : 'forward'
+    this.carryPhase = undefined
     this.phaseTicks = 0
     this.phaseStart = 0
     this.finishedValue = false
@@ -518,6 +650,15 @@ export class ReciprocalWorld {
       freshDiag(),
       scenario.senderTimingJitterS,
     )
+    if (isCarryMode(mode))
+      this.carryPhase = new PairedCarryPhase(
+        this.engine,
+        this.m,
+        this.d,
+        this.carryPlan!,
+        () => this.contacts(),
+        mode === 'carry-no-step',
+      )
     const c = this.contacts()
     this.lastContactCounts = c.named.map((s) => s.size)
     this.lastPads = c.pads.map((s) => s.size)
@@ -668,12 +809,14 @@ export class ReciprocalWorld {
     const noRelease =
       (p.sender === 0 && this.mode === 'no-release') ||
       (p.sender === 1 && this.mode === 'no-return-release') ||
-      (this.phase === 'third' && this.mode === 'no-third-release')
+      (this.phase === 'third' && this.mode === 'no-third-release') ||
+      (this.phase === 'carry-transfer' && this.mode === 'carry-no-release')
     this.d.ctrl.set(noRelease ? p.baseSender : mix(send, p.opened, op), p.sender * 29)
     const recv =
       p.receiverStamp === null ||
       (p.sender === 1 && this.mode === 'fixed-return-receiver') ||
-      (this.phase === 'third' && this.mode === 'fixed-third-receiver')
+      (this.phase === 'third' && this.mode === 'fixed-third-receiver') ||
+      (this.phase === 'carry-transfer' && this.mode === 'carry-fixed-receiver')
         ? p.receiverReady
         : mix(p.receiverReady, p.receiverCatch, smooth((t - p.receiverStamp) / p.catchDuration))
     this.d.ctrl.set(mix(p.baseReceiver, recv, smooth(t / 0.5)), p.receiver * 29)
@@ -741,7 +884,7 @@ export class ReciprocalWorld {
       this.phaseTicks >= Math.round(timeout / this.dt)
     ) {
       const result = this.transferResult()
-      if (this.phase === 'forward') {
+      if (this.phase === 'forward' || this.phase === 'carry-transfer') {
         this.first = result
         if (
           result.success &&
@@ -902,18 +1045,50 @@ export class ReciprocalWorld {
   }
   step() {
     if (this.finishedValue) return
-    if (this.phase === 'preparation' || this.phase === 'third-preparation') this.preparationTick()
-    else if (this.phase === 'forward' || this.phase === 'return' || this.phase === 'third')
+    if (this.phase === 'acquisition' || this.phase === 'carry') {
+      const tracker = this.carryPhase!
+      tracker.step()
+      if (tracker.finished) {
+        if (!tracker.success) {
+          this.finish(false, tracker.valid)
+          return
+        }
+        // The same physically acquired and carried MjData continues into the
+        // existing free-flight/capture servo tracker. Never reset or write state.
+        this.phase = 'carry-transfer'
+        this.phaseTicks = 0
+        this.phaseStart = this.d.time
+        this.tracker = this.makeTracker(
+          0,
+          this.pass.controller.parameters,
+          Array.from(this.d.ctrl.slice(0, 29)),
+          Array.from(this.d.ctrl.slice(29)),
+          freshDiag(),
+          this.scenario.senderTimingJitterS,
+        )
+      } else {
+        this.phase = tracker.phase === 'acquisition' ? 'acquisition' : 'carry'
+        this.phaseTicks++
+      }
+    } else if (this.phase === 'preparation' || this.phase === 'third-preparation') this.preparationTick()
+    else if (
+      this.phase === 'forward' ||
+      this.phase === 'return' ||
+      this.phase === 'third' ||
+      this.phase === 'carry-transfer'
+    )
       this.passTick(this.phaseTicks * this.dt)
   }
   private finish(success: boolean, valid: boolean) {
-    check(this.first, 'first physical outcome measured')
+    check(this.first || isCarryMode(this.mode), 'first physical outcome measured')
     this.finishedValue = true
     this.phase = 'done'
     this.result = {
       scenario: this.scenario.id,
       mode: this.mode,
       first: this.first,
+      acquisition: this.carryPhase?.acquisition,
+      possession: this.carryPhase?.carry,
       preparation: this.preparation,
       second: this.second,
       thirdPreparation: this.thirdPreparation,

@@ -1,0 +1,50 @@
+{
+  "material-qualified.json": {
+    "uncompressedSha256": "ea6e377f04563d0a7509f768205f799000bbb778f03acb1436368032883f9153",
+    "uncompressedBytes": 6465
+  },
+  "material-rejected-first.json.gz": {
+    "uncompressedSha256": "5859e394ea5ab24bb947975e5f6862a806bbbfa88add8fcfc33fc0e1cdcc72be",
+    "uncompressedBytes": 112610
+  },
+  "material-grid.json.gz": {
+    "uncompressedSha256": "d84ce36b7a2b8e5a62a68685d4cf55254c7d574af94986b0edc353a52a4b198f",
+    "uncompressedBytes": 98853
+  },
+  "material-rejected-2ms.json": {
+    "uncompressedSha256": "a245024a2a51994bdaee51fad5a1d5dd3551e77ed1650c360fdbd3a3ced1cdd5",
+    "uncompressedBytes": 2985
+  },
+  "motion-candidates.json.gz": {
+    "uncompressedSha256": "9559bd197317263ddecfb693bdc1755fbdd741fc00b5b7e33b731ea4dbca06a5",
+    "uncompressedBytes": 2003625
+  },
+  "inverse-proposals.json": {
+    "uncompressedSha256": "d41a88b76f59ece5e9a19f6e75947f85c9509dde03acb6a2bf9e5990994ec481",
+    "uncompressedBytes": 32933
+  },
+  "selected-actual-development.json": {
+    "uncompressedSha256": "3831cb2161f0a53c8bcbb325c4ac1be72735102d6aa96ff41489762c672f8a1c",
+    "uncompressedBytes": 59077
+  },
+  "native-bank.json.gz": {
+    "uncompressedSha256": "b9ddeaca5f73c9f17529c8753822c8c6242297cc121316885db0aaffad12c751",
+    "uncompressedBytes": 1727236
+  },
+  "wasm-bank.json.gz": {
+    "uncompressedSha256": "3eb385d343b2a86cce075d0f7f0d5facaad4d7c75ffa568d2c80ac2b155de053",
+    "uncompressedBytes": 542615
+  },
+  "wasm-nominal.json": {
+    "uncompressedSha256": "e1f4d4921de4da2b7433faa465bf508cd6c2f37ce090dab65a99b900b1509c6c",
+    "uncompressedBytes": 45376
+  },
+  "g1-side-on-badminton.xml": {
+    "uncompressedSha256": "548b0ba156d122a7874f09e089d95e9e49152a96ad0e5861b13e840a770b66f2",
+    "uncompressedBytes": 333288
+  },
+  "g1-side-on-badminton.json": {
+    "uncompressedSha256": "7937936398cee9a35a17597cd0764c60098aeb0f84e868f01e308ad2a8589c4f",
+    "uncompressedBytes": 96976
+  }
+}
