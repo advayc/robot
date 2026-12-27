@@ -8,6 +8,7 @@ import type { Engine } from '../../sim/physics'
 import { geometry, flatLine } from '../view'
 import { maple, courtWalls } from './court'
 import { BasketNet } from './net'
+import { dressAthlete } from './uniform'
 
 export type GymCamera = 'wide' | 'court' | 'close' | 'side' | 'top' | 'grip' | 'follow' | 'rim'
 export type G1Visual = { renderedBodies: string[]; visualTriangles: number; glbSha256: string }
@@ -130,50 +131,6 @@ export function playerLinks(visual: T.Group, manifest: G1Visual) {
     throw new Error('Incomplete official G1 visual model.')
   return groups
 }
-/** Team-color jersey skin and close-fitting number decal on the actual
- * torso CAD. The head/black mechanism remain original and the mesh's
- * material/geometry changes nothing in the physics. */
-export function jersey(group: T.Group, number: number, shirt = number + 1) {
-  const ink = number % 2 ? 0xa34132 : 0x245397
-  group.traverse((obj) => {
-    if (!(obj instanceof T.Mesh) || obj.name !== 'torso_link__metal') return
-    const mat = (obj.material as T.MeshStandardMaterial).clone()
-    mat.color.setHex(ink)
-    mat.roughness = 0.66
-    mat.metalness = 0.03
-    obj.material = mat
-  })
-  const patch = texture(256, 256, (c) => {
-    c.clearRect(0, 0, 256, 256)
-    c.fillStyle = '#f9f5e7'
-    c.font = '750 146px sans-serif'
-    c.textAlign = 'center'
-    c.textBaseline = 'middle'
-    c.fillText(String(shirt).padStart(2, '0'), 128, 135)
-    c.font = '650 22px sans-serif'
-    c.fillText('ARENA', 128, 40)
-  })
-  const mat = new T.MeshStandardMaterial({
-    map: patch,
-    transparent: true,
-    roughness: 0.85,
-    depthWrite: false,
-    side: T.DoubleSide,
-  })
-  for (const front of [-1, 1]) {
-    const x = front === 1 ? 0.0855 : -0.068
-    const vert = [x, -0.043, 0.13, x, 0.043, 0.13, x, 0.043, 0.216, x, -0.043, 0.216]
-    const g = new T.BufferGeometry()
-    g.setAttribute('position', new T.Float32BufferAttribute(vert, 3))
-    g.setAttribute(
-      'uv',
-      new T.Float32BufferAttribute(front === 1 ? [0, 0, 1, 0, 1, 1, 0, 1] : [1, 0, 0, 0, 0, 1, 1, 1], 2),
-    )
-    g.setIndex([0, 1, 2, 0, 2, 3])
-    g.computeVertexNormals()
-    group.add(new T.Mesh(g, mat))
-  }
-}
 
 /** The scene is visual only. Every player group and all sports objects are
  * bound to actual MuJoCo positions; no animated prop or synthetic opponent. */
@@ -261,19 +218,19 @@ export class HumanoidGym {
     const parts = playerLinks(visual, manifest)
     const m = world.m
     for (const [playerIndex, player] of spec.players.entries()) {
+      const kit = new Map<string, T.Group>()
       for (const [name, original] of parts) {
         const id = engine.mj_name2id(m, 1, player.prefix + name)
         if (id < 1 || this.bodyGroups.has(id))
           throw new Error('Missing actual G1 body ' + player.prefix + name)
         const group = original.clone(true)
-        if (name === 'torso_link') {
-          jersey(group, playerIndex)
-          if (this.singleShot) addVisor(group)
-        }
+        kit.set(name, group)
+        if (name === 'torso_link' && this.singleShot) addVisor(group)
         if (this.singleShot && name.endsWith('wrist_yaw_link')) this.wrists.push(group)
         this.bodyGroups.set(id, group)
         this.scene.add(group)
       }
+      dressAthlete(kit, this.sport ?? 'basketball', playerIndex, playerIndex + 1)
     }
     canvas.dataset.players = String(spec.players.length)
     canvas.dataset.mappedBodies = String(this.bodyGroups.size)

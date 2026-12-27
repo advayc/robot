@@ -1,5 +1,7 @@
 # Development milestones and qualification gates
 
+> **Archived research criteria, revision `8943bbe`.** The gates below address independently balanced humanoids and physical drills. For current controls and measurements, see the [VLA simulator](research.md), [3v3 basketball](arena.md#half-court-game) and [badminton singles](arena.md#badminton). Basketball uses simplified player dynamics with inverse kinematics. Singles uses supported bodies and fixed grips. Their game scores do not establish free-base humanoid performance.
+
 Robot is a browser simulation research project. A verified solver, attractive rendering, a scripted physical skill, an imported model's isolated inference, and a trained closed-loop sports policy are different milestones. Do not treat one as evidence for another.
 
 | Area | Reproducible progress | What must pass before a stronger claim |

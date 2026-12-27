@@ -26,6 +26,37 @@ async function loadPrefab(file: string) {
   return sources.get(file)!
 }
 
+function finish(source: T.MeshStandardMaterial) {
+  const material = source.clone()
+  // The GLBs share a default finish across painted housings, joints and tools.
+  switch (material.name) {
+    case 'wrap':
+      material.color.setHex(0xffbd13)
+      material.roughness = 0.31
+      material.metalness = 0.12
+      break
+    case 'BlackAbs':
+    case 'black':
+      material.color.setHex(0x222935)
+      material.roughness = 0.44
+      material.metalness = 0.22
+      break
+    case 'white':
+      material.color.setHex(0xebedf0)
+      material.roughness = 0.29
+      break
+    case 'off_white':
+      material.color.setHex(0xbfc8d1)
+      material.metalness = 0.56
+      material.roughness = 0.36
+      break
+    case 'light_blue':
+      material.color.setHex(0x185acc)
+      break
+  }
+  return material
+}
+
 export async function links(w: World) {
   if (w.kind === 'biped' || w.kind === 'quad') return buildKit(w)
   const prefab = await loadPrefab(w.kind === 'spot' ? 'spot' : 'panda')
@@ -37,7 +68,7 @@ export async function links(w: World) {
       if (!w.bodies.includes(name)) throw new Error('Missing rigid body for ' + name)
       if (!parts.has(name)) parts.set(name, new T.Group())
       const mesh = node.clone()
-      mesh.material = node.material.clone()
+      mesh.material = finish(node.material)
       mesh.castShadow = mesh.receiveShadow = true
       parts.get(name)!.add(mesh)
     })

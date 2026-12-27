@@ -1,10 +1,15 @@
 # Training and benchmark lab
 
-The main site’s `/training` route is a reproducible experiment workbench,
-not a GPU execution service. It does not reserve hardware or upload files.
-The existing browser simulator and optional learned-controller interface
-remain separate. The lab's current learned task is locomotion; it does not
-claim VLA training, sports PPO, arbitrary model loading or hardware transfer.
+Open [Experiments](https://robots.advay.ca/research#physics) and select
+[Training lab and validation reports](https://robots.advay.ca/training)
+(`/training`). The lab prepares locomotion runs and inspects saved reports
+and model files locally. Training runs separately in Python or Colab.
+Opening the lab reserves no hardware and uploads no files.
+
+For [teaching a cue or adapting the VLA](training.md), use the simulator.
+For [3v3 and singles training](arena.md#reproducing-the-training), use the
+game-specific trainers. The historical sports reports in the lab cover
+earlier experiments.
 
 ![Training lab pipeline](../public/media/diagrams/training-lab.svg)
 
@@ -38,14 +43,14 @@ generated together with the matching SVG by `python scripts/training_lab_diagram
    imported reports. Select a bundled CPU pilot or the distinct Tesla T4
    integration run for comparison.
 6. Import manifest + ONNX together to inspect file SHA-256 against the manifest
-   and its released robot contract. This is an integrity check, not execution
-   or model safety verification. Download the pair and use the simulator’s
-   learned-controller importer with the matching body. The simulator checks
+   and its released robot contract. The lab checks file integrity. To run
+   the controller, load the pair in the simulator’s [Continuous locomotion
+   panel](continuous-browser.md) with the matching body. The simulator checks
    compatibility and bounded inference before dispatch. Keep trusted
    `latest.pt` for resume. The lab fingerprints checkpoint bytes only; it
    never deserializes PyTorch or executes imported models.
 
-## Recorded results
+## Archived locomotion runs
 
 The built-in policy reports are the repository's actual
 `reports/locomotion/*evaluation.json` files. Some have only one PPO update;
@@ -88,7 +93,7 @@ Actual failures are retained alongside verified bounded results: the actual two-
 
 To review provenance offline, use **Verify a local report copy** in the selected entry. The app calculates the file's SHA-256 on the local browser and compares the exact file length and digest to the chosen catalog. A mismatch is reported, not imported. A match verifies bytes, not scientific replication, safety or release eligibility. The exported JSON dossier contains the source revision/tree, observed numeric values, the original report path/hash/bytes, separate source links, gate/limits, and reproduction details; it never contains executable payloads, credentials or checkpoint bytes. The static UI does not fetch third-party sources; source links are optional navigation, and the hash check needs a secure origin or localhost.
 
-Lightweight evidence/unit checks: `node --import tsx --test tests/training-research.test.ts`. The editable diagram regenerates with `python scripts/research_ladder_diagram.py`. Full browser/build and portable verification should run against the integrated release; this source-only candidate does not itself claim those tests.
+Run `node --import tsx --test tests/training-research.test.ts` to check the evidence selectors. The editable diagram regenerates with `python scripts/research_ladder_diagram.py`.
 
 ## Cross-embodiment physical benchmark
 
@@ -103,4 +108,4 @@ unchanged; the newer report is separate. No generated hash substitution or claim
 of new promotion is made.
 The next interactive cross-body panel reads the exact included benchmark config, native/WASM measurements, parity comparison and Spot audit by their frozen SHA-256, reconciles per-case physical decisions and trajectory differences, and displays each model in fixed source order. Filter a source body and scenario, inspect actual gate failures/recorded trajectory and separate elapsed timings, then export only the recorded case dossier. The panel does not execute any model or start training.
 
-**Actual follow-on production browser proof.** [Recorded Chromium acceptance](../reports/training-research-browser.json) independently verified the exact PR8-based source `88f463bfd305f5a713164b177f7095d6115c4eff` on the built Next static `/training` route: actual research filters, frozen failed CUDA values and downloaded dossier, local byte-match/rejection, cross-body case selection with expected Spot ground failure and positive G1 case, actual selected-case dossier and editable diagrams. Desktop and dark mobile accessibility scan each zero violations; 390/375/320px no page overflow; zero off-origin, page-error or compute-asset requests. Actual available browser GPU adapter method was instrumented: zero calls. This is a verified offline evidence interface, not an execution or training run. If two source evaluation files are byte-identical, a digest match certifies those identical bytes, not which original path the file was copied from.
+**Archived browser test.** [Recorded Chromium acceptance](../reports/training-research-browser.json) independently verified the exact PR8-based source `88f463bfd305f5a713164b177f7095d6115c4eff` on the built Next static `/training` route: actual research filters, frozen failed CUDA values and downloaded dossier, local byte-match/rejection, cross-body case selection with expected Spot ground failure and positive G1 case, actual selected-case dossier and editable diagrams. Desktop and dark mobile accessibility scan each zero violations; 390/375/320px no page overflow; zero off-origin, page-error or compute-asset requests. Actual available browser GPU adapter method was instrumented: zero calls. This is a verified offline evidence interface, not an execution or training run. If two source evaluation files are byte-identical, a digest match certifies those identical bytes, not which original path the file was copied from.

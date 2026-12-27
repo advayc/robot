@@ -80,7 +80,7 @@ async function buildDiagrams() {
     const svg = await readFile('public/media/diagrams/' + name, 'utf8')
     await writeFile(
       dir + '/' + name,
-      svg.replace(/<svg[^>]*>/, (tag) => tag + css),
+      svg.includes('data:font/woff2;base64,') ? svg : svg.replace(/<svg[^>]*>/, (tag) => tag + css),
     )
   }
 }

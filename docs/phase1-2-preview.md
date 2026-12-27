@@ -1,6 +1,6 @@
 # Phase 1–2 development preview
 
-This is an opt-in, simulation-only vertical slice of learned movement and natural-language control. It does **not** complete the full roadmap. The original VLA, body models, teaching, and scripted controllers remain the default.
+This preview records the movement and language trials archived at revision `5404954`. For current controls see the [simulator](research.md), [optional locomotion policies](continuous-browser.md) and [language planner](phase2-control.md). Later [G1 experiments](g1.md) and [basketball and badminton games](arena.md) use separate controllers.
 
 ## Phase 1: learned movement
 
@@ -19,8 +19,8 @@ This is an opt-in, simulation-only vertical slice of learned movement and natura
 
 ## Reproduce
 
-See [training and evidence](locomotion.md), [browser controller usage](continuous-browser.md), [language constraints](phase2-control.md), and [real 60 fps video capture](../film/README.md#phase-1–2-development-demos). `npm run build` and `node --import tsx --test tests/*.test.ts` passed the combined implementation (36/36 tests, including the separate licensed Go2 lab). Python trainer tests passed 8/8 in the development CPU environment. Separate targeted actual-browser tests covered verified exports, malformed/import gates, provider parity, mid-route redirects and marker-detour behavior. The full existing browser regression suite was not independently completed end-to-end in this software-rendered environment; existing Node simulation regression coverage passed.
+See [training and evidence](locomotion.md), [browser controller usage](continuous-browser.md), [language constraints](phase2-control.md), and [real 60 fps video capture](../film/README.md#phase-12-development-demos). `npm run build` and `node --import tsx --test tests/*.test.ts` passed the combined implementation (36/36 tests, including the separate licensed Go2 lab). Python trainer tests passed 8/8 in the development CPU environment. Separate targeted actual-browser tests covered verified exports, malformed/import gates, provider parity, mid-route redirects and marker-detour behavior. The full existing browser regression suite was not independently completed end-to-end in this software-rendered environment; existing Node simulation regression coverage passed.
 
-## Deferred
+## Deferred at the time of the preview
 
 New Unitree G1/H1 assets and compatible controllers, and learned Go2 locomotion (the separate Go2 torque-controlled stand/crouch/return lab is included); running, jumping, dancing, climbing and falls; genuinely learned camera-generalized VLA skills and arbitrary obstacle geometry; broader hardware performance and GPU scaling benchmarks. No real robot deployment. Sports and later roadmap phases are out of this PR.

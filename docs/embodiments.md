@@ -1,11 +1,12 @@
 # Unitree Go2 embodiment lab
 
-Select **Go2** in the main simulator robot selector (direct entry: `/?robot=go2`).
-The Go2 viewer and pose controls replace the ordinary instruction workbench in the
-same page, navigation and theme. Switching to another robot stops the Go2 action,
-settles its home pose and restores the normal language/learning workbench. The
-model details route `/embodiments` uses the same controller and renderer. This is a
-pose-only physical test, not an additional trained VLA robot. The **Go2** model
+Open [Experiments](https://robots.advay.ca/research#motion) and select
+[Go2 poses](https://robots.advay.ca/?robot=go2) (`/?robot=go2`). The pose
+viewer replaces the instruction panel. From there, switch to the
+[G1 pose lab](g1.md) or select Biped, Quadruped, Spot or Twin arms to
+return to the [simulator](research.md). The [model details page](https://robots.advay.ca/embodiments)
+uses the same controller and renderer. Go2 has its own pose controller and
+is outside the four-body VLA policy. The model
 renders 13 actual MuJoCo link bodies with all 398,432 visual triangles from the
 pinned official source and has 12 original torque actuators.
 
@@ -89,14 +90,11 @@ exercises the rendered web page with the actual browser physics engine,
 asset load, joint table, pause/resume, controls, accessible interface and
 mobile viewport. Network traffic is restricted to the local site.
 `CHROMIUM_PATH=/path/to/chromium node tests/go2-workbench.mjs` additionally
-checks the primary selection, complete mesh count, actual pose controls, camera
+checks entry through Experiments, complete mesh count, actual pose controls, camera
 and theme, switching to an ordinary language-controlled body, returning to Go2
 with a fresh settled state, and mobile layout.
 
-The G1 and H1 official Menagerie models are compatible source candidates,
-but are not added to the workbench until their own physical joint/actuator
-contracts and an upright control path are verified. The next step is to add
-this exact Go2 XML to the training ABI with torque actions instead of using
-the existing position-controlled robot export unchanged, then establish
-held-out locomotion and stationary transition qualifications before enabling
-language-directed movement for this body.
+The [G1 pose and step experiment](g1.md) uses position servos. Go2 uses
+torque commands and cannot run one of the simulator’s position-target
+[locomotion exports](locomotion.md) directly. The Go2 measurements above cover
+stationary pose changes only.

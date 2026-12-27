@@ -1,6 +1,11 @@
 # Grounded language for official learned G1 locomotion
 
-This follow-on bridges language and actual scene sensing to the **unchanged, attributed official Unitree G1 98→29 ONNX locomotion policy**. The existing compact-robot multimodal classifier has a different embodiment/action contract and is not silently reused or relabeled as G1. Here language parsing, pixel segmentation, conditional selection and bounded goal control are symbolic; physical locomotion is the upstream learned policy. No new multimodal G1 weights, real hardware deployment, sport policy or collision avoidance are claimed.
+Open [G1 learned walking](https://robots.advay.ca/g1-locomotion) from
+[Experiments](https://robots.advay.ca/research#motion). A rule-based parser
+and a camera that detects painted markers supply commands to the
+[official Unitree G1 velocity policy](g1-official-velocity.md). Its 98
+observations and 29 actions differ from the [simulator VLA](research.md).
+The [G1 pose and step lab](g1.md) has its own physics and controls.
 
 ## Bounded contract
 
@@ -33,11 +38,13 @@ Examples:
 - Red disappears at 0.6 s → no claimed arrival, actual displacement 0.254 m, learned standing stop by 2.10 s.
 - Forward 1 s then left strafe 1 s → 0.52 m actual displacement, 3.50 s total, preserved actor state and real physical foot swings.
 
-The production browser test separately verifies **actual rendered RGB pixels**, occlusion, read-only questions, rejected adversarial clauses, measured target approach and no reset between bounded requests. Do not claim browser validation before that test passes. No browser or heavy site build was started during the concurrent PR6 integration memory hold.
+For the real camera, `npm run test:g1-grounded-language` exercises the built
+page in Chromium. It checks rendered pixels, occlusion, questions, invalid
+requests, target approach and consecutive commands without a reset.
 
 Editable source: [Excalidraw](../public/media/diagrams/g1-grounded-language.excalidraw) and [SVG](../public/media/diagrams/g1-grounded-language.svg).
 
-### Actual final production browser qualification
+### Archived Chromium results
 
 The static Next production route was tested in real Chromium with the full detailed G1 visual, actual official ONNX Runtime WASM and MuJoCo WASM physics:
 
@@ -47,4 +54,4 @@ The static Next production route was tested in real Chromium with the full detai
 - Actual visual occlusion of red was triggered using the visible cover control when the displayed simulated time was 0.40s, measured displacement 0.08m. Fresh RGB readback lost red; the bounded controller selected learned stand, stopped at 2.10s and actual 0.26m displacement rather than the unobstructed 0.91m arrival, with an explicit failed-goal message.
 - Mobile 390/320px layout, Axe zero accessibility violations, no console, page or network errors.
 
-Exact browser result: `reports/g1-grounded-language-browser.json`. The closed-loop physical result is a symbolic language/vision bridge to the original learned locomotion actor, not newly trained multimodal weights or physical obstacle navigation.
+The [browser report](../reports/g1-grounded-language-browser.json) records the full run. The closed-loop physical result is a symbolic language/vision bridge to the original learned locomotion actor, not newly trained multimodal weights or physical obstacle navigation.

@@ -697,10 +697,30 @@ input::placeholder {
 }
 .prompt-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin-top: 12px;
+}
+.prompt-bar #clear {
+  margin-right: auto;
+}
+#speak {
+  width: 34px;
+  min-height: 36px;
+  color: var(--slate);
+}
+#speak[aria-pressed='true'] {
+  color: var(--action);
+  background: var(--cloud);
+}
+#speech-status {
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 9px 0 0;
+  overflow-wrap: anywhere;
 }
 .primary,
 .secondary {
@@ -1482,16 +1502,6 @@ body {
 .research-body-buttons button:hover:not(:disabled) {
   color: var(--ink);
 }
-.workspace-note {
-  color: var(--slate);
-  font-size: 12px;
-  font-weight: 520;
-  white-space: nowrap;
-}
-.workspace-note span {
-  margin-inline: 4px;
-  color: var(--quiet);
-}
 .research-body-switcher {
   display: flex;
   align-items: center;
@@ -1510,13 +1520,6 @@ body {
 }
 #commands {
   padding-top: clamp(22px, 3.2vh, 34px);
-}
-.workspace-kicker {
-  font: 600 10.5px/1.4 var(--mono);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--quiet);
-  margin-bottom: 7px;
 }
 .command-intro .pane-title {
   margin-bottom: 6px;
@@ -1624,9 +1627,6 @@ body.expanded #workspace-selector {
   .workspace-choice {
     flex: 1 1 100%;
     gap: 10px;
-  }
-  .workspace-note {
-    display: none;
   }
   .body-switcher {
     flex: 1;

@@ -50,8 +50,8 @@
       <a class="brand" href="/" aria-label="Robot simulator home">robot</a>
       <nav class="site-nav" aria-label="Main pages">
         <a href="/" id="nav-simulator" aria-current="page">Simulator</a>
-        <a href="/learn">Learn</a>
-        <a href="/research" id="nav-research">Research</a>
+        <a href="/arena">Sports</a>
+        <a href="/research" id="nav-research">Experiments</a>
       </nav>
       <div class="header-tools">
         <button
@@ -78,16 +78,12 @@
           <button data-robot="arms" aria-pressed="false">Twin arms</button>
         </nav>
       </div>
-      <p class="workspace-note" id="workspace-note">
-        Vision · Language · Action <span>·</span> Local simulation
-      </p>
       <div id="research-body-switcher" class="research-body-switcher" hidden>
         <span>Research pose tests</span>
         <div class="research-body-buttons" role="group" aria-label="Research pose experiments">
           <button id="select-go2" type="button" aria-pressed="false" disabled>Go2</button>
           <button id="select-g1" type="button" aria-pressed="false" disabled>G1</button>
         </div>
-        <a href="/research#motion">All experiments</a>
       </div>
     </section>
     <main>
@@ -180,12 +176,11 @@
       <aside id="rail" aria-label="Workbench">
         <section id="commands" class="pane">
           <div class="command-intro">
-            <p class="workspace-kicker">VLA workspace</p>
             <div class="pane-title">
               <h2>Give an instruction</h2>
               <span class="status" id="status" role="status" data-state="loading">Loading</span>
             </div>
-            <p class="command-hint">Ask about the scene or combine actions with “then”.</p>
+            <p class="command-hint">Connect actions with “then” or ask what the robot sees.</p>
           </div>
           <form class="prompt" id="command-form">
             <label class="visually-hidden" for="prompt">Instruction</label>
@@ -200,6 +195,19 @@
             >
 Walk to the red marker, then wave.</textarea>
             <div class="prompt-bar">
+              <button
+                type="button"
+                id="speak"
+                class="icon"
+                hidden
+                disabled
+                aria-pressed="false"
+                aria-label="Speak a command"
+                title="Speak a command"
+                aria-describedby="voice-info"
+              >
+                <i data-icon="mic"></i>
+              </button>
               <button type="button" id="clear" class="text muted" title="Clear instruction">Clear</button>
               <button id="stop" class="primary" type="button" hidden>
                 <i data-icon="square"></i>Stop
@@ -207,6 +215,10 @@ Walk to the red marker, then wave.</textarea>
               <button id="run" class="primary" type="submit" disabled><i data-icon="play"></i>Run</button>
             </div>
           </form>
+          <span class="visually-hidden" id="voice-info"
+            >Runs the command when you finish speaking. Your browser may process speech online.</span
+          >
+          <p id="speech-status" role="status" hidden></p>
           <div id="progress" hidden role="status">
             <span id="activity"></span><span id="phase"></span>
           </div>
@@ -434,6 +446,12 @@ Walk to the red marker, then wave.</textarea>
             marker. Leave room around both markers. This is a virtual exclusion area, not a physical
             obstacle.
           </p>
+          <h3>Speak a command</h3>
+          <p class="explain">
+            In a supported browser, tap the microphone and say one instruction in English. It runs when
+            you finish speaking. Tap again to cancel. Your browser may send audio to its speech service.
+            Typed commands run locally.
+          </p>
           <h3>Redirect while moving</h3>
           <p class="explain">
             Edit the instruction while an ordinary run is active and press Redirect or Enter. The new
@@ -471,9 +489,7 @@ Walk to the red marker, then wave.</textarea>
           <p class="explain">
             The two walkers were reconstructed from the original Arduino sketches. Dimensions and masses
             are estimates. Spot and the two Franka Panda arms use models adapted from MuJoCo Menagerie.
-            The separate <a href="/research#motion">Research catalog</a> contains the official Unitree
-            pose tests and attributed G1 motion experiments. Those are not additional bodies in this VLA
-            policy.
+            <a href="/learn">See how the model works</a>.
           </p>
           <h3>Controls</h3>
           <dl class="shortcuts">

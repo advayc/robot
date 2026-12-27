@@ -1,6 +1,7 @@
 # Deformable contact baseline and NeDO research path
 
-The local `/flex` route provides a real conventional reference task:
+Open [Experiments](https://robots.advay.ca/research#physics) and select
+[Deformable objects](https://robots.advay.ca/flex) (`/flex`). The scene uses
 a 9×9 triangular MuJoCo flex sheet (81 vertices, 128 triangular elements)
 with 32 boundary points pinned to the world, plus a freely falling rigid ball.
 It is not a neural solver, trained manipulation policy, or calibrated fabric.

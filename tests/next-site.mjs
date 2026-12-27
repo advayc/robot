@@ -59,7 +59,7 @@ try {
     ['', /Robot simulator/],
     ['about', /Robot.*plain-language/],
     ['learn', /How Robot works/],
-    ['research', /Research · Robot/],
+    ['research', /Experiments and training · Robot/],
     ['embodiments', /Embodiment lab/],
     ['g1-locomotion', /Learned G1 locomotion/],
     ['arena', /Robot · Arena/],
@@ -153,7 +153,10 @@ try {
   await page.waitForURL(origin + '/arena')
   await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
   assert.equal(await page.locator('#court').getAttribute('data-controller'), 'trained-3v3')
-  await page.locator('#shot-link').click()
+  assert.ok(await page.locator('#shot-link').isHidden())
+  await page.locator('header a[href="/research"]').click()
+  await page.locator('#sports summary').click()
+  await page.locator('#sports a[href="/arena?mode=shot"]').click()
   await page.waitForURL(origin + '/arena?mode=shot')
   await page.waitForFunction(
     () => document.querySelector('#arena-status')?.dataset.state === 'ready',

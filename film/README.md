@@ -1,5 +1,8 @@
 # Robot recordings
 
+The [current tour](../public/media/robot-tour.mp4) is a silent 25-second montage of the 3v3 court, badminton singles and all four simulator bodies. It includes half-speed sports replays and accelerated workbench footage. The launch edit and earlier films described below document older versions.
+
+
 Two exports show the same local policy and controllers. The [screen recording](../media/robot-demo.mp4) shows how to use the simulator. The [studio film](../media/robot-v04.mp4) isolates the motion and has mechanical sound effects. Both use 1920 × 1080 H.264 at 30 frames per second.
 
 ## Screen recording

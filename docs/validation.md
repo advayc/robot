@@ -1,6 +1,8 @@
-# What the measurements cover
+# Simulator measurements
 
-The release pairs the trained [policy](../public/model/policy.onnx) with the frozen sentence encoder, the [servo tables](../checkpoints/gaits/) and the physics controllers. The raw network, the instruction interpreter and a complete closed-loop trial answer different questions. This page reports them separately. All measurements are from simulation.
+These are archived runs of the [simulator](https://robots.advay.ca/) at `/`. The five configurations below use four robot IDs because the quadruped has two servo layouts. Revision `5c635f2` contains the original reports, model and test harnesses. The interface and command interpreter have since changed. They provide reference results for the listed trials only. See [sports measurements](arena.md) for 3v3 basketball and badminton singles, and [Experiments](https://robots.advay.ca/research) for earlier controllers.
+
+The tested simulator paired the trained [policy](../public/model/policy.onnx) with the frozen sentence encoder, the [servo tables](../checkpoints/gaits/) and the physics controllers. The raw network, the instruction interpreter and a complete closed-loop trial answer different questions. This page reports them separately. All measurements are from simulation.
 
 ## Can the robot complete a task it can see?
 
@@ -41,17 +43,18 @@ The separate [development report](../reports/development.json) includes 91/92 ta
 
 [Base training statistics](../checkpoints/training.json) cover 12,910 training instructions and 149,450 trainable parameters. For the gripper profile, the first eight simulated Panda episodes contributed 3,280 frames. The final two episodes contained 789 diagnostic frames. Gripper state accuracy was 99.75%, mean absolute height error was 5.12 mm and mean absolute normalized transfer error was 0.0233. This is an episode split within one scripted source. Real grasp success is unknown.
 
-The [fine-tuning check](../tests/tuned.mjs) starts in a clean browser and imports just the [adapted ONNX](../examples/tuned.onnx). All four routine or skill executions and five newly taught movements completed. The movement checks inspect the recorded servo targets and duration. The separate Python recall check matched 14 of 14 training examples. The [adaptation report](../reports/adaptation.json) identifies the tested weights and the four simulator recordings, with 47 camera observations, 46 steering labels and three pick-and-place cycles. Recall on a training example and success on a novel prompt are different measurements.
+The [fine-tuning check](../tests/tuned.mjs) ran in a clean browser and imported just the [adapted ONNX](../examples/tuned.onnx). All four routine or skill executions and five newly taught movements completed. The movement checks inspect the recorded servo targets and duration. The separate Python recall check matched 14 of 14 training examples. The [adaptation report](../reports/adaptation.json) identifies the tested weights and the four simulator recordings, with 47 camera observations, 46 steering labels and three pick-and-place cycles. Recall on a training example and success on a novel prompt are different measurements.
 
 ## Repeat the checks
 
-Use Node 24, Python 3.11 and a WebGL 2 browser. From the repository root, first install dependencies as in the [setup guide](../README.md) and [training guide](training.md). The browser tests use local Google Chrome when present on macOS or Playwright Chromium. Use `npx playwright install chromium` when needed. The JSON files under `reports/` are retained as reference outputs. Test runs write new data under `artifacts/`.
+These commands apply to the current checkout. Use Node 24, Python 3.11 and a WebGL 2 browser. From the repository root, first install dependencies as in the [setup guide](../README.md) and [training guide](training.md). Install Playwright Chromium with `npx playwright install chromium`. Some tests also detect a local Google Chrome installation on macOS. Keep the JSON files under `reports/` as reference outputs. The camera, rollout and Python evaluation commands below write their new results under `artifacts/`.
 
 ```sh
 npm run lint
 npm test
 npm run test:catalog
 npm run test:browser
+npm run test:workspace
 npm run test:tuned -- examples/tuned.onnx --editor
 npm run test:camera -- 982047 60
 npm run benchmark -- 30 601013
@@ -63,6 +66,6 @@ npm run test:portable
 .venv/bin/python training/holdout.py --checkpoint checkpoints/policy.safetensors --out artifacts/phrases.json
 ```
 
-The catalog check runs the 16 suggestions, opening instruction and live demonstration for each configuration. Completion checks that all 90 actions or sequences run without an exception. Only the measured trial suites enforce target accuracy. The browser suite blocks non-local fetches, checks both appearances, tests the pose editor, persistence and replacement weights, and runs automated accessibility checks on desktop and phone layouts. The portable check extracts the ZIP outside the project and launches it on loopback. These checks do not certify every browser or assistive technology.
+The [catalog check](../tests/catalog.ts) runs each robot’s [suggestions, opening instruction and demo](../src/catalog.ts) on every applicable configuration. The current catalog has 19 suggestions plus those two prompts per configuration, for 105 runs. Revision `5c635f2` had 16 suggestions and 90 runs. Completion checks execution, including that questions leave simulation time unchanged. Only the measured trial suites enforce target accuracy. The browser suite blocks non-local fetches, checks both appearances, tests the pose editor, persistence and replacement weights, and runs automated accessibility checks on desktop and phone layouts. The portable check extracts the ZIP outside the project and launches it on loopback. These checks do not certify every browser or assistive technology.
 
 The [training guide](training.md) includes the full demonstration and notebook workflow. Retest personal tasks with separate prompts and target layouts. No controller has been validated on hardware or on uneven ground.

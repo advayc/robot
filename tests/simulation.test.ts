@@ -9,9 +9,126 @@ import { layout, halfSpan, cubeColors, type Observation } from '../src/model/typ
 import { Teacher, readLessons } from '../src/model/teaching'
 import { Recording } from '../src/recording'
 import { tcp } from '../src/sim/arms'
+import { examples } from '../src/catalog'
 
 const network = await policy()
 after(() => network.dispose())
+
+test('the biped waves with its left arm during travel, then raises its right for a high five', async () => {
+  const w = await makeWorld('biped')
+  try {
+    const joint = (i: number) => w.d.qpos[w.m.jnt_qposadr[w.m.actuator_trnid[2 * i]]]
+    let distanceWaving = 0,
+      right = 0,
+      highFive = 0
+    const d = new Director(w, network)
+    const result = await roll(w, d, examples.biped[0], undefined, (label) => {
+      if (label === 'Walk and wave') {
+        right = Math.min(right, joint(5))
+        if (joint(4) < -1.7) distanceWaving = w.pose.x
+      }
+      if (label === 'High five') highFive = Math.min(highFive, joint(5))
+    })
+    assert.ok(distanceWaving > 0.1 && w.pose.x < 0.14)
+    assert.ok(right > -0.5 && highFive < -2)
+    assert.ok(result.peak < 0.2)
+    const from = w.pose
+    await roll(w, d, 'Hey Biped, could you take a couple of steps to your left?')
+    assert.ok(w.pose.y - from.y > 0.035 && Math.abs(w.pose.x - from.x) < 0.015)
+    const start = w.time
+    await roll(w, d, 'Wave for a second and a half, then wait for half a second')
+    assert.ok(w.time - start >= 2 && w.time - start < 2.3)
+  } finally {
+    w.dispose()
+  }
+})
+
+test('both quadrupeds reach all four corners in order, turn home and bow', async () => {
+  for (const kit of [4, 6] as const) {
+    const w = await makeWorld('quad', kit)
+    try {
+      const d = new Director(w, network)
+      const corners = [
+        { x: 0.1, y: 0 },
+        { x: 0.1, y: 0.1 },
+        { x: 0, y: 0.1 },
+        { x: 0, y: 0 },
+      ]
+      let tilt = 0
+      const r = await roll(w, d, examples.quad[0], undefined, (label) => {
+        if (corners.length && distance(w.pose, corners[0]) < 0.018) corners.shift()
+        if (label === 'Bow') tilt = Math.max(tilt, w.pose.tilt)
+      })
+      assert.deepEqual(corners, [])
+      assert.ok(Math.hypot(w.pose.x, w.pose.y) < 0.018 && Math.abs(w.pose.yaw) < 0.05)
+      assert.ok(tilt > 0.05 && r.peak < 0.2)
+      if (kit === 4) await assert.rejects(roll(w, d, 'Wag your tail'), /six-servo/)
+      else {
+        let wag = 0
+        await roll(w, d, 'Wag your tail', undefined, () => {
+          wag = Math.max(wag, Math.abs(w.ctrl[5]))
+        })
+        assert.ok(wag > 0.5)
+      }
+    } finally {
+      w.dispose()
+    }
+  }
+})
+
+test('Spot inspects the nearest visible marker and lifts only the requested paw without tipping', async () => {
+  const w = await makeWorld('spot')
+  try {
+    const markers = layout('spot')
+    const d = new Director(w, network)
+    await assert.rejects(roll(w, d, 'Inspect red', []), /see a red/)
+    assert.equal(w.steps, 0)
+    const foot = (name: string) => 3 * w.engine.mj_name2id(w.m, 5, name) + 2
+    const left = foot('FL'),
+      right = foot('FR')
+    let low = 0,
+      high = 0,
+      scan = 0
+    const r = await roll(w, d, examples.spot[0] + ', then wait a second', markers, (label) => {
+      if (label === 'Inspect') scan = Math.max(scan, w.pose.tilt)
+      if (label === 'Paw') {
+        low = Math.max(low, w.d.geom_xpos[left])
+        high = Math.max(high, w.d.geom_xpos[right])
+      }
+    })
+    assert.ok(Math.abs(distance(w.pose, markers[2]) - 0.5) < 0.09)
+    assert.ok(scan > 0.12 && r.peak < 0.24 && w.pose.tilt < 0.03)
+    assert.ok(low < 0.05 && high > 0.2)
+    await roll(w, d, 'Check it from forty centimeters away')
+    assert.ok(Math.abs(distance(w.pose, markers[2]) - 0.4) < 0.1)
+  } finally {
+    w.dispose()
+  }
+})
+
+test('the twin arms use a temporary pad to swap two cubes and then assemble a named tower', async () => {
+  const w = await makeWorld('arms')
+  try {
+    const d = new Director(w, network)
+    const red = w.body('red'),
+      blue = w.body('blue'),
+      green = w.body('green')
+    const lifts: string[] = []
+    await roll(w, d, examples.arms[0], undefined, () => {
+      for (const c of cubeColors) if (w.body(c).z > 0.1 && lifts.at(-1) !== c) lifts.push(c)
+    })
+    assert.deepEqual(lifts, ['red', 'blue', 'red'])
+    assert.ok(distance(w.body('red'), blue) < 0.012 && distance(w.body('blue'), red) < 0.012)
+    assert.ok(distance(w.body('green'), green) < 0.002)
+    await roll(w, d, 'Build a tower with green on the bottom, red in the middle, and blue on top')
+    for (const [i, color] of (['green', 'red', 'blue'] as const).entries()) {
+      const p = w.body(color)
+      assert.ok(Math.abs(p.z - 0.0225 - i * 0.045) < 0.006 && distance(p, green) < 0.012)
+    }
+  } finally {
+    w.dispose()
+  }
+})
 
 test('changing only image pixels changes the actual motor, and a missing goal causes no motion', async () => {
   const w = await makeWorld('biped')

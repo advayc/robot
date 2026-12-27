@@ -1,5 +1,10 @@
 # Whole-body humanoid badminton: development research
 
+Open [Wrist-mounted racket](https://robots.advay.ca/arena/humanoid-badminton)
+in [Experiments](https://robots.advay.ca/research#sports). These archived
+trials measure a standing return. The [free-grip forehand](forehand-training.md)
+and [singles game](arena.md#badminton) use separate models.
+
 This is an original simulation-only implementation, not the published
 controllers or their weights. The official G1 robot model is licensed in
 `public/licenses/unitree-g1.txt`. The sport model and control code here are
@@ -75,14 +80,26 @@ drag in 20,673 WASM solver ticks to 4.45e−13 m/s² maximum error. A 4.6 s
 episode uses exactly 2300 solver steps, 276 samples at 60 Hz, zero slow
 motion and maximum sample rounding of 0.667 ms.
 
-`reports/sports/g1-badminton-report.json` contains all native attempts;
-`reports/sports/g1-badminton-wasm.json` contains all cross-engine attempts
-including misses and measured differences. Reproduce:
+The [native report](../reports/sports/g1-badminton-report.json) and
+[WebAssembly replay](../reports/sports/g1-badminton-wasm.json) include misses
+and measured differences. The generators write to fixed model and report
+paths. To repeat the study with MuJoCo, NumPy and the repository's Node
+dependencies installed, run from the repository root in an isolated copy
+of revision `2160ab8`.
 
 ```sh
-python -m training.humanoid_badminton.build_world
-python -m training.humanoid_badminton.calibrate
-npx tsx scripts/verify_g1_badminton.ts
+mkdir -p artifacts
+wrist=$(mktemp -d "$PWD/artifacts/wrist.XXXXXX")
+git archive 2160ab8 package.json tsconfig.json public/embodiments/g1.xml \
+  public/arena/g1-badminton.xml training/humanoid_badminton \
+  src/arena/humanoid-badminton src/arena/humanoid/scoring.ts \
+  scripts/verify_g1_badminton.ts | tar -x -C "$wrist"
+(
+  cd "$wrist" || exit 1
+  python -m training.humanoid_badminton.build_world
+  python -m training.humanoid_badminton.calibrate
+  node --import tsx scripts/verify_g1_badminton.ts
+)
 ```
 
 ## PPO-ready CPU reference
@@ -107,8 +124,8 @@ can train this environment later; no GPU training or convergence claim.
 The experimental browser route `/arena/humanoid-badminton` exposes the
 three calibrated serves and one deliberately difficult serve, with real
 racket and shuttle visualization, actual contact/landing state, 1× default
-clock, close and wide court cameras. The static Next build passed. Browser
-regression verifies a legal selected return and standing recovery, a
+clock, close and wide court cameras. At the recorded revision, the static Next build passed. Browser
+regression checked a legal selected return and standing recovery, a
 difficult miss and standing recovery, all 30 official robot CAD link
 bindings, the 4.60 s solver clock, mobile layout and same-origin offline
 loading. This is a research route, not a promoted multiplayer game;

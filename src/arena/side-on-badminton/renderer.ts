@@ -2,7 +2,10 @@ import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { addVisor, loadG1Visual, type G1Visual } from '../humanoid/gym'
-import { canvasTexture, geometry } from '../view'
+import { dressAthlete } from '../humanoid/uniform'
+import { geometry } from '../view'
+import { competitionNet, matchFloor } from './court'
+import { addVenue } from './venue'
 import { cork, COURT_CAMERA, racketHead, shuttleFeathers } from './equipment'
 import type { Frame, Pose, RenderMeta } from './contract'
 export type BadmintonCamera = 'wide' | 'court' | 'player' | 'orange' | 'top' | 'shuttle' | 'grip-camera'
@@ -40,132 +43,6 @@ function wrapHandle(handle: T.Mesh, [radius, half]: number[]) {
   }
 }
 
-// A single surface keeps the painted lines and the players' shadows together,
-// even at a shallow sideline angle. Coordinates are centimetres from the net.
-function matchFloor() {
-  const map = canvasTexture(1024, 2048, (ctx) => {
-    ctx.translate(512, 1024)
-    ctx.fillStyle = '#163465'
-    ctx.fillRect(-512, -1024, 1024, 2048)
-    ctx.fillStyle = '#106958'
-    ctx.fillRect(-360, -760, 720, 1520)
-    ctx.fillStyle = '#001e2b1c'
-    for (const x of [-180, 0, 180]) ctx.fillRect(x, -760, 1, 1520)
-    ctx.fillStyle = '#f3fcf8'
-    // The singles and doubles boundaries include all 4 cm of white paint.
-    for (const s of [-1, 1]) {
-      for (const x of [259, 305]) ctx.fillRect(s * x, -670, -s * 4, 1340)
-      for (const y of [594, 670]) ctx.fillRect(-305, s * y, 610, -s * 4)
-      ctx.fillRect(-305, s * 198, 610, s * 4)
-      ctx.fillRect(-2, s * 198, 4, s * (670 - 198))
-    }
-    ctx.scale(1, 1.72)
-    const falloff = ctx.createRadialGradient(0, 0, 45, 0, 0, 560)
-    falloff.addColorStop(0, '#80ffec10')
-    falloff.addColorStop(0.5, '#05284d08')
-    falloff.addColorStop(0.86, '#00112935')
-    falloff.addColorStop(1, '#00091a58')
-    ctx.fillStyle = falloff
-    ctx.fillRect(-512, -600, 1024, 1200)
-  })
-  const floor = new T.Mesh(
-    new T.PlaneGeometry(10.24, 20.48).translate(0.5, 1, 0),
-    new T.MeshStandardMaterial({ map, roughness: 0.66 }),
-  )
-  floor.receiveShadow = true
-  return floor
-}
-
-// Repeat a dim bank of seats and padded boards. All four inward-facing
-// sections share one texture, leaving an unobstructed view from outside.
-function stands(scene: T.Scene) {
-  const map = canvasTexture(512, 512, (ctx) => {
-    ctx.fillStyle = '#081322'
-    ctx.fillRect(0, 0, 512, 512)
-    for (let row = 0; row < 9; row++) {
-      const y = 387 - 34 * row
-      const shell = ctx.createLinearGradient(0, y, 0, y + 28)
-      shell.addColorStop(0, '#33526a')
-      shell.addColorStop(0.16, '#182e49')
-      shell.addColorStop(1, '#091324')
-      ctx.fillStyle = shell
-      for (let i = 0; i < 10; i++) {
-        ctx.beginPath()
-        ctx.roundRect(4 + i * 43, y, 40, 27, 7)
-        ctx.fill()
-      }
-      ctx.fillStyle = '#172a40'
-      ctx.fillRect(440, y + 23, 66, 3)
-    }
-    const fade = ctx.createLinearGradient(0, 0, 0, 415)
-    fade.addColorStop(0, '#081120')
-    fade.addColorStop(1, '#0811201a')
-    ctx.fillStyle = fade
-    ctx.fillRect(0, 0, 512, 415)
-    const board = ctx.createLinearGradient(0, 420, 0, 512)
-    board.addColorStop(0, '#275880')
-    board.addColorStop(1, '#091831')
-    ctx.fillStyle = board
-    ctx.fillRect(0, 420, 512, 92)
-    ctx.fillStyle = '#45789b'
-    ctx.fillRect(0, 420, 512, 2)
-    ctx.fillStyle = '#08192b'
-    ctx.fillRect(0, 420, 2, 92)
-    ctx.transform(1, 0, -0.75, 1, 380, 0)
-    for (let i = 0; i < 7; i++) {
-      ctx.fillStyle = i < 2 ? '#438d99' : '#325679'
-      ctx.fillRect(8 + i * 18, 420, 11, 92)
-    }
-  })
-  map.wrapS = T.RepeatWrapping
-  map.offset.x = 0.16
-  const material = new T.MeshBasicMaterial({ map })
-  for (const s of [-1, 1]) {
-    for (const [width, x, y, angle] of [
-      [10.24, 0, s * 10.24, s === 1 ? 0 : Math.PI],
-      [20.48, s * 5.12, 0, (-s * Math.PI) / 2],
-    ]) {
-      const panel = new T.PlaneGeometry(width, 5.12)
-      const uv = panel.attributes.uv
-      for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) * width) / 5.12)
-      const mesh = new T.Mesh(panel, material)
-      mesh.position.set(x + 0.5, y + 1, 2.56)
-      mesh.rotation.set(Math.PI / 2, 0, angle, 'ZXY')
-      scene.add(mesh)
-    }
-  }
-}
-
-function competitionNet([, halfWidth, halfHeight]: number[]) {
-  // Mipmapped cord intersections avoid a flickering checkerboard at distance.
-  const map = canvasTexture(32, 32, (ctx) => {
-    ctx.fillStyle = '#ffffff'
-    ctx.fillRect(14, 0, 3, 32)
-    ctx.fillRect(0, 14, 32, 3)
-  })
-  map.wrapS = map.wrapT = T.RepeatWrapping
-  map.repeat.set(320, 40)
-  const width = 2 * halfWidth
-  const mesh = new T.Mesh(
-    new T.PlaneGeometry(width, 2 * halfHeight).rotateX(Math.PI / 2).rotateZ(Math.PI / 2),
-    new T.MeshBasicMaterial({
-      map,
-      color: 0x061122,
-      transparent: true,
-      side: T.DoubleSide,
-      depthWrite: false,
-    }),
-  )
-  mesh.material.forceSinglePass = true
-  const tape = new T.Mesh(new T.BoxGeometry(0.014, width, 0.04), mat(0xf6fbfd))
-  tape.position.z = halfHeight - 0.02
-  tape.castShadow = true
-  const cord = new T.Mesh(new T.BoxGeometry(0.005, width, 0.009), mat(0x203b4f))
-  cord.position.z = -halfHeight + 0.006
-  mesh.add(tape, cord)
-  return mesh
-}
-
 // A brief exposure in the spectator cameras makes fast shots legible
 // without increasing the shuttle's apparent diameter or predicting its path.
 function shuttleBlur() {
@@ -192,6 +69,7 @@ function shuttleBlur() {
 export class SideOnBadmintonView {
   private renderer: T.WebGLRenderer
   private scene = new T.Scene()
+  private updateVenue: ReturnType<typeof addVenue>
   private camera = new T.PerspectiveCamera(40, 1, 0.015, 100)
   private orbit: OrbitControls
   private bodyGroups = new Map<number, T.Group>()
@@ -259,10 +137,14 @@ export class SideOnBadmintonView {
     key.shadow.camera.updateProjectionMatrix()
     key.shadow.mapSize.set(1536, 1536)
     key.shadow.normalBias = 0.006
+    key.shadow.radius = 1.8
     this.scene.add(key, key.target)
     const fill = new T.DirectionalLight(0xd2ebff, 1.05)
     fill.position.set(-3, 4, 4)
-    this.scene.add(fill)
+    // A low backlight picks out the visor against the shadowed seating.
+    const rim = new T.DirectionalLight(0xb7dbff, 0.65)
+    rim.position.set(5, 1.5, 0.85)
+    this.scene.add(fill, rim)
     const names = new Map(meta.bodies.map((b) => [b.name, b.id]))
     const visualGroups = new Map<string, T.Group>()
     let tris = 0
@@ -291,11 +173,6 @@ export class SideOnBadmintonView {
             q.roughness = 0.73
             q.metalness = 0.05
           }
-          if (name === 'torso_link' && m.name === 'metal') {
-            q.color.setHex(0x245397)
-            q.roughness = 0.68
-            q.metalness = 0.03
-          }
           return q
         }
         mesh.material = Array.isArray(mesh.material) ? mesh.material.map(convert) : convert(mesh.material)
@@ -307,6 +184,7 @@ export class SideOnBadmintonView {
     }
     let palmCount = 0,
       fingerCount = 0
+    const awayGroups = new Map<string, T.Group>()
     for (const [name, group] of visualGroups) {
       if (name.endsWith('wrist_yaw_link')) palmCount++
       if (name.includes('_hand_')) fingerCount++
@@ -314,24 +192,14 @@ export class SideOnBadmintonView {
       if (!id) throw Error('Missing actual robot body ' + name)
       if (name === 'torso_link') addVisor(group)
       const away = group.clone()
-      if (name === 'torso_link')
-        away.traverse((child) => {
-          if (!(child instanceof T.Mesh)) return
-          function recolor(material: T.MeshStandardMaterial) {
-            if (material.color?.getHex() !== 0x245397) return material
-            const tint = material.clone()
-            tint.color.setHex(0xd96536)
-            return tint
-          }
-          child.material = Array.isArray(child.material)
-            ? child.material.map(recolor)
-            : recolor(child.material)
-        })
+      awayGroups.set(name, away)
       this.awayBodies.set(id, away)
       this.opponent.add(away)
       this.bodyGroups.set(id, group)
       this.scene.add(group)
     }
+    dressAthlete(visualGroups, 'badminton', 0, 1)
+    dressAthlete(awayGroups, 'badminton', 1, 2)
     this.pelvis = this.bodyGroups.get(names.get('pelvis')!)!
     this.awayPelvis = this.awayBodies.get(names.get('pelvis')!)!
     // A soft occlusion under the sole supplements the angled light's cast shadow.
@@ -428,7 +296,7 @@ export class SideOnBadmintonView {
     canvas.dataset.mappedCadBodies = String(this.bodyGroups.size)
     canvas.dataset.physicsHz = String(meta.physicsHz)
     canvas.dataset.visualTriangles = String(tris)
-    stands(this.scene)
+    this.updateVenue = addVenue(this.scene)
     this.trailGeo.setAttribute(
       'position',
       new T.BufferAttribute(this.trailBuffer, 3).setUsage(T.DynamicDrawUsage),
@@ -724,6 +592,7 @@ export class SideOnBadmintonView {
         this.camera.near = near
         this.camera.updateProjectionMatrix()
       }
+      this.updateVenue(this.camera.position)
       this.exposeShuttle()
       this.renderer.render(this.scene, this.camera)
       this.drawDirty = false

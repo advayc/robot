@@ -1,8 +1,10 @@
-# Basketball shot learning
+# Stationary basketball benchmark
 
-A first physical sporting skill for the VLA simulator, using the exact standalone
-model `public/arena/basketball.xml`. The mechanism is a simplified stationary
-basketball shooting machine, not a humanoid arm, dribbling, or a trained player.
+Open [Stationary shooter](https://robots.advay.ca/arena/basketball) under
+[Experiments](https://robots.advay.ca/research#sports). A motor-driven paddle
+shoots a free ball in the [standalone model](../../public/arena/basketball.xml).
+The [3v3 game at `/arena`](../../docs/arena.md#half-court-game) uses separate
+controllers for shooting, team play and rebounds.
 
 ## Contract
 
@@ -26,14 +28,20 @@ basketball shooting machine, not a humanoid arm, dribbling, or a trained player.
   supplies continuous unseen test distances. This is a contextual bandit, not
   PPO or closed-loop gameplay.
 
-## Verified CPU run
+## Archived CPU run
+
+Run from the repository root. Training writes a new policy and report to
+`artifacts/sports/`. The evaluation below replays the bundled policy. Use
+`--policy artifacts/sports/basketball-policy.json` to test the new fit.
 
 ```bash
 python -m pip install -r requirements-sports.txt
 python -m training.sports.cli train --backend cpu --iterations 12 --population 24 \
   --contexts 9 --holdout 60 --seed 7 --holdout-seed 8917 --out artifacts/sports
 python -m training.sports.cli evaluate --backend cpu \
-  --policy public/arena/basketball-policy.json --out artifacts/sports/replay.json
+  --policy public/arena/basketball-policy.json --holdout-seed 8917 --holdout 60 \
+  --out artifacts/sports/replay.json
+node --import tsx --test tests/arena.test.ts
 ```
 
 The checked-in CPU-trained policy scored **60/60** held-out attempts, compared
@@ -42,15 +50,15 @@ All 180 attempts had actual paddle contact and valid simulation. Optimization an
 selection consumed 2,984 rollouts (12 iterations, including validation). Mean
 crossing error, counting no-crossing as 3 m, was 0.086 m learned, 0.654 m constant,
 and 2.433 m random. Raw cases and failed attempts are preserved in
-`reports/sports/basketball-report.json`; the exact portable policy with model
-SHA-256 is in `public/arena/basketball-policy.json`. No test seed is used for
+the [CPU report](../../reports/sports/basketball-report.json). The
+[portable policy](../../public/arena/basketball-policy.json) records the model SHA-256. No test seed is used for
 selection. This is evidence for one distance-varying, planar task only; it does
 not establish robustness to different ball physics, arbitrary poses or actual
 hardware, and does not guarantee perfect outcomes on all future distances.
 
 ## Colab / NVIDIA CUDA
 
-Open `notebooks/Basketball_learning.ipynb` with a GPU runtime and enter the full
+Open the [basketball notebook](../../notebooks/Basketball_learning.ipynb) with a GPU runtime and enter the full
 public Git commit containing the model and trainer. First run the CUDA evaluation
 smoke (12 distances). Then use the bounded CEM smoke profile; the reference
 profile increases to the same budget as the CPU experiment. The GPU backend uses
@@ -60,7 +68,7 @@ GPU results are kept separately; a CUDA evaluation does not change training prov
 
 ### Verified Tesla T4 Colab integration (not a replacement policy)
 
-A bounded isolated Colab run used the exact public source revision
+The archived Colab run used the exact public source revision
 `4d51b65a4946af89a557bfa788b424ac766e472a`, NVIDIA Tesla T4, MuJoCo 4.2.0,
 Warp 1.20.1 and PyTorch 2.14.1+cu130. Warp compiled and ran real CUDA physics
 kernels. First, the existing **CPU-trained** bundled policy was evaluated on a

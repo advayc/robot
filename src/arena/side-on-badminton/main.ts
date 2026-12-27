@@ -324,6 +324,10 @@ async function onReady(meta: RenderMeta, labels: string[]) {
     feed.append(option)
   }
   ready = true
+  if (new URLSearchParams(location.search).get('drill') === 'forehand') {
+    mode.value = 'active'
+    reset(true, true)
+  }
   if (lastFrame) view.update(lastFrame)
   status('ready', game ? serviceLabel(game.service) : 'Ready to rally')
   setButtons()

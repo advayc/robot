@@ -15,8 +15,8 @@
     <header class="wrap header">
       <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
       <nav aria-label="Main pages">
-        <a href="/">Simulator</a><a href="/learn">Learn</a
-        ><a href="/research" aria-current="location">Research</a>
+        <a href="/">Simulator</a><a href="/arena" aria-current="location">Sports</a
+        ><a href="/research">Experiments</a>
       </nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
@@ -38,8 +38,8 @@
             >Badminton
           </a>
         </nav>
-        <div class="court-mode">
-          <span class="court-model" id="match-title">Trained teams</span>
+        <div class="court-mode" id="lab-modes" hidden>
+          <span class="court-model" id="match-title">G1 · MuJoCo</span>
           <nav aria-label="Basketball mode">
             <a id="game-link" aria-current="page" href="/arena?mode=game">3v3 game</a>
             <a id="shot-link" href="/arena?mode=shot">G1 lab</a>
@@ -118,7 +118,6 @@
               alt="Pass to a wing, then shoot from outside the arc for three, or drive for a two-point layup or dunk."
             />
           </figure>
-          <p>The <a href="/arena?mode=shot">G1 lab</a> simulates one shooter's joints in MuJoCo.</p>
         </div>
       </details>
       <section hidden id="contact-lab" class="gym-stage" aria-label="G1 basketball shot in MuJoCo">

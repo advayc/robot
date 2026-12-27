@@ -1,4 +1,5 @@
 import './styles.css'
+import { voiceInput } from './voice'
 import './embodiments/workbench.css'
 import type { PoseKind, PoseSession } from './embodiments/main'
 import { Stage, type View } from './scene/stage'
@@ -67,6 +68,10 @@ class Lab {
     (command) => this.quickRun(command),
     () => this.inspector.capture(),
   )
+  private voice = voiceInput((text) => {
+    this.edit(text)
+    this.submitInstruction()
+  })
   private world?: World
   private driver!: Director
   private playback!: Playback
@@ -104,10 +109,11 @@ class Lab {
     this.register()
     this.state('loading')
     requestAnimationFrame(this.frame)
-    await Promise.all([this.change('biped'), this.lessons.initialize()])
+    const pose = new URLSearchParams(location.search).get('robot')
+    const first = pose === 'quad' || pose === 'spot' || pose === 'arms' ? pose : 'biped'
+    await Promise.all([this.change(first), this.lessons.initialize()])
     this.loaded = true
     this.state('ready')
-    const pose = new URLSearchParams(location.search).get('robot')
     if (pose === 'go2' || pose === 'g1') await this.openPose(pose)
   }
 
@@ -117,6 +123,9 @@ class Lab {
     statusEl.textContent = statusText[status]
     const active = this.running || this.touring
     this.instructionControls()
+    button('speak').disabled =
+      !this.available && !(this.running && !this.touring && !this.controllerTrial)
+    if (button('speak').disabled) this.voice.cancel()
     button('stop').hidden = !active
     button('pause').disabled = !this.running
     button('save-run').disabled = !this.recording?.completed || !this.available
@@ -144,7 +153,6 @@ class Lab {
     else if (['go2', 'g1'].includes(url.searchParams.get('robot') ?? '')) url.searchParams.delete('robot')
     history.replaceState(history.state, '', url)
     byId('research-body-switcher').hidden = !kind
-    byId('workspace-note').hidden = !!kind
     const simulatorLink = byId('nav-simulator'),
       researchLink = byId('nav-research')
     if (kind) {
@@ -220,6 +228,11 @@ class Lab {
     this.isLoading = true
     this.recording = undefined
     this.robot = kind
+    const url = new URL(location.href)
+    if (!tour && url.searchParams.has('robot')) {
+      url.searchParams.set('robot', kind)
+      history.replaceState(history.state, '', url)
+    }
     this.state('loading')
     byId('loading').hidden = false
     byId('name').textContent = names[kind]
@@ -301,6 +314,7 @@ class Lab {
       : !this.available || !text
   }
   private submitInstruction() {
+    this.voice.cancel()
     if (this.controllerTrial) return
     if (this.running && !this.touring) {
       const text = prompt.value.trim()
@@ -322,6 +336,7 @@ class Lab {
     this.instructionControls()
   }
   private edit(value: string) {
+    this.voice.cancel()
     this.input(value)
     if (this.available && byId('status').dataset.state === 'error') {
       message('problem', '')
@@ -330,6 +345,7 @@ class Lab {
     }
   }
   private show(panel: Panel, scroll = true) {
+    this.voice.cancel()
     this.panel = panel
     for (const el of all('#rail .pane')) el.hidden = el.id !== panel
     panels.forEach((btn) => {
@@ -361,6 +377,7 @@ class Lab {
     this.state(this.playback.paused ? 'paused' : 'running')
   }
   private cancel() {
+    this.voice.cancel()
     const interrupted = this.running || this.touring
     this.generation++
     this.queuedInstruction = undefined
@@ -386,10 +403,14 @@ class Lab {
     this.input(text)
     void this.run()
   }
-  private onDecision = (d: Decision, _: Clause, index: number, total: number) => {
+  private onDecision = (d: Decision, clause: Clause, index: number, total: number) => {
     this.inspector.decision(d)
     this.decisionCount++
-    this.motion = d.movement ? 'Learned movement' : d.program ? 'Learned routine' : labels[d.skill]
+    this.motion = d.movement
+      ? 'Learned movement'
+      : d.program
+        ? 'Learned routine'
+        : (clause.label ?? labels[d.skill])
     this.phase = total > 1 ? 'Step ' + (index + 1) + ' / ' + total : ''
     this.progress(this.motion, this.phase)
   }
@@ -714,6 +735,7 @@ class Lab {
         return
       }
       if (e.key === 'Escape') {
+        if (this.voice.listening) return this.voice.cancel()
         if (document.body.classList.contains('expanded')) this.full()
         else if (this.panel !== 'commands') this.show('commands')
         else this.cancel()

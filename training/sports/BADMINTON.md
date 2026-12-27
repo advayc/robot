@@ -1,5 +1,10 @@
 # Planar badminton return benchmark
 
+Open [Mechanical return](https://robots.advay.ca/arena/badminton) under
+[Experiments](https://robots.advay.ca/research#sports). This drill tests
+one stroke from a fixed base. For the two-player MuJoCo court at
+`/arena/badminton-return`, see [badminton singles](../../docs/arena.md#badminton).
+
 ![Badminton return control and learning](../../public/media/diagrams/badminton-return.svg)
 
 [Edit the Excalidraw diagram](../../public/media/diagrams/badminton-return.excalidraw).
@@ -44,6 +49,11 @@ receive a negative penalty based on nearest racket gap. Separate interleaved
 validation grid points select the exported policy. Final independent
 continuously randomized serves are not used for selection.
 
+Run from the repository root. Training writes a new policy and report to
+`artifacts/sports/badminton/`. The evaluation command replays
+the bundled policy. To evaluate the new fit instead, set
+`--evaluate-policy artifacts/sports/badminton/badminton-policy.json`.
+
 ```bash
 python -m pip install -r requirements-sports.txt
 python -m training.sports.badminton_cli --iterations 14 --population 32 --grid 3 \
@@ -52,30 +62,34 @@ python -m training.sports.badminton_cli --evaluate-policy public/arena/badminton
   --holdout-seed 3271 --holdout 60 --out artifacts/sports/badminton/replay
 ```
 
-## Verified reference result
+## Archived CPU and WebAssembly results
 
 The CPU-trained policy scored **51/60 (85%)** independently randomized legal
 returns; fixed height 2.05 m and delay 0.27 s scored **40/60 (66.7%)**, and
 uniformly sampled valid actions scored **12/60 (20%)**. All 60 learned attempts
 made active racket contact, but nine failed the net/landing score gate. The
 4,260 training/validation rollouts consumed 14 CEM iterations. All 180 holdout
-cases, including misses, are stored in `reports/sports/badminton-report.json`;
-the exact exported policy is `public/arena/badminton-policy.json`, with model
-hash and physics-contract constants. These results are not perfect success or
+cases, including misses, are stored in the [CPU report](../../reports/sports/badminton-report.json).
+The [exported policy](../../public/arena/badminton-policy.json) includes the
+model hash and physics constants. These results are not perfect success or
 generalization outside the stated speed/height range.
 
-Independent MuJoCo WASM replay of all 180 raw actions matched every CPU score
-decision, with maximum landing-x differences under 3.5 × 10⁻¹⁰ m. Reproduce
-after installing the website dependencies with:
+The [WebAssembly replay](../../reports/sports/badminton-wasm-replay.json)
+matched every CPU score decision on all 180 recorded actions. Maximum
+landing-x differences were under 3.5 × 10⁻¹⁰ m. With the website dependencies
+installed, replay the archived CPU report and run the drill tests.
 
 ```bash
-node scripts/verify_badminton_wasm.mjs reports/sports/badminton-wasm-replay.json
+mkdir -p artifacts/sports/badminton
+node scripts/verify_badminton_wasm.mjs artifacts/sports/badminton/wasm-replay.json
+node --import tsx --test tests/badminton-arena.test.ts
 ```
 
-This checks the actual WASM physics engine, not browser UI or a GPU benchmark.
+The replay checks MuJoCo physics. Use `npm run test:badminton` on a built
+site to check the stationary drill in a browser.
 
-The bounded Colab notebook `notebooks/Badminton_learning.ipynb` uses CPU
-MuJoCo and the same pinned dependencies. CUDA badminton acceleration is not
-implemented; the separate basketball/locomotion notebooks provide the explicit
-CUDA Warp backend for their tasks. No GPU runtime or GPU credits are needed for
-this particular badminton run.
+The [planar badminton notebook](../../notebooks/Badminton_learning.ipynb)
+uses CPU MuJoCo and the same pinned dependencies. This trainer has no CUDA
+backend. The [free-grip forehand](../../docs/forehand-training.md) and
+[singles jump smash](../../docs/arena.md#jump-smash-training) have separate
+training and evaluation procedures.

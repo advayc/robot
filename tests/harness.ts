@@ -56,7 +56,13 @@ export function image(w: World, markers: Marker[]) {
   return frame
 }
 
-export async function roll(w: World, d: Director, prompt: string, markers = layout(w.kind)) {
+export async function roll(
+  w: World,
+  d: Director,
+  prompt: string,
+  markers = layout(w.kind),
+  sample?: (label: string) => void,
+) {
   let peak = 0,
     decisions = 0,
     height = 0
@@ -70,8 +76,9 @@ export async function roll(w: World, d: Director, prompt: string, markers = layo
       last = decision
     },
     async play(frames) {
-      for (const _ of frames) {
+      for (const label of frames) {
         w.step()
+        sample?.(label)
         if (w.steps % 5 === 0) checkSeparation(w)
         peak = Math.max(peak, w.pose.tilt)
         if (w.kind === 'arms') height = Math.max(height, w.d.qpos[20], w.d.qpos[27], w.d.qpos[34])

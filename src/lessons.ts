@@ -4,6 +4,7 @@ import { Teacher, type Lesson, printLessons, readLessons, validateLesson } from 
 import type { Client } from './model/client'
 import type { Skill } from './model/types'
 import { parse, conditional } from './model/commands'
+import { checkRoutine } from './model/routines'
 import { names } from './model/types'
 import { allowed } from './sim/director'
 import type { World } from './sim/physics'
@@ -178,14 +179,19 @@ export class Lessons {
         ? [branch.predicate, branch.yes, ...(branch.no ? [branch.no] : [])]
         : [entry.plan]
       for (const clause of plans.flatMap(parse)) {
+        if (clause.routine) checkRoutine(clause.routine, w.kind, w.m.nu)
         const d = await this.base.predict({
-          text: clause.text,
+          text: clause.routine?.prompt ?? clause.text,
           robot: w.kind,
           pose: w.pose,
           pixels: this.camera(),
           basic: true,
         })
-        if (d.confidence < 0.5 || !allowed(w.kind).includes(d.skill))
+        if (
+          d.confidence < 0.5 ||
+          !allowed(w.kind).includes(d.skill) ||
+          (clause.routine && d.skill !== clause.routine.skill)
+        )
           throw new Error('Try rewording “' + clause.text + '” before training.')
         if (
           clause.avoid &&

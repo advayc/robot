@@ -1,168 +1,17 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { BasketNet } from '../humanoid/net'
-import { maple } from '../humanoid/court'
+import { arenaLight, crest, venue } from './venue'
 import { canvasTexture } from '../view'
-import { addVisor, jersey, ballSkin, playerLinks, type G1Visual } from '../humanoid/gym'
-import { arc, board, ease, HalfCourt, radius, rim, ring } from './game'
+import { dressAthlete } from '../humanoid/uniform'
+import { addVisor, ballSkin, playerLinks, type G1Visual } from '../humanoid/gym'
+import { board, ease, HalfCourt, radius, rim, ring } from './game'
 import { Athlete } from './rig'
 
 const V = T.Vector3
 export type Angle = 'Court' | 'Follow' | 'Rim' | 'Overhead'
-function mat(color: number) {
-  return new T.MeshStandardMaterial({ color, roughness: 0.62 })
-}
-
-function hardwood() {
-  const grain = maple(22, 20)
-  // Court coordinates in metres from the hoop. Bake the inlays and all
-  // painted areas into the maple so lines don't flicker at shallow angles.
-  const floor = canvasTexture(2200, 2000, (c) => {
-    for (let i = 0; i < 6; i++)
-      for (let j = 0; j < 5; j++) c.drawImage(grain.image, i * 400, j * 400, 400, 400)
-    c.translate(1700, 1000)
-    c.scale(100, 100)
-    const blue = '#112b45',
-      white = '#fff5df'
-    const theta = Math.asin(6.706 / arc)
-    c.fillStyle = blue
-    c.beginPath()
-    c.rect(-17, -10, 22, 20)
-    c.rect(-12.75, -7.62, 14.325, 15.24)
-    c.fill('evenodd')
-    c.fillStyle = '#7d380833'
-    c.fillRect(-12.75, -7.62, 14.325, 15.24)
-    c.beginPath()
-    c.moveTo(1.575, 6.706)
-    c.arc(0, 0, arc, Math.PI - theta, Math.PI + theta)
-    c.lineTo(1.575, -6.706)
-    c.fillStyle = '#ffe09e4d'
-    c.fill()
-    c.strokeStyle = blue
-    c.lineWidth = 0.062
-    c.stroke()
-    c.fillStyle = '#154568ed'
-    c.fillRect(-4.215, -2.44, 5.79, 4.88)
-    c.lineWidth = 0.05
-    c.strokeStyle = white
-    c.strokeRect(-4.215, -2.44, 5.79, 4.88)
-    c.strokeRect(-12.75, -7.62, 14.325, 15.24)
-    const circle = (x: number, r: number, start: number, end: number) => {
-      c.beginPath()
-      c.arc(x, 0, r, start * Math.PI, end * Math.PI)
-      c.stroke()
-    }
-    circle(-4.215, 1.829, 0.5, 1.5)
-    c.setLineDash([0.33, 0.26])
-    circle(-4.215, 1.829, -0.5, 0.5)
-    c.setLineDash([])
-    circle(0, 1.22, 0.5, 1.5)
-    circle(-12.75, 1.83, -0.5, 0.5)
-    for (const side of [-1, 1]) {
-      c.fillStyle = white
-      for (const x of [-0.59, -1.52, -2.43, -3.36]) c.fillRect(x, side * 2.44, 0.05, side * 0.17)
-      c.fillRect(0, side * 1.195, board, side * 0.05)
-      c.fillRect(-9.1, side * 7.62, 0.05, side * 0.3)
-      c.fillStyle = '#ff8050'
-      c.fillRect(-12.75, side * 7.7, 14.325, side * 0.052)
-      c.save()
-      c.translate(2.22, 4.5 * side)
-      c.rotate(-Math.PI / 2)
-      c.scale(0.01, 0.01)
-      c.font = '900 62px sans-serif'
-      c.textAlign = 'center'
-      c.fillStyle = white
-      c.fillText('3  ×  3', 0, 0)
-      c.restore()
-    }
-    const light = c.createRadialGradient(-4, 0, 1, -4, 0, 12)
-    light.addColorStop(0, '#ffda9c11')
-    light.addColorStop(0.6, '#58280a08')
-    light.addColorStop(1, '#03152877')
-    c.fillStyle = light
-    c.fillRect(-17, -10, 22, 20)
-  })
-  grain.dispose()
-  return floor
-}
-
-// The four inward-facing sections share a strip of raked seats. A camera
-// outside the bowl can see through the back of its own sideline.
-function stands(scene: T.Scene) {
-  const map = canvasTexture(512, 768, (c) => {
-    c.fillStyle = '#081326'
-    c.fillRect(0, 0, 512, 768)
-    for (let row = 0; row < 10; row++) {
-      const y = 150 + row * 54
-      const seat = c.createLinearGradient(0, y, 0, y + 40)
-      seat.addColorStop(0, '#476280')
-      seat.addColorStop(0.14, '#243c5b')
-      seat.addColorStop(1, '#101c35')
-      c.fillStyle = seat
-      for (let col = 0; col < 10; col++) {
-        c.beginPath()
-        c.roundRect(4 + col * 43, y, 40, 42, 7)
-        c.fill()
-      }
-      c.fillStyle = '#324b64'
-      c.fillRect(438, y + 38, 70, 4)
-      c.fillStyle = '#e59a5666'
-      c.fillRect(441, y + 38, 6, 3)
-    }
-    const falloff = c.createLinearGradient(0, 0, 0, 712)
-    falloff.addColorStop(0, '#071122')
-    falloff.addColorStop(1, '#07112239')
-    c.fillStyle = falloff
-    c.fillRect(0, 0, 512, 768)
-    c.fillStyle = '#31658c'
-    c.fillRect(0, 692, 512, 3)
-    c.fillStyle = '#132a48'
-    c.fillRect(0, 698, 512, 70)
-    c.fillStyle = '#101d31'
-    c.fillRect(0, 698, 2, 70)
-    c.transform(1, 0, -0.54, 1, 406, 0)
-    for (let i = 0; i < 10; i++) {
-      c.fillStyle = i < 3 ? '#f47747' : '#345a7e'
-      c.fillRect(i * 16, 698, 11, 70)
-    }
-  })
-  map.wrapS = T.RepeatWrapping
-  const material = new T.MeshBasicMaterial({ map })
-  const corners = [
-    [-1, -1],
-    [1, -1],
-    [1, 1],
-    [-1, 1],
-  ]
-  for (let side = 0; side < 4; side++) {
-    const a = corners[side],
-      b = corners[(side + 1) % 4]
-    const positions: number[] = [],
-      uv: number[] = [],
-      indices: number[] = []
-    // Subdivide the rake so each seat stays square across the tapered ends.
-    const columns = 20
-    for (let row = -1; row <= 10; row++) {
-      const t = Math.max(0, row / 10)
-      for (let col = 0; col <= columns; col++) {
-        const x = T.MathUtils.lerp(a[0], b[0], col / columns)
-        const y = T.MathUtils.lerp(a[1], b[1], col / columns)
-        const i = positions.length / 3
-        const below = i - columns - 1
-        positions.push(-6 + x * (11 + 6 * t), y * (10 + 6 * t), row < 0 ? 0 : 0.92 + 6.48 * t)
-        uv.push((5 * col) / columns, row < 0 ? 0 : 0.1 + 0.9 * t)
-        if (row >= 0 && col) indices.push(below - 1, i - 1, below, below, i - 1, i)
-      }
-    }
-    const geo = new T.BufferGeometry()
-    geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
-    geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
-    geo.setIndex(indices)
-    scene.add(new T.Mesh(geo, material))
-  }
-}
-
 // Draw the six CAD models only once. The light sees one inexpensive batch
 // of ellipsoids fitted to the dimensions and live transform of each link.
 function playerShadows(scene: T.Scene, parts: Map<string, T.Group>, athletes: Athlete[]) {
@@ -197,47 +46,90 @@ function playerShadows(scene: T.Scene, parts: Map<string, T.Group>, athletes: At
   }
 }
 
-function court(scene: T.Scene) {
-  const floor = new T.Mesh(
-    new T.PlaneGeometry(22, 20),
-    new T.MeshStandardMaterial({ map: hardwood(), roughness: 0.48 }),
-  )
-  floor.position.x = -6
-  floor.receiveShadow = true
-  scene.add(floor)
-  stands(scene)
-  function box(w: number, l: number, h: number, x: number, y: number, z: number, color: number) {
-    const b = new T.Mesh(new T.BoxGeometry(w, l, h), mat(color))
-    b.position.set(x, y, z)
-    b.castShadow = b.receiveShadow = true
-    scene.add(b)
-    return b
+function basket(scene: T.Scene) {
+  // Bake the rigid steelwork and painted hardware together. Only the glass,
+  // pad graphic and deforming net require their own materials.
+  const structure: T.BufferGeometry[] = []
+  function add(geometry: T.BufferGeometry, color: number) {
+    const g = geometry.index ? geometry.toNonIndexed() : geometry
+    const tint = new T.Color(color)
+    const colors = new Float32Array(g.attributes.position.count * 3)
+    for (let i = 0; i < colors.length; i += 3) tint.toArray(colors, i)
+    g.setAttribute('color', new T.BufferAttribute(colors, 3))
+    structure.push(g)
   }
-  const padding = 0x12395c,
-    steel = 0x273547,
-    orange = 0xff5721
-  box(1.92, 1.2, 0.34, 3.4, 0, 0.17, padding)
-  box(0.58, 0.82, 2.52, 2.84, 0, 1.26, padding)
-  box(0.055, 0.84, 1.54, 2.54, 0, 1.03, 0x266088)
-  box(2.54, 0.25, 0.22, 1.73, 0, 2.59, steel)
-  box(0.12, 0.24, 1.04, 0.53, 0, 3, steel)
-  const glass = box(0.028, 1.83, 1.07, board + 0.014, 0, 3.43, 0xaddaf4)
-  glass.castShadow = false
-  Object.assign(glass.material, { transparent: true, opacity: 0.2, roughness: 0.15, depthWrite: false })
+  function box(
+    w: number,
+    l: number,
+    h: number,
+    x: number,
+    y: number,
+    z: number,
+    color: number,
+    corner = 0,
+    tilt = 0,
+  ) {
+    const g = corner ? new RoundedBoxGeometry(w, l, h, 2, corner) : new T.BoxGeometry(w, l, h)
+    add(g.rotateY(tilt).translate(x, y, z), color)
+  }
+  const padding = 0x0a2044,
+    steel = 0x303b4c,
+    orange = 0xff5321
+  box(2.36, 1.46, 0.2, 3.63, 0, 0.135, steel, 0.04)
+  box(2.35, 1.44, 0.44, 3.63, 0, 0.395, padding, 0.075)
+  box(0.74, 0.93, 2.22, 2.98, 0, 1.4, padding, 0.085)
+  box(0.152, 1, 1.76, 2.57, 0, 1.18, 0x1249a3, 0.058)
+  const pad = canvasTexture(256, 512, (c) => {
+    c.fillStyle = '#134db7'
+    c.fillRect(0, 0, 256, 512)
+    crest(c, 128, 201, 106)
+    c.fillStyle = '#f7f6f0'
+    c.fillRect(0, 448, 256, 8)
+    c.fillRect(0, 467, 256, 4)
+  })
+  const face = new T.Mesh(
+    new T.PlaneGeometry(0.89, 1.635),
+    new T.MeshStandardMaterial({ map: pad, roughness: 0.58 }),
+  )
+  face.rotation.set(Math.PI / 2, 0, -Math.PI / 2, 'ZXY')
+  face.position.set(2.491, 0, 1.18)
+  scene.add(face)
+  box(2.79, 0.31, 0.2, 1.846, 0, 2.575, steel, 0.032)
+  box(0.12, 0.27, 1.04, 0.53, 0, 3, steel, 0.015)
   for (const sign of [-1, 1]) {
-    box(1.32, 0.065, 0.07, 1, sign * 0.13, 2.99, steel).rotation.y = 0.67
+    box(1.84, 0.095, 0.11, 2.125, sign * 0.126, 2.36, steel, 0.021, 0.19)
+    box(2.21, 0.041, 0.062, 1.908, sign * 0.155, 2.555, 0x8998a7, 0.012)
+    box(1.54, 0.06, 0.128, 3.74, sign * 0.339, 1.08, steel, 0.025, 0.81)
+  }
+  const glass = new T.Mesh(
+    new T.BoxGeometry(0.028, 1.83, 1.07),
+    new T.MeshStandardMaterial({
+      color: 0xbcdaef,
+      transparent: true,
+      opacity: 0.15,
+      roughness: 0.09,
+      depthWrite: false,
+    }),
+  )
+  glass.position.set(board + 0.014, 0, 3.43)
+  scene.add(glass)
+  for (const sign of [-1, 1]) {
+    box(1.32, 0.065, 0.07, 1, sign * 0.13, 2.99, steel, 0, 0.67)
     box(0.032, 0.036, 1.07, board, sign * 0.897, 3.43, 0xe9eff3)
     box(0.032, 1.83, 0.036, board, 0, 3.43 + sign * 0.517, 0xe9eff3)
     box(0.016, 0.035, 0.455, board - 0.022, sign * 0.287, 3.295, 0xffffff)
     box(0.016, 0.61, 0.035, board - 0.022, 0, 3.295 + sign * 0.21, 0xffffff)
-    box(0.16, 0.016, 0.018, board - 0.077, sign * 0.049, rim - 0.055, orange).rotation.y = 0.42
+    box(0.16, 0.016, 0.018, board - 0.077, sign * 0.049, rim - 0.055, orange, 0, 0.42)
   }
-  box(0.095, 1.85, 0.086, board, 0, 2.89, padding)
+  box(0.095, 1.85, 0.086, board, 0, 2.89, padding, 0.017)
   box(0.042, 0.185, 0.145, board - 0.03, 0, rim - 0.048, orange)
   box(0.155, 0.134, 0.026, board - 0.074, 0, rim - 0.009, orange)
-  const hoop = new T.Mesh(new T.TorusGeometry(ring, 0.009, 12, 96), mat(orange))
-  hoop.position.z = rim
-  hoop.castShadow = true
+  add(new T.TorusGeometry(ring, 0.009, 12, 96).translate(0, 0, rim), orange)
+  const hoop = new T.Mesh(
+    mergeGeometries(structure),
+    new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.62 }),
+  )
+  hoop.castShadow = hoop.receiveShadow = true
   scene.add(hoop)
   const net = new BasketNet(ring, 0.081)
   net.mesh.position.z = rim
@@ -251,6 +143,7 @@ export class CourtView {
   private renderer: T.WebGLRenderer
   private orbit: OrbitControls
   private athletes: Athlete[]
+  private prepareVenue: ReturnType<typeof venue>
   private updateShadows: () => void
   private net: BasketNet
   private netSpeed = 0
@@ -277,16 +170,13 @@ export class CourtView {
     this.camera.up.set(0, 0, 1)
     this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
     this.renderer.toneMapping = T.NeutralToneMapping
-    const env = new RoomEnvironment(),
-      pm = new T.PMREMGenerator(this.renderer)
-    this.scene.environment = pm.fromScene(env, 0.04).texture
-    this.scene.environmentIntensity = 0.36
-    pm.dispose()
-    env.dispose()
+    this.renderer.localClippingEnabled = true
+    this.scene.environment = arenaLight(this.renderer)
+    this.scene.environmentIntensity = 0.48
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = T.PCFShadowMap
     this.scene.background = new T.Color(0x071122)
-    this.scene.fog = new T.Fog(0x0e2039, 22, 57)
+    this.scene.fog = new T.Fog(0x0e2039, 30, 70)
     this.scene.add(new T.HemisphereLight(0xe6efff, 0xb69676, 0.81))
     const sun = new T.DirectionalLight(0xfffaf5, 2.18)
     sun.position.set(-7.5, -4.2, 12)
@@ -296,6 +186,7 @@ export class CourtView {
     Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 24 })
     sun.shadow.camera.updateProjectionMatrix()
     sun.shadow.normalBias = 0.009
+    sun.shadow.radius = 2.1
     sun.shadow.mapSize.set(1536, 1536)
     const fill = new T.DirectionalLight(0xccddff, 0.96)
     fill.position.set(2, 4, 6)
@@ -303,7 +194,8 @@ export class CourtView {
     this.ball.material.bumpScale = 0.0016
     this.ball.castShadow = this.ball.receiveShadow = true
     this.scene.add(sun, sun.target, fill)
-    this.net = court(this.scene)
+    this.prepareVenue = venue(this.scene)
+    this.net = basket(this.scene)
     const parts = playerLinks(visual, manifest)
     for (const link of parts.values())
       link.traverse((mesh) => {
@@ -312,7 +204,7 @@ export class CourtView {
     this.athletes = game.players.map((p) => {
       const athlete = new Athlete(parts)
       const torso = athlete.links.get('torso_link')!
-      jersey(torso, p.team, p.id + 1)
+      dressAthlete(athlete.links, 'basketball', p.team, p.id + 1)
       addVisor(torso)
       return athlete
     })
@@ -368,6 +260,7 @@ export class CourtView {
     this.auto = true
   }
   draw() {
+    if (this.lastGame) this.prepareVenue(this.camera.position, this.lastGame.score)
     this.renderer.render(this.scene, this.camera)
   }
   // Frame in camera space so a wing near the lens is given more room than
@@ -385,14 +278,17 @@ export class CourtView {
       this.angle === 'Overhead'
         ? new V(0, -0.001, 1)
         : wide
-          ? new V(-0.26, -1, 0.48 + 0.32 * portrait)
+          ? new V(-0.26 + 0.22 * portrait, -1, 0.48 + 0.32 * portrait)
           : follow
-            ? new V(-0.42, -1, 0.27 + 0.23 * portrait)
+            ? new V(-0.42, -1, 0.37 + 0.15 * portrait)
             : new V(-0.58, -1, 0.36 + 0.2 * portrait)
     back.normalize()
+    let setup = 0
     if (wide) {
       for (const player of players) target.add(player.pos)
       target.multiplyScalar(0.63 / players.length).addScaledVector(p, 0.14)
+      setup = ease((-target.x - 2.1) / 2.32) * ease(3 * portrait)
+      target.x -= 1.78 * portrait * setup
       target.z = 1.28 + 0.17 * Math.max(0, p.z - 2)
     } else if (follow) {
       // Lead the pass toward its catcher before possession changes. Keep
@@ -450,6 +346,12 @@ export class CourtView {
     // Leave room in front of the shot. Ease both ends of the zoom but
     // never let its lag crop a faster-than-expected pass or a loose ball.
     const required = minimum
+    // Ease out for the whole half court at the check, then close in as
+    // the offence advances. Players and the ball take priority.
+    if (setup > 0) {
+      fit(target.clone().lerp(new V(-12.39, 0, 0), setup), 0, 0.13)
+      fit(target.clone().lerp(new V(-12.29, 9, 0.5), setup), 0, 0.13)
+    }
     if (phase === 'flight' || phase === 'rebound') {
       const lead = p.clone().addScaledVector(ball.velocity, 0.14)
       lead.z = Math.max(radius, lead.z)

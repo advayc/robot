@@ -1,5 +1,10 @@
 # Forehand policy
 
+Open [Forehand](https://robots.advay.ca/arena/badminton-return?drill=forehand)
+from [Experiments](https://robots.advay.ca/research#sports). The robot balances
+and grips a free racket for one return. The same page defaults to
+[singles](arena.md#badminton), where both robots have supports and fixed grips.
+
 The controller reads the free racket’s face angle and estimates where the
 shuttle will be after 350 ms of gravity and quadratic drag. A small network
 selects how early to start the shoulder and how far to steer the wrist. These
@@ -29,7 +34,7 @@ envelope and counts illegal returns as zero. Jerk is the mean across trials
 of RMS third differences of seven measured arm joint angles, sampled at 50 Hz
 during the first 440 ms.
 
-## Results
+## Recorded training and test results
 
 MuJoCo and the frozen ONNX balance actor ran on CPU in WebAssembly. PyTorch
 2.14.1+cu130 fitted the eight-unit hidden layer and steering and timing heads
@@ -89,7 +94,10 @@ node scripts/forehand_rollouts.mjs report "$out/test.json"
 node --import tsx --test tests/side-on-badminton-core.test.ts
 ```
 
-Use `--device cpu` for an explicit CPU fit. Without a checkpoint argument
-the rollout script compares the previous wrist rule to the shipped model.
+Use `--device cpu` for an explicit CPU fit. The standard and validation runs above
+read all five newly fitted checkpoints. The test run omits the weights file
+to compare the previous wrist rule with the shipped model. To test the fresh
+checkpoints, append `0 1 "$out/checkpoints.json"` to the `test` command. The
+fitter's `--checkpoint 2` selects only the model exported by `--weights`.
 To install a validated fit, copy `$out/forehand.json` over
 `src/arena/side-on-badminton/forehand.json` and run Prettier on it.

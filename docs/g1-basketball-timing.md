@@ -1,16 +1,22 @@
 # G1 practice shot: physical gravity and recording timing
 
-This is measured evidence for the existing scripted close-range practice layup,
-not a full basketball match or an assertion that the shot technique looks
-natural. The official G1 free-base simulation has 29 force-limited position
-servos; a free ball, real palms, floor and rim have physical contacts.
+These archived measurements cover the [scripted G1 lift](g1-basketball.md).
+The model has a free base, 29 force-limited position servos and physical
+contacts between the palms, ball, floor and rim. The [3v3 game](arena.md#half-court-game)
+uses separate ball dynamics.
 
 ## Standard Earth gravity, with collision intervals kept separate
 
-Run the exact bundled model and controller using the same MuJoCo WASM engine:
+The verifier writes to a fixed report path. Run it in an isolated copy of
+the original source from the repository root with Node dependencies installed.
 
 ```sh
-node --import tsx scripts/verify_g1_gravity.ts
+mkdir -p artifacts
+lift=$(mktemp -d "$PWD/artifacts/lift.XXXXXX")
+git archive 2160ab8 package.json tsconfig.json scripts/verify_g1_gravity.ts \
+  public/arena/g1-basketball.xml public/arena/g1-basketball.json \
+  src/arena/humanoid | tar -x -C "$lift"
+(cd "$lift" && node --import tsx scripts/verify_g1_gravity.ts)
 ```
 
 The [generated solver report](../reports/sports/g1-basketball-gravity.json)
@@ -39,11 +45,9 @@ contiguous free interval measured between last palm contact and crossing was
 other moments, contact forces change acceleration; they must not be averaged
 as if the ball were freely falling.
 
-This explains why the shot path is less like a long airborne regulation
-basketball shot than a close-range robot-scale practice layup. The current
-skill is a test fixture, not proper possession, dribbling or multi-player
-gameplay. New gameplay needs independently verified physical hold/step,
-handoff, floor bounce, passing or shooting.
+The extended rim contact explains the short free flight. This trial
+tests a close lift on a scaled hoop. It provides no measurement of
+possession, dribbling or team play.
 
 ## True 1× motion recording
 
@@ -57,8 +61,6 @@ live UI, not a default in a showcase video. A reference capture made at ½×
 can be converted to 1× by choosing the recorded every-second native sample
 at the original simulation timestamps, with no interpolated motion.
 
-The Arena camera includes a wide, full-practice-court view for spatial
-context and a close player view for contact details. Court paint is visual;
-the source collision model defines physical floor and hoop. A regulation
-ball/goal and wider team layout must have matching physical collision and
-mass parameters rather than only different textures.
+The original practice view included a wide court camera and a close
+player camera for contact details. The court paint was visual. The
+collision model defined the physical floor and hoop.
