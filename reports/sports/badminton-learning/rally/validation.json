@@ -1,7 +1,7 @@
 {
   "modelSHA256": "5e26cb48bc5958d8f69d151fe63585962e17e7ea495fb3a997104dc4f42ab61b",
   "policySHA256": "b999d3e1aced7acda6d829224a8a390dc5d6bf9929c44aaa21eabfe7a26501a1",
-  "smashSHA256": "ace3d98fb2990926332dfe08c508507ab40133fb3d45302cf093106a98f50720",
+  "smashSHA256": "a16f2de83fdf542b81ee89a24bad54935d080f84055c7b8a5386525fc289564e",
   "footworkSHA256": "e996927f0275ac666705f46f8817c46d87f5c51193659525fdc71f8447ed61c2",
   "calibrationSHA256": "cc4574f6a587adb5a9fd9b41182f046b1620f353f703bada26bbe563fbcc9262",
   "seeds": [
@@ -34,8 +34,8 @@
         9,
         13,
         12,
-        9,
-        9,
+        11,
+        7,
         9,
         8,
         9,
@@ -43,10 +43,10 @@
       ],
       "corkFace": 109,
       "positiveNetMargins": 108,
-      "minNetMarginMetres": 0.0738,
-      "meanExitSpeedMps": 9.6314,
-      "meanVerticalExitMps": 5.3301,
-      "maxJointSpeedRadPerSec": 17.9028
+      "minNetMarginMetres": 0.077,
+      "meanExitSpeedMps": 9.4893,
+      "meanVerticalExitMps": 5.397,
+      "maxJointSpeedRadPerSec": 19.2282
     },
     "serve": {
       "blue": 12,
@@ -245,11 +245,11 @@
       ],
       "corkFace": 12,
       "positiveNetMargins": 12,
-      "minNetMarginMetres": 0.0996,
-      "meanExitSpeedMps": 12.6383,
-      "meanVerticalExitMps": -1.5774,
-      "maxJointSpeedRadPerSec": 15.031,
-      "meanLandingErrorMetres": 0.1881
+      "minNetMarginMetres": 0.1262,
+      "meanExitSpeedMps": 13.4607,
+      "meanVerticalExitMps": -3.0279,
+      "maxJointSpeedRadPerSec": 18.7228,
+      "meanLandingErrorMetres": 0.0924
     },
     "net": {
       "blue": 12,

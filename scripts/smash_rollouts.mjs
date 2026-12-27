@@ -1,9 +1,14 @@
 // Collect complete push-offs, airborne contacts and landings for the jump policy.
 import { readFileSync, writeFileSync } from 'node:fs'
 import load from '@mujoco/mujoco'
-import { attackAction, createRally, smashVelocity } from '../src/arena/side-on-badminton/rally.js'
+import {
+  attackAction,
+  createRally,
+  SMASH_HEIGHT,
+  smashVelocity,
+} from '../src/arena/side-on-badminton/rally.js'
 import { PLAYER_DOF, SHUTTLE_OFFSET } from '../src/arena/side-on-badminton/footwork.js'
-const [output, count = '1440', source = '816137', mode = 'sample'] = process.argv.slice(2)
+const [output, count = '1600', source = '961187', mode = 'sample'] = process.argv.slice(2)
 if (!output || !Number.isSafeInteger(+count) || +count < 1 || !['sample', 'evaluate'].includes(mode))
   throw Error('Expected output.json [count] [seed] [sample|evaluate]')
 const engine = await load()
@@ -25,7 +30,7 @@ function trial(height, incoming, action) {
     peak = 0,
     jointRate = 0,
     out
-  for (let i = 0; i < 2400; i++) {
+  for (let i = 0; i < 2640; i++) {
     sim.step()
     peak = Math.max(peak, d.qfrc_constraint[2])
     for (let k = 3; k < PLAYER_DOF; k++) jointRate = Math.max(jointRate, Math.abs(d.qvel[k]))
@@ -46,10 +51,10 @@ function trial(height, incoming, action) {
   return { out, peak, jointRate }
 }
 function example() {
-  const launch = range(2.38, 2.51)
-  const action = [range(-0.28, 0.37), range(-0.015, 0.235), range(6.5, 9.75), launch]
+  const launch = range(3.185, 3.24)
+  const action = [range(-0.28, 0.37), range(-0.08, 0.17), range(7.3, 10.6), launch]
   // Vary interception height independently of leg extension around the expected arc.
-  const height = 1.854 + 0.135 * (launch - 2.44) + range(-0.016, 0.016)
+  const height = SMASH_HEIGHT + 0.18 * (launch - 3.215) + range(-0.016, 0.016)
   const incoming = [range(-1.6, 1.6), range(-3.35, -1.1), range(-5.9, -3.45)]
   const result = trial(height, incoming, action)
   if (!result) return
@@ -58,7 +63,7 @@ function example() {
     rows.push([height, ...incoming, ...out, ...action, peak, jointRate])
 }
 function comparison() {
-  const height = range(1.843, 1.871)
+  const height = SMASH_HEIGHT + range(-0.014, 0.014)
   const incoming = [range(-1.3, 1.3), range(-2.9, -1.4), range(-5.6, -3.8)]
   const p = [0.155, 1 - range(0.98, 1.56), height]
   const target = [p[0] + range(-0.64, 0.64), 2.83, 0.89]
@@ -76,7 +81,7 @@ function comparison() {
       jointRate,
     }
   }
-  const fixed = evaluate([Math.atan2(desired[0], desired[1]) + 0.04, 0.135, 8.1, 2.44])
+  const fixed = evaluate([Math.atan2(desired[0], desired[1]) + 0.04, 0.07, 9.0, 3.21])
   const trained = evaluate(attackAction(p, incoming, target))
   rows.push({ fixed, trained })
 }

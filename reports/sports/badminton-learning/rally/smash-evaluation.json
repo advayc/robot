@@ -1,18 +1,18 @@
 {
-  "seed": 943651,
+  "seed": 1478803,
   "attempts": 128,
   "fixed": {
     "contacts": 128,
     "downward": 128,
-    "meanVelocityErrorMps": 0.9537800525555193,
-    "peakSupportN": 2617.815650054583,
-    "peakJointRadS": 14.890136537325835
+    "meanVelocityErrorMps": 0.9930131645937,
+    "peakSupportN": 2091.2177595391836,
+    "peakJointRadS": 19.25065452981979
   },
   "trained": {
     "contacts": 128,
     "downward": 128,
-    "meanVelocityErrorMps": 0.20537289250729454,
-    "peakSupportN": 2622.8683149724966,
-    "peakJointRadS": 16.12518389314221
+    "meanVelocityErrorMps": 0.34666390615628434,
+    "peakSupportN": 2510.794136668468,
+    "peakJointRadS": 19.389589660355668
   }
 }

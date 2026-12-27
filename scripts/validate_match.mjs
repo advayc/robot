@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import load from '@mujoco/mujoco'
 import { createRally } from '../src/arena/side-on-badminton/rally.js'
 import { PLAYER_DOF } from '../src/arena/side-on-badminton/footwork.js'
+import { soleClearance } from '../src/arena/side-on-badminton/sole.js'
 import { SinglesGame } from '../src/arena/side-on-badminton/match.ts'
 import { feedSeed } from '../src/arena/side-on-badminton/training-loop.ts'
 
@@ -23,6 +24,7 @@ const files = [
   'smash.js',
   'strokes.js',
   'footwork.js',
+  'sole.js',
   'rally.js',
   'match.ts',
 ]
@@ -32,9 +34,7 @@ const measured = Object.fromEntries(
 measured['rally.xml'] = sha(xml)
 const game = new SinglesGame(+goal)
 const hz = 2000
-const feet = [0, 1].map((i) =>
-  ['left', 'right'].map((side) => engine.mj_name2id(m, 5, side + '_foot4_collision' + i)),
-)
+const shoeHeight = [0, 1].map((player) => soleClearance(engine, m, player))
 function point(seed) {
   const serve = game.service
   const gen = sim.run({ drill: 'rally', seed, ...serve }, hz)
@@ -64,11 +64,7 @@ function point(seed) {
       for (let j = 3; j < PLAYER_DOF; j++) rate = Math.max(rate, Math.abs(d.qvel[b + j]))
       load = Math.max(load, d.qfrc_constraint[b + 2])
       rise = Math.max(rise, p[2])
-      if (
-        p[2] > 0.02 &&
-        feet[player].every((g) => d.geom_xpos[3 * g + 2] > 0.02) &&
-        d.qfrc_constraint[b + 2] < 1
-      ) {
+      if (p[2] > 0.02 && shoeHeight[player](d) > 0.003) {
         air[player] += 1 / hz
         flight = Math.max(flight, air[player])
         off = Math.max(off, Math.abs(d.ctrl[b + 2]))

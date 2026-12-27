@@ -13,7 +13,7 @@ node film/sports.mjs basketball --record
 node film/sports.mjs badminton --record
 ```
 
-Both write to `artifacts/motion/v03/` by default. Set `FILM_DIR` for another output directory. To recut the tour, place the four 1080p60 workbench masters from the portfolio (`biped.mp4`, `quad.mp4`, `spot.mp4`, `arms.mp4`) beside the sports masters. Biped and Spot run at normal speed, Quadruped at 1.25× and Twin arms at 1.5×. Run `python3 film/tour.py artifacts/motion/v03` with Python 3.9 or later to write the MP4 and a Premiere-compatible XML timeline. The XML references local files. Relink them after moving the edit. Copy the reviewed tour to `public/media/robot-tour.mp4` to publish it.
+Both write to `artifacts/motion/v04/` by default. Set `FILM_DIR` for another output directory. To recut the tour, place the four 1080p60 workbench masters from the portfolio (`biped.mp4`, `quad.mp4`, `spot.mp4`, `arms.mp4`) beside the sports masters. Biped and Spot run at normal speed, Quadruped at 1.25× and Twin arms at 1.5×. Run `python3 film/tour.py artifacts/motion/v04` with Python 3.9 or later to write the MP4 and a Premiere-compatible XML timeline. The XML references local files. Relink them after moving the edit. Copy the reviewed tour to `public/media/robot-tour.mp4` to publish it.
 
 ## Earlier films
 

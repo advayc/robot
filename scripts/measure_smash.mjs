@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import load from '@mujoco/mujoco'
 import { createRally } from '../src/arena/side-on-badminton/rally.js'
+import { soleClearance } from '../src/arena/side-on-badminton/sole.js'
 
 const seeds = [1, 145, 901, 7311417, 1021215659, 2661747186, 3049024143, 25]
 const hz = 2000
@@ -13,6 +14,7 @@ export function measureSmash(engine, sim, seed) {
   const pelvis = body('pelvis')
   const guide = body('left_wrist_yaw_link')
   const shoulder = body('left_shoulder_pitch_link')
+  const shoeHeight = soleClearance(engine, m, 0)
   const samples = []
   let hit, previous
   let upperBodyPeakRadS = 0
@@ -26,6 +28,10 @@ export function measureSmash(engine, sim, seed) {
     samples.push({
       time: d.time,
       speed,
+      comHeight: d.subtree_com[pelvis + 2],
+      clearance: shoeHeight(d),
+      support: d.qfrc_constraint[2],
+      motor: Math.abs(d.ctrl[2]),
       yaw: d.qpos[15],
       roll: d.qpos[29],
       lead: d.xpos[guide + 2] - d.xpos[shoulder + 2],
@@ -36,8 +42,24 @@ export function measureSmash(engine, sim, seed) {
   const stroke = samples.filter((s) => s.time >= hit.time - 0.28 && s.time <= hit.time + 0.22)
   const follow = stroke.filter((s) => s.time > hit.time + 0.04)
   const peak = stroke.reduce((a, b) => (a.speed > b.speed ? a : b))
+  // Measure the free flight containing contact. A heel lift or a deeper
+  // squat alone must not count as an increase in jump height.
+  const off = samples.findLastIndex((s) => s.time < hit.time && s.clearance <= 0.003)
+  const on = samples.findIndex((s) => s.time > hit.time && s.clearance <= 0.003)
+  if (off < 0 || on <= off + 1) throw Error('Incomplete flight for feed ' + seed)
+  const flight = samples.slice(off + 1, on)
+  const apex = flight.reduce((a, b) => (a.comHeight > b.comHeight ? a : b))
   const arc = (angles) => ((Math.max(...angles) - Math.min(...angles)) * 180) / Math.PI
   return {
+    riseFromReadyM: apex.comHeight - samples[0].comHeight,
+    riseFromTakeoffM: apex.comHeight - flight[0].comHeight,
+    peakClearanceM: Math.max(...flight.map((s) => s.clearance)),
+    flightSeconds: flight.length / hz,
+    flightMotorPeakN: Math.max(...flight.map((s) => s.motor)),
+    peakSupportN: Math.max(...samples.map((s) => s.support)),
+    contactHeightM: hit.position[2],
+    contactAfterApexMs: 1000 * (hit.time - apex.time),
+    downwardMps: -hit.exitVelocity[2],
     waistArcDeg: arc(stroke.map((s) => s.yaw)),
     wristRollArcDeg: arc(stroke.map((s) => s.roll)),
     guideAboveShoulderM: Math.max(...stroke.map((s) => s.lead)),

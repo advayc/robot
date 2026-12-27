@@ -1,8 +1,18 @@
 import { overheadSwing, strikeRates } from './smash.js'
+import { soleClearance } from './sole.js'
 import { groundedStroke } from './strokes.js'
 import attack from './smash.json' with { type: 'json' }
-import { block, blockIntercept, defense, prepareBlock } from './defense.js'
-import { footwork, plant, READY, SPLIT, PLAYER_DOF, SHUTTLE_OFFSET, LOWER_DOF } from './footwork.js'
+import { block, blockIntercept, BLOCK_PREP, defense, prepareBlock } from './defense.js'
+import {
+  footwork,
+  plant,
+  READY,
+  SPLIT,
+  JUMP_PREP,
+  PLAYER_DOF,
+  SHUTTLE_OFFSET,
+  LOWER_DOF,
+} from './footwork.js'
 import impact from './impact.json' with { type: 'json' }
 import calibration from '../../../reports/sports/badminton-learning/racket-calibration.json' with { type: 'json' }
 
@@ -19,6 +29,7 @@ export const TARGETS = {
   net: [0.35, 1.79],
 }
 const dt = 0.0005
+export const SMASH_HEIGHT = 1.99
 const guard = [
   0.03, -0.02, 0.12, -0.24, 0.29, 0.05, 0.1, 0.1, 0.03, 0.03, -0.79, -0.36, -0.41, 0.42, 0.68, 0.15, 0.2,
 ]
@@ -51,8 +62,8 @@ function solve(J, e, damping = 0.003) {
 export function smashVelocity(p, target) {
   const depth = 1 - p[1]
   const slope = clamp((target[0] - p[0]) / (target[1] - p[1]), -0.24, 0.24)
-  const speed = 12.65 / Math.hypot(1, slope)
-  return [speed * slope, speed, clamp(-1.47 + 1.35 * (depth - 1.16), -1.78, -0.73)]
+  const speed = 13.25 / Math.hypot(1, slope)
+  return [speed * slope, speed, clamp(-2.8 + 1.75 * (depth - 1.16), -3.24, -1.9)]
 }
 export function attackAction(p, incoming, target, policy = ZERO) {
   const outgoing = smashVelocity(p, target)
@@ -60,10 +71,10 @@ export function attackAction(p, incoming, target, policy = ZERO) {
   const a = h.map((x, i) => attack.bias[i] + attack.unit[i] * x)
   return [
     clamp(a[0] + policy.yaw, -0.28, 0.37),
-    clamp(a[1] + policy.pitch, -0.015, 0.235),
-    clamp(a[2] + policy.power, 6.5, 9.75),
+    clamp(a[1] + policy.pitch, -0.08, 0.17),
+    clamp(a[2] + policy.power, 7.3, 10.6),
     // Keep both feet inside the tested landing window for the scissor step.
-    clamp(a[3], 2.408, 2.474),
+    clamp(a[3], 3.211, 3.22),
   ]
 }
 function infer(model, inputs) {
@@ -151,6 +162,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
   const id = (kind, name) => engine.mj_name2id(m, kind, name)
   const shuttle = id(1, 'sports_shuttle')
   const faces = [0, 1].map((i) => id(5, 'racket_face' + i))
+  const shoeHeight = [0, 1].map((player) => soleClearance(engine, m, player))
   const torque = new engine.DoubleBuffer(m.nv)
   const acceleration = new Array(m.nv).fill(0)
   const motions = []
@@ -487,11 +499,9 @@ export function createRally(engine, xml, presets = calibration.settings) {
       d.qpos.set(current, PLAYER_DOF * player)
     }
     const dist = norm(difference(offset, current))
-    // Save 90 ms for a planted shot or 480 ms to load and jump.
-    const reachLimit = Math.max(
-      0.001,
-      jumping ? (travel - 0.48) * 1.1 : (travel - 0.09) * (counter ? 0.82 : 1.035),
-    )
+    // Finish the approach before the countermovement begins.
+    const plantTime = jumping ? JUMP_PREP : 0.09
+    const reachLimit = Math.max(0.001, (travel - plantTime) * (jumping ? 1.1 : counter ? 0.82 : 1.035))
     const destination = offset.map(
       (x, j) => current[j] + (x - current[j]) * Math.min(1, reachLimit / Math.max(0.0001, dist)),
     )
@@ -501,12 +511,12 @@ export function createRally(engine, xml, presets = calibration.settings) {
         ? READY
         : plant(destination[1] - current[1], counter?.backhand ?? stroke === 'backhand', p[2] > 1.36)
     const rel = [p[0] - destination[0], p[1] - destination[1], p[2] - finish[0]]
-    if (!initial && travel < (counter ? 0.33 : 0.43)) return false
+    if (!initial && travel < (counter ? BLOCK_PREP : 0.43)) return false
     const path = steps(
       current,
       destination,
       start,
-      hit - (jumping ? 0.48 : 0.09),
+      hit - plantTime,
       undefined,
       motions[player]?.finish,
       finish,
@@ -550,7 +560,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
     backhand: [1.13, 1.38, [-0.49, -2.91, -3.98], 1.07],
     clear: [1.465, 1.16, [0.04, -3.42, -4.63], 1.51],
     drop: [1.594, 1.08, [0.12, -2.41, -3.61], 0.85],
-    smash: [1.857, 1.075, [0.02, -2.36, -4.66], 0.55],
+    smash: [SMASH_HEIGHT, 1.075, [0.02, -2.36, -4.66], 0.55],
     net: [0.94, 0.63, [-0.03, -2.32, -4.11], 0.96],
   }
   // Browser training starts at the shipped calibration. Reset removes
@@ -656,16 +666,16 @@ export function createRally(engine, xml, presets = calibration.settings) {
       return
     }
     const high = last === 'lift' || last === 'clear'
-    const overhead = high && intercept(1.857)
+    const overhead = high && intercept(SMASH_HEIGHT)
     if (overhead && local(overhead.p, side)[1] > -0.9) {
       // Only attack a short lift when there is time to get behind it, plant
       // both feet and jump. Leave deeper lifts for a standing overhead.
-      const sample = intercept(1.857 + jitter(0.014))
+      const sample = intercept(SMASH_HEIGHT + jitter(0.014))
       if (sample) {
         const { p, v, t } = sample
         const [x, y] = local(p, side)
         const distance = Math.hypot(x - 0.155 - current[0], y + 0.74 - current[1])
-        if (y > -0.58 && y < 0.49 && t - d.time > 0.78 && distance < (t - d.time - 0.48) * 1.1) {
+        if (y > -0.58 && y < 0.49 && t - d.time > 0.78 && distance < (t - d.time - JUMP_PREP) * 1.1) {
           const sideLine = prior > 7 && random() < 0.58
           const dx = sideLine ? (random() < 0.5 ? -1.05 : 1.05) : random() < 0.55 ? -0.32 : 0.45
           const width = 0.5 + dx + jitter(0.09)
@@ -805,7 +815,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
               stroke: motions[player]?.stroke ?? 'block',
               airborne: Boolean(
                 motions[player]?.leap &&
-                d.qfrc_constraint[PLAYER_DOF * player + 2] < 1 &&
+                shoeHeight[player](d) > 0.003 &&
                 d.qpos[PLAYER_DOF * player + 2] > 0.08,
               ),
               exitSpeed: 0,

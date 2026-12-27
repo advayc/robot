@@ -14,6 +14,10 @@ test('the jump swing turns through contact and carries the racket across the bod
   try {
     for (const seed of [1, 145, 2661747186]) {
       const swing = measureSmash(engine, sim, seed)
+      assert.ok(swing.riseFromTakeoffM > 0.24 && swing.peakClearanceM > 0.29, 'body and feet rise')
+      assert.ok(swing.flightSeconds > 0.46 && swing.flightMotorPeakN === 0, 'unpowered flight')
+      assert.ok(Math.abs(swing.contactAfterApexMs) < 25, 'intercept near the apex')
+      assert.ok(swing.peakSupportN < 2500, 'control the floor load through push-off and landing')
       assert.ok(swing.waistArcDeg > 45 && swing.wristRollArcDeg > 40, 'load and rotate into the shot')
       assert.ok(Math.abs(swing.peakSpeedOffsetMs) < 10, 'string bed peaks near impact')
       assert.ok(swing.followThroughMinMps > 2, 'no pause in the first part of the follow-through')
