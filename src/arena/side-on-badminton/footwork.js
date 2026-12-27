@@ -244,14 +244,26 @@ export function footwork(engine, m, probe, solve) {
           : u < 0
             ? low + (high - low) * ((u + push) / push) ** 2
             : high + 4.905 * u * (span - u)
+      // Blend the airborne and planted sole targets over the last 6 cm
+      // of descent. A hard max here snapped both knees into flexion
+      // before the feet could take the load. Leave the floor push intact.
+      const lift = rise - high
+      const cushion = 0.06
+      const glide =
+        t > release + span / 2 && t < land + push && Math.abs(lift) < cushion
+          ? (lift + cushion) ** 2 / (4 * cushion)
+          : Math.max(0, lift)
+      // Reach down with both feet before braking. Without this extension
+      // the feet stay tucked too long and hit the court at higher speed.
+      const reach = 0.02 * Math.max(0, 1 - ((t - land) / push) ** 2) ** 3
       const q = stance.slice()
       q.splice(0, 3, ...at, rise)
       for (let foot = 0; foot < 2; foot++) {
         const sign = 2 * foot - 1
         const sole = [
           at[0] + 0.157 * sign,
-          at[1] + 0.012 + sign * (-0.039 + 0.11 * swap - 0.056 * tuck),
-          Math.max(0, rise - high) + (foot ? 0.066 : 0.098) * tuck,
+          at[1] + 0.012 + sign * (-0.039 + 0.11 * swap - (foot ? 0.056 : 0.081) * tuck),
+          glide - reach + (foot ? 0.066 : 0.098) * tuck,
         ]
         leg(q, foot, sole)
         q[7 + 6 * foot] += 0.36 * tuck

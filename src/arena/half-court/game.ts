@@ -5,6 +5,7 @@ import motor from './finish.json'
 import { planRebound, descent, plantTicks, reachHeight, type Jump } from './rebound'
 export { Ball, arc, board, dt, radius, rim, ring } from './dynamics'
 export { plays, type Play }
+export type PlayCall = Play | 'Drive & kick'
 type Phase = 'check' | 'swing' | 'drive' | 'gather' | 'flight' | 'rebound' | 'clear' | 'final'
 export const clamp = (x: number) => Math.max(0, Math.min(1, x))
 export const ease = (x: number) => {
@@ -39,6 +40,10 @@ export class Player {
   runningGather = 0
   spring: Jump
   dribble = 0
+  passLoad = 0
+  passFollow = 0
+  receiving = 0
+  openSide = 0
   dunk = 0
   hand = new V()
   readonly team: number
@@ -58,6 +63,10 @@ export class Player {
     this.yaw += Math.max(-dt * 6, Math.min(dt * 6, Math.atan2(Math.sin(angle), Math.cos(angle)) * 0.16))
   }
 
+  get landingBend() {
+    return Math.sin((Math.PI * this.landing) / 0.26) * 0.73
+  }
+
   rise() {
     if (this.vertical !== 0 || this.jump > 0) {
       this.jump += this.vertical * dt - (gravity * dt * dt) / 2
@@ -68,7 +77,7 @@ export class Player {
       }
     }
     if (this.landing > 0) {
-      this.bend = Math.sin((Math.PI * this.landing) / 0.26) * 0.73
+      this.bend = this.landingBend
       this.landing = Math.max(0, this.landing - dt)
     }
   }
@@ -92,7 +101,7 @@ export class HalfCourt {
   reboundJump = false
   secondChance = false
   private liveShot = false
-  private called = false
+  private call: PlayCall | null = null
   private support = this.players[5]
   private crash = this.players[2]
   private challenger?: Player
@@ -103,8 +112,19 @@ export class HalfCourt {
   private secured = new V()
   private wonInAir = false
   play: Play = 'Jump shot'
-  next: Play | null = null
+  next: PlayCall | null = null
   timing: number | null = null
+  get playName() {
+    // The opening drive uses layup footwork until the weak-side defender helps.
+    if (
+      this.call === 'Drive & kick' &&
+      !this.secondChance &&
+      this.passes < 2 &&
+      (this.phase === 'swing' || this.phase === 'drive')
+    )
+      return this.call
+    return this.play
+  }
   get canRelease() {
     return this.phase === 'gather' && this.tick <= motor.release[this.style] - motor.contact
   }
@@ -167,16 +187,20 @@ export class HalfCourt {
     this.time = 0
   }
   private open() {
+    // Draw the weak-side defender into the lane. The driver still has to
+    // complete a dribble and find a clear outlet before making a second pass.
+    const call = this.next
+    const kick = call === 'Drive & kick'
     const { receiver, play } = choosePlay(
       this.players,
       this.handler,
       () => this.random(),
-      this.next,
+      kick ? 'Layup' : call,
       this.usage,
     )
     this.passes = 0
     this.secondChance = false
-    this.called = this.next !== null
+    this.call = call
     this.passer = this.handler
     this.shooter = receiver
     this.lane = receiver.pos.y >= 0 ? 1 : -1
@@ -184,7 +208,7 @@ export class HalfCourt {
     this.coverage = this.random()
     this.crash = this.players.find((p) => p.team === this.team && p !== this.passer && p !== receiver)!
     this.support = this.players[(1 - this.team) * 3 + (this.crash.id % 3)]
-    this.helper = this.driving && this.coverage > 0.62
+    this.helper = kick || (this.driving && this.coverage > 0.62)
     // Space the far side for a kick-out. A player steps inside the arc
     // when the on-ball defender has already taken away the outside lane.
     this.outlet.copy(finishSpot('Three-pointer', -this.lane))
@@ -343,7 +367,7 @@ export class HalfCourt {
     // Read actual closing distance after a live dribble. A called finish
     // always stays with the designated shooter.
     if (
-      this.called ||
+      (this.call !== null && this.call !== 'Drive & kick') ||
       !this.helper ||
       !this.driving ||
       this.passes !== 1 ||
@@ -377,9 +401,16 @@ export class HalfCourt {
     const t = this.time,
       from = this.handler,
       to = this.shooter
-    from.reach = 1 - ease((t - 0.32) / 0.25)
+    // Load into the throw before the eight contact ticks, then let both
+    // hands travel beyond the release while the ball flies independently.
+    from.passLoad = ease(t / 0.2) * (1 - ease((t - 0.23) / 0.15))
+    from.passFollow = ease((t - 38 * dt) / 0.098) * (1 - ease((t - 0.49) / 0.19))
+    from.reach = 1 - ease((t - 0.41) / 0.27)
     from.dribble = this.passes > 0 ? 1 - ease(t / 0.18) : 0
-    to.reach = ease((t - 0.24) / 0.35)
+    const bearing = Math.atan2(from.pos.y - to.pos.y, from.pos.x - to.pos.x) - to.yaw
+    to.openSide = Math.atan2(Math.sin(bearing), Math.cos(bearing))
+    to.receiving = ease((t - 0.08) / 0.33)
+    to.reach = ease((t - 0.16) / 0.36)
     this.catchPoint.copy(point(to, 0.44, -0.08, 1.36))
     to.hand.copy(this.catchPoint)
     if (this.tick <= 30) {
@@ -776,6 +807,8 @@ export class HalfCourt {
           ? ease((0.54 - p.pos.distanceTo(this.attack)) / 0.35)
           : 0
       p.board = Math.max(0, p.board - dt * 6)
+      p.receiving = Math.max(0, p.receiving - dt * 5)
+      p.passLoad = p.passFollow = 0
       p.guard += ((p.team === this.team ? 0 : 1) - p.guard) * 0.09
       p.reach = p.drive = p.lift = p.follow = p.bend = p.dribble = p.dunk = 0
       const low = this.rotateInside && p === this.support

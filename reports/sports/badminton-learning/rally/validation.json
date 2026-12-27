@@ -43,10 +43,10 @@
       ],
       "corkFace": 111,
       "positiveNetMargins": 110,
-      "minNetMarginMetres": 0.0825,
-      "meanExitSpeedMps": 9.431,
-      "meanVerticalExitMps": 5.3876,
-      "maxJointSpeedRadPerSec": 17.746
+      "minNetMarginMetres": 0.0813,
+      "meanExitSpeedMps": 9.4316,
+      "meanVerticalExitMps": 5.3864,
+      "maxJointSpeedRadPerSec": 20.2107
     },
     "serve": {
       "blue": 12,
@@ -101,7 +101,7 @@
       "corkFace": 12,
       "positiveNetMargins": 12,
       "minNetMarginMetres": 0.1112,
-      "meanExitSpeedMps": 8.3547,
+      "meanExitSpeedMps": 8.3546,
       "meanVerticalExitMps": 2.9529,
       "maxJointSpeedRadPerSec": 15.7951,
       "meanLandingErrorMetres": 0.1618
@@ -158,11 +158,11 @@
       ],
       "corkFace": 12,
       "positiveNetMargins": 12,
-      "minNetMarginMetres": 0.1049,
-      "meanExitSpeedMps": 10.6867,
-      "meanVerticalExitMps": 4.8464,
-      "maxJointSpeedRadPerSec": 19.4516,
-      "meanLandingErrorMetres": 0.2892
+      "minNetMarginMetres": 0.1142,
+      "meanExitSpeedMps": 10.7147,
+      "meanVerticalExitMps": 4.866,
+      "maxJointSpeedRadPerSec": 19.6198,
+      "meanLandingErrorMetres": 0.2924
     },
     "clear": {
       "blue": 12,
@@ -187,11 +187,11 @@
       ],
       "corkFace": 12,
       "positiveNetMargins": 12,
-      "minNetMarginMetres": 0.8292,
-      "meanExitSpeedMps": 13.3429,
-      "meanVerticalExitMps": 8.8271,
-      "maxJointSpeedRadPerSec": 25.5116,
-      "meanLandingErrorMetres": 0.1828
+      "minNetMarginMetres": 0.8252,
+      "meanExitSpeedMps": 12.5016,
+      "meanVerticalExitMps": 8.299,
+      "maxJointSpeedRadPerSec": 22.6768,
+      "meanLandingErrorMetres": 0.4065
     },
     "drop": {
       "blue": 12,
@@ -245,11 +245,11 @@
       ],
       "corkFace": 12,
       "positiveNetMargins": 12,
-      "minNetMarginMetres": 0.1049,
-      "meanExitSpeedMps": 11.9146,
-      "meanVerticalExitMps": -1.4276,
-      "maxJointSpeedRadPerSec": 17.2491,
-      "meanLandingErrorMetres": 0.0654
+      "minNetMarginMetres": 0.0949,
+      "meanExitSpeedMps": 11.9322,
+      "meanVerticalExitMps": -1.4236,
+      "maxJointSpeedRadPerSec": 19.2914,
+      "meanLandingErrorMetres": 0.0865
     },
     "net": {
       "blue": 12,
@@ -277,7 +277,7 @@
       "minNetMarginMetres": 0.0151,
       "meanExitSpeedMps": 4.2182,
       "meanVerticalExitMps": 3.7862,
-      "maxJointSpeedRadPerSec": 2.9513,
+      "maxJointSpeedRadPerSec": 2.9515,
       "meanLandingErrorMetres": 0.0423
     }
   }

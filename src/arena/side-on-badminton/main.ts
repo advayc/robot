@@ -1,6 +1,7 @@
 import './side-on-badminton.css'
 import '../../site/shell'
 import { SideOnBadmintonView, type BadmintonCamera } from './renderer'
+import { RallyPlayback } from './playback'
 import { initTraining } from './training'
 import { feedSeed } from './training-loop'
 import { DRILLS } from './rally.js'
@@ -36,6 +37,7 @@ let view: SideOnBadmintonView | undefined,
   blue = 0,
   orange = 0,
   round = 0
+const playback = new RallyPlayback()
 const chosen = () => (game ? 'rally' : DRILLS.find((name) => name === mode.value))
 function selectMode(value: string) {
   mode.value = value
@@ -118,6 +120,7 @@ function post(message: WorkerCommand) {
 function start(isReplay = false) {
   if (!ready || running) throw Error('Finish or reset the current physical attempt')
   cancelNext()
+  playback.clear()
   replaying = isReplay
   recorded = false
   running = true
@@ -148,6 +151,7 @@ function start(isReplay = false) {
 function reset(clear = false, modeChanged = false) {
   if (!ready) throw Error('Physical solver is loading')
   cancelNext()
+  playback.clear()
   running = paused = recorded = replaying = false
   if (game || modeChanged) selectMode(mode.value)
   if (clear) {
@@ -194,7 +198,10 @@ function counts(hits = 0) {
 function read(frame: Frame) {
   const previousHits = lastFrame?.result.episodes
   lastFrame = frame
-  view?.update(frame)
+  if (frame.time === 0 || frame.finished || !running) {
+    playback.clear()
+    view?.update(frame)
+  } else playback.push(frame)
   const r = frame.result
   el('time').textContent = frame.time.toFixed(2) + ' s'
   if (frame.wallSeconds > 0.15) {
@@ -332,6 +339,8 @@ async function onReady(meta: RenderMeta, labels: string[]) {
   status('ready', game ? serviceLabel(game.service) : 'Ready to rally')
   setButtons()
   const draw = (now: number) => {
+    const pose = running && !paused && playback.sample(now, replaying || slow.checked ? 0.5 : 1)
+    if (pose) view?.update(pose.a, pose.b, pose.fraction)
     view?.render(now)
     requestAnimationFrame(draw)
   }
@@ -354,6 +363,8 @@ try {
         paused = false
       } else if (data.state === 'paused') {
         running = paused = true
+        playback.clear()
+        if (lastFrame) view?.update(lastFrame)
       } else if (data.state === 'finished') {
         running = paused = false
         if (!replaying && game?.winner === null) {

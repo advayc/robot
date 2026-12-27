@@ -82,6 +82,8 @@ export class SideOnBadmintonView {
   private awayRacket = new Map<number, T.Object3D>()
   private drill?: Frame['drill']
   private matrix = new T.Matrix4()
+  private endRotation = new T.Quaternion()
+  private endPosition = new T.Vector3()
   private trailGeo = new T.BufferGeometry()
   private trailBuffer = new Float32Array(3 * 361)
   private trail: T.Line
@@ -330,49 +332,62 @@ export class SideOnBadmintonView {
     this.observer.observe(canvas.parentElement!)
     this.resize()
   }
-  private pose(frame: Pose, bodies: Map<number, T.Group>, geoms: Map<number, T.Object3D>) {
+  private geomRotation(pose: Pose, i: number, rotation: T.Quaternion) {
+    const r = pose.geomMat
+    this.matrix.set(
+      r[i],
+      r[i + 1],
+      r[i + 2],
+      0,
+      r[i + 3],
+      r[i + 4],
+      r[i + 5],
+      0,
+      r[i + 6],
+      r[i + 7],
+      r[i + 8],
+      0,
+      0,
+      0,
+      0,
+      1,
+    )
+    return rotation.setFromRotationMatrix(this.matrix)
+  }
+  private pose(
+    bodies: Map<number, T.Group>,
+    geoms: Map<number, T.Object3D>,
+    frame: Pose,
+    end: Pose | undefined,
+    mix: number,
+  ) {
     for (const [id, group] of bodies) {
-      const a = id * 3,
-        b = id * 4
-      group.position.set(frame.bodyPos[a], frame.bodyPos[a + 1], frame.bodyPos[a + 2])
-      group.quaternion.set(
-        frame.bodyQuat[b + 1],
-        frame.bodyQuat[b + 2],
-        frame.bodyQuat[b + 3],
-        frame.bodyQuat[b],
-      )
+      const b = id * 4,
+        q = frame.bodyQuat
+      group.position.fromArray(frame.bodyPos, id * 3)
+      group.quaternion.set(q[b + 1], q[b + 2], q[b + 3], q[b])
+      if (end) {
+        const next = end.bodyQuat
+        group.position.lerp(this.endPosition.fromArray(end.bodyPos, id * 3), mix)
+        group.quaternion.slerp(this.endRotation.set(next[b + 1], next[b + 2], next[b + 3], next[b]), mix)
+      }
     }
     for (const [id, mesh] of geoms) {
-      const a = id * 3,
-        b = id * 9,
-        p = frame.geomPos,
-        R = frame.geomMat
-      mesh.position.set(p[a], p[a + 1], p[a + 2])
-      this.matrix.set(
-        R[b],
-        R[b + 1],
-        R[b + 2],
-        0,
-        R[b + 3],
-        R[b + 4],
-        R[b + 5],
-        0,
-        R[b + 6],
-        R[b + 7],
-        R[b + 8],
-        0,
-        0,
-        0,
-        0,
-        1,
-      )
-      mesh.quaternion.setFromRotationMatrix(this.matrix)
+      mesh.position.fromArray(frame.geomPos, id * 3)
+      this.geomRotation(frame, id * 9, mesh.quaternion)
+      if (end) {
+        mesh.position.lerp(this.endPosition.fromArray(end.geomPos, id * 3), mix)
+        mesh.quaternion.slerp(this.geomRotation(end, id * 9, this.endRotation), mix)
+      }
     }
   }
-  update(frame: Frame) {
-    this.pose(frame, this.bodyGroups, this.dynamic)
+  update(frame: Frame, end?: Frame, mix = 0) {
+    const time = end ? T.MathUtils.lerp(frame.time, end.time, mix) : frame.time
+    if (time > 0 && time === this.lastTime) return
+    this.canvas.dataset.presentedTime = String(time)
+    this.pose(this.bodyGroups, this.dynamic, frame, end, mix)
     this.opponent.visible = !!frame.opponent
-    if (frame.opponent) this.pose(frame.opponent, this.awayBodies, this.awayRacket)
+    if (frame.opponent) this.pose(this.awayBodies, this.awayRacket, frame.opponent, end?.opponent, mix)
     for (const { ankle, shadow } of this.footShadows) {
       if (!shadow.parent?.visible) continue
       this.delta.set(0.04, 0, -0.035).applyQuaternion(ankle.quaternion)
@@ -398,25 +413,25 @@ export class SideOnBadmintonView {
         this.cameraMove?.to ?? this.camera.position,
         this.cameraMove?.toTarget ?? this.orbit.target,
       )
-    if (frame.time === 0 || frame.time < this.lastTime) {
+    if (time === 0 || time < this.lastTime) {
       this.trailN = 0
       this.previousTime = -1
       this.lastTime = -1
     }
-    if (frame.time > this.lastTime) {
+    if (time > this.lastTime) {
       if (this.trailN === 361) {
         this.trailBuffer.copyWithin(0, 3)
         this.trailN--
       }
       // Use the last two 120 Hz samples or one 60 Hz sample. Never span a dropped frame.
-      const back = frame.time - this.previousTime < 0.021 ? 2 : 1
-      this.blurStart = frame.time - this.lastTime < 0.025 ? this.trailN - back : -1
+      const back = time - this.previousTime < 0.021 ? 2 : 1
+      this.blurStart = time - this.lastTime < 0.025 ? this.trailN - back : -1
       this.previousTime = this.lastTime
       this.dynamic.get(this.ballId)!.position.toArray(this.trailBuffer, 3 * this.trailN++)
       this.trailGeo.attributes.position.needsUpdate = true
       this.trailGeo.setDrawRange(0, this.trailN)
     }
-    this.lastTime = frame.time
+    this.lastTime = time
     this.drawDirty = true
   }
   private exposeShuttle() {

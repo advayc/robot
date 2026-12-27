@@ -280,7 +280,7 @@ export class CourtView {
         : wide
           ? new V(-0.26 + 0.22 * portrait, -1, 0.48 + 0.32 * portrait)
           : follow
-            ? new V(-0.42, -1, 0.37 + 0.15 * portrait)
+            ? new V(-0.95, -0.54, 0.49 + 0.15 * portrait)
             : new V(-0.58, -1, 0.36 + 0.2 * portrait)
     back.normalize()
     let setup = 0

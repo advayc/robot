@@ -1,9 +1,9 @@
 {
   "measured": {
     "modelSHA256": "5e26cb48bc5958d8f69d151fe63585962e17e7ea495fb3a997104dc4f42ab61b",
-    "rallySHA256": "07ff3a51730e0f6d601dca63ee17ba626cbef2a8d093c3245351dd7b0bdcad9d",
+    "rallySHA256": "22cf94407b4fdedbd2ba56187fe11c189f88ca3b78492fa7e4a09b5028167119",
     "gaitSHA256": "e996927f0275ac666705f46f8817c46d87f5c51193659525fdc71f8447ed61c2",
-    "footworkSHA256": "a800b73642872d3e12e25f086eceb49308e148935460887b2dc457b45654ec48"
+    "footworkSHA256": "44ddf032ba689166bc257a7f2c35bef6d69860d45a56bab86a3077c139686be2"
   },
   "settings": {
     "hz": 120,
@@ -29,57 +29,57 @@
   "showcase": {
     "seed": 1,
     "hits": 10,
-    "durationS": 9.9665,
+    "durationS": 9.964,
     "result": "in",
     "corkFaceHits": 10,
     "players": [
       {
-        "pathM": 4.83042,
-        "meanMps": 0.48508,
-        "lateralSpanM": 1.20888,
-        "depthSpanM": 1.37147,
-        "peakMps": 1.63871,
+        "pathM": 4.83755,
+        "meanMps": 0.48592,
+        "lateralSpanM": 1.2097,
+        "depthSpanM": 1.37728,
+        "peakMps": 1.65258,
         "steps": 29,
-        "peakLiftM": 0.05809,
-        "penetrationM": 0.00448,
-        "soleSlipMps": 0.02126,
-        "loadedSlipMps": 0.00626,
+        "peakLiftM": 0.05795,
+        "penetrationM": 0.00442,
+        "soleSlipMps": 0.02282,
+        "loadedSlipMps": 0.007,
         "airborneFraction": 0,
         "longestAirS": 0,
-        "meanGroundForceN": 308.40731,
-        "peakGroundForceN": 1012.8017,
+        "meanGroundForceN": 308.41692,
+        "peakGroundForceN": 1122.27322,
         "loadedFraction": 0.99916,
         "supportedHits": 5,
         "loadedHits": 5,
         "recovery": [
           0.28685,
-          0.7854,
-          0.396
+          0.78668,
+          0.39602
         ]
       },
       {
-        "pathM": 4.30014,
-        "meanMps": 0.43183,
-        "lateralSpanM": 1.13643,
-        "depthSpanM": 0.8089,
-        "peakMps": 1.34549,
-        "steps": 29,
-        "peakLiftM": 0.19179,
-        "penetrationM": 0.00326,
-        "soleSlipMps": 0.01888,
-        "loadedSlipMps": 0.00359,
-        "airborneFraction": 0.07023,
-        "longestAirS": 0.35,
-        "meanGroundForceN": 308.92086,
-        "peakGroundForceN": 1445.64388,
-        "loadedFraction": 0.92391,
+        "pathM": 4.29332,
+        "meanMps": 0.43125,
+        "lateralSpanM": 1.13285,
+        "depthSpanM": 0.80439,
+        "peakMps": 1.33804,
+        "steps": 31,
+        "peakLiftM": 0.19461,
+        "penetrationM": 0.00371,
+        "soleSlipMps": 0.01617,
+        "loadedSlipMps": 0.00324,
+        "airborneFraction": 0.07107,
+        "longestAirS": 0.358,
+        "meanGroundForceN": 307.84832,
+        "peakGroundForceN": 1424.50536,
+        "loadedFraction": 0.92559,
         "supportedHits": 3,
         "loadedHits": 3,
         "recovery": [
           0.17313,
-          0.00075,
-          0.47375,
-          0.50089
+          0.00084,
+          0.47018,
+          0.49541
         ]
       }
     ]
@@ -101,22 +101,22 @@
       9,
       9
     ],
-    "meanDurationS": 9.57158,
+    "meanDurationS": 9.569,
     "supportedHits": 93,
     "loadedHits": 93,
-    "recoveryChances": 77,
-    "meanRecoveryM": 0.31273,
-    "towardBase": 63,
+    "recoveryChances": 75,
+    "meanRecoveryM": 0.31911,
+    "towardBase": 61,
     "maxPerPlayerPoint": {
       "peakMps": {
         "seed": 7311417,
         "player": 0,
-        "value": 1.64406
+        "value": 1.64407
       },
       "peakGroundForceN": {
-        "seed": 1408492616,
-        "player": 1,
-        "value": 1839.79043
+        "seed": 3049024143,
+        "player": 0,
+        "value": 1760.19501
       },
       "penetrationM": {
         "seed": 4062928385,
@@ -124,32 +124,32 @@
         "value": 0.00412
       },
       "longestAirS": {
-        "seed": 2035119901,
-        "player": 0,
-        "value": 0.367
+        "seed": 1021215659,
+        "player": 1,
+        "value": 0.375
       },
       "loadedSlipMps": {
         "seed": 2661747186,
         "player": 1,
-        "value": 0.01555
+        "value": 0.01062
       }
     },
     "meanPerPlayerPoint": {
-      "pathM": 4.08306,
-      "meanMps": 0.4178,
-      "lateralSpanM": 1.22869,
-      "depthSpanM": 0.89882,
-      "peakMps": 1.5228,
-      "steps": 26.5,
-      "peakLiftM": 0.14911,
-      "penetrationM": 0.0031,
-      "soleSlipMps": 0.01733,
-      "loadedSlipMps": 0.00427,
-      "airborneFraction": 0.02764,
-      "longestAirS": 0.23956,
-      "meanGroundForceN": 307.97361,
-      "peakGroundForceN": 1323.6079,
-      "loadedFraction": 0.97057
+      "pathM": 4.07714,
+      "meanMps": 0.41719,
+      "lateralSpanM": 1.22886,
+      "depthSpanM": 0.89989,
+      "peakMps": 1.52283,
+      "steps": 27.29167,
+      "peakLiftM": 0.15093,
+      "penetrationM": 0.00316,
+      "soleSlipMps": 0.01667,
+      "loadedSlipMps": 0.00345,
+      "airborneFraction": 0.02771,
+      "longestAirS": 0.2399,
+      "meanGroundForceN": 306.27228,
+      "peakGroundForceN": 1277.22635,
+      "loadedFraction": 0.97034
     }
   },
   "baseline": {
