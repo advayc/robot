@@ -151,8 +151,14 @@ try {
   assert.equal(await page.locator('#sports a[href="/humanoid-defense"]').count(), 1)
   await page.locator('#showcase a[href="/arena"]').click()
   await page.waitForURL(origin + '/arena')
-  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
-  assert.equal(await page.locator('#court').getAttribute('data-mapped-bodies'), '180')
+  await page.waitForFunction(
+    () => document.querySelector('#arena-status')?.dataset.state === 'ready',
+    null,
+    { timeout: 180000 },
+  )
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-mapped-bodies'), '30')
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-controller'), 'trained')
+  assert.ok(await page.locator('#match').isHidden())
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Humanoid Arena/mobile fit')
   assert.equal(await page.locator('.research-breadcrumb a[href="/research#sports"]').count(), 1)
   assert.deepEqual(await page.locator('.arena-sports a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/arena', '/arena/badminton-return'])

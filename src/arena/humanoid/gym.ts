@@ -7,8 +7,9 @@ import type { MjData, MjModel } from '@mujoco/mujoco'
 import type { Engine } from '../../sim/physics'
 import { geometry, flatLine } from '../view'
 import { maple, courtWalls } from './court'
+import { BasketNet } from './net'
 
-export type GymCamera = 'wide' | 'court' | 'close' | 'side' | 'top' | 'grip'
+export type GymCamera = 'wide' | 'court' | 'close' | 'side' | 'top' | 'grip' | 'follow' | 'rim'
 export type G1Visual = { renderedBodies: string[]; visualTriangles: number; glbSha256: string }
 export type GymPhysics = { m: MjModel; d: MjData; time: number }
 type Player = { prefix: string; name: string }
@@ -17,6 +18,7 @@ type Spec = {
   ballGeom: string
   hoopBody?: string
   singleShot?: boolean
+  trackShot?: boolean
   sport?: 'badminton'
   equipmentBodies?: string[]
   gymBounds?: [number, number]
@@ -183,10 +185,16 @@ export class HumanoidGym {
   private bodyGroups = new Map<number, T.Group>()
   private wrists: T.Group[] = []
   private gripTarget = new T.Vector3()
+  private shotHoop?: T.Vector3
+  private ballGeom: number
+  private crossed = false
+  private caught = false
+  private followTarget = new T.Vector3()
   private ball?: T.Mesh
   private dynamic = new Map<number, T.Mesh>()
   private matrix = new T.Matrix4()
   private net = new T.Group()
+  private cords?: BasketNet
   private floor: T.Mesh
   private trace = new T.BufferGeometry()
   private traceCoords = new Float32Array(3 * 500)
@@ -202,7 +210,6 @@ export class HumanoidGym {
   private moving?: { start: number; from: T.Vector3; to: T.Vector3; old: T.Vector3; target: T.Vector3 }
   private userCamera = false
   private dirty = true
-  private track = false
   constructor(
     private canvas: HTMLCanvasElement,
     engine: Engine,
@@ -225,13 +232,25 @@ export class HumanoidGym {
     this.scene.environmentIntensity = 0.42
     pmrem.dispose()
     environment.dispose()
-    this.scene.background = new T.Color(0x253752)
+    this.scene.background = new T.Color(spec.trackShot ? 0x13233a : 0x253752)
     this.scene.add(new T.HemisphereLight(0xeaf2fa, 0xc5a986, 0.92))
     const key = new T.DirectionalLight(0xfff6e8, 2.26)
     key.position.set(2.2, -4, 5)
     key.target.position.set(0.6, 0, 0)
+    if (spec.trackShot) {
+      key.position.set(3, -5, 8)
+      key.target.position.set(1.8, 0, 1)
+    }
     key.castShadow = true
-    Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.1, far: 14 })
+    const span = spec.trackShot ? 4.5 : 3
+    Object.assign(key.shadow.camera, {
+      left: -span,
+      right: span,
+      top: span,
+      bottom: -span,
+      near: 0.1,
+      far: 14,
+    })
     key.shadow.camera.updateProjectionMatrix()
     key.shadow.mapSize.set(1536, 1536)
     key.shadow.normalBias = 0.006
@@ -286,8 +305,15 @@ export class HumanoidGym {
     const hoop = spec.hoopBody ? engine.mj_name2id(m, 1, spec.hoopBody) : -1
     const equipment = new Set((spec.equipmentBodies ?? []).map((n) => engine.mj_name2id(m, 1, n)))
     const ballId = engine.mj_name2id(m, 5, spec.ballGeom)
+    this.ballGeom = ballId
     if (ballId < 0 || (this.sport !== 'badminton' && hoop < 1) || equipment.has(-1))
       throw new Error('Missing physical sports equipment.')
+    if (spec.trackShot) {
+      this.shotHoop = new T.Vector3().fromArray(world.d.xpos, hoop * 3)
+      canvas.dataset.hoopHeight = String(this.shotHoop.z)
+      canvas.dataset.shotDistance = String(this.shotHoop.x)
+      canvas.dataset.ballDiameter = String(2 * m.geom_size[ballId * 3])
+    }
     for (let i = 0; i < m.ngeom; i++) {
       const body = m.geom_bodyid[i]
       if (i === floorId || this.bodyGroups.has(body)) continue
@@ -310,7 +336,8 @@ export class HumanoidGym {
           roughness: isBall ? 0.84 : isBoard ? 0.18 : 0.36,
           metalness: isBall || isBoard ? 0 : 0.2,
           transparent: isBoard || net || stringbed,
-          opacity: net ? 0.12 : stringbed ? 0.36 : isBoard ? 0.65 : 1,
+          opacity: net ? 0.12 : stringbed ? 0.36 : isBoard ? (spec.trackShot ? 0.29 : 0.65) : 1,
+          depthWrite: !isBoard || !spec.trackShot,
         }),
       )
       if (isBall) this.ball = mesh
@@ -329,26 +356,8 @@ export class HumanoidGym {
       const rp = world.d.geom_xpos.slice(rimId * 3, rimId * 3 + 3) as Float64Array
       const radius = Math.hypot(rp[0] - hp[0], rp[1] - hp[1])
       const r = radius || 0.22
-      const cords: T.Vector3[] = []
-      const loops = [1, 0.89, 0.78, 0.68, 0.61, 0.57]
-      const node = (i: number, level: number) => {
-        const angle = ((i + level / 2) * Math.PI) / 7
-        return new T.Vector3(
-          r * loops[level] * Math.cos(angle),
-          r * loops[level] * Math.sin(angle),
-          -0.052 * level,
-        )
-      }
-      for (let level = 1; level < loops.length; level++) {
-        for (let i = 0; i < 14; i++)
-          cords.push(node(i, level - 1), node(i, level), node(i, level), node(i + 1, level - 1))
-      }
-      this.net.add(
-        new T.LineSegments(
-          new T.BufferGeometry().setFromPoints(cords),
-          new T.LineBasicMaterial({ color: 0xf4f0e8 }),
-        ),
-      )
+      this.cords = new BasketNet(r, spec.trackShot ? 0.08 : 0.052)
+      this.net.add(this.cords.mesh)
       if (this.singleShot) {
         const bracket = new T.MeshStandardMaterial({ color: 0xd3530f, metalness: 0.33, roughness: 0.47 })
         const support = new T.Mesh(new T.BoxGeometry(0.35 - r, 0.078, 0.021), bracket)
@@ -374,7 +383,9 @@ export class HumanoidGym {
     this.trail.frustumCulled = false
     this.trail.visible = false
     this.scene.add(this.trail)
-    this.baseTarget = new T.Vector3(...(spec.cameraTarget ?? [0.48, 0, this.singleShot ? 0.79 : 0.7]))
+    this.baseTarget = this.shotHoop
+      ? new T.Vector3(this.shotHoop.x * 0.47, this.shotHoop.y * 0.5, this.shotHoop.z * 0.55)
+      : new T.Vector3(...(spec.cameraTarget ?? [0.48, 0, this.singleShot ? 0.79 : 0.7]))
     this.camera.up.set(0, 0, 1)
     this.camera.position.set(2.5, -3.7, 2.1)
     this.orbit = new OrbitControls(this.camera, canvas)
@@ -383,7 +394,7 @@ export class HumanoidGym {
     this.orbit.dampingFactor = 0.12
     this.orbit.minDistance = this.singleShot ? 0.44 : 1.4
     this.orbit.maxDistance = this.sport === 'badminton' ? 28 : 12
-    this.orbit.maxPolarAngle = Math.PI / 2 - 0.045
+    this.orbit.maxPolarAngle = Math.PI / 2 - (this.shotHoop ? 0 : 0.045)
     this.orbit.addEventListener('start', () => {
       this.moving = undefined
       this.userCamera = true
@@ -443,8 +454,9 @@ export class HumanoidGym {
   private basketballPaint(hx: number, hy: number, x: number, y: number) {
     const z = 0.0035,
       white = 0xf8f5e9,
-      blue = 0x365d78
-    const line = (a: number, b: number, c: number, d: number, color: number, width = 0.022) => {
+      blue = 0x365d78,
+      width = this.shotHoop ? 0.05 : 0.022
+    const line = (a: number, b: number, c: number, d: number, color: number) => {
       const length = Math.hypot(c - a, d - b)
       if (!length) return
       const stripe = new T.Mesh(new T.PlaneGeometry(length, width), new T.MeshBasicMaterial({ color }))
@@ -452,31 +464,44 @@ export class HumanoidGym {
       stripe.rotation.z = Math.atan2(d - b, c - a)
       this.scene.add(stripe)
     }
-    const extentX = Math.min(x - 0.1, Math.max(hx + 0.5, 2)),
-      extentY = Math.min(y - 0.12, 2.6)
-    const left = -Math.min(x - 0.1, 3.8)
+    const extentX = this.shotHoop ? hx + 1.575 : Math.min(x - 0.1, Math.max(hx + 0.5, 2)),
+      extentY = this.shotHoop ? y - 0.12 : Math.min(y - 0.12, 2.6)
+    const left = this.shotHoop ? extentX - 14 : -Math.min(x - 0.1, 3.8)
     line(left, -extentY, extentX, -extentY, white)
     line(extentX, -extentY, extentX, extentY, white)
     line(extentX, extentY, left, extentY, white)
     line(left, extentY, left, -extentY, white)
-    const near = hx - 0.75,
-      far = hx + 0.48
+    const near = this.shotHoop ? extentX - 5.8 : hx - 0.75,
+      far = this.shotHoop ? extentX : hx + 0.48,
+      halfLane = this.shotHoop ? 2.45 : 0.46
     const key = new T.Mesh(
-      new T.PlaneGeometry(far - near, 0.92),
-      new T.MeshBasicMaterial({ color: blue, transparent: true, opacity: 0.22 }),
+      new T.PlaneGeometry(far - near, halfLane * 2),
+      new T.MeshBasicMaterial({ color: blue, transparent: true, opacity: this.shotHoop ? 0.78 : 0.22 }),
     )
     key.position.set((near + far) / 2, hy, z - 0.001)
     this.scene.add(key)
-    line(near, hy - 0.46, far, hy - 0.46, white)
-    line(near, hy + 0.46, far, hy + 0.46, white)
-    line(near, hy - 0.46, near, hy + 0.46, white)
+    line(near, hy - halfLane, far, hy - halfLane, white)
+    line(near, hy + halfLane, far, hy + halfLane, white)
+    line(near, hy - halfLane, near, hy + halfLane, white)
     const arc = (cx: number, cy: number, r: number, from: number, to: number) => {
       const stripe = new T.Mesh(
-        new T.RingGeometry(r - 0.0095, r + 0.0095, 72, 1, from, to - from),
+        new T.RingGeometry(r - width / 2, r + width / 2, 96, 1, from, to - from),
         new T.MeshBasicMaterial({ color: white }),
       )
       stripe.position.set(cx, cy, z)
       this.scene.add(stripe)
+    }
+    if (this.shotHoop) {
+      const angle = Math.acos(6.6 / 6.75)
+      for (const side of [-1, 1]) {
+        line(hx - 6.75 * Math.sin(angle), hy + side * 6.6, extentX, hy + side * 6.6, white)
+        line(hx, hy + side * 1.25, hx + 0.375, hy + side * 1.25, white)
+      }
+      arc(near, hy, 1.8, Math.PI / 2, (3 * Math.PI) / 2)
+      arc(hx, hy, 6.75, Math.PI / 2 + angle, (3 * Math.PI) / 2 - angle)
+      arc(hx, hy, 1.25, Math.PI / 2, (3 * Math.PI) / 2)
+      arc(left, 0, 1.8, -Math.PI / 2, Math.PI / 2)
+      return
     }
     arc(near, hy, 0.46, Math.PI / 2, (3 * Math.PI) / 2)
     arc(hx, hy, 1.85, Math.PI / 2, (3 * Math.PI) / 2)
@@ -485,6 +510,22 @@ export class HumanoidGym {
   private board(mesh: T.Mesh, size: number[]) {
     const [x, y, z] = size,
       face = -x - 0.001
+    if (this.shotHoop) {
+      const frame = new T.MeshStandardMaterial({ color: 0xfaf8ee })
+      for (const [w, h] of [
+        [y, z],
+        [0.295, 0.225],
+      ]) {
+        for (const sign of [-1, 1]) {
+          const side = new T.Mesh(new T.BoxGeometry(0.007, 0.034, 2 * h), frame)
+          side.position.set(face, sign * (w - 0.017), 0)
+          const edge = new T.Mesh(new T.BoxGeometry(0.007, 2 * w, 0.034), frame)
+          edge.position.set(face, 0, sign * (h - 0.017))
+          mesh.add(side, edge)
+        }
+      }
+      return
+    }
     for (const [w, h] of [
       [y, z],
       [y * 0.45, z * 0.46],
@@ -506,14 +547,47 @@ export class HumanoidGym {
   reset() {
     this.ntrace = 0
     this.lastTrace = -1
+    this.crossed = this.caught = false
+    this.cords?.reset()
     this.trace.setDrawRange(0, 0)
     this.sync()
     if (!this.userCamera) this.setCamera(this.cameraMode, false)
   }
   setTrail(on: boolean) {
-    this.track = on
     this.trail.visible = on
     this.dirty = true
+  }
+  private tracePoint(x: number, y: number, z: number) {
+    const i = this.ntrace * 3
+    this.traceCoords[i] = x
+    this.traceCoords[i + 1] = y
+    this.traceCoords[i + 2] = z
+    this.ntrace++
+    this.lastTrace = this.world.time
+    this.trace.setDrawRange(0, this.ntrace)
+    this.trace.getAttribute('position').needsUpdate = true
+  }
+  // Keep the flight curve independent of render rate, including on slow devices.
+  sampleFlight() {
+    const rim = this.shotHoop
+    if (!rim) return
+    const p = this.world.d.geom_xpos
+    const i = this.ballGeom * 3
+    if (this.crossed) {
+      if (this.caught)
+        this.cords?.step(
+          p[i] - rim.x,
+          p[i + 1] - rim.y,
+          p[i + 2] - rim.z,
+          this.world.m.geom_size[i],
+          this.world.m.opt.timestep,
+        )
+      return
+    }
+    if (this.world.time - this.lastTrace < 0.01 || this.ntrace >= 500) return
+    this.crossed = this.ntrace > 0 && p[i + 2] < rim.z && this.traceCoords[this.ntrace * 3 - 1] >= rim.z
+    this.caught = this.crossed && Math.hypot(p[i] - rim.x, p[i + 1] - rim.y) < 0.13
+    this.tracePoint(p[i], p[i + 1], p[i + 2])
   }
   sync(record = false) {
     const d = this.world.d,
@@ -550,19 +624,10 @@ export class HumanoidGym {
       )
       mesh.quaternion.setFromRotationMatrix(this.matrix)
     }
-    if (
-      record &&
-      this.ball &&
-      this.track &&
-      this.world.time - this.lastTrace >= 0.01 &&
-      this.ntrace < 500
-    ) {
+    if (this.cameraMode === 'follow' && !this.userCamera) this.followShot()
+    if (record && this.ball && this.world.time - this.lastTrace >= 0.01 && this.ntrace < 500) {
       const p = this.ball.position
-      this.traceCoords.set([p.x, p.y, p.z], this.ntrace * 3)
-      this.ntrace++
-      this.lastTrace = this.world.time
-      this.trace.setDrawRange(0, this.ntrace)
-      this.trace.getAttribute('position').needsUpdate = true
+      this.tracePoint(p.x, p.y, p.z)
     }
     this.dirty = true
   }
@@ -572,48 +637,61 @@ export class HumanoidGym {
     this.camera.position.sub(this.orbit.target).add(center)
     this.orbit.target.copy(center)
   }
+  private followShot() {
+    if (!this.shotHoop || !this.ball) return
+    // Lead the ball briefly, then hold on the rim as it falls through.
+    const ball = this.ball.position
+    const lock = this.crossed ? 1 : T.MathUtils.smoothstep(ball.x / this.shotHoop.x, 0.64, 0.98)
+    const target = this.followTarget.set(ball.x + 0.13, ball.y, ball.z - 0.075).lerp(this.shotHoop, lock)
+    this.camera.position.sub(this.orbit.target).add(target)
+    this.orbit.target.copy(target)
+  }
   setCamera(mode: GymCamera, animate = true) {
     this.cameraMode = mode
+    this.canvas.dataset.camera = mode
     this.userCamera = false
-    if (mode === 'grip' && this.wrists.length === 2) {
+    if ((mode === 'grip' && this.wrists.length === 2) || mode === 'follow') {
       this.moving = undefined
-      this.followHands()
+      if (mode === 'follow') this.followShot()
+      else this.followHands()
+      const angle =
+        mode === 'follow' ? new T.Vector3(-0.86, -2.16, 0.5) : new T.Vector3(0.44, -0.57, 0.13)
       this.camera.position
         .copy(this.orbit.target)
-        .addScaledVector(new T.Vector3(0.44, -0.57, 0.13), Math.max(1, 0.98 / this.camera.aspect))
+        .addScaledVector(angle, Math.max(1, 0.98 / this.camera.aspect))
       this.orbit.update()
       this.dirty = true
       return
     }
-    const target =
-      mode === 'wide'
-        ? this.wideTarget.clone()
-        : mode === 'close'
-          ? new T.Vector3(
-              this.sport === 'badminton' ? -2.12 : this.singleShot ? 0.24 : 0.1,
-              0,
-              this.singleShot ? 1.01 : 0.86,
-            )
-          : this.baseTarget.clone()
-    const offset =
-      mode === 'wide'
-        ? new T.Vector3(1.4, -this.wideDistance, this.wideDistance * 0.55)
-        : mode === 'close'
-          ? this.singleShot
-            ? new T.Vector3(0.62, -1.12, 0.25)
-            : new T.Vector3(1.55, -1.9, 0.68)
-          : mode === 'side'
-            ? new T.Vector3(0.15, -3.5, 0.55)
-            : mode === 'top'
-              ? new T.Vector3(0, -0.01, this.sport === 'badminton' ? 17 : 4.7)
-              : this.sport === 'badminton'
-                ? new T.Vector3(1.2, -7.8, 3.2)
-                : this.singleShot
-                  ? new T.Vector3(1.28, -2.55, 0.68)
-                  : new T.Vector3(2, -3.8, 1.55)
-    const to = target
-      .clone()
-      .addScaledVector(offset, Math.max(1, (this.singleShot ? 0.9 : 1.1) / this.camera.aspect))
+    const target = this.baseTarget.clone()
+    const offset = new T.Vector3()
+    const badminton = this.sport === 'badminton'
+    if (mode === 'rim' && this.shotHoop) {
+      target.copy(this.shotHoop).add(new T.Vector3(-0.28, 0, 0.05))
+      offset.set(-1.25, -1.9, 0.87)
+    } else if (mode === 'wide') {
+      target.copy(this.wideTarget)
+      offset.set(1.4, -this.wideDistance, this.wideDistance * 0.55)
+    } else if (mode === 'close') {
+      target.set(badminton ? -2.12 : this.singleShot ? 0.24 : 0.1, 0, this.singleShot ? 1.01 : 0.86)
+      if (this.shotHoop) offset.set(0.84, -1.61, 0.23)
+      else if (this.singleShot) offset.set(0.62, -1.12, 0.25)
+      else offset.set(1.55, -1.9, 0.68)
+    } else if (mode === 'side') offset.set(0.15, -3.5, 0.55)
+    else if (mode === 'top') offset.set(0, -0.01, badminton ? 17 : 4.7)
+    else if (this.shotHoop) offset.set(-3.35, -5.55, 0.18)
+    else if (badminton) offset.set(1.2, -7.8, 3.2)
+    else if (this.singleShot) offset.set(1.28, -2.55, 0.68)
+    else offset.set(2, -3.8, 1.55)
+    // Leave room for the score and cameras on portrait screens and tablets.
+    const scale =
+      this.shotHoop && mode === 'court'
+        ? Math.max(
+            0.98 / this.camera.aspect,
+            1.17 - 0.17 * T.MathUtils.smoothstep(this.camera.aspect, 1.45, 1.8),
+          )
+        : Math.max(1, (this.singleShot ? 0.9 : 1.1) / this.camera.aspect)
+    const to = target.clone().addScaledVector(offset, scale)
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       this.moving = {
         start: performance.now(),

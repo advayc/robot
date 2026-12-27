@@ -11,7 +11,7 @@ import {
   type Contract,
   type RenderMeta,
 } from '../src/arena/side-on-badminton/contract'
-import { createSideOnPhysics } from '../src/arena/side-on-badminton/physics.js'
+import { createSideOnPhysics, predictForehand } from '../src/arena/side-on-badminton/physics.js'
 const base = 'public/arena/side-on-badminton/',
   raw = readFileSync(base + 'g1-side-on-badminton.json'),
   contract = JSON.parse(raw.toString()) as Contract,
@@ -76,6 +76,13 @@ test('actual incremental shared worker matches locked nominal, passive and indep
   }
 })
 
+test('forehand steering adapts to the incoming lob even with the same racket face', () => {
+  const near = predictForehand([0.485, -0.51, 0.67, 0.78])
+  const far = predictForehand([0.485, -0.51, 0.74, 0.82])
+  assert.ok(near.yaw - far.yaw > 0.04)
+  assert.ok(near.lead > far.lead)
+})
+
 test('the live guard returns every feed, retains the racket and stabilizes the shuttle', async () => {
   ort.env.wasm.numThreads = 1
   const [engine, actor] = await Promise.all([
@@ -122,7 +129,7 @@ test('the live guard returns every feed, retains the racket and stabilizes the s
               (1 - 2 * (x * x + y * y)) * vz
             )
             const alignment = dot / Math.hypot(vx, vy, vz)
-            assert.ok(alignment > (d.time > 1.29 ? 0.99 : 0.35), 'shuttle tumbled at ' + d.time)
+            assert.ok(alignment > (d.time > 1.29 ? 0.99 : 0.5), 'shuttle tumbled at ' + d.time)
           }
           frames++
         }
@@ -142,6 +149,23 @@ test('the live guard returns every feed, retains the racket and stabilizes the s
       } else if (r.legalReturn) makes++
     }
     assert.equal(makes, 12, 'correct the handle angle across all changing lobs')
+
+    // Rotate the measured handle by 0.12 radians before warmup. This used to
+    // catch the net or leave the robot walking forward after a successful hit.
+    const rotated = structuredClone(contract.nominal)
+    const q = rotated.initialMeasuredMovingGripState.qpos
+    const [w, x, y, z] = q.slice(-4)
+    const a = Math.cos(0.06),
+      b = Math.sin(0.06)
+    q.splice(-4, 4, w * a - x * b, x * a + w * b, y * a + z * b, z * a - y * b)
+    rotated.coldShuttleQpos[1] += 0.02
+    const run = phys.run(await phys.prepare(rotated), 'active')
+    let step
+    do step = await run.next()
+    while (!step.done)
+    assert.ok(step.value.legalReturn && step.value.recovered)
+    assert.ok(step.value.maxGripDriftM < 0.02)
+    assert.ok(Math.hypot(...d.qvel.slice(0, 3)) < 0.1, 'settled back into guard')
   } finally {
     phys.close()
     await actor.release()
