@@ -75,3 +75,62 @@ test('actual incremental shared worker matches locked nominal, passive and indep
     phys.close()
   }
 })
+
+test('raised guard carries the free racket through the complete feed bank, including misses', async () => {
+  ort.env.wasm.numThreads = 1
+  const [engine, actor] = await Promise.all([
+    load(),
+    ort.InferenceSession.create(
+      new Uint8Array(readFileSync('public/policies/unitree-g1/velocity.onnx')),
+      { executionProviders: ['wasm'] },
+    ),
+  ])
+  const m = engine.MjModel.from_xml_string(readFileSync(base + 'g1-side-on-badminton.xml', 'utf8'))
+  const d = new engine.MjData(m)
+  const phys = createSideOnPhysics(engine, m, d, contract, actor, ort)
+  const face = 3 * engine.mj_name2id(m, 5, 'racket_face')
+  const hip = 3 * engine.mj_name2id(m, 5, 'right_hip_collision')
+  const handle = 3 * engine.mj_name2id(m, 5, 'racket_handle')
+  try {
+    let makes = 0
+    for (const feed of validateContract(contract)) {
+      const prepared = await phys.prepare(feed)
+      phys.reset(prepared)
+      assert.ok(d.geom_xpos[face + 2] > 0.95, 'racket begins raised')
+      assert.ok(
+        Math.hypot(...[0, 1, 2].map((i) => d.geom_xpos[handle + i] - d.geom_xpos[hip + i])) > 0.13,
+        'handle clears hip',
+      )
+      assert.deepEqual(Array.from(d.qpos.slice(57)), feed.coldShuttleQpos)
+      const attempt = async (hz: number) => {
+        const run = phys.run(prepared, 'active', hz)
+        let frames = 0
+        for (;;) {
+          const step = await run.next()
+          if (step.done) {
+            assert.equal(frames, 3 * hz)
+            return step.value
+          }
+          frames++
+        }
+      }
+      const r = await attempt(60)
+      assert.ok(r.retainedGrip && r.recovered && r.actualImpactPassivity)
+      assert.equal(r.longestGripSeconds, 3)
+      assert.ok(r.maxGripDriftM < 0.02)
+      assert.equal(r.impactEpisodes, 1)
+      if (feed.index === 'nominal') {
+        assert.ok(r.legalReturn)
+        assert.ok(
+          r.clearanceM !== null && r.clearanceM > 0.2,
+          'forehand lifts the standard feed clear of the net',
+        )
+        assert.deepEqual(r, await attempt(120), 'half speed must preserve every contact')
+      } else if (r.legalReturn) makes++
+    }
+    assert.ok(makes >= 11, 'preserve legal returns across changing lobs')
+  } finally {
+    phys.close()
+    await actor.release()
+  }
+})

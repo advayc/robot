@@ -183,11 +183,9 @@ export class Locomotion {
 
   *gesture(skill: Skill, side: number, both: boolean): Frames {
     const w = this.w
+    if (skill === 'stand') return yield* this.stand()
+    if (skill === 'sit' && this.crouched) return yield* hold(w, 0.15, 'Sit')
     yield* this.ready()
-    if (skill === 'stand') {
-      yield* this.stand()
-      return
-    }
     if (w.kind === 'spot') {
       if (skill === 'march') {
         for (let i = 0; i < 5; i++) yield* this.spotCycle(0, 0, 0, 1, 'March')

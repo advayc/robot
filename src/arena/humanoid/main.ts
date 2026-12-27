@@ -9,6 +9,7 @@ const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElem
 const btn = (id: string) => el<HTMLButtonElement>('gym-' + id)
 const checkbox = (id: string) => el<HTMLInputElement>('gym-' + id)
 const cmd = el<HTMLInputElement>('gym-command')
+const style = el<HTMLSelectElement>('gym-style')
 let world: HumanoidShotWorld | undefined, gym: HumanoidGym | undefined
 let contract: ShotContract | undefined
 let running = false,
@@ -25,6 +26,10 @@ function status(state: string, text: string) {
 }
 function buttons() {
   const ready = !!world && !!gym
+  style.disabled = !ready || running
+  checkbox('trail').disabled = !ready
+  for (const camera of document.querySelectorAll<HTMLButtonElement>('.gym-camera button'))
+    camera.disabled = !ready
   btn('shoot').disabled = !ready || running
   btn('pause').disabled = !ready || !running
   btn('pause').textContent = paused ? 'Resume' : 'Pause'
@@ -42,7 +47,14 @@ function readings() {
   el('gym-time').textContent = world.time.toFixed(2) + ' s'
   el('gym-time-scale').textContent = checkbox('slow').checked ? '½× slow' : '1×'
   el('gym-contact').textContent =
-    'Hands · ' + (r.left && r.right ? 'Both' : r.left ? 'Left' : r.right ? 'Right' : '—')
+    'Hands · ' +
+    (r.touchingLeft && r.touchingRight
+      ? 'Both'
+      : r.touchingLeft
+        ? 'Left'
+        : r.touchingRight
+          ? 'Right'
+          : 'Free')
   el('gym-rim').textContent =
     'Rim · ' + (r.crossing === null ? '—' : (100 * r.crossing).toFixed(1) + ' cm')
   const c = el('gym-canvas')
@@ -67,26 +79,28 @@ function reset(clear = false) {
   running = paused = recorded = false
   accumulator = 0
   el('gym-error').hidden = true
-  world.reset()
+  world.reset(style.value === 'arc' ? 'arc' : 'set')
   gym.reset()
+  el('gym-feedback').textContent = ''
   readings()
   if (clear) {
     makes = shots = 0
     score()
   }
-  status('ready', 'Ready · ball at hands')
+  status('ready', 'Ready to shoot')
   buttons()
 }
 function shoot() {
   if (!world || !gym || running) throw new Error('Finish or reset the current shot.')
-  world.reset()
+  world.reset(style.value === 'arc' ? 'arc' : 'set')
   gym.reset()
+  el('gym-feedback').textContent = ''
   readings()
   running = true
   paused = recorded = false
   accumulator = 0
   last = performance.now()
-  status('running', 'Physical shot in progress')
+  status('running', 'Taking the shot')
   buttons()
 }
 function togglePause(want?: boolean) {
@@ -94,7 +108,7 @@ function togglePause(want?: boolean) {
   paused = want ?? !paused
   accumulator = 0
   last = performance.now()
-  status(paused ? 'paused' : 'running', paused ? 'Paused' : 'Physical shot in progress')
+  status(paused ? 'paused' : 'running', paused ? 'Paused' : 'Taking the shot')
   buttons()
 }
 function safely(fn: () => void) {
@@ -107,6 +121,10 @@ function safely(fn: () => void) {
 btn('shoot').addEventListener('click', () => safely(shoot))
 btn('pause').addEventListener('click', () => safely(() => togglePause()))
 btn('reset').addEventListener('click', () => safely(() => reset()))
+style.addEventListener('change', () => safely(() => reset()))
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && running && !paused) togglePause(true)
+})
 checkbox('slow').addEventListener('change', readings)
 checkbox('trail').addEventListener('change', () => gym?.setTrail(checkbox('trail').checked))
 el('gym-coach').addEventListener('submit', (ev) => {
@@ -118,9 +136,11 @@ el('gym-coach').addEventListener('submit', (ev) => {
       .toLowerCase()
       .replace(/[.!?]+$/, '')
       .replace(/\s+/g, ' ')
-    if (['shoot', 'shoot the ball', 'take a shot'].includes(text)) {
+    if (['shoot', 'shoot the ball', 'take a shot', 'set shot', 'high arc'].includes(text)) {
+      if (!running && (text === 'set shot' || text === 'high arc'))
+        style.value = text === 'set shot' ? 'set' : 'arc'
       shoot()
-      feedback.textContent = 'Practice shot started.'
+      feedback.textContent = ''
     } else if (text === 'pause' || text === 'resume') {
       togglePause(text === 'pause')
       feedback.textContent = text === 'pause' ? 'Paused.' : 'Resumed.'
@@ -135,11 +155,11 @@ el('gym-coach').addEventListener('submit', (ev) => {
     feedback.textContent = e instanceof Error ? e.message : String(e)
   }
 })
-for (const mode of ['wide', 'court', 'close', 'side', 'top'] as GymCamera[]) {
+const cameras: GymCamera[] = ['wide', 'court', 'close', 'grip', 'side', 'top']
+for (const mode of cameras) {
   el('gym-camera-' + mode).addEventListener('click', () => {
     gym?.setCamera(mode)
-    for (const m of ['wide', 'court', 'close', 'side', 'top'])
-      el('gym-camera-' + m).setAttribute('aria-pressed', String(mode === m))
+    for (const m of cameras) el('gym-camera-' + m).setAttribute('aria-pressed', String(mode === m))
   })
 }
 function animate(now: number) {
@@ -170,7 +190,7 @@ function animate(now: number) {
               'The ball result is measured, but recovery did not pass. Reset to practice again.'
         }
       }
-      if (!world.finished && world.result.scored && !paused) status('made', 'Basket · recovering stance')
+      if (!world.finished && world.result.scored && !paused) status('made', 'Basket · recovering')
       gym.sync(true)
       readings()
       if (world.finished) {
@@ -205,6 +225,7 @@ async function init() {
       players: [{ prefix: '', name: 'G1' }],
       ballGeom: 'sports_ball',
       hoopBody: 'sports_hoop',
+      singleShot: true,
     })
     reset()
     requestAnimationFrame(animate)

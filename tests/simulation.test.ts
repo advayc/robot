@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { makeWorld, policy, roll, image } from './harness'
 import { Director } from '../src/sim/director'
+import { Locomotion } from '../src/sim/motion'
 import { distance, wrap, direction, type Robot } from '../src/sim/physics'
 import { layout, halfSpan, cubeColors, type Observation } from '../src/model/types'
 import { Teacher, readLessons } from '../src/model/teaching'
@@ -325,5 +326,32 @@ test('a cross-table carry clears the resting arm before the return and next gras
     assert.ok(Math.abs(w.body('blue').z - 0.0675) < 0.01)
   } finally {
     w.dispose()
+  }
+})
+
+test('a seated quadruped can stay down or rise in one balanced motion', async () => {
+  for (const [kind, servos] of [
+    ['quad', 4],
+    ['quad', 6],
+    ['spot', 4],
+  ] as const) {
+    const w = await makeWorld(kind, servos)
+    try {
+      const leg = new Locomotion(w)
+      const move = (skill: 'sit' | 'stand') => {
+        const before = w.steps
+        for (const _ of leg.gesture(skill, 1, false)) w.step()
+        return w.steps - before
+      }
+      move('sit')
+      const crouch = w.ctrl.slice()
+      move('sit')
+      assert.equal(leg.resting, true)
+      assert.deepEqual(w.ctrl, crouch)
+      assert.equal(move('stand'), Math.ceil(0.62 / w.dt) + Math.round(0.15 / w.dt))
+      assert.equal(leg.resting, false)
+    } finally {
+      w.dispose()
+    }
   }
 })

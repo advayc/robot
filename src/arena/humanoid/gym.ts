@@ -6,8 +6,9 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import type { MjData, MjModel } from '@mujoco/mujoco'
 import type { Engine } from '../../sim/physics'
 import { geometry, flatLine } from '../view'
+import { maple, courtWalls } from './court'
 
-export type GymCamera = 'wide' | 'court' | 'close' | 'side' | 'top'
+export type GymCamera = 'wide' | 'court' | 'close' | 'side' | 'top' | 'grip'
 export type G1Visual = { renderedBodies: string[]; visualTriangles: number; glbSha256: string }
 export type GymPhysics = { m: MjModel; d: MjData; time: number }
 type Player = { prefix: string; name: string }
@@ -15,6 +16,7 @@ type Spec = {
   players: Player[]
   ballGeom: string
   hoopBody?: string
+  singleShot?: boolean
   sport?: 'badminton'
   equipmentBodies?: string[]
   gymBounds?: [number, number]
@@ -31,32 +33,13 @@ function texture(w: number, h: number, draw: (c: CanvasRenderingContext2D) => vo
   t.anisotropy = 8
   return t
 }
-function maple() {
-  const t = texture(1024, 1024, (c) => {
-    const colors = ['#c7a06e', '#d0ac7c', '#d7b588', '#caa778', '#e2c49b', '#c69e70', '#d8ba91']
-    for (let y = 0; y < 1024; y += 18)
-      for (let x = -180; x < 1024; x += 180) {
-        const offset = ((y / 18) % 3) * 60,
-          idx = Math.floor((x + 180) * 11 + y * 19) % colors.length
-        c.fillStyle = colors[idx]
-        c.fillRect(x + offset, y, 179.6, 17.8)
-        c.fillStyle = '#9a754133'
-        c.fillRect(x + offset + 5, y + 7, 160, 0.65)
-        c.fillStyle = '#f0d7ad66'
-        c.fillRect(x + offset + 8, y + 13, 158, 0.55)
-      }
-  })
-  t.wrapS = t.wrapT = T.RepeatWrapping
-  t.repeat.set(3, 3)
-  return t
-}
 function ballSkin() {
   return texture(512, 256, (c) => {
     c.fillStyle = '#d9662b'
     c.fillRect(0, 0, 512, 256)
     for (let y = 4; y < 256; y += 7)
       for (let x = 4; x < 512; x += 7) {
-        c.fillStyle = '#ec874333'
+        c.fillStyle = '#f8a36355'
         c.beginPath()
         c.arc(x, y, 1.5, 0, Math.PI * 2)
         c.fill()
@@ -84,16 +67,39 @@ function ballSkin() {
     }
   })
 }
-export async function loadG1Visual(bytes: Uint8Array, spec: G1Visual) {
+export async function loadG1Visual(bytes: Uint8Array, spec: G1Visual, part: 'g1' | 'g1-hands' = 'g1') {
   const hash = await crypto.subtle.digest('SHA-256', new Uint8Array(bytes).buffer)
   const digest = Array.from(new Uint8Array(hash), (x) => x.toString(16).padStart(2, '0')).join('')
-  if (digest !== spec.glbSha256 || spec.renderedBodies.length !== 30 || spec.visualTriangles !== 393270)
+  const [links, triangles] = part === 'g1' ? [30, 393270] : [16, 338868]
+  if (
+    digest !== spec.glbSha256 ||
+    spec.renderedBodies.length !== links ||
+    spec.visualTriangles !== triangles
+  )
     throw new Error('G1 visual asset is incompatible.')
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   return (await loader.parseAsync(new Uint8Array(bytes).buffer, '')).scene
 }
-const material = (color: number, roughness = 0.7, metalness = 0) =>
-  new T.MeshStandardMaterial({ color, roughness, metalness })
+// The visual export has an open bezel where the sensor module sits.
+// Fit a smoked lens and two recessed cameras in the torso's local frame.
+export function addVisor(torso: T.Group) {
+  const glass = new T.MeshStandardMaterial({ color: 0x111b2a, metalness: 0.48, roughness: 0.22 })
+  const lens = new T.Mesh(new T.SphereGeometry(1, 40, 24), glass)
+  lens.position.set(0.006, 0, 0.401)
+  lens.scale.set(0.056, 0.052, 0.068)
+  torso.add(lens)
+  const rim = new T.MeshStandardMaterial({ color: 0x303d4d, roughness: 0.38, metalness: 0.6 })
+  const optics = new T.MeshStandardMaterial({ color: 0x132a3f, roughness: 0.12, metalness: 0.8 })
+  for (const y of [-0.019, 0.019]) {
+    const housing = new T.Mesh(new T.CylinderGeometry(0.007, 0.007, 0.004, 24).rotateZ(Math.PI / 2), rim)
+    housing.position.set(0.058, y, 0.396)
+    const camera = new T.Mesh(new T.SphereGeometry(0.0053, 20, 12), optics)
+    camera.scale.x = 0.42
+    camera.position.set(0.06, y, 0.396)
+    torso.add(housing, camera)
+  }
+}
+
 /** The scene is visual only. Every player group and all sports objects are
  * bound to actual MuJoCo positions; no animated prop or synthetic opponent. */
 export class HumanoidGym {
@@ -102,6 +108,8 @@ export class HumanoidGym {
   private camera = new T.PerspectiveCamera(40, 1, 0.015, 100)
   private orbit: OrbitControls
   private bodyGroups = new Map<number, T.Group>()
+  private wrists: T.Group[] = []
+  private gripTarget = new T.Vector3()
   private ball?: T.Mesh
   private dynamic = new Map<number, T.Mesh>()
   private matrix = new T.Matrix4()
@@ -113,6 +121,7 @@ export class HumanoidGym {
   private lastTrace = -1
   private trail: T.Line
   private cameraMode: GymCamera = 'court'
+  private singleShot: boolean
   private sport?: 'badminton'
   private baseTarget: T.Vector3
   private wideTarget: T.Vector3
@@ -129,22 +138,23 @@ export class HumanoidGym {
     manifest: G1Visual,
     spec: Spec,
   ) {
+    this.singleShot = spec.singleShot === true
     this.sport = spec.sport
     this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = T.PCFShadowMap
     this.renderer.outputColorSpace = T.SRGBColorSpace
     this.renderer.toneMapping = T.NeutralToneMapping
-    this.renderer.toneMappingExposure = 0.94
+    this.renderer.toneMappingExposure = 0.95
     const pmrem = new T.PMREMGenerator(this.renderer),
       environment = new RoomEnvironment()
     this.scene.environment = pmrem.fromScene(environment, 0.03).texture
     this.scene.environmentIntensity = 0.42
     pmrem.dispose()
     environment.dispose()
-    this.scene.background = new T.Color(0x9099a2)
+    this.scene.background = new T.Color(0x253752)
     this.scene.add(new T.HemisphereLight(0xeaf2fa, 0xc5a986, 0.92))
-    const key = new T.DirectionalLight(0xffeed9, 2.8)
+    const key = new T.DirectionalLight(0xfff6e8, 2.26)
     key.position.set(2.2, -4, 5)
     key.target.position.set(0.6, 0, 0)
     key.castShadow = true
@@ -153,7 +163,7 @@ export class HumanoidGym {
     key.shadow.mapSize.set(1536, 1536)
     key.shadow.normalBias = 0.006
     this.scene.add(key, key.target)
-    const fill = new T.DirectionalLight(0xe0edff, 1.4)
+    const fill = new T.DirectionalLight(0xe0edff, 1.12)
     fill.position.set(-2, 2, 4)
     this.scene.add(fill)
     const parts = this.parts(visual, manifest)
@@ -164,7 +174,11 @@ export class HumanoidGym {
         if (id < 1 || this.bodyGroups.has(id))
           throw new Error('Missing actual G1 body ' + player.prefix + name)
         const group = original.clone(true)
-        if (name === 'torso_link') this.bib(group, playerIndex)
+        if (name === 'torso_link') {
+          this.bib(group, playerIndex)
+          if (this.singleShot) addVisor(group)
+        }
+        if (this.singleShot && name.endsWith('wrist_yaw_link')) this.wrists.push(group)
         this.bodyGroups.set(id, group)
         this.scene.add(group)
       }
@@ -179,7 +193,7 @@ export class HumanoidGym {
     this.floor = new T.Mesh(
       new T.PlaneGeometry(x * 2, y * 2),
       new T.MeshStandardMaterial({
-        map: this.sport === 'badminton' ? null : maple(),
+        map: this.sport === 'badminton' ? null : maple(2 * x, 2 * y),
         color: this.sport === 'badminton' ? 0x297467 : 0xffffff,
         roughness: 0.45,
         metalness: 0,
@@ -195,7 +209,7 @@ export class HumanoidGym {
         Math.hypot(x, y) * (this.sport === 'badminton' ? 2.35 : 1.45),
       ),
     )
-    this.buildGym(x, y)
+    courtWalls(this.scene, x, y)
     const hoop = spec.hoopBody ? engine.mj_name2id(m, 1, spec.hoopBody) : -1
     const equipment = new Set((spec.equipmentBodies ?? []).map((n) => engine.mj_name2id(m, 1, n)))
     const ballId = engine.mj_name2id(m, 5, spec.ballGeom)
@@ -242,26 +256,34 @@ export class HumanoidGym {
       const rp = world.d.geom_xpos.slice(rimId * 3, rimId * 3 + 3) as Float64Array
       const radius = Math.hypot(rp[0] - hp[0], rp[1] - hp[1])
       const r = radius || 0.22
-      for (let i = 0; i < 14; i++)
-        for (const dir of [-1, 1]) {
-          const a = (i * Math.PI) / 7,
-            b = a + dir * 0.21
-          this.net.add(
-            flatLine(
-              [
-                new T.Vector3(r * Math.cos(a), r * Math.sin(a), 0),
-                new T.Vector3(r * 0.8 * Math.cos(b), r * 0.8 * Math.sin(b), -0.13),
-                new T.Vector3(
-                  r * 0.65 * Math.cos(a + dir * 0.42),
-                  r * 0.65 * Math.sin(a + dir * 0.42),
-                  -0.25,
-                ),
-              ],
-              0xf0f2f2,
-              0.92,
-            ),
-          )
-        }
+      const cords: T.Vector3[] = []
+      const loops = [1, 0.89, 0.78, 0.68, 0.61, 0.57]
+      const node = (i: number, level: number) => {
+        const angle = ((i + level / 2) * Math.PI) / 7
+        return new T.Vector3(
+          r * loops[level] * Math.cos(angle),
+          r * loops[level] * Math.sin(angle),
+          -0.052 * level,
+        )
+      }
+      for (let level = 1; level < loops.length; level++) {
+        for (let i = 0; i < 14; i++)
+          cords.push(node(i, level - 1), node(i, level), node(i, level), node(i + 1, level - 1))
+      }
+      this.net.add(
+        new T.LineSegments(
+          new T.BufferGeometry().setFromPoints(cords),
+          new T.LineBasicMaterial({ color: 0xf4f0e8 }),
+        ),
+      )
+      if (this.singleShot) {
+        const bracket = new T.MeshStandardMaterial({ color: 0xd3530f, metalness: 0.33, roughness: 0.47 })
+        const support = new T.Mesh(new T.BoxGeometry(0.35 - r, 0.078, 0.021), bracket)
+        support.position.set((0.35 + r) / 2, 0, -0.005)
+        const plate = new T.Mesh(new T.BoxGeometry(0.016, 0.123, 0.087), bracket)
+        plate.position.set(0.334, 0, -0.012)
+        this.net.add(support, plate)
+      }
       this.net.position.set(hp[0], hp[1], hp[2])
       this.scene.add(this.net)
       this.basketballPaint(hp[0], hp[1], x, y)
@@ -279,14 +301,14 @@ export class HumanoidGym {
     this.trail.frustumCulled = false
     this.trail.visible = false
     this.scene.add(this.trail)
-    this.baseTarget = new T.Vector3(...(spec.cameraTarget ?? [0.48, 0, 0.7]))
+    this.baseTarget = new T.Vector3(...(spec.cameraTarget ?? [0.48, 0, this.singleShot ? 0.79 : 0.7]))
     this.camera.up.set(0, 0, 1)
     this.camera.position.set(2.5, -3.7, 2.1)
     this.orbit = new OrbitControls(this.camera, canvas)
     this.orbit.target.copy(this.baseTarget)
     this.orbit.enableDamping = true
     this.orbit.dampingFactor = 0.12
-    this.orbit.minDistance = 1.4
+    this.orbit.minDistance = this.singleShot ? 0.44 : 1.4
     this.orbit.maxDistance = this.sport === 'badminton' ? 28 : 12
     this.orbit.maxPolarAngle = Math.PI / 2 - 0.045
     this.orbit.addEventListener('start', () => {
@@ -314,8 +336,8 @@ export class HumanoidGym {
         if (adjusted.has(mat)) continue
         if (!(mat instanceof T.MeshStandardMaterial) || !['metal', 'black'].includes(mat.name))
           throw new Error('Unexpected G1 visual material')
-        mat.color.setHex(mat.name === 'metal' ? 0xbcc2c9 : 0x22272d)
-        mat.metalness = mat.name === 'metal' ? 0.57 : 0.04
+        mat.color.setHex(mat.name === 'metal' ? 0xe1e5ea : 0x1c2229)
+        mat.metalness = mat.name === 'metal' ? 0.31 : 0.04
         mat.roughness = mat.name === 'metal' ? 0.36 : 0.63
         adjusted.add(mat)
       }
@@ -330,7 +352,7 @@ export class HumanoidGym {
    * torso CAD. The head/black mechanism remain original and the mesh's
    * material/geometry changes nothing in the physics. */
   private bib(group: T.Group, number: number) {
-    const ink = number % 2 ? 0xa34132 : 0x244a70
+    const ink = number % 2 ? 0xa34132 : 0x245397
     group.traverse((obj) => {
       if (!(obj instanceof T.Mesh) || obj.name !== 'torso_link__metal') return
       const mat = (obj.material as T.MeshStandardMaterial).clone()
@@ -371,43 +393,6 @@ export class HumanoidGym {
       g.setIndex([0, 1, 2, 0, 2, 3])
       g.computeVertexNormals()
       group.add(new T.Mesh(g, mat))
-    }
-  }
-  private buildGym(x: number, y: number) {
-    // Walls, seat rows and trim are environmental visual detail only and lie
-    // outside the task's measured sports interaction area.
-    const wall = material(0xe6e7e4, 0.94),
-      padding = material(0x293f57, 0.75),
-      trim = material(0x9caebf, 0.82)
-    const box = (
-      sx: number,
-      sy: number,
-      sz: number,
-      px: number,
-      py: number,
-      pz: number,
-      mat: T.Material,
-    ) => {
-      const b = new T.Mesh(new T.BoxGeometry(sx, sy, sz), mat)
-      b.position.set(px, py, pz)
-      b.receiveShadow = true
-      this.scene.add(b)
-      return b
-    }
-    box(x * 2 + 0.3, 0.16, 4.5, 0, y + 0.13, 2.15, wall)
-    box(x * 2 + 0.3, 0.2, 1.25, 0, y + 0.035, 0.625, padding)
-    box(x * 2 + 0.3, 0.22, 0.09, 0, y + 0.025, 1.29, trim)
-    for (let a = -x + 0.5; a < x; a += 1.2) {
-      box(0.52, 0.06, 0.56, a, y + 0.025, 2.65, material(0xc5d8e4, 0.42))
-      box(0.54, 0.08, 0.025, a, y - 0.02, 2.97, trim)
-      box(0.54, 0.08, 0.025, a, y - 0.02, 2.33, trim)
-    }
-    // Low bleacher rows along the far boundary. No synthetic spectators.
-    for (let i = 0; i < 2; i++) {
-      const z = 0.16 + i * 0.19,
-        py = y - 0.38 + i * 0.2
-      box(x * 1.45, 0.23, 0.12, 0, py, z, material(i ? 0x566f84 : 0x8398a9, 0.62))
-      for (let a = -x * 0.65; a < x * 0.7; a += 0.9) box(0.035, 0.04, z, a, py, z / 2, padding)
     }
   }
   private meshGeometry(m: MjModel, i: number) {
@@ -488,18 +473,12 @@ export class HumanoidGym {
     line(near, hy + 0.46, far, hy + 0.46, white)
     line(near, hy - 0.46, near, hy + 0.46, white)
     const arc = (cx: number, cy: number, r: number, from: number, to: number) => {
-      for (let i = 0; i < 48; i++) {
-        const a = from + ((to - from) * i) / 48,
-          b = from + ((to - from) * (i + 1)) / 48
-        line(
-          cx + r * Math.cos(a),
-          cy + r * Math.sin(a),
-          cx + r * Math.cos(b),
-          cy + r * Math.sin(b),
-          white,
-          0.019,
-        )
-      }
+      const stripe = new T.Mesh(
+        new T.RingGeometry(r - 0.0095, r + 0.0095, 72, 1, from, to - from),
+        new T.MeshBasicMaterial({ color: white }),
+      )
+      stripe.position.set(cx, cy, z)
+      this.scene.add(stripe)
     }
     arc(near, hy, 0.46, Math.PI / 2, (3 * Math.PI) / 2)
     arc(hx, hy, 1.85, Math.PI / 2, (3 * Math.PI) / 2)
@@ -546,6 +525,7 @@ export class HumanoidGym {
       g.position.set(p[i * 3], p[i * 3 + 1], p[i * 3 + 2])
       g.quaternion.set(q[i * 4 + 1], q[i * 4 + 2], q[i * 4 + 3], q[i * 4])
     }
+    if (this.cameraMode === 'grip' && !this.userCamera) this.followHands()
     const gp = d.geom_xpos,
       r = d.geom_xmat
     for (const [i, mesh] of this.dynamic) {
@@ -588,28 +568,54 @@ export class HumanoidGym {
     }
     this.dirty = true
   }
+  private followHands() {
+    const center = this.gripTarget.lerpVectors(this.wrists[0].position, this.wrists[1].position, 0.5)
+    center.x += 0.075
+    this.camera.position.sub(this.orbit.target).add(center)
+    this.orbit.target.copy(center)
+  }
   setCamera(mode: GymCamera, animate = true) {
     this.cameraMode = mode
     this.userCamera = false
+    if (mode === 'grip' && this.wrists.length === 2) {
+      this.moving = undefined
+      this.followHands()
+      this.camera.position
+        .copy(this.orbit.target)
+        .addScaledVector(new T.Vector3(0.44, -0.57, 0.13), Math.max(1, 0.98 / this.camera.aspect))
+      this.orbit.update()
+      this.dirty = true
+      return
+    }
     const target =
       mode === 'wide'
         ? this.wideTarget.clone()
         : mode === 'close'
-          ? new T.Vector3(this.sport === 'badminton' ? -2.12 : 0.1, 0, 0.86)
+          ? new T.Vector3(
+              this.sport === 'badminton' ? -2.12 : this.singleShot ? 0.24 : 0.1,
+              0,
+              this.singleShot ? 1.01 : 0.86,
+            )
           : this.baseTarget.clone()
     const offset =
       mode === 'wide'
         ? new T.Vector3(1.4, -this.wideDistance, this.wideDistance * 0.55)
         : mode === 'close'
-          ? new T.Vector3(1.55, -1.9, 0.68)
+          ? this.singleShot
+            ? new T.Vector3(0.62, -1.12, 0.25)
+            : new T.Vector3(1.55, -1.9, 0.68)
           : mode === 'side'
             ? new T.Vector3(0.15, -3.5, 0.55)
             : mode === 'top'
               ? new T.Vector3(0, -0.01, this.sport === 'badminton' ? 17 : 4.7)
               : this.sport === 'badminton'
                 ? new T.Vector3(1.2, -7.8, 3.2)
-                : new T.Vector3(2, -3.8, 1.55)
-    const to = target.clone().addScaledVector(offset, Math.max(1, 1.1 / this.camera.aspect))
+                : this.singleShot
+                  ? new T.Vector3(1.28, -2.55, 0.68)
+                  : new T.Vector3(2, -3.8, 1.55)
+    const to = target
+      .clone()
+      .addScaledVector(offset, Math.max(1, (this.singleShot ? 0.9 : 1.1) / this.camera.aspect))
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       this.moving = {
         start: performance.now(),

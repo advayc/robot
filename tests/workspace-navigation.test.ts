@@ -6,7 +6,9 @@ test('every archived sports breadcrumb is balanced and contains only its archive
   let checked = 0
   for (const file of readdirSync('.').filter((path) => path.endsWith('.html'))) {
     const source = readFileSync(file, 'utf8')
-    const breadcrumb = source.match(/<nav class="arena-sports research-breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0]
+    const breadcrumb = source.match(
+      /<nav class="(?:arena-sports )?research-breadcrumb"[^>]*>[\s\S]*?<\/nav>/,
+    )?.[0]
     if (!breadcrumb) continue
     checked++
     const stack: string[] = []

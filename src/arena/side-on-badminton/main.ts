@@ -1,13 +1,14 @@
 import './side-on-badminton.css'
 import '../../site/shell'
 import { SideOnBadmintonView, type BadmintonCamera } from './renderer'
-import type { G1Visual } from '../humanoid/gym'
 import type { Frame, WorkerCommand, WorkerReply, RenderMeta } from './contract'
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById('bd-' + id) as T
 const feed = el<HTMLSelectElement>('feed'),
   mode = el<HTMLSelectElement>('mode'),
+  slow = el<HTMLInputElement>('slow'),
   command = el<HTMLInputElement>('command'),
   canvas = el<HTMLCanvasElement>('canvas')
+const cameras: BadmintonCamera[] = ['wide', 'court', 'player', 'top', 'shuttle', 'grip-camera']
 const buttons = ['start', 'pause', 'reset', 'command-run'].map((id) => el<HTMLButtonElement>(id))
 let view: SideOnBadmintonView | undefined,
   worker: Worker | undefined,
@@ -16,6 +17,7 @@ let view: SideOnBadmintonView | undefined,
   running = false,
   paused = false,
   recorded = false,
+  attempt = 0,
   score = 0,
   attempts = 0,
   displayStatus = 'loading'
@@ -25,7 +27,9 @@ function status(state: string, text: string) {
   el('status').textContent = text
 }
 function setButtons() {
-  feed.disabled = mode.disabled = !ready || running
+  feed.disabled = mode.disabled = slow.disabled = !ready || running
+  el<HTMLInputElement>('trail').disabled = !ready
+  for (const camera of cameras) el<HTMLButtonElement>(camera).disabled = !ready
   command.disabled = buttons[3].disabled = !ready
   buttons[0].disabled = !ready || running
   buttons[1].disabled = !running
@@ -48,8 +52,15 @@ function start() {
   recorded = false
   running = true
   paused = false
-  status('running', 'Physical return requested')
-  post({ type: 'start', index: Number(feed.value), passive: mode.value === 'passive' })
+  el('feedback').textContent = ''
+  status('running', 'Returning the shuttle')
+  post({
+    type: 'start',
+    attempt: ++attempt,
+    index: Number(feed.value),
+    passive: mode.value === 'passive',
+    slow: slow.checked,
+  })
   setButtons()
 }
 function reset(clear = false) {
@@ -59,7 +70,14 @@ function reset(clear = false) {
     score = attempts = 0
     counts()
   }
-  post({ type: 'reset', index: Number(feed.value), passive: mode.value === 'passive' })
+  el('feedback').textContent = ''
+  post({
+    type: 'reset',
+    attempt: ++attempt,
+    index: Number(feed.value),
+    passive: mode.value === 'passive',
+    slow: slow.checked,
+  })
   setButtons()
 }
 function pause() {
@@ -78,9 +96,12 @@ function read(frame: Frame) {
   el('time').textContent = frame.time.toFixed(2) + ' s'
   if (frame.wallSeconds > 0.15) {
     const speed = frame.time / frame.wallSeconds
-    el('speed').textContent = `Measured · ${speed.toFixed(2)}×${speed < 0.9 ? ' (slower)' : ''}`
-    el('speed').dataset.realtime = String(speed >= 0.9)
-  } else el('speed').textContent = 'Target · 1×'
+    el('speed').textContent = `Measured · ${speed.toFixed(2)}×`
+    el('speed').dataset.realtime = String(speed >= (slow.checked ? 0.45 : 0.9))
+  } else {
+    el('speed').textContent = slow.checked ? 'Target · ½×' : 'Target · 1×'
+    delete el('speed').dataset.realtime
+  }
   el('contact').textContent = 'Racket · ' + (r.active ? 'Active hit' : r.hit ? 'Passive hit' : '—')
   el('net').textContent = 'Net · ' + (r.outgoing === null ? '—' : `${(100 * r.outgoing).toFixed(1)} cm`)
   el('grip').textContent = frame.finished
@@ -111,6 +132,7 @@ buttons[0].addEventListener('click', () => safely(start))
 buttons[1].addEventListener('click', () => safely(pause))
 buttons[2].addEventListener('click', () => safely(() => reset()))
 feed.addEventListener('change', () => safely(() => reset()))
+slow.addEventListener('change', () => safely(() => reset()))
 mode.addEventListener('change', () => safely(() => reset()))
 el<HTMLInputElement>('trail').addEventListener('change', (ev) =>
   view?.setTrail((ev.target as HTMLInputElement).checked),
@@ -118,11 +140,10 @@ el<HTMLInputElement>('trail').addEventListener('change', (ev) =>
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && running && !paused) post({ type: 'pause' })
 })
-for (const camera of ['wide', 'court', 'player', 'top'] as BadmintonCamera[])
+for (const camera of cameras)
   el(camera).addEventListener('click', () => {
     view?.setCamera(camera)
-    for (const c of ['wide', 'court', 'player', 'top'])
-      el(c).setAttribute('aria-pressed', String(camera === c))
+    for (const c of cameras) el(c).setAttribute('aria-pressed', String(camera === c))
   })
 el('coach').addEventListener('submit', (ev) => {
   ev.preventDefault()
@@ -133,9 +154,11 @@ el('coach').addEventListener('submit', (ev) => {
       .replace(/[.!?]+$/, '')
       .replace(/\s+/g, ' ')
     if (['return', 'return the shuttle', 'hit the shuttle', 'start'].includes(c)) {
+      if (running) throw Error('Finish or reset the current return.')
       mode.value = 'active'
       start()
     } else if (['passive', 'passive control'].includes(c)) {
+      if (running) throw Error('Finish or reset the current return.')
       mode.value = 'passive'
       start()
     } else if (c === 'pause' || c === 'resume') {
@@ -147,21 +170,11 @@ el('coach').addEventListener('submit', (ev) => {
       throw Error(
         'This staged skill supports return, passive control, pause, resume and reset. Rallies are not qualified.',
       )
-    el('feedback').textContent = 'Command accepted.'
+    el('feedback').textContent = ''
   })
 })
 async function onReady(meta: RenderMeta, labels: string[]) {
-  const [manifest, bytes] = await Promise.all([
-    fetch('/embodiments/g1.json').then((x) => {
-      if (!x.ok) throw Error('Missing G1 visual manifest')
-      return x.json() as Promise<G1Visual>
-    }),
-    fetch('/embodiments/g1.glb').then(async (x) => {
-      if (!x.ok) throw Error('Missing official G1 visual')
-      return new Uint8Array(await x.arrayBuffer())
-    }),
-  ])
-  view = await SideOnBadmintonView.create(canvas, meta, bytes, manifest)
+  view = await SideOnBadmintonView.create(canvas, meta)
   for (const [i, label] of labels.entries()) {
     const option = document.createElement('option')
     option.value = String(i)
@@ -170,7 +183,7 @@ async function onReady(meta: RenderMeta, labels: string[]) {
   }
   ready = true
   if (lastFrame) view.update(lastFrame)
-  status('ready', 'Measured side-on cold grip ready')
+  status('ready', 'Ready to return')
   setButtons()
   const draw = (now: number) => {
     view?.render(now)
@@ -184,6 +197,8 @@ try {
     name: 'g1-side-on-badminton-physical-solver',
   })
   worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
+    // A previous feed can still be preparing when the next return starts.
+    if ('attempt' in data && data.attempt !== attempt) return
     if (data.type === 'error') error(data.message)
     else if (data.type === 'ready') void onReady(data.meta, data.labels).catch(error)
     else if (data.type === 'frame') read(data.frame)
@@ -206,7 +221,8 @@ try {
 } catch (e) {
   error(e)
 }
-window.addEventListener('pagehide', () => {
+window.addEventListener('pagehide', (event) => {
+  if (event.persisted) return
   worker?.terminate()
   view?.dispose()
 })

@@ -5,7 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
  * capsules, mass, inertia, contacts and solver poses are completely unchanged.
  * All details are constructed in the *compiled geom's* local frame. */
 // Keep the complete high incoming feed and player feet visible in the
-// default camera; a measured front-side close player view remains separate.
+// wide camera. Court and Player stay closer to the hand and net.
 export const COURT_CAMERA = { position: [-3.8, -5.4, 3.4], target: [0.6, 0.9, 2] } as const
 
 const material = (color: number, roughness = 0.78, metalness = 0) =>
@@ -91,7 +91,7 @@ export function racketHead(size: number[], rimRadius: number) {
   for (const sign of [-1, 1]) {
     const badge = mesh(
       new T.TubeGeometry(new Ellipse(a, b, sign * rimRadius * 0.42), 96, rimRadius * 0.12, 5, true),
-      material(0x7eaac4, 0.46, 0.12),
+      material(0xf07b40, 0.46, 0.12),
     )
     badge.name = 'visual-frame-trim'
     group.add(badge)
@@ -146,8 +146,8 @@ export function shuttleFeathers(vertices: number[]) {
   // Keep the feather surface within the collision polygon's apothem, not
   // merely its circumcircle. Slight inset also separates vane overlaps.
   const inset = Math.cos(Math.PI / 20) - 0.012
-  const layers = 10,
-    across = 8
+  const layers = 40,
+    across = 12
   for (let i = 0; i < 16; i++) {
     const angle = (i * 2 * Math.PI) / 16
     const center = (t: number) => angle + 0.12 * t
@@ -155,16 +155,17 @@ export function shuttleFeathers(vertices: number[]) {
     for (let j = 0; j <= layers; j++) {
       const s = j / layers
       // Narrow bases and rounded wide tips, with a little exposed quill.
-      const t = 0.1 + 0.9 * s
-      const width = (0.035 + 0.157 * Math.sin((Math.PI * s) / 2)) * (j === layers ? 0.85 : 1)
+      const t = 0.32 + 0.68 * s
+      const width = 0.231 * Math.min(1, 0.18 + s * 5)
       for (let k = 0; k <= across; k++) {
-        const v = 2 * (k / across) - 1
-        const tip = Math.pow(s, 8) * Math.pow(Math.abs(v), 2) * 0.025
+        const arc = Math.PI * (k / across - 0.5)
+        const v = Math.sin(arc)
+        const tip = Math.pow(s, 6) * (1 - Math.cos(arc)) * 0.078
         const u = t - tip
-        const r = radial(u) * inset - 0.0006 * Math.pow(Math.abs(v), 1.7) - (i % 2) * 0.0001
+        const r = radial(u) * inset - 0.001 * (v * v + 0.45 * v) - (v === 0 ? 0 : 0.00032)
         const p = point(u, center(u) + v * width, r)
         positions.push(p.x, p.y, p.z)
-        const light = 0.93 + 0.047 * s - 0.05 * Math.abs(v) - (i % 3) * 0.006
+        const light = (0.8 + 0.17 * s - 0.055 * v) * (v === 0 ? 1 : j % 2 ? 0.9 : 0.94)
         colors.push(light, light * 0.98, light * 0.925)
       }
       if (j === layers) continue
@@ -202,11 +203,31 @@ export function shuttleFeathers(vertices: number[]) {
   collar.position.z = lowerZ + 0.0006
   collar.name = 'visual-cork-collar'
   group.add(collar)
-  for (const t of [0.075, 0.15]) {
+  for (const t of [0.16, 0.29]) {
     const thread = mesh(new T.TorusGeometry(radial(t) * 0.947, 0.00043, 6, 64), material(0xd1c3a1, 0.85))
     thread.position.z = lowerZ + span * t
     thread.name = 'visual-binding-thread'
     group.add(thread)
   }
   return group
+}
+
+export function cork(radius: number) {
+  const leather = new T.MeshStandardMaterial({ color: 0xfff9ea, roughness: 0.92 })
+  const cap = new T.Mesh(
+    new T.SphereGeometry(radius, 40, 18, 0, 2 * Math.PI, Math.PI / 2, Math.PI / 2).rotateX(Math.PI / 2),
+    leather,
+  )
+  const collar = (z: number, length: number, material: T.Material) => {
+    const band = new T.Mesh(
+      new T.CylinderGeometry(radius, radius, length, 40).rotateX(Math.PI / 2),
+      material,
+    )
+    band.position.z = z
+    cap.add(band)
+  }
+  collar(0.003, 0.006, leather)
+  collar(0.008, 0.004, new T.MeshStandardMaterial({ color: 0x115543, roughness: 0.55 }))
+  collar(0.011, 0.002, leather)
+  return cap
 }

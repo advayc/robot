@@ -652,6 +652,9 @@ class Lab {
     }
     button('map').onclick = () => this.view(this.stage.view === 'top' ? 'orbit' : 'top')
     button('pause').onclick = () => this.pause()
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && this.running && !this.playback.paused) this.pause()
+    })
     speed.onchange = () => {
       if (this.playback) this.playback.speed = Number(speed.value)
     }

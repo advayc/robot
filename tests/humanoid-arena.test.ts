@@ -36,3 +36,61 @@ test('exact free-base G1 WASM cold resets reproduce physical cradle, shot and re
     world.dispose()
   }
 })
+
+test('chest hold, knee drive, clean release and recovery on both showcase shots', async () => {
+  const xml = readFileSync('public/arena/g1-basketball.xml')
+  const contract = await verifyShotContract(
+    JSON.parse(readFileSync('public/arena/g1-basketball.json', 'utf8')),
+    xml,
+  )
+  const engine = await load()
+  const world = new HumanoidShotWorld(engine, xml.toString(), contract)
+  const { m, d } = world
+  const knee = m.jnt_qposadr[engine.mj_name2id(m, 3, 'right_knee_joint')]
+  const elbow = engine.mj_name2id(m, 1, 'right_elbow_link')
+  const wrist = engine.mj_name2id(m, 1, 'right_wrist_yaw_link')
+  try {
+    let setHeight = 0
+    for (const style of ['set', 'arc'] as const) {
+      world.reset(style)
+      assert.ok(world.result.touchingLeft && world.result.touchingRight)
+      assert.ok(world.ball[0] < 0.3 && world.ball[2] > 0.97)
+      assert.ok(d.xpos[wrist * 3 + 2] > d.xpos[elbow * 3 + 2] + 0.06)
+      let flexion = 0,
+        extension = Infinity,
+        freeSince: number | undefined
+      while (!world.finished) {
+        const vz = d.qvel[37]
+        world.step()
+        flexion = Math.max(flexion, d.qpos[knee])
+        extension = Math.min(extension, d.qpos[knee])
+        for (let i = 0; i < m.nu; i++) {
+          if (d.ctrl[i] < m.actuator_ctrlrange[2 * i] || d.ctrl[i] > m.actuator_ctrlrange[2 * i + 1])
+            assert.fail('Out-of-range servo ' + i + ' at ' + world.time)
+        }
+        const r = world.result
+        assert.ok(r.finalFootPads >= 4)
+        if (world.time < 0.93)
+          assert.ok(r.touchingLeft || r.touchingRight, 'hand support at ' + world.time)
+        if (r.crossing === null) {
+          // After separation, every vertical velocity step must be gravity alone.
+          const inFlight = Math.abs(d.qvel[37] - vz + 9.81 * contract.timestep) < 1e-8
+          if (inFlight) freeSince ??= world.time
+          else assert.equal(freeSince, undefined, 'second touch before hoop')
+        }
+      }
+      const r = world.result
+      assert.ok(flexion - extension > 0.48)
+      assert.equal(r.holdBothFraction, 1)
+      assert.ok(freeSince && freeSince > 0.9 && freeSince < 1)
+      assert.ok(r.scored && r.upright && r.finalFootPads === 8)
+      assert.ok(r.crossing !== null && r.crossing < 0.012)
+      assert.ok(r.secondsSinceContact !== null && r.secondsSinceContact > 0.45)
+      assert.ok(!r.touchingLeft && !r.touchingRight)
+      if (style === 'set') setHeight = r.maxBallHeight
+      else assert.ok(r.maxBallHeight - setHeight > 0.15)
+    }
+  } finally {
+    world.dispose()
+  }
+})

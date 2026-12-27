@@ -384,31 +384,6 @@ body:has(.arena-main) .skip:not(:focus) {
   pointer-events: none;
 }
 
-.arena-sports {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  margin: 0 0 1rem;
-}
-.arena-sports a {
-  display: block;
-  padding: 0.66rem 1rem;
-  border: 1px solid var(--strong-line);
-  border-radius: 7px;
-  font-weight: 650;
-  font-size: 0.85rem;
-  text-decoration: none;
-  color: var(--muted);
-}
-.arena-sports a[aria-current='page'] {
-  background: var(--surface);
-  border-color: var(--accent-ink);
-  color: var(--ink);
-}
-.arena-sports a:hover {
-  color: var(--ink);
-  border-color: var(--accent-ink);
-}
 .badminton-main .arena-control .field-row {
   margin-top: 0.55rem;
 }

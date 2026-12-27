@@ -1,4 +1,4 @@
-// Keep the exact Go2 visual triangles while compressing the browser asset.
+// Keep the original visual triangles while compressing the browser asset.
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import { dedup, meshopt, weld } from '@gltf-transform/functions'
@@ -12,7 +12,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
   'meshopt.encoder': MeshoptEncoder,
 })
 const kind = process.argv[2] ?? 'go2'
-if (!['go2', 'g1'].includes(kind)) throw new Error('Unsupported embodiment')
+if (!['go2', 'g1', 'g1-hands'].includes(kind)) throw new Error('Unsupported embodiment')
 const path = 'public/embodiments/' + kind + '.glb'
 const doc = await io.read(path)
 for (const material of doc.getRoot().listMaterials()) {
