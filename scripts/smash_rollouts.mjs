@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import load from '@mujoco/mujoco'
 import { attackAction, createRally, smashVelocity } from '../src/arena/side-on-badminton/rally.js'
 import { PLAYER_DOF, SHUTTLE_OFFSET } from '../src/arena/side-on-badminton/footwork.js'
-const [output, count = '1200', source = '642013', mode = 'sample'] = process.argv.slice(2)
+const [output, count = '1440', source = '816137', mode = 'sample'] = process.argv.slice(2)
 if (!output || !Number.isSafeInteger(+count) || +count < 1 || !['sample', 'evaluate'].includes(mode))
   throw Error('Expected output.json [count] [seed] [sample|evaluate]')
 const engine = await load()
@@ -16,7 +16,7 @@ const range = (a, b) =>
   a + (b - a) * ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296)
 const rows = []
 function trial(height, incoming, action) {
-  const hit = 0.63
+  const hit = 0.705
   const start = sim.fly([0.155, -0.74, height], incoming, -hit)
   sim.feed(start.p, start.v)
   const shot = sim.smash([0, 0], hit, action)
@@ -25,11 +25,11 @@ function trial(height, incoming, action) {
     peak = 0,
     jointRate = 0,
     out
-  for (let i = 0; i < 2200; i++) {
+  for (let i = 0; i < 2400; i++) {
     sim.step()
     peak = Math.max(peak, d.qfrc_constraint[2])
     for (let k = 3; k < PLAYER_DOF; k++) jointRate = Math.max(jointRate, Math.abs(d.qvel[k]))
-    if (!contact && d.time > 0.59 && d.ncon) {
+    if (!contact && d.time > hit - 0.04 && d.ncon) {
       const collisions = d.contact
       for (let j = 0; j < d.ncon; j++) {
         const c = collisions.get(j)
@@ -41,14 +41,15 @@ function trial(height, incoming, action) {
     }
     if (!out && contact && d.time - contact >= 0.009)
       out = Array.from(d.qvel.slice(SHUTTLE_OFFSET, SHUTTLE_OFFSET + 3))
-    if (!contact && d.time > 0.668) return
+    if (!contact && d.time > hit + 0.038) return
   }
   return { out, peak, jointRate }
 }
 function example() {
-  const launch = range(2.32, 2.61)
-  const action = [range(-0.23, 0.29), range(0.005, 0.245), range(7.15, 8.95), launch]
-  const height = 1.702 + 0.155 + 0.135 * (launch - 2.44)
+  const launch = range(2.38, 2.51)
+  const action = [range(-0.28, 0.37), range(-0.015, 0.235), range(6.5, 9.75), launch]
+  // Vary interception height independently of leg extension around the expected arc.
+  const height = 1.854 + 0.135 * (launch - 2.44) + range(-0.016, 0.016)
   const incoming = [range(-1.6, 1.6), range(-3.35, -1.1), range(-5.9, -3.45)]
   const result = trial(height, incoming, action)
   if (!result) return

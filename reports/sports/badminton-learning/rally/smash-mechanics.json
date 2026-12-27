@@ -1,0 +1,105 @@
+{
+  "hz": 2000,
+  "seeds": [
+    1,
+    145,
+    901,
+    7311417,
+    1021215659,
+    2661747186,
+    3049024143,
+    25
+  ],
+  "mean": {
+    "waistArcDeg": 59.74014,
+    "wristRollArcDeg": 63.7862,
+    "guideAboveShoulderM": 0.13512,
+    "peakSpeedOffsetMs": 0,
+    "followThroughMinMps": 3.44868,
+    "acrossMidlineM": 0.16474,
+    "upperBodyPeakRadS": 9.60637,
+    "exitSpeedMps": 12.58281
+  },
+  "feeds": [
+    {
+      "waistArcDeg": 59.7359,
+      "wristRollArcDeg": 63.73156,
+      "guideAboveShoulderM": 0.13512,
+      "peakSpeedOffsetMs": 0,
+      "followThroughMinMps": 3.53314,
+      "acrossMidlineM": 0.16525,
+      "upperBodyPeakRadS": 9.3888,
+      "exitSpeedMps": 12.74797
+    },
+    {
+      "waistArcDeg": 59.75938,
+      "wristRollArcDeg": 63.95982,
+      "guideAboveShoulderM": 0.13512,
+      "peakSpeedOffsetMs": 0,
+      "followThroughMinMps": 3.34484,
+      "acrossMidlineM": 0.16325,
+      "upperBodyPeakRadS": 9.71843,
+      "exitSpeedMps": 12.25084
+    },
+    {
+      "waistArcDeg": 59.731,
+      "wristRollArcDeg": 63.64433,
+      "guideAboveShoulderM": 0.13512,
+      "peakSpeedOffsetMs": 0,
+      "followThroughMinMps": 3.53121,
+      "acrossMidlineM": 0.16559,
+      "upperBodyPeakRadS": 9.35445,
+      "exitSpeedMps": 12.5454
+    },
+    {
+      "waistArcDeg": 59.73527,
+      "wristRollArcDeg": 63.72876,
+      "guideAboveShoulderM": 0.13512,
+      "peakSpeedOffsetMs": 0,
+      "followThroughMinMps": 3.53669,
+      "acrossMidlineM": 0.16527,
+      "upperBodyPeakRadS": 9.38793,
+      "exitSpeedMps": 12.73719
+    },
+    {
+      "waistArcDeg": 59.73084,
+      "wristRollArcDeg": 63.75619,
+      "guideAboveShoulderM": 0.13512,
+      "peakSpeedOffsetMs": 0,
+      "followThroughMinMps": 3.51699,
+      "acrossMidlineM": 0.16517,
+      "upperBodyPeakRadS": 9.5377,
+      "exitSpeedMps": 12.83616
+    },
+    {
+      "waistArcDeg": 59.72764,
+      "wristRollArcDeg": 63.73598,
+      "guideAboveShoulderM": 0.13512,
+      "peakSpeedOffsetMs": 0,
+      "followThroughMinMps": 3.38891,
+      "acrossMidlineM": 0.16524,
+      "upperBodyPeakRadS": 9.87377,
+      "exitSpeedMps": 12.63173
+    },
+    {
+      "waistArcDeg": 59.77493,
+      "wristRollArcDeg": 64.00235,
+      "guideAboveShoulderM": 0.13512,
+      "peakSpeedOffsetMs": 0,
+      "followThroughMinMps": 3.34741,
+      "acrossMidlineM": 0.16289,
+      "upperBodyPeakRadS": 9.71633,
+      "exitSpeedMps": 12.20403
+    },
+    {
+      "waistArcDeg": 59.72619,
+      "wristRollArcDeg": 63.7306,
+      "guideAboveShoulderM": 0.13512,
+      "peakSpeedOffsetMs": 0,
+      "followThroughMinMps": 3.39021,
+      "acrossMidlineM": 0.16528,
+      "upperBodyPeakRadS": 9.87358,
+      "exitSpeedMps": 12.70919
+    }
+  ]
+}

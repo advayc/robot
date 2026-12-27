@@ -20,6 +20,8 @@ const files = [
   'impact.json',
   'smash.json',
   'defense.js',
+  'smash.js',
+  'strokes.js',
   'footwork.js',
   'rally.js',
   'match.ts',

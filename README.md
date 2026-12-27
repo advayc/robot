@@ -38,7 +38,7 @@ The [biped](https://github.com/advayc/humanoid-robot) and [quadruped](https://gi
 | [Basketball](https://robots.advay.ca/arena) | [Badminton](https://robots.advay.ca/arena/badminton-return) |
 | --- | --- |
 | ![A blue G1 finishing a dunk against two defenders](public/media/site/arena-basketball.webp) | ![Two G1 players tracking a shuttle across the net](public/media/site/arena-badminton.webp) |
-| Call **Drive & kick** to set up a three with two passes. Play to 11 with jumpers, layups and dunks, or take turns timing releases on one screen. A 120 Hz simulation combines trained shot and rebound forces with simplified bodies, assisted grips and joint posing. | Play to 21, watch a single rally or practice eight strokes. Two G1s share a free shuttle in MuJoCo at 2,000 Hz. The players use fixed grips and horizontal supports during footwork and jumps. |
+| Call **Drive & kick** to set up a three with two passes. Play to 11 with jumpers, layups and dunks, or take turns timing releases on one screen. A 120 Hz simulation combines trained shot and rebound forces with simplified bodies, assisted grips and joint posing. | Play to 21, follow a [full rally](https://robots.advay.ca/arena/badminton-return?drill=rally) or practice eight strokes including the [jump smash](https://robots.advay.ca/arena/badminton-return?drill=smash). Two G1s share a free shuttle in MuJoCo at 2,000 Hz. The players use fixed grips and horizontal supports during footwork and jumps. |
 
 Use **Experiments** to compare each recorded round, see which controller shipped and find the older labs. The [sports guide](docs/arena.md) explains the physics, training runs and their limits. The [evidence map](docs/phase-evidence-map.md) covers previous experiments and unresolved failures.
 

@@ -11,6 +11,19 @@ export function defense(p, current) {
   return { backhand, reach, target, flight: 0.965 }
 }
 
+// Show the same narrow racket guard for either side until the shuttle
+// leaves the opponent's strings. The actual flight decides the block.
+const ready = [
+  0.09, -0.04, 0.17, -0.41, 0.41, 0.07, 0.15, 0.1, 0.03, 0.03, -0.91, -0.28, 0.13, 0.22, -0.16, 0.42,
+  -0.12,
+]
+export function prepareBlock(motion, strikeTime) {
+  const keys = motion.keys
+  const [rest, guard, zero] = keys.pop()
+  const anticipate = Math.max(rest, strikeTime - motion.hit - 0.095)
+  keys.push([anticipate, ready, zero], [anticipate + 0.24, ready, zero], [anticipate + 0.62, guard, zero])
+}
+
 // A fast, descending smash can pass through the player's reach in just a
 // few centimetres of height. Prefer the least hurried plant near waist level.
 export function blockIntercept(intercept, side, current, now) {
@@ -24,9 +37,8 @@ export function blockIntercept(intercept, side, current, now) {
     const y = 1 + side * (p[1] - 1)
     if (y > 0.8) continue
     const travel = t - now
-    const { reach, backhand } = defense([x, y], current)
-    // Turning the racket over for a backhand needs extra wrist travel.
-    if (travel < (backhand ? 0.395 : 0.33)) continue
+    const { reach } = defense([x, y], current)
+    if (travel < 0.33) continue
     const distance = Math.hypot(x + 0.135 - reach[0] - current[0], y + 0.96 - reach[1] - current[1])
     const score = distance / (travel - 0.09) + 0.8 * Math.abs(height - 1)
     if (score < cost) {
@@ -41,7 +53,7 @@ export function blockIntercept(intercept, side, current, now) {
 // joint angles and velocities at contact.
 export function block(motion, travel, backhand) {
   const { q, keys } = motion
-  keys[0][0] = -travel
+  keys[0] = [-travel, ready, keys[0][2]]
   keys[1][0] = backhand ? -0.082 : -0.115
   keys[3][0] = 0.12
   keys[4][0] = 0.54
