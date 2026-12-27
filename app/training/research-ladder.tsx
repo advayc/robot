@@ -255,14 +255,11 @@ export default function ResearchLadder({ ledger }: { ledger: ResearchLedger }) {
       </div>
       <figure className="lab-diagram research-diagram">
         <img
-          src="/media/diagrams/research-ladder.svg"
+          src="/runtime/diagrams/research-ladder.svg"
           alt="Version-locked evidence ladder: real experiment report, byte hash check, measured physical holdout and matched baseline, runtime parity, then explicit separate promotion gate. Failure stays research evidence."
         />
         <figcaption>
-          Recorded native/WASM evaluation and actual GPU training are distinct evidence.{' '}
-          <a href="/media/diagrams/research-ladder.excalidraw" download>
-            Editable Excalidraw
-          </a>
+          Recorded native/WASM evaluation and actual GPU training are distinct evidence.
         </figcaption>
       </figure>
     </section>

@@ -29,6 +29,39 @@ try {
   })
   page.setDefaultTimeout(180000)
   await page.goto(url + 'arena')
+  const court = page.locator('#court')
+  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
+  assert.equal(await court.getAttribute('data-mapped-bodies'), '180')
+  assert.equal(await court.getAttribute('data-players'), '6')
+  await page.locator('#match-help img').evaluate((img) => img.decode())
+  assert.equal(await page.locator('a[href$=".excalidraw"]').count(), 0)
+  await page.locator('#local').check()
+  await page.locator('#play-call').selectOption('Dunk')
+  await page.locator('#play').click()
+  await page.waitForFunction(() => document.querySelector('#court')?.dataset.phase === 'drive')
+  await page.locator('#play').click()
+  const paused = await court.getAttribute('data-time')
+  await page.waitForTimeout(250)
+  assert.equal(await court.getAttribute('data-time'), paused)
+  await page.locator('#match .gym-camera button').filter({ hasText: 'Follow' }).click()
+  await page.locator('#play').click()
+  await page.locator('#release').waitFor({ state: 'visible' })
+  await page.waitForFunction(
+    () =>
+      document.querySelector('#court')?.dataset.team === '1' &&
+      document.querySelector('#match-state')?.dataset.state === 'ready',
+  )
+  assert.equal(await page.locator('#blue-score').textContent(), '2')
+  await page.locator('#play-call').selectOption('Three-pointer')
+  await page.locator('#play').click()
+  await page.waitForFunction(() => document.querySelector('#court')?.dataset.play === 'Three-pointer')
+  await page.locator('#new-game').click()
+  assert.equal(await page.locator('#blue-score').textContent(), '0')
+  await page.setViewportSize({ width: 390, height: 844 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.setViewportSize({ width: 1100, height: 840 })
+  await page.goto(url + 'arena?mode=contact')
+
   await page.waitForFunction(() =>
     ['ready', 'error'].includes(document.querySelector('#arena-status')?.dataset.state),
   )
@@ -47,8 +80,8 @@ try {
     (await page.locator('.arena-sports a').allTextContents()).map((t) => t.trim()),
     ['Basketball', 'Badminton'],
   )
-  await page.waitForFunction(() => document.querySelector('.arena-diagram img')?.naturalWidth > 0)
-  assert.equal(await page.locator('a[href$="humanoid-arena-shot.excalidraw"]').count(), 1)
+  await page.waitForFunction(() => document.querySelector('#lab-help img')?.naturalWidth > 0)
+  assert.equal(await page.locator('img[src$="/humanoid-arena-shot.svg"]').count(), 1)
   if (process.env.GYM_SCREENSHOT) await page.screenshot({ path: process.env.GYM_SCREENSHOT })
   await page.locator('#gym-camera-grip').click()
   assert.equal(await page.locator('#gym-camera-grip').getAttribute('aria-pressed'), 'true')
@@ -93,10 +126,10 @@ try {
   await page.waitForFunction(() => document.querySelector('#bd-status')?.dataset.state === 'ready')
   await page.locator('.arena-sports a[href="/arena"]').click()
   await page.waitForURL(origin + '/arena')
-  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
+  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
   assert.deepEqual(errors, [])
   console.log(
-    'Humanoid Arena primary: all 30 exact G1 mesh links, 2/2 real basket + recovered stance, measured 8 pads, pause/reset/unsupported coach, mobile and offline sport navigation passed.',
+    'Half-court game, controls and lab: all 30 exact G1 mesh links, 2/2 real basket + recovered stance, measured 8 pads, pause/reset/unsupported coach, mobile and offline sport navigation passed.',
   )
 } finally {
   await b.close()

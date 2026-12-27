@@ -92,7 +92,7 @@ try {
     buffer: Buffer.from('checkpoint bytes'),
   })
   await page.getByRole('status').filter({ hasText: 'Checkpoint fingerprinted only' }).waitFor()
-  await page.locator('img[src="/media/diagrams/training-lab.svg"]').evaluate((img) => img.decode())
+  await page.locator('img[src="/runtime/diagrams/training-lab.svg"]').evaluate((img) => img.decode())
   const diagram = await (await fetch(url + 'media/diagrams/training-lab.excalidraw')).json()
   assert.equal(diagram.type, 'excalidraw')
   assert.ok(diagram.elements.some((e) => e.type === 'arrow'))
@@ -146,7 +146,7 @@ try {
   await research.getByText('No recorded entries match these filters.').waitFor()
   await research.getByLabel('Filter research by task').selectOption('all')
   await research.getByLabel('Filter research by runtime').selectOption('all')
-  await research.locator('img[src="/media/diagrams/research-ladder.svg"]').evaluate((img) => img.decode())
+  await research.locator('img[src="/runtime/diagrams/research-ladder.svg"]').evaluate((img) => img.decode())
   const researchDiagram = await (await fetch(url + 'media/diagrams/research-ladder.excalidraw')).json()
   assert.equal(researchDiagram.type, 'excalidraw')
   assert.ok(researchDiagram.elements.some((e) => e.type === 'arrow'))
@@ -178,7 +178,7 @@ try {
   await recovery.getByLabel('Recovery benchmark body').selectOption('g1-official')
   assert.match(await recovery.locator('.research-meta').innerText(), /Native passes strict gate/)
   await recovery
-    .locator('img[src="/media/diagrams/embodiment-recovery-benchmark.svg"]')
+    .locator('img[src="/runtime/diagrams/embodiment-recovery-benchmark.svg"]')
     .evaluate((img) => img.decode())
   const recoveryDiagram = await (
     await fetch(url + 'media/diagrams/embodiment-recovery-benchmark.excalidraw')

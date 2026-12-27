@@ -1,0 +1,345 @@
+import * as T from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { maple } from '../humanoid/court'
+import { addVisor, jersey, ballSkin, playerLinks, type G1Visual } from '../humanoid/gym'
+import { arc, board, ease, HalfCourt, radius, rim, ring } from './game'
+import { Athlete } from './rig'
+
+const V = T.Vector3
+export type Angle = 'Court' | 'Follow' | 'Rim' | 'Overhead'
+function texture(w: number, h: number, paint: (c: CanvasRenderingContext2D) => void) {
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  paint(canvas.getContext('2d')!)
+  const map = new T.CanvasTexture(canvas)
+  map.colorSpace = T.SRGBColorSpace
+  map.anisotropy = 8
+  return map
+}
+function mat(color: number) {
+  return new T.MeshStandardMaterial({ color, roughness: 0.62 })
+}
+
+function hardwood() {
+  const grain = maple(22, 20)
+  const floor = texture(2816, 2560, (c) => {
+    const board = grain.image
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) c.drawImage(board, i * 512, j * 512, 512, 512)
+    c.translate(17 * 128, 10 * 128)
+    c.scale(128, 128)
+    c.lineWidth = 0.05
+    c.strokeStyle = '#fcf6e1'
+    c.fillStyle = '#192d48'
+    c.beginPath()
+    c.rect(-17, -10, 22, 20)
+    c.rect(-12.75, -7.62, 14.325, 15.24)
+    c.fill('evenodd')
+    c.save()
+    c.translate(1.575, -7.62)
+    c.fillStyle = '#294973'
+    c.fillRect(-5.79, 5.18, 5.79, 4.88)
+    c.strokeRect(-5.79, 5.18, 5.79, 4.88)
+    c.restore()
+    c.strokeRect(-12.75, -7.62, 14.325, 15.24)
+    const circle = (x: number, r: number, start = 0, end = Math.PI * 2) => {
+      c.beginPath()
+      c.arc(x, 0, r, start, end)
+      c.stroke()
+    }
+    circle(-4.215, 1.829, Math.PI / 2, Math.PI * 1.5)
+    c.setLineDash([0.33, 0.26])
+    circle(-4.215, 1.829, -Math.PI / 2, Math.PI / 2)
+    c.setLineDash([])
+    circle(0, 1.22, Math.PI / 2, Math.PI * 1.5)
+    circle(-12.75, 1.83, -Math.PI / 2, Math.PI / 2)
+    const theta = Math.asin(6.706 / arc)
+    circle(0, arc, Math.PI - theta, Math.PI + theta)
+    for (const side of [-1, 1]) {
+      c.beginPath()
+      c.moveTo(1.575, side * 6.706)
+      c.lineTo(-Math.cos(theta) * arc, side * 6.706)
+      c.stroke()
+      for (const line of [-0.59, -1.52, -2.43, -3.36]) {
+        c.beginPath()
+        c.moveTo(line, side * 2.44)
+        c.lineTo(line, side * 2.61)
+        c.stroke()
+      }
+      c.save()
+      c.translate(-4.8, side * 8.21)
+      if (side < 0) c.rotate(Math.PI)
+      c.fillStyle = '#dce7f6'
+      c.textAlign = 'center'
+      c.scale(0.01, 0.01)
+      c.font = 'bold 42px sans-serif'
+      c.fillText('R O B O T     /     A R E N A', 0, 9)
+      c.restore()
+    }
+    c.save()
+    c.translate(2.42, 0)
+    c.rotate(-Math.PI / 2)
+    c.scale(0.01, 0.01)
+    c.textAlign = 'center'
+    c.fillStyle = '#f7f5ee'
+    c.font = '900 78px sans-serif'
+    c.fillText('H A L F   C O U R T', 0, 0)
+    c.restore()
+  })
+  grain.dispose()
+  return floor
+}
+function court(scene: T.Scene) {
+  const floor = new T.Mesh(
+    new T.PlaneGeometry(22, 20),
+    new T.MeshStandardMaterial({ map: hardwood(), roughness: 0.64 }),
+  )
+  floor.position.x = -6
+  scene.add(floor)
+  function box(w: number, l: number, h: number, x: number, y: number, z: number, color: number) {
+    const b = new T.Mesh(new T.BoxGeometry(w, l, h), mat(color))
+    b.position.set(x, y, z)
+    scene.add(b)
+    return b
+  }
+  // Raked bleachers, an illuminated ribbon and padded baseline.
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 6; i++) {
+      box(24, 0.85, 0.48, -6, side * (10 + i * 0.83), i * 0.47 + 0.22, i % 2 ? 0x243854 : 0x21334f)
+      box(24, 0.078, 0.046, -6, side * (9.59 + i * 0.83), i * 0.47 + 0.47, 0x536c88)
+    }
+    box(24, 0.2, 5, -6, side * 14.9, 4.75, 0x152435)
+    box(24, 0.16, 0.085, -6, side * 14.75, 3.42, 0x97aec7)
+    const ad = texture(2048, 96, (c) => {
+      c.fillStyle = '#0f223b'
+      c.fillRect(0, 0, 2048, 96)
+      for (let i = 0; i < 5; i++) {
+        c.fillStyle = i % 2 ? '#ff814b' : '#edf3fb'
+        c.font = 'bold 45px sans-serif'
+        c.fillText(i % 2 ? '3  ×  3' : 'robot', i * 410 + 96, 60)
+        c.fillRect(i * 410 + 48, 25, 6, 42)
+      }
+    })
+    const led = new T.Mesh(new T.PlaneGeometry(22, 0.86), new T.MeshBasicMaterial({ map: ad }))
+    led.position.set(-6, side * 9.46, 0.47)
+    led.rotation.set(Math.PI / 2, 0, side === 1 ? 0 : Math.PI, 'ZXY')
+    scene.add(led)
+  }
+  const wall = box(0.25, 30, 8, 5, 0, 4, 0x1c304c)
+  wall.material.side = T.FrontSide
+  for (let i = -10; i <= 10; i++) {
+    box(0.05, 0.9, 2.64, 4.82, i, 1.32, 0x253e5f)
+    box(0.04, 0.75, 0.12, 4.8, i, 3.91, 0xadd2ef)
+  }
+  box(0.44, 0.7, 2.52, 2.84, 0, 1.26, 0x233e62)
+  box(2.54, 0.25, 0.22, 1.73, 0, 2.59, 0x253248)
+  box(0.12, 0.24, 1.04, 0.53, 0, 3, 0x354562)
+  const glass = box(0.028, 1.83, 1.07, board + 0.014, 0, 3.43, 0xb0d8fa)
+  Object.assign(glass.material, { transparent: true, opacity: 0.27, depthWrite: false })
+  for (const sign of [-1, 1]) {
+    box(0.032, 0.036, 1.07, board, sign * 0.897, 3.43, 0xe9eff3)
+    box(0.032, 1.83, 0.036, board, 0, 3.43 + sign * 0.517, 0xe9eff3)
+    box(0.016, 0.035, 0.455, board - 0.022, sign * 0.287, 3.295, 0xffffff)
+    box(0.016, 0.61, 0.035, board - 0.022, 0, 3.295 + sign * 0.21, 0xffffff)
+  }
+  box(0.095, 1.85, 0.086, board, 0, 2.89, 0x274875)
+  box(0.155, 0.134, 0.035, board - 0.074, 0, rim - 0.01, 0xee5521)
+  const hoop = new T.Mesh(new T.TorusGeometry(ring, 0.012, 12, 80), mat(0xff511b))
+  hoop.position.z = rim
+  scene.add(hoop)
+  const net = new T.Group()
+  net.position.z = rim
+  scene.add(net)
+  const cords: T.Vector3[] = []
+  const knot = (n: number, j: number) => {
+    const r = ring * (0.57 + 0.43 * (1 - ease(j / 6)))
+    const t = ((n + (j % 2) * 0.5) * Math.PI) / 8
+    return new V(r * Math.cos(t), r * Math.sin(t), -0.056 * j)
+  }
+  for (let j = 1; j < 9; j++)
+    for (let i = 0; i < 16; i++) {
+      cords.push(knot(i, j - 1), knot(i, j), knot(i, j - 1), knot(i + (j % 2 ? -1 : 1), j))
+    }
+  net.add(
+    new T.LineSegments(
+      new T.BufferGeometry().setFromPoints(cords),
+      new T.LineBasicMaterial({ color: 0xffffff }),
+    ),
+  )
+  return net
+}
+export class CourtView {
+  private scene = new T.Scene()
+  private camera = new T.PerspectiveCamera(39, 1, 0.03, 70)
+  private renderer: T.WebGLRenderer
+  private orbit: OrbitControls
+  private athletes: Athlete[]
+  private net: T.Group
+  private ball = new T.Mesh(
+    new T.SphereGeometry(radius, 44, 32),
+    new T.MeshStandardMaterial({ map: ballSkin(), roughness: 0.79 }),
+  )
+  private shadows: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>[] = []
+  private auto = true
+  private angle: Angle = 'Court'
+  private trail = new T.Line(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0xffda98 }))
+  private history: T.Vector3[] = []
+  private lastTime = -1
+  constructor(
+    private canvas: HTMLCanvasElement,
+    visual: T.Group,
+    manifest: G1Visual,
+    game: HalfCourt,
+  ) {
+    this.camera.up.set(0, 0, 1)
+    this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
+    this.renderer.toneMapping = T.NeutralToneMapping
+    const env = new RoomEnvironment(),
+      pm = new T.PMREMGenerator(this.renderer)
+    this.scene.environment = pm.fromScene(env, 0.04).texture
+    this.scene.environmentIntensity = 0.42
+    pm.dispose()
+    env.dispose()
+    this.scene.background = new T.Color(0x142239)
+    this.scene.fog = new T.Fog(0x20344c, 17, 36)
+    this.scene.add(new T.HemisphereLight(0xf3f8ff, 0xe2ad85, 1.16))
+    const sun = new T.DirectionalLight(0xfff8f1, 2.26)
+    sun.position.set(-2, -6, 10)
+    this.scene.add(sun)
+    this.net = court(this.scene)
+    const parts = playerLinks(visual, manifest)
+    this.athletes = game.players.map((p) => {
+      const athlete = new Athlete(parts)
+      const torso = athlete.links.get('torso_link')!
+      jersey(torso, p.team, p.id + 1)
+      addVisor(torso)
+      return athlete
+    })
+    for (const a of this.athletes) this.scene.add(a.group)
+    this.scene.add(this.ball, this.trail)
+    const shade = texture(128, 128, (c) => {
+      const g = c.createRadialGradient(64, 64, 0, 64, 64, 64)
+      g.addColorStop(0, '#071225c2')
+      g.addColorStop(0.44, '#161b2a60')
+      g.addColorStop(1, '#191f2b00')
+      c.fillStyle = g
+      c.fillRect(0, 0, 128, 128)
+    })
+    for (let i = 0; i < 19; i++) {
+      const shadow = new T.Mesh(
+        new T.PlaneGeometry(1, 1),
+        new T.MeshBasicMaterial({ map: shade, transparent: true, depthWrite: false }),
+      )
+      this.shadows.push(shadow)
+      this.scene.add(shadow)
+    }
+    this.orbit = new OrbitControls(this.camera, canvas)
+    this.orbit.minDistance = 1.35
+    this.orbit.maxDistance = 25
+    this.orbit.maxPolarAngle = Math.PI * 0.49
+    this.orbit.addEventListener('start', () => {
+      this.auto = false
+    })
+    this.orbit.addEventListener('change', () => {
+      if (!this.auto) this.draw()
+    })
+    canvas.dataset.players = '6'
+    canvas.dataset.mappedBodies = String(parts.size * 6)
+    canvas.dataset.visualTriangles = String(manifest.visualTriangles * 6)
+    new ResizeObserver(() => {
+      this.resize()
+      this.draw()
+    }).observe(canvas)
+    this.resize()
+  }
+  private resize() {
+    const { clientWidth: w, clientHeight: h } = this.canvas
+    this.renderer.setPixelRatio(Math.min(1.65, devicePixelRatio))
+    this.renderer.setSize(w, h, false)
+    this.camera.aspect = w / h
+    this.camera.updateProjectionMatrix()
+  }
+  setCamera(angle: Angle) {
+    this.angle = angle
+    this.auto = true
+  }
+  draw() {
+    this.renderer.render(this.scene, this.camera)
+  }
+  render(game: HalfCourt, trace: boolean, snap = false) {
+    const { ball, clock, players } = game
+    const elapsed = clock - this.lastTime
+    const fresh = snap || elapsed < 0 || this.lastTime < 0
+    this.lastTime = clock
+    const p = ball.pos
+    this.ball.position.copy(p)
+    this.ball.rotation.y = ball.spin
+    for (const player of players) {
+      const a = this.athletes[player.id]
+      a.pose(player, clock)
+      const shadow = this.shadows[player.id]
+      shadow.position.copy(player.pos)
+      shadow.position.z = 0.002
+      shadow.scale.set(1.56, 0.94, 1)
+      shadow.material.opacity = 0.53 - 0.29 * player.jump
+      for (let k = 0; k < 2; k++) {
+        const contact = this.shadows[6 + player.id * 2 + k]
+        const foot = a.links.get((k ? 'right' : 'left') + '_ankle_roll_link')!
+        contact.position.copy(foot.position).applyQuaternion(a.group.quaternion).add(player.pos)
+        contact.material.opacity = 0.9 * (1 - ease((contact.position.z - 0.07) / 0.29))
+        contact.position.z = 0.003
+        contact.rotation.z = player.yaw
+        contact.scale.set(0.63, 0.34, 1)
+      }
+    }
+    const ground = this.shadows[18]
+    ground.position.set(p.x, p.y, 0.003)
+    ground.scale.setScalar(0.36 + 0.22 * p.z)
+    ground.material.opacity = 0.88 / (1 + p.z * 0.82)
+    const since = clock - game.madeAt
+    this.net.scale.z = 1 + Math.sin(Math.PI * ease(since / 0.41)) * 0.31
+    this.net.rotation.y = 0.26 * Math.sin(14 * since) * Math.exp(-4 * since)
+    if (fresh || !trace || game.phase !== 'flight') this.history = []
+    else if (elapsed > 0) {
+      this.history.push(p.clone())
+      if (this.history.length > 115) this.history.shift()
+    }
+    this.trail.visible = this.history.length > 1
+    if (this.trail.visible) {
+      const geo = this.trail.geometry
+      if (!geo.hasAttribute('position'))
+        geo.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(345), 3))
+      geo.setFromPoints(this.history)
+      geo.setDrawRange(0, this.history.length)
+      this.trail.frustumCulled = false
+    }
+    if (this.auto) {
+      const narrow = this.camera.aspect < 1.16
+      let target = new V(-3.85, 0.02, 1.36),
+        offset = new V(-3.22, -12.93, 5.52)
+      if (this.angle === 'Follow') {
+        target = game.handler.pos.clone().lerp(p, 0.42)
+        target.z = 1.28 + 0.4 * Math.max(0, p.z - 1.75)
+        offset.set(-2.82, -4.08, 1.35)
+      } else if (this.angle === 'Rim') {
+        target.set(-1.6, 0.06, 1.92)
+        offset.set(4.35, -4.95, 1.19)
+      } else if (this.angle === 'Overhead') {
+        target.set(-4.32, 0, 0.1)
+        offset.set(0, -0.01, 18.9)
+      } else {
+        target.x = -0.85 + Math.min(0, p.x) * 0.58
+        target.y = 0.53 * p.y
+        target.z = 1.32 + Math.max(0, p.z - 2) * 0.28
+        offset.multiplyScalar(0.83 + 0.17 * ease(-p.x / 7))
+      }
+      if (narrow) offset.multiplyScalar(Math.min(1.55, 1.23 / this.camera.aspect))
+      const factor = fresh ? 1 : 1 - Math.exp(-Math.max(elapsed, 0.002) * 5)
+      this.orbit.target.lerp(target, factor)
+      this.camera.position.lerp(offset.add(target), factor)
+      this.orbit.update()
+    }
+    this.draw()
+  }
+}

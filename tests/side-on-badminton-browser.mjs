@@ -82,8 +82,8 @@ try {
   await page.locator('#bd-command').fill('return the shuttle')
   await page.locator('#bd-command-run').click()
   await page.waitForFunction(() => document.querySelector('#bd-attempts')?.textContent === '3')
-  assert.equal(await page.locator('#bd-score').textContent(), '1')
-  assert.equal(await canvas.getAttribute('data-scored'), 'false')
+  assert.equal(await page.locator('#bd-score').textContent(), '2')
+  assert.equal(await canvas.getAttribute('data-scored'), 'true')
   assert.equal(await canvas.getAttribute('data-recovered'), 'true')
   await page.locator('#bd-player').click()
   await page.setViewportSize({ width: 390, height: 844 })
@@ -98,7 +98,7 @@ try {
   )
   assert.deepEqual(errors, [])
   console.log(
-    'G1 side-on badminton browser: actual articulated fingers, exact free racket and shuttle, active legal return, passive control, authentic miss, energy and recovery, honest live timing, offline assets, mobile layout.',
+    'G1 side-on badminton browser: actual articulated fingers, exact free racket and shuttle, active legal return, passive control, corrected grip on Lob 06, energy and recovery, honest live timing, offline assets, mobile layout.',
   )
 } finally {
   await browser.close()

@@ -76,7 +76,7 @@ test('actual incremental shared worker matches locked nominal, passive and indep
   }
 })
 
-test('raised guard carries the free racket through the complete feed bank, including misses', async () => {
+test('the live guard returns every feed, retains the racket and stabilizes the shuttle', async () => {
   ort.env.wasm.numThreads = 1
   const [engine, actor] = await Promise.all([
     load(),
@@ -111,6 +111,19 @@ test('raised guard carries the free racket through the complete feed bank, inclu
             assert.equal(frames, 3 * hz)
             return step.value
           }
+          if (feed.index === 'nominal' && d.time > 0.55 && d.time < 1.45) {
+            // Compare actual cork direction (-Z in the free joint) with flight.
+            // Slow flight near the apex permits some lag, never a second flip.
+            const [w, x, y, z] = d.qpos.slice(60, 64)
+            const [vx, vy, vz] = d.qvel.slice(55, 58)
+            const dot = -(
+              2 * (x * z + w * y) * vx +
+              2 * (y * z - w * x) * vy +
+              (1 - 2 * (x * x + y * y)) * vz
+            )
+            const alignment = dot / Math.hypot(vx, vy, vz)
+            assert.ok(alignment > (d.time > 1.29 ? 0.99 : 0.35), 'shuttle tumbled at ' + d.time)
+          }
           frames++
         }
       }
@@ -128,7 +141,7 @@ test('raised guard carries the free racket through the complete feed bank, inclu
         assert.deepEqual(r, await attempt(120), 'half speed must preserve every contact')
       } else if (r.legalReturn) makes++
     }
-    assert.ok(makes >= 11, 'preserve legal returns across changing lobs')
+    assert.equal(makes, 12, 'correct the handle angle across all changing lobs')
   } finally {
     phys.close()
     await actor.release()

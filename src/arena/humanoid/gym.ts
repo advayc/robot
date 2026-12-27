@@ -33,7 +33,7 @@ function texture(w: number, h: number, draw: (c: CanvasRenderingContext2D) => vo
   t.anisotropy = 8
   return t
 }
-function ballSkin() {
+export function ballSkin() {
   return texture(512, 256, (c) => {
     c.fillStyle = '#d9662b'
     c.fillRect(0, 0, 512, 256)
@@ -97,6 +97,79 @@ export function addVisor(torso: T.Group) {
     camera.scale.x = 0.42
     camera.position.set(0.06, y, 0.396)
     torso.add(housing, camera)
+  }
+}
+
+export function playerLinks(visual: T.Group, manifest: G1Visual) {
+  const groups = new Map<string, T.Group>(),
+    allowed = new Set(manifest.renderedBodies)
+  let triangles = 0
+  const adjusted = new Set<T.Material>()
+  visual.traverse((obj) => {
+    if (!(obj instanceof T.Mesh)) return
+    const name = obj.name.split('__')[0]
+    if (!allowed.has(name)) throw new Error('Unexpected G1 visual link ' + name)
+    if (!groups.has(name)) groups.set(name, new T.Group())
+    const mesh = obj.clone()
+    triangles += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3
+    for (const mat of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      if (adjusted.has(mat)) continue
+      if (!(mat instanceof T.MeshStandardMaterial) || !['metal', 'black'].includes(mat.name))
+        throw new Error('Unexpected G1 visual material')
+      mat.color.setHex(mat.name === 'metal' ? 0xe1e5ea : 0x1c2229)
+      mat.metalness = mat.name === 'metal' ? 0.31 : 0.04
+      mat.roughness = mat.name === 'metal' ? 0.36 : 0.63
+      adjusted.add(mat)
+    }
+    mesh.castShadow = mesh.receiveShadow = true
+    groups.get(name)!.add(mesh)
+  })
+  if (groups.size !== allowed.size || triangles !== manifest.visualTriangles || adjusted.size !== 2)
+    throw new Error('Incomplete official G1 visual model.')
+  return groups
+}
+/** Team-color jersey skin and close-fitting number decal on the actual
+ * torso CAD. The head/black mechanism remain original and the mesh's
+ * material/geometry changes nothing in the physics. */
+export function jersey(group: T.Group, number: number, shirt = number + 1) {
+  const ink = number % 2 ? 0xa34132 : 0x245397
+  group.traverse((obj) => {
+    if (!(obj instanceof T.Mesh) || obj.name !== 'torso_link__metal') return
+    const mat = (obj.material as T.MeshStandardMaterial).clone()
+    mat.color.setHex(ink)
+    mat.roughness = 0.66
+    mat.metalness = 0.03
+    obj.material = mat
+  })
+  const patch = texture(256, 256, (c) => {
+    c.clearRect(0, 0, 256, 256)
+    c.fillStyle = '#f9f5e7'
+    c.font = '750 146px sans-serif'
+    c.textAlign = 'center'
+    c.textBaseline = 'middle'
+    c.fillText(String(shirt).padStart(2, '0'), 128, 135)
+    c.font = '650 22px sans-serif'
+    c.fillText('ARENA', 128, 40)
+  })
+  const mat = new T.MeshStandardMaterial({
+    map: patch,
+    transparent: true,
+    roughness: 0.85,
+    depthWrite: false,
+    side: T.DoubleSide,
+  })
+  for (const front of [-1, 1]) {
+    const x = front === 1 ? 0.0855 : -0.068
+    const vert = [x, -0.043, 0.13, x, 0.043, 0.13, x, 0.043, 0.216, x, -0.043, 0.216]
+    const g = new T.BufferGeometry()
+    g.setAttribute('position', new T.Float32BufferAttribute(vert, 3))
+    g.setAttribute(
+      'uv',
+      new T.Float32BufferAttribute(front === 1 ? [0, 0, 1, 0, 1, 1, 0, 1] : [1, 0, 0, 0, 0, 1, 1, 1], 2),
+    )
+    g.setIndex([0, 1, 2, 0, 2, 3])
+    g.computeVertexNormals()
+    group.add(new T.Mesh(g, mat))
   }
 }
 
@@ -166,7 +239,7 @@ export class HumanoidGym {
     const fill = new T.DirectionalLight(0xe0edff, 1.12)
     fill.position.set(-2, 2, 4)
     this.scene.add(fill)
-    const parts = this.parts(visual, manifest)
+    const parts = playerLinks(visual, manifest)
     const m = world.m
     for (const [playerIndex, player] of spec.players.entries()) {
       for (const [name, original] of parts) {
@@ -175,7 +248,7 @@ export class HumanoidGym {
           throw new Error('Missing actual G1 body ' + player.prefix + name)
         const group = original.clone(true)
         if (name === 'torso_link') {
-          this.bib(group, playerIndex)
+          jersey(group, playerIndex)
           if (this.singleShot) addVisor(group)
         }
         if (this.singleShot && name.endsWith('wrist_yaw_link')) this.wrists.push(group)
@@ -319,81 +392,6 @@ export class HumanoidGym {
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement!)
     this.sync()
     this.resize()
-  }
-  private parts(visual: T.Group, manifest: G1Visual) {
-    const groups = new Map<string, T.Group>(),
-      allowed = new Set(manifest.renderedBodies)
-    let triangles = 0
-    const adjusted = new Set<T.Material>()
-    visual.traverse((obj) => {
-      if (!(obj instanceof T.Mesh)) return
-      const name = obj.name.split('__')[0]
-      if (!allowed.has(name)) throw new Error('Unexpected G1 visual link ' + name)
-      if (!groups.has(name)) groups.set(name, new T.Group())
-      const mesh = obj.clone()
-      triangles += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3
-      for (const mat of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
-        if (adjusted.has(mat)) continue
-        if (!(mat instanceof T.MeshStandardMaterial) || !['metal', 'black'].includes(mat.name))
-          throw new Error('Unexpected G1 visual material')
-        mat.color.setHex(mat.name === 'metal' ? 0xe1e5ea : 0x1c2229)
-        mat.metalness = mat.name === 'metal' ? 0.31 : 0.04
-        mat.roughness = mat.name === 'metal' ? 0.36 : 0.63
-        adjusted.add(mat)
-      }
-      mesh.castShadow = mesh.receiveShadow = true
-      groups.get(name)!.add(mesh)
-    })
-    if (groups.size !== allowed.size || triangles !== manifest.visualTriangles || adjusted.size !== 2)
-      throw new Error('Incomplete official G1 visual model.')
-    return groups
-  }
-  /** Team-color jersey skin and close-fitting number decal on the actual
-   * torso CAD. The head/black mechanism remain original and the mesh's
-   * material/geometry changes nothing in the physics. */
-  private bib(group: T.Group, number: number) {
-    const ink = number % 2 ? 0xa34132 : 0x245397
-    group.traverse((obj) => {
-      if (!(obj instanceof T.Mesh) || obj.name !== 'torso_link__metal') return
-      const mat = (obj.material as T.MeshStandardMaterial).clone()
-      mat.color.setHex(ink)
-      mat.roughness = 0.66
-      mat.metalness = 0.03
-      obj.material = mat
-    })
-    const patch = texture(256, 256, (c) => {
-      c.clearRect(0, 0, 256, 256)
-      c.fillStyle = '#f9f5e7'
-      c.font = '750 146px sans-serif'
-      c.textAlign = 'center'
-      c.textBaseline = 'middle'
-      c.fillText(String(number + 1).padStart(2, '0'), 128, 135)
-      c.font = '650 22px sans-serif'
-      c.fillText('ARENA', 128, 40)
-    })
-    const mat = new T.MeshStandardMaterial({
-      map: patch,
-      transparent: true,
-      roughness: 0.85,
-      depthWrite: false,
-      side: T.DoubleSide,
-    })
-    for (const front of [-1, 1]) {
-      const x = front === 1 ? 0.0855 : -0.068
-      const vert = [x, -0.043, 0.13, x, 0.043, 0.13, x, 0.043, 0.216, x, -0.043, 0.216]
-      const g = new T.BufferGeometry()
-      g.setAttribute('position', new T.Float32BufferAttribute(vert, 3))
-      g.setAttribute(
-        'uv',
-        new T.Float32BufferAttribute(
-          front === 1 ? [0, 0, 1, 0, 1, 1, 0, 1] : [1, 0, 0, 0, 0, 1, 1, 1],
-          2,
-        ),
-      )
-      g.setIndex([0, 1, 2, 0, 2, 3])
-      g.computeVertexNormals()
-      group.add(new T.Mesh(g, mat))
-    }
   }
   private meshGeometry(m: MjModel, i: number) {
     const id = m.geom_dataid[i],

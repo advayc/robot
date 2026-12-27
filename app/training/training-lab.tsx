@@ -774,14 +774,9 @@ export default function TrainingLab({
           </div>
           <figure className="lab-diagram">
             <img
-              src="/media/diagrams/training-lab.svg"
+              src="/runtime/diagrams/training-lab.svg"
               alt="Training config flows into explicit Colab CPU or CUDA training; checkpoints export to exact ONNX holdout, then verified policy import into local browser."
             />
-            <figcaption>
-              <a href="/media/diagrams/training-lab.excalidraw" download>
-                Download editable Excalidraw source
-              </a>
-            </figcaption>
           </figure>
           <div className="lab-grid">
             <div className="lab-panel">
