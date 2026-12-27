@@ -3,7 +3,7 @@ export { loadExact, type RenderMeta }
 export type Drill = 'rally' | 'serve' | 'drive' | 'lift' | 'backhand' | 'clear' | 'drop' | 'smash' | 'net'
 export type Policy = { yaw: number; pitch: number; power: number }
 export const ASSETS = {
-  rally: 'eb6f91cff5720b4d4dde7ac6ceb8832aec7ad9e5bd77c0fe56abf53ba4469301',
+  rally: 'ef732c5c9e06f82747481f1916e197105d8f7f631d9b8a896347119eda8ab6f9',
   xml: '548b0ba156d122a7874f09e089d95e9e49152a96ad0e5861b13e840a770b66f2',
   contract: '7937936398cee9a35a17597cd0764c60098aeb0f84e868f01e308ad2a8589c4f',
   actor: '2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28',

@@ -1,0 +1,241 @@
+import policy from './gait.json' with { type: 'json' }
+
+// Positions in a player's local court frame. Positive y is toward the net.
+// Three supported translations, two six-joint legs, waist and arms.
+export const PLAYER_DOF = 32
+export const LOWER_DOF = 15
+export const SHUTTLE_OFFSET = 2 * PLAYER_DOF
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
+function blend(t) {
+  t = clamp(t, 0, 1)
+  return t * t * t * (10 + t * (6 * t - 15))
+}
+
+// [pelvis drop, right-foot advance] in metres, relative to the ready stance.
+export const READY = [0, 0]
+export function plant(forward, backhand, overhead) {
+  const approach = clamp(forward / 0.72, -1, 1)
+  if (overhead) return [0.007, -0.042]
+  return [-0.019 - 0.025 * Math.max(0, approach), backhand ? -0.056 : 0.062 + 0.043 * approach]
+}
+export function features(dx, dy, seconds, start = READY, finish = READY) {
+  const distance = Math.hypot(dx, dy)
+  return [
+    dx,
+    dy,
+    distance,
+    seconds,
+    distance / seconds,
+    (0.955 * dx - 0.296 * dy) / Math.max(0.01, distance),
+    ...start,
+    ...finish,
+  ]
+}
+
+/** @param {number[]} x */
+export function gait(x) {
+  let h = x.map((v, i) => (v - policy.center[i]) / policy.scale[i])
+  for (const { weights, bias } of policy.layers)
+    h = weights.map((row, i) => Math.tanh(row.reduce((sum, w, j) => sum + w * h[j], bias[i])))
+  return h
+}
+
+// A support foot is a stationary court location, independent of torso speed.
+// Set down the lead foot before transferring load to let the trailing foot pass.
+function schedule(from, to, seconds, action, start, finish) {
+  const x = features(to[0] - from[0], to[1] - from[1], seconds, start, finish)
+  const [dx, dy, length, , , lateral] = x
+  const [stride, width, clearance, flex, transfer] = action ?? gait(x)
+  const n =
+    length < 0.001 && start[0] === finish[0] && start[1] === finish[1]
+      ? 0
+      : 1 +
+        Math.max(
+          1,
+          Math.round(length / (0.283 - 0.062 * Math.abs(lateral) + 0.05 * stride)),
+          Math.ceil((length * Math.abs(lateral)) / 0.27),
+        )
+  const intensity = Math.min(1, length / 0.26)
+  const lift = (0.057 + 0.021 * clearance) * intensity
+  const lead = lateral >= 0 ? 1 : 0
+  const feet = [[], []]
+  const plants = []
+  function anchor(foot, p) {
+    const sign = foot === 0 ? -1 : 1
+    const spread =
+      p === 0 || p === 1
+        ? 0.157
+        : Math.max(0.123 + 0.026 * width, (0.095 + (length * Math.abs(lateral)) / (n - 1)) * 0.5)
+    const advance = p === 0 ? start[1] : p === 1 ? finish[1] : 0
+    // Keep the trailing ankle within its pitch range on long fore-aft
+    // transfers. The right ankle starts farther back in the split stance.
+    const toe =
+      p === 0 || p === 1
+        ? 0
+        : ((0.071 * Math.abs(0.296 * dx + 0.955 * dy)) / Math.max(0.01, length)) * (foot === 1 ? 1 : 0.26)
+    return [from[0] + dx * p + sign * spread, from[1] + dy * p + 0.012 + sign * (advance - 0.039) + toe]
+  }
+  // Invert the pelvis smoothstep so steps are spaced by distance, even
+  // through acceleration and braking.
+  const time = (p) => 0.5 - Math.sin(Math.asin(1 - 2 * clamp(p, 0, 1)) / 3)
+  for (let i = 0; i < n; i++) {
+    const foot = (lead + i) % 2
+    const begin = time((i - 0.5) / (n - 1)),
+      end = time((i + 0.5) / (n - 1))
+    const margin = (end - begin) * (0.062 + 0.046 * transfer)
+    const a = begin + margin,
+      b = end - margin
+    feet[foot].push({ a, b, dest: anchor(foot, Math.min(1, (i + 1) / (n - 1))) })
+    plants.push({ start: begin, end, foot })
+  }
+  return (s) => {
+    const p = s * s * (3 - 2 * s)
+    const envelope = 4 * p * (1 - p) * intensity
+    let load = 0.5
+    const soles = feet.map((swings, foot) => {
+      let pos = anchor(foot, 0)
+      for (const { a, b, dest } of swings) {
+        if (s < a) break
+        if (s > b) {
+          pos = dest
+          continue
+        }
+        const f = (s - a) / (b - a)
+        return [
+          pos[0] + (dest[0] - pos[0]) * blend(f),
+          pos[1] + (dest[1] - pos[1]) * blend(f),
+          lift * Math.sin(Math.PI * f) ** 2,
+        ]
+      }
+      return [pos[0], pos[1], 0]
+    })
+    let rise = 0
+    for (const { start, end, foot } of plants) {
+      if (s < start || s > end) continue
+      const t = (s - start) / (end - start)
+      const w = blend(t / 0.12) * blend((1 - t) / 0.12)
+      load += w * (foot - 0.5)
+      rise = 0.01 * Math.sin(Math.PI * t) ** 2
+    }
+    return {
+      root: [
+        from[0] + dx * p,
+        from[1] + dy * p,
+        start[0] + p * (finish[0] - start[0]) + envelope * (rise - 0.04 - 0.018 * flex),
+      ],
+      soles,
+      load,
+    }
+  }
+}
+
+export function footwork(engine, m, probe, solve) {
+  const jp = new engine.DoubleBuffer(3 * m.nv)
+  const jr = new engine.DoubleBuffer(3 * m.nv)
+  const ankles = ['left', 'right'].map((name) => engine.mj_name2id(m, 1, name + '_ankle_roll_link0'))
+  const pads = [0, 1].flatMap((i) =>
+    ['left', 'right'].map((name) => engine.mj_name2id(m, 5, name + '_foot4_collision' + i)),
+  )
+  const stance = [
+    0, 0, 0, -0.458, 0.16, 0.06, 0.916, -0.458, -0.16, -0.458, -0.16, -0.06, 0.916, -0.458, 0.16,
+  ]
+  // Both robots solve in the near player frame, with toes slightly apart.
+  const rotations = [1.44, 1.14].map((yaw) => [
+    Math.cos(yaw),
+    -Math.sin(yaw),
+    0,
+    Math.sin(yaw),
+    Math.cos(yaw),
+    0,
+    0,
+    0,
+    1,
+  ])
+  function leg(q, foot, offset) {
+    const b = ankles[foot],
+      start = 3 + 6 * foot,
+      R = rotations[foot]
+    const pos = [offset[0] - 0.135, offset[1] - 0.96, 0.0348 + offset[2]]
+    for (let k = 0; k < 6; k++) {
+      probe.qpos.set(q)
+      engine.mj_kinematics(m, probe)
+      engine.mj_comPos(m, probe)
+      const X = probe.xpos,
+        M = probe.xmat
+      const err = pos.map((x, i) => x - X[3 * b + i])
+      for (let a = 0; a < 3; a++) {
+        const y = (a + 1) % 3,
+          z = (a + 2) % 3
+        let w = 0
+        for (let j = 0; j < 3; j++)
+          w += M[9 * b + 3 * y + j] * R[3 * z + j] - M[9 * b + 3 * z + j] * R[3 * y + j]
+        err.push(0.5 * w)
+      }
+      if (Math.hypot(...err) < 1e-5) break
+      engine.mj_jacBody(m, probe, jp, jr, b)
+      const J = err.map((_, j) => {
+        const a = (j % 3) * m.nv + start
+        return Array.from((j < 3 ? jp : jr).GetView().subarray(a, a + 6))
+      })
+      const dq = solve(J, err, 0.00003)
+      for (let a = 0; a < 6; a++) {
+        const j = start + a
+        q[j] = clamp(q[j] + dq[a], m.jnt_range[2 * j], m.jnt_range[2 * j + 1])
+      }
+    }
+  }
+  const neutral = schedule([0, 0], [0, 0], 1, [0, 0, 0, 0, 0], READY, READY)(0)
+  for (let i = 0; i < 2; i++) leg(stance, i, neutral.soles[i])
+  probe.qpos.set(stance)
+  /** @param {number[]} [action] */
+  function steps(from, to, t0, t1, action, start = READY, finish = READY) {
+    const duration = t1 - t0
+    const sample = schedule(from, to, duration, action, start, finish)
+    const count = Math.max(10, Math.ceil(duration / 0.012))
+    const keys = []
+    for (let i = 0; i <= count; i++) {
+      const s = i / count
+      const { root, soles, load } = sample(s)
+      const q = stance.slice()
+      q.splice(0, 3, ...root)
+      for (let foot = 0; foot < 2; foot++) leg(q, foot, soles[foot])
+      keys.push([t0 + s * duration, q, new Array(LOWER_DOF).fill(0), load])
+    }
+    for (let i = 1; i < count; i++) {
+      keys[i][2] = keys[i + 1][1].map((x, j) => ((x - keys[i - 1][1][j]) * count) / (2 * duration))
+    }
+    probe.qpos.set(stance)
+    return keys
+  }
+  // Map the desired normal loads back to joint torque using J_z transposed.
+  // Actual normal force and traction come from the MuJoCo floor contacts.
+  const weight = m.body_subtreemass[1] * 9.81
+  function support(d, tau, player, path) {
+    let load = 0.5
+    if (path && path.length > 1 && d.time > path[0][0] && d.time < path.at(-1)[0]) {
+      const i = ((d.time - path[0][0]) / (path.at(-1)[0] - path[0][0])) * (path.length - 1)
+      const k = Math.min(path.length - 2, Math.floor(i))
+      load = path[k][3] + (i - k) * (path[k + 1][3] - path[k][3])
+    }
+    const base = PLAYER_DOF * player,
+      P = d.geom_xpos,
+      A = d.xanchor,
+      U = d.xaxis
+    const force = 0.88 * weight
+    tau[base + 2] -= force
+    for (let foot = 0; foot < 2; foot++) {
+      const f = force * (foot === 0 ? load : 1 - load)
+      const pad = 3 * pads[2 * player + foot]
+      for (let k = 0; k < 6; k++) {
+        const j = base + 3 + 6 * foot + k
+        tau[j] -= f * (U[3 * j] * (P[pad + 1] - A[3 * j + 1]) - U[3 * j + 1] * (P[pad] - A[3 * j]))
+      }
+    }
+  }
+  function close() {
+    jp.delete()
+    jr.delete()
+  }
+  return { steps, stance, support, close }
+}

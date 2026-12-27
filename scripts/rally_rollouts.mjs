@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import load from '@mujoco/mujoco'
 import { createRally } from '../src/arena/side-on-badminton/rally.js'
+import { PLAYER_DOF, SHUTTLE_OFFSET } from '../src/arena/side-on-badminton/footwork.js'
 const [output, count = '26000', s = '671952'] = process.argv.slice(2)
 const engine = await load()
 const sim = createRally(engine, readFileSync('public/arena/side-on-badminton/rally.xml', 'utf8'))
@@ -44,21 +45,24 @@ function trial() {
   sim.feed(x, incoming)
   sim.motions[0] = { ...plan, hit: T }
   sim.target(0, 0)
-  d.qpos.set(sim.goal.slice(0, 31))
-  d.qvel.set(sim.vel.slice(0, 31))
+  d.qpos.set(sim.goal.slice(0, PLAYER_DOF))
+  d.qvel.set(sim.vel.slice(0, PLAYER_DOF))
   engine.mj_forward(m, d)
   let hit = false
   for (let i = 0; i < (T + 0.009) / dt; i++) {
     sim.step()
-    if (!d.ncon) continue
+    if (!d.ncon || hit) continue
     const contacts = d.contact
-    const c = contacts.get(0)
-    if ((c.geom1 === face && c.geom2 === cork) || (c.geom2 === face && c.geom1 === cork)) hit = true
-    c.delete()
+    for (let j = 0; j < d.ncon; j++) {
+      const c = contacts.get(j)
+      hit = (c.geom1 === face && c.geom2 === cork) || (c.geom2 === face && c.geom1 === cork)
+      c.delete()
+      if (hit) break
+    }
     contacts.delete()
   }
-  if (!hit || d.qvel[63] < 1) return
-  const out = Array.from(d.qvel.slice(62, 65))
+  if (!hit || d.qvel[SHUTTLE_OFFSET + 1] < 1) return
+  const out = Array.from(d.qvel.slice(SHUTTLE_OFFSET, SHUTTLE_OFFSET + 3))
   rows.push([...p, ...v, ...out, ...action])
 }
 try {

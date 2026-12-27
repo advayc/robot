@@ -1,0 +1,48 @@
+{
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "samplesSHA256": [
+    "055b84a0d875d97da72882cb3e78a270dfbe6b9cb088d5fab54853201f48ff07",
+    "ef97df63fe8679e9b6f1e7a2e5cd9ddc7281d34195950e06f34182f748e52a43",
+    "14bc42d6d56a7b9130c5093c19ca188eb040863ed3b968e0fc673938c01c1aa7",
+    "d0607e1f0c53f6d725138b9a4942671eb095f594403a6ed5732c7499709fb6a5",
+    "347a8e8fb6191b9dbd74579ed16c60fb54df46ef6cc5f0f73cb14b9e84af0615"
+  ],
+  "weightsSHA256": "e996927f0275ac666705f46f8817c46d87f5c51193659525fdc71f8447ed61c2",
+  "seed": 84136,
+  "stepsPerRound": 160,
+  "batchSize": 128,
+  "numTrainMoves": 900,
+  "numValidationMoves": 100,
+  "rolloutsPerMove": 8,
+  "untunedCost": 3.670630931854248,
+  "selectedRound": 1,
+  "history": [
+    {
+      "round": 1,
+      "validationCrossEntropy": 1.680411696434021,
+      "rankedCost": 2.3606183528900146
+    },
+    {
+      "round": 2,
+      "validationCrossEntropy": 1.6830376386642456,
+      "rankedCost": 2.4079415798187256
+    },
+    {
+      "round": 3,
+      "validationCrossEntropy": 1.6854537725448608,
+      "rankedCost": 2.379390239715576
+    },
+    {
+      "round": 4,
+      "validationCrossEntropy": 1.6962136030197144,
+      "rankedCost": 2.4624862670898438
+    },
+    {
+      "round": 5,
+      "validationCrossEntropy": 1.6961454153060913,
+      "rankedCost": 2.58955979347229
+    }
+  ],
+  "rawWeightsSHA256": "12ff1f76d5b2feefd2c11d412fe536721c3290e8d3e1974666042bf08389a79f"
+}

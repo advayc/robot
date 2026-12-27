@@ -5,6 +5,13 @@ import { readFileSync } from 'node:fs'
 import load from '@mujoco/mujoco'
 import { ASSETS, type Drill } from '../src/arena/side-on-badminton/contract'
 import { createRally, DRILLS } from '../src/arena/side-on-badminton/rally.js'
+import {
+  features,
+  gait,
+  plant,
+  PLAYER_DOF,
+  SHUTTLE_OFFSET,
+} from '../src/arena/side-on-badminton/footwork.js'
 
 const xml = readFileSync('public/arena/side-on-badminton/rally.xml', 'utf8')
 type Court = ReturnType<typeof createRally>
@@ -22,25 +29,45 @@ test('one free shuttle crosses between independently actuated players until the 
   const sim = createRally(await load(), xml)
   try {
     const { m, d } = sim
-    assert.equal(m.nu, 62)
+    assert.equal(m.nu, 64)
     assert.ok(m.actuator_forcelimited.every(Boolean))
     assert.equal(m.neq, 0)
     assert.equal(m.opt.timestep, 0.0005)
-    const rails = [0, 1, 31, 32]
+    const rails = [0, 1, 2, PLAYER_DOF, PLAYER_DOF + 1, PLAYER_DOF + 2]
+    const poses: { time: number; radius: number[] }[] = []
     const min = rails.map(() => Infinity),
       max = rails.map(() => -Infinity)
     let last: number[] | undefined
     const r = play(sim, 'rally', 1, 120, () => {
-      const p = Array.from(d.qpos.slice(62, 65)) as number[]
+      const p = Array.from(d.qpos.slice(SHUTTLE_OFFSET, SHUTTLE_OFFSET + 3)) as number[]
       if (last)
         assert.ok(Math.hypot(...p.map((x, j) => x - last![j])) < 0.112, 'discontinuous shuttle flight')
       last = p
+      poses.push({
+        time: d.time,
+        radius: [0, PLAYER_DOF].map((base) => Math.hypot(d.qpos[base] - 0.635, d.qpos[base + 1] + 0.04)),
+      })
       for (const [i, rail] of rails.entries()) {
         min[i] = Math.min(min[i], d.qpos[rail])
         max[i] = Math.max(max[i], d.qpos[rail])
       }
     })
-    for (const i of [0, 2]) assert.ok(Math.max(max[i] - min[i], max[i + 1] - min[i + 1]) > 0.16)
+    for (const i of [0, 3]) {
+      assert.ok(max[i] - min[i] > 1, 'both players change sides by over a metre')
+      assert.ok(max[i + 1] - min[i + 1] > 0.75, 'both players move from deep to short shots')
+      assert.ok(max[i + 2] - min[i + 2] > 0.032, 'knees absorb the plant')
+    }
+    const recoveries = [0, 0]
+    for (let i = 0; i < r.contacts.length - 1; i++) {
+      const { player, time } = r.contacts[i]
+      const atHit = poses.find((f) => f.time >= time)!
+      const next = poses.find((f) => f.time >= r.contacts[i + 1].time)!
+      if (atHit.radius[player] - next.radius[player] > 0.2) recoveries[player]++
+    }
+    assert.ok(
+      recoveries.every((n) => n >= 2),
+      'each player recovers during the opposing flight',
+    )
     assert.ok(r.contacts.length >= 7)
     assert.equal(r.contacts.length, r.clearances.length)
     assert.ok(r.clearances.every((margin: number) => margin > 0))
@@ -86,13 +113,125 @@ test('every drill has a measured hit, a net crossing and a free landing', async 
     let diverted = false
     const miss = play(sim, 'rally', 1, 60, () => {
       if (sim.d.time > 0.18 && !diverted) {
-        sim.d.qvel[62] += 3
+        sim.d.qvel[SHUTTLE_OFFSET] += 3
         diverted = true
       }
     })
     assert.ok(diverted)
     assert.equal(miss.contacts.length, 0, 'a missed first strike must stop the rally')
     assert.equal(miss.winner, 1)
+  } finally {
+    sim.close()
+  }
+})
+
+test('a lateral approach transfers weight between grippy, torque-driven feet', async () => {
+  const engine = await load()
+  const sim = createRally(engine, xml)
+  const { m, d } = sim
+  const force = new engine.DoubleBuffer(6)
+  try {
+    const pads = ['left', 'right'].map((side) =>
+      engine.mj_name2id(m, engine.mjtObj.mjOBJ_GEOM.value, side + '_foot4_collision0'),
+    )
+    const finish = plant(0.22, false, false)
+    const command = gait(features(0.72, 0.22, 0.94, undefined, finish))
+    assert.equal(command.length, 5)
+    assert.ok(command.every((v) => Number.isFinite(v) && Math.abs(v) <= 1))
+    assert.notDeepEqual(command, gait(features(-0.37, -0.61, 0.92, finish)))
+    sim.feed([0, -4, 4], [0, -1, -1])
+    const path = sim.steps([0, 0], [0.72, 0.22], 0, 0.94, undefined, undefined, finish)
+    assert.deepEqual(path, sim.steps([0, 0], [0.72, 0.22], 0, 0.94, command, undefined, finish))
+    assert.notDeepEqual(
+      path,
+      sim.steps([0, 0], [0.72, 0.22], 0, 0.94, [0, 0, 0, 0, 0], undefined, finish),
+    )
+    sim.motions[0] = { path }
+    const single = [0, 0],
+      lifted = [false, false]
+    let peak = 0,
+      unsupported = 0
+    for (let tick = 0; tick < 2000; tick++) {
+      sim.step()
+      if (tick % 10) continue
+      const contacts = d.contact,
+        loads = [0, 0]
+      for (let i = 0; i < d.ncon; i++) {
+        const c = contacts.get(i)
+        const leg = pads.indexOf(c.geom2)
+        if (leg >= 0) {
+          engine.mj_contactForce(m, d, i, force)
+          loads[leg] += force.GetView()[0]
+        }
+        c.delete()
+      }
+      contacts.delete()
+      if (loads[0] + loads[1] < 10) unsupported++
+      peak = Math.max(peak, loads[0] + loads[1])
+      for (let i = 0; i < 2; i++) {
+        if (loads[i] > 150 && loads[1 - i] < 1) single[i]++
+        if (d.geom_xpos[3 * pads[i] + 2] > 0.04) lifted[i] = true
+      }
+    }
+    assert.ok(
+      lifted.every(Boolean) && single.every((n) => n > 10),
+      'each shoe lifts and then supports the body',
+    )
+    assert.ok(unsupported < 4 && peak < 1100, 'no extended flight or heavy landing')
+    assert.ok(Math.hypot(d.qpos[0] - 0.72, d.qpos[1] - 0.22, d.qpos[2] - finish[0]) < 0.005)
+  } finally {
+    force.delete()
+    sim.close()
+  }
+})
+
+test('the receiver moves and changes strokes in response to a deflected serve', async () => {
+  const sim = createRally(await load(), xml)
+  try {
+    function intercept(deflection: number) {
+      let altered = false
+      for (const point of sim.run({ drill: 'rally', seed: 1 }, 500)) {
+        // Apply a lateral impulse after the cork leaves the face, while the receiver is still reading the shot.
+        if (!altered && point.contacts.length && sim.d.time - point.contacts[0].time > 0.006) {
+          sim.d.qvel[SHUTTLE_OFFSET] += deflection
+          altered = true
+        }
+        if (sim.d.time > 1.26) {
+          assert.ok(altered)
+          return { x: sim.d.qpos[PLAYER_DOF], stroke: sim.motions[1].stroke }
+        }
+      }
+      assert.fail('rally ended before interception')
+    }
+    const unaltered = intercept(0)
+    assert.ok(intercept(-1).x > unaltered.x + 0.45)
+    assert.equal(unaltered.stroke, 'drive')
+    assert.equal(intercept(1).stroke, 'backhand')
+  } finally {
+    sim.close()
+  }
+})
+
+test('deep recovery and backhand preparation stay controlled under load', async () => {
+  const sim = createRally(await load(), xml)
+  try {
+    // These two returns previously drove the trailing ankle into its pitch
+    // limit and sent the racket wrist through the wind-up at 46 rad/s.
+    for (const seed of [3675651428, 2035119901]) {
+      let peakWrist = 0,
+        peakAnkle = 0,
+        peakSupport = 0
+      const r = play(sim, 'rally', seed, 120, () => {
+        for (const base of [0, PLAYER_DOF]) {
+          peakSupport = Math.max(peakSupport, sim.d.qfrc_constraint[base + 2])
+          peakWrist = Math.max(peakWrist, Math.abs(sim.d.qvel[base + 30]))
+          peakAnkle = Math.max(peakAnkle, Math.abs(sim.d.qvel[base + 7]), Math.abs(sim.d.qvel[base + 13]))
+        }
+      })
+      assert.ok(r.contacts.length >= 7)
+      assert.ok(peakWrist < 23 && peakAnkle < 20)
+      assert.ok(peakSupport < 2500, 'avoid jamming the toe into the court')
+    }
   } finally {
     sim.close()
   }

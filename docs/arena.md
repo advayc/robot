@@ -32,9 +32,15 @@ In the browser solver both styles kept contact with both rubber hands through th
 
 ## Badminton
 
-[Badminton](https://robots.advay.ca/arena/badminton-return) opens on **Full rally**. Two supported G1s play one continuous point in a shared [MuJoCo scene](../public/arena/side-on-badminton/rally.xml). The controller predicts a reachable interception, moves toward it and asks a [trained racket model](../scripts/fit_rally.py) for face angle and speed. Actual contacts determine every return. No mid-rally feed resets the shuttle. Torque-limited joints drive the swings and steps, with planar supports for balance and fixed grips. A point can end on the floor, net or body. This forecourt exercise starts with a dropped serve feed. It omits full match rules and independent free-base locomotion.
+[Badminton](https://robots.advay.ca/arena/badminton-return) opens on **Full rally**. Try **Player** to follow Blue's feet or **Wide** to see each change of direction. Two G1s track one free shuttle in a [shared MuJoCo scene](../public/arena/side-on-badminton/rally.xml). Each player predicts the descending interception, plants to hit, then uses the outgoing flight time to recover toward center. The [racket policy](../scripts/fit_rally.py) proposes a face angle and speed. Physical contacts determine whether the shot goes back over the net.
 
-Select **Serve**, **Drive**, **Lift**, **Backhand**, **Overhead clear**, **Drop**, **Smash** or **Net shot** for an isolated attempt. The default point lasts 11 hits. In the [independent simulation checks](../reports/sports/badminton-learning/rally/validation.json), 12 rallies lasted 6–13 hits and had 113 cork-on-string contacts with positive net clearance. Eleven ended in bounds and one on body contact. All 96 separate practice attempts landed in bounds. These are simulated feeds in a restricted range. Shot speeds and footwork have no player-specific motion-capture calibration.
+The [footwork controller](../src/arena/side-on-badminton/footwork.js) chooses stride length, stance width, shoe clearance, knee bend and transfer timing from the displacement, time available and two stance targets. The swing foot follows an arc while the supporting foot targets a fixed court position. Torque-limited joints and a frictional contact under each shoe carry the load. Three force-limited slides assist each pelvis and hold its orientation. The grip is fixed. This is a supported simulation of short and midcourt exchanges with a dropped serve feed. It does not model independent free-base balance, full match rules or motion-captured human form.
+
+Select **Serve**, **Drive**, **Lift**, **Backhand**, **Overhead clear**, **Drop**, **Smash** or **Net shot** for an isolated attempt. [Rally checks](../reports/sports/badminton-learning/rally/validation.json) compare play on the same 12 seeds across these modes. [Footwork checks](../reports/sports/badminton-learning/rally/footwork.json) measure actual body positions, shoe contact loads and recovery. Across those 12 points, players covered 5.98 m each on average, up from 0.99 m. The comparison includes both wider shot placement and changes to the physical model. Eleven points finished in bounds and one return fell short.
+
+### Footwork training
+
+The [offline fit](../scripts/fit_footwork.py) compares eight commands for each of 1,000 approach and recovery movements. It penalizes effort, slip, loss of support, hard landings, joint speed and tracking error. The [fit report](../reports/sports/badminton-learning/rally/gait-fit.json) records five NVIDIA T4 training rounds with 100 complete movements reserved for selection. Its ranked cost measures selection among sampled candidates. The [paired test](../reports/sports/badminton-learning/rally/gait-evaluation.json) runs the actual network output against fixed middle settings on fresh movements. Mean peak force fell from 558 N to 465 N. Mean pelvis position error 70 ms after a movement increased from 0.16 to 0.24 mm. The largest such error was 29.7 mm.
 
 ### Shot training
 
@@ -64,6 +70,14 @@ cp .cache/finish/finish.json src/arena/half-court/finish.json
 cp .cache/finish/finish-training.json training/half_court/finish-training.json
 python training/half_court/team.py --device cuda --model src/arena/half-court/team.json --report training/half_court/team-report.json
 node --import tsx scripts/evaluate-half-court.ts
+
+mkdir -p .cache/footwork
+for i in 0 1 2 3 4; do
+  node scripts/footwork_rollouts.mjs ".cache/footwork/train-$i.json" 200 "$((640757 + i * 7907))"
+done
+python scripts/fit_footwork.py .cache/footwork/train-*.json --device cuda --output src/arena/side-on-badminton/gait.json --report reports/sports/badminton-learning/rally/gait-fit.json
+node scripts/footwork_rollouts.mjs reports/sports/badminton-learning/rally/gait-evaluation.json 256 935791 evaluate
+node scripts/validate_footwork.mjs reports/sports/badminton-learning/rally/footwork.json 12
 
 node scripts/rally_rollouts.mjs .cache/impacts.json
 python scripts/fit_rally.py .cache/impacts.json src/arena/side-on-badminton/impact.json --device cuda --report reports/sports/badminton-learning/rally/fit.json

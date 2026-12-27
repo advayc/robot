@@ -1,4 +1,4 @@
-<mujoco model="G1 planted forehand rally">
+<mujoco model="G1 badminton court">
   <compiler angle="radian" />
   <option timestep="0.0005" iterations="10" ls_iterations="20" gravity="0 0 -9.81" />
   <asset>
@@ -10,6 +10,7 @@
       <inertial pos="0 0 -0.07605" quat="1 0 -0.000399148 0" mass="3.813" diaginertia="0.010549 0.0093089 0.0079184" />
       <joint name="cross0" type="slide" axis="0.296280873 -0.955100856 0" />
       <joint name="depth0" type="slide" axis="0.955100856 0.296280873 0" />
+      <joint name="rise0" type="slide" axis="0 0 1" range="-.14 .065" />
       <geom name="pelvis_collision0" size="0.07" pos="0 0 -0.08" type="sphere" condim="1" priority="0" contype="0" conaffinity="4" />
       <body name="left_hip_pitch_link0" pos="0 0.064452 -0.1027">
         <inertial pos="0.002741 0.047791 -0.02606" quat="0.954862 0.293964 0.0302556 0.030122" mass="1.35" diaginertia="0.00181517 0.00153422 0.00116212" />
@@ -238,6 +239,7 @@
       <inertial pos="0 0 -0.07605" quat="1 0 -0.000399148 0" mass="3.813" diaginertia="0.010549 0.0093089 0.0079184" />
       <joint name="cross1" type="slide" axis="0.296280873 -0.955100856 0" />
       <joint name="depth1" type="slide" axis="0.955100856 0.296280873 0" />
+      <joint name="rise1" type="slide" axis="0 0 1" range="-.14 .065" />
       <geom name="pelvis_collision1" size="0.07" pos="0 0 -0.08" type="sphere" condim="1" priority="0" contype="0" conaffinity="4" />
       <body name="left_hip_pitch_link1" pos="0 0.064452 -0.1027">
         <inertial pos="0.002741 0.047791 -0.02606" quat="0.954862 0.293964 0.0302556 0.030122" mass="1.35" diaginertia="0.00181517 0.00153422 0.00116212" />
@@ -476,6 +478,10 @@
     </body>
   </worldbody>
   <contact>
+    <pair geom1="floor" geom2="left_foot4_collision0" condim="3" friction="1 1 .01 .001 .001" solref=".005 1" solimp=".94 .99 .002" />
+    <pair geom1="floor" geom2="right_foot4_collision0" condim="3" friction="1 1 .01 .001 .001" solref=".005 1" solimp=".94 .99 .002" />
+    <pair geom1="floor" geom2="left_foot4_collision1" condim="3" friction="1 1 .01 .001 .001" solref=".005 1" solimp=".94 .99 .002" />
+    <pair geom1="floor" geom2="right_foot4_collision1" condim="3" friction="1 1 .01 .001 .001" solref=".005 1" solimp=".94 .99 .002" />
     <pair geom1="racket_face0" geom2="shuttle_cork" condim="3" solref="-350000 -320" solimp="0.96 0.99 0.002" friction="0.4 0.4 0.01 0.001 0.001" />
     <pair geom1="racket_face0" geom2="shuttle_skirt" condim="3" solref="-350000 -320" solimp="0.96 0.99 0.002" friction="0.4 0.4 0.01 0.001 0.001" />
     <pair geom1="racket_face1" geom2="shuttle_cork" condim="3" solref="-350000 -320" solimp="0.96 0.99 0.002" friction="0.4 0.4 0.01 0.001 0.001" />
@@ -484,6 +490,7 @@
   <actuator>
     <motor joint="cross0" name="cross0" forcelimited="true" forcerange="-360 360" />
     <motor joint="depth0" name="depth0" forcelimited="true" forcerange="-360 360" />
+    <motor joint="rise0" name="rise0" forcelimited="true" forcerange="-240 240" />
     <motor joint="left_hip_pitch_joint0" name="left_hip_pitch_joint0" forcelimited="true" forcerange="-88 88" />
     <motor joint="left_hip_roll_joint0" name="left_hip_roll_joint0" forcelimited="true" forcerange="-139 139" />
     <motor joint="left_hip_yaw_joint0" name="left_hip_yaw_joint0" forcelimited="true" forcerange="-88 88" />
@@ -515,6 +522,7 @@
     <motor joint="right_wrist_yaw_joint0" name="right_wrist_yaw_joint0" forcelimited="true" forcerange="-5 5" />
     <motor joint="cross1" name="cross1" forcelimited="true" forcerange="-360 360" />
     <motor joint="depth1" name="depth1" forcelimited="true" forcerange="-360 360" />
+    <motor joint="rise1" name="rise1" forcelimited="true" forcerange="-240 240" />
     <motor joint="left_hip_pitch_joint1" name="left_hip_pitch_joint1" forcelimited="true" forcerange="-88 88" />
     <motor joint="left_hip_roll_joint1" name="left_hip_roll_joint1" forcelimited="true" forcerange="-139 139" />
     <motor joint="left_hip_yaw_joint1" name="left_hip_yaw_joint1" forcelimited="true" forcerange="-88 88" />
