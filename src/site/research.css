@@ -162,3 +162,22 @@
     padding: 1rem;
   }
 }
+
+.sport-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.sport-previews .research-entry {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.sport-previews img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sport-previews .research-entry div {
+  padding: 1rem;
+}

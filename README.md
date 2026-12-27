@@ -92,15 +92,27 @@ Separate V2 visibility-veto research locked a new predeclared protocol and froze
 
 [Final qualification notes](docs/final-qualification-notes.md) preserve actual negative multi-step possession, regulation-height shooting, longer airborne pass and wider free-racket tests. Independent native V2 shadow studies remain inert/read-only, and the exact upstream NeDO T4/Triton and checkpoint-rights gates remain unexecuted. The verified draft PR11 runtime is unchanged by this source-only evidence closure. Full sports games, learned action grounding and a neural physics solver are not yet qualified.
 
-## Archived humanoid sports practice
+## Humanoid sports practice
 
-[Open the humanoid Arena](https://robots.advay.ca/arena) for a genuine single-player Unitree G1 close-range basketball shot: the actual free-base, 29-servo articulated robot cradles a free ball in its two physical hands, executes bounded servo motion, releases the ball through contact and recovers its ready stance. The hoop is scaled to 1.05 m for this controlled practice setup, not regulation height. Browser and native MuJoCo use the exact model and calibrated scripted controller; gym finishes and jerseys are visual only. Native independent perturbations gave 11/12 score+recovery, 12/12 stable recovery; a negative no-swing test failed to score. This is scripted physical practice, not a learned humanoid policy or a team match.
+The [Arena](https://robots.advay.ca/arena) has two single-player Unitree G1 drills. Use **Grip** and **½ speed** to watch the hands at contact, or turn on the trace to follow the flight.
+
+- **[Basketball](https://robots.advay.ca/arena)** starts in a bent-elbow chest hold. Choose a set shot or a high arc. Both use a 20 cm ball and a 1.05 m practice hoop.
+- **[Badminton](https://robots.advay.ca/arena/badminton-return)** offers a standard lob and twelve variations. The fingers hold a free racket. Compare the forehand with **Hold still**, or follow the feathered shuttle with the **Shuttle** camera.
+
+[Motion, tuning and checks](docs/arena.md) explains how the browser simulates each drill and where the controllers still miss.
+
+<details>
+<summary>Earlier controllers, experiments and stationary benchmarks</summary>
+
+### Original close-range lift
+
+The original scripted lift used the same free-base robot, two rubber hands and 29 force-limited servos. Its native perturbation tests recorded 11 baskets and 12 stable recoveries in 12 trials. The negative control without a swing missed.
 
 ![Humanoid sports contact and scoring](public/media/diagrams/humanoid-arena-shot.svg)
 
 [Editable Excalidraw diagram](public/media/diagrams/humanoid-arena-shot.excalidraw) · [Exact G1 basketball physical contract and evidence](docs/g1-basketball.md)
 
-Separate CPU trajectory-parameter CEM research (136 actual training/selection rollouts) initially scored 11/12 versus scripted 9/12, but 90 later independent paired trials scored **79/90 for both** (calibrated 53/60 vs 52/60, expanded 26/30 vs 27/30), all recovered and retained original actuation caps. Keep the scripted default. An actual NVIDIA T4 CUDA backend probe agreed 8/8 with native CPU; a bounded 30-rollout CUDA CEM smoke exported the unchanged initial setpoints and did not improve CPU holdout (both 5/8; CUDA disagreement retained). This verifies CUDA execution, not a learned advantage. [Complete raw CPU/CUDA evidence and limits](docs/g1-basketball.md) · [Bounded Colab G1 notebook](notebooks/G1_basketball_learning.ipynb) · [Measured gravity and 1× timeline](docs/g1-basketball-timing.md).
+Separate CPU trajectory-parameter CEM research (136 actual training/selection rollouts) initially scored 11/12 versus scripted 9/12, but 90 later independent paired trials scored **79/90 for both** (calibrated 53/60 vs 52/60, expanded 26/30 vs 27/30), all recovered and retained original actuation caps. An actual NVIDIA T4 CUDA backend probe agreed 8/8 with native CPU; a bounded 30-rollout CUDA CEM smoke exported the unchanged initial setpoints and did not improve CPU holdout (both 5/8; CUDA disagreement retained). This verifies CUDA execution, not a learned advantage. [Complete raw CPU/CUDA evidence and limits](docs/g1-basketball.md) · [Bounded Colab G1 notebook](notebooks/G1_basketball_learning.ipynb) · [Measured gravity and 1× timeline](docs/g1-basketball-timing.md).
 
 ### Articulated basketball possession
 
@@ -197,7 +209,7 @@ Further [native readiness research](docs/g1-badminton-learning.md) retains small
 
 ### Side-on free-racket humanoid return
 
-[Open the actual side-on free-racket practice](https://robots.advay.ca/arena/badminton-return). A measured physical side-on whole-body approach with seated free racket precedes an explicitly separate cold incoming feed. The unchanged official G1 velocity actor and bounded scripted strike use 14 articulated fingers, original force-limited joints, a genuinely free 88 g racket, actual cork/stringbed contacts and 5 g shuttle drag. At 0.5 ms solver resolution, independent native and actual WASM both achieved **9/12 legal active returns vs 0/12 matched passive**; 24/24 classifications agree, all retained grip and recovered, and max matching legal clearance discrepancy was 0.851 mm. Three heldout misses remain. Actual production Chromium passed the legal feed, no-score passive control, heldout miss, frozen-time pause/resume, mobile and accessibility gates. The live rendered headless run measured **0.31×**, not real-time; the worker preserves every 2,000 Hz tick and uses measured physical time. This is a narrow calibrated staged practice, not autonomous pickup, continuous rally, learned stroke or full game.
+The original side-on qualification used the earlier stroke. A measured physical side-on whole-body approach with seated free racket precedes an explicitly separate cold incoming feed. The unchanged official G1 velocity actor and bounded scripted strike use 14 articulated fingers, original force-limited joints, a genuinely free 88 g racket, actual cork/stringbed contacts and 5 g shuttle drag. At 0.5 ms solver resolution, independent native and actual WASM both achieved **9/12 legal active returns vs 0/12 matched passive**; 24/24 classifications agree, all retained grip and recovered, and max matching legal clearance discrepancy was 0.851 mm. Three heldout misses remain. Actual production Chromium passed the legal feed, no-score passive control, heldout miss, frozen-time pause/resume, mobile and accessibility gates. The live rendered headless run measured **0.31×**, not real-time; the worker preserves every 2,000 Hz tick and uses measured physical time. This is a narrow calibrated staged practice, not autonomous pickup, continuous rally, learned stroke or full game.
 
 ![Side-on physical free-racket return and independent qualification](public/media/diagrams/g1-badminton-side-on-return.svg)
 
@@ -205,11 +217,13 @@ Further [native readiness research](docs/g1-badminton-learning.md) retains small
 
 ### Badminton return practice
 
-[Open the badminton return benchmark](https://robots.advay.ca/arena/badminton) from the Practice benchmark selector. Adjust an incoming planar serve's speed and height, then choose a manual racket height and stroke delay or use the bundled learned two-action policy. The browser uses the same MuJoCo contact, quadratic shuttle drag and active-strike/net-clearance/landing gates as the native training task. This is a stationary racket return skill, not whole-body badminton or full rallies. The bundled CPU-trained policy scored 51/60 independently randomized legal returns (85%) versus 40/60 fixed actions and 12/60 random actions. CPU and Node MuJoCo WASM agreed on all 180 held-out decisions across these three policies; nine learned attempts still failed. Badminton CUDA training is not implemented; basketball and locomotion have separate real T4 evidence.
+[Open the badminton return benchmark](https://robots.advay.ca/arena/badminton). Adjust an incoming planar serve's speed and height, then choose a manual racket height and stroke delay or use the bundled learned two-action policy. The browser uses the same MuJoCo contact, quadratic shuttle drag and active-strike/net-clearance/landing gates as the native training task. This is a stationary racket return skill, not whole-body badminton or full rallies. The bundled CPU-trained policy scored 51/60 independently randomized legal returns (85%) versus 40/60 fixed actions and 12/60 random actions. CPU and Node MuJoCo WASM agreed on all 180 held-out decisions across these three policies; nine learned attempts still failed. Badminton CUDA training is not implemented; basketball and locomotion have separate real T4 evidence.
 
 ![Badminton return and learning diagram](public/media/diagrams/badminton-return.svg)
 
 [Editable Excalidraw diagram](public/media/diagrams/badminton-return.excalidraw) · [Native training and evaluation](training/sports/BADMINTON.md)
+
+</details>
 
 ## How learned movement works
 

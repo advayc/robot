@@ -27,18 +27,21 @@ const send = (value: WorkerReply) => ctx.postMessage(value),
   delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, ms)))
 let physics: ReturnType<typeof createSideOnPhysics> | undefined,
   cases: Case[] = [],
+  prepared: Case[] = [],
   run: AsyncGenerator | undefined,
   running = false,
   paused = false,
   looping = false,
   initialized = false,
+  attempt = 0,
+  rate = 1,
   wallStarted = 0,
   wallAccumulated = 0,
   pending: WorkerCommand[] = []
 const elapsed = () =>
   wallAccumulated + (running && !paused ? (performance.now() - wallStarted) / 1000 : 0)
 function status(state: 'ready' | 'running' | 'paused' | 'finished', message: string) {
-  send({ type: 'status', state, message })
+  send({ type: 'status', attempt, state, message })
 }
 function emit(result: Result, finished = false) {
   const d = physics!.d
@@ -52,7 +55,7 @@ function emit(result: Result, finished = false) {
     result,
     finished,
   }
-  ctx.postMessage({ type: 'frame', frame }, [
+  ctx.postMessage({ type: 'frame', attempt, frame }, [
     frame.bodyPos.buffer,
     frame.bodyQuat.buffer,
     frame.geomPos.buffer,
@@ -76,18 +79,17 @@ async function init() {
     d = new engine.MjData(m)
   physics = createSideOnPhysics(engine, m, d, contract, actor, ort)
   initialized = true
-  physics.reset(cases[0])
+  prepared[0] = await physics.prepare(cases[0])
+  physics.reset(prepared[0])
   send({
     type: 'ready',
     meta: physics.renderMeta(),
     labels: cases.map((c, i) =>
-      i === 0
-        ? 'Calibrated incoming lob'
-        : `Held-out feed ${String(Number(c.index) + 1).padStart(2, '0')}`,
+      i === 0 ? 'Standard lob' : `Lob ${String(Number(c.index) + 1).padStart(2, '0')}`,
     ),
   })
   emit(emptyResult())
-  status('ready', 'Measured side-on cold grip ready')
+  status('ready', 'Ready to return')
 }
 async function command(c: WorkerCommand) {
   if (c.type === 'init') {
@@ -98,30 +100,32 @@ async function command(c: WorkerCommand) {
   if (c.type === 'pause' && running && !paused) {
     wallAccumulated = elapsed()
     paused = true
-    status('paused', 'Paused · physical time frozen')
+    status('paused', 'Paused')
     return
   }
   if (c.type === 'resume' && running && paused) {
     paused = false
     wallStarted = performance.now()
-    status('running', 'Physical return running')
+    status('running', 'Returning the shuttle')
     return
   }
   if (c.type === 'reset' || c.type === 'start') {
+    attempt = c.attempt
     if (!Number.isInteger(c.index) || !cases[c.index]) throw Error('Unknown measured cold feed')
     if (run) await run.return(undefined)
     run = undefined
     running = c.type === 'start'
     paused = false
+    const feed = (prepared[c.index] ??= await physics.prepare(cases[c.index]))
     wallStarted = performance.now()
     wallAccumulated = 0
-    physics.reset(cases[c.index])
-    if (running) run = physics.run(cases[c.index], c.passive ? 'passive' : 'active')
+    physics.reset(feed)
+    rate = c.slow ? 0.5 : 1
+    // Sample at 120 Hz so a small delay in the worker doesn't cost a full
+    // display frame. Half speed uses the same samples at 60 Hz wall time.
+    if (running) run = physics.run(feed, c.passive ? 'passive' : 'active', 120)
     emit(emptyResult())
-    status(
-      running ? 'running' : 'ready',
-      running ? 'Physical return running' : 'Measured side-on cold grip ready',
-    )
+    status(running ? 'running' : 'ready', running ? 'Returning the shuttle' : 'Ready to return')
   }
 }
 async function pump() {
@@ -153,7 +157,7 @@ async function pump() {
           },
           true,
         )
-        status('finished', r.legalReturn ? 'Legal return · upright recovery' : 'Return not qualified')
+        status('finished', r.legalReturn ? 'In bounds · recovered' : 'Missed return')
         run = undefined
         continue
       }
@@ -171,7 +175,7 @@ async function pump() {
         episodes: r.episodes,
         landing: r.landing,
       })
-      await delay(Math.min(24, Math.max(0, physics!.d.time * 1000 - elapsed() * 1000)))
+      await delay(Math.min(24, Math.max(0, (physics!.d.time / rate - elapsed()) * 1000)))
     }
   } catch (e) {
     running = paused = false

@@ -7,7 +7,7 @@
     <title>Robot · Arena</title>
     <meta
       name="description"
-      content="Practice basketball with an articulated Unitree G1 humanoid in an indoor MuJoCo gym court. Watch real body motion and measured ball contact."
+      content="Run a full-body set shot with a Unitree G1, slow the release and follow the ball through the hoop."
     />
   </head>
   <body>
@@ -20,23 +20,26 @@
       </nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
-    <main id="main" class="wrap arena-main humanoid-arena">
-      <div class="gym-intro">
-        <div>
-          <p class="eyebrow">Robot Arena · Humanoid practice</p>
-          <h1>On the court.</h1>
-          <p class="lead">
-            A real articulated G1 player, physical ball contact, and calibrated single-player practice in
-            a gym.
-          </p>
-        </div>
-        <span class="gym-tag">LIVE · MUJOCO</span>
+    <main id="main" class="wrap arena-main humanoid-arena showcase">
+      <div class="court-heading">
+        <h1 class="visually-hidden">Unitree G1 basketball practice</h1>
+        <nav class="arena-sports" aria-label="Choose sport">
+          <a href="/arena" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M4 7l16 10M7 20 17 4M3 14c5.5 0 9-6 7-11M14 21c-2-5 1.5-11 7-11" /></svg
+            >Basketball
+          </a>
+          <a href="/arena/badminton-return">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 13 9 3l4 1 2 3 3 1 1 3 2 3-10 5zM5 13a4.25 4.25 0 0 0 6 6M7 15l8-8M9 17l10-6M6 11l7 7"
+              /></svg
+            >Badminton
+          </a>
+        </nav>
+        <span class="court-model">Unitree G1</span>
       </div>
-      <nav class="arena-sports research-breadcrumb" aria-label="Research location">
-        <a href="/research#sports">Sports archive</a><span aria-hidden="true">/</span
-        ><span aria-current="page">Humanoid basketball</span
-        ><span class="research-badge">Staged experiment</span>
-      </nav>
       <section class="gym-stage" aria-label="Unitree G1 basketball practice gym">
         <div class="gym-view">
           <canvas
@@ -46,8 +49,7 @@
           ></canvas>
           <div class="gym-overlay">
             <div class="gym-player">
-              <strong>G1</strong><span>Basketball practice</span
-              ><span id="arena-status" role="status" data-state="loading">Loading gym…</span>
+              <span id="arena-status" role="status" data-state="loading">Loading court…</span>
             </div>
             <dl class="gym-score" aria-label="Scoreboard">
               <div>
@@ -71,16 +73,22 @@
               ><span id="gym-stance">Stance · Ready</span>
             </div>
             <div class="gym-camera" aria-label="Gym camera">
-              <button id="gym-camera-wide" type="button" aria-pressed="false">Wide</button>
-              <button id="gym-camera-court" type="button" aria-pressed="true">Court</button
-              ><button id="gym-camera-close" type="button" aria-pressed="false">Player</button
-              ><button id="gym-camera-side" type="button" aria-pressed="false">Side</button
-              ><button id="gym-camera-top" type="button" aria-pressed="false">Top</button>
+              <button disabled id="gym-camera-wide" type="button" aria-pressed="false">Wide</button>
+              <button disabled id="gym-camera-court" type="button" aria-pressed="true">Court</button
+              ><button disabled id="gym-camera-close" type="button" aria-pressed="false">Player</button
+              ><button disabled id="gym-camera-grip" type="button" aria-pressed="false">Grip</button
+              ><button disabled id="gym-camera-side" type="button" aria-pressed="false">Side</button
+              ><button disabled id="gym-camera-top" type="button" aria-pressed="false">Top</button>
             </div>
           </div>
         </div>
         <div class="gym-toolbar">
           <div class="gym-actions">
+            <label class="visually-hidden" for="gym-style">Shot style</label>
+            <select id="gym-style" disabled>
+              <option value="set">Set shot</option>
+              <option value="arc">High arc</option>
+            </select>
             <button class="button primary" id="gym-shoot" type="button" disabled>Shoot</button>
             <button class="button" id="gym-pause" type="button" disabled>Pause</button>
             <button class="button" id="gym-reset" type="button" disabled>Reset</button>
@@ -90,7 +98,7 @@
             <input
               id="gym-command"
               autocomplete="off"
-              placeholder="Shoot the ball"
+              placeholder="Try “take a shot”"
               maxlength="90"
               disabled
             />
@@ -98,43 +106,31 @@
           </form>
           <div class="gym-options">
             <label><input type="checkbox" id="gym-slow" /> ½ speed</label>
-            <label><input type="checkbox" id="gym-trail" /> Trace</label>
+            <label><input type="checkbox" id="gym-trail" disabled /> Ball trace</label>
           </div>
         </div>
         <p id="gym-feedback" class="gym-feedback" role="status"></p>
         <p id="gym-error" role="alert" hidden></p>
       </section>
-      <section class="gym-details">
-        <div>
-          <p class="eyebrow">The physical skill</p>
-          <h2>Practice before the match.</h2>
-        </div>
+      <details class="practice-notes">
+        <summary>How the shot works</summary>
         <div>
           <p id="gym-scope">
-            The official 29-actuator Unitree G1 begins in a measured two-hand cradle. The free-base robot
-            holds the actual ball for 0.6 s, executes a 0.45 s bounded servo shot, releases it through
-            physical hand contact, and recovers its original ready stance. The 1.05 m hoop and 0.20 m
-            diameter ball are scaled for the robot. This is a scripted single-player layup, not a learned
-            policy, locomotion, or regulation team match.
+            Choose Grip to follow the hands. Both shots start with bent elbows and the ball held at chest
+            height. The knees dip before the arms drive up. The ball rolls off the hands and the wrists
+            fold forward. High arc uses a quicker lift for more hang time.
           </p>
           <p>
-            <strong>Measured cold-reset result:</strong> both physical palms contacted and released the
-            ball; the first descending crossing was 9.89 cm from hoop center (within 11.3 cm clearance).
-            The crossing occurred 0.388 s after last palm contact, including real rim contacts. In the 60
-            solver steps without ball contact in this interval, measured vertical acceleration was −9.81
-            m/s². MuJoCo finished with all eight foot pads contacting the floor, pelvis height 0.785 m,
-            final orientation error 0.037 rad and root speed 0.0029. Browser and native replay use the
-            same XML and servo contract. Gym paint, jersey and net cords are visual-only.
+            The G1 shoots a 20 cm ball at a 1.05 m practice hoop. The controller uses joint targets tuned
+            in simulation. MuJoCo determines the flight and whether the ball clears the rim. Each shot
+            starts from the same two-handed hold.
           </p>
           <p>
-            <strong>Separate training experiment:</strong> a bounded CPU CEM run optimized three physical
-            servo-trajectory parameters over 136 training/selection rollouts. The first small holdout
-            showed 9/12 scripted versus 11/12 experimental, but a larger independent paired evaluation
-            scored 79/90 for both, with all trials recovering. An actual Tesla T4 CUDA probe agreed 8/8
-            with CPU; a bounded 30-rollout CUDA CEM smoke exported unchanged setpoints, with no CPU
-            holdout improvement. The tested scripted default stays. These are scaled-practice research
-            results, not learned full-body sports or completed games.
+            Coach commands include “shoot”, “pause”, “resume”, “reset” and “new match” to clear the score.
           </p>
+          <nav class="research-breadcrumb" aria-label="Related research">
+            <a href="/research#sports">Sports archive</a>
+          </nav>
           <figure class="arena-diagram">
             <img
               src="/media/diagrams/humanoid-arena-shot.svg"
@@ -147,15 +143,11 @@
             </figcaption>
           </figure>
           <p>
-            <a href="/arena/basketball">Motorized shooting benchmark</a> ·
-            <a href="/arena/badminton">Racket return benchmark</a> ·
             <a href="/training">Training lab</a> ·
-            <a href="https://github.com/advayc/vla-sim/blob/main/docs/g1-basketball-timing.md"
-              >Gravity and timing evidence</a
-            >
+            <a href="https://github.com/advayc/robot/blob/main/docs/arena.md">Arena documentation</a>
           </p>
         </div>
-      </section>
+      </details>
     </main>
   </body>
 </html>

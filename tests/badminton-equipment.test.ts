@@ -206,7 +206,7 @@ test('actual WASM free racket has Earth gravity, no gravity compensation and geo
   }
 })
 
-test('the default front-side court camera includes the actual 13 cold shuttle feeds and player silhouette', () => {
+test('the wide court camera includes the actual 13 cold shuttle feeds and player silhouette', () => {
   const contract = JSON.parse(
     readFileSync('public/arena/side-on-badminton/g1-side-on-badminton.json', 'utf8'),
   ) as Contract

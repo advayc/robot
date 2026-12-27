@@ -1,5 +1,7 @@
 # G1 side-on badminton: a physical free-racket return
 
+> This report covers the original return. See [Arena](arena.md) for the current controls, motion and test results.
+
 This is a **narrow, calibrated staged training drill**, not a playable match, trained return policy or continuous rally. The source Unitree velocity actor, unchanged 98→29 joint interface, is used for whole-body stability/approach; the bounded stroke residual is a physical hand-tuned controller. The robot has the 14 source articulated finger joints and real force-limited servos. Its racket is an independent free body, with no equality, weld or prescribed trajectory.
 
 ![Physical return and verification stages](../public/media/diagrams/g1-badminton-side-on-return.svg)

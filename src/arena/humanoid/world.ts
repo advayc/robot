@@ -1,6 +1,9 @@
 import type { MjModel, MjData } from '@mujoco/mujoco'
 import type { Engine } from '../../sim/physics'
 import { crossing, smoothstep, tilt, type Vec3 } from './scoring'
+import { cradle, setShot } from './set-shot'
+
+export type ShotStyle = 'set' | 'arc' | 'lift'
 
 type Initial = { qpos: number[]; qvel: number[]; ctrl: number[]; qaccWarmstart?: number[] }
 type Controller = {
@@ -106,6 +109,9 @@ export class HumanoidShotWorld {
   private prior: Vec3 = [0, 0, 0]
   private left = false
   private right = false
+  private style: ShotStyle = 'lift'
+  private touchingLeft = false
+  private touchingRight = false
   private lastContact = -Infinity
   private measuredCrossing: number | null = null
   private made = false
@@ -174,9 +180,10 @@ export class HumanoidShotWorld {
       throw e
     }
   }
-  reset() {
+  reset(style = this.style) {
+    this.style = style
     this.engine.mj_resetData(this.m, this.d)
-    const a = this.contract.initial
+    const a: Initial = style === 'lift' ? this.contract.initial : cradle
     this.d.qpos.set(a.qpos)
     this.d.qvel.set(a.qvel)
     this.d.ctrl.set(a.ctrl)
@@ -185,6 +192,7 @@ export class HumanoidShotWorld {
     this.steps = 0
     this.prior = this.ball
     this.left = this.right = this.made = false
+    this.touchingLeft = this.touchingRight = false
     this.lastContact = -Infinity
     this.finalPads.clear()
     this.holdSteps = this.holdBoth = 0
@@ -194,28 +202,13 @@ export class HumanoidShotWorld {
     this.maxTilt = this.rootTilt
     this.minHeight = this.d.qpos[2]
     this.maxBallHeight = this.ball[2]
+    this.contacts()
   }
-  step() {
-    if (this.finished) return
-    const c = this.contract.controller,
-      t = this.time,
-      initial = this.contract.initial.ctrl
-    const s1 = smoothstep((t - c.holdSeconds) / c.swingSeconds),
-      s2 = smoothstep((t - c.recoveryStartSeconds) / c.recoverySeconds)
-    for (let i = 0; i < 29; i++)
-      this.d.ctrl[i] =
-        (initial[i] + (c.swingCtrl[i] - initial[i]) * s1) * (1 - s2) + c.recoveryCtrl[i] * s2
-    this.engine.mj_step(this.m, this.d)
-    this.steps++
-    if (
-      !Array.from(this.d.qpos as Float64Array).every(Number.isFinite) ||
-      !Array.from(this.d.qvel as Float64Array).every(Number.isFinite) ||
-      Math.abs(this.d.time - this.time) > 1e-5
-    )
-      throw new Error('Invalid humanoid physics state.')
+  private contacts() {
     const contacts = this.d.contact
     let left = false,
       right = false
+    this.touchingLeft = this.touchingRight = false
     this.finalPads.clear()
     try {
       for (let i = 0; i < this.d.ncon; i++) {
@@ -225,16 +218,47 @@ export class HumanoidShotWorld {
           touching = contact.dist <= 0
         contact.delete()
         if (!touching) continue
-        if ((a === this.leftId && b === this.ballId) || (b === this.leftId && a === this.ballId))
-          left = true
-        if ((a === this.rightId && b === this.ballId) || (b === this.rightId && a === this.ballId))
-          right = true
+        const other = a === this.ballId ? b : b === this.ballId ? a : -1
+        if (other >= 0) {
+          // The display follows the entire hand during the roll onto the heel.
+          // The score still requires contact with both named rubber surfaces.
+          const body = this.m.geom_bodyid
+          this.touchingLeft ||= body[other] === body[this.leftId]
+          this.touchingRight ||= body[other] === body[this.rightId]
+          left ||= other === this.leftId
+          right ||= other === this.rightId
+        }
         if (a === this.floorId && this.padIds.has(b)) this.finalPads.add(b)
         if (b === this.floorId && this.padIds.has(a)) this.finalPads.add(a)
       }
     } finally {
       contacts.delete()
     }
+    return { left, right }
+  }
+  step() {
+    if (this.finished) return
+    const c = this.contract.controller,
+      t = this.time,
+      initial = this.contract.initial
+    if (this.style !== 'lift') {
+      setShot(this.d.ctrl as Float64Array, this.style, t, this.d.qpos[0] - cradle.qpos[0], this.d.qvel[0])
+    } else {
+      const s1 = smoothstep((t - c.holdSeconds) / c.swingSeconds),
+        s2 = smoothstep((t - c.recoveryStartSeconds) / c.recoverySeconds)
+      for (let i = 0; i < 29; i++)
+        this.d.ctrl[i] =
+          (initial.ctrl[i] + (c.swingCtrl[i] - initial.ctrl[i]) * s1) * (1 - s2) + c.recoveryCtrl[i] * s2
+    }
+    this.engine.mj_step(this.m, this.d)
+    this.steps++
+    if (
+      !this.d.qpos.every(Number.isFinite) ||
+      !this.d.qvel.every(Number.isFinite) ||
+      Math.abs(this.d.time - this.time) > 1e-5
+    )
+      throw new Error('Invalid humanoid physics state.')
+    const { left, right } = this.contacts()
     const pos = this.ball,
       g = this.contract.scoreGate
     if (t < c.holdSeconds) {
@@ -292,6 +316,8 @@ export class HumanoidShotWorld {
     return {
       left: this.left,
       right: this.right,
+      touchingLeft: this.touchingLeft,
+      touchingRight: this.touchingRight,
       scored: this.made,
       crossing: this.measuredCrossing,
       rootHeight,

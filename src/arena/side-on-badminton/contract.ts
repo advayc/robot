@@ -54,11 +54,17 @@ export type Frame = {
 }
 export type WorkerReply =
   | { type: 'ready'; meta: RenderMeta; labels: string[] }
-  | { type: 'frame'; frame: Frame }
-  | { type: 'status'; state: 'ready' | 'running' | 'paused' | 'finished'; message: string }
+  | { type: 'frame'; attempt: number; frame: Frame }
+  | {
+      type: 'status'
+      attempt: number
+      state: 'ready' | 'running' | 'paused' | 'finished'
+      message: string
+    }
   | { type: 'error'; message: string }
 export type WorkerCommand =
-  { type: 'init' | 'pause' | 'resume' } | { type: 'reset' | 'start'; index: number; passive: boolean }
+  | { type: 'init' | 'pause' | 'resume' }
+  | { type: 'reset' | 'start'; attempt: number; index: number; passive: boolean; slow: boolean }
 const finite = (v: unknown, size: number): v is number[] =>
   Array.isArray(v) && v.length === size && v.every((x) => typeof x === 'number' && Number.isFinite(x))
 export function validateContract(c: Contract): Case[] {

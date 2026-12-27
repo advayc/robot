@@ -7,32 +7,39 @@
     <title>Robot · G1 Badminton Return</title>
     <meta
       name="description"
-      content="Actual free-racket articulated Unitree G1 badminton return with independently verified native and WASM physical contact."
+      content="Return a shuttle with the Unitree G1. Choose a feed, slow down contact and inspect the racket and shuttle in flight."
     />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap header">
       <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
-      <nav aria-label="Main pages"><a href="/">Simulator</a><a href="/learn">Learn</a><a href="/research" aria-current="location">Research</a></nav>
+      <nav aria-label="Main pages">
+        <a href="/">Simulator</a><a href="/learn">Learn</a
+        ><a href="/research" aria-current="location">Research</a>
+      </nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
-    <main id="main" class="wrap arena-main humanoid-arena side-on-badminton-page">
-      <div class="gym-intro">
-        <div>
-          <p class="eyebrow">Robot Arena · Physical skill</p>
-          <h1>G1 badminton.</h1>
-          <p class="lead">
-            Real articulated fingers, a freely held 88 g racket, and a physical shuttle. An independently
-            verified single-return drill, not a match.
-          </p>
-        </div>
-        <span class="gym-tag">PHYSICS · 2,000 HZ</span>
+    <main id="main" class="wrap arena-main humanoid-arena showcase side-on-badminton-page">
+      <div class="court-heading">
+        <h1 class="visually-hidden">Unitree G1 badminton practice</h1>
+        <nav class="arena-sports" aria-label="Choose sport">
+          <a href="/arena">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M4 7l16 10M7 20 17 4M3 14c5.5 0 9-6 7-11M14 21c-2-5 1.5-11 7-11" /></svg
+            >Basketball
+          </a>
+          <a href="/arena/badminton-return" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 13 9 3l4 1 2 3 3 1 1 3 2 3-10 5zM5 13a4.25 4.25 0 0 0 6 6M7 15l8-8M9 17l10-6M6 11l7 7"
+              /></svg
+            >Badminton
+          </a>
+        </nav>
+        <span class="court-model">Unitree G1</span>
       </div>
-      <nav class="arena-sports research-breadcrumb" aria-label="Research location">
-        <a href="/research#sports">Sports archive</a><span aria-hidden="true">/</span>
-        <span aria-current="page">Free-racket badminton return</span><span class="research-badge">Staged experiment</span>
-      </nav>
       <section class="gym-stage" aria-label="Actual Unitree G1 side-on badminton practice">
         <div class="gym-view">
           <canvas
@@ -42,12 +49,11 @@
           ></canvas>
           <div class="gym-overlay">
             <div class="gym-player">
-              <strong>G1</strong><span>Badminton return</span
-              ><span id="bd-status" role="status" data-state="loading">Loading actual physics…</span>
+              <span id="bd-status" role="status" data-state="loading">Loading court…</span>
             </div>
             <dl class="gym-score" aria-label="Physical scoreboard">
               <div>
-                <dt>Legal</dt>
+                <dt>Returns</dt>
                 <dd id="bd-score">0</dd>
               </div>
               <div>
@@ -68,24 +74,26 @@
                 id="bd-speed"
                 title="Physical simulated seconds divided by active elapsed wall seconds"
                 >Target · 1×</span
-              ><span id="bd-grip">Grip · cold state</span><span id="bd-impact">Impact · —</span>
+              ><span id="bd-grip">Grip · Ready</span><span id="bd-impact">Impact · —</span>
             </div>
             <div class="gym-camera" aria-label="Gym camera">
-              <button type="button" id="bd-wide" aria-pressed="false">Wide</button
-              ><button type="button" id="bd-court" aria-pressed="true">Court</button
-              ><button type="button" id="bd-player" aria-pressed="false">Player</button
-              ><button type="button" id="bd-top" aria-pressed="false">Top</button>
+              <button type="button" disabled id="bd-wide" aria-pressed="false">Wide</button
+              ><button type="button" disabled id="bd-court" aria-pressed="true">Court</button
+              ><button type="button" disabled id="bd-player" aria-pressed="false">Player</button
+              ><button type="button" disabled id="bd-grip-camera" aria-pressed="false">Grip</button
+              ><button type="button" disabled id="bd-shuttle" aria-pressed="false">Shuttle</button
+              ><button type="button" disabled id="bd-top" aria-pressed="false">Top</button>
             </div>
           </div>
         </div>
         <div class="gym-toolbar">
           <div class="gym-actions">
-            <label class="visually-hidden" for="bd-feed">Measured feed context</label
+            <label class="visually-hidden" for="bd-feed">Shuttle feed</label
             ><select id="bd-feed" disabled></select
-            ><label class="visually-hidden" for="bd-mode">Actuation mode</label
+            ><label class="visually-hidden" for="bd-mode">Stroke</label
             ><select id="bd-mode" disabled>
-              <option value="active">Active return</option>
-              <option value="passive">Passive control</option></select
+              <option value="active">Forehand</option>
+              <option value="passive">Hold still</option></select
             ><button class="button primary" type="button" id="bd-start" disabled>Return</button
             ><button class="button" type="button" id="bd-pause" disabled>Pause</button
             ><button class="button" type="button" id="bd-reset" disabled>Reset</button>
@@ -95,44 +103,40 @@
             ><input
               id="bd-command"
               autocomplete="off"
-              placeholder="Return the shuttle"
+              placeholder="Try “return the shuttle”"
               maxlength="90"
               disabled
             /><button class="button" id="bd-command-run" type="submit" disabled>Run</button>
           </form>
           <div class="gym-options">
-            <label><input id="bd-trail" type="checkbox" /> Shuttle trace</label>
+            <label><input id="bd-slow" type="checkbox" /> ½ speed</label>
+            <label><input id="bd-trail" disabled type="checkbox" /> Shuttle trace</label>
           </div>
         </div>
         <p class="gym-feedback" id="bd-feedback" role="status"></p>
         <p id="bd-error" role="alert" hidden></p>
       </section>
-      <section class="gym-details">
-        <div>
-          <p class="eyebrow">Qualification</p>
-          <h2>Physics before play.</h2>
-        </div>
+      <details class="practice-notes">
+        <summary>How the return works</summary>
         <div>
           <p>
-            An actual side-on whole-body approach preceded this measured cold state; the independent 88 g
-            racket is physically grasped by a 14-finger-joint G1. The new incoming-lob episode starts at
-            the measured pose, with a 5 g feather-envelope shuttle, physical net, Earth gravity and
-            quadratic drag. A live source walking actor and force-limited stroke residual drive real
-            joints. No pose or shuttle velocity is prescribed after cold initialization.
+            Choose a lob and watch the G1 drop the racket head, brush up under the shuttle and return to
+            guard. Use half speed with the Grip or Shuttle camera to follow contact. Switch to Hold still
+            to see what happens without a swing.
           </p>
           <p>
-            <strong>Independent physical evaluation:</strong> 9 of 12 active legal returns and 0 of 12
-            matched passive returns in both native and actual WebAssembly; 24/24 classifications agree.
-            All 24 physical impact passivity, retained grip and upright recovery checks pass. Maximum
-            matching net clearance difference 0.851 mm. Three genuine active misses remain selectable.
-            Later missed trajectories can diverge after other physical contacts.
+            The drill starts from a measured grip. A learned balance policy and a tuned arm controller
+            drive the joints. The 88 g racket is free in the hand. Gravity, drag and contact determine
+            where the 5 g shuttle lands. A successful return must clear the net, land in bounds and end
+            with a stable grip and stance.
           </p>
           <p>
-            <strong>Timing:</strong> target 1× without changing 0.5 ms solver steps; actual
-            simulated/wall-time ratio is displayed. This is a narrow staged return from a measured cold
-            state, not an uninterrupted approach, learned rally, autonomous racket pickup or full match.
-            The local coach is a fixed command selector, not a language model.
+            Coach commands include “return”, “passive”, “pause”, “resume”, “reset” and “new session” to
+            clear the score.
           </p>
+          <nav class="research-breadcrumb" aria-label="Related research">
+            <a href="/research#sports">Sports archive</a>
+          </nav>
           <figure class="arena-diagram">
             <img
               src="/media/diagrams/g1-badminton-side-on-return.svg"
@@ -145,13 +149,11 @@
             </figcaption>
           </figure>
           <p>
-            <a href="https://github.com/advayc/vla-sim/blob/codex/robot-visual-diagnostics-and-racket/docs/g1-badminton-side-on.md"
-              >Research source and physical evidence</a
-            >
-            · <a href="/training">Training lab</a>
+            <a href="/training">Training lab</a> ·
+            <a href="https://github.com/advayc/robot/blob/main/docs/arena.md">Arena documentation</a>
           </p>
         </div>
-      </section>
+      </details>
     </main>
   </body>
 </html>

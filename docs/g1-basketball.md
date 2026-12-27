@@ -1,5 +1,7 @@
 # Humanoid basketball: close-range G1 layup
 
+> This report covers the original lift. See [Arena](arena.md) for the current controls, motion and test results.
+
 This is one real humanoid simulation practice drill. The **actual articulated
 Unitree G1** stands on its own free-floating base with floor contacts, holds a
 free basketball in two hands, lifts/tosses it toward a physical scaled basket,

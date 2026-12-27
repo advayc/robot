@@ -44,7 +44,10 @@ data and licenses. It does not include any private browser history or lessons.
 def pack(name, patterns, message=None):
     files = set()
     for pattern in patterns:
-        found = {p for p in ROOT.glob(pattern) if p.is_file() and not p.is_symlink()}
+        found = {
+            p for p in ROOT.glob(pattern)
+            if p.is_file() and not p.is_symlink() and p.name != ".DS_Store"
+        }
         if not found:
             raise FileNotFoundError(pattern)
         files.update(found)

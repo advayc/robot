@@ -129,7 +129,11 @@ function start() {
 function togglePause() {
   if (!running) return
   paused = !paused
-  if (paused) world?.cancelPendingStep()
+  if (paused) {
+    world?.cancelPendingStep()
+    // A completed inference batch may be one frame ahead of the visible clock.
+    readings()
+  }
   acc = 0
   last = performance.now()
   status(paused ? 'paused' : 'running', paused ? 'Paused' : 'Live learned locomotion')

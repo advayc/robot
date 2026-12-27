@@ -1,9 +1,30 @@
-# Practice benchmarks · Stationary basketball and racket drills
+# Arena
 
-Open the [stationary basketball benchmark](https://robots.advay.ca/arena/basketball) from the Arena. The primary [humanoid Arena](https://robots.advay.ca/arena) is a separate [actual G1 practice gym](g1-basketball.md). This first sports task is a
-single purpose-built, simulated shooting trainer with a motor-driven paddle.
-It is not a basketball-playing humanoid or a full match. It needs no remote
-service: the XML, browser physics, renderer and small policy ship with the site.
+The sport switcher opens two single-player drills. Each runs locally in MuJoCo. Drag to orbit, select **Grip** to follow the hands, or choose **½ speed** before starting. Slowing playback keeps the same physics timestep and scoring rules.
+
+## Basketball
+
+[Basketball](https://robots.advay.ca/arena) uses the free-base, 29-servo G1 with rigid rubber hands. A pose search and physical settling produced the initial two-handed hold. The ball center starts 0.99 m above the floor, 0.26 m in front of the robot. A local cross-entropy search in MuJoCo fitted the joint excursions and timing in [set-shot.json](../src/arena/humanoid/set-shot.json).
+
+The [controller](../src/arena/humanoid/set-shot.ts) bends the knees, drives through the hips, extends the elbows and rolls the wrists. The guide arm relaxes first. Ankle feedback counters drift. Only servo targets change after reset. The 20 cm ball flies freely toward a 1.05 m practice hoop.
+
+In the browser solver both styles kept contact with both rubber hands through the 0.6 s setup. Set shot reached 1.45 m and High arc reached 1.62 m. Both cleared the rim on the way down and recovered on all eight foot pads. These are repeatable shots from a fixed setup. The [earlier lift](g1-basketball.md) has separate test results.
+
+## Badminton
+
+[Badminton](https://robots.advay.ca/arena/badminton-return) starts with an 88 g racket already in the fingers. A 0.76 s preparation brings the racket up and away from the hip before the feed. The original Unitree balance actor runs at 50 Hz. The [forehand](../src/arena/side-on-badminton/physics.js) adds joint offsets fitted to the racket position, face angle and speed at contact. The free arm counters the swing, then the arms settle back into guard. The simulation advances at 2,000 Hz.
+
+The standard forehand cleared the net by 25.9 cm. On the twelve selectable variations used during tuning, the G1 retained the racket for all three seconds and recovered in every case. Eleven returns were legal. Lob 06 landed on the near side. **Hold still** missed the standard feed. The [original trial records](g1-badminton-side-on.md) describe the earlier stroke.
+
+The grip camera uses the articulated wrists, palms and fourteen finger links from the [pinned Unitree G1 model](https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/unitree_g1). Each mesh tracks its simulated body. The feather skirt and string pattern follow the measured shuttle and racket poses. Rebuild the visual asset with `python scripts/g1_hand_assets.py` after installing the project dependencies. The [Unitree license](../public/licenses/unitree-g1.txt) covers these meshes.
+
+## Verification
+
+Run `node --import tsx --test tests/humanoid-arena.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
+
+## Archived stationary shooting benchmark
+
+The [stationary benchmark](https://robots.advay.ca/arena/basketball) remains available by direct link. Its motor-driven paddle shoots a ball under local browser physics.
 
 ![Editable sports shooting state machine](../public/media/diagrams/arena-shot.svg)
 
@@ -43,7 +64,7 @@ than claiming open-ended natural language understanding.
 
 ## Other sport modes
 
-Choose [Badminton](https://robots.advay.ca/arena/badminton) in the Practice benchmark selector for a separate real racket/shuttle task. Its [training and physical scoring contract](../training/sports/BADMINTON.md) is distinct from basketball.
+Open the [stationary badminton benchmark](https://robots.advay.ca/arena/badminton) directly for a separate real racket/shuttle task. Its [training and physical scoring contract](../training/sports/BADMINTON.md) is distinct from basketball.
 
 ## Supported vs planned
 

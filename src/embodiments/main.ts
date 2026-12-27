@@ -459,12 +459,16 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
     button('step').onclick = () => startScripted(1)
     button('step-twice').onclick = () => startScripted(2)
   }
-  button('pause').onclick = () => {
+  function togglePause() {
     if (!movement) return
     paused = !paused
     last = performance.now()
     status(paused ? 'paused' : 'running', paused ? 'Paused' : motionLabel())
   }
+  button('pause').onclick = togglePause
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && active && movement && !paused) togglePause()
+  })
   function reset() {
     movement = undefined
     paused = false

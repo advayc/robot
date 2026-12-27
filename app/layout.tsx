@@ -18,7 +18,6 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#fdfdfc',
 }
 
 // The simulator and its documentation use a shared local theme preference. It
@@ -29,8 +28,10 @@ const themeBootstrap = `(() => {
   const dark = preference === 'dark' ||
     (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  const color = document.querySelector('meta[name="theme-color"]')
-  if (color) color.content = dark ? '#12171d' : '#fdfdfc'
+  const color = document.createElement('meta')
+  color.name = 'theme-color'
+  color.content = dark ? '#12171d' : '#fdfdfc'
+  document.head.append(color)
 })()`
 
 export default function RootLayout({ children }: { children: ReactNode }) {

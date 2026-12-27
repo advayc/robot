@@ -1,6 +1,6 @@
 /** The same actual solver and strict physical scoring gate are used by both Node
  * parity qualification and the offline browser worker. No future poses or results
- * are loaded. A generator yields only on measured nearest 60Hz solver ticks. */
+ * are loaded. A generator yields only on measured nearest display ticks. */
 function check(value, message = 'Invalid physical contract') {
   if (!value) throw Error(message)
 }
@@ -62,6 +62,33 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
     const a = id(19, n),
       j = id(3, n)
     return { a, lo: m.jnt_range[2 * j], hi: m.jnt_range[2 * j + 1] }
+  })
+  // Residual targets in radians on top of the live 50 Hz balance policy.
+  // Both arms start flexed. The spare arm counters the striking shoulder.
+  const forehand = [
+    ['right_shoulder_pitch_joint', 0.06, -2.400404],
+    ['right_shoulder_roll_joint', -0.25, -0.133329],
+    ['right_shoulder_yaw_joint', 0, 0.070865],
+    ['right_elbow_joint', -1, -0.130887],
+    ['right_wrist_roll_joint', 0.12, -0.006474],
+    ['right_wrist_pitch_joint', 0, -0.354745],
+    ['right_wrist_yaw_joint', 0, -0.126003],
+    ['left_shoulder_pitch_joint', -0.06, 0.854407],
+    ['left_elbow_joint', -0.22, -0.080513],
+    ['waist_pitch_joint', 0, -0.08],
+    ['left_hip_pitch_joint', 0, -0.05],
+    ['right_hip_pitch_joint', 0, -0.05],
+  ].map(([name, ready, stroke]) => {
+    const a = id(19, name),
+      j = id(3, name)
+    return {
+      a,
+      ready,
+      stroke,
+      arm: !name.includes('hip') && !name.includes('waist'),
+      lo: m.jnt_range[2 * j],
+      hi: m.jnt_range[2 * j + 1],
+    }
   })
   const fr = m.actuator_forcerange,
     limits = Array.from({ length: m.nu }, (_, i) =>
@@ -125,7 +152,8 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       return x
     })
   }
-  async function control(t, state, params, prior) {
+  async function control(t, state, params, prior, stroke) {
+    const last = stroke && t >= 0.36 ? d.ctrl.slice() : null
     const R = rot(Array.from(d.qpos.slice(3, 7))),
       obs = new Float32Array([
         ...d.qvel.slice(3, 6),
@@ -147,6 +175,19 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
         Math.fround(p.defaultJointPos[i]) + Math.fround(Math.fround(p.actionScale[i]) * raw[i]),
       )
     for (const [name, i] of Object.entries(fingers)) d.ctrl[i] = state.fingerTargets[name]
+    if (stroke) {
+      const recover = smooth((t - 0.48) / 1.26)
+      const load =
+        t < 0 ? smooth((t + 0.76) / 0.64) : stroke === 'passive' ? 1 : 1 - smooth(t / 0.26) + recover
+      const swing = stroke === 'active' ? smooth((t - 0.136807) / 0.250066) * (1 - recover) : 0
+      for (const { a, ready, stroke: target, arm, lo, hi } of forehand) {
+        const offset = ready * load + target * swing
+        const goal = clamp(d.ctrl[a] + offset, lo, hi)
+        d.ctrl[a] = last && arm ? goal + 0.55 * (last[a] - goal) : goal
+      }
+      return raw
+    }
+    // Keep the original controller for reproducing the frozen qualification bank.
     const [
         yaw,
         roll,
@@ -215,7 +256,29 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
     d.qvel.set(c.coldShuttleQvel, 55)
     engine.mj_forward(m, d)
   }
-  async function* run(c, label) {
+  // Let the loaded fingers carry the free racket from the measured grip to
+  // guard. Only the robot and racket enter the new reset. The lob starts cold.
+  async function prepare(c) {
+    const state = c.initialMeasuredMovingGripState
+    reset(c)
+    let prior = Float32Array.from(state.prior)
+    for (let i = 0; i < 38; i++) {
+      prior = await control((i - 38) * 0.02, state, [], prior, 'ready')
+      for (let j = 0; j < 40; j++) engine.mj_step(m, d)
+    }
+    return {
+      ...c,
+      stance: 'ready',
+      initialMeasuredMovingGripState: {
+        ...state,
+        prior: Array.from(prior),
+        qpos: Array.from(d.qpos.slice(0, 57)),
+        qvel: Array.from(d.qvel.slice(0, 55)),
+        ctrl: Array.from(d.ctrl),
+      },
+    }
+  }
+  async function* run(c, label, frameHz = 60) {
     const state = c.initialMeasuredMovingGripState,
       params = c[label + 'Params']
     reset(c)
@@ -256,7 +319,8 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
     const trace = []
     for (let tick = 0; tick < 6000; tick++) {
       const t = tick * dt
-      if (tick % 40 === 0) prior = await control(t, state, params, prior)
+      if (tick % 40 === 0)
+        prior = await control(t, state, params, prior, c.stance === 'ready' ? label : undefined)
       if (
         !hit &&
         norm(
@@ -409,7 +473,7 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
         valid = false
         break
       }
-      if (tick + 1 === Math.round(Math.round((tick + 1) * dt * 60) / (dt * 60)))
+      if (tick + 1 === Math.round(Math.round((tick + 1) * dt * frameHz) / (dt * frameHz)))
         yield {
           hit,
           active,
@@ -500,11 +564,7 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       name: engine.mj_id2name(m, 1, id) || '',
     }))
     const ids = names.flatMap((name, id) =>
-      /^(left|right)_(articulated_palm|hand_)/.test(name) ||
-      /^(net|net_post_|racket_|shuttle_)/.test(name) ||
-      name === 'floor'
-        ? [id]
-        : [],
+      /^(net|net_post_|racket_|shuttle_)/.test(name) || name === 'floor' ? [id] : [],
     )
     const geoms = ids.map((id) => {
       const g = {
@@ -527,7 +587,6 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
     })
     const fingerBodies = bodies.filter((x) => /^(left|right)_hand_/.test(x.name)).length
     assert.equal(fingerBodies, 14)
-    assert.equal(geoms.filter((x) => /^(left|right)_(articulated_palm|hand_)/.test(x.name)).length, 16)
     return { bodies, geoms, fingerBodies, physicsHz: 2000 }
   }
   function close() {
@@ -537,5 +596,5 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
     d.delete()
     m.delete()
   }
-  return { reset, run, renderMeta, close, d }
+  return { reset, prepare, run, renderMeta, close, d }
 }

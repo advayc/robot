@@ -36,10 +36,13 @@ try {
   })
   assert.ok(again.includes('already running at ' + url))
   const home = await fetch(url)
+  await home.arrayBuffer()
   assert.equal(home.status, 200)
   assert.equal(home.headers.get('X-Robot-Lab'), 'local')
   for (const path of ['scripts/serve.py', 'model/', 'checkpoints/policy.safetensors']) {
-    assert.equal((await fetch(url + path)).status, 404, path)
+    const response = await fetch(url + path)
+    await response.arrayBuffer()
+    assert.equal(response.status, 404, path)
   }
   const errors = []
   const channel =
@@ -106,7 +109,7 @@ try {
     await page.locator('#nav-research').click()
     await page.waitForURL(url+'research')
     await page.locator('#sports summary').click()
-    assert.equal(await page.locator('#sports a[href="/arena/badminton-return"]').count(), 1)
+    assert.equal(await page.locator('#showcase a[href="/arena/badminton-return"]').count(), 1)
     await visit('research#sports')
     await page.waitForFunction(() => document.querySelector('#sports').open)
     await page.locator('main a[href="/?robot=g1"]').click()
@@ -669,7 +672,7 @@ try {
     assert.equal(await page.locator('#bd-score').textContent(),'1')
     assert.equal(await canvas.getAttribute('data-scored'),'false')
     await page.locator('#bd-mode').selectOption('active')
-    await page.locator('#bd-feed').selectOption('4')
+    await page.locator('#bd-feed').selectOption('6')
     await page.locator('#bd-command').fill('return the shuttle')
     await page.locator('#bd-command-run').click()
     await page.waitForFunction(()=>document.querySelector('#bd-attempts')?.textContent==='3',null,{timeout:240000})

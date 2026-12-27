@@ -1,47 +1,46 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { loadG1Visual, type G1Visual } from '../humanoid/gym'
+import { addVisor, loadG1Visual, type G1Visual } from '../humanoid/gym'
 import { geometry } from '../view'
+import { maple, courtWalls } from '../humanoid/court'
+import { cork, COURT_CAMERA, racketHead, shuttleFeathers } from './equipment'
 import type { Frame, RenderMeta } from './contract'
-import type { GeomMeta } from '../table-tennis/contract'
-import { COURT_CAMERA, racketHead, shuttleFeathers } from './equipment'
-export type BadmintonCamera = 'wide' | 'court' | 'player' | 'top'
+export type BadmintonCamera = 'wide' | 'court' | 'player' | 'top' | 'shuttle' | 'grip-camera'
 function mat(color: number, roughness = 0.65, metalness = 0) {
   return new T.MeshStandardMaterial({ color, roughness, metalness })
 }
-function maple() {
-  const c = document.createElement('canvas')
-  c.width = 1024
-  c.height = 1024
-  const x = c.getContext('2d')!
-  const colors = ['#d4b68d', '#d7bb96', '#d0ae82', '#cdaa7f', '#dfc39b', '#ceb08a']
-  for (let y = 0; y < 1024; y += 16)
-    for (let i = -160; i < 1024; i += 160) {
-      const o = ((y / 16) % 3) * 54
-      x.fillStyle = colors[(i + 160 + y * 3) % colors.length]
-      x.fillRect(i + o, y, 159.5, 15.8)
-      x.fillStyle = '#94774a28'
-      x.fillRect(i + o + 3, y + 5, 154, 0.7)
-    }
-  const t = new T.CanvasTexture(c)
-  t.colorSpace = T.SRGBColorSpace
-  t.wrapS = t.wrapT = T.RepeatWrapping
-  t.repeat.set(4, 5)
-  t.anisotropy = 8
-  return t
+async function loadLinks(part: 'g1' | 'g1-hands') {
+  const [json, glb] = await Promise.all(
+    ['json', 'glb'].map((ext) => fetch('/embodiments/' + part + '.' + ext)),
+  )
+  if (!json.ok || !glb.ok) throw Error('Missing G1 visual for ' + part)
+  const manifest: G1Visual = await json.json()
+  const visual = await loadG1Visual(new Uint8Array(await glb.arrayBuffer()), manifest, part)
+  return { part, visual, manifest }
 }
-function physicalGeometry(g: GeomMeta) {
-  if (g.type !== 7) return geometry(g.type, g.size)
-  if (!g.vertices?.length || !g.faces?.length) throw Error('Missing actual finger geometry')
-  const geo = new T.BufferGeometry()
-  geo.setAttribute('position', new T.Float32BufferAttribute(g.vertices, 3))
-  geo.setIndex(g.faces)
-  geo.computeVertexNormals()
-  return geo
+
+function wrapHandle(handle: T.Mesh, [radius, half]: number[]) {
+  // The handle capsule points toward its butt in local +Z.
+  const spiral: T.Vector3[] = []
+  for (let i = 0; i <= 240; i++) {
+    const a = (i * Math.PI) / 10
+    spiral.push(new T.Vector3(radius * Math.cos(a), radius * Math.sin(a), half * ((2 * i) / 240 - 1)))
+  }
+  const tape = new T.TubeGeometry(new T.CatmullRomCurve3(spiral), 240, 0.00048, 5)
+  handle.add(new T.Mesh(tape, mat(0x39455d)))
+  for (const [z, r, w, color] of [
+    [half, 0.0175, 0.012, 0x132841],
+    [half - 0.01, 0.01525, 0.003, 0xf5824a],
+    [-half, 0.016, 0.014, 0x18406d],
+    [-half + 0.01, 0.0153, 0.003, 0xf5824a],
+  ]) {
+    const band = new T.Mesh(new T.CylinderGeometry(r, r, w, 32).rotateX(Math.PI / 2), mat(color))
+    band.position.z = z
+    handle.add(band)
+  }
 }
-/** Full licensed robot CAD body; fingers/palms use the actual new physical
- * articulated model mesh/box geometry and independently measured poses. */
+
 export class SideOnBadmintonView {
   private renderer: T.WebGLRenderer
   private scene = new T.Scene()
@@ -51,9 +50,10 @@ export class SideOnBadmintonView {
   private dynamic = new Map<number, T.Object3D>()
   private matrix = new T.Matrix4()
   private trailGeo = new T.BufferGeometry()
-  private trailBuffer = new Float32Array(3 * 240)
+  private trailBuffer = new Float32Array(3 * 361)
   private trail: T.Line
   private trailN = 0
+  private handleId = -1
   private ballId = -1
   private observer: ResizeObserver
   private lastTime = -1
@@ -65,30 +65,26 @@ export class SideOnBadmintonView {
     toTarget: T.Vector3
     start: number
   }
-  private tracking = false
-  private floorTexture?: T.Texture
-  private rightWall = new T.Group()
-  static async create(
-    canvas: HTMLCanvasElement,
-    meta: RenderMeta,
-    bytes: Uint8Array,
-    manifest: G1Visual,
-  ) {
-    return new SideOnBadmintonView(canvas, meta, await loadG1Visual(bytes, manifest), manifest)
+  private mode: BadmintonCamera | undefined = 'court'
+  private focus = new T.Vector3()
+  private delta = new T.Vector3()
+  private skirtId = -1
+  static async create(canvas: HTMLCanvasElement, meta: RenderMeta) {
+    const links = await Promise.all([loadLinks('g1'), loadLinks('g1-hands')])
+    return new SideOnBadmintonView(canvas, meta, links)
   }
   private constructor(
     private canvas: HTMLCanvasElement,
     meta: RenderMeta,
-    visual: T.Group,
-    manifest: G1Visual,
+    links: Awaited<ReturnType<typeof loadLinks>>[],
   ) {
     this.renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
     this.renderer.outputColorSpace = T.SRGBColorSpace
     this.renderer.toneMapping = T.NeutralToneMapping
     this.renderer.toneMappingExposure = 0.95
     this.renderer.shadowMap.enabled = true
-    this.renderer.shadowMap.type = T.PCFSoftShadowMap
-    this.scene.background = new T.Color('#a6adb2')
+    this.renderer.shadowMap.type = T.PCFShadowMap
+    this.scene.background = new T.Color('#203453')
     const pmrem = new T.PMREMGenerator(this.renderer),
       env = new RoomEnvironment()
     this.scene.environment = pmrem.fromScene(env, 0.04).texture
@@ -96,7 +92,7 @@ export class SideOnBadmintonView {
     env.dispose()
     pmrem.dispose()
     this.scene.add(new T.HemisphereLight(0xf2f6ff, 0xbe9b77, 1.2))
-    const key = new T.DirectionalLight(0xffedda, 2.65)
+    const key = new T.DirectionalLight(0xfff5e4, 2.25)
     key.position.set(4, -2, 6)
     key.target.position.set(0, 1.5, 0.25)
     key.castShadow = true
@@ -111,41 +107,56 @@ export class SideOnBadmintonView {
     const names = new Map(meta.bodies.map((b) => [b.name, b.id]))
     const visualGroups = new Map<string, T.Group>()
     let tris = 0
-    const seen = new Set<string>()
-    visual.traverse((obj) => {
-      if (!(obj instanceof T.Mesh)) return
-      const name = obj.name.split('__')[0]
-      seen.add(name)
-      tris += (obj.geometry.index?.count ?? obj.geometry.attributes.position.count) / 3
-      if (name.endsWith('wrist_yaw_link')) return // old rigid rubber-hand geometry must not be rendered
-      if (!visualGroups.has(name)) visualGroups.set(name, new T.Group())
-      const mesh = obj.clone()
-      const convert = (m: T.Material) => {
-        const q = m.clone() as T.MeshStandardMaterial
-        q.color.setHex(m.name === 'metal' ? 0xbfc5ca : 0x262b31)
-        q.roughness = m.name === 'metal' ? 0.38 : 0.65
-        q.metalness = m.name === 'metal' ? 0.52 : 0.05
-        if (name === 'torso_link' && m.name === 'metal') {
-          q.color.setHex(0x254c74)
-          q.roughness = 0.68
-          q.metalness = 0.03
+    for (const { part, visual, manifest } of links) {
+      const seen = new Set<string>()
+      let total = 0
+      visual.traverse((obj) => {
+        if (!(obj instanceof T.Mesh)) return
+        const name = obj.name.split('__')[0]
+        seen.add(name)
+        const count = (obj.geometry.index?.count ?? obj.geometry.attributes.position.count) / 3
+        total += count
+        // The articulated wrists include their palm mounts and replace the
+        // rigid G1 hand meshes as a unit. Every finger has its own body pose.
+        if (part === 'g1' && name.endsWith('wrist_yaw_link')) return
+        tris += count
+        if (!visualGroups.has(name)) visualGroups.set(name, new T.Group())
+        const mesh = obj.clone()
+        const convert = (m: T.Material) => {
+          const q = m.clone() as T.MeshStandardMaterial
+          q.color.setHex(m.name === 'metal' ? 0xe1e5ea : 0x1c2229)
+          q.roughness = m.name === 'metal' ? 0.38 : 0.65
+          q.metalness = m.name === 'metal' ? 0.31 : 0.05
+          if (/hand_(thumb_2|index_1|middle_1)_link$/.test(name)) {
+            q.color.setHex(0x454e5a)
+            q.roughness = 0.73
+            q.metalness = 0.05
+          }
+          if (name === 'torso_link' && m.name === 'metal') {
+            q.color.setHex(0x245397)
+            q.roughness = 0.68
+            q.metalness = 0.03
+          }
+          return q
         }
-        return q
-      }
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map(convert) : convert(mesh.material)
-      mesh.castShadow = mesh.receiveShadow = true
-      visualGroups.get(name)!.add(mesh)
-    })
-    if (seen.size !== manifest.renderedBodies.length || tris !== manifest.visualTriangles)
-      throw Error('Official body visual does not match pinned source')
-    for (const [name, group] of visualGroups) {
-      const id = names.get(name)
-      if (!id) throw Error('Missing actual robot body ' + name)
-      this.bodyGroups.set(id, group)
-      this.scene.add(group)
+        mesh.material = Array.isArray(mesh.material) ? mesh.material.map(convert) : convert(mesh.material)
+        mesh.castShadow = mesh.receiveShadow = true
+        visualGroups.get(name)!.add(mesh)
+      })
+      if (manifest.renderedBodies.some((name) => !seen.has(name)) || total !== manifest.visualTriangles)
+        throw Error('Official body visual does not match pinned source')
     }
     let palmCount = 0,
       fingerCount = 0
+    for (const [name, group] of visualGroups) {
+      if (name.endsWith('wrist_yaw_link')) palmCount++
+      if (name.includes('_hand_')) fingerCount++
+      const id = names.get(name)
+      if (!id) throw Error('Missing actual robot body ' + name)
+      if (name === 'torso_link') addVisor(group)
+      this.bodyGroups.set(id, group)
+      this.scene.add(group)
+    }
     const racketRim = meta.geoms.filter((g) => g.name.startsWith('racket_rim_'))
     if (racketRim.length !== 24 || !racketRim.every((g) => g.size[0] === racketRim[0].size[0]))
       throw Error('Expected the pinned 24-capsule racket rim')
@@ -158,43 +169,56 @@ export class SideOnBadmintonView {
           g.name === 'racket_face'
             ? racketHead(g.size, racketRim[0].size[0])
             : shuttleFeathers(g.vertices ?? [])
+        if (g.name === 'shuttle_skirt') this.skirtId = g.id
         this.dynamic.set(g.id, detail)
         this.scene.add(detail)
         continue
       }
-      const hand = /^(left|right)_(articulated_palm|hand_)/.test(g.name),
-        floor = g.name === 'floor',
+      const floor = g.name === 'floor',
         isNet = g.name === 'net',
         ball = g.name === 'shuttle_cork'
-      if (hand) {
-        if (g.name.includes('articulated_palm')) palmCount++
-        else fingerCount++
+      if (ball) {
+        const mesh = cork(g.size[0])
+        mesh.traverse((obj) => {
+          obj.castShadow = true
+        })
+        this.ballId = g.id
+        this.dynamic.set(g.id, mesh)
+        this.scene.add(mesh)
+        continue
       }
       const color = new T.Color(g.rgba[0], g.rgba[1], g.rgba[2])
       const material = new T.MeshStandardMaterial({
         color,
-        roughness: hand ? 0.45 : ball || g.name === 'racket_handle' ? 0.88 : 0.48,
-        metalness: hand ? 0.32 : 0,
+        roughness: 0.48,
         transparent: isNet,
-        opacity: isNet ? 0.1 : 1,
+        opacity: isNet ? 0.025 : 1,
         depthWrite: !isNet,
       })
-      if (ball) material.color.setHex(0xe9dfcb)
-      if (g.name === 'racket_handle') material.color.setHex(0x25282b)
+      if (g.name === 'racket_handle') material.color.setHex(0x1a2738)
+      if (g.name === 'racket_shaft') material.color.setHex(0x203348)
       if (floor) {
-        this.floorTexture = maple()
-        material.map = this.floorTexture
+        material.map = maple(9.6, 16.8)
         material.color.set(0xffffff)
       }
-      const mesh = new T.Mesh(floor ? new T.PlaneGeometry(9.6, 16.8) : physicalGeometry(g), material)
+      const mesh = new T.Mesh(floor ? new T.PlaneGeometry(9.6, 16.8) : geometry(g.type, g.size), material)
       mesh.castShadow = !floor && !isNet
       mesh.receiveShadow = true
-      if (ball) this.ballId = g.id
+      if (g.name === 'racket_handle') {
+        this.handleId = g.id
+        wrapHandle(mesh, g.size)
+      }
       if (isNet) this.netDetail(mesh, g.size)
       this.dynamic.set(g.id, mesh)
       this.scene.add(mesh)
     }
-    if (fingerCount !== 14 || palmCount !== 2 || this.ballId < 0 || meta.fingerBodies !== 14)
+    if (
+      fingerCount !== 14 ||
+      palmCount !== 2 ||
+      this.ballId < 0 ||
+      this.skirtId < 0 ||
+      meta.fingerBodies !== 14
+    )
       throw Error('Actual articulated palms/fingers not represented')
     canvas.dataset.equipmentVisual = 'open-16-feather-shuttle-woven-racket'
     canvas.dataset.actualFingerBodies = String(fingerCount)
@@ -216,9 +240,9 @@ export class SideOnBadmintonView {
     this.trail.visible = false
     this.scene.add(this.trail)
     this.camera.up.set(0, 0, 1)
-    this.camera.position.set(...COURT_CAMERA.position)
+    this.camera.position.set(-2.6, -2.15, 1.78)
     this.orbit = new OrbitControls(this.camera, canvas)
-    this.orbit.target.set(...COURT_CAMERA.target)
+    this.orbit.target.set(0, 0.8, 0.91)
     this.orbit.enableDamping = true
     this.orbit.dampingFactor = 0.12
     this.orbit.minDistance = 1.35
@@ -226,6 +250,8 @@ export class SideOnBadmintonView {
     this.orbit.maxPolarAngle = Math.PI / 2 - 0.025
     this.orbit.addEventListener('start', () => {
       this.cameraMove = undefined
+      this.mode = undefined
+      this.orbit.minDistance = 0.09
     })
     this.orbit.addEventListener('change', () => {
       this.drawDirty = true
@@ -234,42 +260,13 @@ export class SideOnBadmintonView {
     this.observer.observe(canvas.parentElement!)
     this.resize()
   }
-  private box(x: number, y: number, z: number, px: number, py: number, pz: number, material: T.Material) {
-    const mesh = new T.Mesh(new T.BoxGeometry(x, y, z), material)
-    mesh.position.set(px, py, pz)
-    mesh.receiveShadow = true
-    this.scene.add(mesh)
-    return mesh
-  }
   private room() {
-    // Render-only indoor surroundings and regulation painted court lines. All
-    // physical contact remains in the exact pinned XML, not in these meshes.
-    const wall = mat(0xe2e6e7, 0.95),
-      trim = mat(0x28475c, 0.84),
-      glass = mat(0xc5d7e3, 0.48),
-      paint = mat(0xf2f6ee, 0.86)
-    this.box(9.6, 0.14, 5.2, 0.5, 8.55, 2.6, wall)
-    this.box(9.6, 0.18, 1.32, 0.5, 8.45, 0.66, trim)
-    this.box(0.14, 16.8, 5.2, -4.2, 0.3, 2.6, wall)
-    this.box(0.18, 16.8, 1.32, -4.08, 0.3, 0.66, trim)
-    for (let x = -3.2; x < 4.5; x += 1.5) {
-      this.box(0.92, 0.06, 1.05, x, 8.39, 3.4, glass)
-      this.box(0.96, 0.1, 0.04, x, 8.36, 2.85, trim)
-    }
-    for (let y = -5.6; y < 7.5; y += 2.2) this.box(0.05, 1.45, 0.9, -4.07, y, 3.35, glass)
-    // The front-side camera looks toward the opposite side of the gym.
-    // Hide this render-only wall when the user orbits outside it (cutaway).
-    this.rightWall.add(this.box(0.14, 16.8, 5.2, 4.75, 0.3, 2.6, wall))
-    this.rightWall.add(this.box(0.18, 16.8, 1.32, 4.64, 0.3, 0.66, trim))
-    for (let y = -5.6; y < 7.5; y += 2.2)
-      this.rightWall.add(this.box(0.05, 1.45, 0.9, 4.61, y, 3.35, glass))
-    this.scene.add(this.rightWall)
-    // A restrained indoor badminton mat gives the real white shuttle
-    // contrast. It is a visual surface on the existing physical floor.
-    const courtMat = new T.Mesh(new T.PlaneGeometry(6.1, 13.4), mat(0x236953, 0.86))
-    courtMat.position.set(0.5, 1, 0.001)
-    courtMat.receiveShadow = true
-    this.scene.add(courtMat)
+    courtWalls(this.scene, 4.8, 8.4)
+    const paint = mat(0xfffdf4, 0.86)
+    const court = new T.Mesh(new T.PlaneGeometry(6.65, 13.95), mat(0x24685d, 0.78))
+    court.position.set(0.5, 1, 0.001)
+    court.receiveShadow = true
+    this.scene.add(court)
     const line = (x: number, y: number, w: number, h: number) => {
       const mesh = new T.Mesh(new T.PlaneGeometry(w, h), paint)
       mesh.position.set(x, y, 0.002)
@@ -295,7 +292,7 @@ export class SideOnBadmintonView {
     mesh.add(
       new T.LineSegments(
         g,
-        new T.LineBasicMaterial({ color: 0x203845, transparent: true, opacity: 0.85 }),
+        new T.LineBasicMaterial({ color: 0x14263a, transparent: true, opacity: 0.55 }),
       ),
     )
     const tape = new T.Mesh(new T.BoxGeometry(0.025, 2 * a, 0.04), mat(0xeff1ea))
@@ -340,11 +337,12 @@ export class SideOnBadmintonView {
       )
       mesh.quaternion.setFromRotationMatrix(this.matrix)
     }
+    if (this.mode === 'shuttle' || this.mode === 'grip-camera') this.followEquipment()
     if (frame.time < this.lastTime) {
       this.trailN = 0
       this.trailGeo.setDrawRange(0, 0)
     }
-    if (frame.time > this.lastTime && this.trailN < 240) {
+    if (frame.time > this.lastTime && this.trailN < 361) {
       const p = this.dynamic.get(this.ballId)!.position
       this.trailBuffer.set([p.x, p.y, p.z], 3 * this.trailN++)
       this.trailGeo.attributes.position.needsUpdate = true
@@ -357,16 +355,41 @@ export class SideOnBadmintonView {
     this.trail.visible = on
     this.drawDirty = true
   }
-  setCamera(mode: BadmintonCamera) {
-    const map: Record<BadmintonCamera, [number[], number[]]> = {
-      wide: [
-        [9.8, -7.5, 7.5],
-        [0.5, 1, 0.9],
+  private followEquipment() {
+    const center =
+      this.mode === 'shuttle'
+        ? this.focus
+            .copy(this.dynamic.get(this.ballId)!.position)
+            .lerp(this.dynamic.get(this.skirtId)!.position, 0.52)
+        : this.dynamic.get(this.handleId)!.position
+    this.delta.subVectors(center, this.orbit.target)
+    this.camera.position.add(this.delta)
+    this.orbit.target.copy(center)
+  }
+  setCamera(mode: BadmintonCamera, animate = true) {
+    this.mode = mode
+    this.cameraMove = undefined
+    this.orbit.minDistance = 0.09
+    if (mode === 'shuttle' || mode === 'grip-camera') {
+      this.followEquipment()
+      const offset =
+        mode === 'shuttle' ? new T.Vector3(-0.11, -0.19, 0.065) : new T.Vector3(-0.24, -0.465, 0.15)
+      this.camera.position
+        .copy(this.orbit.target)
+        .addScaledVector(offset, Math.max(1, 0.92 / this.camera.aspect))
+      this.orbit.update()
+      this.drawDirty = true
+      return
+    }
+    const map: Record<Exclude<BadmintonCamera, 'shuttle' | 'grip-camera'>, [number[], number[]]> = {
+      wide: [[...COURT_CAMERA.position], [...COURT_CAMERA.target]],
+      court: [
+        [-2.32, -1.88, 2.06],
+        [-0.07, 0.77, 0.91],
       ],
-      court: [[...COURT_CAMERA.position], [...COURT_CAMERA.target]],
       player: [
-        [-2.45, -1.5, 1.85],
-        [-0.22, 0.55, 0.92],
+        [-1.25, -0.32, 1.12],
+        [-0.265, 0.64, 0.91],
       ],
       top: [
         [0.51, 1, 15.4],
@@ -374,14 +397,26 @@ export class SideOnBadmintonView {
       ],
     }
     const [p, t] = map[mode]
+    const target = new T.Vector3(...t)
+    const eye = new T.Vector3(...p)
+    eye
+      .sub(target)
+      .multiplyScalar(Math.max(1, 0.92 / this.camera.aspect))
+      .add(target)
+    if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.camera.position.copy(eye)
+      this.orbit.target.copy(target)
+      this.orbit.update()
+      this.drawDirty = true
+      return
+    }
     this.cameraMove = {
       from: this.camera.position.clone(),
-      to: new T.Vector3(p[0], p[1], p[2]),
+      to: eye,
       fromTarget: this.orbit.target.clone(),
-      toTarget: new T.Vector3(t[0], t[1], t[2]),
+      toTarget: target,
       start: performance.now(),
     }
-    this.tracking = true
     this.drawDirty = true
   }
   resize() {
@@ -392,23 +427,22 @@ export class SideOnBadmintonView {
     this.renderer.setSize(w, h, false)
     this.camera.aspect = w / h
     this.camera.updateProjectionMatrix()
+    if (this.mode) this.setCamera(this.mode, false)
     this.drawDirty = true
   }
   render(now: number) {
     if (this.cameraMove) {
-      const f = Math.min(1, (now - this.cameraMove.start) / 350),
+      const f = Math.max(0, Math.min(1, (now - this.cameraMove.start) / 350)),
         e = f * f * (3 - 2 * f)
       this.camera.position.lerpVectors(this.cameraMove.from, this.cameraMove.to, e)
       this.orbit.target.lerpVectors(this.cameraMove.fromTarget, this.cameraMove.toTarget, e)
       if (f === 1) {
         this.cameraMove = undefined
-        this.tracking = false
       }
       this.drawDirty = true
     }
-    if (this.orbit.update() || this.tracking) this.drawDirty = true
+    if (this.orbit.update()) this.drawDirty = true
     if (this.drawDirty) {
-      this.rightWall.visible = this.camera.position.x < 4.55
       this.renderer.render(this.scene, this.camera)
       this.drawDirty = false
     }
@@ -420,10 +454,12 @@ export class SideOnBadmintonView {
       if (obj instanceof T.Mesh || obj instanceof T.Line) {
         obj.geometry.dispose()
         const material = obj.material
-        for (const m of Array.isArray(material) ? material : [material]) m.dispose()
+        for (const m of Array.isArray(material) ? material : [material]) {
+          m.map?.dispose()
+          m.dispose()
+        }
       }
     })
-    this.floorTexture?.dispose()
     this.scene.environment?.dispose()
     this.renderer.dispose()
   }

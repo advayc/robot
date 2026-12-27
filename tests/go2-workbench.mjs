@@ -60,7 +60,7 @@ try {
     assert.ok(!(await page.locator('#rail').isVisible()))
     assert.ok(await page.locator('#train').isDisabled())
     assert.match(
-      await page.locator('#go2-rail').textContent(),
+      await page.locator('#go2-rail').innerText(),
       /language (and learned\s+locomotion are not enabled|commands and learned locomotion are not available)/i,
     )
     assert.equal(new URL(page.url()).searchParams.get('robot'), 'go2')

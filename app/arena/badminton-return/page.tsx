@@ -5,7 +5,7 @@ import Script from 'next/script'
 export const metadata: Metadata = {
   title: 'Robot · G1 Badminton Return',
   description:
-    'Actual articulated G1 physical side-on badminton return practice with a free racket and independent native/WASM proof.',
+    'Return a shuttle with the Unitree G1. Choose a feed, slow down contact and inspect the racket and shuttle in flight.',
   alternates: { canonical: '/arena/badminton-return' },
 }
 export default function SideOnBadmintonPage() {
