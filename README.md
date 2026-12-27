@@ -2,7 +2,7 @@
 
 Give four simulated robots instructions in English. Move a marker while a robot walks toward it, swap two cubes, or teach a new phrase. The same browser also runs two sports with their own trained controllers.
 
-[Open the simulator](https://robots.advay.ca/) · [3v3 basketball](https://robots.advay.ca/arena) · [Badminton singles](https://robots.advay.ca/arena/badminton-return) · [Training and experiments](https://robots.advay.ca/research) · [Watch the 25-second tour](https://robots.advay.ca/about#robots)
+[Open the simulator](https://robots.advay.ca/) · [3v3 basketball](https://robots.advay.ca/arena) · [Badminton singles](https://robots.advay.ca/arena/badminton-return) · [Training and experiments](https://robots.advay.ca/research) · [Watch the 39-second tour in 1080p60](https://robots.advay.ca/about#robots)
 
 ![A biped and its three targets beside the command panel in Robot](public/media/site/simulator-light.webp)
 
@@ -38,7 +38,7 @@ The [biped](https://github.com/advayc/humanoid-robot) and [quadruped](https://gi
 | [Basketball](https://robots.advay.ca/arena) | [Badminton](https://robots.advay.ca/arena/badminton-return) |
 | --- | --- |
 | ![A blue G1 finishing a dunk against two defenders](public/media/site/arena-basketball.webp) | ![Two G1 players tracking a shuttle across the net](public/media/site/arena-badminton.webp) |
-| Play to 11, call a jumper, three, layup or dunk, or take turns timing releases on one screen. A 120 Hz simulation combines trained shot and rebound forces with simplified bodies, assisted grips and joint posing. | Play to 21, watch a single rally or practice eight strokes. Two G1s share a free shuttle in MuJoCo at 2,000 Hz. The players use fixed grips and horizontal supports during footwork and jumps. |
+| Call **Drive & kick** to set up a three with two passes. Play to 11 with jumpers, layups and dunks, or take turns timing releases on one screen. A 120 Hz simulation combines trained shot and rebound forces with simplified bodies, assisted grips and joint posing. | Play to 21, watch a single rally or practice eight strokes. Two G1s share a free shuttle in MuJoCo at 2,000 Hz. The players use fixed grips and horizontal supports during footwork and jumps. |
 
 Use **Experiments** to compare each recorded round, see which controller shipped and find the older labs. The [sports guide](docs/arena.md) explains the physics, training runs and their limits. The [evidence map](docs/phase-evidence-map.md) covers previous experiments and unresolved failures.
 

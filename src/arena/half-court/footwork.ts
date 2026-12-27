@@ -114,8 +114,9 @@ export class Footwork {
     // Time to the floor follows the simulated vertical motion, even for a
     // contested shot where the palm impulse changes the player's velocity.
     const launchSpeed = Math.sqrt(p.vertical ** 2 + 2 * gravity * p.jump)
-    const rise = ease((launchSpeed - p.vertical) / (gravity * 0.17))
-    const settle = 1 - ease((launchSpeed + p.vertical) / (gravity * 0.17))
+    const rise = ease((launchSpeed - p.vertical) / (gravity * 0.2))
+    const timeLeft = (launchSpeed + p.vertical) / gravity
+    const settle = 1 - ease(timeLeft / 0.2)
     const air = this.airborne ? rise * (1 - settle) : 0
     const lateralAxis = new V(-Math.sin(turn), Math.cos(turn), 0)
     const feet = this.shoes.map((s, i) => {
@@ -137,19 +138,28 @@ export class Footwork {
         s.elapsed += tick
         s.at.lerpVectors(s.from, s.to, ease(progress))
         s.yaw = s.fromYaw + angle(heading(s) - s.fromYaw) * ease(progress)
-        const arc = Math.sin(Math.PI * progress)
-        toe = arc * (0.24 + 0.31 * run) * Math.cos(Math.PI * progress) * travel.x
-        lift = (0.059 + 0.093 * run) * arc * arc
+        // Heel rises before the knee comes through. Present the heel for
+        // contact, then let the toe fall under the next weight transfer.
+        const swingTime = progress + 0.076 * run * Math.sin(Math.PI * progress)
+        const arc = Math.sin(Math.PI * swingTime)
+        toe = arc * ((0.31 + 0.52 * run) * Math.cos(Math.PI * swingTime) + 0.14 * run) * travel.x
+        lift = (0.059 + 0.116 * run) * arc * arc
       }
       const foot = s.at.clone().sub(p.pos).applyAxisAngle(up, -p.yaw)
       let yaw = angle(s.yaw - p.yaw)
       if (this.airborne) {
         const land = home[i].addScaledVector(p.velocity, 0.057).sub(p.pos).applyAxisAngle(up, -p.yaw)
         yaw += angle(heading(s) - s.yaw) * rise
-        const tuck = 0.055 + 0.06 * p.board
-        foot.lerp(new V(-0.11 - s.side * 0.065, s.side * 0.186, 0), rise).lerp(land, settle)
-        lift = s.lift * (1 - rise) + tuck * air
-        toe = s.heel * (1 - rise) + 0.38 * air
+        const tuck = 0.063 + 0.052 * p.board
+        // The shooting foot leads. Both legs trail during ascent, then the
+        // toes reach forward on the descent to receive the landing.
+        const lead = right ? 1 : 0
+        const sweep = ease((launchSpeed - p.vertical) / Math.max(0.1, 1.68 * launchSpeed))
+        foot
+          .lerp(new V(-0.205 + 0.207 * sweep - s.side * 0.073, s.side * 0.186, 0), rise)
+          .lerp(land, settle)
+        lift = s.lift * (1 - rise) + (tuck + 0.041 * lead) * air
+        toe = s.heel * (1 - rise) + (0.58 - 0.4 * sweep) * air
       } else {
         s.lift = lift
         s.heel = toe
@@ -158,13 +168,13 @@ export class Footwork {
       // back on a dunk while the layup leg follows through toward the glass.
       const running = p.drive * (this.airborne ? 1 - settle : 1)
       if (right) {
-        foot.lerp(new V(0.235 - p.dunk * 0.22, -0.174, 0), running)
-        lift += running * (0.357 + 0.031 * p.dunk)
-        toe += running * (0.06 + 0.36 * p.dunk)
+        foot.lerp(new V(0.232 - p.dunk * 0.196, -0.176, 0), running)
+        lift += running * (0.298 + 0.033 * p.dunk)
+        toe += running * (0.04 + 0.26 * p.dunk)
       } else {
         foot.lerp(new V(-0.41 - p.dunk * 0.115, 0.174, 0), running * air)
         lift += running * air * (0.04 + 0.15 * p.dunk)
-        toe += running * air * 0.34
+        toe += running * air * 0.22
       }
       if (swing) {
         const outward = Math.max(0, 0.09 - s.side * lateralAxis.dot(foot)) * swing
@@ -208,7 +218,7 @@ export class Footwork {
       const height = foot.z
       foot.copy(s.at).sub(p.pos).applyAxisAngle(up, -p.yaw).setZ(height)
     }
-    const gait = Math.max(-1, Math.min(1, (feet[0].foot.x - feet[1].foot.x - 0.138) * 1.3)) * pace
+    const gait = Math.tanh((feet[0].foot.x - feet[1].foot.x - 0.138) * 1.4) * pace * (1 - air)
     return { feet, pace, gait, guard, turn, travel }
   }
 }

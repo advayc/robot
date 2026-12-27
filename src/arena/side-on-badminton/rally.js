@@ -266,6 +266,42 @@ export function createRally(engine, xml, presets = calibration.settings) {
     const motion = motions[player]
     return motion?.previous && time < motion.previous.leap.end ? motion.previous : motion
   }
+  // Lead the racket with the free arm and a shoulder turn. The offset
+  // 64[s(1-s)]³ and both derivatives vanish before the contact window,
+  // so the contact controller keeps its learned orientation and speed targets.
+  function prepare(start, { leap, keys, stroke }, t) {
+    if (stroke === 'serve' || stroke === 'block') return
+    const begin = leap ? -0.74 : Math.max(keys[0][0], -0.63)
+    const end = leap ? -0.18 : -0.08
+    if (t <= begin || t >= end) return
+    const duration = end - begin
+    const s = (t - begin) / duration
+    const u = s * (1 - s)
+    const position = 64 * u ** 3
+    const speed = (192 * u * u * (1 - 2 * s)) / duration
+    const acceleration = (384 * u * (1 - 5 * u)) / (duration * duration)
+    function turn(joint, angle) {
+      goal[start + joint] += position * angle
+      vel[start + joint] += speed * angle
+      acc[start + joint] += acceleration * angle
+    }
+    if (leap) {
+      turn(3, -0.8)
+      turn(4, 0.08)
+      turn(6, 0.25)
+      turn(0, -0.19)
+      turn(1, -0.07)
+    } else {
+      const overhead = stroke === 'clear' || stroke === 'drop'
+      const backhand = stroke === 'backhand'
+      turn(0, backhand ? 0.14 : -0.16)
+      turn(1, backhand ? 0.03 : -0.055)
+      turn(3, backhand ? 0.15 : overhead ? -0.7 : -0.36)
+      turn(4, backhand ? 0.3 : 0.16)
+      turn(6, 0.17)
+      turn(11, -0.22)
+    }
+  }
   function target(player, time) {
     const base = PLAYER_DOF * player
     const motion = motionAt(player, time)
@@ -285,6 +321,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
       vel.fill(0, start, start + 17)
       acc.fill(0, start, start + 17)
     } else spline(keys, t, start)
+    if (keys && motion.stroke) prepare(start, motion, t)
     if (path && time > path[0][0] && time < path.at(-1)[0]) {
       // Lead the shuffle with the trunk and open the free arm for balance.
       const duration = path.at(-1)[0] - path[0][0]
@@ -594,7 +631,11 @@ export function createRally(engine, xml, presets = calibration.settings) {
     const waiting = stance.slice()
     waiting[0] = game ? (serviceRight ? 1.08 : 0.19) : -2.46
     waiting[1] = game ? -0.29 : 0
-    motions[1 - server] = { path: [[0, waiting]] }
+    // The receiver widens their stance and loads both knees as the serve leaves the strings.
+    const position = waiting.slice(0, 2)
+    motions[1 - server] = game
+      ? { path: steps(position, position, 0, duration, undefined, READY, SPLIT), finish: SPLIT }
+      : { path: [[0, waiting]] }
     d.qpos.set(waiting, PLAYER_DOF * (1 - server))
     if (serve) motions[server].keys[0][0] = -duration
     if (game) {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
-import { Group, Vector3 } from 'three'
+import { Group, type Quaternion, Vector3 } from 'three'
 import { HalfCourt, dt, plays, rim, beyondArc, radius, arc } from '../src/arena/half-court/game'
 import { gravity, mass, playerMass, palmForce } from '../src/arena/half-court/dynamics'
 import motor from '../src/arena/half-court/finish.json'
@@ -11,6 +11,16 @@ const { renderedBodies } = JSON.parse(readFileSync('public/embodiments/g1.json',
   renderedBodies: string[]
 }
 const links = new Map(renderedBodies.map((name) => [name, new Group()]))
+
+function ballSeat(rig: Athlete, side: string) {
+  const wrist = rig.links.get(side + '_wrist_yaw_link')!
+  return new Vector3(0.162, side === 'right' ? 0.134 : -0.134, 0)
+    .applyQuaternion(wrist.quaternion)
+    .add(wrist.position)
+    .applyQuaternion(rig.group.quaternion)
+    .add(rig.group.position)
+}
+
 for (const play of plays)
   test('half-court mechanics, ' + play, () => {
     const game = new HalfCourt(),
@@ -55,6 +65,10 @@ for (const play of plays)
           assert.ok(wrist.distanceTo(game.release) < 0.32)
           assert.ok(shooter.jump > 0.3)
           assert.equal(beyondArc(game.shotFrom), play === 'Three-pointer')
+          if (play === 'Layup' || play === 'Dunk') {
+            const knee = (side: string) => rig.links.get(side + '_knee_link')!.position
+            assert.ok(knee('right').x > knee('left').x + 0.3, 'missing lead knee drive')
+          }
           if (play === 'Dunk') {
             assert.ok(game.release.z > rim + radius)
             assert.ok(game.ball.velocity.z < 0)
@@ -191,20 +205,77 @@ test('a full court possession includes a free pass, a real floor bounce and an u
   assert.ok(pass > 35 && bounces >= 1 && rising > 15)
 })
 
-test('feet plant through cuts, pivots and landings at 60 fps', () => {
+test('a chest pass transfers weight, reaches through the release and meets two open hands', () => {
+  const game = new HalfCourt()
+  game.next = 'Dunk'
+  const sender = game.handler
+  const passer = new Athlete(links)
+  const receiver = new Athlete(links)
+  let loaded = Infinity
+  let extended = false
+  while (game.clock < 2) {
+    game.step()
+    game.step()
+    passer.pose(sender, game.clock)
+    receiver.pose(game.shooter, game.clock)
+    if (game.phase === 'swing') {
+      const hip = passer.links.get('pelvis')!.position.z
+      loaded = Math.min(loaded, hip)
+      if (game.ball.pos.distanceTo(sender.pos) > 2 && hip > loaded + 0.07) {
+        extended ||= ['left', 'right'].every((side) => {
+          const wrist = passer.links.get(side + '_wrist_yaw_link')!.position
+          return wrist.x > 0.58 && wrist.z > 1.6
+        })
+      }
+    }
+    if (game.phase !== 'drive') continue
+    assert.ok(extended, 'passer dropped the arms while sending the ball')
+    assert.ok(Math.abs(receiver.links.get('torso_link')!.rotation.z) > 0.25)
+    for (const side of ['left', 'right']) {
+      assert.ok(
+        ballSeat(receiver, side).distanceTo(game.ball.pos) < 0.02,
+        side + ' palm missed the catch',
+      )
+    }
+    for (let frame = 0; frame < 6; frame++) {
+      game.step()
+      game.step()
+      receiver.pose(game.shooter, game.clock)
+      const torso = receiver.links.get('torso_link')!
+      const elbow = receiver.links.get('left_elbow_link')!.position.clone()
+      elbow.sub(torso.position).applyQuaternion(torso.quaternion.clone().invert())
+      assert.ok(Math.hypot(elbow.x, elbow.y) > 0.2, 'guide elbow cut through the jersey')
+    }
+    return
+  }
+  assert.fail('opening pass never arrived')
+})
+
+test('feet stay planted and arms turn continuously through two full games at 60 fps', () => {
   let planted = 0,
     sliding = 0
   for (const seed of [711, 1945]) {
     const game = new HalfCourt(seed)
     const rigs = game.players.map(() => new Athlete(links))
     const previous = new Map<Group, { heel: Vector3; toe: Vector3 }>()
+    const rotations = new Map<Group, Quaternion>()
     while (game.phase !== 'final' && game.clock < 150) {
       game.step()
       game.step()
       for (const p of game.players) {
         const rig = rigs[p.id]
         rig.pose(p, game.clock)
+        if (game.phase === 'gather' && p === game.handler && p.reach === 1) {
+          assert.ok(ballSeat(rig, 'right').distanceTo(game.ball.pos) < 0.02, 'ball slipped on the gather')
+        }
         for (const side of ['left', 'right']) {
+          for (const name of ['shoulder_roll', 'elbow', 'wrist_yaw']) {
+            const joint = rig.links.get(side + '_' + name + '_link')!
+            const world = rig.group.quaternion.clone().multiply(joint.quaternion)
+            const last = rotations.get(joint)
+            if (last) assert.ok(world.angleTo(last) < Math.PI / 6, name + ' flipped at ' + game.clock)
+            rotations.set(joint, world)
+          }
           const ankle = rig.links.get(side + '_ankle_roll_link')!
           const sole = (x: number) =>
             new Vector3(x, 0, -0.057)
@@ -251,12 +322,8 @@ test('both hands secure a high rebound and carry the ball clear of the visor', (
         .add(p.pos)
     }
     rig.pose(p, game.clock)
-    for (const [side, y] of [
-      ['right', 0.134],
-      ['left', -0.134],
-    ] as const) {
-      const grip = world(side + '_wrist_yaw', new Vector3(0.162, y, 0))
-      assert.ok(grip.distanceTo(game.ball.pos) < 0.005)
+    for (const side of ['right', 'left']) {
+      assert.ok(ballSeat(rig, side).distanceTo(game.ball.pos) < 0.005)
     }
     for (let i = 0; i < 42; i++) {
       game.step()

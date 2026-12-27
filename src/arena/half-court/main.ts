@@ -1,5 +1,5 @@
 import { loadG1Visual, type G1Visual } from '../humanoid/gym'
-import { HalfCourt, dt, type Play } from './game'
+import { HalfCourt, dt, type PlayCall } from './game'
 import { CourtView, type Angle } from './view'
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -12,7 +12,7 @@ const canvas = el<HTMLCanvasElement>('court')
 const release = el<HTMLButtonElement>('release')
 const replayButton = el<HTMLButtonElement>('match-replay')
 const teams = ['Blue', 'Coral']
-type Control = Play | 'release' | null
+type Control = PlayCall | 'release' | null
 type Replay = { game: HalfCourt; cursor: number; lag: number; end: number }
 
 function apply(game: HalfCourt, action: Control) {
@@ -27,7 +27,7 @@ function phaseName(game: HalfCourt) {
     case 'clear':
       return 'Clear the ball'
     case 'swing':
-      return game.passes > 0 ? 'Kick-out' : 'Wing pass'
+      return `${game.passes > 0 ? 'Kick-out' : 'Wing pass'} · #${game.handler.id + 1} → #${game.shooter.id + 1}`
     case 'gather':
       return 'Gather'
     case 'flight':
@@ -88,11 +88,11 @@ export async function start() {
       const team = teams[game.team]
       const choosing = game.phase === 'clear' || game.phase === 'check'
       let message: string
-      if (replay) message = `${running ? 'Replay' : 'Replay paused'} · ${shown.play}`
+      if (replay) message = `${running ? 'Replay' : 'Replay paused'} · ${shown.playName}`
       else if (final) message = team + ' wins'
       else if (!running && !wait) message = 'Paused'
       else if (choosing) message = team + (input('local').checked ? ' · Call a play' : ' · Possession')
-      else message = team + (game.points ? ' +' + game.points : ' · ' + game.play)
+      else message = team + (game.points ? ' +' + game.points : ' · ' + game.playName)
       if (status.textContent !== message) status.textContent = message
       if (replay) status.dataset.state = running ? 'replay' : 'paused'
       else status.dataset.state = final ? 'finished' : running ? 'running' : wait ? 'ready' : 'paused'
@@ -113,7 +113,7 @@ export async function start() {
       apply(game, action)
     }
     function selectPlay() {
-      const next = (call.value || null) as Play | null
+      const next = (call.value || null) as PlayCall | null
       if (next !== game.next) control(next)
     }
     function replayStep(r: Replay) {
