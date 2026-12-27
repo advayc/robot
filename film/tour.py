@@ -10,10 +10,10 @@ from xml.etree import ElementTree as ET
 # Match the full-court rally to the close-up on the lift, then return for the block.
 CUTS = [
     ("basketball", 0, 398),
-    ("basketball", 1037, 1292),
-    ("badminton", 0, 143),
-    ("badminton", 631, 793),
-    ("badminton", 224, 595),
+    ("basketball", 1014, 1292),
+    ("badminton", 0, 144),
+    ("badminton", 623, 755),
+    ("badminton", 210, 587),
     ("biped", 18, 252),
     ("quad", 504, 804),
     ("spot", 522, 801),
@@ -104,9 +104,9 @@ def export(folder):
     if frames(movie) != length:
         raise RuntimeError("Tour duration does not match the edit")
     ET.indent(xml)
-    ET.ElementTree(xml).write(folder / "Robot-v03.xml", encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(xml).write(folder / "Robot-v04.xml", encoding="utf-8", xml_declaration=True)
     print(f"{movie} · {length} frames · {length / 60:.2f} s")
 
 
 if __name__ == "__main__":
-    export(Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/motion/v03"))
+    export(Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/motion/v04"))

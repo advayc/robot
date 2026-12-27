@@ -3,75 +3,75 @@
   "seed": 85329,
   "shards": [
     {
-      "seed": 816137,
-      "attempts": 1440,
-      "accepted": 1338,
-      "sha256": "51345319b94c3266f706d9092482651c985c0004c7f4448b719494a54951e263"
+      "seed": 961187,
+      "attempts": 1600,
+      "accepted": 1453,
+      "sha256": "26fb188f53923682432c51cfc556ed9f64ddd69b35022c0fa35ab72de31628ce"
     },
     {
-      "seed": 824044,
-      "attempts": 1440,
-      "accepted": 1351,
-      "sha256": "1613ee877e6a2c86bb791c9e719cf694a41022c7371b28191781b7f3a0019cb6"
+      "seed": 969094,
+      "attempts": 1600,
+      "accepted": 1437,
+      "sha256": "bd3ee6c164d5042e5bce7186bdb1f3b69d1ba4ad9552957dda5ae3c5053206bb"
     },
     {
-      "seed": 831951,
-      "attempts": 1440,
-      "accepted": 1344,
-      "sha256": "8c4c62264cf734b24b8566efa5835bb49d4a61463f1c0b940cac7800e690eb1e"
+      "seed": 977001,
+      "attempts": 1600,
+      "accepted": 1441,
+      "sha256": "4abf1da7ab9bb3e3450ce1a2998860c18dd562a33fbccb27b3eea5371386c3d6"
     },
     {
-      "seed": 839858,
-      "attempts": 1440,
-      "accepted": 1352,
-      "sha256": "496a543edf920c4b06cfb7c329291fd40d7e1e364f07eb7cb5bf79f3094df64a"
+      "seed": 984908,
+      "attempts": 1600,
+      "accepted": 1443,
+      "sha256": "a362c3aa860aaa848a971c8af2c77efae4006d341e9da292776f08ce4299f359"
     },
     {
-      "seed": 847765,
-      "attempts": 1440,
-      "accepted": 1351,
-      "sha256": "4c710fec47a4a236cf8aec6e9bbaa4746b35d11adaa47aabb2615d89ea8c3a2f"
+      "seed": 992815,
+      "attempts": 1600,
+      "accepted": 1434,
+      "sha256": "af6f025a9aedbb3d3227ad92438c423c38d5c97241652aca1a744fbcef8dc7fb"
     }
   ],
-  "train": 5385,
-  "selectionSeed": 847765,
-  "validation": 1351,
+  "train": 5774,
+  "selectionSeed": 992815,
+  "validation": 1434,
   "batchSize": 512,
   "stepsPerRound": 800,
   "validationMAE": [
     {
-      "yawRad": 0.005165483802556992,
-      "pitchRad": 0.007613014429807663,
-      "faceMps": 0.2589568793773651,
-      "extensionMps": 0.027173638343811035
+      "yawRad": 0.005422225687652826,
+      "pitchRad": 0.018581923097372055,
+      "faceMps": 0.499423623085022,
+      "extensionMps": 0.013003920204937458
     },
     {
-      "yawRad": 0.004359336104243994,
-      "pitchRad": 0.007589222863316536,
-      "faceMps": 0.25296422839164734,
-      "extensionMps": 0.026968665421009064
+      "yawRad": 0.005102443043142557,
+      "pitchRad": 0.018042562529444695,
+      "faceMps": 0.492045521736145,
+      "extensionMps": 0.012985572218894958
     },
     {
-      "yawRad": 0.004390287678688765,
-      "pitchRad": 0.007420206442475319,
-      "faceMps": 0.25022998452186584,
-      "extensionMps": 0.026781557127833366
+      "yawRad": 0.005022128578275442,
+      "pitchRad": 0.017954569309949875,
+      "faceMps": 0.4896770119667053,
+      "extensionMps": 0.012960856780409813
     },
     {
-      "yawRad": 0.004204463213682175,
-      "pitchRad": 0.007412577047944069,
-      "faceMps": 0.2488129734992981,
-      "extensionMps": 0.026616737246513367
+      "yawRad": 0.005199895240366459,
+      "pitchRad": 0.01793253794312477,
+      "faceMps": 0.48767736554145813,
+      "extensionMps": 0.012928835116326809
     },
     {
-      "yawRad": 0.004148462787270546,
-      "pitchRad": 0.007405451033264399,
-      "faceMps": 0.24863487482070923,
-      "extensionMps": 0.02658253163099289
+      "yawRad": 0.005021525081247091,
+      "pitchRad": 0.017884165048599243,
+      "faceMps": 0.48706313967704773,
+      "extensionMps": 0.012913184240460396
     }
   ],
   "selectedRound": 5,
-  "policySHA256": "ace3d98fb2990926332dfe08c508507ab40133fb3d45302cf093106a98f50720",
+  "policySHA256": "a16f2de83fdf542b81ee89a24bad54935d080f84055c7b8a5386525fc289564e",
   "trainerSHA256": "329a8daca723448bc5438a08c1df7aad0c2a693595d4071aa9e57312c7c1365b",
   "torch": "2.14.1+cu130",
   "cuda": "13.0"

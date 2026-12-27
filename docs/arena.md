@@ -49,19 +49,23 @@ The court runs at 2,000 physics steps per second. The viewer briefly buffers 120
 
 Select **Serve**, **Drive**, **Lift**, **Backhand**, **Overhead clear**, **Drop**, **Jump smash** or **Net shot** for an isolated attempt. The [rally report](../reports/sports/badminton-learning/rally/validation.json) checks these eight drills and **Full rally** on the same 12 seeds each. The [footwork report](../reports/sports/badminton-learning/rally/footwork.json) compares movement and support with the earlier grounded controller. The [game report](../reports/sports/badminton-learning/rally/game.json) records each score, service side, shot sequence, flight and peak load.
 
-In one recorded game starting at seed 1, Orange won 21–14. The 35 points took 347 seconds of simulated play, with 336 cork-to-string contacts and no timeouts. All 52 airborne strikes drove the shuttle downward and 49 drew a block. They averaged 12.81 m/s off the strings. The peak vertical contact force was 2.33 kN. In the separate 12-seed comparison each player covered 4.01 m per point on average, against 5.98 m in the grounded version. Both shot placement and stroke selection changed.
+In the [recorded game](../reports/sports/badminton-learning/rally/game.json) starting at seed 1, Orange won 21–18. The 39 points took 396.5 seconds of simulated play, with 389 cork-to-string contacts and no timeouts. All 61 airborne strikes drove the shuttle downward and 59 drew a block. The average smash left the strings at 13.31 m/s from 1.98 m above the court. The largest vertical force was 2.81 kN. Four points exceeded the 2.5 kN limit used to select training examples. That filter applies to individual training jumps and does not guarantee a maximum in play. In the separate 12-seed comparison, each player covered 4.42 m per point on average, against 5.98 m in the grounded version.
 
 ![Racket, footwork and jump training for the two-player rally](../public/media/diagrams/train-rally.svg)
 
 ### Jump smash training
 
-The [sampler](../scripts/smash_rollouts.mjs) ran 7,200 simulated jumps. It retained 6,736 trials after contact, direction, load and joint speed checks. The [trainer](../scripts/fit_smash.py) fitted 5,385 examples across five rounds on an NVIDIA Tesla T4. A separate seed with 1,351 examples selected [round five](../reports/sports/badminton-learning/rally/smash-fit.json). The network predicts racket yaw, pitch, face speed and leg extension from contact height, incoming velocity and the desired exit velocity. The controller solves the contact pose, coordinates the joints and narrows the extension range for landing.
+Think of training as target practice. The simulator tries different leg pushes and swings and records where the shuttle goes. The model learns to work backwards from the return it wants to hit. In a rally the controller times the jump and coordinates the limbs. MuJoCo calculates the push against the floor, the contact with the strings and the shuttle’s flight.
 
-The [paired evaluation](../reports/sports/badminton-learning/rally/smash-evaluation.json) measures the distance between requested and actual velocity vectors nine milliseconds after contact. On 128 fresh feeds with the new swing, mean error was 0.95 m/s with a fixed command, 0.92 m/s with the [previous weights](../reports/sports/badminton-learning/rally/smash-previous.json) and 0.21 m/s after retraining. All three produced 128 downward strikes. Peak vertical contact force was 2,618 N, 2,658 N and 2,623 N respectively. These are isolated jump tests. The game measures blocks and point outcomes.
+The [sampler](../scripts/smash_rollouts.mjs) ran 8,000 simulated jumps. It retained 7,208 trials after contact, direction, load and joint speed checks. The [trainer](../scripts/fit_smash.py) fitted 5,774 examples across five rounds on an NVIDIA Tesla T4. A separate seed with 1,434 examples selected [round five](../reports/sports/badminton-learning/rally/smash-fit.json). The network predicts racket yaw, pitch, face speed and leg extension from contact height, incoming velocity and the desired exit velocity. The controller solves the contact pose, coordinates the joints and narrows the extension range for landing.
 
-The [motion check](../scripts/measure_smash.mjs) compares the [previous controller](../reports/sports/badminton-learning/rally/smash-mechanics-0b78b23.json) with the [retrained version](../reports/sports/badminton-learning/rally/smash-mechanics.json) on eight identical feeds. From 280 ms before to 220 ms after impact, mean waist rotation rose from 35° to 60° and wrist roll from 6° to 64°. Peak racket speed moved from about 17 ms after contact to the contact sample. Over the drill, the average peak speed of any upper-body joint fell from 18.8 to 9.6 rad/s.
+The [paired evaluation](../reports/sports/badminton-learning/rally/smash-evaluation.json) measures the difference between requested and actual velocity vectors nine milliseconds after contact. With the higher jump and 128 fresh feeds, mean error was 0.99 m/s with a fixed command, 1.06 m/s with the [previous weights](../reports/sports/badminton-learning/rally/smash-previous.json) and 0.35 m/s after retraining. All three produced 128 downward strikes. Peak vertical forces were 2,091 N, 2,113 N and 2,511 N respectively. These feeds test the higher interception point. Scores from older, lower feeds are not directly comparable.
 
-Motion references include [split steps in World Championship singles](https://pubmed.ncbi.nlm.nih.gov/39752623/), [rear-court footwork](https://badminton-insight.com/4-types-of-footwork-into-the-forehand-rear-court-corner/), [smash preparation and follow-through](https://badminton-insight.com/how-to-smash-in-badminton/) and [jump-smash kinematics](https://www.mdpi.com/2076-3417/10/4/1248). They informed the movement design. All model training data came from the simulator.
+The [motion check](../scripts/measure_smash.mjs) compares the [previous controller](../reports/sports/badminton-learning/rally/smash-mechanics-2c2ee5e.json) with the [new jump](../reports/sports/badminton-learning/rally/smash-mechanics.json) on eight paired seeds. Both runs use the same incoming velocity and vary the target height to match the jump. A deeper crouch and faster extension raise the center of mass by 34 cm above the ready stance, up from 18 cm. Both shoes clear the ground by at least 33 cm on average at the top of the jump, up from 15 cm. Airtime increased from 0.35 to 0.50 seconds. The strike occurs about 7 ms after the apex. Average downward shuttle speed increased from 1.57 to 3.02 m/s.
+
+The check samples the lowest point on either shoe every 0.5 ms and counts flight while both shoes clear the court by more than 3 mm. This avoids mistaking the racket impulse for a landing. The vertical motor stayed off on every airborne sample.
+
+Motion references include [split steps in World Championship singles](https://pubmed.ncbi.nlm.nih.gov/39752623/), [rear-court footwork](https://badminton-insight.com/4-types-of-footwork-into-the-forehand-rear-court-corner/), [smash preparation and follow-through](https://badminton-insight.com/how-to-smash-in-badminton/) [planting and takeoff](https://ojs.ub.uni-konstanz.de/cpa/article/view/1970) and [jump-smash kinematics](https://www.mdpi.com/2076-3417/10/4/1248). They informed the movement design. All model training data came from the simulator.
 
 ### Footwork training
 
@@ -127,7 +131,7 @@ git archive 9b715e3 package.json tsconfig.json scripts/evaluate-half-court.ts \
 diff -u training/half_court/games.json "$court/training/half_court/games.json"
 ```
 
-The [singles evaluator](../scripts/validate_match.mjs) reads the checkout’s models and accepts an output path, target score and first seed. The other commands check all nine rally and practice modes, recover the grounded comparison from `0084f56` and repeat the isolated jump tests. The previous controller and weights are available at `0b78b23`.
+The [singles evaluator](../scripts/validate_match.mjs) reads the checkout’s models and accepts an output path, target score and first seed. The other commands check all nine rally and practice modes, recover the grounded comparison from `0084f56` and repeat the isolated jump tests. The previous controller and weights are available at `2c2ee5e`.
 
 ```sh
 mkdir -p artifacts
@@ -136,22 +140,23 @@ node --import tsx scripts/validate_match.mjs "$out/game.json" 21 1
 node scripts/validate_rally.mjs "$out/validation.json" 12
 git show 0084f56:reports/sports/badminton-learning/rally/footwork.json > "$out/grounded.json"
 node scripts/validate_footwork.mjs "$out/footwork.json" 12 "$out/grounded.json"
-node scripts/smash_rollouts.mjs "$out/smash-evaluation.json" 128 943651 evaluate
+node scripts/smash_rollouts.mjs "$out/smash-evaluation.json" 128 1478803 evaluate
 node scripts/measure_smash.mjs "$out/smash-mechanics.json"
 
 # Use the previous controller for the motion comparison, then change only
 # the weights in a copy of the current controller for the accuracy comparison.
 mkdir -p "$out/previous/scripts" "$out/current/scripts"
 calibration=reports/sports/badminton-learning/racket-calibration.json
-git archive 0b78b23 src/arena/side-on-badminton "$calibration" | tar -x -C "$out/previous"
+git archive 2c2ee5e src/arena/side-on-badminton "$calibration" | tar -x -C "$out/previous"
 cp scripts/measure_smash.mjs "$out/previous/scripts/"
-node "$out/previous/scripts/measure_smash.mjs" "$out/smash-mechanics-0b78b23.json"
+cp src/arena/side-on-badminton/sole.js "$out/previous/src/arena/side-on-badminton/"
+node "$out/previous/scripts/measure_smash.mjs" "$out/smash-mechanics-2c2ee5e.json"
 mkdir -p "$out/current/src/arena" "$out/current/$(dirname "$calibration")"
 cp "$calibration" "$out/current/$calibration"
 cp -R src/arena/side-on-badminton "$out/current/src/arena/"
 cp scripts/smash_rollouts.mjs "$out/current/scripts/"
 cp "$out/previous/src/arena/side-on-badminton/smash.json" "$out/current/src/arena/side-on-badminton/"
-node "$out/current/scripts/smash_rollouts.mjs" "$out/smash-previous.json" 128 943651 evaluate
+node "$out/current/scripts/smash_rollouts.mjs" "$out/smash-previous.json" 128 1478803 evaluate
 ```
 
 ## Reproducing the training
@@ -167,7 +172,7 @@ python training/half_court/team.py --device "$device" --model "$fit/team.json" -
 python training/half_court/rebound.py --device "$device" --model "$fit/rebound.json" --report "$fit/rebound-report.json"
 
 for i in 0 1 2 3 4; do
-  node scripts/smash_rollouts.mjs "$fit/jump-$i.json" 1440 "$((816137 + i * 7907))"
+  node scripts/smash_rollouts.mjs "$fit/jump-$i.json" 1600 "$((961187 + i * 7907))"
 done
 python scripts/fit_smash.py "$fit"/jump-*.json --device "$device" \
   --output "$fit/smash.json" --report "$fit/smash-fit.json"

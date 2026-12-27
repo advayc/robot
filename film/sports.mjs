@@ -12,7 +12,7 @@ const sport = process.argv[2]
 const shots = JSON.parse(read('film/plays.json', 'utf8'))[sport]
 if (!shots) throw Error('Choose basketball or badminton')
 const full = process.argv.includes('--record')
-const folder = process.env.FILM_DIR ?? 'artifacts/motion/v03'
+const folder = process.env.FILM_DIR ?? 'artifacts/motion/v04'
 mkdirSync(folder, { recursive: true })
 const rate = 60
 const width = full ? 2560 : 960

@@ -1,4 +1,5 @@
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
+export const BLOCK_PREP = 0.3
 
 // A right-handed player can cover the body with a short backhand. Fit the
 // contact inside the wrist's working range before asking the feet to move.
@@ -29,7 +30,7 @@ export function prepareBlock(motion, strikeTime) {
 export function blockIntercept(intercept, side, current, now) {
   let best
   let cost = Infinity
-  for (const height of [1, 1.065, 0.935, 1.125, 0.88, 0.83]) {
+  for (const height of [1, 1.065, 0.935, 1.125, 0.88, 0.83, 0.78, 0.73]) {
     const sample = intercept(height)
     if (!sample) continue
     const { p, t } = sample
@@ -38,7 +39,7 @@ export function blockIntercept(intercept, side, current, now) {
     if (y > 0.8) continue
     const travel = t - now
     const { reach } = defense([x, y], current)
-    if (travel < 0.33) continue
+    if (travel < BLOCK_PREP) continue
     const distance = Math.hypot(x + 0.135 - reach[0] - current[0], y + 0.96 - reach[1] - current[1])
     const score = distance / (travel - 0.09) + 0.8 * Math.abs(height - 1)
     if (score < cost) {

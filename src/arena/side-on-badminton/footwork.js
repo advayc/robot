@@ -5,6 +5,9 @@ import policy from './gait.json' with { type: 'json' }
 export const PLAYER_DOF = 32
 export const LOWER_DOF = 15
 export const SHUTTLE_OFFSET = 2 * PLAYER_DOF
+const loadTime = 0.31
+const timeToApex = 0.245
+export const JUMP_PREP = loadTime + timeToApex
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 function blend(t) {
@@ -260,18 +263,20 @@ export function footwork(engine, m, probe, solve) {
   // A planted countermovement and extension launch the robot. While airborne,
   // the leg targets trade places and the vertical slide is unpowered.
   function jump(at, hit, launch) {
-    const release = hit - 0.17
+    const release = hit - timeToApex
     // Measured extension-to-flight timing for the G1. This schedules knee
     // flexion, while MuJoCo determines the actual takeoff and touchdown.
-    const span = 0.145 * launch - 0.014
+    const span = 0.49 + 0.12 * (launch - 3.215)
     const land = release + span
-    const start = release - 0.31
-    const end = land + 0.31
+    const start = release - loadTime
+    const end = land + loadTime
     const keys = []
     const high = 0.014
-    const low = -0.086
+    const low = -0.13
     const push = (2 * (high - low)) / launch
-    const count = Math.ceil((end - start) / 0.009)
+    // Keep the same number of knots across launch commands. Adding or
+    // dropping a knot shifts the acceleration pulse during toe-off.
+    const count = 124
     for (let i = 0; i <= count; i++) {
       const t = start + ((end - start) * i) / count
       const u = Math.min(t - release, land - t)
@@ -280,33 +285,33 @@ export function footwork(engine, m, probe, solve) {
       const tuck = Math.sin(Math.PI * flight) ** 2
       const rise =
         u < -push
-          ? low * blend((u + 0.31) / (0.31 - push))
+          ? low * blend((u + loadTime) / (loadTime - push))
           : u < 0
             ? low + (high - low) * ((u + push) / push) ** 2
             : high + 4.905 * u * (span - u)
-      // Blend the airborne and planted sole targets over the last 6 cm
+      // Blend the airborne and planted sole targets over the last 7.4 cm
       // of descent. A hard max here snapped both knees into flexion
       // before the feet could take the load. Leave the floor push intact.
       const lift = rise - high
-      const cushion = 0.06
+      const cushion = 0.074
       const glide =
         t > release + span / 2 && t < land + push && Math.abs(lift) < cushion
           ? (lift + cushion) ** 2 / (4 * cushion)
           : Math.max(0, lift)
       // Extend the feet as the racket comes across the body. Waiting for
       // full leg extension leaves too little knee travel to brake.
-      const reach = 0.024 * Math.max(0, 1 - ((t - land) / push) ** 2) ** 3
+      const reach = 0.0245 * Math.max(0, 1 - ((t - land) / push) ** 2) ** 3
       const q = stance.slice()
       q.splice(0, 3, ...at, rise)
       for (let foot = 0; foot < 2; foot++) {
         const sign = 2 * foot - 1
         const sole = [
           at[0] + 0.157 * sign,
-          at[1] + 0.012 + sign * (-0.039 + 0.11 * swap - (foot ? 0.056 : 0.081) * tuck),
-          glide - reach + (foot ? 0.066 : 0.098) * tuck,
+          at[1] + 0.012 + sign * (-0.039 + 0.11 * swap - (foot ? 0.105 : 0.15) * tuck),
+          glide - reach + (foot ? 0.098 : 0.135) * tuck,
         ]
         leg(q, foot, sole)
-        q[7 + 6 * foot] += 0.36 * tuck
+        q[7 + 6 * foot] += 0.335 * tuck
       }
       keys.push([t, q, new Array(LOWER_DOF).fill(0), 0.5])
     }
@@ -329,7 +334,7 @@ export function footwork(engine, m, probe, solve) {
     let force = 0.88 * weight
     if (leap) {
       // Unload during flight and ramp knee braking over 18 ms at touchdown.
-      const phase = d.time < leap.release ? 1 : blend((d.time - leap.land + 0.004) / 0.018)
+      const phase = d.time < leap.release ? 1 : blend((d.time - leap.land + 0.014) / 0.018)
       force = clamp(tau[base + 2] + d.qfrc_bias[base + 2], 0, 1120) * phase
     }
     tau[base + 2] -= force
