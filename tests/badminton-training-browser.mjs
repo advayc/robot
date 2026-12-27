@@ -15,11 +15,15 @@ try {
   const errors = []
   page.setDefaultTimeout(120000)
   page.on('pageerror', (error) => errors.push(error.message))
-  await page.goto(server.resolvedUrls.local[0] + 'arena/badminton-return')
+  await page.goto(server.resolvedUrls.local[0] + 'arena/badminton-return?drill=smash')
   await page.waitForFunction(() =>
     ['ready', 'error'].includes(document.querySelector('#bd-status')?.dataset.state),
   )
   assert.equal(await page.locator('#bd-status').getAttribute('data-state'), 'ready')
+  assert.equal(await page.locator('#bd-mode').inputValue(), 'smash')
+  await page.locator('#bd-start').click()
+  await page.waitForFunction(() => document.querySelector('#bd-status')?.dataset.state === 'finished')
+  assert.equal(await page.locator('#bd-contact').textContent(), 'Jump smash')
   await page.locator('#bd-training summary').click()
   const run = page.locator('#bd-run')
   const rows = page.locator('#bd-training tbody tr')

@@ -331,8 +331,10 @@ async function onReady(meta: RenderMeta, labels: string[]) {
     feed.append(option)
   }
   ready = true
-  if (new URLSearchParams(location.search).get('drill') === 'forehand') {
-    mode.value = 'active'
+  const drill = new URLSearchParams(location.search).get('drill')
+  const requested = drill === 'forehand' ? 'active' : DRILLS.find((name) => name === drill)
+  if (requested) {
+    mode.value = requested
     reset(true, true)
   }
   if (lastFrame) view.update(lastFrame)

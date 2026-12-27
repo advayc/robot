@@ -46,6 +46,14 @@ export function gait(x) {
   return h
 }
 
+// Lift before translating and finish travelling before the sole touches
+// down. Flatten peak swing speed while retaining zero endpoint velocity
+// and acceleration.
+function swingProgress(phase) {
+  const t = clamp((phase - 0.04) / 0.92, 0, 1)
+  return blend(t) + 11 * (t * (1 - t)) ** 3 * (1 - 2 * t)
+}
+
 // A support foot is a stationary court location, independent of torso speed.
 // Set down the lead foot before transferring load to let the trailing foot pass.
 function schedule(from, to, seconds, action, start, finish) {
@@ -63,7 +71,12 @@ function schedule(from, to, seconds, action, start, finish) {
         )
   const intensity = Math.min(1, Math.max(length / 0.26, start[2] || finish[2] ? 0.44 : 0))
   const lift = (0.057 + 0.021 * clearance) * intensity
-  const lead = lateral >= 0 ? 1 : 0
+  // A straight forecourt lunge finishes on the racket foot. Pull that
+  // leg back first on recovery. Sideways chassés still lead into travel.
+  const straight = Math.abs(lateral) < 0.52
+  const lunge = straight && dy > 0.16 && finish[0] < 0 && finish[1] > 0.04
+  const retreat = straight && dy < -0.12 && start[0] < 0 && start[1] > 0.04
+  const lead = lunge ? n % 2 : retreat || lateral >= 0 ? 1 : 0
   const feet = [[], []]
   const plants = []
   function anchor(foot, p) {
@@ -79,7 +92,14 @@ function schedule(from, to, seconds, action, start, finish) {
       p === 0 || p === 1
         ? 0
         : ((0.071 * Math.abs(0.296 * dx + 0.955 * dy)) / Math.max(0.01, length)) * (foot === 1 ? 1 : 0.26)
-    return [from[0] + dx * p + sign * spread, from[1] + dy * p + 0.012 + sign * (advance - 0.039) + toe]
+    // Match the extended plant at both ends of consecutive paths.
+    const stance = p === 0 ? start : finish
+    const reach =
+      foot === 1 && stance[0] < 0 && advance > 0.04 ? 0.06 * clamp((advance - 0.035) / 0.065, 0, 1) : 0
+    return [
+      from[0] + dx * p + sign * spread,
+      from[1] + dy * p + 0.012 + sign * (advance - 0.039) + toe + reach,
+    ]
   }
   // Invert the pelvis smoothstep so steps are spaced by distance, even
   // through acceleration and braking.
@@ -107,25 +127,38 @@ function schedule(from, to, seconds, action, start, finish) {
           continue
         }
         const f = (s - a) / (b - a)
+        const travel = swingProgress(f)
+        const height = lift * Math.sin(Math.PI * f) ** 2
+        // Roll from toe down to toe up in flight, reversing on long
+        // backward steps. Keep the shoe flat through the support transfer.
+        const direction = clamp((dest[1] - pos[1] + 0.1) / 0.08, -1, 1)
+        const free = blend((Math.min(f, 1 - f) - 0.095) / 0.11)
         return [
-          pos[0] + (dest[0] - pos[0]) * blend(f),
-          pos[1] + (dest[1] - pos[1]) * blend(f),
-          lift * Math.sin(Math.PI * f) ** 2,
+          pos[0] + (dest[0] - pos[0]) * travel,
+          pos[1] + (dest[1] - pos[1]) * travel,
+          height,
+          2.8 * height * Math.sin(2 * Math.PI * f) * direction * free,
         ]
       }
       return [pos[0], pos[1], 0]
     })
-    let rise = 0
+    let rise = 0,
+      shift = 0
     for (const { start, end, foot } of plants) {
       if (s < start || s > end) continue
       const t = (s - start) / (end - start)
       const w = blend(t / 0.12) * blend((1 - t) / 0.12)
       load += w * (foot - 0.5)
+      // Move the pelvis toward the loaded shoe. Scale the excursion
+      // with step duration squared to bound acceleration on quick blocks.
+      const sway = Math.min(0.035, 0.27 * ((end - start) * seconds) ** 2)
+      const edge = blend((s * seconds) / 0.16) * blend(((1 - s) * seconds) / 0.16)
+      shift = (1 - 2 * foot) * sway * edge * intensity * Math.sin(Math.PI * t)
       rise = 0.01 * Math.sin(Math.PI * t) ** 2
     }
     return {
       root: [
-        from[0] + dx * p,
+        from[0] + dx * p + shift,
         from[1] + dy * p,
         start[0] + p * (finish[0] - start[0]) + envelope * (rise - 0.04 - 0.018 * flex),
       ],
@@ -204,7 +237,14 @@ export function footwork(engine, m, probe, solve) {
       const { root, soles, load } = sample(s)
       const q = stance.slice()
       q.splice(0, 3, ...root)
-      for (let foot = 0; foot < 2; foot++) leg(q, foot, soles[foot])
+      for (let foot = 0; foot < 2; foot++) {
+        const sole = soles[foot]
+        leg(q, foot, sole)
+        if (sole[3]) {
+          const ankle = 7 + 6 * foot
+          q[ankle] = clamp(q[ankle] + sole[3], m.jnt_range[2 * ankle], m.jnt_range[2 * ankle + 1])
+        }
+      }
       keys.push([t0 + s * duration, q, new Array(LOWER_DOF).fill(0), load])
     }
     return tangents(keys, duration)
@@ -223,7 +263,7 @@ export function footwork(engine, m, probe, solve) {
     const release = hit - 0.17
     // Measured extension-to-flight timing for the G1. This schedules knee
     // flexion, while MuJoCo determines the actual takeoff and touchdown.
-    const span = 0.145 * launch
+    const span = 0.145 * launch - 0.014
     const land = release + span
     const start = release - 0.31
     const end = land + 0.31
@@ -253,9 +293,9 @@ export function footwork(engine, m, probe, solve) {
         t > release + span / 2 && t < land + push && Math.abs(lift) < cushion
           ? (lift + cushion) ** 2 / (4 * cushion)
           : Math.max(0, lift)
-      // Reach down with both feet before braking. Without this extension
-      // the feet stay tucked too long and hit the court at higher speed.
-      const reach = 0.02 * Math.max(0, 1 - ((t - land) / push) ** 2) ** 3
+      // Extend the feet as the racket comes across the body. Waiting for
+      // full leg extension leaves too little knee travel to brake.
+      const reach = 0.024 * Math.max(0, 1 - ((t - land) / push) ** 2) ** 3
       const q = stance.slice()
       q.splice(0, 3, ...at, rise)
       for (let foot = 0; foot < 2; foot++) {

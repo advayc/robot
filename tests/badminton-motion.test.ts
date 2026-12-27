@@ -2,10 +2,28 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import load from '@mujoco/mujoco'
+import { measureSmash } from '../scripts/measure_smash.mjs'
 import { PLAYER_DOF } from '../src/arena/side-on-badminton/footwork.js'
 import { createRally } from '../src/arena/side-on-badminton/rally.js'
 
 const xml = readFileSync('public/arena/side-on-badminton/rally.xml', 'utf8')
+
+test('the jump swing turns through contact and carries the racket across the body', async () => {
+  const engine = await load()
+  const sim = createRally(engine, xml)
+  try {
+    for (const seed of [1, 145, 2661747186]) {
+      const swing = measureSmash(engine, sim, seed)
+      assert.ok(swing.waistArcDeg > 45 && swing.wristRollArcDeg > 40, 'load and rotate into the shot')
+      assert.ok(Math.abs(swing.peakSpeedOffsetMs) < 10, 'string bed peaks near impact')
+      assert.ok(swing.followThroughMinMps > 2, 'no pause in the first part of the follow-through')
+      assert.ok(swing.acrossMidlineM > 0.1, 'finish to the left of the pelvis')
+      assert.ok(swing.upperBodyPeakRadS < 15, 'no sudden joint whip on recovery')
+    }
+  } finally {
+    sim.close()
+  }
+})
 
 test('both receivers step wider and load their legs before the first return', async () => {
   const engine = await load()

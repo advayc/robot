@@ -1,5 +1,7 @@
+import { overheadSwing, strikeRates } from './smash.js'
+import { groundedStroke } from './strokes.js'
 import attack from './smash.json' with { type: 'json' }
-import { block, blockIntercept, defense } from './defense.js'
+import { block, blockIntercept, defense, prepareBlock } from './defense.js'
 import { footwork, plant, READY, SPLIT, PLAYER_DOF, SHUTTLE_OFFSET, LOWER_DOF } from './footwork.js'
 import impact from './impact.json' with { type: 'json' }
 import calibration from '../../../reports/sports/badminton-learning/racket-calibration.json' with { type: 'json' }
@@ -49,17 +51,17 @@ function solve(J, e, damping = 0.003) {
 export function smashVelocity(p, target) {
   const depth = 1 - p[1]
   const slope = clamp((target[0] - p[0]) / (target[1] - p[1]), -0.24, 0.24)
-  const speed = 11.72 / Math.hypot(1, slope)
-  return [speed * slope, speed, clamp(-1.24 + 1.22 * (depth - 1.16), -1.55, -0.61)]
+  const speed = 12.65 / Math.hypot(1, slope)
+  return [speed * slope, speed, clamp(-1.47 + 1.35 * (depth - 1.16), -1.78, -0.73)]
 }
 export function attackAction(p, incoming, target, policy = ZERO) {
   const outgoing = smashVelocity(p, target)
   const h = infer(attack, [p[2], ...incoming, ...outgoing])
   const a = h.map((x, i) => attack.bias[i] + attack.unit[i] * x)
   return [
-    clamp(a[0] + policy.yaw, -0.23, 0.29),
-    clamp(a[1] + policy.pitch, 0.005, 0.245),
-    clamp(a[2] + policy.power, 7.15, 8.95),
+    clamp(a[0] + policy.yaw, -0.28, 0.37),
+    clamp(a[1] + policy.pitch, -0.015, 0.235),
+    clamp(a[2] + policy.power, 6.5, 9.75),
     // Keep both feet inside the tested landing window for the scissor step.
     clamp(a[3], 2.408, 2.474),
   ]
@@ -199,27 +201,19 @@ export function createRally(engine, xml, presets = calibration.settings) {
     const J = jacobian(q, x, 0).slice(0, 3)
     // A smash only constrains speed along the string-bed normal, leaving
     // the shoulder and elbow free to swing through a near-extended pose.
-    const v = [...rate]
-    if (!jumpShot) {
-      const residual = n.map((v, i) => v * speed - rate.reduce((s, r, j) => s + r * J[i][j], 0))
-      v.push(
-        ...solve(
-          J.map((r) => r.slice(10)),
-          residual,
-          0.002,
-        ).map((x) => clamp(x, -16, 16)),
-      )
-    } else {
-      const proj = J[0].map((_, i) => J.reduce((s, r, j) => s + r[i] * n[j], 0))
-      const bias = [0.33, 0.35, 0.15, 0.49, 0.21, 0.12, 0.07]
-      const scale =
-        (speed - dot(proj.slice(0, 10), rate)) /
-        dot(
-          bias,
-          proj.slice(10).map((x) => x * x),
-        )
-      for (let j = 10; j < 17; j++) v[j] = clamp(scale * bias[j - 10] * proj[j], -16, 16)
+    if (jumpShot) {
+      const v = strikeRates(J, n, speed)
+      return { q, v, keys: overheadSwing(guard, q, v, zero) }
     }
+    const v = [...rate]
+    const residual = n.map((v, i) => v * speed - rate.reduce((s, r, j) => s + r * J[i][j], 0))
+    v.push(
+      ...solve(
+        J.map((r) => r.slice(10)),
+        residual,
+        0.002,
+      ).map((x) => clamp(x, -16, 16)),
+    )
     const reach = (amount) =>
       q.map((p, i) =>
         clamp(
@@ -243,22 +237,6 @@ export function createRally(engine, xml, presets = calibration.settings) {
   const { jump, steps, stance, support, close: releaseFeet } = footwork(engine, m, probe, solve)
   function smash(at, hit, action) {
     const motion = plan([0.155, -0.74, 1.702], action, true)
-    const { q, keys } = motion
-    keys[0][0] = -0.63
-    const load = keys[1][1]
-    keys[1][0] = -0.213
-    load.splice(0, 7, -0.27, -0.04, -0.042, -0.91, 0.48, 0.1, 0.4)
-    load[10] = -2.62
-    load[11] = -0.86
-    load[12] = -0.72
-    load[13] = 0.36
-    keys[3][0] = 0.155
-    keys[3][1] = q.map((x, j) => x + (keys[3][1][j] - x) * 0.89)
-    keys.splice(4, 0, [
-      0.36,
-      [0.5, 0.05, 0.31, 0.31, 0.36, 0.2, 0.75, 0.15, 0, 0, -1.73, 0.08, 0.23, 1.57, 0.42, 0.5, -0.22],
-      zero,
-    ])
     const leap = jump(at, hit, action[3])
     return { ...motion, hit, leap, finish: [0, 0.11], stroke: 'smash', action }
   }
@@ -270,9 +248,9 @@ export function createRally(engine, xml, presets = calibration.settings) {
   // 64[s(1-s)]³ and both derivatives vanish before the contact window,
   // so the contact controller keeps its learned orientation and speed targets.
   function prepare(start, { leap, keys, stroke }, t) {
-    if (stroke === 'serve' || stroke === 'block') return
-    const begin = leap ? -0.74 : Math.max(keys[0][0], -0.63)
-    const end = leap ? -0.18 : -0.08
+    if (leap || stroke === 'serve' || stroke === 'block') return
+    const begin = Math.max(keys[0][0], -0.63)
+    const end = -0.08
     if (t <= begin || t >= end) return
     const duration = end - begin
     const s = (t - begin) / duration
@@ -285,22 +263,14 @@ export function createRally(engine, xml, presets = calibration.settings) {
       vel[start + joint] += speed * angle
       acc[start + joint] += acceleration * angle
     }
-    if (leap) {
-      turn(3, -0.8)
-      turn(4, 0.08)
-      turn(6, 0.25)
-      turn(0, -0.19)
-      turn(1, -0.07)
-    } else {
-      const overhead = stroke === 'clear' || stroke === 'drop'
-      const backhand = stroke === 'backhand'
-      turn(0, backhand ? 0.14 : -0.16)
-      turn(1, backhand ? 0.03 : -0.055)
-      turn(3, backhand ? 0.15 : overhead ? -0.7 : -0.36)
-      turn(4, backhand ? 0.3 : 0.16)
-      turn(6, 0.17)
-      turn(11, -0.22)
-    }
+    const overhead = stroke === 'clear' || stroke === 'drop'
+    const backhand = stroke === 'backhand'
+    turn(0, backhand ? 0.14 : -0.16)
+    turn(1, backhand ? 0.03 : -0.055)
+    turn(3, backhand ? 0.15 : overhead ? -0.7 : -0.36)
+    turn(4, backhand ? 0.3 : 0.16)
+    turn(6, 0.17)
+    turn(11, -0.22)
   }
   function target(player, time) {
     const base = PLAYER_DOF * player
@@ -387,9 +357,14 @@ export function createRally(engine, xml, presets = calibration.settings) {
       const correction = 180 * (vel[i] - v[i]) + 8100 * (goal[i] - q[i])
       acceleration[i] = acc[i] + (j < LOWER_DOF ? 0 : correction)
       if (j < LOWER_DOF) feedback[i] = gains[j] * correction
-      // The standing clear needs full coupled acceleration through the overhead
-      // swing. Clipping it can trap the cork against the rising racket face.
-      else if (motion?.leap || (motion?.stroke !== 'clear' && Math.abs(correction) > 180)) {
+      else if (motion?.leap) {
+        // A heavy shoulder can saturate on the way up. Damp each joint
+        // locally so its tracking error cannot wrench the wrist off plane.
+        const error = vel[i] - v[i] + 40 * (goal[i] - q[i])
+        acceleration[i] = acc[i] + clamp(120 * error, -180, 180)
+        feedback[i] = 220 * swingGain[j - LOWER_DOF] * error
+      } else if (motion?.stroke !== 'clear' && Math.abs(correction) > 180) {
+        // The standing clear needs full coupled acceleration to release the cork.
         acceleration[i] = acc[i] + clamp(0.9 * correction, -180, 180)
         feedback[i] = 0.22 * swingGain[j - LOWER_DOF] * correction
       } else feedback[i] = 0
@@ -552,6 +527,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
     // the 5 Nm wrist motor and overshoot the pitch limit.
     if (!initial) motion.keys[0][0] = -Math.min(0.63, travel)
     if (initial && stroke !== 'serve') motion.keys[0][0] = -0.645
+    groundedStroke(motion, stroke)
     if (counter) block(motion, travel, counter.backhand)
     if (previous) {
       const first = PLAYER_DOF * player + LOWER_DOF
@@ -695,7 +671,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
           const width = 0.5 + dx + jitter(0.09)
           const attack = local([width, 2.83, 0.89], side)
           recover(1 - player, t)
-          mount(player, p, v, t, 'smash', attack, 0.4, policy)
+          if (mount(player, p, v, t, 'smash', attack, 0.4, policy)) prepareBlock(motions[1 - player], t)
           return
         }
       }

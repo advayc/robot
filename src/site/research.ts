@@ -99,7 +99,7 @@ const runs: Record<string, Series[]> = {
       digits: 3,
       unit: 'm/s',
       selected: smash.selectedRound,
-      note: 'Mean error in racket face speed across 1,121 held-out swings. Lower is better. This measures the racket before contact.',
+      note: `Mean error in the requested racket speed across ${smash.validation.toLocaleString('en-US')} validation swings. Lower is better.`,
     },
     {
       name: 'Footwork cost',
