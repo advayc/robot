@@ -129,7 +129,7 @@ class Lab {
     for (const kind of ['go2', 'g1'])
       button('select-' + kind).disabled = this.isLoading || this.poseStarting
     panels.forEach((el) => {
-      if (el.closest('#bar')) el.disabled = !!this.activePose
+      if (el.closest('#bar') || el.id === 'train') el.disabled = !!this.activePose
     })
     all<HTMLButtonElement>('.example').forEach((el) => (el.disabled = !this.available))
     button('more').disabled = !this.available
@@ -143,6 +143,17 @@ class Lab {
     if (kind) url.searchParams.set('robot', kind)
     else if (['go2', 'g1'].includes(url.searchParams.get('robot') ?? '')) url.searchParams.delete('robot')
     history.replaceState(history.state, '', url)
+    byId('research-body-switcher').hidden = !kind
+    byId('workspace-note').hidden = !!kind
+    const simulatorLink = byId('nav-simulator'),
+      researchLink = byId('nav-research')
+    if (kind) {
+      simulatorLink.removeAttribute('aria-current')
+      researchLink.setAttribute('aria-current', 'location')
+    } else {
+      researchLink.removeAttribute('aria-current')
+      simulatorLink.setAttribute('aria-current', 'page')
+    }
   }
 
   private async openPose(kind: PoseKind) {
@@ -268,8 +279,8 @@ class Lab {
 
   private suggestions() {
     const k = this.robot,
-      offset = this.examplePage * 4
-    const suggestions = examples[k].slice(offset, offset + 4).map((text) => {
+      offset = this.examplePage * 3
+    const suggestions = examples[k].slice(offset, offset + 3).map((text) => {
       const item = makeButton(text, 'example', () => this.quickRun(text))
       item.disabled = !this.available
       item.append(icon('arrowRight'))
@@ -665,7 +676,7 @@ class Lab {
     }
     button('stop').onclick = () => this.cancel()
     button('more').onclick = () => {
-      this.examplePage = (this.examplePage + 1) % (examples[this.robot].length / 4)
+      this.examplePage = (this.examplePage + 1) % Math.ceil(examples[this.robot].length / 3)
       this.suggestions()
     }
     button('tour').onclick = () =>

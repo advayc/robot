@@ -51,14 +51,10 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap header">
-      <a class="wordmark" href="./about" aria-label="Robot home">robot</a>
-      <nav aria-label="Main">
-        <a href="./about#robots" class="hide-small">Robots</a>
-        <a href="./learn" aria-current="page">How it works</a>
-        <a href="https://github.com/advayc/robot" class="hide-small">GitHub</a>
-        <a href="./arena">Arena</a>
-        <a href="./">Simulator</a>
-        <a href="./training" class="hide-small">Training lab</a>
+      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
+      <nav aria-label="Main pages">
+        <a href="/">Simulator</a><a href="/learn" aria-current="page">Learn</a
+        ><a href="/research">Research</a>
       </nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
@@ -89,9 +85,9 @@
           </p>
           <p>
             The trade-off is scope. The language policy knows six colors, a fixed list of skills and four
-            robot bodies. Go2 and G1 are also selectable in the main workbench for native simulated pose
-            tests, not language-policy execution. Inside that set it runs on a laptop or phone without a
-            server.
+            robot bodies. Separate Unitree pose tests and the attributed G1 learned locomotion experiment
+            are in the <a href="/research">research archive</a>. Inside the VLA skill set it runs on a
+            laptop or phone without a server.
           </p>
         </section>
 
@@ -205,20 +201,33 @@
               >[7]</a
             >.
           </p>
-          <h3>G1: an articulated pose test</h3>
-          <p>
-            The official G1 model is a separate pose-only body. Its original 29 position servos execute
-            a verified shallow squat and return while MuJoCo computes ground contacts. The displayed
-            mesh transforms, joint feedback, height, tilt and sole contact pads come from actual physics.
-            This is not learned humanoid locomotion or hardware control.
-          </p>
-          <figure class="learning-diagram">
-            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable G1 pose control diagram">
-              <img src="./media/diagrams/g1-pose.svg" width="1080" height="550"
-                   alt="Official G1 model and verified assets, stand settling, tested pose, bounded original position servos, MuJoCo dynamics, live render and measurement." />
-            </div>
-            <figcaption><a href="./media/diagrams/g1-pose.excalidraw" download>Editable Excalidraw source</a></figcaption>
-          </figure>
+          <details class="research-note-details">
+            <summary>Separate research: G1 articulated pose test</summary>
+            <p>
+              The official G1 model is a separate pose-only body. Its original 29 position servos execute
+              a verified shallow squat and return while MuJoCo computes ground contacts. The displayed
+              mesh transforms, joint feedback, height, tilt and sole contact pads come from actual
+              physics. This is not learned humanoid locomotion or hardware control.
+            </p>
+            <figure class="learning-diagram">
+              <div
+                class="diagram-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Scrollable G1 pose control diagram"
+              >
+                <img
+                  src="./media/diagrams/g1-pose.svg"
+                  width="1080"
+                  height="550"
+                  alt="Official G1 model and verified assets, stand settling, tested pose, bounded original position servos, MuJoCo dynamics, live render and measurement."
+                />
+              </div>
+              <figcaption>
+                <a href="./media/diagrams/g1-pose.excalidraw" download>Editable Excalidraw source</a>
+              </figcaption>
+            </figure>
+          </details>
         </section>
 
         <section class="prose" id="learned-control" aria-labelledby="learned-title">
@@ -483,7 +492,7 @@
           <h2>Site</h2>
           <a href="./">Simulator</a>
           <a href="./learn">How it works</a>
-          <a href="./training">Training lab</a>
+          <a href="/research">Research archive</a>
           <a href="./learn#learned-control">Learned control</a>
         </nav>
         <nav aria-label="Project">

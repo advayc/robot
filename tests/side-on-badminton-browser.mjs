@@ -38,6 +38,7 @@ try {
     await page.locator('#bd-error').textContent(),
   )
   const canvas = page.locator('#bd-canvas')
+  assert.equal(await canvas.getAttribute('data-equipment-visual'), 'open-16-feather-shuttle-woven-racket')
   assert.equal(await canvas.getAttribute('data-actual-finger-bodies'), '14')
   assert.equal(await canvas.getAttribute('data-actual-palms'), '2')
   assert.equal(await canvas.getAttribute('data-mapped-cad-bodies'), '28')

@@ -18,7 +18,7 @@
     </script>
     <meta
       name="description"
-      content="Drive four robots with natural language, test the Unitree Go2 and G1, and train new routines locally."
+      content="Control four simulated robots with a local vision-language-action model. Give instructions, inspect the scene and teach new routines."
     />
     <link rel="canonical" href="https://robots.advay.ca/" />
     <meta property="og:type" content="website" />
@@ -26,7 +26,7 @@
     <meta property="og:title" content="Robot simulator" />
     <meta
       property="og:description"
-      content="Drive four robots with natural language, test the Unitree Go2 and G1, and train new routines locally."
+      content="Control four simulated robots with a local vision-language-action model. Give instructions, inspect the scene and teach new routines."
     />
     <meta property="og:url" content="https://robots.advay.ca/" />
     <meta property="og:image" content="https://robots.advay.ca/brand/share.png" />
@@ -45,21 +45,15 @@
     <title>Robot simulator</title>
   </head>
   <body>
+    <a class="workspace-skip" href="#commands">Skip to command</a>
     <header id="bar">
-      <a class="brand" href="./about" aria-label="About Robot">robot</a>
-      <nav aria-label="Choose a robot">
-        <button data-robot="biped" aria-pressed="true">Biped</button>
-        <button data-robot="quad" aria-pressed="false">Quadruped</button>
-        <button data-robot="spot" aria-pressed="false">Spot</button>
-        <button id="select-go2" type="button" aria-pressed="false" disabled>Go2</button>
-        <button id="select-g1" type="button" aria-pressed="false" disabled>G1</button>
-        <button data-robot="arms" aria-pressed="false">Twin arms</button>
+      <a class="brand" href="/" aria-label="Robot simulator home">robot</a>
+      <nav class="site-nav" aria-label="Main pages">
+        <a href="/" id="nav-simulator" aria-current="page">Simulator</a>
+        <a href="/learn">Learn</a>
+        <a href="/research" id="nav-research">Research</a>
       </nav>
       <div class="header-tools">
-        <a class="arena-link" href="./arena">Arena</a>
-        <button class="wide-tool" id="train" data-panel="teach">
-          <i data-icon="graduationCap"></i>Teach
-        </button>
         <button
           type="button"
           class="icon"
@@ -74,6 +68,28 @@
         </button>
       </div>
     </header>
+    <div class="workspace-selector" id="workspace-selector">
+      <div class="workspace-choice">
+        <span class="workspace-label">Choose a robot</span>
+        <nav class="body-switcher" aria-label="Choose a VLA robot">
+          <button data-robot="biped" aria-pressed="true">Biped</button>
+          <button data-robot="quad" aria-pressed="false">Quadruped</button>
+          <button data-robot="spot" aria-pressed="false">Spot</button>
+          <button data-robot="arms" aria-pressed="false">Twin arms</button>
+        </nav>
+      </div>
+      <p class="workspace-note" id="workspace-note">
+        Vision · Language · Action <span>·</span> Local simulation
+      </p>
+      <div id="research-body-switcher" class="research-body-switcher" hidden>
+        <span>Research pose tests</span>
+        <div class="research-body-buttons" role="group" aria-label="Research pose experiments">
+          <button id="select-go2" type="button" aria-pressed="false" disabled>Go2</button>
+          <button id="select-g1" type="button" aria-pressed="false" disabled>G1</button>
+        </div>
+        <a href="/research#motion">All experiments</a>
+      </div>
+    </div>
     <main>
       <section class="viewer" id="viewer" aria-label="3D simulation">
         <canvas
@@ -163,9 +179,13 @@
       </section>
       <aside id="rail" aria-label="Workbench">
         <section id="commands" class="pane">
-          <div class="pane-title">
-            <h2>Instructions</h2>
-            <span class="status" id="status" role="status" data-state="loading">Loading</span>
+          <div class="command-intro">
+            <p class="workspace-kicker">VLA workspace</p>
+            <div class="pane-title">
+              <h2>Give an instruction</h2>
+              <span class="status" id="status" role="status" data-state="loading">Loading</span>
+            </div>
+            <p class="command-hint">Ask about the scene or combine actions with “then”.</p>
           </div>
           <form class="prompt" id="command-form">
             <label class="visually-hidden" for="prompt">Instruction</label>
@@ -193,10 +213,12 @@ Walk to the red marker, then wave.</textarea>
           <p id="answer" role="status" hidden></p>
           <p id="problem" role="alert" hidden></p>
           <p id="locomotion-active" class="explain" role="status" hidden></p>
-          <section class="examples">
+          <section class="examples" aria-label="Example instructions">
             <div class="row-title">
-              <h3>Try a command</h3>
-              <button id="more" class="text"><i data-icon="refreshCw"></i>More</button>
+              <h3>Try an example</h3>
+              <button id="more" class="text" title="Show more example instructions">
+                <i data-icon="refreshCw"></i>More
+              </button>
             </div>
             <div id="suggestions"></div>
           </section>
@@ -235,9 +257,14 @@ Walk to the red marker, then wave.</textarea>
               </dl>
             </div>
           </section>
-          <button id="tour" class="tour" disabled>
-            <i data-icon="clapperboard"></i>Watch live demo<i data-icon="arrowRight"></i>
-          </button>
+          <div class="workspace-footer-actions">
+            <button class="wide-tool command-teach" id="train" data-panel="teach">
+              <i data-icon="graduationCap"></i>Teach a routine
+            </button>
+            <button id="tour" class="tour" disabled>
+              <i data-icon="clapperboard"></i>Live demo<i data-icon="arrowRight"></i>
+            </button>
+          </div>
         </section>
         <section id="inspect" class="pane" hidden>
           <button class="back text" data-panel="commands">
@@ -444,8 +471,9 @@ Walk to the red marker, then wave.</textarea>
           <p class="explain">
             The two walkers were reconstructed from the original Arduino sketches. Dimensions and masses
             are estimates. Spot and the two Franka Panda arms use models adapted from MuJoCo Menagerie.
-            Select Go2 or G1 for the official Unitree bodies in a pose-only physics workbench; language
-            commands and learned locomotion are not yet enabled for those models.
+            The separate <a href="/research#motion">Research catalog</a> contains the official Unitree
+            pose tests and attributed G1 motion experiments. Those are not additional bodies in this VLA
+            policy.
           </p>
           <h3>Controls</h3>
           <dl class="shortcuts">
@@ -584,8 +612,8 @@ Walk to the red marker, then wave.</textarea>
           <div class="go2-controller-note">
             <h3>Pose-only embodiment</h3>
             <p>
-              Language commands and learned locomotion are not available for Go2 yet. Select another robot
-              to use the instruction, teaching and policy workbench.
+              Go2 is a separate pose experiment, not a VLA body. Choose one of the four VLA robots above
+              to return to language control.
             </p>
             <a href="./embodiments">Model details and license <i data-icon="arrowUpRight"></i></a>
           </div>

@@ -241,25 +241,14 @@ export default function TrainingLab({
         Skip to content
       </a>
       <header className="wrap header">
-        <a className="wordmark" href="/about" aria-label="Robot home">
+        <a className="wordmark" href="/" aria-label="Robot simulator home">
           robot
         </a>
-        <nav aria-label="Main">
+        <nav aria-label="Main pages">
           <a href="/">Simulator</a>
-          <a href="/learn" className="hide-small">
-            Learn
-          </a>
-          <a href="/flex" className="hide-small">
-            Deformables
-          </a>
-          <a href="/arena" className="hide-small">
-            Arena
-          </a>
-          <a href="/embodiments" className="hide-small">
-            Embodiments
-          </a>
-          <a aria-current="page" href="/training">
-            Training
+          <a href="/learn">Learn</a>
+          <a href="/research" aria-current="location">
+            Research
           </a>
         </nav>
         <button
@@ -830,7 +819,7 @@ export default function TrainingLab({
       <footer className="wrap lab-footer">
         <a href="/">Simulator</a>
         <a href="/learn">How it works</a>
-        <a href="/flex">Deformables</a>
+        <a href="/research">Research archive</a>
         <a href="https://github.com/advayc/vla-sim">Source code</a>
         <span>Built by Advay Chandorkar.</span>
       </footer>

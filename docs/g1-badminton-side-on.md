@@ -98,3 +98,24 @@ The measured wider failures had genuine cork/face impact, but one near-zero outw
 | Combined | 0/4 | 4/4 |
 
 Feedback was actually applied in every modified trial (maximum bounded wrist target correction 0.06 rad, target-phase warp ≤22.15 ms); two variants produced real near-net negative-clearance cases. None passed the frozen strict improvement gate. The independent seeds were **never generated or tested** because the predeclared development gate failed. Preserve the qualified narrow fixed baseline, reject every feedback variant, and pause this direction rather than continuing unstructured sweeps or spending CUDA credits. All 16 development trajectories, telemetry and negatives were preserved in the separately retained original local archive at `2dbd2768e2590e519eb65284fe6d038d8288b28a`. The original [raw SHA inventory](../reports/sports/badminton-learning/late-face-feedback/raw-manifest.json), [compact exact summary](../reports/sports/badminton-learning/late-face-feedback/final-summary.json) and [source](../training/humanoid_badminton/late_face_feedback.py). No new gameplay or learned-skill claim.
+
+## Equipment appearance and gravity check
+
+The visible equipment is no longer the bare solid collision envelope. The shuttle has 16 separate feather vanes, quills, binding threads and a cork collar with an open broad end. Its geometry is built from the actual compiled 20-sided contact mesh (two 13/31 mm radius rings 58 mm apart), in that geom's own frame. The racket has a continuous fitted rim and an open 43-string bed (22 mains, 21 crosses), aligned to its existing compiled face and 24 rim capsules. These are **visual-only meshes**. Every vertex is checked against the actual compiled WASM contact hull/capsule sweep; no decorative piece expands the contact geometry or changes solver poses. The more readable front-side player camera and plain green badminton mat are visual only; the wide view remains available for flight inspection.
+
+The exact pinned 2,000 Hz model and physical solver are unchanged. A separately isolated free-drop test on both native MuJoCo and actual WASM measured:
+
+- Free racket mass 88 g, COM +235 mm along the local handle axis, diagonal inertia (0.00034, 0.0026, 0.0027) kg·m²; no weld, gravity compensation or free-joint damping.
+- With gravity −9.81 m/s², both horizontal and rotated racket drops from 2.4 m had −4.905 m/s vertical speed after 0.5 s and about 1.2250 m COM displacement at the nearest reported solver frame (analytic 1.22625 m). First physical floor contact occurred at 0.698 s and 0.610 s respectively, as expected from the different actual geometry.
+- The 5 g shuttle's cork-down vertical drop under the existing quadratic drag law had −4.23503 m/s vertical speed after 0.5 s and non-positive translational drag power; it is not a falling basketball or an animation.
+- The earlier `/arena/humanoid-badminton` rigid wrist-mounted model and planar slide benchmark are different research experiments. They do not demonstrate independently held-racket gravity.
+- These checks do **not** establish real equipment fidelity or natural human stroke/rally performance; they verify Earth gravity, shape-dependent floor contact and accurate visual registration of the pinned model.
+
+Reproduce the independent controls and unchanged strict nominal/passive/miss replay:
+
+```sh
+python -m pytest tests/test_badminton_equipment.py
+node --import tsx --test tests/badminton-equipment.test.ts tests/side-on-badminton-core.test.ts
+npm run build
+CHROMIUM_PATH=/path/to/chromium node tests/side-on-badminton-browser.mjs
+```

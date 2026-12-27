@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fdfdfc" />
+    <title>Research · Robot</title>
+    <meta
+      name="description"
+      content="Explore the separate robot learning, physics and staged sports experiments behind the VLA simulator."
+    />
+    <link rel="canonical" href="https://robots.advay.ca/research" />
+    <script type="module" src="/src/site/research.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap header">
+      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
+      <nav aria-label="Main pages">
+        <a href="/">Simulator</a><a href="/learn">Learn</a
+        ><a href="/research" aria-current="page">Research</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
+    </header>
+    <main class="wrap research-page" id="main">
+      <div class="research-intro">
+        <p class="research-kicker">Research archive</p>
+        <h1>Beyond the simulator.</h1>
+        <p>
+          Separate experiments in learned movement, physical contact and training. These are measured,
+          bounded tests, not finished humanoid sports games or unrestricted language control.
+        </p>
+        <a class="button primary" href="/">Open the VLA simulator</a>
+      </div>
+      <section class="research-section" id="motion" aria-labelledby="motion-title">
+        <div class="research-section-title">
+          <h2 id="motion-title">Movement &amp; perception</h2>
+          <p>Explore what generalizes beyond the original four robot bodies.</p>
+        </div>
+        <div class="research-list">
+          <a class="research-entry research-feature" href="/g1-locomotion"
+            ><div>
+              <span class="research-kicker">Learned controller · attributed</span>
+              <h3>Unitree G1 locomotion</h3>
+              <p>
+                Six tested velocity commands with an official learned actor. Separate read-only RGB vision
+                diagnostics; not general learned language-to-motion.
+              </p>
+            </div>
+            <svg
+              aria-hidden="true"
+              class="research-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+          <a class="research-entry" href="/?robot=g1"
+            ><div>
+              <h3>G1 pose &amp; step tests</h3>
+              <p>Bounded stand, squat and scripted steps with measured foot contact.</p>
+            </div>
+            <svg
+              aria-hidden="true"
+              class="research-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+          <a class="research-entry" href="/?robot=go2"
+            ><div>
+              <h3>Go2 pose tests</h3>
+              <p>Torque-limited standing and crouching, not learned language control.</p>
+            </div>
+            <svg
+              aria-hidden="true"
+              class="research-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+          <a class="research-entry" href="/embodiments"
+            ><div>
+              <h3>Embodiment details</h3>
+              <p>Physical model, solver and joint feedback.</p>
+            </div>
+            <svg
+              aria-hidden="true"
+              class="research-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="research-section" id="physics" aria-labelledby="physics-title">
+        <div class="research-section-title">
+          <h2 id="physics-title">Training &amp; physics</h2>
+          <p>Reproducible evidence, including failures and simulation limits.</p>
+        </div>
+        <div class="research-list">
+          <a class="research-entry" href="/training"
+            ><div>
+              <h3>Training lab</h3>
+              <p>
+                Compare actual CPU, CUDA and browser validation reports. No training runs start from this
+                page.
+              </p>
+            </div>
+            <svg
+              aria-hidden="true"
+              class="research-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+          <a class="research-entry" href="/flex"
+            ><div>
+              <h3>Deformable physics</h3>
+              <p>Conventional MuJoCo flexible-material drop tests. Not NeDO execution.</p>
+            </div>
+            <svg
+              aria-hidden="true"
+              class="research-arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M7 7h10v10" /></svg
+          ></a>
+        </div>
+      </section>
+      <details class="research-archive" id="sports">
+        <summary>
+          <div>
+            <span class="research-kicker">Archived from the main simulator</span>
+            <h2>Staged sports experiments</h2>
+            <p>
+              Measured contact and control drills, alongside earlier simplified benchmarks. Not complete
+              matches or humanlike play.
+            </p>
+          </div>
+          <span class="archive-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="archive-contents">
+          <h3>Physical drills</h3>
+          <div class="research-list">
+            <a class="research-entry" href="/arena/reciprocal"
+              ><div>
+                <h4>Basketball possession transfer</h4>
+                <p>
+                  Two humanoids, acquired ball grip, one loaded step and close-range pass. Not legal
+                  dribbling or a full game.
+                </p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/arena/badminton-return"
+              ><div>
+                <h4>Free-racket badminton return</h4>
+                <p>
+                  Articulated grip and separate physical shuttle; 9/12 bounded legal returns. Staged, not
+                  a rally.
+                </p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/arena/table-tennis"
+              ><div>
+                <h4>Free-paddle table tennis</h4>
+                <p>11/12 bounded legal returns; live software rendering can be slower than real time.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/arena/carry"
+              ><div>
+                <h4>Basketball carry</h4>
+                <p>One short loaded step with real ball contact.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/arena/soccer"
+              ><div>
+                <h4>Soccer ground control</h4>
+                <p>Short pass and experimental close dribble; incomplete cases retained.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/arena/dodgeball"
+              ><div>
+                <h4>Dodgeball footwork</h4>
+                <p>Voluntary lane avoidance; no qualified catch.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/humanoid-pass"
+              ><div>
+                <h4>Volleyball two-touch exchange</h4>
+                <p>Staged contacts, calibrated ball and net; unreliable held-out exchange.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/humanoid-defense"
+              ><div>
+                <h4>Volleyball contact defense</h4>
+                <p>Two humanoids in a bounded contact drill; no live match.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/arena"
+              ><div>
+                <h4>Basketball close hoop</h4>
+                <p>Scripted physical practice with a scaled hoop; regulation-height shots failed.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+          </div>
+          <h3>Earlier reduced models</h3>
+          <p class="archive-note">
+            Preserved for reproducibility, not representative of humanlike sports.
+          </p>
+          <div class="research-list">
+            <a class="research-entry" href="/arena/humanoid-badminton"
+              ><div>
+                <h4>Rigid-racket humanoid benchmark</h4>
+                <p>Earlier wrist-attached racket, not free equipment handling.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/arena/basketball"
+              ><div>
+                <h4>Mechanical shooting benchmark</h4>
+                <p>Stationary actuator exercise, not humanoid basketball.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+            <a class="research-entry" href="/arena/badminton"
+              ><div>
+                <h4>Mechanical badminton benchmark</h4>
+                <p>Planar slide-actuator exercise, not a player.</p>
+              </div>
+              <svg
+                aria-hidden="true"
+                class="research-arrow"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" /></svg
+            ></a>
+          </div>
+        </div>
+      </details>
+      <p class="research-note">
+        The original simulator remains the primary experience.
+        <a href="https://github.com/advayc/vla-sim">Source, evaluation reports and limitations</a> are
+        available in the repository.
+      </p>
+    </main>
+    <footer class="wrap research-footer">
+      <a href="/">Simulator</a><a href="/learn">How it works</a><a href="/about">About</a
+      ><a href="https://github.com/advayc/vla-sim">Source code</a>
+    </footer>
+  </body>
+</html>

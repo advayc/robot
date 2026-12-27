@@ -16,6 +16,7 @@ const options = {
     index: 'src/main.ts',
     about: 'src/site/about.ts',
     learn: 'src/site/learn.ts',
+    research: 'src/site/research.ts',
     embodiments: 'src/browser/embodiments.ts',
     arena: 'src/arena/humanoid/main.ts',
     carry: 'src/arena/humanoid-carry/main.ts',

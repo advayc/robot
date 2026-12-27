@@ -45,12 +45,21 @@ try {
     page = await newPage()
     await page.goto(origin + '/' + path)
     console.log('Opened', '/' + path)
+    // A malformed navigation link must never become an ancestor of a physical
+    // canvas or motor control: HTML parsers can repair an unclosed anchor
+    // across an entire stage, causing a click to navigate away.
+    if (await page.locator('.research-breadcrumb').count()) {
+      assert.equal(await page.locator('.research-breadcrumb a').count(), 1, path)
+      assert.equal(await page.locator('.research-breadcrumb a').getAttribute('href'), '/research#sports', path)
+      assert.equal(await page.evaluate(() => Array.from(document.querySelectorAll('main canvas, main button, main select, main input')).some(element => element.closest('a'))), false, path + ' controls must not be inside a link')
+    }
   }
 
   for (const [path, title] of [
     ['', /Robot simulator/],
     ['about', /Robot.*plain-language/],
     ['learn', /How Robot works/],
+    ['research', /Research · Robot/],
     ['embodiments', /Embodiment lab/],
     ['g1-locomotion', /Learned G1 locomotion/],
     ['arena', /Robot · Arena/],
@@ -74,6 +83,16 @@ try {
     assert.match(html, title)
     assert.match(html, /_next\/static\//, 'Next prerendered page')
     assert.match(html, /\/runtime\/[\w-]+\.css/)
+    const navigation = await page.evaluate(markup => {
+      const doc = new DOMParser().parseFromString(markup, 'text/html')
+      const breadcrumbs = Array.from(doc.querySelectorAll('.research-breadcrumb'))
+      return {
+        validArchiveLinks: breadcrumbs.every(nav => nav.querySelectorAll('a').length === 1 && nav.querySelector('a')?.getAttribute('href') === '/research#sports'),
+        wrappedControls: Array.from(doc.querySelectorAll('main canvas, main button, main select, main input')).filter(element => element.closest('a')).map(element => element.id || element.tagName),
+      }
+    }, html)
+    assert.equal(navigation.validArchiveLinks, true, path)
+    assert.deepEqual(navigation.wrappedControls, [], path + ' parsed controls must never navigate through an anchor')
   }
   assert.equal((await fetch(url + 'about/', { redirect: 'manual' })).status, 301)
   assert.equal((await fetch(url + 'scripts/serve.py')).status, 404)
@@ -83,13 +102,14 @@ try {
   await page.waitForFunction(() => document.querySelector('#status')?.dataset.state === 'ready')
   await page.click('#theme')
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark')
-  await page.locator('#bar .brand').click()
-  await page.waitForURL(origin + '/about')
+  await page.locator('#bar a[href="/research"]').click()
+  await page.waitForURL(origin + '/research')
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark')
   await page.locator('.theme').click()
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'light')
-  await page.locator('header a[href="./learn"]').click()
+  await page.locator('header a[href="/learn"]').click()
   await page.waitForURL(origin + '/learn')
+  await page.locator('.research-note-details summary').click()
   const diagrams = page.locator('img[src*="/diagrams/"]')
   assert.equal(await diagrams.count(), 3)
   // Existing diagrams are lazy-loaded. G1 adds height above them; scroll each
@@ -115,24 +135,38 @@ try {
   await visit('')
   await page.waitForFunction(() => document.querySelector('#status')?.dataset.state === 'ready')
   await page.setViewportSize({ width: 320, height: 850 })
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Main fit with Go2 + G1 + Arena at 320px')
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'VLA workspace fit at 320px')
   await page.setViewportSize({ width: 390, height: 850 })
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Main fit with Go2 + G1 + Arena at 390px')
-  await page.locator('a.arena-link').click()
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'VLA workspace fit at 390px')
+  assert.equal(await page.locator('#bar .site-nav a').count(), 3)
+  assert.equal(await page.locator('.body-switcher button').count(), 4)
+  assert.equal(await page.locator('#research-body-switcher').isVisible(), false)
+  await page.locator('#nav-research').click()
+  await page.waitForURL(origin + '/research')
+  assert.equal(await page.locator('#sports').getAttribute('open'), null)
+  await page.locator('#sports summary').click()
+  assert.equal(await page.locator('#sports a[href="/arena/carry"]').count(), 1)
+  assert.equal(await page.locator('#sports a[href="/humanoid-defense"]').count(), 1)
+  await page.locator('#sports a[href="/arena"]').click()
   await page.waitForURL(origin + '/arena')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-mapped-bodies'), '30')
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Humanoid Arena/mobile fit')
-  assert.equal(await page.locator('.arena-sports a[href="/arena/carry"]').count(), 1)
+  assert.equal(await page.locator('.research-breadcrumb a[href="/research#sports"]').count(), 1)
   await visit('arena/carry')
   await page.setViewportSize({ width: 390, height: 850 })
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-visual-triangles'), '393270')
   assert.equal(await page.locator('#carry-hands').textContent(), 'Hands · 2/2')
+  await page.locator('#carry-start').click()
+  await page.waitForFunction(() => parseFloat(document.querySelector('#carry-time')?.textContent ?? '0') > 0)
+  assert.equal(page.url(), origin + '/arena/carry')
+  await page.locator('#carry-reset').click()
+  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Possession/mobile fit')
   assert.equal(await page.locator('a[href$="g1-basketball-possession.excalidraw"]').count(), 1)
   await page.setViewportSize({ width: 1240, height: 850 })
-  assert.equal(await page.locator('.arena-sports a[href="/humanoid-defense"]').count(), 1)
+  assert.equal(await page.locator('.research-breadcrumb a[href="/research#sports"]').count(), 1)
   await visit('humanoid-defense')
   await page.waitForFunction(() => document.querySelector('#humanoid-status')?.dataset.state === 'standing', null, {timeout:180000})
   assert.equal(await page.locator('#humanoid-canvas').getAttribute('data-mapped-bodies'), '60')
@@ -191,6 +225,11 @@ try {
   assert.equal(await ttCanvas.getAttribute('data-actual-palms'),'2')
   assert.equal(await ttCanvas.getAttribute('data-mapped-cad-bodies'),'28')
   assert.equal(await ttCanvas.getAttribute('data-physics-hz'),'4000')
+  await page.locator('#tt-start').click()
+  await page.waitForFunction(() => parseFloat(document.querySelector('#tt-time')?.textContent ?? '0') > 0)
+  assert.equal(page.url(), origin + '/arena/table-tennis')
+  await page.locator('#tt-reset').click()
+  await page.waitForFunction(() => document.querySelector('#tt-status')?.dataset.state === 'ready')
   await page.setViewportSize({width:390,height:850})
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Table tennis/mobile fit')
   await page.setViewportSize({width:1240,height:850})
@@ -210,12 +249,12 @@ try {
   await page.waitForURL(origin + '/arena/badminton')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   assert.equal(await page.locator('a[href$="badminton-return.excalidraw"]').count(), 1)
-  assert.equal(await page.locator('header a[href="/training"]').count(), 1)
+  assert.equal(await page.locator('header a[href="/research"]').count(), 1)
   await visit('training')
   await page.waitForFunction(() => document.querySelector('.lab-metrics:not(.recovery-overview)')?.innerText.includes('16/16'))
   await page.getByLabel('Recorded experiment').selectOption('multi')
   assert.match(await page.locator('.lab-metrics:not(.recovery-overview)').innerText(), /56\/56/)
-  assert.equal(await page.locator('header a[href="/flex"]').count(), 1)
+  assert.equal(await page.locator('header a[href="/research"]').count(), 1)
   assert.ok(await page.getByRole('region',{name:'Evidence before promotion'}).isVisible())
   const recovery = page.getByRole('region',{name:'Same reset task, different bodies'})
   assert.match(await recovery.locator('.recovery-overview').innerText(), /52\/52/)

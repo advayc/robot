@@ -5,6 +5,7 @@ import { loadG1Visual, type G1Visual } from '../humanoid/gym'
 import { geometry } from '../view'
 import type { Frame, RenderMeta } from './contract'
 import type { GeomMeta } from '../table-tennis/contract'
+import { COURT_CAMERA, racketHead, shuttleFeathers } from './equipment'
 export type BadmintonCamera = 'wide' | 'court' | 'player' | 'top'
 function mat(color: number, roughness = 0.65, metalness = 0) {
   return new T.MeshStandardMaterial({ color, roughness, metalness })
@@ -47,7 +48,7 @@ export class SideOnBadmintonView {
   private camera = new T.PerspectiveCamera(40, 1, 0.015, 100)
   private orbit: OrbitControls
   private bodyGroups = new Map<number, T.Group>()
-  private dynamic = new Map<number, T.Mesh>()
+  private dynamic = new Map<number, T.Object3D>()
   private matrix = new T.Matrix4()
   private trailGeo = new T.BufferGeometry()
   private trailBuffer = new Float32Array(3 * 240)
@@ -66,6 +67,7 @@ export class SideOnBadmintonView {
   }
   private tracking = false
   private floorTexture?: T.Texture
+  private rightWall = new T.Group()
   static async create(
     canvas: HTMLCanvasElement,
     meta: RenderMeta,
@@ -144,7 +146,22 @@ export class SideOnBadmintonView {
     }
     let palmCount = 0,
       fingerCount = 0
+    const racketRim = meta.geoms.filter((g) => g.name.startsWith('racket_rim_'))
+    if (racketRim.length !== 24 || !racketRim.every((g) => g.size[0] === racketRim[0].size[0]))
+      throw Error('Expected the pinned 24-capsule racket rim')
     for (const g of meta.geoms) {
+      // Racket rim colliders remain in MuJoCo, but are represented visually
+      // by a single continuous inset frame in the face's compiled geom frame.
+      if (g.name.startsWith('racket_rim_')) continue
+      if (g.name === 'racket_face' || g.name === 'shuttle_skirt') {
+        const detail =
+          g.name === 'racket_face'
+            ? racketHead(g.size, racketRim[0].size[0])
+            : shuttleFeathers(g.vertices ?? [])
+        this.dynamic.set(g.id, detail)
+        this.scene.add(detail)
+        continue
+      }
       const hand = /^(left|right)_(articulated_palm|hand_)/.test(g.name),
         floor = g.name === 'floor',
         isNet = g.name === 'net',
@@ -156,11 +173,14 @@ export class SideOnBadmintonView {
       const color = new T.Color(g.rgba[0], g.rgba[1], g.rgba[2])
       const material = new T.MeshStandardMaterial({
         color,
-        roughness: hand ? 0.45 : ball ? 0.9 : g.name === 'shuttle_skirt' ? 0.82 : 0.48,
+        roughness: hand ? 0.45 : ball || g.name === 'racket_handle' ? 0.88 : 0.48,
         metalness: hand ? 0.32 : 0,
-        transparent: isNet || g.name === 'racket_face',
-        opacity: isNet ? 0.1 : g.name === 'racket_face' ? 0.15 : 1,
+        transparent: isNet,
+        opacity: isNet ? 0.1 : 1,
+        depthWrite: !isNet,
       })
+      if (ball) material.color.setHex(0xe9dfcb)
+      if (g.name === 'racket_handle') material.color.setHex(0x25282b)
       if (floor) {
         this.floorTexture = maple()
         material.map = this.floorTexture
@@ -171,13 +191,12 @@ export class SideOnBadmintonView {
       mesh.receiveShadow = true
       if (ball) this.ballId = g.id
       if (isNet) this.netDetail(mesh, g.size)
-      if (g.name === 'racket_face') this.stringbed(mesh, g.size)
-      if (g.name === 'shuttle_skirt') this.feathers(mesh)
       this.dynamic.set(g.id, mesh)
       this.scene.add(mesh)
     }
     if (fingerCount !== 14 || palmCount !== 2 || this.ballId < 0 || meta.fingerBodies !== 14)
       throw Error('Actual articulated palms/fingers not represented')
+    canvas.dataset.equipmentVisual = 'open-16-feather-shuttle-woven-racket'
     canvas.dataset.actualFingerBodies = String(fingerCount)
     canvas.dataset.actualPalms = String(palmCount)
     canvas.dataset.mappedCadBodies = String(this.bodyGroups.size)
@@ -197,9 +216,9 @@ export class SideOnBadmintonView {
     this.trail.visible = false
     this.scene.add(this.trail)
     this.camera.up.set(0, 0, 1)
-    this.camera.position.set(6.8, -4.5, 4.8)
+    this.camera.position.set(...COURT_CAMERA.position)
     this.orbit = new OrbitControls(this.camera, canvas)
-    this.orbit.target.set(0.6, 1.0, 1.1)
+    this.orbit.target.set(...COURT_CAMERA.target)
     this.orbit.enableDamping = true
     this.orbit.dampingFactor = 0.12
     this.orbit.minDistance = 1.35
@@ -238,6 +257,19 @@ export class SideOnBadmintonView {
       this.box(0.96, 0.1, 0.04, x, 8.36, 2.85, trim)
     }
     for (let y = -5.6; y < 7.5; y += 2.2) this.box(0.05, 1.45, 0.9, -4.07, y, 3.35, glass)
+    // The front-side camera looks toward the opposite side of the gym.
+    // Hide this render-only wall when the user orbits outside it (cutaway).
+    this.rightWall.add(this.box(0.14, 16.8, 5.2, 4.75, 0.3, 2.6, wall))
+    this.rightWall.add(this.box(0.18, 16.8, 1.32, 4.64, 0.3, 0.66, trim))
+    for (let y = -5.6; y < 7.5; y += 2.2)
+      this.rightWall.add(this.box(0.05, 1.45, 0.9, 4.61, y, 3.35, glass))
+    this.scene.add(this.rightWall)
+    // A restrained indoor badminton mat gives the real white shuttle
+    // contrast. It is a visual surface on the existing physical floor.
+    const courtMat = new T.Mesh(new T.PlaneGeometry(6.1, 13.4), mat(0x236953, 0.86))
+    courtMat.position.set(0.5, 1, 0.001)
+    courtMat.receiveShadow = true
+    this.scene.add(courtMat)
     const line = (x: number, y: number, w: number, h: number) => {
       const mesh = new T.Mesh(new T.PlaneGeometry(w, h), paint)
       mesh.position.set(x, y, 0.002)
@@ -252,52 +284,6 @@ export class SideOnBadmintonView {
       line(0.5, 1 + sign * 1.98, 6.1, 0.04)
       line(0.5, 1 + (sign * (1.98 + 6.7)) / 2, 0.04, 6.7 - 1.98)
     }
-  }
-  private stringbed(mesh: T.Mesh, size: number[]) {
-    // Compiled contact mesh lies in local YZ. Thin visible strings use its
-    // actual elliptical bounds; no additional collision or fake motion.
-    const [, a, b] = size,
-      p: number[] = []
-    for (let y = -a + 0.006; y < a; y += 0.012) {
-      const z = b * Math.sqrt(Math.max(0, 1 - (y / a) ** 2))
-      p.push(0.003, y, -z, 0.003, y, z)
-    }
-    for (let z = -b + 0.006; z < b; z += 0.012) {
-      const y = a * Math.sqrt(Math.max(0, 1 - (z / b) ** 2))
-      p.push(0.003, -y, z, 0.003, y, z)
-    }
-    const g = new T.BufferGeometry()
-    g.setAttribute('position', new T.Float32BufferAttribute(p, 3))
-    mesh.add(
-      new T.LineSegments(
-        g,
-        new T.LineBasicMaterial({ color: 0xeef3ec, transparent: true, opacity: 0.9 }),
-      ),
-    )
-  }
-  private feathers(mesh: T.Mesh) {
-    // Separate visible feather ribs, based on the actual convex skirt's local
-    // mesh extents, follow its solver orientation. Actual cork remains visible.
-    const p: number[] = []
-    for (let i = 0; i < 16; i++) {
-      const a = (2 * Math.PI * i) / 16
-      p.push(
-        0.011 * Math.cos(a),
-        0.011 * Math.sin(a),
-        -0.035,
-        0.03 * Math.cos(a),
-        0.03 * Math.sin(a),
-        0.02,
-      )
-    }
-    const g = new T.BufferGeometry()
-    g.setAttribute('position', new T.Float32BufferAttribute(p, 3))
-    mesh.add(
-      new T.LineSegments(
-        g,
-        new T.LineBasicMaterial({ color: 0xb4b9b2, transparent: true, opacity: 0.9 }),
-      ),
-    )
   }
   private netDetail(mesh: T.Mesh, size: number[]) {
     const [, a, b] = size,
@@ -377,13 +363,10 @@ export class SideOnBadmintonView {
         [9.8, -7.5, 7.5],
         [0.5, 1, 0.9],
       ],
-      court: [
-        [6.8, -4.5, 4.8],
-        [0.6, 1, 1.1],
-      ],
+      court: [[...COURT_CAMERA.position], [...COURT_CAMERA.target]],
       player: [
-        [2.6, -1.7, 2.1],
-        [0.2, 0.65, 1.1],
+        [-2.45, -1.5, 1.85],
+        [-0.22, 0.55, 0.92],
       ],
       top: [
         [0.51, 1, 15.4],
@@ -425,6 +408,7 @@ export class SideOnBadmintonView {
     }
     if (this.orbit.update() || this.tracking) this.drawDirty = true
     if (this.drawDirty) {
+      this.rightWall.visible = this.camera.position.x < 4.55
       this.renderer.render(this.scene, this.camera)
       this.drawDirty = false
     }

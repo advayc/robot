@@ -13,12 +13,8 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap header">
-      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
-      <nav aria-label="Pages">
-        <a href="/">Simulator</a><a href="/learn" class="hide-small">Learn</a
-        ><a aria-current="page" href="/arena">Arena</a
-        ><a href="/training" class="hide-small">Training lab</a>
-      </nav>
+      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
+      <nav aria-label="Main pages"><a href="/">Simulator</a><a href="/learn">Learn</a><a href="/research" aria-current="location">Research</a></nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
     <main id="main" class="wrap arena-main humanoid-arena side-on-badminton-page">
@@ -33,14 +29,9 @@
         </div>
         <span class="gym-tag">PHYSICS · 2,000 HZ</span>
       </div>
-      <nav class="arena-sports" aria-label="Choose sport">
-        <a href="/arena">Humanoid basketball</a
-        ><a aria-current="page" href="/arena/badminton-return">Badminton return</a
-        ><a href="/arena/humanoid-badminton">Wrist-mounted research</a
-        ><a href="/arena/table-tennis">Table tennis</a><a href="/arena/basketball">Shooting benchmark</a
-        ><a href="/arena/badminton">Badminton benchmark</a> <a href="/arena/carry">Ball possession</a
-        ><a href="/humanoid-pass">Volleyball transfer</a
-        ><a href="/arena/soccer">Soccer ground practice</a>
+      <nav class="arena-sports research-breadcrumb" aria-label="Research location">
+        <a href="/research#sports">Sports archive</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Free-racket badminton return</span><span class="research-badge">Staged experiment</span>
       </nav>
       <section class="gym-stage" aria-label="Actual Unitree G1 side-on badminton practice">
         <div class="gym-view">
