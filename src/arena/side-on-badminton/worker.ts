@@ -10,10 +10,12 @@ import {
   type Contract,
   type Case,
   type Frame,
+  type Drill,
   type Result,
   type WorkerCommand,
   type WorkerReply,
 } from './contract'
+import { createRally } from './rally.js'
 import { createSideOnPhysics } from './physics.js'
 const ctx = self as unknown as {
   postMessage: (value: WorkerReply, transfer?: Transferable[]) => void
@@ -26,6 +28,10 @@ ort.env.wasm.wasmPaths = { wasm: new URL(ortBinary, ctx.location.href).href }
 const send = (value: WorkerReply) => ctx.postMessage(value),
   delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, ms)))
 let physics: ReturnType<typeof createSideOnPhysics> | undefined,
+  rally: ReturnType<typeof createRally>,
+  snapshot: ReturnType<ReturnType<typeof createRally>['snapshot']>,
+  point: ReturnType<ReturnType<typeof createRally>['run']> | undefined,
+  drill: Drill | undefined,
   cases: Case[] = [],
   prepared: Case[] = [],
   run: AsyncGenerator | undefined,
@@ -62,9 +68,60 @@ function emit(result: Result, finished = false) {
     frame.geomMat.buffer,
   ] as Transferable[])
 }
+function emitPoint(
+  state: {
+    contacts: { stroke: string; player: number; exitSpeed: number }[]
+    clearances: number[]
+    winner: number | null
+    reason: string
+    landing: number[] | null
+    netHit: boolean
+  } = { contacts: [], clearances: [], winner: null, reason: '', landing: null, netHit: false },
+  finished = false,
+) {
+  const last = state.contacts.at(-1)
+  const frame: Frame = {
+    ...snapshot(),
+    wallSeconds: elapsed(),
+    result: {
+      ...emptyResult(),
+      hit: !!last,
+      active: !!last,
+      legal: state.winner === 0,
+      outgoing: state.clearances.at(-1) ?? null,
+      episodes: state.contacts.length,
+      landing: state.landing,
+      netHit: state.netHit,
+    },
+    point: {
+      player: last?.player ?? 0,
+      stroke: last?.stroke ?? '',
+      speed: last?.exitSpeed ?? 0,
+      winner: state.winner,
+      reason: state.reason,
+    },
+    finished,
+  }
+  const poses = frame.opponent ? [frame, frame.opponent] : [frame]
+  ctx.postMessage(
+    { type: 'frame', attempt, frame },
+    poses.flatMap((p) => [
+      p.bodyPos.buffer,
+      p.bodyQuat.buffer,
+      p.geomPos.buffer,
+      p.geomMat.buffer,
+    ]) as Transferable[],
+  )
+}
+function message() {
+  if (drill === 'rally') return running ? 'Serving' : 'Ready to rally'
+  if (drill) return running ? 'In play' : 'Ready'
+  return running ? 'Returning the shuttle' : 'Ready to return'
+}
 async function init() {
   if (initialized) return
-  const [xml, contractBytes, actorBytes, engine] = await Promise.all([
+  const [court, xml, contractBytes, actorBytes, engine] = await Promise.all([
+    loadExact('/arena/side-on-badminton/rally.xml', ASSETS.rally),
     loadExact('/arena/side-on-badminton/g1-side-on-badminton.xml', ASSETS.xml),
     loadExact('/arena/side-on-badminton/g1-side-on-badminton.json', ASSETS.contract),
     loadExact('/policies/unitree-g1/velocity.onnx', ASSETS.actor),
@@ -79,17 +136,20 @@ async function init() {
     d = new engine.MjData(m)
   physics = createSideOnPhysics(engine, m, d, contract, actor, ort)
   initialized = true
-  prepared[0] = await physics.prepare(cases[0])
-  physics.reset(prepared[0])
+  const meta = physics.renderMeta()
+  rally = createRally(engine, new TextDecoder().decode(court))
+  snapshot = rally.snapshot(meta)
+  drill = 'rally'
+  rally.reset({ drill, seed: 1 })
   send({
     type: 'ready',
-    meta: physics.renderMeta(),
+    meta,
     labels: cases.map((c, i) =>
       i === 0 ? 'Standard lob' : `Lob ${String(Number(c.index) + 1).padStart(2, '0')}`,
     ),
   })
-  emit(emptyResult())
-  status('ready', 'Ready to return')
+  emitPoint()
+  status('ready', message())
 }
 async function command(c: WorkerCommand) {
   if (c.type === 'init') {
@@ -106,16 +166,28 @@ async function command(c: WorkerCommand) {
   if (c.type === 'resume' && running && paused) {
     paused = false
     wallStarted = performance.now()
-    status('running', 'Returning the shuttle')
+    status('running', message())
     return
   }
   if (c.type === 'reset' || c.type === 'start') {
     attempt = c.attempt
     if (!Number.isInteger(c.index) || !cases[c.index]) throw Error('Unknown measured cold feed')
     if (run) await run.return(undefined)
-    run = undefined
+    run = point = undefined
+    drill = c.drill
     running = c.type === 'start'
     paused = false
+    if (drill) {
+      const options = { drill, seed: c.seed, policy: c.policy }
+      rally.reset(options)
+      rate = c.slow ? 0.5 : 1
+      wallStarted = performance.now()
+      wallAccumulated = 0
+      if (running) point = rally.run(options, 120)
+      emitPoint()
+      status(running ? 'running' : 'ready', message())
+      return
+    }
     const feed = (prepared[c.index] ??= await physics.prepare(cases[c.index]))
     wallStarted = performance.now()
     wallAccumulated = 0
@@ -125,7 +197,7 @@ async function command(c: WorkerCommand) {
     // display frame. Half speed uses the same samples at 60 Hz wall time.
     if (running) run = physics.run(feed, c.passive ? 'passive' : 'active', 120)
     emit(emptyResult())
-    status(running ? 'running' : 'ready', running ? 'Returning the shuttle' : 'Ready to return')
+    status(running ? 'running' : 'ready', message())
   }
 }
 async function pump() {
@@ -134,7 +206,35 @@ async function pump() {
   try {
     while (pending.length || (running && !paused)) {
       while (pending.length) await command(pending.shift()!)
-      if (!running || paused || !run) continue
+      if (!running || paused) continue
+      if (point) {
+        const step = point.next()
+        if (step.done) {
+          wallAccumulated = elapsed()
+          running = false
+          point = undefined
+          const { winner, reason } = step.value
+          const outcome =
+            winner === null
+              ? 'Time'
+              : drill === 'rally'
+                ? winner === 0
+                  ? 'Blue scores'
+                  : 'Orange scores'
+                : winner === 0
+                  ? 'In'
+                  : reason === 'net'
+                    ? 'Net'
+                    : 'Miss'
+          emitPoint(step.value, true)
+          status('finished', outcome)
+        } else {
+          emitPoint(step.value)
+          await delay(Math.min(24, (rally.d.time / rate - elapsed()) * 1000))
+        }
+        continue
+      }
+      if (!run) throw Error('Missing badminton run')
       const step = await run.next()
       const r = step.value
       if (step.done) {

@@ -1,0 +1,61 @@
+{
+  "seed": "8519 + 17011 * i, starting at i = 0",
+  "games": 100,
+  "completed": 100,
+  "includedAllFinishes": 99,
+  "shotsByPlayer": [
+    166,
+    229,
+    233,
+    210,
+    170,
+    185
+  ],
+  "physicsHz": 120,
+  "shortestS": 49.408,
+  "longestS": 193.808,
+  "looseBeforeShot": 215,
+  "offensiveReboundsOnMiss": 82,
+  "finishes": [
+    {
+      "name": "Jump shot",
+      "attempts": 155,
+      "scored": 132,
+      "blocked": 0,
+      "banked": 2,
+      "meanReleaseHeightM": 2.603,
+      "meanGatherToReleaseS": 0.458,
+      "meanElevationDeg": 52.615
+    },
+    {
+      "name": "Three-pointer",
+      "attempts": 491,
+      "scored": 179,
+      "blocked": 65,
+      "banked": 0,
+      "meanReleaseHeightM": 2.629,
+      "meanGatherToReleaseS": 0.458,
+      "meanElevationDeg": 46.641
+    },
+    {
+      "name": "Layup",
+      "attempts": 289,
+      "scored": 289,
+      "blocked": 0,
+      "banked": 289,
+      "meanReleaseHeightM": 2.817,
+      "meanGatherToReleaseS": 0.558,
+      "meanElevationDeg": 50.998
+    },
+    {
+      "name": "Dunk",
+      "attempts": 258,
+      "scored": 258,
+      "blocked": 0,
+      "banked": 0,
+      "meanReleaseHeightM": 3.283,
+      "meanGatherToReleaseS": 0.65,
+      "meanElevationDeg": -53.343
+    }
+  ]
+}

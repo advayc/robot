@@ -7,7 +7,7 @@
     <title>Robot · Arena</title>
     <meta
       name="description"
-      content="Shoot with a Unitree G1 in MuJoCo. Inspect the grip and follow the ball, or play an animated 3-on-3 game."
+      content="Play 3v3 basketball with trained robots or practice with a Unitree G1 in MuJoCo."
     />
   </head>
   <body>
@@ -22,7 +22,7 @@
     </header>
     <main id="main" class="wrap arena-main humanoid-arena showcase">
       <div class="court-heading">
-        <h1 class="visually-hidden">Unitree G1 basketball</h1>
+        <h1 class="visually-hidden">Robot basketball</h1>
         <nav class="arena-sports" aria-label="Choose sport">
           <a href="/arena" aria-current="page">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -39,14 +39,14 @@
           </a>
         </nav>
         <div class="court-mode">
-          <span class="court-model" id="match-title">G1 · MuJoCo</span>
+          <span class="court-model" id="match-title">Trained teams</span>
           <nav aria-label="Basketball mode">
-            <a id="shot-link" aria-current="page" href="/arena"><span>Trained </span>shot</a>
-            <a id="game-link" href="/arena?mode=game">3v3 Game</a>
+            <a id="game-link" aria-current="page" href="/arena?mode=game">3v3 game</a>
+            <a id="shot-link" href="/arena?mode=shot">G1 lab</a>
           </nav>
         </div>
       </div>
-      <section hidden class="gym-stage" id="match" aria-label="Animated 3-on-3 basketball">
+      <section class="gym-stage" id="match" aria-label="Three-on-three basketball">
         <div class="gym-view">
           <canvas
             id="court"
@@ -94,7 +94,7 @@
           </div>
         </div>
       </section>
-      <details hidden id="match-help" class="practice-notes">
+      <details id="match-help" class="practice-notes">
         <summary>How to play</summary>
         <div>
           <p>Choose a play or let the teams run. First to 11 wins.</p>
@@ -111,11 +111,12 @@
             />
           </figure>
           <p>
-            The game uses animated players. Try the <a href="/arena">MuJoCo shot</a> for live physics.
+            The teams use trained movement and shooting controls with simplified body physics. The
+            <a href="/arena?mode=shot">G1 lab</a> simulates each joint in MuJoCo.
           </p>
         </div>
       </details>
-      <section id="contact-lab" class="gym-stage" aria-label="G1 basketball shot in MuJoCo">
+      <section hidden id="contact-lab" class="gym-stage" aria-label="G1 basketball shot in MuJoCo">
         <div class="gym-view">
           <canvas
             id="gym-canvas"
@@ -198,7 +199,7 @@
         <p id="gym-feedback" class="gym-feedback" role="status"></p>
         <p id="gym-error" role="alert" hidden></p>
       </section>
-      <details id="shot-help" class="practice-notes">
+      <details hidden id="shot-help" class="practice-notes">
         <summary>How the shot works</summary>
         <div>
           <p>
@@ -224,7 +225,7 @@
         <div>
           <p>
             A real-size G1 pushes a 20 cm ball at a 1.05 m practice hoop in MuJoCo.
-            <a href="/arena">Back to the trained shot</a>
+            <a href="/arena?mode=shot">Back to the trained shot</a>
           </p>
           <figure class="arena-diagram">
             <img

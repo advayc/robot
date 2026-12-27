@@ -1,0 +1,146 @@
+{
+  "seed": 17,
+  "trials": 207,
+  "settings": {
+    "serve": {
+      "yaw": 0.0096,
+      "pitch": 0.011200000000000002,
+      "power": 0.1
+    },
+    "drive": {
+      "yaw": -0.032,
+      "pitch": -0.028,
+      "power": 0.1
+    },
+    "lift": {
+      "yaw": 0,
+      "pitch": -0.019600000000000003,
+      "power": 0
+    },
+    "backhand": {
+      "yaw": -0.0096,
+      "pitch": -0.028000000000000004,
+      "power": -0.1
+    },
+    "smash": {
+      "yaw": 0.012800000000000004,
+      "pitch": -0.005600000000000001,
+      "power": -0.09
+    },
+    "net": {
+      "yaw": -0.012800000000000004,
+      "pitch": 0.028,
+      "power": -0.16
+    }
+  },
+  "independent": {
+    "baseline": {
+      "n": 64,
+      "inBounds": 64,
+      "meanErrorCm": 18.97
+    },
+    "trained": {
+      "n": 64,
+      "inBounds": 64,
+      "meanErrorCm": 13.74
+    }
+  },
+  "shots": {
+    "serve": {
+      "baseline": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 21.44
+      },
+      "trained": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 14.72
+      }
+    },
+    "drive": {
+      "baseline": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 23.46
+      },
+      "trained": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 15.09
+      }
+    },
+    "lift": {
+      "baseline": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 13.93
+      },
+      "trained": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 10.28
+      }
+    },
+    "backhand": {
+      "baseline": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 30.45
+      },
+      "trained": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 21.29
+      }
+    },
+    "clear": {
+      "baseline": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 22.75
+      },
+      "trained": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 22.75
+      }
+    },
+    "drop": {
+      "baseline": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 7.61
+      },
+      "trained": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 7.61
+      }
+    },
+    "smash": {
+      "baseline": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 16.87
+      },
+      "trained": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 11.14
+      }
+    },
+    "net": {
+      "baseline": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 15.21
+      },
+      "trained": {
+        "n": 8,
+        "inBounds": 8,
+        "meanErrorCm": 7.02
+      }
+    }
+  }
+}

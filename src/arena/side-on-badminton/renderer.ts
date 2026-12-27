@@ -5,7 +5,7 @@ import { addVisor, loadG1Visual, type G1Visual } from '../humanoid/gym'
 import { geometry } from '../view'
 import { maple, courtWalls } from '../humanoid/court'
 import { cork, COURT_CAMERA, racketHead, shuttleFeathers } from './equipment'
-import type { Frame, RenderMeta } from './contract'
+import type { Frame, Pose, RenderMeta } from './contract'
 export type BadmintonCamera = 'wide' | 'court' | 'player' | 'top' | 'shuttle' | 'grip-camera'
 function mat(color: number, roughness = 0.65, metalness = 0) {
   return new T.MeshStandardMaterial({ color, roughness, metalness })
@@ -48,6 +48,10 @@ export class SideOnBadmintonView {
   private orbit: OrbitControls
   private bodyGroups = new Map<number, T.Group>()
   private dynamic = new Map<number, T.Object3D>()
+  private opponent = new T.Group()
+  private awayBodies = new Map<number, T.Group>()
+  private awayRacket = new Map<number, T.Object3D>()
+  private drill?: Frame['drill']
   private matrix = new T.Matrix4()
   private trailGeo = new T.BufferGeometry()
   private trailBuffer = new Float32Array(3 * 361)
@@ -154,6 +158,22 @@ export class SideOnBadmintonView {
       const id = names.get(name)
       if (!id) throw Error('Missing actual robot body ' + name)
       if (name === 'torso_link') addVisor(group)
+      const away = group.clone()
+      if (name === 'torso_link')
+        away.traverse((child) => {
+          if (!(child instanceof T.Mesh)) return
+          function recolor(material: T.MeshStandardMaterial) {
+            if (material.color?.getHex() !== 0x245397) return material
+            const tint = material.clone()
+            tint.color.setHex(0xd96536)
+            return tint
+          }
+          child.material = Array.isArray(child.material)
+            ? child.material.map(recolor)
+            : recolor(child.material)
+        })
+      this.awayBodies.set(id, away)
+      this.opponent.add(away)
       this.bodyGroups.set(id, group)
       this.scene.add(group)
     }
@@ -220,6 +240,14 @@ export class SideOnBadmintonView {
       meta.fingerBodies !== 14
     )
       throw Error('Actual articulated palms/fingers not represented')
+    for (const { name, id } of meta.geoms) {
+      if (!name.startsWith('racket_') || !this.dynamic.has(id)) continue
+      const item = this.dynamic.get(id)!.clone()
+      this.awayRacket.set(id, item)
+      this.opponent.add(item)
+    }
+    this.opponent.visible = false
+    this.scene.add(this.opponent)
     canvas.dataset.equipmentVisual = 'open-16-feather-shuttle-woven-racket'
     canvas.dataset.actualFingerBodies = String(fingerCount)
     canvas.dataset.actualPalms = String(palmCount)
@@ -299,8 +327,8 @@ export class SideOnBadmintonView {
     tape.position.z = b - 0.02
     mesh.add(tape)
   }
-  update(frame: Frame) {
-    for (const [id, group] of this.bodyGroups) {
+  private pose(frame: Pose, bodies: Map<number, T.Group>, geoms: Map<number, T.Object3D>) {
+    for (const [id, group] of bodies) {
       const a = id * 3,
         b = id * 4
       group.position.set(frame.bodyPos[a], frame.bodyPos[a + 1], frame.bodyPos[a + 2])
@@ -311,7 +339,7 @@ export class SideOnBadmintonView {
         frame.bodyQuat[b],
       )
     }
-    for (const [id, mesh] of this.dynamic) {
+    for (const [id, mesh] of geoms) {
       const a = id * 3,
         b = id * 9,
         p = frame.geomPos,
@@ -337,12 +365,29 @@ export class SideOnBadmintonView {
       )
       mesh.quaternion.setFromRotationMatrix(this.matrix)
     }
+  }
+  update(frame: Frame) {
+    this.pose(frame, this.bodyGroups, this.dynamic)
+    this.opponent.visible = !!frame.opponent
+    if (frame.opponent) this.pose(frame.opponent, this.awayBodies, this.awayRacket)
+    if (this.drill !== frame.drill) {
+      this.drill = frame.drill
+      this.canvas.dataset.players = String(frame.opponent ? 2 : 1)
+      this.canvas.dataset.actualFingerBodies = String(frame.opponent ? 28 : 14)
+      this.canvas.dataset.actualPalms = String(frame.opponent ? 4 : 2)
+      this.canvas.dataset.mappedCadBodies = String(frame.opponent ? 88 : 44)
+      if (this.mode) this.setCamera(this.mode, false)
+    }
     if (this.mode === 'shuttle' || this.mode === 'grip-camera') this.followEquipment()
     if (frame.time < this.lastTime) {
       this.trailN = 0
       this.trailGeo.setDrawRange(0, 0)
     }
-    if (frame.time > this.lastTime && this.trailN < 361) {
+    if (this.trailN === 361) {
+      this.trailBuffer.copyWithin(0, 3)
+      this.trailN--
+    }
+    if (frame.time > this.lastTime) {
       const p = this.dynamic.get(this.ballId)!.position
       this.trailBuffer.set([p.x, p.y, p.z], 3 * this.trailN++)
       this.trailGeo.attributes.position.needsUpdate = true
@@ -396,12 +441,33 @@ export class SideOnBadmintonView {
         [0.5, 1, 0],
       ],
     }
+    if (this.drill) {
+      // Frame the full lift, including the receiver's feet on the near side.
+      const rally = this.drill === 'rally'
+      map.court = rally
+        ? [
+            [-5.44, 0.17, 2.43],
+            [0.42, 0.96, 1.31],
+          ]
+        : [
+            [-5.5, -1.29, 2.65],
+            [0.4, 1.24, 1.07],
+          ]
+      map.player = [
+        [2.62, -1.72, 1.54],
+        [0.35, -0.32, 0.88],
+      ]
+      map.top = [
+        [0.5, 1, 10],
+        [0.5, 1, 0],
+      ]
+    }
     const [p, t] = map[mode]
     const target = new T.Vector3(...t)
     const eye = new T.Vector3(...p)
     eye
       .sub(target)
-      .multiplyScalar(Math.max(1, 0.92 / this.camera.aspect))
+      .multiplyScalar(Math.max(1, (this.drill && mode === 'court' ? 1.39 : 0.92) / this.camera.aspect))
       .add(target)
     if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.camera.position.copy(eye)

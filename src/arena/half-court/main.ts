@@ -25,9 +25,11 @@ export async function start() {
       wait = true,
       frame = 0
     const view = new CourtView(canvas, visual, manifest, game)
+    canvas.dataset.controller = 'trained-3v3'
+    canvas.dataset.physicsHz = String(1 / dt)
     const cameraButtons = document.querySelectorAll<HTMLButtonElement>('#match .gym-camera button')
     function paint(snap = false) {
-      release.hidden = !input('local').checked || !running || game.phase !== 'gather'
+      release.hidden = !input('local').checked || !running || !game.canRelease
       release.style.setProperty(
         '--aim',
         (game.timing === null ? game.meter : game.timing + 0.81) * 100 + '%',
@@ -35,6 +37,8 @@ export async function start() {
       view.render(game, input('trace').checked, snap)
       canvas.dataset.phase = game.phase
       canvas.dataset.play = game.play
+      canvas.dataset.blocked = String(game.blocked)
+      canvas.dataset.releaseHeight = game.release.z.toFixed(3)
       canvas.dataset.team = String(game.team)
       canvas.dataset.time = game.clock.toFixed(3)
       el('blue-score').textContent = String(game.score[0])
@@ -62,7 +66,9 @@ export async function start() {
               : game.phase === 'gather'
                 ? 'Gather'
                 : game.phase === 'flight'
-                  ? 'Release'
+                  ? game.blocked
+                    ? 'Blocked'
+                    : 'Release'
                   : game.phase === 'drive'
                     ? 'Drive'
                     : 'First to 11'

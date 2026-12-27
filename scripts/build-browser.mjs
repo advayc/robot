@@ -34,6 +34,7 @@ const options = {
     'table-tennis-worker': 'src/arena/table-tennis/worker.ts',
     'side-on-badminton': 'src/arena/side-on-badminton/main.ts',
     'side-on-badminton-worker': 'src/arena/side-on-badminton/worker.ts',
+    'side-on-badminton-training': 'src/arena/side-on-badminton/training.worker.ts',
     'policy-worker': 'src/model/worker.ts',
     'locomotion-worker': 'src/model/locomotion-worker.ts',
   },

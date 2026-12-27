@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { BasketNet } from '../humanoid/net'
 import { maple } from '../humanoid/court'
 import { addVisor, jersey, ballSkin, playerLinks, type G1Visual } from '../humanoid/gym'
 import { arc, board, ease, HalfCourt, radius, rim, ring } from './game'
@@ -148,25 +149,9 @@ function court(scene: T.Scene) {
   const hoop = new T.Mesh(new T.TorusGeometry(ring, 0.012, 12, 80), mat(0xff511b))
   hoop.position.z = rim
   scene.add(hoop)
-  const net = new T.Group()
-  net.position.z = rim
-  scene.add(net)
-  const cords: T.Vector3[] = []
-  const knot = (n: number, j: number) => {
-    const r = ring * (0.57 + 0.43 * (1 - ease(j / 6)))
-    const t = ((n + (j % 2) * 0.5) * Math.PI) / 8
-    return new V(r * Math.cos(t), r * Math.sin(t), -0.056 * j)
-  }
-  for (let j = 1; j < 9; j++)
-    for (let i = 0; i < 16; i++) {
-      cords.push(knot(i, j - 1), knot(i, j), knot(i, j - 1), knot(i + (j % 2 ? -1 : 1), j))
-    }
-  net.add(
-    new T.LineSegments(
-      new T.BufferGeometry().setFromPoints(cords),
-      new T.LineBasicMaterial({ color: 0xffffff }),
-    ),
-  )
+  const net = new BasketNet(ring, 0.081)
+  net.mesh.position.z = rim
+  scene.add(net.mesh)
   return net
 }
 export class CourtView {
@@ -175,7 +160,10 @@ export class CourtView {
   private renderer: T.WebGLRenderer
   private orbit: OrbitControls
   private athletes: Athlete[]
-  private net: T.Group
+  private net: BasketNet
+  private lastBall = new V()
+  private spinAxis = new V(0, 1, 0)
+  private lastSpin = 0
   private ball = new T.Mesh(
     new T.SphereGeometry(radius, 44, 32),
     new T.MeshStandardMaterial({ map: ballSkin(), roughness: 0.79 }),
@@ -236,7 +224,7 @@ export class CourtView {
     }
     this.orbit = new OrbitControls(this.camera, canvas)
     this.orbit.minDistance = 1.35
-    this.orbit.maxDistance = 25
+    this.orbit.maxDistance = 32
     this.orbit.maxPolarAngle = Math.PI * 0.49
     this.orbit.addEventListener('start', () => {
       this.auto = false
@@ -267,20 +255,56 @@ export class CourtView {
   draw() {
     this.renderer.render(this.scene, this.camera)
   }
+  // Project each player, the glass and the ball onto the camera axes.
+  // Ease the dolly inward, but leave enough room for a rapid cut or lob.
+  private frameCourt(game: HalfCourt, back: T.Vector3, easeZoom: number) {
+    const right = new V(-back.y, back.x, 0).normalize()
+    const up = new V().crossVectors(back, right)
+    const tan = Math.tan(T.MathUtils.degToRad(this.camera.fov / 2))
+    const delta = new V()
+    let minimum = 9
+    const fit = (position: T.Vector3, z: number, pad: number) => {
+      delta.copy(position).sub(this.orbit.target)
+      delta.z += z
+      const x = (Math.abs(delta.dot(right)) + pad) / this.camera.aspect
+      const y = Math.abs(delta.dot(up)) + pad
+      minimum = Math.max(minimum, delta.dot(back) + Math.max(x, y) / tan)
+    }
+    for (const player of game.players) {
+      fit(player.pos, player.jump, 0.33)
+      fit(player.pos, 2.1 + player.jump, 0.42)
+    }
+    fit(game.ball.pos, 0, 0.34)
+    for (const side of [-1, 1]) fit(new V(board, side * 0.92, 4), 0, 0.17)
+    const distance = T.MathUtils.lerp(this.orbit.getDistance(), minimum * 1.06, easeZoom)
+    this.camera.position.copy(this.orbit.target).addScaledVector(back, Math.max(minimum, distance))
+  }
   render(game: HalfCourt, trace: boolean, snap = false) {
     const { ball, clock, players } = game
     const elapsed = clock - this.lastTime
-    const fresh = snap || elapsed < 0 || this.lastTime < 0
+    const reset = elapsed < 0 || this.lastTime < 0
+    const fresh = snap || reset
     this.lastTime = clock
     const p = ball.pos
     this.ball.position.copy(p)
-    this.ball.rotation.y = ball.spin
+    // Keep the spin axis through a bank, even as the velocity reverses.
+    if (reset) {
+      this.ball.quaternion.identity()
+      this.spinAxis.set(0, 1, 0)
+      this.lastSpin = 0
+    }
+    const v = ball.velocity
+    if (!ball.boardHit && !ball.rimHit && v.x * v.x + v.y * v.y > 0.25)
+      this.spinAxis.set(-v.y, v.x, 0).normalize()
+    this.ball.rotateOnWorldAxis(this.spinAxis, ball.spin - this.lastSpin)
+    this.lastSpin = ball.spin
     for (const player of players) {
       const a = this.athletes[player.id]
       a.pose(player, clock)
       const shadow = this.shadows[player.id]
       shadow.position.copy(player.pos)
       shadow.position.z = 0.002
+      shadow.rotation.z = player.yaw
       shadow.scale.set(1.56, 0.94, 1)
       shadow.material.opacity = 0.53 - 0.29 * player.jump
       for (let k = 0; k < 2; k++) {
@@ -297,9 +321,18 @@ export class CourtView {
     ground.position.set(p.x, p.y, 0.003)
     ground.scale.setScalar(0.36 + 0.22 * p.z)
     ground.material.opacity = 0.88 / (1 + p.z * 0.82)
-    const since = clock - game.madeAt
-    this.net.scale.z = 1 + Math.sin(Math.PI * ease(since / 0.41)) * 0.31
-    this.net.rotation.y = 0.26 * Math.sin(14 * since) * Math.exp(-4 * since)
+    // Sample between rendered frames to keep the actual crossing visible
+    // even when the ball traverses the whole net in one frame.
+    if (reset || elapsed > 0.25) this.net.reset()
+    else if (elapsed > 0 && clock - game.madeAt < 2) {
+      const n = Math.ceil(elapsed * 120)
+      const point = new V()
+      for (let i = 1; i <= n; i++) {
+        point.lerpVectors(this.lastBall, p, i / n)
+        this.net.step(point.x, point.y, point.z - rim, radius, elapsed / n)
+      }
+    }
+    this.lastBall.copy(p)
     if (fresh || !trace || game.phase !== 'flight') this.history = []
     else if (elapsed > 0) {
       this.history.push(p.clone())
@@ -315,29 +348,34 @@ export class CourtView {
       this.trail.frustumCulled = false
     }
     if (this.auto) {
-      const narrow = this.camera.aspect < 1.16
-      let target = new V(-3.85, 0.02, 1.36),
-        offset = new V(-3.22, -12.93, 5.52)
-      if (this.angle === 'Follow') {
-        target = game.handler.pos.clone().lerp(p, 0.42)
-        target.z = 1.28 + 0.4 * Math.max(0, p.z - 1.75)
-        offset.set(-2.82, -4.08, 1.35)
-      } else if (this.angle === 'Rim') {
-        target.set(-1.6, 0.06, 1.92)
-        offset.set(4.35, -4.95, 1.19)
-      } else if (this.angle === 'Overhead') {
-        target.set(-4.32, 0, 0.1)
-        offset.set(0, -0.01, 18.9)
+      const aspect = this.camera.aspect
+      const factor = fresh ? 1 : 1 - Math.exp(-Math.max(0, elapsed) * 5)
+      if (this.angle === 'Court' || this.angle === 'Overhead') {
+        const target = new V()
+        for (const player of players) target.add(player.pos)
+        target.multiplyScalar(0.63 / players.length).addScaledVector(p, 0.14)
+        target.z = 1.26 + 0.17 * Math.max(0, p.z - 2)
+        this.orbit.target.lerp(target, factor)
+        const boom =
+          this.angle === 'Court'
+            ? new V(-0.23, -1, 0.47 + 0.24 * ease(1.2 - aspect))
+            : new V(0, -0.001, 1)
+        this.frameCourt(game, boom.normalize(), fresh ? 1 : 1 - Math.exp(-Math.max(0, elapsed) * 2))
       } else {
-        target.x = -0.85 + Math.min(0, p.x) * 0.58
-        target.y = 0.53 * p.y
-        target.z = 1.32 + Math.max(0, p.z - 2) * 0.28
-        offset.multiplyScalar(0.83 + 0.17 * ease(-p.x / 7))
+        const target = new V(-0.98, 0, 2.25)
+        const offset = new V(-1.53, -4.15, 1.11)
+        if (this.angle === 'Follow') {
+          const player = game.handler
+          target.copy(player.pos).lerp(p, 0.43)
+          target.z = 1.25 + 0.49 * Math.max(0, p.z - 1.45)
+          const angle = 0.74 * Math.sin(player.yaw)
+          const distance = 4.55 + 0.5 * Math.min(6, p.distanceTo(player.pos))
+          offset.set(Math.sin(angle - 0.17), -Math.cos(angle - 0.17), 0.18).multiplyScalar(distance)
+        }
+        if (aspect < 1.16) offset.multiplyScalar(Math.min(1.65, 1.16 / aspect))
+        this.orbit.target.lerp(target, factor)
+        this.camera.position.lerp(offset.add(target), factor)
       }
-      if (narrow) offset.multiplyScalar(Math.min(1.55, 1.23 / this.camera.aspect))
-      const factor = fresh ? 1 : 1 - Math.exp(-Math.max(elapsed, 0.002) * 5)
-      this.orbit.target.lerp(target, factor)
-      this.camera.position.lerp(offset.add(target), factor)
       this.orbit.update()
     }
     this.draw()

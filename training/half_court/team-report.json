@@ -1,0 +1,64 @@
+{
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "seed": 1131,
+  "rounds": [
+    {
+      "round": 0,
+      "footwork_error_m": 0.07800626009702682,
+      "footwork_contact_fraction": 0.424560546875,
+      "value_rmse": 0.593575119972229,
+      "random_opening_return": 0.39677250385284424,
+      "greedy_opening_return": 0.12566879391670227,
+      "sampled_opening_return": 0.37596049904823303
+    },
+    {
+      "round": 1,
+      "footwork_error_m": 0.06455298513174057,
+      "footwork_contact_fraction": 0.40673828125,
+      "value_rmse": 0.19816260039806366,
+      "random_opening_return": 0.4242972731590271,
+      "greedy_opening_return": 0.8354997634887695,
+      "sampled_opening_return": 0.6164276003837585
+    },
+    {
+      "round": 2,
+      "footwork_error_m": 0.05895944684743881,
+      "footwork_contact_fraction": 0.2840169370174408,
+      "value_rmse": 0.1628693789243698,
+      "random_opening_return": 0.4513843357563019,
+      "greedy_opening_return": 0.8454417586326599,
+      "sampled_opening_return": 0.6631178855895996
+    },
+    {
+      "round": 3,
+      "footwork_error_m": 0.049469079822301865,
+      "footwork_contact_fraction": 0.3095703125,
+      "value_rmse": 0.15218985080718994,
+      "random_opening_return": 0.4464569389820099,
+      "greedy_opening_return": 0.8478993773460388,
+      "sampled_opening_return": 0.66396164894104
+    },
+    {
+      "round": 4,
+      "footwork_error_m": 0.04612019285559654,
+      "footwork_contact_fraction": 0.3173014521598816,
+      "value_rmse": 0.1416538655757904,
+      "random_opening_return": 0.4466326832771301,
+      "greedy_opening_return": 0.8450635671615601,
+      "sampled_opening_return": 0.6682442426681519
+    },
+    {
+      "round": 5,
+      "footwork_error_m": 0.04474469646811485,
+      "footwork_contact_fraction": 0.3326009213924408,
+      "value_rmse": 0.1261492520570755,
+      "random_opening_return": 0.44380712509155273,
+      "greedy_opening_return": 0.8492796421051025,
+      "sampled_opening_return": 0.6740922927856445
+    }
+  ],
+  "footwork_trials_per_round": 3584,
+  "pass_and_cut_trials_per_round": 16384,
+  "heldout_formations": 2048
+}
