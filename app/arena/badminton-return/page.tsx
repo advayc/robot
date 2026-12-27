@@ -3,9 +3,8 @@ import { join } from 'node:path'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 export const metadata: Metadata = {
-  title: 'Robot · G1 Badminton Return',
-  description:
-    'Return a shuttle with the Unitree G1. Choose a feed, slow down contact and inspect the racket and shuttle in flight.',
+  title: 'Robot · G1 Badminton',
+  description: 'Play a two-robot rally, practice eight shots and train racket contact in MuJoCo.',
   alternates: { canonical: '/arena/badminton-return' },
 }
 export default function SideOnBadmintonPage() {

@@ -28,7 +28,7 @@ try {
     if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
   })
   page.setDefaultTimeout(180000)
-  await page.goto(url + 'arena')
+  await page.goto(url + 'arena?mode=shot')
   await page.waitForFunction(() =>
     ['ready', 'error'].includes(document.querySelector('#arena-status')?.dataset.state),
   )
@@ -193,8 +193,9 @@ try {
   await page.waitForFunction(() => document.querySelector('#bd-status')?.dataset.state === 'ready')
   await page.locator('.arena-sports a[href="/arena"]').click()
   await page.waitForURL(origin + '/arena')
-  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
-  assert.equal(await canvas.getAttribute('data-controller'), 'trained')
+  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
+  assert.equal(await court.getAttribute('data-controller'), 'trained-3v3')
+  assert.equal(await court.getAttribute('data-physics-hz'), '120')
   assert.deepEqual(errors, [])
   console.log(
     'Trained regulation basket, replay, half-court game, contact lab, pause and recovery, mobile layout and offline sport navigation passed.',

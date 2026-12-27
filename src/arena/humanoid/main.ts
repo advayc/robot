@@ -139,7 +139,7 @@ btn('pause').addEventListener('click', () => safely(() => togglePause()))
 btn('reset').addEventListener('click', () => safely(() => reset()))
 style.addEventListener('change', () => safely(() => reset()))
 range.addEventListener('change', () => {
-  location.assign(range.value === 'long' ? '/arena?range=long' : '/arena')
+  location.assign(range.value === 'long' ? '/arena?range=long' : '/arena?mode=shot')
 })
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && running && !paused) togglePause(true)
@@ -261,14 +261,14 @@ async function init() {
     error(e)
   }
 }
-if (mode === 'game') {
-  el('match').hidden = el('match-help').hidden = false
-  el('contact-lab').hidden = el('shot-help').hidden = true
-  el('match-title').textContent = 'Animated · First to 11'
-  el('shot-link').removeAttribute('aria-current')
-  el('game-link').setAttribute('aria-current', 'page')
+if (!lab && mode !== 'shot' && !query.has('range')) {
   void import('../half-court/main').then(({ start }) => start())
 } else {
+  el('match').hidden = el('match-help').hidden = true
+  el('contact-lab').hidden = el('shot-help').hidden = false
+  el('match-title').textContent = 'G1 · MuJoCo'
+  el('game-link').removeAttribute('aria-current')
+  el('shot-link').setAttribute('aria-current', 'page')
   if (lab) {
     el('match-title').textContent = 'G1 contact lab'
     el('shot-link').removeAttribute('aria-current')

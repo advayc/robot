@@ -1,0 +1,282 @@
+{
+  "modelSHA256": "eb6f91cff5720b4d4dde7ac6ceb8832aec7ad9e5bd77c0fe56abf53ba4469301",
+  "policySHA256": "b999d3e1aced7acda6d829224a8a390dc5d6bf9929c44aaa21eabfe7a26501a1",
+  "calibrationSHA256": "cc4574f6a587adb5a9fd9b41182f046b1620f353f703bada26bbe563fbcc9262",
+  "seeds": [
+    7311417,
+    2661747186,
+    1021215659,
+    3675651428,
+    2035119901,
+    394588374,
+    3049024143,
+    1408492616,
+    4062928385,
+    2422396858,
+    781865331,
+    3436301100
+  ],
+  "summary": {
+    "rally": {
+      "blue": 5,
+      "orange": 7,
+      "reasons": {
+        "in": 11,
+        "body": 1
+      },
+      "hits": 113,
+      "hitsPerPoint": [
+        7,
+        13,
+        8,
+        10,
+        11,
+        8,
+        6,
+        10,
+        10,
+        11,
+        11,
+        8
+      ],
+      "corkFace": 113,
+      "positiveNetMargins": 113,
+      "minNetMarginMetres": 0.3694,
+      "meanExitSpeedMps": 7.874,
+      "meanVerticalExitMps": 5.4183,
+      "maxJointSpeedRadPerSec": 14.4125
+    },
+    "serve": {
+      "blue": 12,
+      "orange": 0,
+      "reasons": {
+        "in": 12
+      },
+      "hits": 12,
+      "hitsPerPoint": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "corkFace": 12,
+      "positiveNetMargins": 12,
+      "minNetMarginMetres": 0.3603,
+      "meanExitSpeedMps": 8.8769,
+      "meanVerticalExitMps": 5.0637,
+      "maxJointSpeedRadPerSec": 13.1961,
+      "meanLandingErrorMetres": 0.1462
+    },
+    "drive": {
+      "blue": 12,
+      "orange": 0,
+      "reasons": {
+        "in": 12
+      },
+      "hits": 12,
+      "hitsPerPoint": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "corkFace": 12,
+      "positiveNetMargins": 12,
+      "minNetMarginMetres": 0.1109,
+      "meanExitSpeedMps": 8.3508,
+      "meanVerticalExitMps": 2.9511,
+      "maxJointSpeedRadPerSec": 15.795,
+      "meanLandingErrorMetres": 0.1617
+    },
+    "lift": {
+      "blue": 12,
+      "orange": 0,
+      "reasons": {
+        "in": 12
+      },
+      "hits": 12,
+      "hitsPerPoint": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "corkFace": 12,
+      "positiveNetMargins": 12,
+      "minNetMarginMetres": 0.2342,
+      "meanExitSpeedMps": 11.3378,
+      "meanVerticalExitMps": 7.8519,
+      "maxJointSpeedRadPerSec": 6.1357,
+      "meanLandingErrorMetres": 0.0977
+    },
+    "backhand": {
+      "blue": 12,
+      "orange": 0,
+      "reasons": {
+        "in": 12
+      },
+      "hits": 12,
+      "hitsPerPoint": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "corkFace": 12,
+      "positiveNetMargins": 12,
+      "minNetMarginMetres": 0.1001,
+      "meanExitSpeedMps": 10.5342,
+      "meanVerticalExitMps": 4.6781,
+      "maxJointSpeedRadPerSec": 24.1309,
+      "meanLandingErrorMetres": 0.2196
+    },
+    "clear": {
+      "blue": 12,
+      "orange": 0,
+      "reasons": {
+        "in": 12
+      },
+      "hits": 12,
+      "hitsPerPoint": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "corkFace": 12,
+      "positiveNetMargins": 12,
+      "minNetMarginMetres": 0.8274,
+      "meanExitSpeedMps": 13.1766,
+      "meanVerticalExitMps": 8.7175,
+      "maxJointSpeedRadPerSec": 24.8641,
+      "meanLandingErrorMetres": 0.207
+    },
+    "drop": {
+      "blue": 12,
+      "orange": 0,
+      "reasons": {
+        "in": 12
+      },
+      "hits": 12,
+      "hitsPerPoint": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "corkFace": 12,
+      "positiveNetMargins": 12,
+      "minNetMarginMetres": 0.1543,
+      "meanExitSpeedMps": 4.4836,
+      "meanVerticalExitMps": 2.116,
+      "maxJointSpeedRadPerSec": 6.2718,
+      "meanLandingErrorMetres": 0.1102
+    },
+    "smash": {
+      "blue": 12,
+      "orange": 0,
+      "reasons": {
+        "in": 12
+      },
+      "hits": 12,
+      "hitsPerPoint": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "corkFace": 12,
+      "positiveNetMargins": 12,
+      "minNetMarginMetres": 0.0483,
+      "meanExitSpeedMps": 9.5167,
+      "meanVerticalExitMps": -0.7454,
+      "maxJointSpeedRadPerSec": 7.5023,
+      "meanLandingErrorMetres": 0.0888
+    },
+    "net": {
+      "blue": 12,
+      "orange": 0,
+      "reasons": {
+        "in": 12
+      },
+      "hits": 12,
+      "hitsPerPoint": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "corkFace": 12,
+      "positiveNetMargins": 12,
+      "minNetMarginMetres": 0.0122,
+      "meanExitSpeedMps": 4.2096,
+      "meanVerticalExitMps": 3.7785,
+      "maxJointSpeedRadPerSec": 2.9514,
+      "meanLandingErrorMetres": 0.0672
+    }
+  }
+}

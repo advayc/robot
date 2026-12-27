@@ -70,7 +70,7 @@ try {
     ['arena/reciprocal', /Reciprocal basketball/],
     ['arena/soccer', /Soccer ground practice/],
     ['arena/table-tennis', /G1 Table Tennis/],
-    ['arena/badminton-return', /G1 Badminton Return/],
+    ['arena/badminton-return', /G1 Badminton/],
     ['training', /Robot training lab/],
     ['arena/badminton', /Robot · Arena \/ Badminton/],
     ['flex', /Deformable physics lab/],
@@ -151,6 +151,10 @@ try {
   assert.equal(await page.locator('#sports a[href="/humanoid-defense"]').count(), 1)
   await page.locator('#showcase a[href="/arena"]').click()
   await page.waitForURL(origin + '/arena')
+  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
+  assert.equal(await page.locator('#court').getAttribute('data-controller'), 'trained-3v3')
+  await page.locator('#shot-link').click()
+  await page.waitForURL(origin + '/arena?mode=shot')
   await page.waitForFunction(
     () => document.querySelector('#arena-status')?.dataset.state === 'ready',
     null,
@@ -247,6 +251,11 @@ try {
   await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('#bd-status')?.dataset.state),null,{timeout:180000})
   assert.equal(await page.locator('#bd-status').getAttribute('data-state'),'ready')
   const bdCanvas=page.locator('#bd-canvas')
+  assert.equal(await bdCanvas.getAttribute('data-players'),'2')
+  assert.equal(await bdCanvas.getAttribute('data-actual-finger-bodies'),'28')
+  assert.equal(await bdCanvas.getAttribute('data-mapped-cad-bodies'),'88')
+  await page.locator('#bd-mode').selectOption('active')
+  await page.waitForFunction(()=>document.querySelector('#bd-canvas')?.dataset.players==='1')
   assert.equal(await bdCanvas.getAttribute('data-actual-finger-bodies'),'14')
   assert.equal(await bdCanvas.getAttribute('data-actual-palms'),'2')
   assert.equal(await bdCanvas.getAttribute('data-mapped-cad-bodies'),'44')

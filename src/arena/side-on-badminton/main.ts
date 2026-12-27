@@ -1,7 +1,10 @@
 import './side-on-badminton.css'
 import '../../site/shell'
 import { SideOnBadmintonView, type BadmintonCamera } from './renderer'
-import type { Frame, WorkerCommand, WorkerReply, RenderMeta } from './contract'
+import { initTraining } from './training'
+import { feedSeed } from './training-loop'
+import { DRILLS } from './rally.js'
+import type { Drill, Policy, Frame, WorkerCommand, WorkerReply, RenderMeta } from './contract'
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById('bd-' + id) as T
 const feed = el<HTMLSelectElement>('feed'),
   mode = el<HTMLSelectElement>('mode'),
@@ -22,13 +25,35 @@ let view: SideOnBadmintonView | undefined,
   attempt = 0,
   score = 0,
   attempts = 0,
-  displayStatus = 'loading'
+  displayStatus = 'loading',
+  seed = 1,
+  selectedPolicy: Policy | undefined,
+  blue = 0,
+  orange = 0,
+  round = 0
+const chosen = () => DRILLS.find((name) => name === mode.value)
+const policyFor = initTraining((drill, trialSeed, policy) => {
+  if (!ready) return
+  if (running) reset()
+  mode.value = drill
+  seed = trialSeed
+  selectedPolicy = policy
+  canvas.scrollIntoView({ block: 'center' })
+  start(true)
+})
 function status(state: string, text: string) {
   displayStatus = state
   el('status').dataset.state = state
   el('status').textContent = text
 }
 function setButtons() {
+  const drill = chosen()
+  feed.hidden = !!drill
+  buttons[0].textContent = drill === 'rally' ? 'Play' : drill ? 'Hit' : 'Return'
+  const game = drill === 'rally'
+  el('left').textContent = game ? 'Blue' : drill ? 'In' : 'Returns'
+  el('middle').textContent = game ? 'Hits' : 'Attempts'
+  el('right').textContent = game ? 'Orange' : 'Misses'
   feed.disabled = mode.disabled = slow.disabled = !ready || running
   el<HTMLInputElement>('trail').disabled = !ready
   for (const camera of cameras) el<HTMLButtonElement>(camera).disabled = !ready
@@ -57,9 +82,18 @@ function start(isReplay = false) {
   running = true
   paused = false
   el('feedback').textContent = ''
-  status('running', replaying ? 'Slow replay' : 'Returning the shuttle')
+  const drill = chosen()
+  if (!isReplay) {
+    seed = feedSeed(1, round)
+    selectedPolicy = drill ? policyFor(drill) : undefined
+  }
+  counts()
+  status('running', replaying ? 'Slow replay' : drill ? 'In play' : 'Returning the shuttle')
   post({
     type: 'start',
+    drill,
+    seed,
+    policy: selectedPolicy,
     attempt: ++attempt,
     index: Number(feed.value),
     passive: mode.value === 'passive',
@@ -71,12 +105,14 @@ function reset(clear = false) {
   if (!ready) throw Error('Physical solver is loading')
   running = paused = recorded = replaying = false
   if (clear) {
-    score = attempts = 0
+    score = attempts = blue = orange = round = 0
     counts()
   }
   el('feedback').textContent = ''
   post({
     type: 'reset',
+    drill: chosen(),
+    seed: feedSeed(1, round),
     attempt: ++attempt,
     index: Number(feed.value),
     passive: mode.value === 'passive',
@@ -88,7 +124,13 @@ function pause() {
   if (!running) throw Error('No return in progress')
   post({ type: paused ? 'resume' : 'pause' })
 }
-function counts() {
+function counts(hits = 0) {
+  if (chosen() === 'rally') {
+    el('score').textContent = String(blue)
+    el('attempts').textContent = String(hits)
+    el('misses').textContent = String(orange)
+    return
+  }
   el('score').textContent = String(score)
   el('attempts').textContent = String(attempts)
   el('misses').textContent = String(attempts - score)
@@ -118,12 +160,45 @@ function read(frame: Frame) {
   canvas.dataset.recovered = String(r.recovered)
   canvas.dataset.actualContact = String(r.active)
   el('impact').textContent = 'Impact · ' + (r.normalCOR === null ? '—' : `COR ${r.normalCOR.toFixed(3)}`)
+  el('grip').hidden = !!frame.point
+  el('impact').hidden = !!frame.point && !frame.point.speed
+  el('net').hidden = !!frame.point && r.outgoing === null
+  el('contact').hidden = !!frame.point && !frame.point.stroke
+  if (frame.point) {
+    const point = frame.point
+    canvas.dataset.hits = String(r.episodes)
+    canvas.dataset.winner = point.winner === null ? '' : String(point.winner)
+    canvas.dataset.seed = String(seed)
+    delete canvas.dataset.gripRetained
+    delete canvas.dataset.recovered
+    delete canvas.dataset.energyValid
+    el('contact').textContent = point.stroke
+      ? point.stroke[0].toUpperCase() + point.stroke.slice(1)
+      : 'Ready'
+    el('impact').textContent = point.speed ? point.speed.toFixed(1) + ' m/s' : '—'
+    if (frame.drill === 'rally') {
+      counts(r.episodes)
+      if (!replaying && running && !paused && point.stroke && !frame.finished) {
+        status('running', (point.player === 0 ? 'Blue' : 'Orange') + ' · ' + point.stroke)
+      }
+    }
+  } else {
+    delete canvas.dataset.hits
+    delete canvas.dataset.winner
+    delete canvas.dataset.seed
+  }
   if (frame.finished && running && !recorded) {
     recorded = true
     if (!replaying) {
-      attempts++
-      score += Number(r.legal)
-      counts()
+      if (frame.drill) round++
+      if (frame.drill === 'rally') {
+        if (frame.point?.winner === 0) blue++
+        if (frame.point?.winner === 1) orange++
+      } else {
+        attempts++
+        score += Number(r.legal)
+      }
+      counts(r.episodes)
     }
   }
 }
@@ -142,7 +217,13 @@ feed.addEventListener('change', () => safely(() => reset()))
 slow.addEventListener('change', () => {
   if (lastFrame?.time === 0) read(lastFrame)
 })
-mode.addEventListener('change', () => safely(() => reset()))
+mode.addEventListener('change', () =>
+  safely(() => {
+    round = 0
+    counts()
+    reset()
+  }),
+)
 el<HTMLInputElement>('trail').addEventListener('change', (ev) =>
   view?.setTrail((ev.target as HTMLInputElement).checked),
 )
@@ -162,7 +243,11 @@ el('coach').addEventListener('submit', (ev) => {
       .trim()
       .replace(/[.!?]+$/, '')
       .replace(/\s+/g, ' ')
-    if (['return', 'return the shuttle', 'hit the shuttle', 'start'].includes(c)) {
+    if (DRILLS.includes(c as Drill) || c === 'start') {
+      if (running) throw Error('Finish or reset this point.')
+      if (c !== 'start') mode.value = c
+      start()
+    } else if (['return', 'return the shuttle', 'hit the shuttle'].includes(c)) {
       if (running) throw Error('Finish or reset the current return.')
       mode.value = 'active'
       start()
@@ -175,10 +260,7 @@ el('coach').addEventListener('submit', (ev) => {
         throw Error('Already ' + (paused ? 'paused' : 'running'))
       pause()
     } else if (c === 'reset' || c === 'new session') reset(c === 'new session')
-    else
-      throw Error(
-        'This staged skill supports return, passive control, pause, resume and reset. Rallies are not qualified.',
-      )
+    else throw Error('Try rally, a shot name, return, pause, resume or reset.')
     el('feedback').textContent = ''
   })
 })
@@ -192,7 +274,7 @@ async function onReady(meta: RenderMeta, labels: string[]) {
   }
   ready = true
   if (lastFrame) view.update(lastFrame)
-  status('ready', 'Ready to return')
+  status('ready', 'Ready to rally')
   setButtons()
   const draw = (now: number) => {
     view?.render(now)

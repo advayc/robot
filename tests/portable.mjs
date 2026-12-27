@@ -145,7 +145,7 @@ try {
   await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'done')
   assert.ok(Math.abs(parseFloat(await page.textContent('#time')) - 2.73) < 0.025)
   assert.equal(await page.textContent('#problem'), '')
-  await visit('arena')
+  await visit('arena?mode=shot')
   await page.waitForFunction(
     () => document.querySelector('#arena-status')?.dataset.state === 'ready',
     null,
@@ -673,6 +673,13 @@ try {
     await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('#bd-status')?.dataset.state),null,{timeout:180000})
     assert.equal(await page.locator('#bd-status').getAttribute('data-state'),'ready',await page.locator('#bd-error').textContent())
     const canvas=page.locator('#bd-canvas')
+    assert.equal(await page.locator('#bd-mode').inputValue(),'rally')
+    assert.equal(await canvas.getAttribute('data-players'),'2')
+    await page.locator('#bd-start').click()
+    await page.waitForFunction(()=>document.querySelector('#bd-status')?.dataset.state==='finished',null,{timeout:240000})
+    assert.ok(Number(await canvas.getAttribute('data-hits'))>=6)
+    await page.locator('#bd-mode').selectOption('active')
+    await page.waitForFunction(()=>document.querySelector('#bd-canvas')?.dataset.players==='1')
     assert.equal(await canvas.getAttribute('data-actual-finger-bodies'),'14')
     assert.equal(await canvas.getAttribute('data-actual-palms'),'2')
     assert.equal(await canvas.getAttribute('data-physics-hz'),'2000')

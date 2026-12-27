@@ -2,19 +2,25 @@
 
 The sport switcher opens basketball and badminton. Both run locally. Drag to orbit or use **½ speed** to see contact.
 
-## Trained basketball shot
-
-[Basketball](https://robots.advay.ca/arena) opens on a two-handed set shot. The real-size G1 starts with a 24 cm, 0.62 kg ball between its palms, loads its knees and extends through the release. The free base and free ball advance in MuJoCo at 500 Hz. The [controller](../src/arena/humanoid/trained.ts) writes only force-limited joint targets. Ankle feedback uses the measured pelvis motion. The moving net reads the ball position and has no influence on the ball or score.
-
-Choose 1.75 m or [2.80 m](https://robots.advay.ca/arena?range=long) before the shot. Both use a 3.05 m rim and the same starting pose. The model has rigid palm contacts, so this drill does not model independent finger control, dribbling, a defender or a one-handed jump shot. See the [training and validation record](shot-training.md) for the five-round search and browser measurements.
-
 ## Half-court game
 
-[3v3 Game](https://robots.advay.ca/arena?mode=game) runs a three-on-three game to 11. Choose a play for the next possession or leave the game on automatic. In **2 players** the teams take turns calling plays on one device. Tap **Release** or press Space in the green zone for a more accurate shot. Untimed shots use the automatic aim model.
+[Basketball](https://robots.advay.ca/arena) opens on a six-player game to 11. Choose a play before the pass or let the teams choose. With **2 players**, take turns calling plays and press Space or tap **Release** in the green zone. Skipping the timing input leaves the automatic controller in charge.
 
-The [game](../src/arena/half-court/game.ts) simulates a pass to a wing, a dribble, a gather and a contested finish. Possession changes after a rebound or a basket. Jump shots and threes leave the shooting hand above the head. Layups bank off the glass. Dunks travel over the front rim before a downward release. The ball is controlled during handling. Once released, it advances at 120 Hz with gravity, rim, board and floor collisions. A basket requires a downward crossing inside the ring. The takeoff location determines the points.
+The [team policy](../training/half_court/team.py) evaluates both wings and four finishes per wing, accounting for defenders, passing lanes and space to shoot. A shared acceleration controller moves all six players. It was trained through contact between six discs, with the reward based on creating an opening. The game still supplies the rules, player assignments, route goals, phase changes and a preference for trying less-used finishes.
 
-The half court uses a 3.048 m rim and a 7.239 m arc from the [NBA court specifications](https://official.nba.com/rule-no-1-court-dimensions-equipment/). The [rig](../src/arena/half-court/rig.ts) uses 1.61× G1 meshes, two-bone inverse kinematics, and scripted footwork. These are game characters. The game does not establish that a stock robot can run, jump or dunk, and it omits fouls and full-court rules.
+The [finish controller](../training/half_court/finish.py) learns a vertical push-off per play and a palm force conditioned on the incoming ball position and velocity. Its loss measures the simulated flight after ground contact, hand contact, gravity and glass restitution. The [runtime](../src/arena/half-court/game.ts) integrates the 0.62 kg ball at 120 Hz, including on passes and dribbles. A spring and damper represent the grip. During the final 75 ms of a shot, the player receives the opposite reaction to the applied palm force. The ball can hit the rim, board or a defender. Only a downward crossing inside the ring scores.
+
+Jumpers and threes move from a low pocket through a high right-hand release, with the guide hand peeling away and the wrist rolling forward. The reference was the [one-motion jump shot](https://www.theguardian.com/sport/article/2024/jul/24/midas-touch-how-to-shoot-like-steph-curry-paris-olympics-2024). The motion is original to the robots. Layups bank off the glass. Dunks release downward above the rim. The half court uses a 3.048 m rim and a 7.239 m arc from the [NBA court specifications](https://official.nba.com/rule-no-1-court-dimensions-equipment/).
+
+This is a reduced physics model with 88 kg players, planar body collisions, vertical jumps, an assisted grip and [inverse kinematics](../src/arena/half-court/rig.ts) on 1.61× G1 meshes. It omits joint torques, detailed finger contacts, fouls and full-court rules. The results apply to these game characters. The stock G1 has its own simulation below.
+
+In [100 seeded games](../training/half_court/games.json), all 100 reached a winner. Threes averaged 0.458 s from gather to release at 2.63 m, with 179 makes on 491 attempts and 65 blocks. All 289 bank layups and 258 dunks scored. These unusually high finishing rates reflect the narrow approach lanes and limited defense at the rim. A separate test disrupts each finish both before and after release to verify that a miss remains possible.
+
+## G1 shooting lab
+
+The [G1 lab](https://robots.advay.ca/arena?mode=shot) opens on a two-handed set shot. The real-size G1 starts with a 24 cm, 0.62 kg ball between its palms, loads its knees and extends through the release. The free base and free ball advance in MuJoCo at 500 Hz. The [controller](../src/arena/humanoid/trained.ts) writes only force-limited joint targets. Ankle feedback uses the measured pelvis motion. The moving net reads the ball position and has no influence on the ball or score.
+
+Choose 1.75 m or [2.80 m](https://robots.advay.ca/arena?range=long) before the shot. Both use a 3.05 m rim and the same starting pose. The model has rigid palm contacts, so this drill does not model independent finger control, dribbling, a defender or a one-handed jump shot. See the [training and validation record](shot-training.md) for the five-round search and browser measurements.
 
 ## Contact lab
 
@@ -26,7 +32,19 @@ In the browser solver both styles kept contact with both rubber hands through th
 
 ## Badminton
 
-[Badminton](https://robots.advay.ca/arena/badminton-return) starts with an 88 g racket already in the fingers. A 0.76 s preparation brings the racket up and away from the hip before the feed. The original Unitree balance actor runs at 50 Hz. The [forehand](../src/arena/side-on-badminton/physics.js) adds joint offsets fitted to the racket position, face angle and speed at contact. The free arm counters the swing, then the arms settle back into guard. The simulation advances at 2,000 Hz.
+[Badminton](https://robots.advay.ca/arena/badminton-return) opens on **Full rally**. Two supported G1s play one continuous point in a shared [MuJoCo scene](../public/arena/side-on-badminton/rally.xml). The controller predicts a reachable interception, moves toward it and asks a [trained racket model](../scripts/fit_rally.py) for face angle and speed. Actual contacts determine every return. No mid-rally feed resets the shuttle. Torque-limited joints drive the swings and steps, with planar supports for balance and fixed grips. A point can end on the floor, net or body. This forecourt exercise starts with a dropped serve feed. It omits full match rules and independent free-base locomotion.
+
+Select **Serve**, **Drive**, **Lift**, **Backhand**, **Overhead clear**, **Drop**, **Smash** or **Net shot** for an isolated attempt. The default point lasts 11 hits. In the [independent simulation checks](../reports/sports/badminton-learning/rally/validation.json), 12 rallies lasted 6–13 hits and had 113 cork-on-string contacts with positive net clearance. Eleven ended in bounds and one on body contact. All 96 separate practice attempts landed in bounds. These are simulated feeds in a restricted range. Shot speeds and footwork have no player-specific motion-capture calibration.
+
+### Shot training
+
+Open **Shot training** below the court. **Simulate** runs up to 500 trials with a chosen seed. **Train** runs five rounds of racket yaw, pitch and power adjustments with a separate check on four new feeds per drill. A single drill takes 23 simulations. **All drills** takes 207. Replay a row to inspect its input, or export JSON for the exact feeds, settings, contacts and outcomes. The browser stores accepted changes locally and uses them for future shots. **Reset training** restores the shipped settings.
+
+The first [racket fit](../reports/sports/badminton-learning/rally/fit.json) used 22,831 measured impacts on an NVIDIA T4 with 2,537 reserved for validation. A separate [five-round calibration](../reports/sports/badminton-learning/racket-calibration.json) improved six drills. It reduced mean landing error from 18.97 cm to 13.74 cm on 64 additional paired feeds with 64 in bounds in both passes. Those six corrections ship by default. Browser adjustments build on them.
+
+### Free-grip lab
+
+Choose **Forehand** for the balance and grasp experiment. It starts with an 88 g racket already in the fingers. A 0.76 s preparation brings the racket up and away from the hip before the feed. The original Unitree balance actor runs at 50 Hz. The [forehand](../src/arena/side-on-badminton/physics.js) adds joint offsets fitted to the racket position, face angle and speed at contact. The free arm counters the swing, then the arms settle back into guard. The simulation advances at 2,000 Hz.
 
 The [forehand network](forehand-training.md) uses the measured free racket angle and an estimate of the shuttle position after 350 ms. It predicts a bounded wrist angle and shoulder lead. It never receives the feed index or expected result. The original balance network stays frozen.
 
@@ -36,9 +54,26 @@ The trained stroke returned all 13 original feeds and 49 of 52 held-out perturba
 
 The grip camera uses the articulated wrists, palms and fourteen finger links from the [pinned Unitree G1 model](https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/unitree_g1). Each mesh tracks its simulated body. The feather skirt and string pattern follow the measured shuttle and racket poses. Rebuild the visual asset with `python scripts/g1_hand_assets.py` after installing the project dependencies. The [Unitree license](../public/licenses/unitree-g1.txt) covers these meshes.
 
+## Reproducing the training
+
+From the repository root, install the project Node dependencies and use a Python environment with PyTorch. The measured runs used a Tesla T4. Use `--device cpu` for local fitting. These commands replace the corresponding generated models and reports. Different PyTorch versions and devices can change the fit.
+
+```sh
+python training/half_court/finish.py --device cuda --output .cache/finish
+cp .cache/finish/finish.json src/arena/half-court/finish.json
+cp .cache/finish/finish-training.json training/half_court/finish-training.json
+python training/half_court/team.py --device cuda --model src/arena/half-court/team.json --report training/half_court/team-report.json
+node --import tsx scripts/evaluate-half-court.ts
+
+node scripts/rally_rollouts.mjs .cache/impacts.json
+python scripts/fit_rally.py .cache/impacts.json src/arena/side-on-badminton/impact.json --device cuda --report reports/sports/badminton-learning/rally/fit.json
+node --import tsx scripts/evaluate-racket-training.ts .cache/racket-trials.json
+node scripts/validate_rally.mjs reports/sports/badminton-learning/rally/validation.json 12
+```
+
 ## Verification
 
-Run `node --import tsx --test tests/half-court.test.ts tests/humanoid-arena.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
+Run `node --import tsx --test tests/half-court.test.ts tests/team.test.ts tests/humanoid-arena.test.ts tests/badminton-rally.test.ts tests/badminton-training.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
 
 ## Archived stationary shooting benchmark
 

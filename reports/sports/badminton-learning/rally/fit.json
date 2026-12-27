@@ -1,0 +1,38 @@
+{
+  "device": "Tesla T4",
+  "dataSHA256": "d89ce4ae016cbef15b94843c2d40138cbf97adc8a29f551b9464dc5bef17f93e",
+  "policySHA256": "b999d3e1aced7acda6d829224a8a390dc5d6bf9929c44aaa21eabfe7a26501a1",
+  "splitSeed": 74172,
+  "train": 22831,
+  "validation": 2537,
+  "stepsPerRound": 1600,
+  "batchSize": 1024,
+  "validationMAE": [
+    {
+      "yawRad": 0.009831647388637066,
+      "pitchRad": 0.012853124178946018,
+      "speedMps": 0.10612998157739639
+    },
+    {
+      "yawRad": 0.009220284409821033,
+      "pitchRad": 0.012144912965595722,
+      "speedMps": 0.10195336490869522
+    },
+    {
+      "yawRad": 0.00888504646718502,
+      "pitchRad": 0.011830972507596016,
+      "speedMps": 0.10016763210296631
+    },
+    {
+      "yawRad": 0.008783032186329365,
+      "pitchRad": 0.01166030578315258,
+      "speedMps": 0.0994071438908577
+    },
+    {
+      "yawRad": 0.008708120323717594,
+      "pitchRad": 0.011629595421254635,
+      "speedMps": 0.09888190031051636
+    }
+  ],
+  "selectedRound": 5
+}

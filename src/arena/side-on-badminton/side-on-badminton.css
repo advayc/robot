@@ -19,3 +19,16 @@
   background: var(--surface);
   color: var(--accent-ink);
 }
+
+@media (max-width: 40rem) {
+  .showcase.side-on-badminton-page .gym-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .showcase.side-on-badminton-page .gym-actions select {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+}

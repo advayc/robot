@@ -39,13 +39,30 @@ try {
   )
   const canvas = page.locator('#bd-canvas')
   assert.equal(await canvas.getAttribute('data-equipment-visual'), 'open-16-feather-shuttle-woven-racket')
+  assert.equal(await page.locator('#bd-mode').inputValue(), 'rally')
+  assert.equal(await canvas.getAttribute('data-players'), '2')
+  assert.equal(await canvas.getAttribute('data-actual-finger-bodies'), '28')
+  assert.equal(await canvas.getAttribute('data-mapped-cad-bodies'), '88')
+  if (process.env.SIDE_ON_BADMINTON_SCREENSHOT)
+    await page.screenshot({ path: process.env.SIDE_ON_BADMINTON_SCREENSHOT })
+  await page.locator('#bd-start').click()
+  await page.waitForFunction(() => document.querySelector('#bd-status')?.dataset.state === 'finished')
+  const hits = Number(await canvas.getAttribute('data-hits'))
+  assert.ok(hits >= 6)
+  assert.equal(Number(await page.locator('#bd-attempts').textContent()), hits)
+  assert.equal(
+    Number(await page.locator('#bd-score').textContent()) +
+      Number(await page.locator('#bd-misses').textContent()),
+    1,
+  )
+  assert.ok(Number(await canvas.getAttribute('data-actual-solver-time')) > 5)
+  await page.locator('#bd-mode').selectOption('active')
+  await page.waitForFunction(() => document.querySelector('#bd-canvas')?.dataset.players === '1')
   assert.equal(await canvas.getAttribute('data-actual-finger-bodies'), '14')
   assert.equal(await canvas.getAttribute('data-actual-palms'), '2')
   assert.equal(await canvas.getAttribute('data-mapped-cad-bodies'), '44')
   assert.equal(await canvas.getAttribute('data-physics-hz'), '2000')
   await page.waitForFunction(() => document.querySelector('.arena-diagram img')?.naturalWidth > 0)
-  if (process.env.SIDE_ON_BADMINTON_SCREENSHOT)
-    await page.screenshot({ path: process.env.SIDE_ON_BADMINTON_SCREENSHOT })
   assert.deepEqual(
     (await page.locator('.arena-sports a').allTextContents()).map((t) => t.trim()),
     ['Basketball', 'Badminton'],
