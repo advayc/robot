@@ -10,7 +10,35 @@ const play = el<HTMLButtonElement>('play'),
 const call = el<HTMLSelectElement>('play-call')
 const canvas = el<HTMLCanvasElement>('court')
 const release = el<HTMLButtonElement>('release')
+const replayButton = el<HTMLButtonElement>('match-replay')
 const teams = ['Blue', 'Coral']
+type Control = Play | 'release' | null
+type Replay = { game: HalfCourt; cursor: number; lag: number; end: number }
+
+function apply(game: HalfCourt, action: Control) {
+  if (action === 'release') game.releaseShot()
+  else game.next = action
+}
+
+function phaseName(game: HalfCourt) {
+  switch (game.phase) {
+    case 'rebound':
+      return game.reboundJump ? 'Rebound jump' : 'Rebound'
+    case 'clear':
+      return 'Clear the ball'
+    case 'swing':
+      return game.passes > 0 ? 'Kick-out' : 'Wing pass'
+    case 'gather':
+      return 'Gather'
+    case 'flight':
+      return game.points ? 'Made' : game.blocked ? 'Blocked' : 'Release'
+    case 'drive':
+      return game.secondChance ? 'Second chance' : 'Drive'
+    default:
+      return 'First to 11'
+  }
+}
+
 export async function start() {
   try {
     const [bytes, manifest] = await Promise.all([
@@ -18,7 +46,12 @@ export async function start() {
       fetch('/embodiments/g1.json').then((r) => r.json() as Promise<G1Visual>),
     ])
     const visual = await loadG1Visual(new Uint8Array(bytes), manifest)
-    let game = new HalfCourt(),
+    const controls: { at: number; action: Control }[] = []
+    let seed: number | undefined,
+      game = new HalfCourt(seed),
+      replay: Replay | undefined,
+      shot: { start: number; end: number } | undefined,
+      possessionStart = 0,
       running = false,
       last = 0,
       accumulator = 0,
@@ -29,12 +62,20 @@ export async function start() {
     canvas.dataset.physicsHz = String(1 / dt)
     const cameraButtons = document.querySelectorAll<HTMLButtonElement>('#match .gym-camera button')
     function paint(snap = false) {
-      release.hidden = !input('local').checked || !running || !game.canRelease
+      const shown = replay?.game ?? game
+      release.hidden = !!replay || !input('local').checked || !running || !game.canRelease
       release.style.setProperty(
         '--aim',
         (game.timing === null ? game.meter : game.timing + 0.81) * 100 + '%',
       )
-      view.render(game, input('trace').checked, snap)
+      view.render(shown, input('trace').checked, snap)
+      if (replay) {
+        canvas.dataset.replayTime = shown.clock.toFixed(3)
+        canvas.dataset.replayPhase = shown.phase
+      } else {
+        delete canvas.dataset.replayTime
+        delete canvas.dataset.replayPhase
+      }
       canvas.dataset.phase = game.phase
       canvas.dataset.play = game.play
       canvas.dataset.blocked = String(game.blocked)
@@ -43,48 +84,73 @@ export async function start() {
       canvas.dataset.time = game.clock.toFixed(3)
       el('blue-score').textContent = String(game.score[0])
       el('coral-score').textContent = String(game.score[1])
-      const final = game.phase === 'final'
+      const final = !replay && game.phase === 'final'
       const team = teams[game.team]
       const choosing = game.phase === 'clear' || game.phase === 'check'
-      const message = final
-        ? team + ' wins'
-        : !running && !wait
-          ? 'Paused'
-          : choosing
-            ? team + (input('local').checked ? ' · Call a play' : ' · Possession')
-            : game.points
-              ? team + ' +' + game.points
-              : team + ' · ' + game.play
+      let message: string
+      if (replay) message = `${running ? 'Replay' : 'Replay paused'} · ${shown.play}`
+      else if (final) message = team + ' wins'
+      else if (!running && !wait) message = 'Paused'
+      else if (choosing) message = team + (input('local').checked ? ' · Call a play' : ' · Possession')
+      else message = team + (game.points ? ' +' + game.points : ' · ' + game.play)
       if (status.textContent !== message) status.textContent = message
-      const info =
-        game.phase === 'rebound'
-          ? 'Rebound'
-          : game.phase === 'clear'
-            ? 'Clear the ball'
-            : game.phase === 'swing'
-              ? 'Wing pass'
-              : game.phase === 'gather'
-                ? 'Gather'
-                : game.phase === 'flight'
-                  ? game.blocked
-                    ? 'Blocked'
-                    : 'Release'
-                  : game.phase === 'drive'
-                    ? 'Drive'
-                    : 'First to 11'
-      el('play-readout').textContent = info + ' · ' + (input('slow').checked ? '½×' : '1×')
-      const label = running ? 'Pause' : final ? 'Replay' : wait ? 'Play' : 'Resume'
+      if (replay) status.dataset.state = running ? 'replay' : 'paused'
+      else status.dataset.state = final ? 'finished' : running ? 'running' : wait ? 'ready' : 'paused'
+      el('play-readout').textContent =
+        phaseName(shown) + ' · ' + (replay || input('slow').checked ? '½×' : '1×')
+      const label = running ? 'Pause' : final ? 'New game' : wait && !replay ? 'Play' : 'Resume'
       if (play.textContent !== label) play.textContent = label
-      status.dataset.state = final ? 'finished' : running ? 'running' : wait ? 'ready' : 'paused'
+      const buttonLabel = replay ? 'Exit replay' : '½× replay'
+      if (replayButton.textContent !== buttonLabel) replayButton.textContent = buttonLabel
+      replayButton.disabled = !shot
+      input('local').disabled = call.disabled = input('slow').disabled = !!replay
     }
-    function tick(now: number) {
-      if (!running) return
-      accumulator += Math.min(0.18, (now - last) / 1000) * (input('slow').checked ? 0.5 : 1)
-      last = now
+    // Log only player inputs. A second seeded court can reproduce the exact
+    // possession at solver frequency, including a deliberately mistimed release.
+    function control(action: Control) {
+      if (replay) return
+      controls.push({ at: game.clock, action })
+      apply(game, action)
+    }
+    function selectPlay() {
+      const next = (call.value || null) as Play | null
+      if (next !== game.next) control(next)
+    }
+    function replayStep(r: Replay) {
+      while (controls[r.cursor]?.at <= r.game.clock) apply(r.game, controls[r.cursor++].action)
+      r.game.step()
+    }
+    function toggleReplay() {
+      if (!shot) return
+      cancelAnimationFrame(frame)
+      if (replay) {
+        replay = undefined
+        running = false
+      } else {
+        replay = { game: new HalfCourt(seed), cursor: 0, lag: 0, end: shot.end }
+        const steps = Math.round(shot.start / dt)
+        for (let i = 0; i < steps; i++) replayStep(replay)
+        running = true
+        last = performance.now()
+        frame = requestAnimationFrame(tick)
+      }
+      paint(true)
+    }
+    function advance(elapsed: number) {
+      accumulator += elapsed * (input('slow').checked ? 0.5 : 1)
       while (accumulator >= dt) {
         const prev = game.phase
+        const before = game.clock
         game.step()
-        if (prev === 'check' && game.phase === 'swing') call.value = ''
+        if (prev === 'check' && game.phase === 'swing') {
+          possessionStart = game.clock
+          call.value = ''
+        }
+        if (prev === 'rebound' && game.phase === 'drive') possessionStart = Math.max(0, game.clock - 0.65)
+        if (prev === 'flight' && game.phase !== 'flight')
+          shot = { start: possessionStart, end: game.clock }
+        // Keep the immediate landing and rebound, without following the next possession.
+        else if (game.phase === 'rebound' && shot?.end === before && game.time <= 1) shot.end = game.clock
         accumulator -= dt
         if (prev === 'clear' && game.phase === 'check' && input('local').checked) {
           running = false
@@ -96,6 +162,19 @@ export async function start() {
           break
         }
       }
+    }
+    function tick(now: number) {
+      if (!running) return
+      const elapsed = Math.max(0, Math.min(0.18, (now - last) / 1000))
+      last = now
+      if (replay) {
+        replay.lag += elapsed * 0.5
+        while (replay.lag >= dt) {
+          if (replay.game.clock >= replay.end || replay.game.phase === 'final') return toggleReplay()
+          replayStep(replay)
+          replay.lag -= dt
+        }
+      } else advance(elapsed)
       paint()
       if (running) frame = requestAnimationFrame(tick)
     }
@@ -103,28 +182,31 @@ export async function start() {
       cancelAnimationFrame(frame)
       running = false
       wait = true
-      game = new HalfCourt(Math.floor(Math.random() * 4294967296))
+      seed = Math.floor(Math.random() * 4294967296)
+      game = new HalfCourt(seed)
+      controls.length = 0
+      replay = shot = undefined
+      possessionStart = 0
       accumulator = 0
       paint(true)
     }
     function toggle() {
-      if (game.phase === 'final') fresh()
+      if (!replay && game.phase === 'final') fresh()
       cancelAnimationFrame(frame)
       running = !running
-      wait = false
+      if (!replay) wait = false
       if (running) {
-        if (game.phase === 'check') game.next = (call.value || null) as Play | null
+        if (!replay && game.phase === 'check') selectPlay()
         last = performance.now()
         frame = requestAnimationFrame(tick)
       }
       paint()
     }
-    release.onclick = () => game.releaseShot()
+    release.onclick = () => control('release')
+    replayButton.onclick = toggleReplay
     play.onclick = toggle
     reset.onclick = fresh
-    call.onchange = () => {
-      game.next = (call.value || null) as Play | null
-    }
+    call.onchange = selectPlay
     input('slow').onchange = input('trace').onchange = input('local').onchange = () => paint()
     for (const btn of cameraButtons)
       btn.onclick = () => {
@@ -139,7 +221,7 @@ export async function start() {
       if (e.code !== 'Space' || e.repeat) return
       if (!release.hidden) {
         e.preventDefault()
-        game.releaseShot()
+        control('release')
       } else if (document.activeElement === canvas) {
         e.preventDefault()
         toggle()

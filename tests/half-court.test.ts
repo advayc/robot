@@ -190,3 +190,81 @@ test('a full court possession includes a free pass, a real floor bounce and an u
   }
   assert.ok(pass > 35 && bounces >= 1 && rising > 15)
 })
+
+test('feet plant through cuts, pivots and landings at 60 fps', () => {
+  let planted = 0,
+    sliding = 0
+  for (const seed of [711, 1945]) {
+    const game = new HalfCourt(seed)
+    const rigs = game.players.map(() => new Athlete(links))
+    const previous = new Map<Group, { heel: Vector3; toe: Vector3 }>()
+    while (game.phase !== 'final' && game.clock < 150) {
+      game.step()
+      game.step()
+      for (const p of game.players) {
+        const rig = rigs[p.id]
+        rig.pose(p, game.clock)
+        for (const side of ['left', 'right']) {
+          const ankle = rig.links.get(side + '_ankle_roll_link')!
+          const sole = (x: number) =>
+            new Vector3(x, 0, -0.057)
+              .applyQuaternion(ankle.quaternion)
+              .add(ankle.position)
+              .applyQuaternion(rig.group.quaternion)
+              .add(p.pos)
+          const heel = sole(-0.106),
+            toe = sole(0.229)
+          const gap = Math.min(heel.z, toe.z)
+          assert.ok(gap > -0.001, 'shoe went through the floor')
+          const last = previous.get(ankle)
+          if (gap < 0.005 && !p.jump) {
+            if (last) {
+              // A pivot can move the heel or the toe while the other stays planted.
+              const slip = Math.min(heel.distanceTo(last.heel), toe.distanceTo(last.toe)) / (2 * dt)
+              planted++
+              if (slip > 0.15) sliding++
+            }
+            previous.set(ankle, { heel, toe })
+          } else previous.delete(ankle)
+        }
+      }
+    }
+    assert.equal(game.phase, 'final')
+  }
+  assert.ok(planted > 40000)
+  assert.ok(sliding / planted < 0.08, `${sliding} sliding contacts out of ${planted}`)
+})
+
+test('both hands secure a high rebound and carry the ball clear of the visor', () => {
+  const game = new HalfCourt(4413)
+  const rig = new Athlete(links)
+  while (game.clock < 150 && game.phase !== 'final') {
+    game.step()
+    const p = game.handler
+    if (game.phase !== 'clear' || game.time !== 0 || !p.spring || p.jump <= 0) continue
+    const world = (name: string, local: Vector3) => {
+      const link = rig.links.get(name + '_link')!
+      return local
+        .applyQuaternion(link.quaternion)
+        .add(link.position)
+        .applyQuaternion(rig.group.quaternion)
+        .add(p.pos)
+    }
+    rig.pose(p, game.clock)
+    for (const [side, y] of [
+      ['right', 0.134],
+      ['left', -0.134],
+    ] as const) {
+      const grip = world(side + '_wrist_yaw', new Vector3(0.162, y, 0))
+      assert.ok(grip.distanceTo(game.ball.pos) < 0.005)
+    }
+    for (let i = 0; i < 42; i++) {
+      game.step()
+      rig.pose(p, game.clock)
+      const head = world('torso', new Vector3(0.015, 0, 0.405 * 1.61))
+      assert.ok(head.distanceTo(game.ball.pos) > radius + 0.11, 'ball clipped through the visor')
+    }
+    return
+  }
+  assert.fail('no high defensive rebound')
+})

@@ -80,6 +80,11 @@ def setups(n, device):
         + 0.58 * torch.randn_like(defense[:, 0]),
         defense[:, 0],
     )
+    # Staggered help from one wing creates both a crowded paint and a
+    # weak-side outlet. The passer sees positions, never a coverage label.
+    helper = torch.randint(1, 3, (n,), device=device)
+    inside = torch.rand((n, 1), device=device) * 0.51
+    defense[torch.arange(n, device=device), helper] *= 1 - inside
     return torch.cat((offense, defense), 1)
 
 
@@ -153,6 +158,7 @@ def trials(start, gains):
     clear = (dist2 + (heights - 1.62).square()).amin((1, 2)).sqrt()
     pass_value = torch.sigmoid((clear - 0.64) * 12)
 
+    # A guard already shading the lane stays in the paint on penetration.
     v = torch.zeros_like(x)
     goal = x.clone()
     goal[:, 0, 0], goal[:, 0, 1] = -6.6, -2.6 * side[:, 0]
@@ -163,6 +169,9 @@ def trials(start, gains):
     goal[:, 4] = torch.where(first, goal[:, 0], goal[:, 2]) * 0.73
     goal[:, 5] = torch.where(first, goal[:, 2], goal[:, 0]) * 0.73
     drive = play[:, None] >= 2
+    shade = (length(x[:, 4:]) < 4.25) & drive[:, None, :]
+    paint = torch.cat((-0.6 * torch.ones_like(side), -0.65 * side), dim=1)
+    goal[:, 4:] = torch.where(shade, paint[:, None], goal[:, 4:])
     forward = -target / length(target)
     offset = forward * torch.where(drive, 0.38, 1.44)
     offset[:, 1:] += side * torch.where(drive, 1.23, 0.68)
@@ -262,9 +271,9 @@ if __name__ == "__main__":
     parser.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     parser.add_argument("--model", type=Path, default=Path("team.json"))
     parser.add_argument("--report", type=Path, default=Path("team-report.json"))
-    parser.add_argument("--seed", type=int, default=1131)
-    parser.add_argument("--batch", type=int, default=2048)
-    parser.add_argument("--updates", type=int, default=7)
+    parser.add_argument("--seed", type=int, default=52123)
+    parser.add_argument("--batch", type=int, default=4096)
+    parser.add_argument("--updates", type=int, default=10)
     args = parser.parse_args()
     policy, metrics = train(args)
     args.model.write_text(json.dumps(policy, separators=(",", ":")) + "\n")

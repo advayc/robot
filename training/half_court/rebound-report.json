@@ -1,0 +1,57 @@
+{
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "seed": 27731,
+  "heldOutSeed": 27732,
+  "heldOut": 16384,
+  "updatesPerRound": 480,
+  "batch": 4096,
+  "fixed": {
+    "meanSeparationM": 0.48831647634506226,
+    "meanHeightErrorM": 0.10791628062725067,
+    "within15cm": 0.0230712890625,
+    "meanAbsVerticalSpeedMps": 0.707014799118042
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "span": 0.45,
+      "meanSeparationM": 0.0907476469874382,
+      "meanHeightErrorM": 0.028170211240649223,
+      "within15cm": 0.81402587890625,
+      "meanAbsVerticalSpeedMps": 0.9154224395751953
+    },
+    {
+      "round": 2,
+      "span": 0.65,
+      "meanSeparationM": 0.06171727180480957,
+      "meanHeightErrorM": 0.012015730142593384,
+      "within15cm": 0.8878173828125,
+      "meanAbsVerticalSpeedMps": 0.9685474634170532
+    },
+    {
+      "round": 3,
+      "span": 0.85,
+      "meanSeparationM": 0.04727211222052574,
+      "meanHeightErrorM": 0.007174470461905003,
+      "within15cm": 0.90576171875,
+      "meanAbsVerticalSpeedMps": 0.9890706539154053
+    },
+    {
+      "round": 4,
+      "span": 1,
+      "meanSeparationM": 0.043810080736875534,
+      "meanHeightErrorM": 0.005924099124968052,
+      "within15cm": 0.906494140625,
+      "meanAbsVerticalSpeedMps": 0.9895954728126526
+    },
+    {
+      "round": 5,
+      "span": 1,
+      "meanSeparationM": 0.04297853633761406,
+      "meanHeightErrorM": 0.005608324892818928,
+      "within15cm": 0.90655517578125,
+      "meanAbsVerticalSpeedMps": 0.9900985956192017
+    }
+  ]
+}

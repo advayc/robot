@@ -20,10 +20,16 @@ let completed = 0,
   fastest = Infinity,
   slowest = 0,
   lost = 0,
-  recovered = 0
+  recovered = 0,
+  airborneRebounds = 0,
+  secondChanceShots = 0,
+  kickOutShots = 0,
+  kickOutMakes = 0
 for (let i = 0; i < games; i++) {
   const g = new HalfCourt(8519 + i * 17011)
   let gather = 0
+  let pending:
+    { shot: (typeof finishes)[number]; team: number; score: number; kickOut: boolean } | undefined
   const seen = new Set()
   while (g.phase !== 'final' && g.clock < 240) {
     const last = g.phase
@@ -35,19 +41,28 @@ for (let i = 0; i < games; i++) {
       seen.add(g.play)
       shotsByPlayer[g.shooter.id]++
       shot.attempts++
+      pending = { shot, team: g.team, score: g.score[g.team], kickOut: g.passes === 2 }
+      if (pending.kickOut) kickOutShots++
+      if (g.secondChance) secondChanceShots++
       shot.releaseHeightM += g.release.z
       shot.releaseFromGatherS += g.clock - gather
       const v = g.ball.velocity
       shot.angleDeg += (Math.atan2(v.z, Math.hypot(v.x, v.y)) * 180) / Math.PI
     }
-    if (g.phase === 'rebound') {
-      if (last !== 'flight') lost++
-      else {
-        if (g.points) shot.scored++
-        if (g.ball.boardHit && g.points) shot.banked++
-        if (g.blocked) shot.blocked++
-        if (!g.points && g.rebounder.team === g.team) recovered++
+    if (g.phase === 'rebound' && last !== 'flight') lost++
+    if (last === 'flight' && g.blocked) shot.blocked++
+    // A late bounce can still drop through. Wait for possession to settle
+    // before counting either the basket or the winner of a contested board.
+    if (last === 'rebound' && pending) {
+      if (g.score[pending.team] > pending.score) {
+        pending.shot.scored++
+        if (g.ball.boardHit) pending.shot.banked++
+        if (pending.kickOut) kickOutMakes++
+      } else {
+        if (g.team === pending.team) recovered++
+        if (g.handler.jump >= 0.07 && g.ball.pos.z > 2.3) airborneRebounds++
       }
+      pending = undefined
     }
   }
   if (g.phase === 'final') completed++
@@ -68,6 +83,10 @@ const report = {
   longestS: accuracy(slowest),
   looseBeforeShot: lost,
   offensiveReboundsOnMiss: recovered,
+  airborneReboundsAbove2_3m: airborneRebounds,
+  secondChanceShots,
+  kickOutShots,
+  kickOutMakes,
   finishes: finishes.map(({ releaseHeightM, releaseFromGatherS, angleDeg, ...s }) => ({
     ...s,
     meanReleaseHeightM: accuracy(releaseHeightM / s.attempts),

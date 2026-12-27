@@ -87,7 +87,7 @@ export function choosePlay(
   const options = wings.flatMap((receiver, i) =>
     (forced ? [forced] : plays).map((play) => {
       const value = opening(handler.pos, receiver.pos, wings[1 - i].pos, defenders, play)
-      const exploration = 1 / (1 + (usage[play] ?? 0)) ** 2
+      const exploration = 1.42 / (1 + (usage[play] ?? 0)) ** 2
       return { receiver, play, weight: Math.exp(3 * (value + exploration)) }
     }),
   )

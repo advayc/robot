@@ -693,6 +693,9 @@ body:has(.humanoid-arena) .skip:not(:focus) {
 #play {
   min-width: 5.5rem;
 }
+#match-replay {
+  min-width: 6.4rem;
+}
 #match .gym-actions,
 #match .gym-options {
   flex-wrap: wrap;
@@ -747,6 +750,13 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   }
   #play {
     min-width: 4.15rem;
+  }
+}
+@media (max-width: 26rem) {
+  #match .gym-options {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-around;
   }
 }
 #release {
