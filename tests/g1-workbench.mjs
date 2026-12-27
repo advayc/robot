@@ -46,7 +46,11 @@ try {
     time: await metric('#g1-time'),
   })
   const choose = async () => {
-    await page.locator('#select-g1').click()
+    if (!(await page.locator('#select-g1').isVisible())) {
+      await page.locator('#nav-research').click()
+      await page.waitForURL(origin + '/research')
+      await page.locator('a[href="/?robot=g1"]').click()
+    } else await page.locator('#select-g1').click()
     await state('#g1-state', 'ready')
     assert.equal(await page.locator('#select-g1').getAttribute('aria-pressed'), 'true')
     assert.equal(await page.locator('#g1-canvas').getAttribute('data-mapped-bodies'), '30')

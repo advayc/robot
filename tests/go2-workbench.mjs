@@ -45,7 +45,11 @@ try {
     time: await metric('#go2-time'),
   })
   const chooseGo2 = async () => {
-    await page.locator('#select-go2').click()
+    if (!(await page.locator('#select-go2').isVisible())) {
+      await page.locator('#nav-research').click()
+      await page.waitForURL(origin + '/research')
+      await page.locator('a[href="/?robot=go2"]').click()
+    } else await page.locator('#select-go2').click()
     await state('#model-state', 'ready')
     assert.equal(await page.locator('#select-go2').getAttribute('aria-pressed'), 'true')
     assert.equal(await page.locator('#go2-canvas').getAttribute('data-mapped-bodies'), '13')

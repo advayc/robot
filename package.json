@@ -22,6 +22,7 @@
     "test:catalog": "tsx tests/catalog.ts",
     "test:portable": "node tests/portable.mjs",
     "test:site": "node tests/next-site.mjs",
+    "test:workspace": "node tests/vla-workspace-browser.mjs",
     "test:training-lab": "node tests/training-lab-browser.mjs",
     "test:arena": "node tests/arena-browser.mjs",
     "test:flex": "node tests/flex-browser.mjs",

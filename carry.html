@@ -12,13 +12,8 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap header">
-      <a class="wordmark" href="/about" aria-label="About Robot">robot</a>
-      <nav aria-label="Pages">
-        <a href="/">Simulator</a><a href="/learn" class="hide-small">Learn</a
-        ><a aria-current="page" href="/arena">Arena</a
-        ><a href="/training" class="hide-small">Training lab</a
-        ><a href="/flex" class="hide-small">Deformables</a>
-      </nav>
+      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
+      <nav aria-label="Main pages"><a href="/">Simulator</a><a href="/learn">Learn</a><a href="/research" aria-current="location">Research</a></nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
     <main id="main" class="wrap arena-main humanoid-arena carry-stage">
@@ -33,17 +28,9 @@
         </div>
         <span class="gym-tag">LIVE · 1× TARGET</span>
       </div>
-      <nav class="arena-sports" aria-label="Choose sport">
-        <a href="/arena">Humanoid basketball</a
-        ><a aria-current="page" href="/arena/carry">Ball possession</a
-        ><a href="/arena/humanoid-badminton">G1 badminton research</a>
-        <a href="/arena/dodgeball">Dodgeball footwork</a>
-        <a href="/arena/basketball">Shooting benchmark</a><a href="/arena/badminton">Badminton benchmark</a
-        ><a href="/humanoid-pass">Volleyball transfer</a
-        ><a href="/humanoid-defense">Paired contact drill</a>
-        <a href="/arena/reciprocal">Two-player exchange</a>
-        <a href="/arena/soccer">Soccer ground practice</a>
-        <a href="/arena/table-tennis">Table tennis return</a>
+      <nav class="arena-sports research-breadcrumb" aria-label="Research location">
+        <a href="/research#sports">Sports archive</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Basketball possession</span><span class="research-badge">Staged experiment</span>
       </nav>
       <section class="gym-stage" aria-label="Unitree G1 physical basketball possession step">
         <div class="gym-view">

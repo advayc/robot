@@ -13,9 +13,10 @@ site. For another OS, run python3 scripts/serve.py from this folder. Python
 3.9+ and a WebGL 2 browser with WebAssembly SIMD support are needed. All models,
 fonts, scripts and meshes are included. No package manager or account is needed.
 
-Press Run for the first walk, or Watch live demo to see all four robots. The
+Press Run for the first walk, or Live demo to see all four robots. Research
+opens separate experimental pages without cluttering the VLA workspace. The
 moon or sun in the header switches appearance. Your browser remembers the choice.
-The question mark opens the guide. Use Teach to save phrases or new joint motions.
+The question mark opens the guide. Use Teach a routine to save phrases or new joint motions.
 Export all saves them in a portable JSONL file. Export before changing browser,
 host or port if you want to keep your training.
 

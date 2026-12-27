@@ -7,6 +7,7 @@ type Page =
   | 'index'
   | 'about'
   | 'learn'
+  | 'research'
   | 'embodiments'
   | 'arena'
   | 'badminton'
