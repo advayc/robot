@@ -1,6 +1,7 @@
 {
   "modelSHA256": "5e26cb48bc5958d8f69d151fe63585962e17e7ea495fb3a997104dc4f42ab61b",
   "policySHA256": "b999d3e1aced7acda6d829224a8a390dc5d6bf9929c44aaa21eabfe7a26501a1",
+  "serviceSHA256": "bf800c23c2cd65dbb8f3bda220a94eec84f4de1cc0e0bda1e1e986e4da978c02",
   "smashSHA256": "a16f2de83fdf542b81ee89a24bad54935d080f84055c7b8a5386525fc289564e",
   "footworkSHA256": "e996927f0275ac666705f46f8817c46d87f5c51193659525fdc71f8447ed61c2",
   "calibrationSHA256": "cc4574f6a587adb5a9fd9b41182f046b1620f353f703bada26bbe563fbcc9262",
@@ -20,33 +21,33 @@
   ],
   "summary": {
     "rally": {
-      "blue": 10,
-      "orange": 2,
+      "blue": 7,
+      "orange": 5,
       "reasons": {
-        "net": 1,
-        "in": 11
+        "in": 11,
+        "net": 1
       },
-      "hits": 109,
+      "hits": 108,
       "hitsPerPoint": [
-        2,
-        11,
+        7,
+        14,
         9,
         9,
         13,
-        12,
-        11,
-        7,
-        9,
+        10,
         8,
-        9,
+        3,
+        10,
+        8,
+        8,
         9
       ],
-      "corkFace": 109,
-      "positiveNetMargins": 108,
-      "minNetMarginMetres": 0.077,
-      "meanExitSpeedMps": 9.4893,
-      "meanVerticalExitMps": 5.397,
-      "maxJointSpeedRadPerSec": 19.2282
+      "corkFace": 108,
+      "positiveNetMargins": 107,
+      "minNetMarginMetres": 0.0736,
+      "meanExitSpeedMps": 9.4929,
+      "meanVerticalExitMps": 4.9682,
+      "maxJointSpeedRadPerSec": 22.0234
     },
     "serve": {
       "blue": 12,
@@ -71,11 +72,11 @@
       ],
       "corkFace": 12,
       "positiveNetMargins": 12,
-      "minNetMarginMetres": 0.4213,
-      "meanExitSpeedMps": 9.3875,
-      "meanVerticalExitMps": 5.3614,
-      "maxJointSpeedRadPerSec": 8.8906,
-      "meanLandingErrorMetres": 0.0985
+      "minNetMarginMetres": 0.176,
+      "meanExitSpeedMps": 9.2213,
+      "meanVerticalExitMps": 4.6995,
+      "maxJointSpeedRadPerSec": 15.4153,
+      "meanLandingErrorMetres": 0.0374
     },
     "drive": {
       "blue": 12,
@@ -101,10 +102,10 @@
       "corkFace": 12,
       "positiveNetMargins": 12,
       "minNetMarginMetres": 0.1113,
-      "meanExitSpeedMps": 8.3614,
-      "meanVerticalExitMps": 2.9549,
+      "meanExitSpeedMps": 8.3649,
+      "meanVerticalExitMps": 2.9585,
       "maxJointSpeedRadPerSec": 15.7824,
-      "meanLandingErrorMetres": 0.1624
+      "meanLandingErrorMetres": 0.1656
     },
     "lift": {
       "blue": 12,
@@ -216,11 +217,11 @@
       ],
       "corkFace": 12,
       "positiveNetMargins": 12,
-      "minNetMarginMetres": 0.1548,
-      "meanExitSpeedMps": 4.4862,
-      "meanVerticalExitMps": 2.1171,
+      "minNetMarginMetres": 0.1885,
+      "meanExitSpeedMps": 4.5418,
+      "meanVerticalExitMps": 2.1493,
       "maxJointSpeedRadPerSec": 7.4154,
-      "meanLandingErrorMetres": 0.1113
+      "meanLandingErrorMetres": 0.1451
     },
     "smash": {
       "blue": 12,

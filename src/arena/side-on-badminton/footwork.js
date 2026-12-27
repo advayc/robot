@@ -57,28 +57,36 @@ function swingProgress(phase) {
   return blend(t) + 11 * (t * (1 - t)) ** 3 * (1 - 2 * t)
 }
 
+// A long retreat towards the backhand sideline leaves the front foot
+// extended across the body. Pull it in before the next lateral step.
+export function acrossBody(dx, dy) {
+  return -dx > Math.max(0.42, -1.15 * dy)
+}
+
 // A support foot is a stationary court location, independent of torso speed.
 // Set down the lead foot before transferring load to let the trailing foot pass.
 function schedule(from, to, seconds, action, start, finish) {
   const x = features(to[0] - from[0], to[1] - from[1], seconds, start, finish)
   const [dx, dy, length, , , lateral] = x
   const [stride, width, clearance, flex, transfer] = action ?? gait(x)
+  // Faster chassés use a longer, lower swing and less vertical bounce.
+  const chase = blend((length / seconds - 0.82) / 0.61)
   const n =
     length < 0.001 && start[0] === finish[0] && start[1] === finish[1]
       ? 0
       : 1 +
         Math.max(
           1,
-          Math.round(length / (0.283 - 0.062 * Math.abs(lateral) + 0.05 * stride)),
-          Math.ceil((length * Math.abs(lateral)) / 0.27),
+          Math.round(length / (0.283 - 0.062 * Math.abs(lateral) + 0.05 * stride + 0.025 * chase)),
+          Math.ceil((length * Math.abs(lateral)) / (0.27 + 0.015 * chase)),
         )
   const intensity = Math.min(1, Math.max(length / 0.26, start[2] || finish[2] ? 0.44 : 0))
-  const lift = (0.057 + 0.021 * clearance) * intensity
+  const lift = (0.057 + 0.021 * clearance - 0.023 * chase) * intensity
   // A straight forecourt lunge finishes on the racket foot. Pull that
   // leg back first on recovery. Sideways chassés still lead into travel.
   const straight = Math.abs(lateral) < 0.52
   const lunge = straight && dy > 0.16 && finish[0] < 0 && finish[1] > 0.04
-  const retreat = straight && dy < -0.12 && start[0] < 0 && start[1] > 0.04
+  const retreat = (straight || acrossBody(dx, dy)) && dy < -0.12 && start[0] < 0 && start[1] > 0.04
   const lead = lunge ? n % 2 : retreat || lateral >= 0 ? 1 : 0
   const feet = [[], []]
   const plants = []
@@ -94,7 +102,9 @@ function schedule(from, to, seconds, action, start, finish) {
     const toe =
       p === 0 || p === 1
         ? 0
-        : ((0.071 * Math.abs(0.296 * dx + 0.955 * dy)) / Math.max(0.01, length)) * (foot === 1 ? 1 : 0.26)
+        : (((0.071 + (dy < 0 ? 0.046 : 0.008) * chase) * Math.abs(0.4 * dx + 0.917 * dy)) /
+            Math.max(0.01, length)) *
+          (foot === 1 ? 1 : 0.26)
     // Match the extended plant at both ends of consecutive paths.
     const stance = p === 0 ? start : finish
     const reach =
@@ -104,9 +114,16 @@ function schedule(from, to, seconds, action, start, finish) {
       from[1] + dy * p + 0.012 + sign * (advance - 0.039) + toe + reach,
     ]
   }
-  // Invert the pelvis smoothstep so steps are spaced by distance, even
-  // through acceleration and braking.
-  const time = (p) => 0.5 - Math.sin(Math.asin(1 - 2 * clamp(p, 0, 1)) / 3)
+  // Invert the pelvis path to space foot plants by distance. Short steps
+  // use smoothstep. A chase accelerates for 24% of the time, cruises,
+  // then brakes over the matching final 24%.
+  const ramp = 0.24
+  function time(p) {
+    if (chase === 0) return 0.5 - Math.sin(Math.asin(1 - 2 * clamp(p, 0, 1)) / 3)
+    if (p > 0.5) return 1 - time(1 - p)
+    const d = Math.max(0, p) * (1 - ramp)
+    return d < ramp / 2 ? Math.sqrt(2 * ramp * d) : d + ramp / 2
+  }
   for (let i = 0; i < n; i++) {
     const foot = (lead + i) % 2
     const begin = time((i - 0.5) / (n - 1)),
@@ -118,7 +135,9 @@ function schedule(from, to, seconds, action, start, finish) {
     plants.push({ start: begin, end, foot })
   }
   return (s) => {
-    const p = s * s * (3 - 2 * s)
+    const t0 = Math.min(s, 1 - s)
+    const d = (t0 < ramp ? (t0 * t0) / (2 * ramp) : t0 - ramp / 2) / (1 - ramp)
+    const p = chase === 0 ? s * s * (3 - 2 * s) : s > 0.5 ? 1 - d : d
     const envelope = 4 * p * (1 - p) * intensity
     let load = 0.5
     const soles = feet.map((swings, foot) => {
@@ -140,7 +159,7 @@ function schedule(from, to, seconds, action, start, finish) {
           pos[0] + (dest[0] - pos[0]) * travel,
           pos[1] + (dest[1] - pos[1]) * travel,
           height,
-          2.8 * height * Math.sin(2 * Math.PI * f) * direction * free,
+          (2.8 - 1.2 * chase) * height * Math.sin(2 * Math.PI * f) * direction * free,
         ]
       }
       return [pos[0], pos[1], 0]
@@ -157,13 +176,13 @@ function schedule(from, to, seconds, action, start, finish) {
       const sway = Math.min(0.035, 0.27 * ((end - start) * seconds) ** 2)
       const edge = blend((s * seconds) / 0.16) * blend(((1 - s) * seconds) / 0.16)
       shift = (1 - 2 * foot) * sway * edge * intensity * Math.sin(Math.PI * t)
-      rise = 0.01 * Math.sin(Math.PI * t) ** 2
+      rise = (0.01 - 0.006 * chase) * Math.sin(Math.PI * t) ** 2
     }
     return {
       root: [
         from[0] + dx * p + shift,
         from[1] + dy * p,
-        start[0] + p * (finish[0] - start[0]) + envelope * (rise - 0.04 - 0.018 * flex),
+        start[0] + p * (finish[0] - start[0]) + envelope * (rise - 0.04 - 0.018 * flex + 0.002 * chase),
       ],
       soles,
       load,
