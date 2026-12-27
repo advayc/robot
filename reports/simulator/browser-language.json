@@ -1,0 +1,155 @@
+{
+  "policy_sha256": "3ef6c50d27b92d252bbc62933971f830e1abc5ccf7dfdc20fe1ff2fb83a0b7c7",
+  "encoder_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+  "n": 120,
+  "correct": {
+    "intent": 114,
+    "references": 118,
+    "comparison": 120,
+    "exact": 112
+  },
+  "exact_by_robot": {
+    "biped": 28,
+    "quad": 28,
+    "spot": 27,
+    "arms": 29
+  },
+  "errors": [
+    {
+      "robot": "biped",
+      "phrase": "please walk right over to the dot nearest the red one",
+      "expected": [
+        "go",
+        "nearest",
+        "red",
+        "none"
+      ],
+      "predicted": [
+        "go",
+        "red",
+        "",
+        "none"
+      ],
+      "confidence": 1
+    },
+    {
+      "robot": "biped",
+      "phrase": "do a front flip and land on your feet",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "stand",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.597
+    },
+    {
+      "robot": "quad",
+      "phrase": "can you howl for us",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "shake",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.501
+    },
+    {
+      "robot": "quad",
+      "phrase": "dig a hole by the green marker",
+      "expected": [
+        "unknown",
+        "green",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "go",
+        "green",
+        "",
+        "none"
+      ],
+      "confidence": 0.502
+    },
+    {
+      "robot": "spot",
+      "phrase": "let's see you sit down on your haunches",
+      "expected": [
+        "sit",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "sit",
+        "red",
+        "",
+        "none"
+      ],
+      "confidence": 1
+    },
+    {
+      "robot": "spot",
+      "phrase": "find your way to the nearest train station",
+      "expected": [
+        "unknown",
+        "nearest",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "go",
+        "nearest",
+        "",
+        "none"
+      ],
+      "confidence": 0.999
+    },
+    {
+      "robot": "spot",
+      "phrase": "read the label on that bottle",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "locate",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.754
+    },
+    {
+      "robot": "arms",
+      "phrase": "glue the red block to the green one",
+      "expected": [
+        "unknown",
+        "red",
+        "green",
+        "none"
+      ],
+      "predicted": [
+        "transfer",
+        "red",
+        "green",
+        "none"
+      ],
+      "confidence": 0.995
+    }
+  ]
+}

@@ -47,9 +47,17 @@
   <body>
     <a class="workspace-skip" href="#commands">Skip to command</a>
     <header id="bar">
-      <a class="brand" href="/" aria-label="Robot simulator home">robot</a>
+      <a class="brand" id="nav-simulator" href="/" aria-current="page" aria-label="Robot simulator home"
+        >robot</a
+      >
+      <nav class="body-switcher" aria-label="Choose a VLA robot">
+        <button data-robot="biped" aria-pressed="true">Biped</button>
+        <button data-robot="quad" aria-pressed="false">Quadruped</button>
+        <button data-robot="spot" aria-pressed="false">Spot</button>
+        <button data-robot="arms" aria-pressed="false">Twin arms</button>
+      </nav>
       <nav class="site-nav" aria-label="Main pages">
-        <a href="/" id="nav-simulator" aria-current="page">Simulator</a>
+        <a href="/learn">Learn</a>
         <a href="/arena">Sports</a>
         <a href="/research" id="nav-research">Experiments</a>
       </nav>
@@ -68,24 +76,13 @@
         </button>
       </div>
     </header>
-    <section class="workspace-selector" id="workspace-selector" aria-label="Robot selection">
-      <div class="workspace-choice">
-        <span class="workspace-label">Choose a robot</span>
-        <nav class="body-switcher" aria-label="Choose a VLA robot">
-          <button data-robot="biped" aria-pressed="true">Biped</button>
-          <button data-robot="quad" aria-pressed="false">Quadruped</button>
-          <button data-robot="spot" aria-pressed="false">Spot</button>
-          <button data-robot="arms" aria-pressed="false">Twin arms</button>
-        </nav>
+    <div id="research-body-switcher" class="research-body-switcher" hidden>
+      <span>Research pose tests</span>
+      <div class="research-body-buttons" role="group" aria-label="Research pose experiments">
+        <button id="select-go2" type="button" aria-pressed="false" disabled>Go2</button>
+        <button id="select-g1" type="button" aria-pressed="false" disabled>G1</button>
       </div>
-      <div id="research-body-switcher" class="research-body-switcher" hidden>
-        <span>Research pose tests</span>
-        <div class="research-body-buttons" role="group" aria-label="Research pose experiments">
-          <button id="select-go2" type="button" aria-pressed="false" disabled>Go2</button>
-          <button id="select-g1" type="button" aria-pressed="false" disabled>G1</button>
-        </div>
-      </div>
-    </section>
+    </div>
     <main>
       <section class="viewer" id="viewer" aria-label="3D simulation">
         <canvas
@@ -100,7 +97,7 @@
             id="variant"
             hidden
             title="Switch between the four and six motor versions"
-            aria-label="Change quadruped configuration"
+            aria-label="4 servos. Switch to 6 servos"
           >
             <span>4 servos</span><i data-icon="repeat2"></i>
           </button>
@@ -175,12 +172,9 @@
       </section>
       <aside id="rail" aria-label="Workbench">
         <section id="commands" class="pane">
-          <div class="command-intro">
-            <div class="pane-title">
-              <h2>Give an instruction</h2>
-              <span class="status" id="status" role="status" data-state="loading">Loading</span>
-            </div>
-            <p class="command-hint">Connect actions with “then” or ask what the robot sees.</p>
+          <div class="pane-title">
+            <h2>Instruction</h2>
+            <span class="status" id="status" role="status" data-state="loading">Loading</span>
           </div>
           <form class="prompt" id="command-form">
             <label class="visually-hidden" for="prompt">Instruction</label>
@@ -190,7 +184,7 @@
               rows="2"
               autocomplete="off"
               spellcheck="false"
-              placeholder="Tell the robot what to do…"
+              placeholder="Ask a question or join actions with “then”"
               enterkeyhint="go"
             >
 Walk to the red marker, then wave.</textarea>
@@ -225,18 +219,18 @@ Walk to the red marker, then wave.</textarea>
           <p id="answer" role="status" hidden></p>
           <p id="problem" role="alert" hidden></p>
           <p id="locomotion-active" class="explain" role="status" hidden></p>
-          <section class="examples" aria-label="Example instructions">
+          <section id="examples" class="examples" aria-label="Example instructions">
             <div class="row-title">
-              <h3>Try an example</h3>
-              <button id="more" class="text" title="Show more example instructions">
-                <i data-icon="refreshCw"></i>More
+              <h3 id="suggestion-title">Try a command</h3>
+              <button id="more" class="text" data-panel="library" aria-controls="library">
+                Browse all<i data-icon="arrowRight"></i>
               </button>
             </div>
-            <div id="suggestions"></div>
+            <div id="suggestions" class="command-list"></div>
           </section>
           <section class="observe">
             <div class="row-title">
-              <h3>Robot vision</h3>
+              <h3>Overhead camera</h3>
               <button class="text" data-panel="inspect">
                 Inspect joints<i data-icon="arrowUpRight"></i>
               </button>
@@ -245,7 +239,7 @@ Walk to the red marker, then wave.</textarea>
               <button
                 id="map"
                 aria-label="Switch to overhead camera"
-                title="Show overhead view and drag markers"
+                title="Drag a marker or click to switch cameras"
               >
                 <canvas id="sensor" width="288" height="288"></canvas>
               </button>
@@ -269,14 +263,33 @@ Walk to the red marker, then wave.</textarea>
               </dl>
             </div>
           </section>
-          <div class="workspace-footer-actions">
-            <button class="wide-tool command-teach" id="train" data-panel="teach">
+          <div id="workspace-actions" class="workspace-footer-actions">
+            <button id="train" data-panel="teach">
               <i data-icon="graduationCap"></i>Teach a routine
             </button>
-            <button id="tour" class="tour" disabled>
-              <i data-icon="clapperboard"></i>Live demo<i data-icon="arrowRight"></i>
-            </button>
+            <button id="tour" disabled><i data-icon="clapperboard"></i>Live demo</button>
           </div>
+        </section>
+        <section id="library" class="pane" aria-labelledby="library-title" hidden>
+          <button class="back text" data-panel="commands">
+            <i data-icon="chevronLeft"></i>Instructions
+          </button>
+          <div class="pane-title"><h2 id="library-title">Commands</h2></div>
+          <label class="command-search">
+            <i data-icon="search"></i>
+            <span class="visually-hidden">Search commands</span>
+            <input
+              id="command-search"
+              type="search"
+              placeholder="Search commands"
+              autocomplete="off"
+              enterkeyhint="search"
+              maxlength="80"
+              aria-controls="command-results"
+            />
+          </label>
+          <p id="command-count" class="explain" role="status"></p>
+          <div id="command-results"></div>
         </section>
         <section id="inspect" class="pane" hidden>
           <button class="back text" data-panel="commands">
@@ -435,61 +448,44 @@ Walk to the red marker, then wave.</textarea>
           </button>
           <div class="pane-title"><h2>Using Robot</h2></div>
           <p class="explain">
-            Choose a body, type an instruction and press Enter. Use “then” for a sequence, or “twice” to
-            repeat a motion.
+            Pick a robot and press Run. Use “then” to chain actions and “twice” to repeat one. Browse all
+            shows commands for the current robot.
           </p>
-          <h3>Walking</h3>
+          <h3>Ask, then act</h3>
           <p class="explain">
-            Try “turn right 45 degrees, then walk forward 20 cm” or “stand between green and blue”. Drag a
-            marker to move the goal, even mid-walk. Shuffle to try a fresh layout. Steps and angles are
-            approximate. Try “walk to red avoiding blue, then wave” to keep clear of a visible painted
-            marker. Leave room around both markers. This is a virtual exclusion area, not a physical
-            obstacle.
+            Ask “Which is closer, red or blue?” Then try “go there” or “face the other one”. You can also
+            say “do that again” or “green instead”. Reset clears the conversation.
           </p>
-          <h3>Speak a command</h3>
+          <h3>Move a target</h3>
           <p class="explain">
-            In a supported browser, tap the microphone and say one instruction in English. It runs when
-            you finish speaking. Tap again to cancel. Your browser may send audio to its speech service.
-            Typed commands run locally.
+            Run “follow blue for 12 seconds” and drag blue in the scene or the overhead map. Try “walk to
+            red avoiding blue” to keep clear of a painted marker. Leave room around both markers.
+            Distances and angles are approximate.
           </p>
-          <h3>Redirect while moving</h3>
+          <h3>Change your mind</h3>
           <p class="explain">
-            Edit the instruction while an ordinary run is active and press Redirect or Enter. The new
-            command replaces the rest of the current plan at the next movement boundary, without resetting
-            the robot. Resume first if paused. Stop remains immediate.
+            Edit a running instruction and press Redirect. The new plan starts after the current movement.
+            Resume first if paused. Stop interrupts immediately.
           </p>
-          <h3>Ask about the scene</h3>
+          <h3>Use the arms</h3>
           <p class="explain">
-            Ask “Where is blue?” or “Which marker is closest?” Follow up with “go there” to use that
-            answer. Try “If red is closer than blue, wave, otherwise march” or “Visit every marker”. Left
-            and right are relative to the robot. Visual measurements are estimates.
-          </p>
-          <h3>Manipulation</h3>
-          <p class="explain">
-            The arms can lift red, green and blue cubes. Try “move green to purple” or “stack red on
-            blue”. Sorting pairs red with yellow, green with purple and blue with orange. Try “build a
-            tower, then sort all the cubes” from a clear surface.
+            Try “line up green, red and blue” or “build a tower then unstack the cubes”. Sorting pairs red
+            with yellow, green with purple and blue with orange.
           </p>
           <h3>Teach a movement</h3>
           <p class="explain">
-            Open Teach, give the motion a name and choose “A new joint movement”. Adjust a joint, add a
-            pose and repeat. Preview it before training. Smaller angles help the walkers balance.
+            In Teach a routine, choose “A new joint movement”. Add a few poses, preview them and train a
+            cue. Your examples stay in this browser.
           </p>
-          <h3>What the model sees</h3>
+          <h3>How it works</h3>
           <p class="explain">
-            A local vision-language-action policy reads your text, a top-down image and the robot’s pose.
-            It picks tasks, targets and movements. MuJoCo simulates the joints, contact and gravity.
+            A neural network reads your words, an overhead image and the robot’s pose. A planner and
+            motion controllers drive the simulated joints. The model can misread unfamiliar commands.
+            <a href="/learn">Explore the model and its training</a>.
           </p>
           <p class="explain">
-            The map adds a heading arrow to the camera feed. Inspect joints to see the raw image. The
-            camera keeps the same lighting in light and dark mode. The model works with this scene’s
-            colored targets and a limited set of skills. It can misunderstand unfamiliar commands.
-          </p>
-          <h3>The robots</h3>
-          <p class="explain">
-            The two walkers were reconstructed from the original Arduino sketches. Dimensions and masses
-            are estimates. Spot and the two Franka Panda arms use models adapted from MuJoCo Menagerie.
-            <a href="/learn">See how the model works</a>.
+            Typed commands run locally. If you use the microphone, your browser may send speech to its
+            voice service. Commands run when you finish speaking. Tap again to cancel.
           </p>
           <h3>Controls</h3>
           <dl class="shortcuts">

@@ -37,9 +37,44 @@ export function trot(q: Float64Array, t: number, vx: number, vy: number, omega: 
   }
 }
 
+// Foot centers at the home angles (hip 1.04, knee -1.8). Start and end at
+// this stance so an alternating sequence can transfer weight continuously.
+const homeUpper = 1.04 - offset
+const homeLower = 1.04 - 1.8
+const homeX = -L1 * Math.sin(homeUpper) - L2 * Math.sin(homeLower)
+const homeDown = L1 * Math.cos(homeUpper) + L2 * Math.cos(homeLower)
+
+export function spotTap(q: Float64Array, side: number, fore: number, shift: number, lift: number) {
+  for (let i = 0; i < 4; i++) {
+    const left = i % 2 === 0 ? 1 : -1
+    const raised = left === side && (i < 2 ? 1 : -1) === fore ? lift : 0
+    leg(
+      q,
+      i,
+      homeX + fore * (0.08 * shift + 0.055 * raised),
+      left * 0.1108 + side * 0.06 * shift,
+      homeDown - 0.13 * raised,
+    )
+  }
+}
+
+export function spotStretch(q: Float64Array, front: number, rear: number) {
+  for (let i = 0; i < 4; i++) {
+    const lean = i < 2 ? front : rear
+    const brace = i < 2 ? rear : front
+    leg(
+      q,
+      i,
+      homeX + (i < 2 ? 1 : -1) * (0.08 * lean + 0.02 * brace),
+      i % 2 === 0 ? 0.1108 : -0.1108,
+      homeDown - 0.12 * lean + 0.035 * brace,
+    )
+  }
+}
+
 /** Quasi-static posture targets, with a weight shift before taking a paw off the floor. */
 export function spotPose(
-  kind: 'bow' | 'sit' | 'shake' | 'look' | 'dance' | 'inspect' | 'pushup',
+  kind: 'bow' | 'sit' | 'crouch' | 'shake' | 'wave' | 'look' | 'dance' | 'inspect' | 'pushup',
   f: number,
   side = 1,
 ) {
@@ -51,7 +86,10 @@ export function spotPose(
     let x = -0.022,
       y = left * 0.1108,
       z = 0.432
-    if (kind === 'sit') {
+    if (kind === 'crouch') {
+      x = homeX
+      z = 0.19
+    } else if (kind === 'sit') {
       z = fore === 1 ? 0.35 : 0.205
       x += 0.058
     } else if (kind === 'bow') {
@@ -72,13 +110,19 @@ export function spotPose(
     } else if (kind === 'dance') {
       y += 0.064 * s
       z -= 0.04 * (1 - Math.cos(f * Math.PI * 4)) + 0.023 * s * left
-    } else if (kind === 'shake') {
+    } else if (kind === 'shake' || kind === 'wave') {
       x += 0.075
       y += side * 0.08
       if (fore === 1 && left === side) {
         const power = ease(clamp((0.5 - Math.abs(0.5 - f)) * 4, 0, 1))
-        x += power * (0.22 + 0.035 * Math.sin(4 * Math.PI * f))
-        z -= power * (0.205 + 0.034 * Math.sin(6 * Math.PI * f))
+        if (kind === 'wave') {
+          x += power * 0.17
+          y += power * side * 0.084 * Math.sin(6 * Math.PI * f)
+          z -= power * 0.21
+        } else {
+          x += power * (0.22 + 0.035 * Math.sin(4 * Math.PI * f))
+          z -= power * (0.205 + 0.034 * Math.sin(6 * Math.PI * f))
+        }
       }
     }
     leg(q, i, x, y, z)

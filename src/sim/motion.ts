@@ -1,5 +1,7 @@
 import { clamp, distance, ease, wrap, type World, type Gait } from './physics'
 import { spotPose, trot } from './spot'
+import { kitPaw, performTrick } from './tricks'
+import { checkTrick, trickDuration, type Trick } from '../model/tricks'
 import type { Motor, Skill } from '../model/types'
 
 export type Frames = Generator<string, void, void>
@@ -39,22 +41,23 @@ export function* together(...tasks: Frames[]): Frames {
 export class Locomotion {
   w: World
   private velocity = [0, 0, 0, 0]
-  private crouched = false
+  private posture: 'stand' | 'sit' | 'crouch' | 'transition' = 'stand'
   constructor(w: World) {
     this.w = w
   }
   get resting() {
-    return this.crouched
+    return this.posture !== 'stand'
   }
 
   *ready(): Frames {
-    if (this.crouched) yield* this.stand()
+    if (this.resting) yield* this.stand()
   }
   *stand(): Frames {
     const w = this.w
+    this.posture = 'transition'
     yield* interpolate(w, w.kind === 'spot' ? w.m.key_ctrl : new Float64Array(w.m.nu), 0.62, 'Stand')
     yield* hold(w, 0.15, 'Balance')
-    this.crouched = false
+    this.posture = 'stand'
     this.velocity.fill(0)
   }
   private *spotCycle(vx: number, vy: number, omega: number, lift: number, label: string): Frames {
@@ -214,6 +217,29 @@ export class Locomotion {
     yield* this.stand()
   }
 
+  *trick(name: Trick, side: number, seconds?: number): Frames {
+    if (this.w.kind === 'arms') throw Error('Use the arm controller to lift both hands.')
+    checkTrick(name, this.w.kind, this.w.m.nu)
+    const duration = trickDuration(name, seconds, this.w.kind)
+    yield* this.settle()
+    if (name === 'crouch') {
+      if (this.posture !== name) {
+        const target = this.w.kind === 'spot' ? spotPose('crouch', 0) : [-0.84, 0.84, -0.84, 0.84, 0, 0]
+        this.posture = 'transition'
+        yield* interpolate(this.w, target, 0.8, 'Low crouch')
+        this.posture = name
+      }
+      return yield* hold(this.w, duration, 'Low crouch')
+    }
+    yield* this.ready()
+    // Stop can discard a generator at any tick, including mid-lift. The
+    // next walk must restore support before applying a gait in that case.
+    this.posture = 'transition'
+    yield* performTrick(this.w, name, side, duration)
+    this.posture = 'stand'
+    yield* hold(this.w, 0.18, 'Balance')
+  }
+
   *gesture(
     skill: Skill | 'highFive' | 'wag',
     side: number,
@@ -227,8 +253,10 @@ export class Locomotion {
       if (seconds) yield* hold(w, seconds, 'Stand')
       return
     }
-    if (skill === 'sit' && this.crouched) return yield* hold(w, seconds ?? 0.15, 'Sit')
-    yield* this.ready()
+    if (skill === 'sit' && this.posture === 'sit') return yield* hold(w, seconds ?? 0.15, 'Sit')
+    if (skill === 'tap' && w.kind !== 'biped') return yield* this.trick('frontTap', side, seconds)
+    if (skill === 'sit') this.posture = 'transition'
+    else yield* this.ready()
     if (w.kind === 'spot') {
       if (skill === 'march') {
         const count = steps ?? (seconds ? Math.max(1, Math.round(seconds / 0.42)) : 5)
@@ -236,29 +264,30 @@ export class Locomotion {
         yield* this.settle()
         return
       }
-      const pose = skill === 'wave' || skill === 'tap' ? 'shake' : skill
       if (
-        pose !== 'sit' &&
-        pose !== 'bow' &&
-        pose !== 'shake' &&
-        pose !== 'look' &&
-        pose !== 'dance' &&
-        pose !== 'pushup'
+        skill !== 'sit' &&
+        skill !== 'bow' &&
+        skill !== 'shake' &&
+        skill !== 'wave' &&
+        skill !== 'look' &&
+        skill !== 'dance' &&
+        skill !== 'pushup'
       )
         throw new Error('Spot cannot do that motion.')
       const name =
-        skill === 'pushup' ? 'Press' : pose === 'shake' ? 'Paw' : pose[0].toUpperCase() + pose.slice(1)
-      yield* interpolate(w, spotPose(pose, 0, side), 0.65, name)
+        skill === 'pushup' ? 'Press' : skill === 'shake' ? 'Paw' : skill[0].toUpperCase() + skill.slice(1)
+      this.posture = 'transition'
+      yield* interpolate(w, spotPose(skill, 0, side), 0.65, name)
       if (skill === 'sit') {
-        this.crouched = true
+        this.posture = 'sit'
         if (seconds) yield* hold(w, seconds, 'Sit')
         return
       }
       const frames = Math.ceil(
-        (seconds ?? (skill === 'pushup' ? 1.2 : pose === 'bow' ? 0.52 : 2.2)) / w.dt,
+        (seconds ?? (skill === 'pushup' ? 1.2 : skill === 'bow' ? 0.52 : 2.2)) / w.dt,
       )
       for (let i = 0; i < frames; i++) {
-        w.ctrl.set(spotPose(pose, (i / frames) * (pose === 'dance' ? 2 : 1), side))
+        w.ctrl.set(spotPose(skill, (i / frames) * (skill === 'dance' ? 2 : 1), side))
         yield name
       }
       yield* this.stand()
@@ -266,7 +295,7 @@ export class Locomotion {
     }
     if (w.kind === 'quad' && skill === 'sit') {
       yield* interpolate(w, [0.12, 0.84, 0.12, 0.84, 0, 0].slice(0, w.m.nu), 0.7, 'Crouch')
-      this.crouched = true
+      this.posture = 'sit'
       if (seconds) yield* hold(w, seconds, 'Sit')
       return
     }
@@ -279,6 +308,7 @@ export class Locomotion {
     const duration =
       seconds ?? (steps ? steps * 0.325 : skill === 'dance' ? 3 : skill === 'tap' ? 1.25 : 1.95)
     const ticks = Math.round(duration / w.dt)
+    this.posture = 'transition'
     for (let i = 1; i <= ticks; i++) {
       const f = i / ticks
       const envelope = ease(clamp(Math.min(f, 1 - f) * 4, 0, 1))
@@ -359,11 +389,13 @@ export class Locomotion {
             q[0] = q[2] = 0.34 * swing
             q[1] = q[3] = -0.34 * swing
             break
-          case 'tap':
           case 'wave':
-          case 'shake':
-            q[side < 0 ? 0 : 2] = -0.68 * pulse
+          case 'shake': {
+            const lift = ease(clamp((Math.min(f, 1 - f) - 0.1) / 0.15, 0, 1))
+            const sweep = skill === 'wave' ? 0.65 + 0.35 * Math.cos(8 * Math.PI * f) : 1
+            kitPaw(q, side, 1, envelope, lift * sweep)
             break
+          }
           case 'march':
             q[0] = q[3] = 0.2 * beat
             q[1] = q[2] = -0.2 * beat
@@ -379,6 +411,7 @@ export class Locomotion {
       }
       yield skill === 'highFive' ? 'High five' : skill[0].toUpperCase() + skill.slice(1)
     }
+    this.posture = 'stand'
     yield* hold(w, 0.18, 'Balance')
   }
 }

@@ -1,6 +1,7 @@
 import { fitMovement, solve, validateDemo, type Demonstration, type Movement } from './movement'
 import { parse, conditional } from './commands'
 import { checkRoutine } from './routines'
+import { isStop } from './phrasing'
 import { names, skills, SIZE, type Decision, type Observation, type Skill, type Inference } from './types'
 import type { Robot } from '../sim/physics'
 
@@ -53,8 +54,7 @@ export function validateLesson(row: Lesson): Lesson {
   if (parsed.length !== 1 || parsed[0].repeat !== 1 || parsed[0].avoid || parsed[0].routine)
     throw new Error('Use a single cue for the new phrase. Put steps and repetitions in the routine.')
   const phrase = parsed[0].text
-  if (/^(?:stop|halt|abort|cancel|freeze|do not move|stay still)$/.test(phrase))
-    throw new Error('Keep stop commands available. Choose a different cue.')
+  if (isStop(phrase)) throw new Error('Keep stop commands available. Choose a different cue.')
   const common = { robot: row.robot, phrase }
   if (row.motion !== undefined) {
     if (row.plan !== undefined || row.skill !== undefined)

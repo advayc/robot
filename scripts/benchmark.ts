@@ -1,11 +1,19 @@
 /** Fixed-seed, end-to-end evaluation through the bundled ONNX and MuJoCo WASM runtimes. */
 import { writeFile, mkdir } from 'node:fs/promises'
+import { parseArgs } from 'node:util'
 import { Director } from '../src/sim/director'
 import { distance, direction, wrap, type Point } from '../src/sim/physics'
-import { colors, halfSpan, cubeColors, pads, type Color } from '../src/model/types'
-import { makeWorld, policy, roll, type Marker } from '../tests/harness'
-const count = Number(process.argv[2] ?? 24)
-const seed = Number(process.argv[3] ?? 731911)
+import { colors, halfSpan, cubeColors, pads, type Color, type Crop } from '../src/model/types'
+import { image, makeWorld, policy, roll, type Marker } from '../tests/harness'
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: { detail: { type: 'boolean', default: false } },
+})
+const count = Number(positionals[0] ?? 24)
+const seed = Number(positionals[1] ?? 731911)
+if (positionals.length > 2 || !Number.isSafeInteger(count) || count < 1 || !Number.isSafeInteger(seed))
+  throw Error('Use npm run benchmark -- [positive count] [integer seed] [--detail]')
+const allowZoom = values.detail
 let state = seed
 const random = () => {
   state = (Math.imul(state, 1664525) + 1013904223) >>> 0
@@ -31,6 +39,7 @@ type Result = {
   yawError?: number
   liftMm?: number
   decisions?: number
+  zooms?: number
 }
 const results: Result[] = []
 const digits = (x: number) => +x.toFixed(3)
@@ -97,7 +106,20 @@ for (const body of ['biped', 'quad4', 'quad6', 'spot', 'arms'] as const) {
     }
     const item: Result = { body, command, ok: false }
     try {
-      const run = await roll(w, new Director(w, model), command, markers)
+      // Only supply a fresh rendered view when the policy requests a crop.
+      // Keep the original single-view score and seed comparable.
+      const detail = (crop: Crop) => {
+        item.zooms = (item.zooms ?? 0) + 1
+        return image(w, markers, crop)
+      }
+      const run = await roll(
+        w,
+        new Director(w, model),
+        command,
+        markers,
+        undefined,
+        allowZoom ? detail : undefined,
+      )
       item.decisions = run.decisions
       item.maxTilt = digits(deg(run.peak))
       item.seconds = digits(w.time)
@@ -128,11 +150,13 @@ await mkdir('artifacts', { recursive: true })
 const report = {
   seed,
   count,
+  ...(allowZoom ? { allowZoom } : {}),
   successful: results.filter((item) => item.ok).length,
   total: results.length,
   results,
 }
-await writeFile('artifacts/rollouts-' + seed + '.json', JSON.stringify(report, null, 2) + '\n')
+const suffix = allowZoom ? '-detail' : ''
+await writeFile('artifacts/rollouts-' + seed + suffix + '.json', JSON.stringify(report, null, 2) + '\n')
 console.log('Total', report.successful, '/', report.total)
 
 if (report.successful !== report.total) process.exitCode = 1

@@ -122,6 +122,11 @@ export function marker(color: Color, r: number) {
   // In the viewer, draw the same layout on one antialiased satin decal. The
   // darker cut edge and glancing reflection help read a pad at low angles.
   const decal = new T.ShaderMaterial({
+    // Keep the visible decal above the deck at distant camera settings.
+    // The policy uses the separate, unmodified rings on the sensor layer.
+    polygonOffset: true,
+    polygonOffsetFactor: -0.25,
+    polygonOffsetUnits: -2,
     uniforms: { paint: { value: ink.color } },
     vertexShader: `
       varying vec2 p;

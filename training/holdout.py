@@ -131,24 +131,40 @@ def normalized(phrase):
     return " ".join(re.findall("[a-z0-9]+", phrase.lower()))
 
 
+def conversation():
+    """Share the same fixed labels with the single-request browser evaluation."""
+    groups = {}
+    for line in Path(__file__).with_name("conversation_holdout.jsonl").read_text().splitlines():
+        row = json.loads(line)
+        skill, source, goal, comparison = row["expected"]
+        groups.setdefault(row["robot"], []).append((skill, row["phrase"], source, goal, comparison))
+    return groups
+
+
 @torch.no_grad()
-def measure(path):
+def measure(path, prompts=PROMPTS):
     policy = restore(path).eval()
     seen = {normalized(d.phrase) for d in make()}
     rows = []
     expected = []
-    for robot, items in PROMPTS.items():
-        for label, phrase, *order in items:
+    for robot, items in prompts.items():
+        for label, phrase, *annotation in items:
             if normalized(phrase) in seen:
                 raise ValueError(f"Duplicate phrase {phrase}")
             seen.add(normalized(phrase))
-            rows.append(Example(phrase, label, robot, *refs(phrase)))
-            expected.append(order[0] if order else "none")
+            if len(annotation) == 3:
+                source, goal, op = annotation
+            else:
+                # The original 100 prompts only annotated skill and comparison.
+                source, goal = refs(phrase)
+                op = annotation[0] if annotation else "none"
+            rows.append(Example(phrase, label, robot, source, goal))
+            expected.append(op)
     tokens, mask, body, _, _, _ = text_batch(rows)
     logits, _, slots, _, order = policy.language(tokens.float(), mask, body)
     probs = logits.softmax(1)
     counters = Counter()
-    per = {kind: 0 for kind in PROMPTS}
+    per = {kind: 0 for kind in prompts}
     errors = []
     for i, row in enumerate(rows):
         top = int(probs[i].argmax())
@@ -187,8 +203,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--conversation", action="store_true", help="Use the separate conversational set")
     args = parser.parse_args()
-    report = json.dumps(measure(args.checkpoint), indent=2)
+    prompts = conversation() if args.conversation else PROMPTS
+    report = json.dumps(measure(args.checkpoint, prompts), indent=2)
     if args.out:
         args.out.write_text(report + "\n")
     print(report)

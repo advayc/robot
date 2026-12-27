@@ -1,0 +1,27 @@
+{
+  "phrases": {
+    "n": 92,
+    "intent_correct": 92,
+    "slots_correct": 92,
+    "intent_errors": [],
+    "slot_errors": []
+  },
+  "objects": {
+    "n": 1920,
+    "missing": 0,
+    "median_error_pixels": 0.14128420315682888,
+    "p95_error_pixels": 0.44668814241886134,
+    "within_1px": 1920
+  },
+  "steering": {
+    "n": 20000,
+    "teacher_agreement": 0.9937499761581421
+  },
+  "intervention": {
+    "command": "walk over to the blue circle",
+    "mirrored_frames": 128,
+    "reflected_xy_within_1px": 128,
+    "changed_motor_action": 128,
+    "false_targets_on_blank": 0
+  }
+}

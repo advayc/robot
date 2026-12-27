@@ -62,41 +62,72 @@
       <article class="article">
         <h1>How Robot works</h1>
         <p class="lead">
-          Robot is a small vision–language–action model, or VLA. It reads your instruction, looks at the
-          scene through an overhead camera, and picks the next movement. A controller turns that choice
-          into joint targets, and a physics engine moves the robot. The interactive exercises below run
-          the same code as the simulator.
+          Robot is a physics simulator you control in English. A neural network connects what you say to
+          what the robot sees and does. That combination is called a vision–language–action model, or VLA.
         </p>
 
         <section class="prose" aria-labelledby="idea">
-          <h2 id="idea">The idea</h2>
+          <h2 id="idea">“Follow blue from 15 cm away, then bow”</h2>
           <p>
-            Large VLAs such as OpenVLA learn to map camera images and text straight to robot actions from
-            hundreds of thousands of demonstrations<a class="cite" href="#ref-1">[1]</a>. Robot keeps the
-            same three parts at a much smaller size. A pretrained sentence encoder handles the language<a
-              class="cite"
-              href="#ref-2"
-              >[2]</a
-            >, a compact network trained for this project handles vision and decisions, and hand-written
-            controllers handle balance and contact by default. Compatible walkers can also opt into a
-            learned controller. Splitting a high-level choice from low-level motion follows NaVILA, which
-            uses the same two levels for legged robots<a class="cite" href="#ref-3">[3]</a>.
+            The planner separates the two actions and saves the distance. For the first action, the
+            network identifies blue in an overhead image. The quadruped turns, steps closer or backs up to
+            keep the gap. Drag blue and the next image changes where the robot goes. After 12 seconds of
+            simulated time, the default for following, it takes a bow.
           </p>
           <p>
-            The language policy knows six colors, a fixed set of skills and four bodies. A planner
-            combines skills for commands like “Walk a square, then bow.” If you use the microphone, the
-            browser transcribes your words before the same planner reads them.
+            The network picks from a set of skills. The planner handles timing, repetition and references
+            like “the other one”. The controller shifts the quadruped’s weight and bends its legs. MuJoCo
+            simulates what happens when each foot meets the floor.
+          </p>
+          <p>
+            <a
+              class="text-link"
+              href="/?robot=quad&amp;command=Follow%20blue%20from%2015%20cm%20away%2C%20then%20bow"
+              >Try the quadruped</a
+            >
+            · <a class="text-link" href="#vision">Test the network below</a>
+          </p>
+        </section>
+
+        <section class="prose" aria-labelledby="base-training">
+          <h2 id="base-training">What did the network learn?</h2>
+          <p>
+            A pretrained MiniLM encoder<a class="cite" href="#ref-2">[2]</a> represents the words. Its
+            weights stay fixed. A smaller PyTorch network has
+            <strong>149,450 trainable parameters</strong> shared by the four robots. Training adjusts
+            those numbers to reduce errors against known answers.
+          </p>
+          <ul class="training-steps">
+            <li>
+              <strong>Language.</strong> The network saw 18,554 labeled instructions over 20 passes. They
+              include generated phrases, adapted commands from HuRIC<a class="cite" href="#ref-9">[9]</a>
+              and unsupported requests. It learns the skill, up to two targets in order, and whether to
+              choose the nearer or farther one.
+            </li>
+            <li>
+              <strong>Vision and steering.</strong> Simulated pixels teach the network to find six colors.
+              A geometric controller supplies examples of when to walk, turn or hold still. The network
+              learns to imitate those choices.
+            </li>
+            <li>
+              <strong>Grasping.</strong> Eight simulated pick-and-place demonstrations supply 3,280
+              frames. The model learns when to grip, lift and carry. Two other demonstrations are reserved
+              for testing.
+            </li>
+          </ul>
+          <p>
+            The exported ONNX model runs in your browser. It matched the action, targets and comparison on
+            <strong>112 of 120</strong> new test phrases. It still misread six unsupported requests.
+            <a class="text-link" href="/research#simulator">See the experiments</a>.
           </p>
         </section>
 
         <section class="prose" aria-labelledby="words">
           <h2 id="words">Reading the instruction</h2>
           <p>
-            First the text is split into steps at words like <em>then</em>, and amounts such as
-            <code>20 cm</code> are pulled out. Each step is broken into WordPiece tokens from the
-            encoder’s vocabulary. The encoder, all-MiniLM-L6-v2<a class="cite" href="#ref-2">[2]</a>,
-            turns every token into a 384-number vector. It stays frozen during training, so phrases it has
-            never seen still land near similar phrases it has.
+            Try changing the distance or the color. For a routine such as following a marker, the planner
+            keeps the distance and sends a simpler instruction to the network. The encoder splits the
+            words into pieces called tokens and turns each into a list of 384 numbers.
           </p>
           <div class="lab" id="tokenizer">
             <div class="lab-controls">
@@ -104,7 +135,8 @@
               <input
                 id="instruction"
                 type="text"
-                value="Walk to the farthest marker, then wave both hands"
+                value="Follow blue from 15 cm away, then bow"
+                maxlength="600"
                 autocomplete="off"
                 spellcheck="false"
               />
@@ -127,17 +159,25 @@
             step.
           </p>
           <p>
-            Drag the markers in the camera image below, or turn the robot. With the model loaded, every
-            change runs the shipped network in your browser, the same way the simulator does before each
-            step.
+            Choose a robot, load the model and drag a target. Try “face blue” and “walk to blue” with the
+            same image. For the arms, swap the colors in “stack red on green” and watch the target order
+            change.
           </p>
           <div class="lab" id="vision">
             <div class="lab-controls">
+              <label for="camera-robot" class="visually-hidden">Camera demo robot</label>
+              <select id="camera-robot">
+                <option value="biped">Biped</option>
+                <option value="quad" selected>Quadruped</option>
+                <option value="spot">Spot</option>
+                <option value="arms">Twin arms</option>
+              </select>
               <label for="command" class="visually-hidden">Command for the camera demo</label>
               <input
                 id="command"
                 type="text"
-                value="walk to blue"
+                value="go to blue"
+                maxlength="600"
                 autocomplete="off"
                 spellcheck="false"
               />
@@ -150,28 +190,31 @@
                   height="96"
                   aria-label="Overhead camera image. Drag a colored marker to move it."
                 ></canvas>
-                <label for="heading" style="display: block; margin-top: 0.8rem">Robot heading</label>
-                <input id="heading" type="range" min="-180" max="180" value="0" step="5" />
+                <div id="camera-heading">
+                  <label for="heading">Robot heading</label>
+                  <input id="heading" type="range" min="-180" max="180" value="0" step="5" />
+                </div>
               </div>
               <div>
                 <dl class="readout" aria-live="polite">
-                  <dt>Task</dt>
+                  <dt>Model input</dt>
+                  <dd id="out-input">—</dd>
+                  <dt>Skill</dt>
                   <dd id="out-task">Load the model to see it</dd>
-                  <dt>Target</dt>
+                  <dt>Targets</dt>
                   <dd id="out-target">None</dd>
                   <dt>Detected</dt>
                   <dd id="out-seen">None</dd>
-                  <dt>Confidence</dt>
+                  <dt>Skill score</dt>
                   <dd id="out-conf">None</dd>
                 </dl>
-                <div class="motors" aria-label="Steering actions"></div>
+                <div class="motors" aria-label="Steering actions" hidden></div>
                 <p class="lab-error" id="vision-error" hidden></p>
               </div>
             </div>
             <p class="lab-note">
-              The image is the flat test camera used by the automated checks. The simulator renders the
-              same view from its 3D scene. The robot sits at the center and the triangle shows where it
-              faces.
+              This demo shows the first model request on a flat test image. In the simulator, the 3D scene
+              supplies the image. The heading arrow is drawn after inference.
             </p>
           </div>
         </section>
@@ -179,14 +222,13 @@
         <section class="prose" aria-labelledby="moving">
           <h2 id="moving">Turning a choice into motion</h2>
           <p>
-            A steering action is a whole step, not a single motor command. Predicting short chunks of
-            motion instead of one tiny command at a time makes movement steadier, an idea studied in ACT<a
+            Each steering choice runs a short sequence of joint targets. Researchers have also explored
+            grouping actions in ACT<a class="cite" href="#ref-4">[4]</a>. For the Arduino robots, each
+            step replays a gait whose spline knots were tuned in simulation with CMA-ES<a
               class="cite"
-              href="#ref-4"
-              >[4]</a
-            >. For the Arduino robots, each step replays a gait whose spline knots were tuned in
-            simulation with CMA-ES<a class="cite" href="#ref-5">[5]</a>. Spot uses a diagonal trot, and
-            the arms use inverse kinematics with a learned grip profile.
+              href="#ref-5"
+              >[5]</a
+            >. Spot uses a diagonal trot, and the arms use inverse kinematics with a learned grip profile.
           </p>
           <p>
             The controller writes joint targets and MuJoCo<a class="cite" href="#ref-6">[6]</a> integrates
@@ -200,12 +242,12 @@
             >.
           </p>
           <details class="research-note-details">
-            <summary>Separate research: G1 articulated pose test</summary>
+            <summary>G1 pose experiment</summary>
             <p>
               The official G1 model is a separate pose-only body. Its original 29 position servos execute
               a verified shallow squat and return while MuJoCo computes ground contacts. The displayed
-              mesh transforms, joint feedback, height, tilt and sole contact pads come from actual
-              physics. This is not learned humanoid locomotion or hardware control.
+              mesh transforms, joint feedback, height, tilt and sole contact pads come from the
+              simulation.
             </p>
             <figure class="learning-diagram">
               <div
@@ -223,136 +265,6 @@
               </div>
             </figure>
           </details>
-        </section>
-
-        <section class="prose" id="learned-control" aria-labelledby="learned-title">
-          <h2 id="learned-title">Learned control and GPU training</h2>
-          <p>
-            The new controller is separate from the language network. The VLA and planner decide what to
-            do; the optional PPO controller reads the robot’s live position, velocity and joint state,
-            then predicts a bounded target for each actuator. MuJoCo advances the body and returns new
-            observations. Existing gait and inverse-kinematics controllers stay available and remain the
-            default.
-          </p>
-          <figure class="learning-diagram">
-            <div
-              class="diagram-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="Scrollable control loop diagram"
-            >
-              <img
-                src="./runtime/diagrams/control-loop.svg"
-                width="1080"
-                height="640"
-                alt="Instruction and RGB image feed the VLA and planner. A controller check chooses the default gait or optional ONNX PPO. Both send joint targets to MuJoCo WASM, which returns camera and live-state observations."
-                loading="lazy"
-              />
-            </div>
-            <figcaption>Language selects movement; physics and feedback close the loop.</figcaption>
-          </figure>
-          <p>
-            A compatible export is checked against the selected robot’s model hash, joint order, timestep,
-            bounds and qualified skills. Reset a matching walker, open
-            <strong>Teach → Continuous locomotion</strong>, load its bundled policy, then enable qualified
-            movements explicitly. Try <code>Walk forward 20 cm, then stand</code>. A one-second trial is
-            available without enabling the new controller; a successful trial is not a general stability
-            guarantee.
-          </p>
-          <p>
-            While an ordinary command is running, <strong>Redirect</strong> replaces its remaining plan at
-            the next movement boundary. The planner can also keep clear of a visible colored floor marker.
-            These are bounded language and route constraints, not general obstacle recognition or physical
-            collision guarantees.
-          </p>
-
-          <h3>Where the computation runs</h3>
-          <figure class="learning-diagram">
-            <div
-              class="diagram-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="Scrollable training and deployment diagram"
-            >
-              <img
-                src="./runtime/diagrams/training-pipeline.svg"
-                width="1080"
-                height="640"
-                alt="Colab simulation worlds supply transitions and rewards to the PPO optimizer, which can run on NVIDIA CUDA. Checkpoint and export ONNX and a robot manifest, validate the exact export, then import it into a browser worker using WebGPU or WASM. MuJoCo simulation in the browser remains WASM."
-                loading="lazy"
-              />
-            </div>
-            <figcaption>
-              Colab trains and qualifies a model. The browser runs the exported model locally.
-            </figcaption>
-          </figure>
-          <dl class="compute-notes">
-            <div>
-              <dt>NVIDIA CUDA · training</dt>
-              <dd>
-                PyTorch can place the PPO network and optimizer on a selected Colab GPU. CPU MuJoCo
-                physics remains CPU-based even when the optimizer uses CUDA.
-              </dd>
-            </div>
-            <div>
-              <dt>MuJoCo Warp · batched physics</dt>
-              <dd>
-                The opt-in Warp backend uses CUDA to simulate parallel worlds. A real Colab NVIDIA Tesla
-                T4 check compiled Warp CUDA kernels and completed one PPO update across four worlds (256
-                transitions). Its exact ONNX export passed 16/16 separate CPU MuJoCo holdout trials. This
-                is a small integration proof, not a GPU speed benchmark or evidence that the earlier
-                bundled CPU policies were trained on CUDA.
-              </dd>
-            </div>
-            <div>
-              <dt>WebGPU / WASM · deployment</dt>
-              <dd>
-                ONNX Runtime Web chooses WebGPU when available and falls back to WASM. This is not CUDA,
-                and browser MuJoCo physics stays in WASM.
-              </dd>
-            </div>
-          </dl>
-          <h3>Train a custom controller</h3>
-          <ol class="training-steps">
-            <li>
-              In the repository, run <code>python scripts/package_locomotion.py</code> to create the small
-              public training kit.
-            </li>
-            <li>
-              Open the
-              <a
-                href="https://colab.research.google.com/github/advayc/vla-sim/blob/main/notebooks/Learned_locomotion.ipynb"
-                >Colab locomotion notebook</a
-              >, select a GPU runtime for CUDA and upload the kit. Start with the bounded budget in the
-              notebook.
-            </li>
-            <li>
-              Train from the fitted gait initialization or from scratch, save checkpoints to resume, and
-              export the ONNX and JSON manifest. The publication gate tests the actual exported model on
-              held-out simulator runs.
-            </li>
-            <li>
-              Download the files and report before disconnecting Colab. Import the matching ONNX and JSON
-              together in the simulator and enable only the qualified skills.
-            </li>
-          </ol>
-          <p>
-            <a class="text-link" href="https://github.com/advayc/vla-sim/blob/main/docs/locomotion.md"
-              >Training, commands and validation guide</a
-            >
-            ·
-            <a
-              class="text-link"
-              href="https://github.com/advayc/vla-sim/blob/main/docs/continuous-browser.md"
-              >Controller import guide</a
-            >
-          </p>
-          <p class="learning-evidence">
-            Current evidence: four separate pilot controllers each passed eight forward and eight stand
-            trials in held-out CPU MuJoCo/ONNX tests. A separate six-servo quadruped export passed eight
-            trials each of seven movement skills. These are simulation-specific tests, not a guarantee for
-            arbitrary commands, other robots, running, jumping or real hardware.
-          </p>
         </section>
 
         <section class="prose" id="train" aria-labelledby="training">
@@ -377,7 +289,7 @@
               Squares are your poses. The line is the fitted trajectory the robot would follow.
             </p>
           </div>
-          <p>Three ways to teach, from lightest to heaviest:</p>
+          <p>Choose the kind of example you want to teach.</p>
           <ul>
             <li>
               <strong>Teach a phrase.</strong> Pair a new phrase with a routine such as “walk forward 10
@@ -394,17 +306,154 @@
               from the Teach panel.
             </li>
           </ul>
-          <pre class="commands"><code>python3.11 -m venv .venv
+          <pre
+            class="commands"
+            tabindex="0"
+            role="region"
+            aria-label="Local training commands"
+          ><code>python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python training/train.py --examples robot-examples.jsonl --out artifacts/mine</code></pre>
           <p>
             The full steps are in the
-            <a class="text-link" href="https://github.com/advayc/vla-sim/blob/main/docs/training.md"
+            <a class="text-link" href="https://github.com/advayc/robot/blob/main/docs/training.md"
               >training guide</a
-            >. The base model was trained on commands from the HuRIC corpus<a class="cite" href="#ref-9"
-              >[9]</a
-            >, simulated Panda pick-and-place episodes and generated scenes.
+            >. Your local cues and poses stay in this browser until you export them.
           </p>
+        </section>
+
+        <section class="prose" id="learned-control" aria-labelledby="learned-title">
+          <h2 id="learned-title">Learned control and GPU training</h2>
+          <p>
+            On compatible walkers you can try a separate controller trained with reinforcement learning.
+            It reads position, velocity and joint state, then predicts a target for each actuator. The
+            language model still chooses the task. The simulator uses the standard gaits until you enable
+            this option.
+          </p>
+          <figure class="learning-diagram">
+            <div
+              class="diagram-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Scrollable control loop diagram"
+            >
+              <img
+                src="./runtime/diagrams/control-loop.svg"
+                width="1080"
+                height="640"
+                alt="Instruction and RGB image feed the VLA and planner. A controller check chooses the default gait or optional ONNX PPO. Both send joint targets to MuJoCo WASM, which returns camera and live-state observations."
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              The controller adjusts the joints using feedback from each simulated step.
+            </figcaption>
+          </figure>
+          <p>
+            A compatible export is checked against the selected robot’s model hash, joint order, timestep,
+            bounds and qualified skills. Reset a matching walker, open
+            <strong>Teach → Continuous locomotion</strong>, load its bundled policy, then enable qualified
+            movements explicitly. Try <code>Walk forward 20 cm, then stand</code>. A one-second trial is
+            available without enabling the new controller; a successful trial is not a general stability
+            guarantee.
+          </p>
+          <p>
+            While an ordinary command is running, <strong>Redirect</strong> replaces its remaining plan at
+            the next movement boundary. The planner can also keep clear of a visible colored floor marker.
+            These are bounded language and route constraints, not general obstacle recognition or physical
+            collision guarantees.
+          </p>
+
+          <details class="controller-training">
+            <summary>Train a custom walking controller on a GPU</summary>
+            <h3>Where the computation runs</h3>
+            <figure class="learning-diagram">
+              <div
+                class="diagram-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Scrollable training and deployment diagram"
+              >
+                <img
+                  src="./runtime/diagrams/training-pipeline.svg"
+                  width="1080"
+                  height="640"
+                  alt="Colab simulation worlds supply transitions and rewards to the PPO optimizer, which can run on NVIDIA CUDA. Checkpoint and export ONNX and a robot manifest, validate the exact export, then import it into a browser worker using WebGPU or WASM. MuJoCo simulation in the browser remains WASM."
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                Colab trains and qualifies a model. The browser runs the exported model locally.
+              </figcaption>
+            </figure>
+            <dl class="compute-notes">
+              <div>
+                <dt>NVIDIA CUDA · training</dt>
+                <dd>
+                  PyTorch can place the PPO network and optimizer on a selected Colab GPU. CPU MuJoCo
+                  physics remains CPU-based even when the optimizer uses CUDA.
+                </dd>
+              </div>
+              <div>
+                <dt>MuJoCo Warp · batched physics</dt>
+                <dd>
+                  The opt-in Warp backend uses CUDA to simulate parallel worlds. A real Colab NVIDIA Tesla
+                  T4 check compiled Warp CUDA kernels and completed one PPO update across four worlds (256
+                  transitions). Its exact ONNX export passed 16/16 separate CPU MuJoCo holdout trials.
+                  This is a small integration proof, not a GPU speed benchmark or evidence that the
+                  earlier bundled CPU policies were trained on CUDA.
+                </dd>
+              </div>
+              <div>
+                <dt>WebGPU / WASM · deployment</dt>
+                <dd>
+                  ONNX Runtime Web chooses WebGPU when available and falls back to WASM. This is not CUDA,
+                  and browser MuJoCo physics stays in WASM.
+                </dd>
+              </div>
+            </dl>
+            <h3>Train a custom controller</h3>
+            <ol class="training-steps">
+              <li>
+                In the repository, run <code>python scripts/package_locomotion.py</code> to create the
+                small public training kit.
+              </li>
+              <li>
+                Open the
+                <a
+                  href="https://colab.research.google.com/github/advayc/robot/blob/main/notebooks/Learned_locomotion.ipynb"
+                  >Colab locomotion notebook</a
+                >, select a GPU runtime for CUDA and upload the kit. Start with the bounded budget in the
+                notebook.
+              </li>
+              <li>
+                Train from the fitted gait initialization or from scratch, save checkpoints to resume, and
+                export the ONNX and JSON manifest. The publication gate tests the actual exported model on
+                held-out simulator runs.
+              </li>
+              <li>
+                Download the files and report before disconnecting Colab. Import the matching ONNX and
+                JSON together in the simulator and enable only the qualified skills.
+              </li>
+            </ol>
+            <p>
+              <a class="text-link" href="https://github.com/advayc/robot/blob/main/docs/locomotion.md"
+                >Training, commands and validation guide</a
+              >
+              ·
+              <a
+                class="text-link"
+                href="https://github.com/advayc/robot/blob/main/docs/continuous-browser.md"
+                >Controller import guide</a
+              >
+            </p>
+            <p class="learning-evidence">
+              Four separate pilot controllers each passed eight forward and eight stand trials in held-out
+              CPU MuJoCo/ONNX tests. A separate six-servo quadruped export passed eight trials each of
+              seven movement skills. These are simulation-specific tests, not a guarantee for arbitrary
+              commands, other robots, running, jumping or real hardware.
+            </p>
+          </details>
         </section>
 
         <section class="prose" aria-labelledby="limits">
@@ -413,7 +462,7 @@
             Robot works with a known camera, a clean floor and six colors. It cannot recognize everyday
             objects or hold an open conversation, and a high confidence score can still be wrong. The
             Arduino models are estimates built from the original sketches. The
-            <a class="text-link" href="https://github.com/advayc/vla-sim/blob/main/docs/validation.md"
+            <a class="text-link" href="https://github.com/advayc/robot/blob/main/docs/validation.md"
               >validation notes</a
             >
             list the tests and the failures found along the way.
@@ -422,6 +471,11 @@
 
         <section class="prose" aria-labelledby="refs">
           <h2 id="refs">References</h2>
+          <p>
+            Related work includes OpenVLA<a class="cite" href="#ref-1">[1]</a> on learning from
+            demonstrations and NaVILA<a class="cite" href="#ref-3">[3]</a> on separating language
+            decisions from legged locomotion.
+          </p>
           <ol class="refs">
             <li id="ref-1">
               M. J. Kim et al. “OpenVLA: An Open-Source Vision-Language-Action Model.” 2024.
@@ -483,9 +537,9 @@
         </nav>
         <nav aria-label="Project">
           <h2>Project</h2>
-          <a href="https://github.com/advayc/vla-sim">Source code</a>
-          <a href="https://github.com/advayc/vla-sim/blob/main/docs/validation.md">Validation</a>
-          <a href="https://github.com/advayc/vla-sim/blob/main/notebooks/Fine_tune.ipynb">Notebook</a>
+          <a href="https://github.com/advayc/robot">Source code</a>
+          <a href="https://github.com/advayc/robot/blob/main/docs/validation.md">Validation</a>
+          <a href="https://github.com/advayc/robot/blob/main/notebooks/Fine_tune.ipynb">Notebook</a>
         </nav>
         <nav aria-label="Original builds">
           <h2>Original builds</h2>

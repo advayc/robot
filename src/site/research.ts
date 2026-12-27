@@ -1,7 +1,8 @@
 import './shell'
 import './research.css'
-import phrases from '../../reports/phrases.json'
-import vision from '../../reports/development.json'
+import phrases from '../../reports/simulator/browser-language.json'
+import previous from '../../reports/simulator/baseline-browser-language.json'
+import vision from '../../reports/simulator/development.json'
 import adaptation from '../../reports/adaptation.json'
 import team from '../../training/half_court/team-report.json'
 import rebound from '../../training/half_court/rebound-report.json'
@@ -24,22 +25,31 @@ type Series = {
 }
 
 const byRobot = ['Biped', 'Quadruped', 'Spot', 'Twin arms']
+function language(name: string, report: typeof phrases, note: string): Series {
+  const { biped, quad, spot, arms } = report.exact_by_robot
+  const perRobot = report.n / byRobot.length
+  return {
+    name,
+    note,
+    labels: byRobot,
+    measurements: [biped, quad, spot, arms],
+    unit: '/ ' + perRobot,
+    digits: 0,
+    maximum: perRobot,
+  }
+}
 const runs: Record<string, Series[]> = {
   simulator: [
-    {
-      name: 'Instructions understood',
-      note: `The base model matched the skill and references on ${phrases.correct.exact} of ${phrases.n} held-out phrases. This evaluates language before any movement.`,
-      labels: byRobot,
-      measurements: [
-        phrases.exact_by_robot.biped,
-        phrases.exact_by_robot.quad,
-        phrases.exact_by_robot.spot,
-        phrases.exact_by_robot.arms,
-      ],
-      unit: '/ 25',
-      digits: 0,
-      maximum: 25,
-    },
+    language(
+      'Conversational commands',
+      phrases,
+      `In the browser, the retrained model matched the action, target order and comparison on ${phrases.correct.exact} of ${phrases.n} new phrases. The earlier model matched ${previous.correct.exact}. Both misread six of 20 unsupported requests. This tests language before motion planning.`,
+    ),
+    language(
+      'Same commands before retraining',
+      previous,
+      `The previous weights matched ${previous.correct.exact} of ${previous.n} phrases. Each robot had 25 supported and five unsupported requests. Neither model trained on these exact phrases.`,
+    ),
     {
       name: 'Policy checks',
       note: 'Each check uses a separate development set. Vision counts objects within one pixel. Steering compares the output with a teacher.',

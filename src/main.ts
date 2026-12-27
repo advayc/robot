@@ -9,25 +9,15 @@ import { names, type Decision } from './model/types'
 import { loadWorld } from './sim/load'
 import type { Robot, World } from './sim/physics'
 import type { Clause } from './model/commands'
+import { isStop } from './model/phrasing'
 import { Recording } from './recording'
 import { Playback } from './playback'
 import { Inspector } from './inspection'
 import { Lessons } from './lessons'
 import { ControllerPanel } from './locomotion-panel'
-import { demos, descriptions, examples, labels, startCommands } from './catalog'
-import {
-  all,
-  button,
-  byId,
-  errorText,
-  field,
-  icon,
-  makeButton,
-  message,
-  mountIcons,
-  pressed,
-  setIcon,
-} from './ui'
+import { CommandLibrary } from './command-library'
+import { demos, descriptions, labels, startCommands } from './catalog'
+import { all, button, byId, errorText, field, icon, message, mountIcons, pressed, setIcon } from './ui'
 
 mountIcons()
 const prompt = field('prompt')
@@ -36,7 +26,7 @@ const quality = byId<HTMLInputElement>('quality')
 const robots = all<HTMLButtonElement>('[data-robot]')
 const panels = all<HTMLButtonElement>('[data-panel]')
 const cameras = all<HTMLButtonElement>('[data-view]')
-type Panel = 'commands' | 'guide' | 'inspect' | 'teach'
+type Panel = 'library' | 'commands' | 'guide' | 'inspect' | 'teach'
 type State = 'loading' | 'ready' | 'running' | 'paused' | 'done' | 'error' | 'stopped'
 class Redirected extends Error {}
 
@@ -89,11 +79,10 @@ class Lab {
   private poseSessions: Partial<Record<PoseKind, PoseSession>> = {}
   private variant: 4 | 6 = 4
   private loaded = false
-  private examplePage = 0
+  private library = new CommandLibrary((text) => this.quickRun(text))
   private touring = false
   private motion = ''
   private phase = ''
-  private decisionCount = 0
   private moved = false
   private tourStep = 0
   private controller = new ControllerPanel(
@@ -113,6 +102,9 @@ class Lab {
     const first = pose === 'quad' || pose === 'spot' || pose === 'arms' ? pose : 'biped'
     await Promise.all([this.change(first), this.lessons.initialize()])
     this.loaded = true
+    // A lesson can prefill an example. Only an explicit Run starts motion.
+    const command = new URLSearchParams(location.search).get('command')
+    if (command?.trim() && command.length <= prompt.maxLength) this.input(command)
     this.state('ready')
     if (pose === 'go2' || pose === 'g1') await this.openPose(pose)
   }
@@ -122,6 +114,8 @@ class Lab {
     statusEl.dataset.state = status
     statusEl.textContent = statusText[status]
     const active = this.running || this.touring
+    byId('examples').hidden = active
+    byId('workspace-actions').hidden = active
     this.instructionControls()
     button('speak').disabled =
       !this.available && !(this.running && !this.touring && !this.controllerTrial)
@@ -229,8 +223,9 @@ class Lab {
     this.recording = undefined
     this.robot = kind
     const url = new URL(location.href)
-    if (!tour && url.searchParams.has('robot')) {
+    if (!tour && (this.loaded || url.searchParams.has('robot'))) {
       url.searchParams.set('robot', kind)
+      if (this.loaded) url.searchParams.delete('command')
       history.replaceState(history.state, '', url)
     }
     this.state('loading')
@@ -238,12 +233,19 @@ class Lab {
     byId('name').textContent = names[kind]
     byId('description').textContent = descriptions[kind]
     button('variant').hidden = kind !== 'quad'
+    const switchTo = this.variant === 4 ? 6 : 4
     button('variant').querySelector('span')!.textContent = this.variant + ' servos'
+    button('variant').title = 'Switch to ' + switchTo + ' servos'
+    button('variant').setAttribute(
+      'aria-label',
+      this.variant + ' servos. Switch to ' + switchTo + ' servos',
+    )
     button('trail').hidden = kind === 'arms'
     robots.forEach((el) => pressed(el, el.dataset.robot === kind))
     for (const pose of ['go2', 'g1']) pressed(button('select-' + pose), false)
-    this.examplePage = 0
-    this.suggestions()
+    this.library.reset(kind, this.variant)
+    button('map').toggleAttribute('data-draggable', kind !== 'arms')
+    button('map').title = kind === 'arms' ? 'Switch cameras' : 'Drag a marker or click to switch cameras'
     this.input(startCommands[kind])
     message('problem', '')
     message('answer', '')
@@ -278,6 +280,7 @@ class Lab {
     }
     this.recording = undefined
     w.reset(cubes)
+    this.library.reset(w.kind, this.variant)
     this.driver = new Director(w, this.lessons.teacher)
     this.lessons.teach(false)
     this.stage.reset(shuffle)
@@ -290,25 +293,19 @@ class Lab {
     message('answer', '')
   }
 
-  private suggestions() {
-    const k = this.robot,
-      offset = this.examplePage * 3
-    const suggestions = examples[k].slice(offset, offset + 3).map((text) => {
-      const item = makeButton(text, 'example', () => this.quickRun(text))
-      item.disabled = !this.available
-      item.append(icon('arrowRight'))
-      return item
-    })
-    byId('suggestions').replaceChildren(...suggestions)
-  }
   private instructionControls() {
     const redirect = this.running && !this.touring && !this.controllerTrial
     const el = button('run')
+    const text = prompt.value.trim()
+    const interrupt = redirect && isStop(text)
     const label = redirect ? 'Redirect' : 'Run'
     if (el.textContent?.trim() !== label) el.replaceChildren(icon('play'), document.createTextNode(label))
-    el.hidden = this.touring
     el.title = redirect ? 'Replace the remaining instruction at a movement boundary' : ''
-    const text = prompt.value.trim()
+    el.hidden =
+      this.touring ||
+      this.controllerTrial ||
+      interrupt ||
+      (redirect && (!text || text === (this.queuedInstruction ?? this.activeInstruction)))
     el.disabled = redirect
       ? !text || text === (this.queuedInstruction ?? this.activeInstruction)
       : !this.available || !text
@@ -318,6 +315,7 @@ class Lab {
     if (this.controllerTrial) return
     if (this.running && !this.touring) {
       const text = prompt.value.trim()
+      if (isStop(text)) return this.cancel()
       if (!text || text === (this.queuedInstruction ?? this.activeInstruction)) return
       this.queuedInstruction = text
       this.instructionControls()
@@ -346,6 +344,7 @@ class Lab {
   }
   private show(panel: Panel, scroll = true) {
     this.voice.cancel()
+    const previous = this.panel
     this.panel = panel
     for (const el of all('#rail .pane')) el.hidden = el.id !== panel
     panels.forEach((btn) => {
@@ -354,7 +353,11 @@ class Lab {
     byId('rail').scrollTop = 0
     this.inspector.inspect(panel === 'inspect')
     this.lessons.teach(panel === 'teach')
-    if (panel === 'commands') this.input(prompt.value)
+    if (panel === 'commands') {
+      this.input(prompt.value)
+      if (previous === 'library') button('more').focus({ preventScroll: true })
+    }
+    if (panel === 'library') this.library.open()
     if (scroll && matchMedia('(max-width:800px)').matches) {
       const top = byId('viewer').offsetTop
       if (window.scrollY > top) window.scrollTo(0, top)
@@ -362,6 +365,10 @@ class Lab {
   }
   private view(value?: View) {
     if (value) this.stage.setView(value)
+    button('map').setAttribute(
+      'aria-label',
+      this.stage.view === 'top' ? 'Switch to orbit camera' : 'Switch to overhead camera',
+    )
     byId('viewer').classList.toggle('closeup', this.robot === 'arms' && this.stage.view === 'follow')
     cameras.forEach((el) => pressed(el, el.dataset.view === this.stage.view))
   }
@@ -388,6 +395,7 @@ class Lab {
     this.touring = false
     byId('film-status').hidden = true
     if (interrupted) {
+      message('answer', '')
       this.state('stopped')
       this.progress('Stopped', '')
     }
@@ -404,14 +412,16 @@ class Lab {
     void this.run()
   }
   private onDecision = (d: Decision, clause: Clause, index: number, total: number) => {
-    this.inspector.decision(d)
-    this.decisionCount++
+    this.inspector.decision(d, clause.label)
     this.motion = d.movement
       ? 'Learned movement'
       : d.program
         ? 'Learned routine'
         : (clause.label ?? labels[d.skill])
-    this.phase = total > 1 ? 'Step ' + (index + 1) + ' / ' + total : ''
+    const goal = d.targets[0]?.color
+    this.phase = [total > 1 ? 'Step ' + (index + 1) + ' of ' + total : '', goal]
+      .filter(Boolean)
+      .join(' · ')
     this.progress(this.motion, this.phase)
   }
   private async run(): Promise<boolean> {
@@ -428,7 +438,6 @@ class Lab {
     this.recording = recording
     this.playback.onStep = (phase) => recording.sample(phase)
     this.running = true
-    this.decisionCount = 0
     this.playback.label = ''
     this.motion = ''
     this.phase = ''
@@ -463,8 +472,10 @@ class Lab {
       check()
       this.running = false
       recording.completed = !!actions && w.time > start
+      const answered = w.time === start && !byId('answer').hidden
+      if (!this.touring && actions) this.library.completed(instruction, this.driver, answered)
       this.state(actions ? 'done' : 'stopped')
-      if (w.time === start && !byId('answer').hidden) byId('progress').hidden = true
+      if (answered) byId('progress').hidden = true
       else
         this.progress(
           actions ? actions + ' action' + (actions > 1 ? 's' : '') + ' completed' : 'Stopped',
@@ -484,6 +495,7 @@ class Lab {
       this.queuedInstruction = undefined
       this.state('error')
       byId('progress').hidden = true
+      message('answer', '')
       message('problem', errorText(e), true)
       return false
     } finally {
@@ -511,7 +523,6 @@ class Lab {
     this.queuedInstruction = undefined
     this.motion = 'Controller trial'
     this.phase = ''
-    this.decisionCount = 0
     message('problem', '')
     message('answer', '')
     this.state('running')
@@ -540,6 +551,7 @@ class Lab {
       this.controllerTrial = false
       this.state('error')
       byId('progress').hidden = true
+      message('answer', '')
       message('problem', errorText(e), true)
     } finally {
       if (token === this.generation) {
@@ -584,8 +596,8 @@ class Lab {
       if (changed) {
         this.stage.sync()
         this.progress(
-          this.playback.label || this.motion,
-          this.phase || this.decisionCount + ' decision' + (this.decisionCount === 1 ? '' : 's'),
+          this.motion || this.playback.label,
+          this.phase || (this.playback.label === this.motion ? '' : this.playback.label),
         )
       }
       if (changed || this.stage.dirty || this.running) this.inspector.update(now)
@@ -671,6 +683,7 @@ class Lab {
       anchor.click()
       setTimeout(() => URL.revokeObjectURL(url), 5000)
     }
+    this.stage.bindMap(byId<HTMLCanvasElement>('sensor'))
     button('map').onclick = () => this.view(this.stage.view === 'top' ? 'orbit' : 'top')
     button('pause').onclick = () => this.pause()
     document.addEventListener('visibilitychange', () => {
@@ -699,10 +712,6 @@ class Lab {
       prompt.focus()
     }
     button('stop').onclick = () => this.cancel()
-    button('more').onclick = () => {
-      this.examplePage = (this.examplePage + 1) % Math.ceil(examples[this.robot].length / 3)
-      this.suggestions()
-    }
     button('tour').onclick = () =>
       void this.tour().catch((e) => {
         this.cancel()

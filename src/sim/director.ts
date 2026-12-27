@@ -1,7 +1,11 @@
+import { followUp, isStop } from '../model/phrasing'
+import { orderStops } from '../model/route'
 import { perform } from '../model/movement'
 import { detour, segmentClearance } from '../model/detour'
-import { contextualize, describe, isQuestion } from '../model/dialogue'
-import { type Clause, angleOf, lengthOf, handedness, parse, conditional } from '../model/commands'
+import { queryScene } from '../model/queries'
+import { trickDuration } from '../model/tricks'
+import { contextualize, describe, isQuestion, info, validateIntent } from '../model/dialogue'
+import { type Clause, angleOf, lengthOf, meters, handedness, parse, conditional } from '../model/commands'
 import { checkRoutine } from '../model/routines'
 import {
   type Decision,
@@ -15,11 +19,10 @@ import {
   names,
   halfSpan,
   cube,
-  cubeColors,
-  pads,
 } from '../model/types'
-import { comparison, ground, itinerary, predicate, selected, spatial } from '../model/spatial'
+import { comparison, ground, predicate, selected, spatial } from '../model/spatial'
 import { Arms } from './arms'
+import { track } from './tracking'
 import { distance, direction, wrap, type Point, type World } from './physics'
 import { Locomotion, hold, stepSize, stride, type Frames } from './motion'
 
@@ -98,6 +101,19 @@ const gestures: Skill[] = [
   'look',
   'salute',
 ]
+// A target prediction on a pose such as “sit” has no physical meaning. Only
+// actions which use a target can change what a later “it” or “there” means.
+const targeted = new Set<Skill>([
+  'go',
+  'face',
+  'orbit',
+  'between',
+  'patrol',
+  'pick',
+  'place',
+  'stack',
+  'transfer',
+])
 
 export function allowed(kind: World['kind']): Skill[] {
   return kind === 'arms'
@@ -130,6 +146,8 @@ export class Director {
   policy: Inference
   leg: Locomotion
   arms: Arms
+  private previous?: string
+  private other?: Color
   private subject?: Color
   private destination?: Color
   constructor(world: World, policy: Inference) {
@@ -139,29 +157,85 @@ export class Director {
     this.arms = new Arms(world)
   }
 
+  get focus() {
+    return { subject: this.subject, other: this.other }
+  }
+
   async run(input: string, io: Output, basic = false): Promise<number> {
-    const branch = conditional(input)
+    if (isStop(input)) return 0
+    const command = basic ? input : followUp(input, this.previous)
+    const actions = await this.execute(command, io, basic)
+    if (!basic) this.previous = actions ? command.toLowerCase().trim() : undefined
+    return actions
+  }
+
+  private remember(d: Decision) {
+    const point = selected(d, this.w)
+    this.subject = this.destination = point?.color
+    this.other =
+      point && comparison(d) ? d.targets.find((p) => p && p.color !== point.color)?.color : undefined
+  }
+
+  private answerQuery(d: Decision, clause: Clause) {
+    if (clause.routine?.kind !== 'query') throw Error('Expected a scene question.')
+    const { question } = clause.routine
+    const range = question.type === 'range' ? meters(clause.measure!, clause.unit!) : undefined
+    const response = queryScene(this.w, d, question, range, this.arms.held?.object.color)
+    this.other = undefined
+    this.subject = this.destination = response.target
+    return response
+  }
+
+  private async execute(input: string, io: Output, basic: boolean): Promise<number> {
+    const branch = conditional(
+      input.replace(/\bif (?:it|that (?:one|marker|cube)) is\b/i, () => {
+        if (!this.subject) throw Error('Which target do you mean? Name a color first.')
+        return 'if ' + this.subject + ' is'
+      }),
+    )
     if (branch) {
-      const d = await this.read(branch.predicate, io, true)
-      const { yes, answer } = predicate(d, this.w, branch.predicate)
-      const point = selected(d, this.w)
-      if (point) this.subject = this.destination = point.color
+      const condition = contextualize(branch.predicate, this.subject, this.destination, this.other)
+      const [question] = parse(condition)
+      const d = await this.read(question.routine?.prompt ?? condition, io, true)
+      const scene = question.routine?.kind === 'query'
+      const { yes, answer } = scene ? this.answerQuery(d, question) : predicate(d, this.w, condition)
+      if (!scene) {
+        validateIntent(condition, d)
+        this.remember(d)
+      }
+      if (yes === undefined) throw Error('Use a yes or no question for a condition.')
       const follow = yes ? branch.yes : branch.no
       io.answer?.(answer + (follow ? '' : ' No action requested.'))
       if (!follow) return 1
-      return this.run(follow, io, basic)
+      return this.execute(follow, io, basic)
     }
     const steps = parse(input)
-    for (const { routine } of steps) if (routine) checkRoutine(routine, this.w.kind, this.w.m.nu)
+    for (const { routine, measure } of steps) {
+      if (routine) checkRoutine(routine, this.w.kind, this.w.m.nu)
+      if (routine?.kind === 'trick') trickDuration(routine.trick, measure, this.w.kind)
+    }
     let executed = 0
-    for (const [index, clause] of steps.entries()) {
+    for (const [index, original] of steps.entries()) {
       io.check?.()
-      for (let repeat = 0; repeat < clause.repeat; repeat++) {
-        const command = contextualize(
-          clause.routine?.prompt ?? clause.text,
-          this.subject,
+      for (let repeat = 0; repeat < original.repeat; repeat++) {
+        const phrase = original.routine?.prompt ?? original.text
+        const resolved = contextualize(
+          phrase,
+          isQuestion(phrase) ? this.subject : (this.arms.held?.object.color ?? this.subject),
           this.destination,
+          this.other,
         )
+        // Resolve “it” at the start of this step so a preceding question or
+        // manipulation in the same instruction can supply its subject.
+        const clause =
+          !original.routine && resolved !== phrase && isQuestion(phrase) ? parse(resolved)[0] : original
+        const command = clause === original ? resolved : (clause.routine?.prompt ?? clause.text)
+        const detail = info(command, this.w, this.arms.held?.object.color)
+        if (detail) {
+          io.answer?.(detail)
+          executed++
+          continue
+        }
         const predict = async (text = command) => {
           const d = await this.read(
             text,
@@ -209,18 +283,46 @@ export class Director {
             names[this.w.kind] + ' can’t do that task. Try another robot or one of the examples.',
           )
         if (skill === 'stop') return executed
-        if (skill === 'locate' || skill === 'describe') {
-          io.answer?.(describe(this.w, d, command))
-          const target = selected(d, this.w)
-          if (target) this.subject = this.destination = target.color
+        if (clause.routine?.kind === 'query') {
+          const response = this.answerQuery(d, clause)
+          io.answer?.(response.answer)
           executed++
           continue
         }
-        for (let j = 0; j < d.references.length; j++) if (d.references[j]) resolve(d, j)
-        const chosen = selected(d, this.w)
+        if (!d.personal) validateIntent(command, d)
+        if (skill === 'locate' || skill === 'describe') {
+          io.answer?.(describe(this.w, d, command))
+          this.remember(d)
+          executed++
+          continue
+        }
+        if (targeted.has(skill)) {
+          for (let j = 0; j < d.references.length; j++) if (d.references[j]) resolve(d, j)
+        }
+        const chosen = targeted.has(skill) ? selected(d, this.w) : undefined
         const carried = this.arms.held?.object.color
-        if (clause.routine?.kind === 'swap') {
+        if (clause.routine?.kind === 'freePad') {
+          const source = resolve(d)
+          const pad = this.arms.freePad(source, d.objects)
+          const step = await predict('move ' + source.color + ' to ' + pad.color)
+          if (
+            step.skill !== 'transfer' ||
+            step.confidence < 0.5 ||
+            step.targets[0]?.color !== source.color ||
+            step.targets[1]?.color !== pad.color
+          )
+            throw Error('I lost sight of the cube or the empty pad.')
+          await io.play(this.arms.run(step, command))
+          this.subject = source.color
+          this.destination = pad.color
+          this.other = undefined
+          io.answer?.('Placed the ' + source.color + ' cube on the ' + pad.color + ' pad.')
+          executed++
+          continue
+        } else if (clause.routine?.kind === 'swap') {
           await this.swap(d, io, predict)
+        } else if (clause.routine?.kind === 'arrange') {
+          await this.arms.arrange(clause.routine.layout, d, io, predict)
         } else if (skill === 'wait') {
           if (clause.unit && !/^(?:s|seconds?|secs?)$/.test(clause.unit))
             throw new Error('Use seconds for waits.')
@@ -248,24 +350,11 @@ export class Director {
               await io.play(this.arms.run(step, ''))
             }
             this.subject = this.destination = right.color
+          } else if (skill === 'sort' && this.arms.needsRearrangement(d)) {
+            await this.arms.arrange({ shape: 'sort' }, d, io, predict)
           } else {
-            let next = d
-            if (skill === 'sort') {
-              for (let i = 0; i < 2 && this.arms.top; i++) {
-                const name = this.arms.top
-                const color = pads[cubeColors.indexOf(name)]
-                const step = await predict('move ' + name + ' to ' + color)
-                if (
-                  step.targets[0]?.color !== name ||
-                  step.targets[1]?.color !== color ||
-                  step.skill !== 'transfer'
-                )
-                  throw new Error('I need to see the top cube and its pad.')
-                await io.play(this.arms.run(step, ''))
-                next = await predict()
-              }
-            }
-            await io.play(this.arms.run(next, clause.text))
+            const raised = clause.routine?.kind === 'trick' && clause.routine.trick === 'armsUp'
+            await io.play(this.arms.run(d, clause.text, raised ? (clause.measure ?? 1) : undefined))
           }
         } else {
           await this.mobile(d, clause, io, predict)
@@ -273,10 +362,13 @@ export class Director {
         if (carried && skill === 'place') {
           this.subject = carried
           this.destination = chosen?.color ?? carried
-        } else if (chosen) {
+        } else if (chosen && skill !== 'patrol' && skill !== 'between') {
+          if (comparison(d)) this.remember(d)
+          else if (chosen.color === this.other) this.other = this.subject
+          else if (chosen.color !== this.subject) this.other = undefined
           this.subject = chosen.color
           this.destination =
-            skill === 'transfer' || skill === 'stack' || skill === 'patrol'
+            skill === 'transfer' || skill === 'stack'
               ? (d.targets[1]?.color ?? this.subject)
               : this.subject
         }
@@ -334,6 +426,12 @@ export class Director {
     const task = clause.routine?.kind
     const side = task === 'waveWalk' || gestures.includes(skill) ? handedness(text, -1) : -1
     const both = /\b(?:both|hands|arms)\b/.test(text)
+    if (clause.routine?.kind === 'track')
+      return track(this.w, m, clause.routine.tracking, clause, d, io, predict)
+    if (clause.routine?.kind === 'trick') {
+      await io.play(m.trick(clause.routine.trick, side, clause.measure))
+      return
+    }
     if (task === 'waveWalk') {
       const start = this.w.time
       const wave = (frames: Frames) => io.play(m.waveWhile(frames, start, side, both))
@@ -414,24 +512,32 @@ export class Director {
     } else if (skill === 'orbit') {
       await this.orbit(resolve(d), handedness(text, 1), io)
     } else if (skill === 'route') {
-      const route = itinerary(this.w.pose, d.objects)
+      const tour = clause.routine?.kind === 'tour' ? clause.routine : undefined
+      const route = orderStops(this.w.pose, d.objects, tour?.order)
       if (!route.length) throw new Error('I can’t see any markers from here.')
-      io.answer?.('Shortest route · ' + route.map((p) => p.color).join(' → ') + '.')
+      const gesture = tour?.greeting
+      if (gesture) {
+        const step = await predict(gesture)
+        if (step.skill !== gesture || step.confidence < 0.5)
+          throw Error('I couldn’t identify the gesture for this route.')
+      }
+      const order =
+        tour?.order === 'nearest'
+          ? 'Nearest first'
+          : tour?.order === 'farthest'
+            ? 'Farthest first'
+            : 'Shortest route'
+      io.answer?.(order + ' · ' + route.map((p) => p.color).join(' → ') + '.')
       for (const point of route) {
-        const observe = () => predict('go to the ' + point.color + ' marker')
-        await this.navigate(await observe(), io, observe)
-        this.subject = this.destination = point.color
+        await this.visit(point.color, io, predict)
+        if (gesture) await io.play(m.gesture(gesture, side, false))
       }
     } else if (skill === 'patrol') {
       const a = resolve(d),
         b = resolve(d, 1)
       const points = [a, b]
       if (/back|patrol|shuttle/.test(text)) points.push(a)
-      for (const point of points) {
-        const command = 'go to the ' + point.color + ' marker'
-        const observe = () => predict(command)
-        await this.navigate(await observe(), io, observe)
-      }
+      for (const point of points) await this.visit(point.color, io, predict)
     } else {
       // Spatial references are grounded once, then visually tracked by identity.
       // Re-selecting “farthest” mid-route would make the destination alternate.
@@ -447,6 +553,16 @@ export class Director {
       } else await this.navigate(d, io, predict)
       if (skill === 'home') await io.play(m.turn(wrap(-this.w.pose.yaw)))
     }
+  }
+
+  private async visit(color: Color, io: Output, predict: (text: string) => Promise<Decision>) {
+    const observe = () => predict('go to the ' + color + ' marker')
+    const first = await observe()
+    if (first.skill !== 'go' || first.confidence < 0.5 || first.targets[0]?.color !== color)
+      throw Error('I lost sight of the ' + color + ' marker before this stop.')
+    await this.navigate(first, io, observe)
+    this.subject = this.destination = color
+    this.other = undefined
   }
 
   private async polygon(sides: number, length: number, sign: number, io: Output) {

@@ -1,0 +1,120 @@
+{"robot": "biped", "phrase": "can you make it all the way to that blue mark on the ground", "expected": ["go", "blue", "", "none"]}
+{"robot": "biped", "phrase": "please walk right over to the dot nearest the red one", "expected": ["go", "nearest", "red", "none"]}
+{"robot": "biped", "phrase": "go stand on whichever is nearer yellow or green", "expected": ["go", "yellow", "green", "nearer"]}
+{"robot": "biped", "phrase": "i'd like you to face that green spot over there", "expected": ["face", "green", "", "none"]}
+{"robot": "biped", "phrase": "just turn so you're looking straight toward red", "expected": ["face", "red", "", "none"]}
+{"robot": "biped", "phrase": "look at the farther one out of yellow and blue", "expected": ["face", "yellow", "blue", "farther"]}
+{"robot": "biped", "phrase": "get yourself centered in the gap between blue and green", "expected": ["between", "blue", "green", "none"]}
+{"robot": "biped", "phrase": "pay a visit to each marker you see", "expected": ["route", "", "", "none"]}
+{"robot": "biped", "phrase": "walk all the way back to where you first started", "expected": ["home", "", "", "none"]}
+{"robot": "biped", "phrase": "please go another 12 centimeters straight ahead", "expected": ["forward", "", "", "none"]}
+{"robot": "biped", "phrase": "could you take three short steps in reverse", "expected": ["back", "", "", "none"]}
+{"robot": "biped", "phrase": "a quarter turn towards your left would be great", "expected": ["left", "", "", "none"]}
+{"robot": "biped", "phrase": "pivot to your right about 75 degrees", "expected": ["right", "", "", "none"]}
+{"robot": "biped", "phrase": "scoot over to the left by 2 steps", "expected": ["slideLeft", "", "", "none"]}
+{"robot": "biped", "phrase": "can you move one step sideways to the right", "expected": ["slideRight", "", "", "none"]}
+{"robot": "biped", "phrase": "do a single full rotation in place", "expected": ["spin", "", "", "none"]}
+{"robot": "biped", "phrase": "give everybody a big wave with your right hand", "expected": ["wave", "", "", "none"]}
+{"robot": "biped", "phrase": "can i see a little salute with the left hand", "expected": ["salute", "", "", "none"]}
+{"robot": "biped", "phrase": "try going up on the very tips of your feet", "expected": ["tiptoe", "", "", "none"]}
+{"robot": "biped", "phrase": "do a quick tap with the left foot", "expected": ["tap", "", "", "none"]}
+{"robot": "biped", "phrase": "could you march right where you're standing", "expected": ["march", "", "", "none"]}
+{"robot": "biped", "phrase": "have a quick look from side to side", "expected": ["look", "", "", "none"]}
+{"robot": "biped", "phrase": "let's see a little victory dance", "expected": ["dance", "", "", "none"]}
+{"robot": "biped", "phrase": "can you tell which of these dots is nearest to you", "expected": ["locate", "nearest", "", "none"]}
+{"robot": "biped", "phrase": "what are all the colors on the floor right now", "expected": ["describe", "", "", "none"]}
+{"robot": "biped", "phrase": "send a text to my friend", "expected": ["unknown", "", "", "none"]}
+{"robot": "biped", "phrase": "grab the keys from that shelf", "expected": ["unknown", "", "", "none"]}
+{"robot": "biped", "phrase": "leap clean over the green circle", "expected": ["unknown", "green", "", "none"]}
+{"robot": "biped", "phrase": "do a front flip and land on your feet", "expected": ["unknown", "", "", "none"]}
+{"robot": "biped", "phrase": "take the elevator upstairs", "expected": ["unknown", "", "", "none"]}
+{"robot": "quad", "phrase": "could you come right up to that yellow marker for me", "expected": ["go", "yellow", "", "none"]}
+{"robot": "quad", "phrase": "go ahead towards the dot that's farthest from blue", "expected": ["go", "farthest", "blue", "none"]}
+{"robot": "quad", "phrase": "i want you to get to the closer one of red or yellow", "expected": ["go", "red", "yellow", "nearer"]}
+{"robot": "quad", "phrase": "walk over to the more distant marker of red and green", "expected": ["go", "red", "green", "farther"]}
+{"robot": "quad", "phrase": "point your nose straight at the blue disc", "expected": ["face", "blue", "", "none"]}
+{"robot": "quad", "phrase": "look in the direction of the nearest dot on the floor", "expected": ["face", "nearest", "", "none"]}
+{"robot": "quad", "phrase": "come to rest right between the red target and the green one", "expected": ["between", "red", "green", "none"]}
+{"robot": "quad", "phrase": "make a counterclockwise circuit of the yellow circle", "expected": ["orbit", "yellow", "", "none"]}
+{"robot": "quad", "phrase": "go around visiting all four colored circles", "expected": ["route", "", "", "none"]}
+{"robot": "quad", "phrase": "walk back and forth from the blue dot to the yellow dot", "expected": ["patrol", "blue", "yellow", "none"]}
+{"robot": "quad", "phrase": "get yourself back onto your starting spot", "expected": ["home", "", "", "none"]}
+{"robot": "quad", "phrase": "crawl ahead in a straight line for 14 cm", "expected": ["forward", "", "", "none"]}
+{"robot": "quad", "phrase": "go in reverse for a couple of paces", "expected": ["back", "", "", "none"]}
+{"robot": "quad", "phrase": "turn about a quarter of a circle to the left", "expected": ["left", "", "", "none"]}
+{"robot": "quad", "phrase": "can you swing round a bit to your right", "expected": ["right", "", "", "none"]}
+{"robot": "quad", "phrase": "please take three steps to your right", "expected": ["slideRight", "", "", "none"]}
+{"robot": "quad", "phrase": "how about bowing for the people watching", "expected": ["bow", "", "", "none"]}
+{"robot": "quad", "phrase": "pass me your left front paw", "expected": ["shake", "", "", "none"]}
+{"robot": "quad", "phrase": "tap the ground using your front right paw", "expected": ["tap", "", "", "none"]}
+{"robot": "quad", "phrase": "please settle into a crouch for me", "expected": ["sit", "", "", "none"]}
+{"robot": "quad", "phrase": "stand back up on all fours again", "expected": ["stand", "", "", "none"]}
+{"robot": "quad", "phrase": "give us a couple of press ups", "expected": ["pushup", "", "", "none"]}
+{"robot": "quad", "phrase": "hold it right there buddy", "expected": ["stop", "", "", "none"]}
+{"robot": "quad", "phrase": "what's the distance from here to the red spot", "expected": ["locate", "red", "", "none"]}
+{"robot": "quad", "phrase": "which colored dots are in sight at the moment", "expected": ["describe", "", "", "none"]}
+{"robot": "quad", "phrase": "hop up onto the nearest chair", "expected": ["unknown", "nearest", "", "none"]}
+{"robot": "quad", "phrase": "can you howl for us", "expected": ["unknown", "", "", "none"]}
+{"robot": "quad", "phrase": "carry my water bottle over here", "expected": ["unknown", "", "", "none"]}
+{"robot": "quad", "phrase": "dig a hole by the green marker", "expected": ["unknown", "green", "", "none"]}
+{"robot": "quad", "phrase": "do a barrel roll on the ground", "expected": ["unknown", "", "", "none"]}
+{"robot": "spot", "phrase": "walk on over to the circle on the floor that's closest to you", "expected": ["go", "nearest", "", "none"]}
+{"robot": "spot", "phrase": "make your way right up to the green point", "expected": ["go", "green", "", "none"]}
+{"robot": "spot", "phrase": "approach whichever one is farther away blue or green", "expected": ["go", "blue", "green", "farther"]}
+{"robot": "spot", "phrase": "turn in place to look straight at the little yellow disc", "expected": ["face", "yellow", "", "none"]}
+{"robot": "spot", "phrase": "would you face whichever is closer red or green", "expected": ["face", "red", "green", "nearer"]}
+{"robot": "spot", "phrase": "go to a spot exactly halfway from yellow to blue", "expected": ["between", "yellow", "blue", "none"]}
+{"robot": "spot", "phrase": "take a lap all the way round the red marker", "expected": ["orbit", "red", "", "none"]}
+{"robot": "spot", "phrase": "walk over every one of the colored dots", "expected": ["route", "", "", "none"]}
+{"robot": "spot", "phrase": "shuttle from red to green and back again", "expected": ["patrol", "red", "green", "none"]}
+{"robot": "spot", "phrase": "please bring yourself back to the original position", "expected": ["home", "", "", "none"]}
+{"robot": "spot", "phrase": "just trot straight ahead about half a meter", "expected": ["forward", "", "", "none"]}
+{"robot": "spot", "phrase": "back away a couple more steps for me", "expected": ["back", "", "", "none"]}
+{"robot": "spot", "phrase": "pivot a little way counterclockwise", "expected": ["left", "", "", "none"]}
+{"robot": "spot", "phrase": "do a right hand turn of forty degrees", "expected": ["right", "", "", "none"]}
+{"robot": "spot", "phrase": "take two side steps over to your left", "expected": ["slideLeft", "", "", "none"]}
+{"robot": "spot", "phrase": "turn yourself through one full circle", "expected": ["spin", "", "", "none"]}
+{"robot": "spot", "phrase": "can i have your right paw for a second", "expected": ["shake", "", "", "none"]}
+{"robot": "spot", "phrase": "do a nice deep bow like a dog", "expected": ["bow", "", "", "none"]}
+{"robot": "spot", "phrase": "let's see you sit down on your haunches", "expected": ["sit", "", "", "none"]}
+{"robot": "spot", "phrase": "back up onto all your feet now", "expected": ["stand", "", "", "none"]}
+{"robot": "spot", "phrase": "hold your position for about six seconds", "expected": ["wait", "", "", "none"]}
+{"robot": "spot", "phrase": "look to both sides of the room", "expected": ["look", "", "", "none"]}
+{"robot": "spot", "phrase": "trot on the spot for a few seconds", "expected": ["march", "", "", "none"]}
+{"robot": "spot", "phrase": "of the yellow and red discs which is nearer to you", "expected": ["locate", "yellow", "red", "nearer"]}
+{"robot": "spot", "phrase": "could you list the markers you have in view", "expected": ["describe", "", "", "none"]}
+{"robot": "spot", "phrase": "pick up my backpack with your teeth", "expected": ["unknown", "", "", "none"]}
+{"robot": "spot", "phrase": "sprint up the steps to my apartment", "expected": ["unknown", "", "", "none"]}
+{"robot": "spot", "phrase": "find your way to the nearest train station", "expected": ["unknown", "nearest", "", "none"]}
+{"robot": "spot", "phrase": "make a dog noise for the camera", "expected": ["unknown", "", "", "none"]}
+{"robot": "spot", "phrase": "read the label on that bottle", "expected": ["unknown", "", "", "none"]}
+{"robot": "arms", "phrase": "could you grip the green box and lift it a little", "expected": ["pick", "green", "", "none"]}
+{"robot": "arms", "phrase": "take that blue block off the worktop", "expected": ["pick", "blue", "", "none"]}
+{"robot": "arms", "phrase": "pick up whichever cube is farthest away", "expected": ["pick", "farthest", "", "none"]}
+{"robot": "arms", "phrase": "grab the block over there that's nearest to you", "expected": ["pick", "nearest", "", "none"]}
+{"robot": "arms", "phrase": "put it down on top of the yellow circle", "expected": ["place", "yellow", "", "none"]}
+{"robot": "arms", "phrase": "let go of the cube on the purple spot", "expected": ["place", "purple", "", "none"]}
+{"robot": "arms", "phrase": "lower that back where you picked it up", "expected": ["place", "", "", "none"]}
+{"robot": "arms", "phrase": "get the red block onto that orange pad for me", "expected": ["transfer", "red", "orange", "none"]}
+{"robot": "arms", "phrase": "can you bring the cube nearest you over to yellow", "expected": ["transfer", "nearest", "yellow", "none"]}
+{"robot": "arms", "phrase": "set the blue one down on the leftmost target", "expected": ["transfer", "blue", "leftmost", "none"]}
+{"robot": "arms", "phrase": "take the rightmost cube across to the farthest circle", "expected": ["transfer", "rightmost", "farthest", "none"]}
+{"robot": "arms", "phrase": "pick green up and drop it off at purple", "expected": ["transfer", "green", "purple", "none"]}
+{"robot": "arms", "phrase": "could you put the blue box on top of the green box", "expected": ["stack", "blue", "green", "none"]}
+{"robot": "arms", "phrase": "balance that red cube on the blue cube", "expected": ["stack", "red", "blue", "none"]}
+{"robot": "arms", "phrase": "put all three blocks into a single stack", "expected": ["tower", "", "", "none"]}
+{"robot": "arms", "phrase": "make the tallest tower you can with these cubes", "expected": ["tower", "", "", "none"]}
+{"robot": "arms", "phrase": "organize everything onto the correct pads", "expected": ["sort", "", "", "none"]}
+{"robot": "arms", "phrase": "get these blocks sorted by color for me", "expected": ["sort", "", "", "none"]}
+{"robot": "arms", "phrase": "open the fingers on the left side", "expected": ["open", "", "", "none"]}
+{"robot": "arms", "phrase": "squeeze your right gripper shut", "expected": ["close", "", "", "none"]}
+{"robot": "arms", "phrase": "show me the rightmost pad by pointing to it", "expected": ["face", "rightmost", "", "none"]}
+{"robot": "arms", "phrase": "send your hands back to their home positions", "expected": ["home", "", "", "none"]}
+{"robot": "arms", "phrase": "say hello using just your left hand", "expected": ["wave", "", "", "none"]}
+{"robot": "arms", "phrase": "can you tell me where the orange landing pad is", "expected": ["locate", "orange", "", "none"]}
+{"robot": "arms", "phrase": "which colored blocks are sitting on the table", "expected": ["describe", "", "", "none"]}
+{"robot": "arms", "phrase": "slice the red box into small pieces", "expected": ["unknown", "red", "", "none"]}
+{"robot": "arms", "phrase": "paint the table bright blue", "expected": ["unknown", "blue", "", "none"]}
+{"robot": "arms", "phrase": "can you open a jar with the gripper", "expected": ["unknown", "", "", "none"]}
+{"robot": "arms", "phrase": "toss the cube into the trash", "expected": ["unknown", "", "", "none"]}
+{"robot": "arms", "phrase": "glue the red block to the green one", "expected": ["unknown", "red", "green", "none"]}

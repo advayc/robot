@@ -13,14 +13,20 @@ site. For another OS, run python3 scripts/serve.py from this folder. Python
 3.9+ and a WebGL 2 browser with WebAssembly SIMD support are needed. All models,
 fonts, scripts and meshes are included. No package manager or account is needed.
 
-Press Run for the first walk, or Live demo to see all four robots. Sports opens
-basketball and badminton. Experiments includes training notes and older trials. The
-moon or sun in the header switches appearance. Your browser remembers the choice.
-The question mark opens the guide. Use Teach a routine to save phrases or new joint motions.
-Export all saves them in a portable JSONL file. Export before changing browser,
-host or port if you want to keep your training.
+Press Run for the first walk, or Live demo to see all four robots. Browse all
+searches the selected robot's commands. Try the quadruped with "Follow blue
+from 15 cm away, then bow". Drag blue in the scene or on the overhead map.
+Ask "Which is closer, red or green?" and then "Face the other one".
 
-To try a fine-tuned example, choose Teach, then Import file. Select the file
+Learn shows how the neural network sees the scene and chooses a skill. Sports
+opens basketball and badminton. Experiments includes training notes and older
+trials. The question mark opens the guide.
+
+Use Teach a routine to save phrases or new joint motions. Export all saves
+them in a portable JSONL file. Export before changing browser, host or port
+if you want to keep your training.
+
+To try a fine-tuned example, choose Teach a routine, then Import file. Select
 examples/tuned.onnx in this folder. Ask the biped to "take the oath" or the
 arms to "conduct the orchestra". Choose Restore original to switch back.
 
@@ -45,8 +51,7 @@ def pack(name, patterns, message=None):
     files = set()
     for pattern in patterns:
         found = {
-            p for p in ROOT.glob(pattern)
-            if p.is_file() and not p.is_symlink() and p.name != ".DS_Store"
+            p for p in ROOT.glob(pattern) if p.is_file() and not p.is_symlink() and p.name != ".DS_Store"
         }
         if not found:
             raise FileNotFoundError(pattern)
@@ -96,6 +101,7 @@ if __name__ == "__main__":
             "Robot-training",
             [
                 "training/*.py",
+                "training/conversation_holdout.jsonl",
                 "training/replay/huric.jsonl",
                 "training/replay/panda.npz",
                 "training/replay/README.md",
@@ -114,6 +120,8 @@ if __name__ == "__main__":
                 "docs/training.md",
                 "docs/research.md",
                 "docs/validation.md",
+                "docs/phase2-control.md",
+                "reports/simulator/*.json",
                 "reports/adaptation.json",
                 "reports/camera-492611.json",
                 "reports/camera-982047.json",

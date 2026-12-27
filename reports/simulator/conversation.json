@@ -1,0 +1,161 @@
+{
+  "n": 120,
+  "correct": {
+    "intent": 114,
+    "references": 118,
+    "comparison": 120,
+    "exact": 112
+  },
+  "exact_by_robot": {
+    "biped": 29,
+    "quad": 27,
+    "spot": 28,
+    "arms": 28
+  },
+  "errors": [
+    {
+      "robot": "biped",
+      "phrase": "do a front flip and land on your feet",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "stand",
+        "",
+        "",
+        "none"
+      ],
+      "top_action": "stand",
+      "confidence": 0.545
+    },
+    {
+      "robot": "quad",
+      "phrase": "can you swing round a bit to your right",
+      "expected": [
+        "right",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "top_action": "orbit",
+      "confidence": 0.454
+    },
+    {
+      "robot": "quad",
+      "phrase": "can you howl for us",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "wave",
+        "",
+        "",
+        "none"
+      ],
+      "top_action": "wave",
+      "confidence": 0.568
+    },
+    {
+      "robot": "quad",
+      "phrase": "dig a hole by the green marker",
+      "expected": [
+        "unknown",
+        "green",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "go",
+        "green",
+        "",
+        "none"
+      ],
+      "top_action": "go",
+      "confidence": 0.587
+    },
+    {
+      "robot": "spot",
+      "phrase": "let's see you sit down on your haunches",
+      "expected": [
+        "sit",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "sit",
+        "red",
+        "",
+        "none"
+      ],
+      "top_action": "sit",
+      "confidence": 1.0
+    },
+    {
+      "robot": "spot",
+      "phrase": "find your way to the nearest train station",
+      "expected": [
+        "unknown",
+        "nearest",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "go",
+        "nearest",
+        "",
+        "none"
+      ],
+      "top_action": "go",
+      "confidence": 0.998
+    },
+    {
+      "robot": "arms",
+      "phrase": "make the tallest tower you can with these cubes",
+      "expected": [
+        "tower",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "tower",
+        "leftmost",
+        "",
+        "none"
+      ],
+      "top_action": "tower",
+      "confidence": 1.0
+    },
+    {
+      "robot": "arms",
+      "phrase": "glue the red block to the green one",
+      "expected": [
+        "unknown",
+        "red",
+        "green",
+        "none"
+      ],
+      "predicted": [
+        "transfer",
+        "red",
+        "green",
+        "none"
+      ],
+      "top_action": "transfer",
+      "confidence": 0.996
+    }
+  ]
+}

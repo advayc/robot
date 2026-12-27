@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import subprocess
+from collections import Counter
 
 import numpy as np
 import onnxruntime as ort
@@ -13,10 +14,11 @@ import pytest
 import torch
 from demonstrations import align_hand, csv_hand, read
 from gaits import TASKS, controls
+from holdout import PROMPTS, conversation, measure, normalized
 from language import HIDDEN, LENGTH
 from movement import configuration, fit
 from network import SIZE
-from phrases import COLORS, MOTORS, ROBOTS, SKILLS
+from phrases import COLORS, MOTORS, ROBOTS, SKILLS, make
 from safetensors.torch import save_model
 from sources import MODEL, ROOT
 from train import CHECKPOINT, export, extra_data, restore
@@ -49,6 +51,34 @@ def test_export_matches_released_checkpoint_and_text_encoder():
         assert len(actual) == len(expected)
         for x, y in zip(actual, expected):
             np.testing.assert_allclose(x, y.numpy(), rtol=0.002, atol=0.0006)
+
+
+def test_released_instruction_corpus_and_conversation_split():
+    training = make()
+    stats = json.loads((CHECKPOINT.parent / "training.json").read_text())
+    assert len(training) == stats["train_commands"]
+    assert Counter(row.skill for row in training) == stats["skills"]
+    prompts = conversation()
+    assert set(prompts) == set(ROBOTS)
+    existing = {normalized(text) for group in PROMPTS.values() for _, text, *_ in group}
+    for group in prompts.values():
+        assert len(group) == 30 and sum(row[0] == "unknown" for row in group) == 5
+        assert not existing.intersection(normalized(row[1]) for row in group)
+    # measure also rejects duplicates after case and punctuation normalization,
+    # including examples that were used to train a different robot.
+    report = measure(CHECKPOINT, prompts)
+    published = json.loads((ROOT / "reports/simulator/conversation.json").read_text())
+    for key in ("n", "correct", "exact_by_robot"):
+        assert report[key] == published[key]
+    with pytest.raises(ValueError, match="Duplicate phrase"):
+        measure(CHECKPOINT, {"biped": [("go", training[0].phrase.upper() + "!")]})
+
+
+def test_adaptation_report_identifies_the_bundled_models():
+    report = json.loads((ROOT / "reports/adaptation.json").read_text())
+    assert report["base_sha256"] == hashlib.sha256((MODEL / "policy.onnx").read_bytes()).hexdigest()
+    assert report["output_sha256"] == hashlib.sha256((ROOT / report["output"]).read_bytes()).hexdigest()
+    assert report["training_recall"]["recalled"] == report["training"]["custom"]
 
 
 def test_custom_classes_round_trip(tmp_path):
@@ -132,6 +162,8 @@ def test_gait_knots_reproduce_every_control(robot):
     "example",
     [
         {"phrase": "stop", "skill": "wave"},
+        {"phrase": "please stop moving now!", "skill": "wave"},
+        {"phrase": "cancel that", "skill": "wave"},
         {"phrase": "my trick", "plan": "my trick"},
         {"phrase": "a", "skill": "wave", "plan": "wave"},
         {"phrase": "my trick", "skill": "unknown action"},

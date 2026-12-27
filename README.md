@@ -8,26 +8,30 @@ Give four simulated robots instructions in English. Move a marker while a robot 
 
 ## Try a command
 
-Select a robot and click its first example, or type an instruction and press **Run**. On supported browsers, tap the microphone and say one command in English. A final transcript runs immediately. Tap again to cancel.
+Select a robot and type an instruction, or use **Browse all** to search its commands. Select an example to run it immediately. On supported browsers, tap the microphone and say one command in English. A final transcript runs immediately. Tap again to cancel.
 
 | Robot | Example |
 | --- | --- |
 | [Biped](https://robots.advay.ca/?robot=biped) | Walk forward three steps while waving with your left hand, then give me a high five. |
-| [Quadruped](https://robots.advay.ca/?robot=quad) | Walk a square with 10 cm sides, then bow. |
+| [Quadruped](https://robots.advay.ca/?robot=quad) | Follow blue from 15 cm away for 10 seconds, then bow. |
 | [Spot](https://robots.advay.ca/?robot=spot) | Inspect the nearest marker, then offer your right paw. |
-| [Twin arms](https://robots.advay.ca/?robot=arms) | Swap the red and blue cubes, then park both arms. |
+| [Twin arms](https://robots.advay.ca/?robot=arms) | Line up green, blue and red, then make a triangle with the cubes. |
 
-Try **Which marker is closest?**, drag a marker and ask again. Use **Redirect** to change an ordinary command at the next movement boundary. **Space** pauses, **Esc** stops and **R** resets the simulation.
+Ask **Which is closer, red or blue?** Then try **go there**, **face the other one** or **do that again**. Drag a marker in the scene or on the overhead map while the robot follows it. Use **Redirect** to change an ordinary command at the next movement boundary. **Space** pauses, **Esc** stops and **R** resets the simulation.
 
 Typed instructions, camera observations, model inference and physics stay on your device. The optional microphone requires a secure context and permission. Your [browser may send speech to a recognition service](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition). Keyboard input works independently.
 
 ## How it works
 
-One vision–language–action policy shares a frozen sentence encoder and a smaller trained network across four bodies. A planner combines known skills and checks targets in the scene. Each body has its own controller. In the simulator, MuJoCo computes motion and contacts, and Three.js draws the result. The model sees an overhead camera separate from the viewer.
+Robot uses a **vision–language–action model** (VLA). A frozen MiniLM encoder turns English into numerical features. A second neural network reads those features, a 96 × 96 overhead image and the robot’s pose. It recognizes a skill, finds targets and chooses steering actions. The model runs locally in ONNX Runtime Web.
+
+For “follow blue from 15 cm away, then bow”, a planner saves the distance and order. A controller uses the model’s blue detection to turn, advance or back up. It checks new images as the marker moves, then shifts the robot’s weight for the bow. MuJoCo simulates gravity and contacts. Three.js draws the result.
+
+The shared network has **149,450 trainable parameters**. Supervised training uses 18,554 labeled instructions, simulated color images, steering examples from a geometric controller, and 3,280 frames from eight simulated pick-and-place demonstrations. The four robots share the network and use different controllers. [How training works](docs/research.md#what-was-actually-trained) covers the datasets, the parts that stay fixed and the separate gait optimization.
 
 ![Training the shared policy with language, labeled scenes and arm demonstrations](public/media/diagrams/train-walkers.svg)
 
-The base policy matched the skill and both references for **94 of 100** held-out phrases. A separate evaluation passed **300 seeded camera trials** across five configurations, including both quadruped layouts. Those trials repeated known commands in different scenes. The [validation report](docs/validation.md) records the tested revision, tolerances and failure cases.
+In the browser, the retrained network matched the skill, ordered targets and comparison on **112 of 120** conversational phrases, up from 99 for the previous weights. The quadruped improved from 21 to 28 of 30. Both models misclassified six unsupported requests. The simulator also passed 300 seeded WebGL camera trials on known tasks in shuffled layouts. See [validation](docs/validation.md) for the exact prompts, the separate PyTorch scores and the single-image miss.
 
 The [biped](https://github.com/advayc/humanoid-robot) and [quadruped](https://github.com/advayc/Quadruped) approximate the original Arduino builds. Spot and the two Franka Panda arms use adapted MuJoCo Menagerie assets. The vocabulary and available motions are bounded. Everything runs in simulation.
 
@@ -75,6 +79,8 @@ Run `npm test` for the simulation and model checks and `npm run test:catalog` fo
 ```sh
 npm run test:site
 npm run test:workspace
+npm run test:commands
+npm run test:language
 npm run test:showcase
 npm run test:humanoid-arena
 npm run test:side-on-badminton

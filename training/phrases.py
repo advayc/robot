@@ -6,6 +6,7 @@ import random
 import re
 from dataclasses import dataclass
 
+from conversation import add_conversation
 from sources import corpus
 
 ROBOTS = ["biped", "quad", "spot", "arms"]
@@ -30,7 +31,7 @@ TEMPLATES = {
     "face": "look at @|turn to face @|face @|point yourself toward @|rotate toward @|turn towards @|orient yourself to @|stare at @|look towards @|line up with @|turn to @|aim at @|face the direction of @|point at @|turn and look at @|keep your eyes on @",
     "orbit": "go around @|circle @|walk around @|loop around @|move in a circle around @|orbit @|do a lap of @|run around @|circle around @|trot in a loop around @|make a circle around @|go in a circle around @|walk a circle around @|circle @ clockwise|circle @ counterclockwise|go clockwise around @|go round @|do one full loop round @",
     "between": "stand between @ and #|go between @ and #|move halfway between @ and #|stop midway between @ and #|stand in the middle of @ and #|split the distance between @ and #|go to the midpoint of @ and #|walk to the center between @ and #|place yourself halfway from @ to #|center yourself between @ and #",
-    "patrol": "patrol @ and #|go back and forth between @ and #|walk from @ to # and back|shuttle between @ and #|patrol between @ and #|visit @ and #|go to @ and #|walk to @ and #|check @ and #|go from @ to #|patrol from @ to #|walk between @ and #",
+    "patrol": "patrol @ and #|go back and forth between @ and #|walk from @ to # and back|shuttle between @ and #|patrol between @ and #|visit @ and #|go to @ and #|walk to @ and #|check @ and #|go from @ to #|patrol from @ to #|travel between @ and # and back",
     "home": "return to base|go home|return home|back to the beginning|go back to the start|move back to the origin|go to the center|come back|reset your position|return to where you started|head back home|back to base|go back to center|return to your starting position|park the arms|return both arms to home|home position|back to home|home",
     "forward": "go|forward|walk|run|move forward|walk ahead|go forward|move straight|walk forward|go straight ahead|advance|step forward|run forward|take a step|take two steps forward|walk 3 steps|move 20 cm forward|walk straight ahead|walk straight|go ahead|move ahead|trot|trot forward|forwards|walk forwards|go straight|start walking|walk a bit|move forwards|take 4 steps|walk straight for 30 cm|step ahead|march forward|go a little further|walk 0.3 m|keep going|walk a meter|walk 10 inches|move 2 feet",
     "back": "walk back|walk backwards|back off|back up|go backwards|reverse|step back|go backward|move back|take two steps back|retreat|back away|back|walk backward|move in reverse|step backwards|go back|move backwards|take a step backwards|back up 15 cm|back up two steps|reverse direction|trot backwards",
@@ -960,4 +961,5 @@ def make(seed=21, count=215):
                 "home",
                 body,
             )
+    add_conversation(add, r, ROBOTS, COLORS)
     return list(result.values())

@@ -17,12 +17,34 @@ The microphone appears when the browser offers speech recognition in a secure co
 
 The [planner](../src/model/routines.ts) recognizes supported combinations and checks the underlying model skill before execution. The routines use existing actuators and can be saved as cues. [Command checks](../tests/commands.test.ts) cover phrasing and [simulation tests](../tests/simulation.test.ts) measure motion and object placement.
 
-## Try it
+## Keep the conversation going
 
-- **Keep clear:** `Walk to red avoiding blue, then wave.` Move the blue painted marker between the robot and the red destination first; both must remain visible, with clear space around them. The planner computes a centerline around the blue area and replans after each gait chunk. It stops if the goal or exclusion marker is lost, the route is blocked in the observed area, or the robot makes no progress. For example the biped can visit red at (0.36 m, 0 m) with blue at (0.18 m, 0 m). Use the same ordering, repetition and conditional syntax as the existing commands.
-- **Redirect:** While an ordinary command is running, edit the **Give an instruction** box and press **Redirect** (or Enter). This replaces the remainder of the plan after the current committed movement chunk or observation boundary. It does not reset the robot or carry state. If paused, resume first. The old interrupted recording is not offered for export; the new command starts its own recording. Stop remains immediate. Redirection is unavailable during **Live demo** and isolated controller trials.
+Choose **Browse all** for commands grouped by skill. The list reflects your robot and, for the quadruped, the servo layout. During a session it also shows up to five recent successful instructions. Reset, shuffle or change bodies to start a fresh conversation. A repetition reads the current camera again.
+
+| Try this | What to watch |
+| --- | --- |
+| `Which is closer, red or blue?` then `face the other one` | The robot remembers both sides of the comparison. |
+| `Is green behind you?` then `what about blue?` then `go there` | The second question checks blue against the same heading. Only the last request moves the robot. |
+| `If red is within 40 cm, bow, otherwise sit` | A fresh camera reading selects one branch. |
+| `Tap your rear left paw` then `now the other paw` | Quadruped and Spot shift onto the three supporting feet. Try `tap all four paws` or `stretch`. |
+| `Crouch, wait two seconds, then stand up` | “Lie down” uses the same low crouch. The legs straighten before a walk. |
+| `Watch blue for 10 seconds` | Drag blue in the viewer or map. The robot pivots in place. |
+| `Follow blue from 15 cm away for 10 seconds` | On Quadruped, move the marker toward or away from the robot. It can back up to keep the gap. Try 80 cm on Spot. |
+| `Bow at every marker from nearest to farthest` | Stops are ordered once by distance from the starting pose. The robot looks for each color again before moving. |
+| `Repeat twice, turn right a quarter turn then wave` | The whole two-step sequence runs twice. |
+| `Line up green, blue and red` | The arms work left to right from the original table view. They can use a temporary space to free an occupied pad. |
+| `Pick up green`, `where is blue?`, `move it to the right of red` | A placement keeps the cube in the gripper as its subject. |
+| `Pick up blue and place it on an empty pad` | The arm chooses the closest free pad it can reach and checks the cube and pad again before release. |
+| `Build a tower, then unstack the cubes` | The arms remove the top cube before observing the next one. |
+
+Tracking keeps the first selected color even if another marker becomes closer. Timed tracking accepts 1–30 simulated seconds and defaults to 12. It ends on a whole movement, so the last measured distance can differ from the request. `Stand 15 cm from red` aims for a fixed gap and ends when the robot settles. A question reads visible centers in the overhead image. Measurements and pad occupancy are estimates, and lower cubes can be hidden by a stack.
+
+## While a robot is moving
+
+- **Keep clear.** `Walk to red avoiding blue, then wave.` Move the blue painted marker between the robot and the red destination first. Both must remain visible with clear space around them. The planner computes a centerline around the blue area and replans after each gait chunk. It stops if the goal or exclusion marker is lost, the route is blocked in the observed area, or the robot makes no progress. For example the biped can visit red at (0.36 m, 0 m) with blue at (0.18 m, 0 m). Use the same ordering, repetition and conditional syntax as the existing commands.
+- **Redirect.** While an ordinary command is running, edit the **Instruction** box and press **Redirect** (or Enter). This replaces the remainder of the plan after the current committed movement chunk or observation boundary. The robot keeps its pose and anything in its gripper. If paused, resume to start the new instruction. Starting it replaces the unfinished recording. Use **Stop** or submit “stop moving now” to interrupt immediately, even while paused. Redirection is unavailable during **Live demo** and isolated controller trials.
 - In **Teach a routine**, give a short new cue and a routine such as `walk to red avoiding blue then wave`. The existing local classifier learns the cue; execution retains the constraint. Ordinary learned joint trajectories are still supported. The optional learned locomotion callback is restricted to motion skills; constrained routes continue to use calibrated component gaits until equivalent policy qualification exists.
-- **Recovery:** If tracking is lost mid-route, the model may recover the target with up to two additional observations. It does not move using stale coordinates, switch the tracked color or teleport to recover. For a fallen robot, use Reset as before.
+- **Recovery.** If tracking is lost mid-route, the model may recover the target with up to two additional observations. It does not move using stale coordinates, switch the tracked color or teleport to recover. For a fallen robot, use Reset as before.
 
 ## Validation
 

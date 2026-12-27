@@ -314,12 +314,12 @@ Manrope gives the robot name and section headings a close, rounded silhouette. P
 
 ## Layout
 
-The desktop header spans the full width (72px). Below it, the scene takes the remaining space alongside a separately scrolling rail (clamp(358px, 29.1vw, 456px)). The caption and lower controls share a gutter. The rail uses horizontal insets (clamp(22px, 2.15vw, 41px)) and larger vertical gaps between sections than between rows.
+The desktop header spans the full width (66px) and keeps the robot tabs beside the wordmark. Below it, the scene takes the remaining space alongside a separately scrolling rail (clamp(350px, 31vw, 470px)). The caption and lower controls share a gutter. The rail uses horizontal insets (clamp(22px, 2.15vw, 41px)) and larger vertical gaps between sections than between rows.
 
 - On short desktops (height up to 825px), the header contracts to 62px and rows tighten. The rail loses more vertical padding at 742px. At widths up to 1000px the side rail is 341px wide.
-- At 800px and below, robot selection takes the second header row. The scene stays above the scrolling controls at clamp(320px, 47svh, 610px). On short screens up to 610px tall, it scrolls with the page at 76svh with a 300px minimum. The workbench centers at a maximum width of 600px.
+- At 800px and below, robot selection takes the second header row. The scene stays above the scrolling controls at clamp(296px, 47svh, 610px). On short screens up to 610px tall, it scrolls with the page at clamp(265px, 48svh, 310px). The workbench centers at a maximum width of 600px.
 - Camera labels collapse below 670px of **viewer width**. Below 455px, the lower toolbar controls shrink to 35 × 36px and the groups draw closer together. At a viewport width of 365px or less the page gutter narrows to 14px.
-- In Biped Orbit, raise the optical center as the canvas narrows below 488px. The offset is 22% of the width shortfall, capped at 32px. At 320px the red marker and feet remain above the playback controls.
+- In Biped Orbit, raise the optical center as the canvas narrows below 488px. The offset is 18% of the width shortfall, capped at 24px. At 320px the red marker and feet remain above the playback controls.
 
 ## Elevation & Depth
 
@@ -343,13 +343,13 @@ The four body names remain visible on narrow screens. Give the pressed name more
 
 ### Command and playback
 
-Keep Clear and Run inside the field with a shared focus border. Enter runs a nonempty instruction. Shift+Enter inserts a line break. While a command runs, the prompt becomes read-only and Stop replaces Run. Stop uses charcoal in light mode and pale gray in dark mode. Show status beside the pane title, progress beneath the field and errors in place.
+Keep Clear and Run inside the field with a shared focus border. Enter runs a nonempty instruction. Shift+Enter inserts a line break. While a command runs, Stop replaces Run. Editing the prompt reveals Redirect. Live demos and controller trials keep the field read-only. Stop uses charcoal in light mode and pale gray in dark mode. Show status beside the pane title, progress beneath the field and errors in place.
 
 Primary and outlined actions share a minimum height (41px). Text actions sit beside the heading they affect. Buttons compress to 97.5% on press. Use the visible focus outline (3px with a 3px offset) on buttons, links and selects. Reduced motion disables CSS transitions and animations.
 
 ### Examples and teaching
 
-Four example rows use a trailing arrow that moves 3px on hover. More cycles through commands for the selected body. Teaching fields use visible labels and a fine border. In the pose editor, place the joint angle next to the slider and the pose count beside Add pose.
+Three suggested commands use a trailing arrow that moves 3px on hover. Browse all opens the searchable command list for the selected body. Suggest follow-ups when a question names a target or an arm holds a cube. Teaching fields use visible labels and a fine border. In the pose editor, place the joint angle next to the slider and the pose count beside Add pose.
 
 ### Vision and joint inspection
 

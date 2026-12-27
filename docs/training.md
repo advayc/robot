@@ -4,6 +4,12 @@ In the [simulator](https://robots.advay.ca/) at `/`, **Teach a routine** opens t
 
 For an optional walking controller, use [Continuous locomotion](continuous-browser.md). Its ONNX and JSON files belong together. [Experiments](https://robots.advay.ca/research#physics) includes the separate [training lab](training-lab.md) for configuring and evaluating those runs. The [sports controllers](arena.md) have their own training procedures.
 
+## What the simulator already knows
+
+The shared network was trained offline in PyTorch on 18,554 labeled instructions, simulated views, steering decisions and eight arm demonstrations. A frozen MiniLM encoder supplies language features. The [training breakdown](research.md#what-was-actually-trained) explains what each part learns. The website runs the exported model locally. Ordinary commands leave those weights unchanged.
+
+Use **Teach a routine** for a few local cues or a movement made from poses. The Python workflow below updates the neural network and produces a portable ONNX file. **Restore original** returns to the bundled weights. A separate optional walking policy changes joint control.
+
 ## Try the trained example first
 
 Choose **Teach a routine → Fine-tuned model → Import file** and open [tuned.onnx](../examples/tuned.onnx). This optional model was trained with the sample cues, authored poses and four simulator recordings. It carries its own routines and joint curves. No Python installation is needed to try it. Import it in a fresh browser profile for an exact comparison, since existing local examples can also match a command.
@@ -83,7 +89,10 @@ Omit either flag if you have only one kind of data. From the full repository, `n
 ```sh
 .venv/bin/python training/train.py --examples examples/teaching.jsonl examples/poses.jsonl examples/editor.jsonl --demonstrations artifacts/teach/*.json --out artifacts/tuned-with-recordings
 npm run test:tuned -- artifacts/tuned-with-recordings/policy.onnx --editor
+npm run test:catalog -- artifacts/tuned-with-recordings/policy.onnx
 ```
+
+The default eight epochs of fine-tuning update the final task classifier at a learning rate of 0.0008 and the shared language layers at 0.00008. Smaller updates there help retain short instructions like “visit blue”. The catalog test checks the original prompts again after the new lessons.
 
 The browser test is specific to the bundled cues. It starts with empty browser storage, imports only the exported policy, executes nine commands, and checks timing and motion logs. Use the separate recall checker and your own scene trials for personal examples.
 
@@ -110,9 +119,10 @@ Training the complete policy from the frozen language features and fresh action 
 .venv/bin/python training/train.py --out artifacts/rebuilt
 .venv/bin/python training/evaluate.py --checkpoint artifacts/rebuilt/policy.safetensors --out artifacts/rebuilt/development.json
 .venv/bin/python training/holdout.py --checkpoint artifacts/rebuilt/policy.safetensors --out artifacts/rebuilt/phrases.json
+.venv/bin/python training/holdout.py --conversation --checkpoint artifacts/rebuilt/policy.safetensors --out artifacts/rebuilt/conversation.json
 ```
 
-The released base used seed 411 and 20 text epochs. Python package versions, platform math and runtime differences can affect reruns. With no examples, demonstrations or `--out`, `train.py` replaces the release weights, so keep `--out` for experiments. To regenerate public data from the original repositories, install `requirements-dev.txt` and run `python training/sources.py --verify` or `--rebuild`. These two flags need network access on the first run. Normal training uses [the included transformations](../training/replay/README.md).
+The released base used seed 411 and 20 text epochs. Compare your run with the [recorded results](../reports/simulator/) and their [evaluation protocol](validation.md). The 120 conversational checks stay separate from the data generator and optimizer. Python package versions, platform math and runtime differences can affect reruns. With no examples, demonstrations or `--out`, `train.py` replaces the release weights, so keep `--out` for experiments. To regenerate public data from the original repositories, install `requirements-dev.txt` and run `python training/sources.py --verify` or `--rebuild`. These two flags need network access on the first run. Normal training uses [the included transformations](../training/replay/README.md).
 
 **Kit motion optimization.** The shipped 21 movement primitives already contain the fitted parameters. `python training/export_gaits.py` resamples them into the public control tables after testing repeated strides. This command writes to the project’s `public/robots` directory. The following optional CPU searches reconstruct the original training schedule, followed by the export step. Each run optimizes only the requested gait family.
 

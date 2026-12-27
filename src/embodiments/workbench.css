@@ -189,16 +189,7 @@
   color: var(--alert);
   font-size: 13px;
 }
-#bar button:disabled {
-  cursor: default;
-}
 @media (min-width: 801px) and (max-width: 1100px) {
-  #bar {
-    gap: 24px;
-  }
-  #bar nav {
-    gap: 14px;
-  }
   :is(#model-state, #g1-state) {
     font-size: 11px;
   }
@@ -218,13 +209,6 @@
   }
   .go2-transport {
     bottom: 15px;
-  }
-  #bar nav {
-    gap: 6px;
-    font-size: clamp(11px, 3.5vw, 14px);
-  }
-  #bar nav button {
-    white-space: nowrap;
   }
   .go2-joint-scroll {
     max-height: 210px;

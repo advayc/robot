@@ -12,6 +12,7 @@ import {
   cubeColors,
   type Color,
   type Decision,
+  type Crop,
 } from '../src/model/types'
 
 export type Marker = Point & { color: Color }
@@ -30,7 +31,7 @@ export async function makeWorld(kind: Robot, quadServos: 4 | 6 = 4) {
 }
 
 // Flat top-down RGB fixtures for repeatable non-WebGL tests. The site uses a separate Three.js camera.
-export function image(w: World, markers: Marker[]) {
+export function image(w: World, markers: Marker[], crop?: Crop) {
   const frame = new Uint8Array(SIZE * SIZE * 4).fill(218)
   for (const p of [
     ...markers,
@@ -39,12 +40,13 @@ export function image(w: World, markers: Marker[]) {
       : []),
   ]) {
     const S = halfSpan[w.kind],
+      span = S * (crop?.scale ?? 1),
       r = w.kind === 'arms' ? (cubeColors.includes(p.color) ? 0.0225 : 0.052) : 0.09 * S
     const col = Buffer.from(palette[p.color].slice(1), 'hex')
     for (let y = 0; y < SIZE; y++)
       for (let x = 0; x < SIZE; x++) {
-        const dx = ((x + 0.5) / 48 - 1) * S - p.x,
-          dy = ((y + 0.5) / 48 - 1) * S - p.y
+        const dx = ((x + 0.5) / 48 - 1) * span + (crop?.x ?? 0) - p.x,
+          dy = ((y + 0.5) / 48 - 1) * span + (crop?.y ?? 0) - p.y
         if (
           (w.kind === 'arms' && cubeColors.includes(p.color)
             ? Math.max(Math.abs(dx), Math.abs(dy))
@@ -62,6 +64,7 @@ export async function roll(
   prompt: string,
   markers = layout(w.kind),
   sample?: (label: string) => void,
+  detail?: (crop: Crop) => Uint8Array,
 ) {
   let peak = 0,
     decisions = 0,
@@ -70,6 +73,7 @@ export async function roll(
   let last: Decision | undefined
   const run = await d.run(prompt, {
     camera: () => image(w, markers),
+    detail,
     onDecision(decision) {
       actions.push(decision.skill + '-' + decision.motor)
       decisions++

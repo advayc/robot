@@ -106,7 +106,7 @@ export class Inspector {
     this.capture()
     this.update(performance.now(), true)
   }
-  decision(d: Decision) {
+  decision(d: Decision, routine?: string) {
     this.current = d
     const info = d.movement ? 'Learned movement' : d.program ? 'Learned routine' : labels[d.skill]
     const targets = d.targets
@@ -115,7 +115,14 @@ export class Inspector {
       .join(' → ')
     const motor =
       ['go', 'between', 'face', 'home'].includes(d.skill) && this.world.kind !== 'arms' ? d.motor : ''
-    byId('last-decision').textContent = [info, targets, motor, d.personal ? 'Local example' : '']
+    const source = d.personal ? 'Local example' : 'Model score ' + Math.round(d.confidence * 100) + '%'
+    byId('last-decision').textContent = [
+      routine && routine !== info ? routine : '',
+      info,
+      targets,
+      motor,
+      source,
+    ]
       .filter(Boolean)
       .join(' · ')
   }

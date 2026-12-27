@@ -37,7 +37,7 @@ def text_batch(data):
             else 1
             if re.search(r"\b(closer|nearer)\b", d.phrase)
             else 2
-            if re.search(r"\b(farther|further)\b", d.phrase)
+            if re.search(r"\b(farther|further|more distant)\b", d.phrase)
             else 0
             for d in data
         ]
@@ -52,7 +52,21 @@ def train_text(model, data, epochs=16, extra=None):
         + list(model.words.parameters())
         + list(model.comparison.parameters())
     )
-    opt = torch.optim.AdamW(params, lr=0.0008 if extra else 0.0025)
+    if extra:
+        # New cues need a fresh class boundary. Keep smaller updates in the
+        # shared representation so short base cues survive a few-shot lesson.
+        opt = torch.optim.AdamW(
+            [
+                {"params": model.semantic[-1].parameters(), "lr": 0.0008},
+                {"params": model.semantic[:-1].parameters()},
+                {"params": model.words.parameters()},
+                {"params": model.comparison.parameters()},
+            ],
+            lr=0.00008,
+        )
+    else:
+        opt = torch.optim.AdamW(params, lr=0.0025)
+    schedule = None if extra else torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs, eta_min=0.00015)
     weights = torch.tensor([0.14] + [1.0] * len(REFS))
     custom = None
     if extra:
@@ -73,6 +87,8 @@ def train_text(model, data, epochs=16, extra=None):
             loss.backward()
             opt.step()
             losses.append(loss.item())
+        if schedule:
+            schedule.step()
         if (i + 1) % 4 == 0:
             print("language", i + 1, round(float(np.mean(losses)), 5), flush=True)
     return float(np.mean(losses))
@@ -281,6 +297,13 @@ def restore(path):
     return model
 
 
+STOP_CUE = re.compile(
+    r"(?:please )?(?:stop(?: moving| walking| there| the robot| everything)?|halt|freeze|abort|"
+    r"cancel(?: that| it| the (?:command|routine))?|never ?mind|stay still|hold still|do nothing|"
+    r"do not move|don['’]t move|don['’]t do anything|no more)(?: right now| now)?(?: please)?[.!?]*"
+)
+
+
 def extra_data(file: Path, existing=None):
     routines = list(existing or [])
     rows = []
@@ -294,7 +317,7 @@ def extra_data(file: Path, existing=None):
             or len(phrase) > 130
             or x.get("robot") not in ROBOTS
             or sum(k in x for k in ("skill", "plan", "motion")) != 1
-            or phrase in ("stop", "halt", "freeze", "cancel", "abort", "do not move", "stay still")
+            or STOP_CUE.fullmatch(phrase)
         ):
             raise ValueError(f"Invalid training example at line {i}")
         a, b = refs(phrase)
@@ -392,14 +415,16 @@ def run():
         stats["custom_routines"] = len(routines)
         stats["custom_movements"] = sum("motion" in r for r in routines)
         # Replay the base commands alongside the custom phrases to limit forgetting.
-        train_text(model, data, opts.epochs or 8, extra)
+        stats["language_epochs"] = opts.epochs or 8
+        train_text(model, data, stats["language_epochs"], extra)
         stats["custom"] = len(extra)
     if opts.demonstrations:
         from demonstrations import adapt
 
         stats["demonstrations"] = adapt(model, opts.demonstrations, opts.steps)
     if not adapting:
-        train_text(model, data, opts.epochs or 20)
+        stats["language_epochs"] = opts.epochs or 20
+        train_text(model, data, stats["language_epochs"])
         # Keep control training reproducible when adding new language templates.
         torch.manual_seed(SEED + 1)
         stats.update(train_heads(model))

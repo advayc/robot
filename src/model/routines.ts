@@ -1,5 +1,10 @@
 import { colors, cubeColors, type Skill } from './types'
 import type { Robot } from '../sim/physics'
+import { arrangement } from './arrange'
+import { tour, type Tour } from './route'
+import { tracking } from './tracking'
+import { sceneQuery, type QueryRoutine } from './queries'
+import { checkTrick, trick, type TrickRoutine } from './tricks'
 
 // Only explicit constructions add behavior to an existing model skill.
 // Keep the expected skill so a bad prediction cannot repurpose a routine.
@@ -12,10 +17,29 @@ export const labels = {
   swap: 'Swap cubes',
   wag: 'Wag tail',
 }
-export type Routine = { kind: keyof typeof labels; prompt: string; skill: Skill }
+export type Routine =
+  | { kind: keyof typeof labels; prompt: string; skill: Skill }
+  | NonNullable<ReturnType<typeof arrangement>>
+  | NonNullable<ReturnType<typeof tracking>>
+  | TrickRoutine
+  | QueryRoutine
+  | Tour
 
-export function checkRoutine({ kind }: Routine, robot: Robot, servos?: number) {
-  if (kind === 'swap') {
+export function checkRoutine(task: Routine, robot: Robot, servos?: number) {
+  const { kind } = task
+  if (kind === 'query') {
+    if (task.question.type === 'pads' && robot !== 'arms')
+      throw Error('Choose the twin arms to ask about pads.')
+  } else if (kind === 'tour') {
+    if (robot === 'arms') throw Error('Choose a walking robot to visit markers.')
+    if (robot === 'biped' && task.greeting === 'bow')
+      throw Error('Choose Quadruped or Spot to bow at each marker.')
+    if (robot !== 'biped' && task.greeting === 'salute')
+      throw Error('Choose the biped to salute at each marker.')
+  } else if (kind === 'trick') checkTrick(task.trick, robot, servos)
+  else if (kind === 'arrange' || kind === 'freePad') {
+    if (robot !== 'arms') throw Error('Choose the twin arms to arrange cubes.')
+  } else if (kind === 'swap') {
     if (robot !== 'arms') throw Error('Choose the twin arms to swap cubes.')
   } else if (kind === 'highFive' || kind === 'waveWalk') {
     if (robot !== 'biped') throw Error('This motion needs the biped’s free arms.')
@@ -96,6 +120,13 @@ const highFive =
   /^(?:(?:give|show)(?: me| us)? (?:a )?|do (?:a )?)?(?:(?:left|right)[ -]hand(?:ed)? )?high 5(?: me)?(?: with (?:(?:the|your) )?(?:left|right|both) (?:hands?|arms?))?$/
 
 export function routine(text: string, amount?: string): Routine | undefined {
+  const special =
+    tour(text) ??
+    sceneQuery(text, amount) ??
+    arrangement(text) ??
+    tracking(text, amount) ??
+    trick(text, amount)
+  if (special) return special
   const pair = text.match(swap)
   if (pair) {
     if (pair[1] === pair[2]) throw Error('Choose two different cubes to swap.')

@@ -1,0 +1,376 @@
+{
+  "policy_sha256": "4fd652ec637119b2aaf2e870f22d35847d1cf2c9688f7c89fad3984d135e64fc",
+  "encoder_sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+  "n": 120,
+  "correct": {
+    "intent": 106,
+    "references": 115,
+    "comparison": 116,
+    "exact": 99
+  },
+  "exact_by_robot": {
+    "biped": 27,
+    "quad": 21,
+    "spot": 24,
+    "arms": 27
+  },
+  "errors": [
+    {
+      "robot": "biped",
+      "phrase": "please walk right over to the dot nearest the red one",
+      "expected": [
+        "go",
+        "nearest",
+        "red",
+        "none"
+      ],
+      "predicted": [
+        "go",
+        "red",
+        "",
+        "none"
+      ],
+      "confidence": 1
+    },
+    {
+      "robot": "biped",
+      "phrase": "go stand on whichever is nearer yellow or green",
+      "expected": [
+        "go",
+        "yellow",
+        "green",
+        "nearer"
+      ],
+      "predicted": [
+        "go",
+        "yellow",
+        "green",
+        "none"
+      ],
+      "confidence": 1
+    },
+    {
+      "robot": "biped",
+      "phrase": "scoot over to the left by 2 steps",
+      "expected": [
+        "slideLeft",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "unknown",
+        "farthest",
+        "",
+        "none"
+      ],
+      "confidence": 0.488
+    },
+    {
+      "robot": "quad",
+      "phrase": "walk over to the more distant marker of red and green",
+      "expected": [
+        "go",
+        "red",
+        "green",
+        "farther"
+      ],
+      "predicted": [
+        "go",
+        "red",
+        "green",
+        "nearer"
+      ],
+      "confidence": 1
+    },
+    {
+      "robot": "quad",
+      "phrase": "turn about a quarter of a circle to the left",
+      "expected": [
+        "left",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.429
+    },
+    {
+      "robot": "quad",
+      "phrase": "can you swing round a bit to your right",
+      "expected": [
+        "right",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "orbit",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.945
+    },
+    {
+      "robot": "quad",
+      "phrase": "please take three steps to your right",
+      "expected": [
+        "slideRight",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "forward",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.998
+    },
+    {
+      "robot": "quad",
+      "phrase": "tap the ground using your front right paw",
+      "expected": [
+        "tap",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "shake",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.738
+    },
+    {
+      "robot": "quad",
+      "phrase": "hold it right there buddy",
+      "expected": [
+        "stop",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "wait",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.543
+    },
+    {
+      "robot": "quad",
+      "phrase": "which colored dots are in sight at the moment",
+      "expected": [
+        "describe",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "describe",
+        "yellow",
+        "",
+        "none"
+      ],
+      "confidence": 0.992
+    },
+    {
+      "robot": "quad",
+      "phrase": "can you howl for us",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "wave",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.553
+    },
+    {
+      "robot": "quad",
+      "phrase": "dig a hole by the green marker",
+      "expected": [
+        "unknown",
+        "green",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "go",
+        "green",
+        "",
+        "none"
+      ],
+      "confidence": 0.531
+    },
+    {
+      "robot": "spot",
+      "phrase": "approach whichever one is farther away blue or green",
+      "expected": [
+        "go",
+        "blue",
+        "green",
+        "farther"
+      ],
+      "predicted": [
+        "go",
+        "blue",
+        "green",
+        "nearer"
+      ],
+      "confidence": 0.789
+    },
+    {
+      "robot": "spot",
+      "phrase": "let's see you sit down on your haunches",
+      "expected": [
+        "sit",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "sit",
+        "red",
+        "",
+        "none"
+      ],
+      "confidence": 1
+    },
+    {
+      "robot": "spot",
+      "phrase": "back up onto all your feet now",
+      "expected": [
+        "stand",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "back",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.976
+    },
+    {
+      "robot": "spot",
+      "phrase": "of the yellow and red discs which is nearer to you",
+      "expected": [
+        "locate",
+        "yellow",
+        "red",
+        "nearer"
+      ],
+      "predicted": [
+        "locate",
+        "yellow",
+        "red",
+        "none"
+      ],
+      "confidence": 1
+    },
+    {
+      "robot": "spot",
+      "phrase": "sprint up the steps to my apartment",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "forward",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.667
+    },
+    {
+      "robot": "spot",
+      "phrase": "find your way to the nearest train station",
+      "expected": [
+        "unknown",
+        "nearest",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "go",
+        "nearest",
+        "",
+        "none"
+      ],
+      "confidence": 1
+    },
+    {
+      "robot": "arms",
+      "phrase": "balance that red cube on the blue cube",
+      "expected": [
+        "stack",
+        "red",
+        "blue",
+        "none"
+      ],
+      "predicted": [
+        "transfer",
+        "red",
+        "blue",
+        "none"
+      ],
+      "confidence": 0.947
+    },
+    {
+      "robot": "arms",
+      "phrase": "slice the red box into small pieces",
+      "expected": [
+        "unknown",
+        "red",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "transfer",
+        "red",
+        "",
+        "none"
+      ],
+      "confidence": 0.948
+    },
+    {
+      "robot": "arms",
+      "phrase": "glue the red block to the green one",
+      "expected": [
+        "unknown",
+        "red",
+        "green",
+        "none"
+      ],
+      "predicted": [
+        "transfer",
+        "",
+        "",
+        "none"
+      ],
+      "confidence": 0.998
+    }
+  ]
+}

@@ -19,6 +19,8 @@
     "bundle": "npm run build && python3 scripts/package.py",
     "lint": "prettier --check src tests/*.ts tests/*.mjs scripts/*.mjs scripts/*.ts film/*.mjs film/*.ts index.html app next.config.mjs vite.config.ts",
     "record": "node tests/record.mjs",
+    "test:commands": "node tests/commands-browser.mjs",
+    "test:language": "node tests/language-browser.mjs",
     "test:catalog": "tsx tests/catalog.ts",
     "test:portable": "node tests/portable.mjs",
     "test:site": "node tests/next-site.mjs",

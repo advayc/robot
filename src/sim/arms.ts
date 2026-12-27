@@ -1,6 +1,11 @@
 import { together, type Frames } from './motion'
 import { cube, cubeColors, pads, type ObjectPoint, type Decision, type Color } from '../model/types'
+import type { Arrangement } from '../model/arrange'
+import { trickDuration } from '../model/tricks'
+import { cubeOver } from '../model/queries'
 import { clamp, distance, ease, type Point, type World } from './physics'
+import type { Output } from './director'
+import { nextPlacement, relativePosition } from './arrange'
 export type XYZ = Point & { z: number }
 export type Side = 'left' | 'right'
 type Motion = Generator<string, void, void>
@@ -61,8 +66,24 @@ export function* reach(
   }
 }
 
-export function chooseArm(p: Point, goal?: Point): Side {
-  return p.y + (goal?.y ?? 0) < 0 ? 'left' : 'right'
+export function chooseArm(p: Point, goal?: Point, required?: Side): Side {
+  const choices: Side[] = required
+    ? [required]
+    : p.y + (goal?.y ?? 0) < 0
+      ? ['left', 'right']
+      : ['right', 'left']
+  // Behind an outer cube, the nearest arm can be too folded to reach.
+  // Check the grasp, tightest elbow bend and upper clearance before moving.
+  for (const side of choices) {
+    try {
+      for (const point of goal ? [p, goal] : [p])
+        for (const z of [0.023, 0.123, 0.205]) inverse(side, { ...point, z }, 0)
+      return side
+    } catch {
+      // A held cube or an explicitly named hand cannot change sides.
+    }
+  }
+  throw Error('That placement is outside the arm’s reach. Try the other side.')
 }
 
 // Phase-aligned imitation of gripper, relative height and transport progress.
@@ -192,25 +213,121 @@ export class Arms {
     this.world = world
   }
 
+  /** Choose the nearest visible free pad that the carrying arm can reach. */
+  freePad(source: ObjectPoint, objects: ObjectPoint[]) {
+    if (!cube(source)) throw Error('Choose a cube to move.')
+    if (this.held && this.held.object.color !== source.color) throw Error('Place the held cube first.')
+    // A lifted cube can still hide another layer in the overhead image.
+    const lifted = this.support.has(source.color) ? undefined : this.held?.object.color
+    const pads = objects.filter((p) => !cube(p) && !cubeOver(p, objects, lifted))
+    for (const pad of pads.sort((a, b) => distance(source, a) - distance(source, b))) {
+      try {
+        chooseArm(source, pad, this.held?.arm)
+        return pad
+      } catch {
+        // A farther pad can still be reachable.
+      }
+    }
+    throw Error('I can’t see an empty pad within reach. Try unstacking or moving a cube first.')
+  }
+
   // A swap returns a cube to a location which no longer contains a visible
   // target. Its coordinates come from the original overhead observation.
   *relocate(d: Decision, target: Point): Frames {
-    const source = d.targets[0],
-      w = this.world
+    const source = d.targets[0]
     if (this.held || this.top) throw Error('Start with separate cubes and empty grippers.')
     if (!source || !cube(source) || d.objects.filter(cube).length !== 3)
       throw Error('I need to see all three cubes for a swap.')
     if (d.objects.some((o) => cube(o) && distance(o, target) < 0.065))
       throw Error('The swap destination is occupied.')
-    const arm = chooseArm(source, target)
-    const profile = new Profile(d.hand)
-    inverse(arm, { ...target, z: profile.high }, profile.closed)
-    yield* clearPath(w, arm, source, target)
-    yield* carry(w, arm, source, target, profile)
-    placed(w, source, target)
+    yield* this.putAt(d, source, target)
   }
 
-  *run(d: Decision, text: string): Frames {
+  private *putAt(d: Decision, source: ObjectPoint, target: Point): Frames {
+    const w = this.world
+    const profile = new Profile(d.hand)
+    const level = this.level(source.color)
+    const arm = chooseArm(source, target, this.held?.arm)
+    yield* clearPath(w, arm, source, target)
+    if (!this.held) {
+      yield* grasp(w, arm, source, profile, level)
+      this.held = { arm, object: source }
+    }
+    yield* release(w, arm, target, profile)
+    this.held = undefined
+    placed(w, source, target)
+    this.support.delete(source.color)
+  }
+
+  /** Preserve the faster two-arm sort when its lanes are unobstructed. */
+  needsRearrangement(d: Decision) {
+    return (
+      !!this.top ||
+      pads.some((color, i) => {
+        const pad = d.objects.find((p) => p.color === color)
+        return (
+          pad && d.objects.some((p) => cube(p) && p.color !== cubeColors[i] && distance(p, pad) < 0.09)
+        )
+      })
+    )
+  }
+
+  async arrange(
+    layout: Arrangement,
+    initial: Decision,
+    io: Pick<Output, 'play' | 'answer' | 'check'>,
+    predict: (text: string) => Promise<Decision>,
+  ) {
+    if (layout.shape === 'relative') {
+      const held = this.held?.object
+      const [source, ref] = initial.targets
+      if (!source || !cube(source) || (layout.source !== 'it' && source.color !== layout.source))
+        throw Error('Name the cube to move or pick it up first.')
+      if (!ref || ref.color !== layout.reference || source.color === ref.color)
+        throw Error('Name a different visible cube or pad.')
+      if (held && source.color !== held.color) throw Error('Place the held cube first.')
+      if (this.top) throw Error('Unstack the cubes before placing them side by side.')
+      const cubes = initial.objects.filter(cube)
+      if (cubes.length !== 3) throw Error('I need a clear view of all three cubes to check for space.')
+      const to = relativePosition(layout, ref, cubes, source.color)
+      await io.play(this.putAt(initial, source, to))
+      return
+    }
+    if (this.held) throw Error('Place the held cube before rearranging the table.')
+    let scene = initial
+    // Two removals, three placements and a temporary move can resolve any
+    // three-block permutation. Bound retries if a detection keeps drifting.
+    for (let i = 0; i <= 7; i++) {
+      io.check?.()
+      const covered = new Set(this.support.values())
+      const visible = scene.objects.filter((p) => cube(p) && !covered.has(p.color))
+      if (scene.skill !== 'sort' || scene.confidence < 0.5 || visible.length + covered.size !== 3)
+        throw Error('I lost sight of a cube. Check that the top cubes are visible.')
+      const job = nextPlacement(layout, visible, scene.objects, this.top)
+      if (!job) {
+        if (layout.shape === 'unstack') io.answer?.('All three cubes are separate.')
+        if ('order' in layout)
+          io.answer?.('I see ' + new Intl.ListFormat('en').format(layout.order) + ' from left to right.')
+        return
+      }
+      if (i === 7) break
+      const pick = await predict('pick up ' + job.from.color)
+      const source = pick.targets[0]
+      if (pick.skill !== 'pick' || pick.confidence < 0.5 || source?.color !== job.from.color)
+        throw Error('I lost sight of the ' + job.from.color + ' cube.')
+      // The destination and its clearance depend on the other detections too.
+      const stable = scene.objects.every(
+        (p) =>
+          covered.has(p.color) || pick.objects.some((q) => q.color === p.color && distance(p, q) < 0.015),
+      )
+      if (!stable) throw Error('The table changed before the grasp. Check the cubes and pads.')
+      await io.play(this.putAt(pick, source, job.to))
+      scene = await predict('sort cubes')
+    }
+    throw Error('I couldn’t finish that arrangement. Check the cubes or reset the table.')
+  }
+
+  *run(d: Decision, text: string, holdSeconds?: number): Frames {
     const [a, b] = d.targets,
       w = this.world,
       p = new Profile(d.hand)
@@ -260,6 +377,7 @@ export class Arms {
         )
       )
         throw new Error('That pad is occupied.')
+      chooseArm(object, target, arm)
       yield* clearPath(w, arm, target)
       yield* release(w, arm, target, p, level)
       this.held = undefined
@@ -287,8 +405,8 @@ export class Arms {
       if (work.some((job) => d.objects.some((o) => cube(o) && distance(o, job.to) < 0.066)))
         throw new Error('One of the destination pads is blocked.')
       // The two outer lanes can run concurrently if their swept paths are disjoint.
-      const hi = work.find((j) => j.from.y > 0.1 && j.to.y > 0.1)
-      const lo = work.find((j) => j.from.y < -0.1 && j.to.y < -0.1)
+      const hi = work.find((j) => j.from.y > 0.1 && j.to.y > 0.1 && chooseArm(j.from, j.to) === 'right')
+      const lo = work.find((j) => j.from.y < -0.1 && j.to.y < -0.1 && chooseArm(j.from, j.to) === 'left')
       if (hi && lo) {
         yield* together(carry(w, 'left', lo.from, lo.to, p), carry(w, 'right', hi.from, hi.to, p))
         placed(w, lo.from, lo.to)
@@ -301,6 +419,24 @@ export class Arms {
         yield* carry(w, arm, j.from, j.to, p)
         placed(w, j.from, j.to)
       }
+      return
+    }
+    if (d.skill === 'wave' && holdSeconds !== undefined) {
+      const duration = trickDuration('armsUp', holdSeconds, 'arms')
+      yield* together(
+        ...sides.map((arm) =>
+          reach(
+            w,
+            arm,
+            { x: -0.17, y: arm === 'left' ? -0.23 : 0.23, z: 0.725 },
+            p.open,
+            0.85,
+            'Raise hands',
+            duration,
+          ),
+        ),
+      )
+      yield* together(...sides.map((arm) => reach(w, arm, homeTCP(arm), p.open, 0.85, 'Park')))
       return
     }
     if (d.skill === 'salute') {
@@ -335,7 +471,7 @@ export class Arms {
       return
     }
     if (!a) throw new Error('Name a visible cube or a pad.')
-    const arm = whichever ?? chooseArm(a, b ?? undefined)
+    const arm = chooseArm(a, b ?? undefined, whichever)
     if (d.skill === 'go' || d.skill === 'face') {
       yield* clearPath(w, arm, a)
       yield* reach(w, arm, { ...a, z: 0.14 }, p.open, 0.9, 'Point')

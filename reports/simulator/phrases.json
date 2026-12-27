@@ -1,0 +1,53 @@
+{
+  "n": 100,
+  "correct": {
+    "intent": 100,
+    "references": 99,
+    "comparison": 99,
+    "exact": 98
+  },
+  "exact_by_robot": {
+    "biped": 25,
+    "quad": 23,
+    "spot": 25,
+    "arms": 25
+  },
+  "errors": [
+    {
+      "robot": "quad",
+      "phrase": "which targets can you currently see",
+      "expected": [
+        "describe",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "describe",
+        "",
+        "",
+        "farther"
+      ],
+      "top_action": "describe",
+      "confidence": 1.0
+    },
+    {
+      "robot": "quad",
+      "phrase": "make a loud barking sound",
+      "expected": [
+        "unknown",
+        "",
+        "",
+        "none"
+      ],
+      "predicted": [
+        "unknown",
+        "farthest",
+        "",
+        "none"
+      ],
+      "top_action": "unknown",
+      "confidence": 0.99
+    }
+  ]
+}

@@ -111,6 +111,7 @@ try {
   await page.locator('header a[href="/learn"]').click()
   await page.waitForURL(origin + '/learn')
   await page.locator('.research-note-details summary').click()
+  await page.locator('.controller-training summary').click()
   const diagrams = page.locator('img[src*="/diagrams/"]')
   assert.equal(await diagrams.count(), 3)
   // Existing diagrams are lazy-loaded. G1 adds height above them; scroll each

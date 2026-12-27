@@ -284,31 +284,53 @@ export class Stage {
     this.reset()
   }
 
+  bindMap(canvas: HTMLCanvasElement) {
+    this.bindTargets(canvas, true)
+  }
+
   /** Drag a goal on the world plane. Steering only learns of the change
    * through the next frame of the overhead camera. */
-  private bindTargets(canvas: HTMLCanvasElement) {
+  private bindTargets(canvas: HTMLCanvasElement, map = false) {
     const caster = new T.Raycaster(),
       mouse = new T.Vector2()
     const plane = new T.Plane(zAxis, 0)
     const point = new T.Vector3(),
       offset = new T.Vector3()
     let drag: Pad | undefined, pointer: number | undefined
+    let moved = false
+    const start = new T.Vector2()
+    // A click anywhere on the map still toggles cameras. A completed drag
+    // should move only the marker, leaving the current camera unchanged.
+    if (map)
+      canvas.addEventListener('click', (event) => {
+        if (moved && event.detail) event.stopPropagation()
+        moved = false
+      })
     const intersect = (ev: PointerEvent) => {
       const bounds = canvas.getBoundingClientRect()
       mouse.set(
         (2 * (ev.clientX - bounds.left)) / bounds.width - 1,
         1 - (2 * (ev.clientY - bounds.top)) / bounds.height,
       )
+      if (map && this.world) {
+        const span = halfSpan[this.world.kind]
+        return point.set(mouse.x * span, mouse.y * span, 0)
+      }
       caster.setFromCamera(mouse, this.camera)
       return caster.ray.intersectPlane(plane, point)
     }
     const hit = (ev: PointerEvent) => {
       if (!this.world || this.world.kind === 'arms' || !intersect(ev)) return
       const r = halfSpan[this.world.kind]
-      return this.pads.find(({ group }) => group.position.distanceTo(point) < 0.107 * r)
+      const hitRadius = (map ? 0.16 : 0.107) * r
+      return this.pads
+        .filter(({ group }) => group.position.distanceTo(point) < hitRadius)
+        .sort((a, b) => a.group.position.distanceTo(point) - b.group.position.distanceTo(point))[0]
     }
     canvas.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0 || !ev.isPrimary || drag) return
+      moved = false
+      start.set(ev.clientX, ev.clientY)
       const pad = hit(ev)
       if (!pad) return
       ev.stopImmediatePropagation()
@@ -327,6 +349,8 @@ export class Stage {
       }
       if (pointer !== ev.pointerId || !intersect(ev) || !this.pads.includes(drag)) return
       ev.stopImmediatePropagation()
+      if (map && !moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 3) return
+      moved = true
       const r = halfSpan[this.world.kind]
       point.add(offset)
       point.x = clamp(point.x, -0.88 * r, 0.88 * r)
@@ -392,7 +416,11 @@ export class Stage {
       follow = mode === 'follow'
     const closeup = follow && k === 'arms'
     const distance = top ? halfSpan[k] * 4.65 + (k === 'arms' ? 1.98 : 0) : closeup ? 1.79 : p.dist
-    const narrow = Math.max(1, (top ? 1 : p.aspect) / this.camera.aspect)
+    // Leave room for the camera controls below the feet on short phones.
+    const height = this.renderer.domElement.clientHeight
+    const clearance = k === 'arms' ? 160 : k === 'biped' ? 480 : 270
+    const padding = mode === 'orbit' && height < 340 ? 1 + (340 - height) / clearance : 1
+    const narrow = padding * Math.max(1, (top ? 1 : p.aspect) / this.camera.aspect)
     const pitch = top ? Math.PI / 2 - 0.0004 : follow ? 0.42 : p.pitch
     this.followAngle = pose.yaw + followOffset
     const azimuth =

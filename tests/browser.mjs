@@ -299,7 +299,7 @@ try {
   }
   await page.setViewportSize({ width: 390, height: 844 })
   await click('#more')
-  await page.locator('.example').nth(1).click()
+  await page.locator('#library .example').nth(1).click()
   await state('done')
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390)
   await page.setViewportSize({ width: 1280, height: 720 })

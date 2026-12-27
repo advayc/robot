@@ -1,0 +1,2768 @@
+{
+  "seed": 504127,
+  "count": 60,
+  "successful": 299,
+  "total": 300,
+  "results": [
+    {
+      "body": "biped",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 7.969,
+      "seconds": 6.03,
+      "missMm": 18.424
+    },
+    {
+      "body": "biped",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 8.058,
+      "seconds": 4.02,
+      "yawError": 0.377
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 8.058,
+      "seconds": 8.71,
+      "missMm": 6.708
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 8.058,
+      "seconds": 8.04,
+      "missMm": 8.546
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 7.376,
+      "seconds": 6.7,
+      "missMm": 14.642
+    },
+    {
+      "body": "biped",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 8.523,
+      "seconds": 10.05,
+      "missMm": 6.606
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 8.058,
+      "seconds": 7.37,
+      "missMm": 4.172
+    },
+    {
+      "body": "biped",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 5,
+      "maxTilt": 7.969,
+      "seconds": 2.68,
+      "yawError": 1.884
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 8.058,
+      "seconds": 8.04,
+      "missMm": 15.679
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 8.054,
+      "seconds": 7.37,
+      "missMm": 12.199
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 18,
+      "maxTilt": 8.054,
+      "seconds": 10.72,
+      "missMm": 5.32
+    },
+    {
+      "body": "biped",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 8.054,
+      "seconds": 6.7,
+      "missMm": 5.36
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 7.969,
+      "seconds": 5.36,
+      "missMm": 15.122
+    },
+    {
+      "body": "biped",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 4.762,
+      "seconds": 0.67,
+      "yawError": 2.22
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 7.688,
+      "seconds": 6.03,
+      "missMm": 17.156
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 8.052,
+      "seconds": 5.36,
+      "missMm": 8.229
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 8.052,
+      "seconds": 8.71,
+      "missMm": 7.317
+    },
+    {
+      "body": "biped",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 7.376,
+      "seconds": 6.7,
+      "missMm": 1.064
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 7.969,
+      "seconds": 4.69,
+      "missMm": 4.249
+    },
+    {
+      "body": "biped",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 4.762,
+      "seconds": 0.67,
+      "yawError": 2.163
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 8.058,
+      "seconds": 6.03,
+      "missMm": 10.734
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 8.054,
+      "seconds": 6.7,
+      "missMm": 6.706
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 8.523,
+      "seconds": 10.05,
+      "missMm": 10.934
+    },
+    {
+      "body": "biped",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 8.523,
+      "seconds": 7.37,
+      "missMm": 8.79
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 8.054,
+      "seconds": 10.72,
+      "missMm": 6.721
+    },
+    {
+      "body": "biped",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 4,
+      "maxTilt": 8.054,
+      "seconds": 2.01,
+      "yawError": 0.176
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 8.054,
+      "seconds": 6.7,
+      "missMm": 18.026
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 7.969,
+      "seconds": 4.69,
+      "missMm": 17.291
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 7.985,
+      "seconds": 8.04,
+      "missMm": 0.938
+    },
+    {
+      "body": "biped",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 8.052,
+      "seconds": 5.36,
+      "missMm": 9.811
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 7.376,
+      "seconds": 5.36,
+      "missMm": 14.868
+    },
+    {
+      "body": "biped",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 3,
+      "maxTilt": 8.054,
+      "seconds": 1.34,
+      "yawError": 0.567
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 7.683,
+      "seconds": 6.03,
+      "missMm": 5.138
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 8.058,
+      "seconds": 8.71,
+      "missMm": 4.509
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 8.054,
+      "seconds": 8.71,
+      "missMm": 5.827
+    },
+    {
+      "body": "biped",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 7.969,
+      "seconds": 9.38,
+      "missMm": 16.767
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 8.054,
+      "seconds": 8.04,
+      "missMm": 14.896
+    },
+    {
+      "body": "biped",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 0,
+      "yawError": 0.687
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 8.058,
+      "seconds": 5.36,
+      "missMm": 18.594
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 8.054,
+      "seconds": 8.71,
+      "missMm": 6.113
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 18,
+      "maxTilt": 8.058,
+      "seconds": 10.72,
+      "missMm": 14.654
+    },
+    {
+      "body": "biped",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 8.058,
+      "seconds": 6.03,
+      "missMm": 0.342
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 8.498,
+      "seconds": 6.03,
+      "missMm": 13.136
+    },
+    {
+      "body": "biped",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 8.054,
+      "seconds": 3.35,
+      "yawError": 1.099
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 7.683,
+      "seconds": 4.69,
+      "missMm": 12.936
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 7.376,
+      "seconds": 5.36,
+      "missMm": 17.76
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 8.058,
+      "seconds": 10.05,
+      "missMm": 8.182
+    },
+    {
+      "body": "biped",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 8.171,
+      "seconds": 8.04,
+      "missMm": 7.027
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 8.058,
+      "seconds": 8.71,
+      "missMm": 0.72
+    },
+    {
+      "body": "biped",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 0,
+      "yawError": 0.368
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 8.054,
+      "seconds": 8.04,
+      "missMm": 6.408
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 7.683,
+      "seconds": 4.02,
+      "missMm": 14.631
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 8.054,
+      "seconds": 10.05,
+      "missMm": 4.427
+    },
+    {
+      "body": "biped",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 8.054,
+      "seconds": 5.36,
+      "missMm": 5.595
+    },
+    {
+      "body": "biped",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 7.683,
+      "seconds": 6.7,
+      "missMm": 6.002
+    },
+    {
+      "body": "biped",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 8.058,
+      "seconds": 4.02,
+      "yawError": 1.386
+    },
+    {
+      "body": "biped",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 7.969,
+      "seconds": 5.36,
+      "missMm": 11.965
+    },
+    {
+      "body": "biped",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 7.969,
+      "seconds": 5.36,
+      "missMm": 15.363
+    },
+    {
+      "body": "biped",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 7.969,
+      "seconds": 6.7,
+      "missMm": 8.626
+    },
+    {
+      "body": "biped",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 8.058,
+      "seconds": 8.04,
+      "missMm": 10.382
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 5.188,
+      "seconds": 7.15,
+      "missMm": 11.53
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 3,
+      "maxTilt": 5.254,
+      "seconds": 1.1,
+      "yawError": 1.732
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 5.188,
+      "seconds": 3.85,
+      "missMm": 18.533
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.782,
+      "seconds": 5.5,
+      "missMm": 13.168
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 5.188,
+      "seconds": 7.7,
+      "missMm": 16.681
+    },
+    {
+      "body": "quad4",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 4.771,
+      "seconds": 4.95,
+      "missMm": 18.606
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 4.782,
+      "seconds": 2.75,
+      "missMm": 26.02
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 4.847,
+      "seconds": 2.75,
+      "yawError": 0.15
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 5.188,
+      "seconds": 4.4,
+      "missMm": 24.858
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.782,
+      "seconds": 5.5,
+      "missMm": 4.705
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 18,
+      "maxTilt": 5.316,
+      "seconds": 8.8,
+      "missMm": 13.432
+    },
+    {
+      "body": "quad4",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.782,
+      "seconds": 3.85,
+      "missMm": 32.802
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 5.188,
+      "seconds": 6.05,
+      "missMm": 16.593
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 1.656,
+      "seconds": 0.55,
+      "yawError": 0.62
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 5.188,
+      "seconds": 4.95,
+      "missMm": 19.508
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 5.563,
+      "seconds": 6.6,
+      "missMm": 0.717
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.782,
+      "seconds": 5.5,
+      "missMm": 18.121
+    },
+    {
+      "body": "quad4",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 2.503,
+      "seconds": 4.4,
+      "missMm": 10.9
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.782,
+      "seconds": 3.85,
+      "missMm": 32.762
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 5.366,
+      "seconds": 3.3,
+      "yawError": 0.514
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 4.771,
+      "seconds": 3.3,
+      "missMm": 25.128
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 4.782,
+      "seconds": 3.85,
+      "missMm": 16.031
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.771,
+      "seconds": 6.05,
+      "missMm": 32.562
+    },
+    {
+      "body": "quad4",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 4.782,
+      "seconds": 5.5,
+      "missMm": 23.974
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.782,
+      "seconds": 6.05,
+      "missMm": 33.344
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 0,
+      "yawError": 1.641
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 4.811,
+      "seconds": 4.95,
+      "missMm": 17.865
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 5.188,
+      "seconds": 3.85,
+      "missMm": 8.746
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 4.772,
+      "seconds": 4.95,
+      "missMm": 17.739
+    },
+    {
+      "body": "quad4",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 5.188,
+      "seconds": 5.5,
+      "missMm": 21.235
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 4.771,
+      "seconds": 3.3,
+      "missMm": 18.165
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 3,
+      "maxTilt": 5.254,
+      "seconds": 1.1,
+      "yawError": 0.185
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 5.188,
+      "seconds": 4.4,
+      "missMm": 24.729
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 5.188,
+      "seconds": 5.5,
+      "missMm": 33.752
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": false,
+      "decisions": 16,
+      "maxTilt": 5.188,
+      "seconds": 7.7,
+      "missMm": 809.871
+    },
+    {
+      "body": "quad4",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 4.771,
+      "seconds": 3.3,
+      "missMm": 31.81
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.876,
+      "seconds": 6.05,
+      "missMm": 11.49
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 5.188,
+      "seconds": 2.75,
+      "yawError": 2.317
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 4.811,
+      "seconds": 4.4,
+      "missMm": 32.164
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 5.188,
+      "seconds": 4.4,
+      "missMm": 34.477
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 5.188,
+      "seconds": 8.25,
+      "missMm": 7.213
+    },
+    {
+      "body": "quad4",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 5.49,
+      "seconds": 5.5,
+      "missMm": 25.051
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 4.782,
+      "seconds": 4.95,
+      "missMm": 31.269
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 5.188,
+      "seconds": 3.3,
+      "yawError": 1.594
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 5.188,
+      "seconds": 6.05,
+      "missMm": 29.66
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 4.884,
+      "seconds": 3.85,
+      "missMm": 28.216
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 4.847,
+      "seconds": 6.6,
+      "missMm": 23.476
+    },
+    {
+      "body": "quad4",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.806,
+      "seconds": 6.6,
+      "missMm": 11.247
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.782,
+      "seconds": 3.85,
+      "missMm": 32.375
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 4,
+      "maxTilt": 4.782,
+      "seconds": 1.65,
+      "yawError": 2.316
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 5.254,
+      "seconds": 3.3,
+      "missMm": 29.924
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 5.081,
+      "seconds": 3.85,
+      "missMm": 18.662
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 5.188,
+      "seconds": 7.15,
+      "missMm": 16.063
+    },
+    {
+      "body": "quad4",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 5.176,
+      "seconds": 6.6,
+      "missMm": 15.685
+    },
+    {
+      "body": "quad4",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 5.188,
+      "seconds": 8.25,
+      "missMm": 24.286
+    },
+    {
+      "body": "quad4",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 5.188,
+      "seconds": 2.75,
+      "yawError": 2.821
+    },
+    {
+      "body": "quad4",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 5.188,
+      "seconds": 4.95,
+      "missMm": 28.099
+    },
+    {
+      "body": "quad4",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 3.368,
+      "seconds": 2.2,
+      "missMm": 9.407
+    },
+    {
+      "body": "quad4",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.771,
+      "seconds": 3.3,
+      "missMm": 29.489
+    },
+    {
+      "body": "quad4",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 5.188,
+      "seconds": 7.15,
+      "missMm": 28.909
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.289,
+      "seconds": 3.85,
+      "missMm": 4.083
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 3.119,
+      "seconds": 3.3,
+      "yawError": 0.685
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 4.246,
+      "seconds": 3.3,
+      "missMm": 5.59
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 4.277,
+      "seconds": 4.95,
+      "missMm": 15.002
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 4.281,
+      "seconds": 8.25,
+      "missMm": 24.702
+    },
+    {
+      "body": "quad6",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 4.26,
+      "seconds": 5.5,
+      "missMm": 11.081
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 4.246,
+      "seconds": 7.15,
+      "missMm": 11.933
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 3,
+      "maxTilt": 3.088,
+      "seconds": 1.1,
+      "yawError": 0.529
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 4.236,
+      "seconds": 4.4,
+      "missMm": 27.74
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 4.338,
+      "seconds": 4.95,
+      "missMm": 7.575
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 4.267,
+      "seconds": 6.6,
+      "missMm": 24.364
+    },
+    {
+      "body": "quad6",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.129,
+      "seconds": 3.85,
+      "missMm": 22.713
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 5,
+      "maxTilt": 4.182,
+      "seconds": 2.2,
+      "missMm": 28.52
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 3.292,
+      "seconds": 3.3,
+      "yawError": 1.522
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 4.274,
+      "seconds": 4.95,
+      "missMm": 7.536
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.245,
+      "seconds": 6.05,
+      "missMm": 12.404
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 4.258,
+      "seconds": 6.6,
+      "missMm": 28.976
+    },
+    {
+      "body": "quad6",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 4.302,
+      "seconds": 7.7,
+      "missMm": 31.086
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 4.31,
+      "seconds": 7.15,
+      "missMm": 21.313
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 3,
+      "maxTilt": 1.229,
+      "seconds": 1.1,
+      "yawError": 1.39
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 3.292,
+      "seconds": 6.05,
+      "missMm": 33.638
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.255,
+      "seconds": 6.05,
+      "missMm": 11.908
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 4.28,
+      "seconds": 7.15,
+      "missMm": 33.958
+    },
+    {
+      "body": "quad6",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.199,
+      "seconds": 3.85,
+      "missMm": 22.487
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 4.274,
+      "seconds": 4.4,
+      "missMm": 7.59
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 3.292,
+      "seconds": 2.75,
+      "yawError": 0.823
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.099,
+      "seconds": 6.6,
+      "missMm": 27.766
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 2.789,
+      "seconds": 2.2,
+      "missMm": 26.153
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.246,
+      "seconds": 5.5,
+      "missMm": 19.734
+    },
+    {
+      "body": "quad6",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.225,
+      "seconds": 6.05,
+      "missMm": 11.908
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 4.243,
+      "seconds": 4.4,
+      "missMm": 29.391
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 3,
+      "maxTilt": 3.088,
+      "seconds": 1.1,
+      "yawError": 1.869
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.168,
+      "seconds": 6.05,
+      "missMm": 31.447
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.214,
+      "seconds": 6.05,
+      "missMm": 27.491
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 4.297,
+      "seconds": 4.95,
+      "missMm": 3.795
+    },
+    {
+      "body": "quad6",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 4.274,
+      "seconds": 4.95,
+      "missMm": 10.803
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.274,
+      "seconds": 6.05,
+      "missMm": 34.771
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 4,
+      "maxTilt": 3.088,
+      "seconds": 1.65,
+      "yawError": 1.308
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.255,
+      "seconds": 6.05,
+      "missMm": 25.164
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 4.31,
+      "seconds": 2.2,
+      "missMm": 24.085
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 4.301,
+      "seconds": 3.85,
+      "missMm": 18.855
+    },
+    {
+      "body": "quad6",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.243,
+      "seconds": 6.6,
+      "missMm": 18.796
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.146,
+      "seconds": 6.6,
+      "missMm": 21.819
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 4,
+      "maxTilt": 3.088,
+      "seconds": 1.65,
+      "yawError": 1.008
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.329,
+      "seconds": 6.05,
+      "missMm": 25.82
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 3.707,
+      "seconds": 3.3,
+      "missMm": 13.473
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.177,
+      "seconds": 6.05,
+      "missMm": 32.258
+    },
+    {
+      "body": "quad6",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 4.182,
+      "seconds": 4.4,
+      "missMm": 21.185
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.295,
+      "seconds": 6.6,
+      "missMm": 18.612
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 5,
+      "maxTilt": 3.292,
+      "seconds": 2.2,
+      "yawError": 2.295
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 4.205,
+      "seconds": 2.75,
+      "missMm": 32.494
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.226,
+      "seconds": 5.5,
+      "missMm": 31.768
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 4.295,
+      "seconds": 4.4,
+      "missMm": 5.331
+    },
+    {
+      "body": "quad6",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 4.182,
+      "seconds": 4.95,
+      "missMm": 24.07
+    },
+    {
+      "body": "quad6",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 4.309,
+      "seconds": 6.6,
+      "missMm": 14.72
+    },
+    {
+      "body": "quad6",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 3,
+      "maxTilt": 3.088,
+      "seconds": 1.1,
+      "yawError": 2.129
+    },
+    {
+      "body": "quad6",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.146,
+      "seconds": 3.85,
+      "missMm": 17.54
+    },
+    {
+      "body": "quad6",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 4.33,
+      "seconds": 2.75,
+      "missMm": 5.259
+    },
+    {
+      "body": "quad6",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 4.348,
+      "seconds": 4.95,
+      "missMm": 11.145
+    },
+    {
+      "body": "quad6",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 4.004,
+      "seconds": 3.85,
+      "missMm": 28.621
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 18,
+      "maxTilt": 3.565,
+      "seconds": 7.56,
+      "missMm": 35.926
+    },
+    {
+      "body": "spot",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 6,
+      "maxTilt": 1.375,
+      "seconds": 2.52,
+      "yawError": 1.317
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 3.79,
+      "seconds": 6.72,
+      "missMm": 45.837
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 4.05,
+      "seconds": 6.72,
+      "missMm": 26.549
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 3.568,
+      "seconds": 6.3,
+      "missMm": 32.132
+    },
+    {
+      "body": "spot",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 18,
+      "maxTilt": 4.053,
+      "seconds": 7.56,
+      "missMm": 29.071
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 3.926,
+      "seconds": 7.14,
+      "missMm": 52.87
+    },
+    {
+      "body": "spot",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 1.5,
+      "seconds": 4.62,
+      "yawError": 1.417
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 3.627,
+      "seconds": 4.62,
+      "missMm": 44.669
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 3.627,
+      "seconds": 4.62,
+      "missMm": 55.918
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 3.569,
+      "seconds": 6.3,
+      "missMm": 7.701
+    },
+    {
+      "body": "spot",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 9,
+      "maxTilt": 2.001,
+      "seconds": 3.78,
+      "missMm": 99.196
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 22,
+      "maxTilt": 4.611,
+      "seconds": 9.24,
+      "missMm": 80.829
+    },
+    {
+      "body": "spot",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 1.586,
+      "seconds": 2.94,
+      "yawError": 1.52
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 4.05,
+      "seconds": 7.14,
+      "missMm": 74.569
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 23,
+      "maxTilt": 4.7,
+      "seconds": 9.24,
+      "missMm": 29.255
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 22,
+      "maxTilt": 4.309,
+      "seconds": 8.82,
+      "missMm": 26.925
+    },
+    {
+      "body": "spot",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 3.586,
+      "seconds": 6.72,
+      "missMm": 15.332
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 3.255,
+      "seconds": 5.88,
+      "missMm": 43.741
+    },
+    {
+      "body": "spot",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 1.5,
+      "seconds": 3.36,
+      "yawError": 0.59
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 4.305,
+      "seconds": 6.3,
+      "missMm": 16.318
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 3.47,
+      "seconds": 5.88,
+      "missMm": 13.148
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 19,
+      "maxTilt": 3.47,
+      "seconds": 7.56,
+      "missMm": 25.627
+    },
+    {
+      "body": "spot",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 22,
+      "maxTilt": 4.292,
+      "seconds": 9.24,
+      "missMm": 56.772
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 3.639,
+      "seconds": 5.46,
+      "missMm": 29.615
+    },
+    {
+      "body": "spot",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 3,
+      "maxTilt": 0.783,
+      "seconds": 1.26,
+      "yawError": 0.699
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 2.174,
+      "seconds": 4.2,
+      "missMm": 50.789
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 3.586,
+      "seconds": 3.78,
+      "missMm": 15.056
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 22,
+      "maxTilt": 4.7,
+      "seconds": 8.82,
+      "missMm": 82.26
+    },
+    {
+      "body": "spot",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 21,
+      "maxTilt": 3.564,
+      "seconds": 8.82,
+      "missMm": 16.875
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 21,
+      "maxTilt": 4.366,
+      "seconds": 8.82,
+      "missMm": 55.673
+    },
+    {
+      "body": "spot",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 1.5,
+      "seconds": 4.2,
+      "yawError": 0.765
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 3.527,
+      "seconds": 3.36,
+      "missMm": 36.318
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 3.583,
+      "seconds": 5.88,
+      "missMm": 68.973
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 18,
+      "maxTilt": 4.372,
+      "seconds": 7.14,
+      "missMm": 15.878
+    },
+    {
+      "body": "spot",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 21,
+      "maxTilt": 4.355,
+      "seconds": 8.82,
+      "missMm": 25.174
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 3.438,
+      "seconds": 4.62,
+      "missMm": 56.22
+    },
+    {
+      "body": "spot",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 7,
+      "maxTilt": 1.375,
+      "seconds": 2.94,
+      "yawError": 1.349
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 3.661,
+      "seconds": 5.46,
+      "missMm": 11.74
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 4.236,
+      "seconds": 6.3,
+      "missMm": 41.115
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 22,
+      "maxTilt": 4.144,
+      "seconds": 8.82,
+      "missMm": 41.875
+    },
+    {
+      "body": "spot",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 4.494,
+      "seconds": 6.72,
+      "missMm": 69.786
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 22,
+      "maxTilt": 4.717,
+      "seconds": 9.24,
+      "missMm": 60.829
+    },
+    {
+      "body": "spot",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 1.5,
+      "seconds": 4.62,
+      "yawError": 0.838
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 16,
+      "maxTilt": 2.159,
+      "seconds": 6.72,
+      "missMm": 11.656
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 20,
+      "maxTilt": 4.282,
+      "seconds": 7.98,
+      "missMm": 12.368
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 19,
+      "maxTilt": 4.568,
+      "seconds": 7.56,
+      "missMm": 42.272
+    },
+    {
+      "body": "spot",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 14,
+      "maxTilt": 2.041,
+      "seconds": 5.88,
+      "missMm": 15.012
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the blue disc",
+      "ok": true,
+      "decisions": 13,
+      "maxTilt": 3.466,
+      "seconds": 5.46,
+      "missMm": 61.641
+    },
+    {
+      "body": "spot",
+      "command": "turn to face green",
+      "ok": true,
+      "decisions": 10,
+      "maxTilt": 1.375,
+      "seconds": 4.2,
+      "yawError": 1
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between yellow and red",
+      "ok": true,
+      "decisions": 11,
+      "maxTilt": 3.527,
+      "seconds": 4.62,
+      "missMm": 72.42
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 15,
+      "maxTilt": 3.594,
+      "seconds": 5.88,
+      "missMm": 42.865
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 20,
+      "maxTilt": 4.627,
+      "seconds": 7.98,
+      "missMm": 18.614
+    },
+    {
+      "body": "spot",
+      "command": "head for the green target",
+      "ok": true,
+      "decisions": 18,
+      "maxTilt": 4.384,
+      "seconds": 7.56,
+      "missMm": 27.949
+    },
+    {
+      "body": "spot",
+      "command": "walk over to the yellow disc",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.277,
+      "seconds": 5.04,
+      "missMm": 45.868
+    },
+    {
+      "body": "spot",
+      "command": "turn to face red",
+      "ok": true,
+      "decisions": 8,
+      "maxTilt": 1.5,
+      "seconds": 3.36,
+      "yawError": 0.042
+    },
+    {
+      "body": "spot",
+      "command": "stand halfway between blue and green",
+      "ok": true,
+      "decisions": 12,
+      "maxTilt": 4.142,
+      "seconds": 5.04,
+      "missMm": 52.767
+    },
+    {
+      "body": "spot",
+      "command": "move to the nearest marker",
+      "ok": true,
+      "decisions": 18,
+      "maxTilt": 4.436,
+      "seconds": 7.14,
+      "missMm": 89.446
+    },
+    {
+      "body": "spot",
+      "command": "go to the farthest marker",
+      "ok": true,
+      "decisions": 20,
+      "maxTilt": 2.514,
+      "seconds": 7.98,
+      "missMm": 32.811
+    },
+    {
+      "body": "spot",
+      "command": "head for the red target",
+      "ok": true,
+      "decisions": 17,
+      "maxTilt": 3.639,
+      "seconds": 7.14,
+      "missMm": 52.75
+    },
+    {
+      "body": "arms",
+      "command": "pick up red, then put it on yellow",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.576,
+      "missMm": 2.823,
+      "liftMm": 191.632
+    },
+    {
+      "body": "arms",
+      "command": "take the green cube to the purple pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.788,
+      "missMm": 1.593,
+      "liftMm": 194.354
+    },
+    {
+      "body": "arms",
+      "command": "stack blue on red",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.474,
+      "missMm": 3.615,
+      "liftMm": 191.54
+    },
+    {
+      "body": "arms",
+      "command": "place red onto yellow",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.616,
+      "missMm": 2.561,
+      "liftMm": 192.92
+    },
+    {
+      "body": "arms",
+      "command": "pick up green, then put it on yellow",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.628,
+      "missMm": 1.395,
+      "liftMm": 191.392
+    },
+    {
+      "body": "arms",
+      "command": "take the blue cube to the yellow pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.77,
+      "missMm": 1.571,
+      "liftMm": 193.971
+    },
+    {
+      "body": "arms",
+      "command": "stack red on green",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.484,
+      "missMm": 2.298,
+      "liftMm": 191.584
+    },
+    {
+      "body": "arms",
+      "command": "place green onto orange",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 7.512,
+      "missMm": 0.805,
+      "liftMm": 192.023
+    },
+    {
+      "body": "arms",
+      "command": "pick up blue, then put it on orange",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.636,
+      "missMm": 2.165,
+      "liftMm": 192.451
+    },
+    {
+      "body": "arms",
+      "command": "take the red cube to the purple pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.632,
+      "missMm": 2.451,
+      "liftMm": 193.186
+    },
+    {
+      "body": "arms",
+      "command": "stack green on blue",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.448,
+      "missMm": 1.311,
+      "liftMm": 191.74
+    },
+    {
+      "body": "arms",
+      "command": "place blue onto orange",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.612,
+      "missMm": 1.339,
+      "liftMm": 191.387
+    },
+    {
+      "body": "arms",
+      "command": "pick up red, then put it on purple",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.61,
+      "missMm": 1.983,
+      "liftMm": 191.405
+    },
+    {
+      "body": "arms",
+      "command": "take the green cube to the orange pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.644,
+      "missMm": 1.421,
+      "liftMm": 191.421
+    },
+    {
+      "body": "arms",
+      "command": "stack blue on red",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.664,
+      "missMm": 3.91,
+      "liftMm": 192.754
+    },
+    {
+      "body": "arms",
+      "command": "place red onto orange",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.576,
+      "missMm": 1.269,
+      "liftMm": 191.679
+    },
+    {
+      "body": "arms",
+      "command": "pick up green, then put it on purple",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.622,
+      "missMm": 1.48,
+      "liftMm": 191.387
+    },
+    {
+      "body": "arms",
+      "command": "take the blue cube to the purple pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.604,
+      "missMm": 1.667,
+      "liftMm": 191.377
+    },
+    {
+      "body": "arms",
+      "command": "stack red on green",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.478,
+      "missMm": 1.242,
+      "liftMm": 191.76
+    },
+    {
+      "body": "arms",
+      "command": "place green onto yellow",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 7.516,
+      "missMm": 1.698,
+      "liftMm": 192.202
+    },
+    {
+      "body": "arms",
+      "command": "pick up blue, then put it on orange",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.764,
+      "missMm": 2.376,
+      "liftMm": 194.853
+    },
+    {
+      "body": "arms",
+      "command": "take the red cube to the yellow pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.598,
+      "missMm": 1.721,
+      "liftMm": 192.702
+    },
+    {
+      "body": "arms",
+      "command": "stack green on blue",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.676,
+      "missMm": 0.787,
+      "liftMm": 192.444
+    },
+    {
+      "body": "arms",
+      "command": "place blue onto orange",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 7.534,
+      "missMm": 0.734,
+      "liftMm": 192.335
+    },
+    {
+      "body": "arms",
+      "command": "pick up red, then put it on orange",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.65,
+      "missMm": 1.512,
+      "liftMm": 194.289
+    },
+    {
+      "body": "arms",
+      "command": "take the green cube to the purple pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 7.544,
+      "missMm": 1.053,
+      "liftMm": 192.458
+    },
+    {
+      "body": "arms",
+      "command": "stack blue on red",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.67,
+      "missMm": 1.422,
+      "liftMm": 192.645
+    },
+    {
+      "body": "arms",
+      "command": "place red onto orange",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.632,
+      "missMm": 2.396,
+      "liftMm": 191.405
+    },
+    {
+      "body": "arms",
+      "command": "pick up green, then put it on orange",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.636,
+      "missMm": 1.311,
+      "liftMm": 194.076
+    },
+    {
+      "body": "arms",
+      "command": "take the blue cube to the orange pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.606,
+      "missMm": 3.421,
+      "liftMm": 192.761
+    },
+    {
+      "body": "arms",
+      "command": "stack red on green",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.48,
+      "missMm": 1.913,
+      "liftMm": 191.91
+    },
+    {
+      "body": "arms",
+      "command": "place green onto yellow",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.606,
+      "missMm": 1.693,
+      "liftMm": 191.372
+    },
+    {
+      "body": "arms",
+      "command": "pick up blue, then put it on yellow",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.752,
+      "missMm": 1.902,
+      "liftMm": 194.549
+    },
+    {
+      "body": "arms",
+      "command": "take the red cube to the yellow pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.772,
+      "missMm": 1.571,
+      "liftMm": 194.02
+    },
+    {
+      "body": "arms",
+      "command": "stack green on blue",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.476,
+      "missMm": 0.495,
+      "liftMm": 191.43
+    },
+    {
+      "body": "arms",
+      "command": "place blue onto yellow",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.548,
+      "missMm": 3.347,
+      "liftMm": 191.566
+    },
+    {
+      "body": "arms",
+      "command": "pick up red, then put it on yellow",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.622,
+      "missMm": 1.867,
+      "liftMm": 193.813
+    },
+    {
+      "body": "arms",
+      "command": "take the green cube to the yellow pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.556,
+      "missMm": 1.556,
+      "liftMm": 191.582
+    },
+    {
+      "body": "arms",
+      "command": "stack blue on red",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.444,
+      "missMm": 2.273,
+      "liftMm": 191.754
+    },
+    {
+      "body": "arms",
+      "command": "place red onto orange",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.76,
+      "missMm": 2.154,
+      "liftMm": 191.434
+    },
+    {
+      "body": "arms",
+      "command": "pick up green, then put it on orange",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.538,
+      "missMm": 2.303,
+      "liftMm": 191.505
+    },
+    {
+      "body": "arms",
+      "command": "take the blue cube to the orange pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.622,
+      "missMm": 2.446,
+      "liftMm": 191.379
+    },
+    {
+      "body": "arms",
+      "command": "stack red on green",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.47,
+      "missMm": 3.029,
+      "liftMm": 191.424
+    },
+    {
+      "body": "arms",
+      "command": "place green onto orange",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.75,
+      "missMm": 2.546,
+      "liftMm": 191.445
+    },
+    {
+      "body": "arms",
+      "command": "pick up blue, then put it on orange",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 7.534,
+      "missMm": 2.076,
+      "liftMm": 192.375
+    },
+    {
+      "body": "arms",
+      "command": "take the red cube to the purple pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.646,
+      "missMm": 1.341,
+      "liftMm": 191.39
+    },
+    {
+      "body": "arms",
+      "command": "stack green on blue",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.456,
+      "missMm": 0.582,
+      "liftMm": 191.55
+    },
+    {
+      "body": "arms",
+      "command": "place blue onto purple",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.772,
+      "missMm": 1.476,
+      "liftMm": 191.442
+    },
+    {
+      "body": "arms",
+      "command": "pick up red, then put it on orange",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.634,
+      "missMm": 1.33,
+      "liftMm": 194.01
+    },
+    {
+      "body": "arms",
+      "command": "take the green cube to the purple pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.764,
+      "missMm": 1.714,
+      "liftMm": 191.437
+    },
+    {
+      "body": "arms",
+      "command": "stack blue on red",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.462,
+      "missMm": 3.135,
+      "liftMm": 191.492
+    },
+    {
+      "body": "arms",
+      "command": "place red onto orange",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 7.554,
+      "missMm": 1.616,
+      "liftMm": 192.471
+    },
+    {
+      "body": "arms",
+      "command": "pick up green, then put it on purple",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.778,
+      "missMm": 2.529,
+      "liftMm": 195.026
+    },
+    {
+      "body": "arms",
+      "command": "take the blue cube to the orange pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 7.526,
+      "missMm": 0.26,
+      "liftMm": 192.294
+    },
+    {
+      "body": "arms",
+      "command": "stack red on green",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.668,
+      "missMm": 1.632,
+      "liftMm": 192.319
+    },
+    {
+      "body": "arms",
+      "command": "place green onto yellow",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.606,
+      "missMm": 2.119,
+      "liftMm": 191.39
+    },
+    {
+      "body": "arms",
+      "command": "pick up blue, then put it on purple",
+      "ok": true,
+      "decisions": 2,
+      "maxTilt": 0,
+      "seconds": 8.606,
+      "missMm": 2.737,
+      "liftMm": 192.249
+    },
+    {
+      "body": "arms",
+      "command": "take the red cube to the orange pad",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 7.52,
+      "missMm": 1.157,
+      "liftMm": 192.196
+    },
+    {
+      "body": "arms",
+      "command": "stack green on blue",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.476,
+      "missMm": 2.225,
+      "liftMm": 191.523
+    },
+    {
+      "body": "arms",
+      "command": "place blue onto purple",
+      "ok": true,
+      "decisions": 1,
+      "maxTilt": 0,
+      "seconds": 8.618,
+      "missMm": 1.452,
+      "liftMm": 191.39
+    }
+  ]
+}

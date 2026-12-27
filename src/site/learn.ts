@@ -1,7 +1,8 @@
 import './shell'
-import { parse } from '../model/commands'
+import { parse, conditional } from '../model/commands'
 import { fitMovement } from '../model/movement'
-import { SIZE, halfSpan, layout, palette, type Decision } from '../model/types'
+import { SIZE, halfSpan, layout, cubeColors, palette, type Decision } from '../model/types'
+import type { Robot } from '../sim/physics'
 import type { Client } from '../model/client'
 
 const $ = <E extends Element = HTMLElement>(s: string, root: ParentNode = document) =>
@@ -31,10 +32,18 @@ function renderTokens() {
   const input = $<HTMLInputElement>('#instruction').value
   if (!vocab || !tokenize) return
   try {
-    const clauses = parse(input)
+    const branch = conditional(input)
+    const clauses = branch
+      ? [
+          ...parse(branch.predicate).map((c) => ({ c, label: 'If' })),
+          ...parse(branch.yes).map((c) => ({ c, label: 'Then' })),
+          ...(branch.no ? parse(branch.no).map((c) => ({ c, label: 'Otherwise' })) : []),
+        ]
+      : parse(input).map((c, i) => ({ c, label: 'Step ' + (i + 1) }))
     list.innerHTML = clauses
-      .map((c, i) => {
-        const pieces = tokenize!(c.text, vocab!, 32)
+      .map(({ c, label }) => {
+        const phrase = c.routine?.prompt ?? c.text
+        const pieces = tokenize!(phrase, vocab!, 32)
         const tokens = pieces
           .map((id) => {
             const word = ids[id] ?? '?'
@@ -42,9 +51,9 @@ function renderTokens() {
             return `<span class="${kind}">${escape(word)}<small>${id}</small></span>`
           })
           .join('')
-        const amount = c.measure !== undefined ? `, amount <code>${c.measure} ${c.unit ?? ''}</code>` : ''
         const repeat = c.repeat > 1 ? `, repeated ${c.repeat} times` : ''
-        return `<li>Step ${i + 1}: <code>${escape(c.text)}</code>${amount}${repeat}<div class="tokens">${tokens}</div></li>`
+        const plan = c.routine ? `<br>Model input <code>${escape(phrase)}</code>` : ''
+        return `<li><strong>${label}</strong> · <code>${escape(c.text)}</code>${repeat}${plan}<div class="tokens">${tokens}</div></li>`
       })
       .join('')
   } catch (error) {
@@ -58,8 +67,18 @@ prepareTokens()
   .catch((e) => ($('#tokenizer .clauses').innerHTML = `<li class="lab-error">${escape(e.message)}</li>`))
 
 /* Camera demo: flat overhead fixture, identical to tests/harness.ts, fed to the shipped policy. */
-const S = halfSpan.biped
-const markers = layout('biped').map((m) => ({ ...m }))
+const chooser = $<HTMLSelectElement>('#camera-robot')
+const command = $<HTMLInputElement>('#command')
+let robot = chooser.value as Robot
+function scene(body: Robot) {
+  const markers = layout(body)
+  if (body === 'arms') {
+    for (const [i, color] of cubeColors.entries()) markers.push({ color, x: -0.105, y: (1 - i) * 0.145 })
+  }
+  return markers
+}
+let S = halfSpan[robot]
+let markers = scene(robot)
 const canvas = $<HTMLCanvasElement>('#vision canvas')
 const view = canvas.getContext('2d')!
 const scale = 5
@@ -106,12 +125,19 @@ $('#vision .motors').innerHTML = actions
 function paint() {
   frame.fill(218)
   for (const p of markers) {
+    const block = robot === 'arms' && cubeColors.includes(p.color)
     const rgb = [1, 3, 5].map((i) => parseInt(palette[p.color].slice(i, i + 2), 16))
     for (let y = 0; y < SIZE; y++)
       for (let x = 0; x < SIZE; x++) {
         const dx = ((x + 0.5) / 48 - 1) * S - p.x,
           dy = ((y + 0.5) / 48 - 1) * S - p.y
-        if (Math.hypot(dx, dy) < 0.09 * S) frame.set(rgb, 4 * (y * SIZE + x))
+        const hit =
+          robot !== 'arms'
+            ? Math.hypot(dx, dy) < 0.09 * S
+            : block
+              ? Math.max(Math.abs(dx), Math.abs(dy)) < 0.0225
+              : Math.hypot(dx, dy) < 0.052
+        if (hit) frame.set(rgb, 4 * (y * SIZE + x))
       }
   }
   // The policy frame stores the bottom row first. Flip it for display.
@@ -120,24 +146,27 @@ function paint() {
     image.data.set(frame.subarray((SIZE - 1 - y) * SIZE * 4, (SIZE - y) * SIZE * 4), y * SIZE * 4)
   rasterCtx.putImageData(image, 0, 0)
   view.imageSmoothingEnabled = false
+  view.clearRect(0, 0, canvas.width, canvas.height)
   view.drawImage(raster, 0, 0, canvas.width, canvas.height)
   const px = (wx: number) => ((wx / S + 1) * canvas.width) / 2
   const py = (wy: number) => ((1 - wy / S) * canvas.height) / 2
   // Robot marker, drawn for you only. The policy image never includes the robot.
-  const a = (heading * Math.PI) / 180
-  const c = canvas.width / 2
-  view.save()
-  view.translate(c, c)
-  view.rotate(-a)
-  view.fillStyle = '#142019'
-  view.beginPath()
-  view.moveTo(18, 0)
-  view.lineTo(-10, 11)
-  view.lineTo(-4, 0)
-  view.lineTo(-10, -11)
-  view.closePath()
-  view.fill()
-  view.restore()
+  if (robot !== 'arms') {
+    const a = (heading * Math.PI) / 180
+    const c = canvas.width / 2
+    view.save()
+    view.translate(c, c)
+    view.rotate(-a)
+    view.fillStyle = '#142019'
+    view.beginPath()
+    view.moveTo(18, 0)
+    view.lineTo(-10, 11)
+    view.lineTo(-4, 0)
+    view.lineTo(-10, -11)
+    view.closePath()
+    view.fill()
+    view.restore()
+  }
   if (decision) {
     for (const o of decision.objects) {
       const x = px(o.x),
@@ -151,12 +180,12 @@ function paint() {
       view.lineTo(x, y + 9)
       view.stroke()
     }
-    const t = decision.targets[0]
-    if (t) {
+    for (const t of decision.targets) {
+      if (!t) continue
       view.strokeStyle = '#142019'
       view.lineWidth = 2
       view.beginPath()
-      view.arc(px(t.x), py(t.y), 0.13 * (canvas.width / 2), 0, Math.PI * 2)
+      view.arc(px(t.x), py(t.y), (robot === 'arms' ? 0.18 : 0.13) * (canvas.width / 2), 0, Math.PI * 2)
       view.stroke()
     }
   }
@@ -164,17 +193,24 @@ function paint() {
 
 function show(d: Decision) {
   decision = d
-  const target = d.targets[0]
   $('#out-task').textContent = d.skill
-  $('#out-target').textContent = target
-    ? `${target.color} at ${(target.x * 100).toFixed(0)}, ${(target.y * 100).toFixed(0)} cm`
-    : d.references[0]
-      ? `${d.references[0]} is not visible`
-      : 'None'
+  $('#out-target').textContent =
+    d.targets
+      .map((target, i) =>
+        target
+          ? `${target.color} (${(target.x * 100).toFixed(0)}, ${(target.y * 100).toFixed(0)} cm)`
+          : d.references[i]
+            ? d.references[i] + ' unseen'
+            : '',
+      )
+      .filter(Boolean)
+      .join(' → ') || 'None'
   $('#out-seen').textContent = d.objects.map((o) => o.color).join(', ') || 'None'
   $('#out-conf').textContent = d.confidence.toFixed(2)
+  const steering = robot !== 'arms' && ['go', 'face', 'between', 'home'].includes(d.skill)
+  $('#vision .motors').hidden = !steering
   for (const el of document.querySelectorAll<HTMLElement>('#vision .motors span'))
-    el.toggleAttribute('data-on', el.dataset.action === d.motor && d.skill === 'go')
+    el.toggleAttribute('data-on', el.dataset.action === d.motor && steering)
   paint()
 }
 
@@ -187,16 +223,24 @@ async function predict() {
   busy = true
   const error = $('#vision-error')
   try {
-    const text = parse($<HTMLInputElement>('#command').value)[0]?.text ?? ''
+    const branch = conditional(command.value)
+    const [clause] = parse(branch?.predicate ?? command.value)
+    const text = clause.routine?.prompt ?? clause.text
     const d = await client.predict({
       text,
-      robot: 'biped',
+      robot,
       pixels: frame,
       pose: { x: 0, y: 0, z: 0, yaw: (heading * Math.PI) / 180, tilt: 0 },
     })
+    if (queued) return
     error.hidden = true
+    $('#out-input').textContent = text
     show(d)
   } catch (e) {
+    decision = undefined
+    for (const field of document.querySelectorAll('#vision dd')) field.textContent = '—'
+    $('#vision .motors').hidden = true
+    paint()
     error.textContent = (e as Error).message
     error.hidden = false
   } finally {
@@ -233,12 +277,26 @@ $<HTMLInputElement>('#heading').addEventListener('input', (e) => {
   predict()
 })
 let typing = 0
-$<HTMLInputElement>('#command').addEventListener('input', () => {
+command.addEventListener('input', () => {
   clearTimeout(typing)
   typing = window.setTimeout(predict, 250)
 })
 
 let dragging: (typeof markers)[number] | undefined
+chooser.addEventListener('change', () => {
+  robot = chooser.value as Robot
+  S = halfSpan[robot]
+  markers = scene(robot)
+  heading = 0
+  dragging = undefined
+  decision = undefined
+  $('#camera-heading').hidden = robot === 'arms'
+  $<HTMLInputElement>('#heading').value = '0'
+  if (robot === 'arms' && command.value === 'go to blue') command.value = 'stack red on green'
+  else if (robot !== 'arms' && command.value === 'stack red on green') command.value = 'go to blue'
+  paint()
+  void predict()
+})
 const world = (ev: PointerEvent) => {
   const r = canvas.getBoundingClientRect()
   return {
