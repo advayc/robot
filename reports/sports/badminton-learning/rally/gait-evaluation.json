@@ -1,0 +1,29 @@
+{
+  "weightsSHA256": "e996927f0275ac666705f46f8817c46d87f5c51193659525fdc71f8447ed61c2",
+  "movements": 256,
+  "seed": 935791,
+  "sampleHz": 250,
+  "minLoadN": 10,
+  "fixed": {
+    "meanPeakLoadN": 558.3420745,
+    "meanUnloadedFraction": 0.0005496,
+    "meanPeakJointRadPerSec": 6.9667856,
+    "meanSquaredMotorFractionSum": 0.7882128,
+    "meanLoadWeightedSlipMpsAt300N": 0.0125588,
+    "meanPathErrorM": 0.0004864,
+    "meanFinalErrorM": 0.0001576,
+    "worstFinalErrorM": 0.0092014,
+    "worstPeakLoadN": 6133.1124288
+  },
+  "trained": {
+    "meanPeakLoadN": 464.5067612,
+    "meanUnloadedFraction": 0.0004339,
+    "meanPeakJointRadPerSec": 6.0125608,
+    "meanSquaredMotorFractionSum": 0.6511239,
+    "meanLoadWeightedSlipMpsAt300N": 0.0053933,
+    "meanPathErrorM": 0.0004239,
+    "meanFinalErrorM": 0.0002357,
+    "worstFinalErrorM": 0.0297,
+    "worstPeakLoadN": 2719.219912
+  }
+}

@@ -47,6 +47,8 @@ export class SideOnBadmintonView {
   private camera = new T.PerspectiveCamera(40, 1, 0.015, 100)
   private orbit: OrbitControls
   private bodyGroups = new Map<number, T.Group>()
+  private pelvis: T.Group
+  private footShadows: { ankle: T.Group; shadow: T.Mesh<T.CircleGeometry, T.MeshBasicMaterial> }[] = []
   private dynamic = new Map<number, T.Object3D>()
   private opponent = new T.Group()
   private awayBodies = new Map<number, T.Group>()
@@ -176,6 +178,29 @@ export class SideOnBadmintonView {
       this.opponent.add(away)
       this.bodyGroups.set(id, group)
       this.scene.add(group)
+    }
+    this.pelvis = this.bodyGroups.get(names.get('pelvis')!)!
+    // A soft occlusion under the sole supplements the angled light's cast shadow.
+    const contact = new T.CircleGeometry(1, 24)
+    const colors = new Float32Array(contact.attributes.position.count * 4)
+    colors[3] = 1
+    contact.setAttribute('color', new T.BufferAttribute(colors, 4))
+    for (const side of ['left', 'right']) {
+      const id = names.get(side + '_ankle_roll_link')!
+      for (const [bodies, parent] of [
+        [this.bodyGroups, this.scene],
+        [this.awayBodies, this.opponent],
+      ] as const) {
+        const material = new T.MeshBasicMaterial({
+          vertexColors: true,
+          transparent: true,
+          depthWrite: false,
+        })
+        const shadow = new T.Mesh(contact, material)
+        shadow.scale.set(0.17, 0.09, 1)
+        this.footShadows.push({ ankle: bodies.get(id)!, shadow })
+        parent.add(shadow)
+      }
     }
     const racketRim = meta.geoms.filter((g) => g.name.startsWith('racket_rim_'))
     if (racketRim.length !== 24 || !racketRim.every((g) => g.size[0] === racketRim[0].size[0]))
@@ -370,6 +395,14 @@ export class SideOnBadmintonView {
     this.pose(frame, this.bodyGroups, this.dynamic)
     this.opponent.visible = !!frame.opponent
     if (frame.opponent) this.pose(frame.opponent, this.awayBodies, this.awayRacket)
+    for (const { ankle, shadow } of this.footShadows) {
+      if (!shadow.parent?.visible) continue
+      this.delta.set(0.04, 0, 0).applyQuaternion(ankle.quaternion)
+      shadow.position.addVectors(ankle.position, this.delta)
+      shadow.material.opacity = 0.46 * Math.exp(-28 * Math.max(0, shadow.position.z - 0.035))
+      shadow.position.z = 0.004
+      shadow.rotation.z = Math.atan2(this.delta.y, this.delta.x)
+    }
     if (this.drill !== frame.drill) {
       this.drill = frame.drill
       this.canvas.dataset.players = String(frame.opponent ? 2 : 1)
@@ -379,6 +412,14 @@ export class SideOnBadmintonView {
       if (this.mode) this.setCamera(this.mode, false)
     }
     if (this.mode === 'shuttle' || this.mode === 'grip-camera') this.followEquipment()
+    if (this.mode === 'player' && frame.opponent) {
+      // Track only floor travel. The player should still rise and dip in frame.
+      const target = this.cameraMove?.toTarget ?? this.orbit.target
+      this.delta.set(this.pelvis.position.x - target.x, this.pelvis.position.y + 0.28 - target.y, 0)
+      const eye = this.cameraMove?.to ?? this.camera.position
+      eye.add(this.delta)
+      target.add(this.delta)
+    }
     if (frame.time < this.lastTime) {
       this.trailN = 0
       this.trailGeo.setDrawRange(0, 0)
@@ -441,18 +482,39 @@ export class SideOnBadmintonView {
         [0.5, 1, 0],
       ],
     }
-    if (this.drill) {
-      // Frame the full lift, including the receiver's feet on the near side.
-      const rally = this.drill === 'rally'
-      map.court = rally
-        ? [
-            [-5.44, 0.17, 2.43],
-            [0.42, 0.96, 1.31],
-          ]
-        : [
-            [-5.5, -1.29, 2.65],
-            [0.4, 1.24, 1.07],
-          ]
+    let minAspect = 0.92
+    if (this.drill === 'rally') {
+      // Looking down the court on narrow screens leaves room for both players
+      // to split wide without continually panning or zooming during the point.
+      const portrait = this.camera.aspect < 1.12
+      const baseline = mode === 'court' ? portrait : !portrait
+      if (mode === 'court' || mode === 'wide') {
+        minAspect = baseline ? 0.7 : 1.56
+        map[mode] = baseline
+          ? [
+              [0.5, -8.25, 6.65],
+              [0.5, -0.23, 1.05],
+            ]
+          : [
+              [-6.69, -1.12, 3.35],
+              [0.5, 0.85, 1.1],
+            ]
+      } else if (mode === 'player') {
+        const { x, y } = this.pelvis.position
+        map.player = [
+          [x + 3.25, y + 0.6, 1.7],
+          [x, y + 0.28, 0.9],
+        ]
+      } else {
+        minAspect = portrait ? 0.6 : 1.68
+        map.top = [portrait ? [0.5, 0.99, 15] : [0.49, 1, 9.5], [0.5, 1, 0]]
+      }
+    } else if (this.drill) {
+      if (mode === 'court') minAspect = 1.39
+      map.court = [
+        [-5.5, -1.29, 2.65],
+        [0.4, 1.24, 1.07],
+      ]
       map.player = [
         [2.62, -1.72, 1.54],
         [0.35, -0.32, 0.88],
@@ -467,7 +529,7 @@ export class SideOnBadmintonView {
     const eye = new T.Vector3(...p)
     eye
       .sub(target)
-      .multiplyScalar(Math.max(1, (this.drill && mode === 'court' ? 1.39 : 0.92) / this.camera.aspect))
+      .multiplyScalar(Math.max(1, minAspect / this.camera.aspect))
       .add(target)
     if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.camera.position.copy(eye)
@@ -509,6 +571,12 @@ export class SideOnBadmintonView {
     }
     if (this.orbit.update()) this.drawDirty = true
     if (this.drawDirty) {
+      // Resolve the painted lines above the mat without clipping a close-up grip.
+      const near = this.orbit.getDistance() < 1.35 ? 0.015 : 0.09
+      if (near !== this.camera.near) {
+        this.camera.near = near
+        this.camera.updateProjectionMatrix()
+      }
       this.renderer.render(this.scene, this.camera)
       this.drawDirty = false
     }

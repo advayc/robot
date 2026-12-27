@@ -1,8 +1,9 @@
-// Run complete, unassisted points on seeds independent of the contact fit.
+// Run complete supported points on seeds independent of the contact fit.
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import load from '@mujoco/mujoco'
 import { createRally, DRILLS, TARGETS } from '../src/arena/side-on-badminton/rally.js'
+import { PLAYER_DOF, SHUTTLE_OFFSET } from '../src/arena/side-on-badminton/footwork.js'
 
 const xml = readFileSync('public/arena/side-on-badminton/rally.xml')
 const weights = readFileSync('src/arena/side-on-badminton/impact.json')
@@ -25,7 +26,8 @@ function shot(drill, seed) {
   do {
     step = g.next()
     const velocities = sim.d.qvel
-    for (let i = 0; i < 62; i++) if (i % 31 >= 2) peakRate = Math.max(peakRate, Math.abs(velocities[i]))
+    for (let i = 0; i < SHUTTLE_OFFSET; i++)
+      if (i % PLAYER_DOF >= 3) peakRate = Math.max(peakRate, Math.abs(velocities[i]))
   } while (!step.done)
   const { winner, reason, contacts, clearances, landing } = step.value
   const target = TARGETS[drill]
@@ -62,6 +64,7 @@ try {
   const report = {
     modelSHA256: sha(xml),
     policySHA256: sha(weights),
+    footworkSHA256: sha(readFileSync('src/arena/side-on-badminton/gait.json')),
     calibrationSHA256: sha(settings),
     seeds,
     summary,
