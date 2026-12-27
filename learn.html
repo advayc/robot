@@ -54,7 +54,7 @@
       <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
       <nav aria-label="Main pages">
         <a href="/">Simulator</a><a href="/learn" aria-current="page">Learn</a
-        ><a href="/research">Research</a>
+        ><a href="/research">Experiments</a>
       </nav>
       <button class="theme" type="button" aria-label="Switch to dark mode"></button>
     </header>
@@ -65,8 +65,7 @@
           Robot is a small vision–language–action model, or VLA. It reads your instruction, looks at the
           scene through an overhead camera, and picks the next movement. A controller turns that choice
           into joint targets, and a physics engine moves the robot. The interactive exercises below run
-          the same code the simulator uses; the architecture diagrams explain the control and training
-          systems.
+          the same code as the simulator.
         </p>
 
         <section class="prose" aria-labelledby="idea">
@@ -84,10 +83,9 @@
             uses the same two levels for legged robots<a class="cite" href="#ref-3">[3]</a>.
           </p>
           <p>
-            The trade-off is scope. The language policy knows six colors, a fixed list of skills and four
-            robot bodies. Separate Unitree pose tests and the attributed G1 learned locomotion experiment
-            are in the <a href="/research">research archive</a>. Inside the VLA skill set it runs on a
-            laptop or phone without a server.
+            The language policy knows six colors, a fixed set of skills and four bodies. A planner
+            combines skills for commands like “Walk a square, then bow.” If you use the microphone, the
+            browser transcribes your words before the same planner reads them.
           </p>
         </section>
 
@@ -251,9 +249,7 @@
                 loading="lazy"
               />
             </div>
-            <figcaption>
-              Language selects movement; physics and feedback close the loop.
-            </figcaption>
+            <figcaption>Language selects movement; physics and feedback close the loop.</figcaption>
           </figure>
           <p>
             A compatible export is checked against the selected robot’s model hash, joint order, timestep,
@@ -403,7 +399,7 @@
 .venv/bin/python training/train.py --examples robot-examples.jsonl --out artifacts/mine</code></pre>
           <p>
             The full steps are in the
-            <a class="text-link" href="https://github.com/advayc/robot/blob/main/docs/training.md"
+            <a class="text-link" href="https://github.com/advayc/vla-sim/blob/main/docs/training.md"
               >training guide</a
             >. The base model was trained on commands from the HuRIC corpus<a class="cite" href="#ref-9"
               >[9]</a
@@ -417,7 +413,7 @@
             Robot works with a known camera, a clean floor and six colors. It cannot recognize everyday
             objects or hold an open conversation, and a high confidence score can still be wrong. The
             Arduino models are estimates built from the original sketches. The
-            <a class="text-link" href="https://github.com/advayc/robot/blob/main/docs/validation.md"
+            <a class="text-link" href="https://github.com/advayc/vla-sim/blob/main/docs/validation.md"
               >validation notes</a
             >
             list the tests and the failures found along the way.
@@ -483,14 +479,13 @@
           <h2>Site</h2>
           <a href="./">Simulator</a>
           <a href="./learn">How it works</a>
-          <a href="/research">Research archive</a>
           <a href="./learn#learned-control">Learned control</a>
         </nav>
         <nav aria-label="Project">
           <h2>Project</h2>
-          <a href="https://github.com/advayc/robot">Source code</a>
-          <a href="https://github.com/advayc/robot/blob/main/docs/validation.md">Validation</a>
-          <a href="https://github.com/advayc/robot/blob/main/notebooks/Fine_tune.ipynb">Notebook</a>
+          <a href="https://github.com/advayc/vla-sim">Source code</a>
+          <a href="https://github.com/advayc/vla-sim/blob/main/docs/validation.md">Validation</a>
+          <a href="https://github.com/advayc/vla-sim/blob/main/notebooks/Fine_tune.ipynb">Notebook</a>
         </nav>
         <nav aria-label="Original builds">
           <h2>Original builds</h2>

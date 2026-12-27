@@ -4,29 +4,69 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { tcp } from '../sim/arms'
 import { links, dispose } from './robots'
-import { floor, marker, block, contact, sensorLayer } from './floor'
-import { clamp, ease, type Robot, type World, type Point } from '../sim/physics'
+import { armMount } from './kits'
+import { marker, block, contact, sensorLayer } from './floor'
+import { studio } from './studio'
+import { clamp, ease, wrap, type Robot, type World, type Point } from '../sim/physics'
 import { cubeColors, halfSpan, layout, SIZE, type Color, type Crop } from '../model/types'
 
 const view = {
-  biped: { height: 0.117, dist: 0.938, angle: -0.56, pitch: 0.335, grid: 0.05, shadow: 0.44 },
-  quad: { height: 0.063, dist: 0.775, angle: -0.83, pitch: 0.48, grid: 0.05, shadow: 0.5 },
-  spot: { height: 0.3, dist: 2.66, angle: -0.82, pitch: 0.405, grid: 0.25, shadow: 2.1 },
-  arms: { height: 0.343, dist: 2.89, angle: -0.36, pitch: 0.5, grid: 0.1, shadow: 1.55 },
+  biped: {
+    height: 0.108,
+    dist: 0.823,
+    angle: -0.56,
+    pitch: 0.373,
+    grid: 0.05,
+    shadow: 0.44,
+    room: 2.82,
+    aspect: 1.1,
+  },
+  quad: {
+    height: 0.058,
+    dist: 0.643,
+    angle: -0.896,
+    pitch: 0.454,
+    grid: 0.05,
+    shadow: 0.5,
+    room: 1.26,
+    aspect: 1.26,
+  },
+  spot: {
+    height: 0.29,
+    dist: 2.49,
+    angle: -0.922,
+    pitch: 0.474,
+    grid: 0.25,
+    shadow: 2.1,
+    room: 1.23,
+    aspect: 1.27,
+  },
+  arms: {
+    height: 0.345,
+    dist: 2.79,
+    angle: -0.29,
+    pitch: 0.5,
+    grid: 0.1,
+    shadow: 1.55,
+    room: 4.2,
+    aspect: 1.19,
+  },
 }
 export type View = 'orbit' | 'top' | 'follow'
 type Pad = { color: Color; group: T.Group }
+type Orbit = { distance: number; angle: number; pitch: number }
 type Transition = {
   start: number
   duration: number
-  eye: T.Vector3
-  to: T.Vector3
+  from: Orbit
+  to: Orbit
   oldTarget: T.Vector3
   target: T.Vector3
 }
 const zAxis = new T.Vector3(0, 0, 1)
 const identity = new T.Quaternion()
 const v = new T.Vector3()
+const followOffset = Math.PI + 0.49
 
 export class Stage {
   renderer: T.WebGLRenderer
@@ -42,7 +82,7 @@ export class Stage {
   private root = new T.Group()
   private art = new T.Group()
   private workspace = new T.Group()
-  private floor?: ReturnType<typeof floor>
+  private floor?: ReturnType<typeof studio>
   private bindings = new Map<number, T.Group>()
   private occlusion: {
     name: string
@@ -57,6 +97,10 @@ export class Stage {
   )
   private lastTrail = new T.Vector2()
   private move?: Transition
+  private manualCamera = false
+  private followAngle = 0
+  private focus = new T.Vector3()
+  private lastRender = 0
   private lastPosition = new T.Vector3()
   private world?: World
   private hovered = -1
@@ -97,12 +141,15 @@ export class Stage {
     const fill = new T.DirectionalLight(0xd4e6ff, 0.86)
     fill.position.set(-1, 2, 2)
     this.key.castShadow = true
+    this.key.shadow.autoUpdate = false
     this.key.shadow.mapSize.set(2048, 2048)
     this.key.shadow.radius = 2.6
     this.key.shadow.bias = -0.00016
     this.key.shadow.intensity = 0.91
     for (const l of [this.key, hemi, fill]) l.layers.enable(sensorLayer)
-    this.scene.add(hemi, this.key, this.key.target, fill, this.root)
+    const rim = new T.DirectionalLight(0xe6f2ff, 1.65)
+    rim.position.set(-2.1, -1.15, 1.15)
+    this.scene.add(hemi, this.key, this.key.target, fill, rim, this.root)
     this.camera.up.copy(zAxis)
     this.camera.position.set(1, -1, 0.6)
     this.bindTargets(canvas)
@@ -117,6 +164,7 @@ export class Stage {
     this.controls.addEventListener('change', () => (this.dirty = true))
     this.controls.addEventListener('start', () => {
       this.move = undefined
+      this.manualCamera = true
       this.view = 'orbit'
       this.onInteract?.()
     })
@@ -141,7 +189,7 @@ export class Stage {
     this.frameOrbit()
     this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio))
     this.renderer.setSize(width, height, false)
-    if (Math.abs(old - this.camera.aspect) > 0.24 && this.world) this.setView(this.view, false)
+    if (old !== this.camera.aspect && this.world && !this.manualCamera) this.setView(this.view, false)
     this.dirty = true
   }
 
@@ -149,7 +197,7 @@ export class Stage {
     // Move the optical center above the transport on narrow screens while
     // keeping the biped and the initial red destination at their full scale.
     const { clientWidth: width, clientHeight: height } = this.renderer.domElement
-    const rise = clamp((488 - width) * 0.22, 0, 32)
+    const rise = clamp((488 - width) * 0.18, 0, 24)
     if (this.view === 'orbit' && this.world?.kind === 'biped' && width && height && rise) {
       this.camera.setViewOffset(width, height, 0, rise, width, height)
     } else {
@@ -160,6 +208,7 @@ export class Stage {
   async mount(w: World) {
     const model = await links(w)
     const old = this.world?.kind
+    this.highlight(-1)
     this.root.remove(this.art, this.workspace)
     dispose(this.art, old === 'arms' || old === 'spot')
     dispose(this.workspace)
@@ -173,11 +222,18 @@ export class Stage {
       r = halfSpan[k],
       info = view[k]
     for (const [name, object] of model) {
-      object.traverse((obj) => obj.layers.enable(solidLayer))
+      object.traverse((obj) => {
+        obj.layers.enable(solidLayer)
+        if (!(obj instanceof T.Mesh)) return
+        // Orient the room's ceiling softboxes to the robot's Z-up frame.
+        obj.material.envMap = this.scene.environment
+        obj.material.envMapRotation.x = Math.PI / 2
+        obj.material.envMapIntensity = k === 'arms' || k === 'spot' ? 0.32 : 0.54
+      })
       this.art.add(object)
       this.bindings.set(w.bodies.indexOf(name), object)
     }
-    this.floor = floor(k === 'arms' ? r * 2.25 : r, info.grid)
+    this.floor = studio(k === 'arms' ? r * 2.25 : r, info.grid, info.room, r)
     this.floor.uniforms.grid.value = +this.gridOn
     this.workspace.add(this.floor.group)
     this.pads = layout(k).map((p) => {
@@ -187,6 +243,16 @@ export class Stage {
       return { color: p.color, group }
     })
     if (k === 'arms') {
+      const plate = armMount()
+      for (const base of ['left_link0', 'right_link0']) {
+        const i = w.bodies.indexOf(base)
+        const mount = plate.clone()
+        const q = w.d.xquat
+        mount.position.fromArray(w.d.xpos, 3 * i)
+        mount.quaternion.set(q[4 * i + 1], q[4 * i + 2], q[4 * i + 3], q[4 * i])
+        mount.traverse((obj) => obj.layers.enable(solidLayer))
+        this.workspace.add(mount)
+      }
       for (const color of cubeColors) {
         const obj = new T.Group()
         obj.add(block(color))
@@ -317,6 +383,7 @@ export class Stage {
     const w = this.world
     if (!w) return
     this.view = mode
+    this.manualCamera = false
     this.frameOrbit()
     const k = w.kind,
       pose = w.pose,
@@ -325,40 +392,52 @@ export class Stage {
       follow = mode === 'follow'
     const closeup = follow && k === 'arms'
     const distance = top ? halfSpan[k] * 4.65 + (k === 'arms' ? 1.98 : 0) : closeup ? 1.79 : p.dist
-    const narrow = Math.max(
-      1,
-      (top ? 1 : k === 'arms' ? 1.19 : k === 'spot' ? 1.08 : 0.86) / this.camera.aspect,
-    )
+    const narrow = Math.max(1, (top ? 1 : p.aspect) / this.camera.aspect)
     const pitch = top ? Math.PI / 2 - 0.0004 : follow ? 0.42 : p.pitch
-    const az = top ? -Math.PI / 2 : closeup ? -0.39 : follow ? pose.yaw + Math.PI + 0.49 : p.angle
+    this.followAngle = pose.yaw + followOffset
+    const azimuth =
+      k === 'quad' || k === 'spot'
+        ? T.MathUtils.lerp(p.angle, -0.88, clamp((narrow - 1) * 6, 0, 1))
+        : p.angle
+    const angle = top ? -Math.PI / 2 : closeup ? -0.39 : follow ? this.followAngle : azimuth
     const target = top
       ? new T.Vector3()
       : closeup
         ? this.toolFocus(w)
         : new T.Vector3(k === 'arms' ? -0.109 : pose.x, pose.y, p.height)
-    const to = new T.Vector3(
-      Math.cos(az) * Math.cos(pitch),
-      Math.sin(az) * Math.cos(pitch),
-      Math.sin(pitch),
-    )
-      .multiplyScalar(distance * narrow)
-      .add(target)
+    if (closeup) this.focus.copy(target)
+    const to = { distance: distance * narrow, angle, pitch }
     if (animated && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Follow an arc around the focus. A chord between opposite views can
+      // pass straight through the chassis, even with both endpoints clear.
+      const eye = v.subVectors(this.camera.position, this.controls.target)
+      const from = {
+        distance: eye.length(),
+        angle: Math.atan2(eye.y, eye.x),
+        pitch: Math.atan2(eye.z, Math.hypot(eye.x, eye.y)),
+      }
+      to.angle = from.angle + wrap(angle - from.angle)
       this.move = {
         start: performance.now(),
         duration: 510,
-        eye: this.camera.position.clone(),
+        from,
         to,
         oldTarget: this.controls.target.clone(),
         target,
       }
     } else {
       this.move = undefined
-      this.camera.position.copy(to)
       this.controls.target.copy(target)
+      this.placeCamera(to.distance, to.angle, to.pitch)
       this.controls.update()
     }
     this.dirty = true
+  }
+  private placeCamera(distance: number, angle: number, pitch: number) {
+    const ground = distance * Math.cos(pitch)
+    this.camera.position
+      .set(ground * Math.cos(angle), ground * Math.sin(angle), distance * Math.sin(pitch))
+      .add(this.controls.target)
   }
   private toolFocus(w: World) {
     const l = tcp(w, 'left'),
@@ -433,25 +512,26 @@ export class Stage {
       mesh.material.uniforms.opacity.value = opacity * Math.exp(-h / (0.048 * r))
       mesh.rotation.z = pose.yaw
     }
-    const displacement = new T.Vector3(pose.x, pose.y, 0).sub(this.lastPosition)
-    if (this.view !== 'top' && !this.move) {
-      this.controls.target.add(displacement)
-      this.camera.position.add(displacement)
-      if (this.view === 'follow' && k === 'arms') {
-        const delta = this.toolFocus(w).sub(this.controls.target).multiplyScalar(0.18)
-        this.camera.position.add(delta)
-        this.controls.target.add(delta)
-      } else if (this.view === 'follow') {
-        const vec = v.subVectors(this.camera.position, this.controls.target)
-        const a = pose.yaw + Math.PI + 0.49 - Math.atan2(vec.y, vec.x)
-        vec.applyAxisAngle(zAxis, 0.072 * Math.atan2(Math.sin(a), Math.cos(a)))
-        this.camera.position.copy(this.controls.target).add(vec)
+    if (this.view === 'follow' && k === 'arms') {
+      this.focus.copy(this.toolFocus(w))
+      this.move?.target.copy(this.focus)
+    } else if (this.view !== 'top') {
+      const displacement = v.set(pose.x, pose.y, 0).sub(this.lastPosition)
+      this.followAngle = pose.yaw + followOffset
+      if (this.move) {
+        this.move.target.add(displacement)
+        if (this.view === 'follow') this.move.to.angle += wrap(this.followAngle - this.move.to.angle)
+      } else {
+        this.controls.target.add(displacement)
+        this.camera.position.add(displacement)
       }
     }
     this.lastPosition.set(pose.x, pose.y, 0)
-    this.floor!.uniforms.center.value.set(pose.x, pose.y)
+    this.floor!.setCenter(pose.x, pose.y)
     this.key.target.position.copy(this.lastPosition)
     this.key.position.set(0.72, -1.34, 2.32).multiplyScalar(view[k].shadow).add(this.lastPosition)
+    // Orbit, zoom and theme changes can reuse the last pose's shadow map.
+    this.key.shadow.needsUpdate = true
     if (
       !draft &&
       this.traceOn &&
@@ -481,20 +561,12 @@ export class Stage {
     }
     const rt = this.renderer.getRenderTarget()
     const shadow = this.renderer.shadowMap.autoUpdate
-    // The policy always sees its calibrated studio floor. Theme changes affect only the viewer.
-    const floor = this.floor!.uniforms
-    const dark = floor.dark.value
-    const grid = floor.grid.value
     try {
-      floor.dark.value = 0
-      floor.grid.value = 1
       this.renderer.shadowMap.autoUpdate = false
       this.renderer.setRenderTarget(this.target)
       this.renderer.render(this.scene, this.sensor)
       this.renderer.readRenderTargetPixels(this.target, 0, 0, SIZE, SIZE, output)
     } finally {
-      floor.dark.value = dark
-      floor.grid.value = grid
       this.renderer.setRenderTarget(rt)
       this.renderer.shadowMap.autoUpdate = shadow
       if (crop) {
@@ -506,13 +578,32 @@ export class Stage {
     return output
   }
   render(now: number) {
+    const dt = clamp((now - this.lastRender) / 1000, 0, 0.1)
+    this.lastRender = now
     if (this.move) {
       const m = this.move
       const t = ease(clamp((now - m.start) / m.duration, 0, 1))
-      this.camera.position.lerpVectors(m.eye, m.to, t)
       this.controls.target.lerpVectors(m.oldTarget, m.target, t)
+      this.placeCamera(
+        T.MathUtils.lerp(m.from.distance, m.to.distance, t),
+        T.MathUtils.lerp(m.from.angle, m.to.angle, t),
+        T.MathUtils.lerp(m.from.pitch, m.to.pitch, t),
+      )
       if (t === 1) this.move = undefined
       this.dirty = true
+    } else if (this.view === 'follow') {
+      // Damping follows elapsed display time and finishes settling even
+      // when a command has just stopped advancing the physics world.
+      const target = this.controls.target
+      if (this.world?.kind === 'arms') {
+        const delta = v.subVectors(this.focus, target).multiplyScalar(1 - Math.exp(-12 * dt))
+        this.camera.position.add(delta)
+        target.add(delta)
+      } else {
+        const eye = v.subVectors(this.camera.position, target)
+        const turn = wrap(this.followAngle - Math.atan2(eye.y, eye.x))
+        this.camera.position.copy(target).add(eye.applyAxisAngle(zAxis, turn * (1 - Math.exp(-4.5 * dt))))
+      }
     }
     this.controls.update()
     if (this.dirty) {

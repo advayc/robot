@@ -2,6 +2,7 @@ import { perform } from '../model/movement'
 import { detour, segmentClearance } from '../model/detour'
 import { contextualize, describe, isQuestion } from '../model/dialogue'
 import { type Clause, angleOf, lengthOf, handedness, parse, conditional } from '../model/commands'
+import { checkRoutine } from '../model/routines'
 import {
   type Decision,
   type Color,
@@ -151,17 +152,34 @@ export class Director {
       return this.run(follow, io, basic)
     }
     const steps = parse(input)
+    for (const { routine } of steps) if (routine) checkRoutine(routine, this.w.kind, this.w.m.nu)
     let executed = 0
     for (const [index, clause] of steps.entries()) {
       io.check?.()
       for (let repeat = 0; repeat < clause.repeat; repeat++) {
-        const command = contextualize(clause.text, this.subject, this.destination)
+        const command = contextualize(
+          clause.routine?.prompt ?? clause.text,
+          this.subject,
+          this.destination,
+        )
         const predict = async (text = command) => {
-          const d = await this.read(text, io, basic || !!clause.avoid || text !== command)
+          const d = await this.read(
+            text,
+            io,
+            basic || !!clause.avoid || !!clause.routine || text !== command,
+          )
           io.onDecision?.(d, clause, index, steps.length)
           return d
         }
         const d = await predict()
+        if (
+          clause.routine &&
+          (clause.routine.skill !== d.skill ||
+            command
+              .match(/\b(?:red|blue|green|yellow|orange|purple)\b/g)
+              ?.some((name, i) => d.targets[i] && d.targets[i]?.color !== name))
+        )
+          throw Error('I couldn’t identify the requested action or target reliably.')
         if (isQuestion(command) && !['describe', 'locate'].includes(d.skill)) {
           throw new Error('I can describe visible objects and their positions. Try “Where is blue?”')
         }
@@ -201,7 +219,9 @@ export class Director {
         for (let j = 0; j < d.references.length; j++) if (d.references[j]) resolve(d, j)
         const chosen = selected(d, this.w)
         const carried = this.arms.held?.object.color
-        if (skill === 'wait') {
+        if (clause.routine?.kind === 'swap') {
+          await this.swap(d, io, predict)
+        } else if (skill === 'wait') {
           if (clause.unit && !/^(?:s|seconds?|secs?)$/.test(clause.unit))
             throw new Error('Use seconds for waits.')
           if ((clause.measure ?? 1) > 30) throw new Error('Use waits of 30 seconds or less.')
@@ -278,6 +298,29 @@ export class Director {
     return d
   }
 
+  private async swap(d: Decision, io: Output, predict: (text: string) => Promise<Decision>) {
+    const a = resolve(d),
+      b = resolve(d, 1)
+    if (!cube(a) || !cube(b) || a.color === b.color)
+      throw Error('Choose two separate cubes for the twin arms to swap.')
+    const cubes = d.objects.filter(cube)
+    const buffer = d.objects
+      .filter((o) => !cube(o) && cubes.every((c) => distance(c, o) >= 0.07))
+      .sort((x, y) => distance(x, a) - distance(y, a))[0]
+    if (!buffer) throw Error('A swap needs an empty pad to hold the first cube.')
+    for (const [source, target] of [
+      [a, buffer],
+      [b, a],
+      [a, b],
+    ]) {
+      const fresh = await predict('pick up ' + source.color)
+      if (fresh.skill !== 'pick' || fresh.confidence < 0.5 || fresh.targets[0]?.color !== source.color)
+        throw Error('Lost sight of the ' + source.color + ' cube during the swap.')
+      await io.play(this.arms.relocate(fresh, target))
+    }
+    io.answer?.('Swapped the ' + a.color + ' and ' + b.color + ' cubes.')
+  }
+
   private async mobile(
     d: Decision,
     clause: Clause,
@@ -288,9 +331,69 @@ export class Director {
       { text } = clause,
       m = this.leg,
       kind = this.w.kind
+    const task = clause.routine?.kind
+    const side = task === 'waveWalk' || gestures.includes(skill) ? handedness(text, -1) : -1
+    const both = /\b(?:both|hands|arms)\b/.test(text)
+    if (task === 'waveWalk') {
+      const start = this.w.time
+      const wave = (frames: Frames) => io.play(m.waveWhile(frames, start, side, both))
+      if (skill === 'go') {
+        const color = resolve(d).color
+        const observe = () => predict('go to the ' + color + ' marker')
+        await this.navigate(d, { ...io, play: wave }, observe)
+      } else await wave(m.travel(lengthOf(clause, stride[kind], kind, false), skill === 'back'))
+      await io.play(m.lowerArms())
+      return
+    }
+    if (task === 'square' || task === 'triangle') {
+      if (clause.unit && /^(?:s|seconds?|secs?)$/.test(clause.unit))
+        throw Error('Use a distance for each side of the path.')
+      const scale = /\b(?:small|little)\b/.test(text) ? 0.16 : /\b(?:large|big)\b/.test(text) ? 0.4 : 0.24
+      const length =
+        clause.measure === undefined
+          ? halfSpan[kind] * scale
+          : lengthOf(clause, stride[kind], kind, false)
+      await this.polygon(task === 'square' ? 4 : 3, length, handedness(text, 1), io)
+      return
+    }
+    if (task === 'inspect') {
+      if (clause.unit && /^(?:s|seconds?|secs?)$/.test(clause.unit))
+        throw Error('Name a marker to inspect, optionally with a distance.')
+      const color = (selected(d, this.w) ?? resolve(d)).color
+      const gap =
+        clause.measure === undefined ? halfSpan[kind] * 0.19 : lengthOf(clause, stride[kind], kind, false)
+      if (gap < stride[kind] || gap > halfSpan[kind])
+        throw Error('Choose an inspection distance within the work area and at least one stride.')
+      const observe = () => predict('go to the ' + color + ' marker')
+      const initial = await observe()
+      if (initial.skill !== 'go' || initial.confidence < 0.5 || initial.targets[0]?.color !== color)
+        throw Error('I lost sight of the ' + color + ' marker.')
+      await io.play(m.ready())
+      await this.navigate(initial, io, observe, gap)
+      await io.play(m.inspect())
+      const seen = await this.reobserve(initial, observe, io)
+      io.answer?.(
+        'Inspected ' +
+          color +
+          ' from ' +
+          Math.round(100 * distance(this.w.pose, resolve(seen))) +
+          ' cm away.',
+      )
+      return
+    }
     if (skill === 'stand' && (await io.learnedMotion?.(d, clause, io))) return
     if (gestures.includes(skill)) {
-      await io.play(m.gesture(skill, /\bleft\b/.test(text) ? 1 : -1, /both|hands|arms/.test(text)))
+      const seconds =
+        clause.unit && /^(?:s|seconds?|secs?)$/.test(clause.unit) ? clause.measure : undefined
+      const steps = skill === 'march' && clause.unit?.startsWith('step') ? clause.measure : undefined
+      if (clause.unit && !seconds && !steps)
+        throw Error('Use seconds for gestures or a step count for marching.')
+      if (seconds && (seconds < 0.65 || seconds > 12))
+        throw Error('Choose a gesture lasting 0.65 to 12 seconds.')
+      if (steps && steps > 24) throw Error('March up to 24 steps at a time.')
+      await io.play(
+        m.gesture(task === 'highFive' || task === 'wag' ? task : skill, side, both, seconds, steps),
+      )
       return
     }
     if (clause.avoid) {
@@ -346,8 +449,26 @@ export class Director {
     }
   }
 
+  private async polygon(sides: number, length: number, sign: number, io: Output) {
+    const { w, leg } = this
+    if (length < stepSize[w.kind] * 1.5 || length > halfSpan[w.kind])
+      throw Error('Choose a path side at least two short steps long and within the work area.')
+    const start = w.pose
+    let x = start.x,
+      y = start.y
+    for (let i = 0; i < sides; i++) {
+      const angle = start.yaw + (sign * i * 2 * Math.PI) / sides
+      x += length * Math.cos(angle)
+      y += length * Math.sin(angle)
+      const corner = { x, y }
+      await io.play(leg.turn(wrap(direction(w.pose, corner) - w.pose.yaw)))
+      await io.play(leg.travel(distance(w.pose, corner)))
+    }
+    await io.play(leg.turn(wrap(start.yaw - w.pose.yaw)))
+  }
+
   /** Re-render and replan after each action chunk. No scene coordinates enter the network. */
-  private async navigate(first: Decision, io: Output, observe: () => Promise<Decision>) {
+  private async navigate(first: Decision, io: Output, observe: () => Promise<Decision>, gap = 0) {
     const w = this.w,
       leg = this.leg
     const tolerance = stride[w.kind] * 0.47
@@ -359,15 +480,27 @@ export class Director {
       const error = distance(w.pose, goal)
       const angle = wrap(direction(w.pose, goal) - w.pose.yaw)
       const face = d.skill === 'face'
-      const arrived = face ? Math.abs(angle) < 0.05 || error < 0.004 : error < tolerance
+      const arrived = face
+        ? Math.abs(angle) < 0.05 || error < 0.004
+        : Math.abs(error - gap) < tolerance && (!gap || Math.abs(angle) < 0.16)
       if (arrived) {
         io.motor?.(d, 'hold')
         await io.play(leg.settle())
         if (w.kind !== 'spot') return
         const after = face
           ? Math.abs(wrap(direction(w.pose, goal) - w.pose.yaw)) < 0.085
-          : distance(w.pose, goal) < tolerance * 1.35
+          : Math.abs(distance(w.pose, goal) - gap) < tolerance * 1.35
         if (after || error < 0.004) return
+      } else if (gap && (error - gap < stride[w.kind] * 1.2 || Math.abs(angle) > 0.16)) {
+        if (error < 0.02 || (error < gap && Math.abs(angle) < 0.16))
+          await io.play(leg.chunk('creep', 1, true))
+        else {
+          const turn = angle > 0 ? 'L' : 'R'
+          const action: Motor =
+            Math.abs(angle) > 0.43 ? `turn${turn}` : Math.abs(angle) > 0.16 ? `adjust${turn}` : 'creep'
+          io.motor?.(d, action)
+          await io.play(leg.motor(action))
+        }
       } else if (d.motor === 'hold') {
         // A premature stop is rechecked against measured position.
         const turn = angle > 0 ? 'L' : 'R'

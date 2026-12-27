@@ -1,6 +1,7 @@
 # Paired G1 volleyball-style defensive contact drill
 
-Open `/humanoid-defense` from the Arena. Two complete official Unitree G1
+Open [Volleyball defense](https://robots.advay.ca/humanoid-defense) in
+[Experiments](https://robots.advay.ca/research#sports). Two complete official Unitree G1
 humanoids share one MuJoCo court (two free bases, 58 original position
 actuators, 79 qpos, 76 qvel). They enter a stable guarded stance, a fixed
 practice-ball hold constraint releases one soft passive ball, then both

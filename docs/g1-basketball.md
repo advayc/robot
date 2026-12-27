@@ -1,13 +1,10 @@
 # Humanoid basketball: close-range G1 layup
 
-> This report covers the original lift. See [Arena](arena.md) for the current controls, motion and test results.
+> **Archived scripted lift.** The [3v3 game](arena.md#half-court-game) opens at `/arena`. The [contact lab](arena.md#contact-lab) and [trained set shot](shot-training.md) use later controllers. See [gravity and timing](g1-basketball-timing.md) for measurements of this original lift.
 
-This is one real humanoid simulation practice drill. The **actual articulated
-Unitree G1** stands on its own free-floating base with floor contacts, holds a
-free basketball in two hands, lifts/tosses it toward a physical scaled basket,
-and returns to its shallow-crouch ready stance. It is not the earlier
-shooting-machine benchmark, a walking controller, a trained VLA/RL policy,
-full-team basketball, or actual robot deployment.
+The simulated Unitree G1 stands on a free-floating base with floor contacts,
+holds a free basketball in two hands, tosses it toward a scaled basket and
+returns to a shallow crouch.
 
 ## Physical model and reset
 
@@ -63,20 +60,24 @@ reliability, locomotion, or hardware transfer.
 
 ## Reproduce
 
-Install native MuJoCo per the repository's pinned locomotion/sports requirements.
+Replay the checked-in [scripted controller](../public/arena/g1-basketball.json)
+and compare with the [archived evaluation](../reports/humanoid-sports/g1-basketball-evaluation.json).
+Run from the repository root with the pinned MuJoCo dependencies and pytest.
 
 ```bash
-python training/humanoid_sports/build_world.py
-python -m training.humanoid_sports.g1_basketball --regenerate-controller \
-  --report reports/humanoid-sports/g1-basketball-evaluation.json
+python -m training.humanoid_sports.g1_basketball --seed 2719 --trials 12 \
+  --report artifacts/g1-basketball-evaluation.json
 python -m pytest tests/test_g1_basketball.py
 ```
 
-The report contains the nominal/repeated physical trials, negative no-swing
-control and independent millimeter-scale reset/timing perturbations. The
-controller is explicitly labeled scripted in `public/arena/g1-basketball.json`.
-Rebuilding the compact hand hull requires the exact pinned official STLs and
-SciPy: `python training/humanoid_sports/build_hand_contact.py /path/to/unitree_g1/assets public/embodiments/g1-hand-contact-hulls.json`.
+The report covers the nominal and repeated trials, the negative no-swing
+control and the independent reset and timing perturbations. For a full
+rebuild, use a separate checkout. `python training/humanoid_sports/build_world.py`
+rewrites the model, and adding `--regenerate-controller` to the evaluation
+command rewrites the controller. Rebuilding the hand hulls also requires
+SciPy and the pinned official STLs. Run
+`python training/humanoid_sports/build_hand_contact.py /path/to/unitree_g1/assets public/embodiments/g1-hand-contact-hulls.json`
+before rebuilding the model.
 
 ## Experimental learnable setpoints and NVIDIA CUDA
 
@@ -145,8 +146,8 @@ actuators at every observed physical step (maximum observed force excess
 certification. In the calibrated set the median peak palm forces were
 41.51 N scripted and 41.76 N candidate, with maxima 59.88 N and 60.35 N.
 
-**Keep the scripted controller as the only playable default.** The CEM
-candidate remains an experiment, not an improved playable robot selection.
+The original lift kept the scripted controller. The CEM candidate
+remained experimental.
 The complete raw results, including all missed shots, paired disagreement,
 recovery and actual force observations, are in
 `reports/humanoid-sports/g1-cem-independent-holdout.json`. Reproduce without
@@ -187,7 +188,7 @@ The candidate CPU/CUDA scores agreed only 7/8 (retain the disagreement at index
 0), maximum crossing offset delta 0.248899 m; baseline agreed 8/8. Because the
 parameters are unchanged, the observed CUDA difference is not a policy gain.
 No speed comparison, learned improvement, whole-body gameplay or hardware
-transfer claim is justified. The playable default stays scripted.
+transfer claim is justified. This pilot did not change the scripted lift.
 
 Exact recovered raw research artifacts:
 

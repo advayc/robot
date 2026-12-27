@@ -1,6 +1,11 @@
 # Physically gated G1 badminton learning research
 
-The actual browser research return uses a 2 ms original G1 sports model.
+These archived trials cover the [wrist-mounted racket](g1-badminton-research.md)
+and a separate locomotion actor. See [Forehand](forehand-training.md) for
+the later free-grip model and [singles](arena.md#badminton) for the game.
+
+The [standing return](https://robots.advay.ca/arena/humanoid-badminton)
+uses the original G1 sports model with a 2 ms timestep.
 The separate official velocity actor is pinned to Unitree's Apache-2.0
 98-observation/29-action pretrained reference (source commit
 `9f77178c50d4276d9649689c4901b450a4069bb6`, actor SHA256
@@ -186,10 +191,10 @@ attempts legal) versus the unlearned candidate order 13/24 (92
 queries, 7 first attempts legal). No learned ranker or planning
 policy is installed in the browser.
 
-Current qualified artifacts are limited to **native small post-settle
-arm readiness** and unloaded official-actor physical footwork. Actual
-raised racket, reactive whole-body striking, stable wider-context
-return, sustained rally and browser parity are still open.
+This actor study qualified **native small post-settle arm readiness**
+and unloaded footwork. It left raised-racket readiness, reactive whole-body
+striking, wider-context returns, sustained rallies and browser parity open
+for this controller.
 
 The exact 10% learner also passed all 12/12 new independent stronger
 functional diagnostics: actual racket height 0.188–0.192 m, goal

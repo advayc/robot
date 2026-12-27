@@ -192,6 +192,24 @@ export class Arms {
     this.world = world
   }
 
+  // A swap returns a cube to a location which no longer contains a visible
+  // target. Its coordinates come from the original overhead observation.
+  *relocate(d: Decision, target: Point): Frames {
+    const source = d.targets[0],
+      w = this.world
+    if (this.held || this.top) throw Error('Start with separate cubes and empty grippers.')
+    if (!source || !cube(source) || d.objects.filter(cube).length !== 3)
+      throw Error('I need to see all three cubes for a swap.')
+    if (d.objects.some((o) => cube(o) && distance(o, target) < 0.065))
+      throw Error('The swap destination is occupied.')
+    const arm = chooseArm(source, target)
+    const profile = new Profile(d.hand)
+    inverse(arm, { ...target, z: profile.high }, profile.closed)
+    yield* clearPath(w, arm, source, target)
+    yield* carry(w, arm, source, target, profile)
+    placed(w, source, target)
+  }
+
   *run(d: Decision, text: string): Frames {
     const [a, b] = d.targets,
       w = this.world,

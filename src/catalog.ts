@@ -14,6 +14,9 @@ export const startCommands = {
 }
 export const examples = {
   biped: [
+    'Walk forward three steps while waving with your left hand, then give me a high five',
+    'March four steps, then salute',
+    'Take two steps to the left',
     'Which marker is closest?',
     'Stand between blue and green',
     'If red is closer than blue, wave, otherwise march',
@@ -32,6 +35,9 @@ export const examples = {
     'Visit every marker',
   ],
   quad: [
+    'Walk a square with 10 cm sides, then bow',
+    'Trace a triangle clockwise',
+    'Tap your front left paw twice',
     'Walk to the nearest marker',
     'Stand between blue and green',
     'Which is closer, blue or green?',
@@ -50,6 +56,9 @@ export const examples = {
     'If you see red, bow twice',
   ],
   spot: [
+    'Inspect the nearest marker, then offer your right paw',
+    'Inspect red from 40 cm away',
+    'Do two pushups',
     'Face the nearest marker',
     'Sit, wait 2 seconds, then stand',
     'Which marker is farthest?',
@@ -68,6 +77,9 @@ export const examples = {
     'If you see blue, sit, otherwise bow',
   ],
   arms: [
+    'Swap the red and blue cubes, then park both arms',
+    'Stack red on green on blue',
+    'Point at red, green and blue',
     'Sort all three cubes',
     'Move green to purple',
     'Where is the red cube?',

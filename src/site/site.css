@@ -290,19 +290,14 @@ pre {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem;
 }
-.lineup figure {
-  position: relative;
-  margin: 0 0 1rem;
-  aspect-ratio: 1;
-  background: var(--viewer);
+.lineup img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 12px;
 }
-.lineup img {
-  position: absolute;
-  inset: 8%;
-  width: 84%;
-  height: 84%;
-  object-fit: contain;
+.lineup figure {
+  margin: 0 0 1rem;
 }
 .lineup h3 {
   font-size: 1.15rem;
@@ -822,5 +817,18 @@ pre.commands {
   .header .theme {
     flex: 0 0 2rem;
     width: 2rem;
+  }
+}
+
+@media (max-width: 385px) {
+  .header {
+    flex-wrap: wrap;
+    padding-block: 0.45rem 0;
+    row-gap: 0;
+  }
+  .header nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: space-between;
   }
 }

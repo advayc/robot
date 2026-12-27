@@ -1,10 +1,12 @@
 # Teach and fine-tune Robot
 
-Choose the lightest workflow that changes what you need. The live simulator and the Python trainer use the same four robot IDs, the same fixed language encoder and the same joint order. All work below is for simulation.
+In the [simulator](https://robots.advay.ca/) at `/`, **Teach a routine** opens the editor for Biped, Quadruped, Spot or Twin arms. It fits a local cue or movement. The Python trainer can also adapt the [shared policy](research.md) using exported examples and recorded demonstrations.
+
+For an optional walking controller, use [Continuous locomotion](continuous-browser.md). Its ONNX and JSON files belong together. [Experiments](https://robots.advay.ca/research#physics) includes the separate [training lab](training-lab.md) for configuring and evaluating those runs. The [sports controllers](arena.md) have their own training procedures.
 
 ## Try the trained example first
 
-Choose **Teach → Import file** and open [tuned.onnx](../examples/tuned.onnx). This optional model was trained with the sample cues, authored poses and four simulator recordings. It carries its own routines and joint curves. No Python installation is needed to try it. Import it in a fresh browser profile for an exact comparison, since existing local examples can also match a command.
+Choose **Teach a routine → Fine-tuned model → Import file** and open [tuned.onnx](../examples/tuned.onnx). This optional model was trained with the sample cues, authored poses and four simulator recordings. It carries its own routines and joint curves. No Python installation is needed to try it. Import it in a fresh browser profile for an exact comparison, since existing local examples can also match a command.
 
 | Robot | Ask it to do this |
 | --- | --- |
@@ -15,11 +17,11 @@ Choose **Teach → Import file** and open [tuned.onnx](../examples/tuned.onnx). 
 | Twin arms | Pack my order |
 | Twin arms | Conduct the orchestra |
 
-Reset the scene between trials. Use **Teach → Restore original** to return to the built-in network. The browser keeps imported ONNX weights in memory for this session. The [adaptation report](../reports/adaptation.json) includes file hashes, sample counts, commands and simulated durations.
+Reset the scene between trials. Under **Fine-tuned model**, choose **Restore original** to return to the built-in network. Saved local cues remain in place. The browser keeps imported ONNX weights in memory for this session. The [adaptation report](../reports/adaptation.json) includes file hashes, sample counts, commands and simulated durations.
 
 ## Teach a cue in the browser
 
-1. Select **Biped** and open **Teach**.
+1. Select **Biped** and open **Teach a routine**.
 2. Enter *Start the welcome ceremony* in **When I say**. Leave **A custom routine** selected. Enter *Face green, then wave both hands*.
 3. Choose **Train locally** and select the saved cue to run it. Try another wording. Add that wording as another example if it misses.
 4. Choose **Export all** to save `robot-examples.jsonl` before changing browser profile, host or port. **Import file** restores examples. Removing a saved row retrains the local adapter.
@@ -28,7 +30,7 @@ The browser fits a small kernel ridge classifier to normalized 384-dimensional s
 
 ## Teach a movement from poses
 
-With **Biped** selected, choose **Teach → A new joint movement**. Name the cue *Take the oath*. Choose **Right hand**, move it to about −95° and select **Add pose**. Change it to −135°, add another pose, then adjust the neck and save one more. Preview the entire motion. If the robot tips, undo the last change, reduce the angle or give the transition more time. Select **Train locally** and run the saved example.
+With **Biped** selected, choose **Teach a routine → Respond with → A new joint movement**. Name the cue *Take the oath*. Choose **Right hand**, move it to about −95° and select **Add pose**. Change it to −135°, add another pose, then adjust the neck and save one more. Preview the entire motion. If the robot tips, undo the last change, reduce the angle or give the transition more time. Select **Train locally** and run the saved example.
 
 A separate physics instance previews your draft. The working scene remains untouched. Each pose stores **all** targets and a duration. Repeating a pose adds a hold. Use one to ten poses. The data format supports 0.35–2.5 seconds per pose. Both trainers fit a smooth trajectory with 48 normalized Gaussian basis functions, regularization of 0.0005, 257 fitting positions and 129 output samples. The motion includes a return to the neutral pose. The controller checks the target limits before playback. Balance, self-collision and the consequences of a particular pose still need testing.
 
@@ -36,7 +38,7 @@ Four- and six-servo quadruped poses require their respective variants. Use the s
 
 ## Fine-tune the neural policy locally
 
-Use a Python 3.11 environment. The app itself needs no Python ML packages. With the source checkout or the extracted training ZIP, run from its root directory.
+Use a Python 3.11 environment. The app itself needs no Python ML packages. Run from the root of the source checkout or extracted training ZIP. The ZIP contains the Python trainer, data and example weights. Links to the site code, other experiments and browser tests refer to the full repository.
 
 ```sh
 python3.11 -m venv .venv
@@ -52,12 +54,12 @@ For your own lessons, replace the sample paths with the file from **Export all**
 
 | Export | How to use it |
 | --- | --- |
-| `policy.onnx` | Select **Teach → Import file** in the simulator. Choose a file produced by this trainer, under 8 MiB. Use a clean browser profile or remove conflicting local examples to test it. Import lasts until reload or restoration. |
+| `policy.onnx` | Select **Teach a routine → Fine-tuned model → Import file** in the simulator. Choose a file produced by this trainer, up to 8 MiB. Use a clean browser profile or remove conflicting local examples to test it. Import lasts until reload or restoration. |
 | `policy.safetensors` | Keep for future Python training. Pass it as `--base` with the combined set of examples you still want it to know. Without rehearsal the classifier can forget earlier custom cues. |
 | `policy.json` | Describes the shared runtime interface, task order and camera size. The browser loads the base interface. Custom routines travel inside the ONNX graph. |
 | `training.json` | Records seed, training set size, model size, and which custom data the run used. |
 
-Phrase cues are one clause, up to 130 characters and 30 WordPiece tokens. Use one of `skill`, `plan` or `motion` in each row. Keep reserved stop cues available. Use basic instructions inside a plan. Nested custom routines are disabled. A plan has a 600-byte maximum, with at most 12 clauses or 24 expanded actions per basic sequence. A condition may choose one of two such sequences. A local training file can contain multiple bodies. These are independent JSON lines.
+Use one short clause for each cue, up to 130 characters and 30 WordPiece tokens. Put conditions, sequences, built-in routines and repetitions in the response. Use one of `skill`, `plan` or `motion` in each row. Keep reserved stop cues available. Use basic instructions inside a plan. Nested custom routines are disabled. A plan has a 600-byte maximum, with at most 12 clauses and 24 expanded actions per basic sequence. A condition may choose one of two such sequences. A local training file can contain multiple bodies. These are independent JSON lines.
 
 ```jsonl
 {"robot":"biped","phrase":"welcome the room","plan":"face green then wave both hands"}
@@ -70,7 +72,7 @@ Use the pose editor for motion rows. [poses.jsonl](../examples/poses.jsonl) and 
 
 ## Train from a successful demonstration
 
-Run a command, open **Inspect joints** and choose **Save demonstration**. Save before starting the next run. Examples with visible failure or a bad grasp are poor positive supervision. The file includes the instruction, RGB observations, pose, selected skills and targets, predicted and executed motor choices, 20 Hz measured joint positions and target values, contact counts and arm tool trajectories where applicable. Images use base64 RGB bytes with the bottom row first.
+Run a command, open **Inspect joints** and choose **Save demonstration**. Save before the next run, reset, shuffle or robot change. Examples with visible failure or a bad grasp are poor positive supervision. The file includes the instruction, RGB observations, pose, selected skills and targets, predicted and executed motor choices, 20 Hz measured joint positions and target values, contact counts and arm tool trajectories where applicable. Images use base64 RGB bytes with the bottom row first.
 
 ```sh
 .venv/bin/python training/train.py --examples my-examples.jsonl --demonstrations blue-walk.json arm-sort.json --out artifacts/my-task
@@ -79,8 +81,8 @@ Run a command, open **Inspect joints** and choose **Save demonstration**. Save b
 Omit either flag if you have only one kind of data. From the full repository, `npm run build` followed by `npm run record` drives the built app and saves one example per body in `artifacts/teach`. Then try the same combination used to verify the training path.
 
 ```sh
-.venv/bin/python training/train.py --examples examples/teaching.jsonl examples/poses.jsonl examples/editor.jsonl --demonstrations artifacts/teach/*.json --out artifacts/tuned
-npm run test:tuned -- artifacts/tuned/policy.onnx --editor
+.venv/bin/python training/train.py --examples examples/teaching.jsonl examples/poses.jsonl examples/editor.jsonl --demonstrations artifacts/teach/*.json --out artifacts/tuned-with-recordings
+npm run test:tuned -- artifacts/tuned-with-recordings/policy.onnx --editor
 ```
 
 The browser test is specific to the bundled cues. It starts with empty browser storage, imports only the exported policy, executes nine commands, and checks timing and motion logs. Use the separate recall checker and your own scene trials for personal examples.
@@ -95,7 +97,7 @@ Python defaults to eight language epochs for custom cues and 160 demonstration u
 
 Open [Fine_tune.ipynb](../notebooks/Fine_tune.ipynb) in a local Jupyter environment or choose **File → Upload notebook** in [Google Colab](https://colab.research.google.com/). Local training avoids uploading anything. **Colab runs in Google’s cloud.** Only choose files there that you want Google to process. The notebook requires no Drive mount, login token or access to the private repository.
 
-1. From a checkout, `python3 scripts/package.py training` creates `artifacts/Robot-training.zip` from an allowlist. It omits Git metadata, your local storage and private recordings. It includes only the three named example files.
+1. From a checkout, `python3 scripts/package.py training` creates `artifacts/Robot-training.zip` from an allowlist. It omits Git metadata, your local storage and private recordings. It includes the three named JSONL files and the sample tuned ONNX policy.
 2. In Colab, select a CPU runtime. Upload the training ZIP when the first cell prompts you. The notebook installs packages in a separate environment. Locally it looks for the project and uses the current Python or the project virtual environment.
 3. Run with the provided examples, or enable the personal upload option to select your JSONL, JSON and CSV exports. In local Jupyter, set `my_files` to paths instead.
 4. The notebook checks example recall and produces a ZIP containing the ONNX, checkpoint, interface and run metadata. Extract it, import the ONNX and verify behavior on new inputs.

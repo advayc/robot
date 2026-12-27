@@ -7,6 +7,58 @@ import { readLessons, validateLesson } from '../src/model/teaching'
 import { tokenize } from '../src/model/policy'
 import { readFileSync } from 'node:fs'
 
+test('dictation keeps units, sides, repetitions and targets attached to their own actions', () => {
+  const [step, wave, five] = parse(
+    'Hey, Biped! Take a couple of steps to your left, then wave with your left hand for one and a half seconds, and finally give me a high-five.',
+  )
+  assert.match(step.text, /^sidestep left /)
+  assert.equal(step.measure, 2)
+  assert.equal(wave.measure, 1.5)
+  assert.equal(five.routine?.kind, 'highFive')
+  const [check, left, right] = parse(
+    'Hey Spot, could you check out the nearest marker? After that, offer your left paw, then the other one.',
+  )
+  assert.equal(check.routine?.prompt, 'go to nearest marker')
+  assert.equal(left.text, 'offer your left paw')
+  assert.equal(right.text, 'offer your right paw')
+  const [square, press] = parse('Trace a ten-centimeter square clockwise then do two press-ups')
+  assert.equal(square.routine?.kind, 'square')
+  assert.equal(lengthOf(square, 0.07, 'quad', false), 0.1)
+  assert.equal(press.repeat, 2)
+  assert.equal(parse('Walk forward zero point two five meters')[0].measure, 0.25)
+  assert.equal(parse('Can you see the blue marker?')[0].text, 'can you see the blue marker')
+})
+
+test('named routes and towers preserve order instead of asking the model to guess three arguments', () => {
+  const actions = (text: string) => parse(text).map((c) => c.text)
+  assert.deepEqual(actions('Visit red, green, and blue in that order'), [
+    'visit red',
+    'visit green',
+    'visit blue',
+  ])
+  assert.deepEqual(actions('Walk to blue, then green, then red'), [
+    'walk to blue',
+    'walk to green',
+    'walk to red',
+  ])
+  assert.deepEqual(actions('Build a tower with red on the bottom, green in the middle and blue on top'), [
+    'stack green on red',
+    'stack blue on green',
+  ])
+  assert.deepEqual(actions('Stack blue on green on red'), ['stack green on red', 'stack blue on green'])
+  const request = parse('Exchange the red cube with the green cube')[0]
+  assert.equal(request.routine?.kind, 'swap')
+  assert.equal(request.routine?.prompt, 'move red to green')
+  assert.throws(
+    () => validateLesson({ robot: 'spot', phrase: 'new trick', plan: 'swap red and blue' }),
+    /twin arms/,
+  )
+  assert.throws(
+    () => validateLesson({ robot: 'arms', phrase: 'swap red and blue', skill: 'open' }),
+    /single cue/,
+  )
+})
+
 test('sequences, ordering, decimal units, repetitions and conjunctions', () => {
   const p = parse('Walk 0.25 m, then turn left forty-five degrees and wave twice.')
   assert.equal(p.length, 3)
@@ -40,6 +92,16 @@ test('invalid or ambiguous instructions cannot silently become a different physi
     'Do not walk to red',
     'walk -50 cm',
     'walk -.5 m',
+    'walk a square with 5 bananas',
+    'inspect red from 0 cm away',
+    'walk forward for 2 seconds 30 cm',
+    'march 2.5 steps',
+    'walk backwards and then never wave',
+    'walk forward backwards while waving',
+    'swap red and red',
+    'swap red and orange',
+    'stack red on green on red',
+    'visit red, green and blue, '.repeat(5),
     'turn −.5 degrees',
     'wave 1.5 times',
     'do 1.5 pushups',

@@ -83,7 +83,7 @@ export function floor(scale: number, spacing: number) {
     shadow.material.opacity = dark ? 0.48 : 0.185
     shadow.material.color.setHex(dark ? 0x03080e : 0x25364a)
   }
-  return { group, uniforms: material.uniforms, setDark }
+  return { group, base, shadow, uniforms: material.uniforms, setDark }
 }
 
 export function contact(w: number, h: number, opacity: number) {
@@ -107,29 +107,55 @@ export function contact(w: number, h: number, opacity: number) {
 
 export function marker(color: Color, r: number) {
   const group = new T.Group()
+  // Retain the exact three hard-edged regions used for policy calibration.
   const ink = new T.MeshBasicMaterial({ color: palette[color], toneMapped: false })
   const white = new T.MeshBasicMaterial({ color: 0xf9fbfd, toneMapped: false })
   const ring = (inside: number, outside: number, z: number, paint: T.Material) => {
     const g = new T.Mesh(new T.RingGeometry(r * inside, r * outside, 96), paint)
     g.position.z = z * r
     group.add(g)
-    g.layers.enable(sensorLayer)
+    g.layers.set(sensorLayer)
   }
   ring(0, 0.86, 0.006, ink)
   ring(0.86, 0.936, 0.006, white)
   ring(0.936, 1, 0.006, ink)
-  const reticle = new T.MeshBasicMaterial({
-    color: 0xffffff,
-    transparent: true,
-    opacity: 0.88,
-    toneMapped: false,
+  // In the viewer, draw the same layout on one antialiased satin decal. The
+  // darker cut edge and glancing reflection help read a pad at low angles.
+  const decal = new T.ShaderMaterial({
+    uniforms: { paint: { value: ink.color } },
+    vertexShader: `
+      varying vec2 p;
+      varying vec3 eye;
+      void main(){
+        p=uv*2.-1.;
+        vec4 w=modelMatrix*vec4(position,1.);
+        eye=cameraPosition-w.xyz;
+        gl_Position=projectionMatrix*viewMatrix*w;
+      }`,
+    fragmentShader: `
+      uniform vec3 paint;
+      varying vec3 eye;
+      varying vec2 p;
+      void main(){
+        float radius=length(p);
+        float px=max(.0001,fwidth(radius));
+        vec2 q=abs(p);
+        float crosshair=max(max(q.x,q.y)-.16,min(q.x,q.y)-.019);
+        float line=max(.0001,fwidth(crosshair));
+        float ring=smoothstep(.86-px*.5,.86+px*.5,radius)-
+                   smoothstep(.936-px*.5,.936+px*.5,radius);
+        float mark=max(ring,.88*(1.-smoothstep(-line*.5,line*.5,crosshair)));
+        float sheen=pow(1.-abs(normalize(eye).z),3.);
+        vec3 col=mix(paint,vec3(.954,.969,.98),mark);
+        col=col*(.92+.075*(p.y-p.x))+.055*sheen;
+        col*=1.-.48*smoothstep(.969-px*.5,.99+px*.5,radius);
+        gl_FragColor=vec4(col,1.);
+        #include <colorspace_fragment>
+      }`,
   })
-  for (const i of [0, 1]) {
-    const g = new T.Mesh(new T.PlaneGeometry(r * 0.32, r * 0.038), reticle)
-    g.rotation.z = (i * Math.PI) / 2
-    g.position.z = 0.008 * r
-    group.add(g)
-  }
+  const face = new T.Mesh(new T.CircleGeometry(r, 96), decal)
+  face.position.z = 0.006 * r
+  group.add(face)
   return group
 }
 export function block(color: Color) {

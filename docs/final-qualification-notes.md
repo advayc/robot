@@ -1,5 +1,7 @@
 # Qualification boundary and remaining milestones
 
+> **Archived assessment, revision `afb458e`.** The negative results below apply to the listed controllers and test sets. Later work includes the [trained set shot](shot-training.md), [free-grip forehand](forehand-training.md) and [two games](arena.md), each with separate evaluation criteria.
+
 This is a **source-only evidence closure**, stacked on the verified PR11 `792c9ee068c0bd6bec8b652016b6b5872e2356a9`. It does not alter application, model, asset, worker, UI or deployment code. Previous draft previews and standalone packages remain the relevant runtime deliverables. A completed engineering experiment is not the same as a qualified skill, and qualified staged practice is not a full game.
 
 ## Physical games: keep the failures

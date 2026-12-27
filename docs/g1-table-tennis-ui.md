@@ -1,8 +1,8 @@
-# Separate table-tennis research UI
+# G1 table-tennis practice
 
-The candidate `/arena/table-tennis` route exposes the independently qualified
-staged G1 physical table-tennis return. It follows the earlier source-only
-research release as a distinct narrow live practice route. The exact model hash, source ONNX actor hash, both passive
+Open [Table tennis](https://robots.advay.ca/arena/table-tennis) under
+[Experiments](https://robots.advay.ca/research#sports) to replay the
+[staged G1 return](g1-table-tennis-research.md). The exact model hash, source ONNX actor hash, both passive
 material report hashes, nominal measured cold state, and 12 frozen independent
 cold contexts are hash-checked before the worker opens any simulation. Case 9
 (the eighth-index independent miss) is selectable and never replaced with a
@@ -25,7 +25,7 @@ paddle, net and white 40 mm ball are likewise actual physical objects; table
 markings and room walls are additional visual-only detail. No decorative
 opponent or fake movement is present.
 
-## Timing and current verification
+## Timing and archived browser checks
 
 The browser worker attempts to pace at 1× wall time, but only waits when the
 actual solver is ahead. When the device cannot maintain 4,000 physical ticks/s,
@@ -54,9 +54,9 @@ then passed again with 180 measured sample timestamps each, rates 0.489×,
 0.575× and 0.355× (shared CPU variability). No physics timestep, force limit,
 contact, true score, or feedback rule was reduced. The solver alone is
 already slower than 1× here, so no false real-time claim is made. See
-`reports/sports/table-tennis/ui-core-profile.json` for the exact measurements.
+[the core profile](../reports/sports/table-tennis/ui-core-profile.json) for the exact measurements.
 
-The separate integrated Next candidate built all 20 static routes, including
+The tested Next revision built all 20 static routes available then, including
 `/arena/table-tennis`. Actual Chromium software-rendered browser acceptance
 passed the nominal legal return, passive no-score and authentic case-index-8
 miss, real physical grip/recovery and actual table energy, zero external
@@ -65,8 +65,8 @@ actual measured browser solver indicator reported **0.30× (slower)** on the
 shared CPU, and a second visual capture run measured **0.37× (slower)**.
 WCAG 2A/2AA/2.1A/2.1AA axe checks reported no violations for the actual ready
 page. These results and actual browser screenshots are in
-`reports/sports/table-tennis/ui-browser-proof.json` and `ui-visual/` (not
-runtime assets). Real 1× offline film remains separate. The offline
+[the browser report](../reports/sports/table-tennis/ui-browser-proof.json) and
+[its screenshots](../reports/sports/table-tennis/ui-visual/). Real 1× offline film remains separate. The offline
 exporter `scripts/export-table-tennis-frames.ts` produces true 60Hz physical
 solver snapshots and exact timestamp metadata for a separate recorded film;
 those frame transforms are never loaded by gameplay.

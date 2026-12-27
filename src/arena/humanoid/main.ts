@@ -266,7 +266,7 @@ if (!lab && mode !== 'shot' && !query.has('range')) {
 } else {
   el('match').hidden = el('match-help').hidden = true
   el('contact-lab').hidden = el('shot-help').hidden = false
-  el('match-title').textContent = 'G1 · MuJoCo'
+  el('lab-modes').hidden = false
   el('game-link').removeAttribute('aria-current')
   el('shot-link').setAttribute('aria-current', 'page')
   if (lab) {

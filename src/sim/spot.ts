@@ -38,7 +38,11 @@ export function trot(q: Float64Array, t: number, vx: number, vy: number, omega: 
 }
 
 /** Quasi-static posture targets, with a weight shift before taking a paw off the floor. */
-export function spotPose(kind: 'bow' | 'sit' | 'shake' | 'look' | 'dance', f: number, side = 1) {
+export function spotPose(
+  kind: 'bow' | 'sit' | 'shake' | 'look' | 'dance' | 'inspect' | 'pushup',
+  f: number,
+  side = 1,
+) {
   const q = new Float64Array(12)
   const s = Math.sin(2 * Math.PI * f)
   for (let i = 0; i < 4; i++) {
@@ -53,6 +57,14 @@ export function spotPose(kind: 'bow' | 'sit' | 'shake' | 'look' | 'dance', f: nu
     } else if (kind === 'bow') {
       z = fore === 1 ? 0.245 : 0.445
       x += fore === 1 ? 0.095 : 0.035
+    } else if (kind === 'inspect') {
+      // Sweep the forequarters over the target while the rear feet brace.
+      const lean = Math.sin(Math.PI * f) ** 2
+      z -= lean * (fore === 1 ? 0.134 : 0.015)
+      x += lean * (fore === 1 ? 0.07 : -0.014)
+      y -= fore * 0.063 * s * lean
+    } else if (kind === 'pushup') {
+      z -= 0.16 * Math.sin(Math.PI * f) ** 2
     } else if (kind === 'look') {
       y -= fore * s * 0.062
       x += left * s * 0.029
@@ -61,12 +73,12 @@ export function spotPose(kind: 'bow' | 'sit' | 'shake' | 'look' | 'dance', f: nu
       y += 0.064 * s
       z -= 0.04 * (1 - Math.cos(f * Math.PI * 4)) + 0.023 * s * left
     } else if (kind === 'shake') {
-      x += 0.044
-      y += side * 0.055
+      x += 0.075
+      y += side * 0.08
       if (fore === 1 && left === side) {
         const power = ease(clamp((0.5 - Math.abs(0.5 - f)) * 4, 0, 1))
-        x += power * (0.19 + 0.035 * Math.sin(4 * Math.PI * f))
-        z -= power * (0.17 + 0.034 * Math.sin(6 * Math.PI * f))
+        x += power * (0.22 + 0.035 * Math.sin(4 * Math.PI * f))
+        z -= power * (0.205 + 0.034 * Math.sin(6 * Math.PI * f))
       }
     }
     leg(q, i, x, y, z)

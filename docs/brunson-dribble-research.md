@@ -1,6 +1,6 @@
 # Actual humanoid basketball dribbling: external reference and retraining research
 
-This is a **research baseline, not a shipped live dribble feature, and not a completed sports game**. It uses the genuine external pretrained G1 Brunson controller from [Amogh Shrivastava](https://github.com/AmoghShrivastava/g1-brunson/tree/ad6b8b5ee002eda437036b0c7985860c865e2786). It is not our trained policy. The independent native MuJoCo test shows real chained dribbles but the exact browser/WASM controller is not yet robust. The standard physical layup remains available separately; no current learned controller becomes a default.
+This archived experiment used [Amogh Shrivastava’s pretrained Brunson controller](https://github.com/AmoghShrivastava/g1-brunson/tree/ad6b8b5ee002eda437036b0c7985860c865e2786). It produced chained dribbles in native MuJoCo, but the browser solver did not repeat them reliably. The [3v3 game](arena.md#half-court-game) and the [original scripted lift](g1-basketball.md) use separate controllers.
 
 ## Exact source and physics
 

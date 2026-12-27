@@ -1,5 +1,7 @@
 # G1 set shot
 
+Open the [G1 shooting lab](https://robots.advay.ca/arena?mode=shot) under [Experiments](https://robots.advay.ca/research#sports). Select 1.75 m or [2.80 m](https://robots.advay.ca/arena?mode=shot&range=long). These measurements cover the single-robot MuJoCo drill. The [3v3 game](arena.md#half-court-game) has its own physics and shooting controller.
+
 The demo uses two policies fitted to the same free-base G1 and regulation-size ball. Both start from a physically settled grip. The only change to the [dribble model](../public/arena/g1-basketball-dribble.xml) is the static hoop's horizontal position. The browser checks the original XML digest, ball size and mass, free joint, servo limits and scoring plane before play.
 
 The shot is a two-handed push with a high release. Both palms support the ball through the load. The hands can briefly lose contact as the ball rolls toward the fingertips. In the nominal browser trials, the longest such gaps were 4 ms and 14 ms respectively. The ball flies freely after final separation. Scoring requires both rubber hand contacts during the drive, at least 0.2 s since the last hand contact and a downward crossing within 93 mm of the center. Rim or backboard contact is possible. Recovery is evaluated separately after 3.2 s.
@@ -22,7 +24,7 @@ The lowest launch loss did not predict a stable landing. Full-episode WebAssembl
 
 The 2.80 m policy started from a shorter shot. Native CPU CMA-ES evaluated 4,284 candidates over 126 generations, including a second arm and torso drive. Another search evaluated 780 recovery actions and screened 104 finalists. Rank 80 (zero-based) supplied the follow-through. Both policies use the same closed-loop balance correction at runtime.
 
-## Browser solver results
+## Recorded browser solver results
 
 | Distance | Release height | Apex | Rim plane offset | Final foot contacts | Grid | Random |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -33,7 +35,7 @@ The first four measurements are from unperturbed WebAssembly trials. Both test c
 
 ## Reproduce
 
-Install the Node dependencies and use Python with MuJoCo 4.2.0, PyTorch, NumPy and cma 4.6.0. The short trainer requires the seed and XML beside the script when run outside this repository. Use an explicit CPU device for a separate CPU experiment. Sampling can differ across devices.
+Install the Node dependencies and use Python with MuJoCo 4.2.0, PyTorch, NumPy and cma 4.6.0. The short trainer requires the seed and XML beside the script when run outside this repository. For a CPU fit, pass `--device cpu` to `train_release.py`. The distance search already runs on CPU. Sampling can differ across devices.
 
 ```sh
 mkdir -p .cache/shots
