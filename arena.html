@@ -88,16 +88,24 @@
             <button class="button" type="button" id="new-game" disabled>Reset</button>
           </div>
           <div class="gym-options">
+            <button type="button" id="match-replay" class="button slow-replay" disabled>½× replay</button>
             <label><input type="checkbox" id="local" /> 2 players</label>
             <label><input type="checkbox" id="slow" /> ½ speed</label>
             <label><input type="checkbox" id="trace" /> Ball trace</label>
           </div>
         </div>
+        <p class="gym-feedback">
+          Can six robots create an open shot? Trained controllers choose passes and apply force to the
+          ball. Simulated gravity and contact decide what goes in.
+        </p>
       </section>
       <details id="match-help" class="practice-notes">
         <summary>How to play</summary>
         <div>
-          <p>Choose a play or let the teams run. First to 11 wins.</p>
+          <p>
+            First to 11. Call a play or let the teams choose. Replay pauses the game to review the last
+            shot.
+          </p>
           <p>
             2 players take turns on one screen. Tap Release or press Space in the green zone to aim. Skip
             it for an automatic shot.
@@ -110,10 +118,7 @@
               alt="Pass to a wing, then shoot from outside the arc for three, or drive for a two-point layup or dunk."
             />
           </figure>
-          <p>
-            The teams use trained movement and shooting controls with simplified body physics. The
-            <a href="/arena?mode=shot">G1 lab</a> simulates each joint in MuJoCo.
-          </p>
+          <p>The <a href="/arena?mode=shot">G1 lab</a> simulates one shooter's joints in MuJoCo.</p>
         </div>
       </details>
       <section hidden id="contact-lab" class="gym-stage" aria-label="G1 basketball shot in MuJoCo">

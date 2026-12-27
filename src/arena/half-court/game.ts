@@ -2,6 +2,7 @@ import { Vector3 as V } from 'three'
 import { Ball, arc, dt, gravity, mass, palmForce, playerMass, rim } from './dynamics'
 import { choosePlay, finishSpot, plays, type Play, steer } from './team'
 import motor from './finish.json'
+import { planRebound, descent, plantTicks, reachHeight, type Jump } from './rebound'
 export { Ball, arc, board, dt, radius, rim, ring } from './dynamics'
 export { plays, type Play }
 type Phase = 'check' | 'swing' | 'drive' | 'gather' | 'flight' | 'rebound' | 'clear' | 'final'
@@ -26,7 +27,6 @@ export class Player {
   goal = new V()
   velocity = new V()
   yaw = 0
-  stride = 0
   jump = 0
   bend = 0
   contest = 0
@@ -35,13 +35,15 @@ export class Player {
   drive = 0
   follow = 0
   lift = 0
+  board = 0
+  runningGather = 0
+  spring: Jump
   dribble = 0
   dunk = 0
   hand = new V()
   readonly team: number
   constructor(readonly id: number) {
     this.team = Math.floor(id / 3)
-    this.stride = id * 0.71
     this.guard = this.team
   }
   vertical = 0
@@ -51,8 +53,6 @@ export class Player {
   move(focus: V, a: V) {
     if (this.jump === 0) this.velocity.addScaledVector(a, dt)
     this.pos.addScaledVector(this.velocity, dt)
-    const step = this.velocity.length() * dt
-    this.stride += (step * Math.PI) / (0.76 + this.velocity.length() * 0.126)
     if (this.jump > 0) return
     const angle = Math.atan2(focus.y - this.pos.y, focus.x - this.pos.x) - this.yaw
     this.yaw += Math.max(-dt * 6, Math.min(dt * 6, Math.atan2(Math.sin(angle), Math.cos(angle)) * 0.16))
@@ -88,6 +88,20 @@ export class HalfCourt {
   time = 0
   clock = 0
   possession = 0
+  passes = 0
+  reboundJump = false
+  secondChance = false
+  private liveShot = false
+  private called = false
+  private support = this.players[5]
+  private crash = this.players[2]
+  private challenger?: Player
+  private chase = new V()
+  private helper = false
+  private outlet = new V()
+  private landingTarget = new V()
+  private secured = new V()
+  private wonInAir = false
   play: Play = 'Jump shot'
   next: Play | null = null
   timing: number | null = null
@@ -160,14 +174,23 @@ export class HalfCourt {
       this.next,
       this.usage,
     )
+    this.passes = 0
+    this.secondChance = false
+    this.called = this.next !== null
     this.passer = this.handler
     this.shooter = receiver
     this.lane = receiver.pos.y >= 0 ? 1 : -1
     this.play = play
     this.coverage = this.random()
+    this.crash = this.players.find((p) => p.team === this.team && p !== this.passer && p !== receiver)!
+    this.support = this.players[(1 - this.team) * 3 + (this.crash.id % 3)]
+    this.helper = this.driving && this.coverage > 0.62
+    // Space the far side for a kick-out. A player steps inside the arc
+    // when the on-ball defender has already taken away the outside lane.
+    this.outlet.copy(finishSpot('Three-pointer', -this.lane))
     this.attack
       .copy(finishSpot(play, this.lane))
-      .applyAxisAngle(new V(0, 0, 1), (this.random() - 0.5) * 0.18)
+      .applyAxisAngle(new V(0, 0, 1), (this.random() - 0.5) * (this.driving ? 0.42 : 0.34))
     this.next = null
     this.points = 0
     this.blocked = false
@@ -177,18 +200,28 @@ export class HalfCourt {
   private get driving() {
     return this.play === 'Dunk' || this.play === 'Layup'
   }
+  private get rotateInside() {
+    return this.driving && this.coverage < 0.4
+  }
   private target() {
     return this.attack
   }
   private routes() {
     const live = this.phase === 'drive' || this.phase === 'gather' || this.phase === 'flight'
     const pickup = this.phase === 'rebound'
+    const extra = this.phase === 'swing' && this.passes > 0
+    const rotate = this.phase === 'flight' && this.time > 0.025
+    const crashing = rotate || this.phase === 'gather'
     for (const p of this.players) {
       p.goal.copy(this.spot(p))
-      if (pickup && p === this.rebounder) {
-        p.goal.copy(this.ball.pos).addScaledVector(this.ball.velocity, 0.12)
-        p.goal.z = 0
-        p.goal.x = Math.min(1.25, p.goal.x)
+      if (pickup && (p === this.rebounder || p === this.challenger)) {
+        p.goal.copy(this.chase)
+        if (p === this.challenger)
+          p.goal.addScaledVector(p.pos.clone().sub(this.chase).setLength(1), 0.36)
+      } else if (extra) {
+        if (p === this.shooter) p.goal.copy(this.outlet)
+        else if (p === this.passer) p.goal.copy(p.pos)
+        else if (p.team === this.team) p.goal.set(-6.5, -3.87 * this.lane, 0)
       } else if (this.phase === 'clear' && p === this.handler) p.goal.copy(this.checkSpot)
       else if (this.phase === 'check' || this.phase === 'swing' || this.phase === 'clear') {
         if (p === this.handler) p.goal.copy(this.checkSpot)
@@ -198,6 +231,8 @@ export class HalfCourt {
       } else if (live && p.team === this.team) {
         if (p === this.shooter) p.goal.copy(this.target())
         else if (p === this.passer) p.goal.set(-6.6, -this.lane * 2.6, 0)
+        else if (this.helper && !crashing) p.goal.copy(this.outlet)
+        else if (crashing) p.goal.set(-1.51, -this.lane * 0.95, 0)
         else p.goal.set(-1.62, -this.lane * 4.56, 0)
       }
     }
@@ -207,6 +242,15 @@ export class HalfCourt {
       if (this.phase === 'clear' && mark === this.handler) {
         p.goal.copy(mark.goal).multiplyScalar(0.73)
         p.goal.y += this.lane * 1.65
+      } else if (live && this.rotateInside && p === this.support) {
+        // A rotating low defender meets the drive on the far side of
+        // the cylinder. The high defender still has to chase the shooter.
+        const dunk = this.play === 'Dunk'
+        p.goal.set(dunk ? 0.22 : -0.18, this.lane * (dunk ? 0.045 : 0.57), 0)
+      } else if (live && p === this.support && (this.helper || crashing)) {
+        // Get inside the weak-side cutter to box out. When a guard has
+        // committed to the paint, he has to sprint back out on a pass.
+        p.goal.set(-0.75, -this.lane * (this.helper ? 0.42 : 0.75), 0)
       } else if (live && mark === this.shooter) {
         // Close out from the side, leaving a lane to the board.
         const near = this.driving ? 0.16 : 1.47 - 0.48 * this.coverage
@@ -215,6 +259,7 @@ export class HalfCourt {
       } else p.goal.copy(mark.goal).multiplyScalar(0.73)
     }
     const accelerations = this.players.map((p) => {
+      if (p.spring && p.spring.ticks <= plantTicks) return p.spring.a
       if (p === this.shooter && this.phase === 'gather') {
         // Brake into a plant, or stride through the restricted area. Aerial
         // motion consumes momentum built on the floor.
@@ -223,6 +268,9 @@ export class HalfCourt {
         const v = this.driving ? (target.length() - (this.play === 'Dunk' ? 0.49 : 1.46)) / left : 0.25
         return target.setLength(Math.max(0, v)).sub(p.velocity).multiplyScalar(32).clampLength(0, 17)
       }
+      if (this.wonInAir && p === this.handler)
+        return p.velocity.clone().multiplyScalar(-16).clampLength(0, 17)
+      if (extra && p === this.passer) return p.velocity.clone().multiplyScalar(-19).clampLength(0, 17)
       const pace =
         p === this.shooter && this.phase === 'drive'
           ? this.driving
@@ -237,6 +285,7 @@ export class HalfCourt {
       let focus = p.team === this.team ? hoop : this.handler.pos
       if (p.team !== this.team && live) focus = this.shooter.pos
       if (this.phase === 'swing' && p === this.handler) focus = this.shooter.pos
+      if (extra && p === this.shooter) focus = this.handler.pos
       if (pickup || (this.phase === 'flight' && p !== this.shooter)) focus = this.ball.pos
       if (this.phase === 'clear' && p === this.handler && p.pos.distanceTo(this.checkSpot) > 0.85)
         focus = this.checkSpot
@@ -276,22 +325,67 @@ export class HalfCourt {
     this.gripTarget.copy(p.hand)
   }
   private hold(p: Player, target: V) {
+    // After a loose rebound the hand may trail the runner. Limit the
+    // target displacement as well as feed-forward speed while securing it.
+    if (this.phase === 'drive' || this.phase === 'clear') {
+      target
+        .sub(this.gripTarget)
+        .clampLength(0, 7.2 * dt)
+        .add(this.gripTarget)
+    }
     const velocity = target.clone().sub(this.gripTarget).divideScalar(dt).clampLength(0, 7.2)
     this.push(p, this.ball.grip(target, velocity))
     this.gripTarget.copy(target)
     this.ball.omega *= 0.88
   }
 
+  private kickOut() {
+    // Read actual closing distance after a live dribble. A called finish
+    // always stays with the designated shooter.
+    if (
+      this.called ||
+      !this.helper ||
+      !this.driving ||
+      this.passes !== 1 ||
+      this.freeDribble ||
+      this.pushTicks ||
+      this.time < 0.69 ||
+      this.carryTime < 0.04
+    )
+      return
+    const driver = this.handler
+    const space = this.support.pos.distanceTo(driver.pos)
+    if (
+      space > 3.8 ||
+      this.crash.pos.distanceTo(this.outlet) > 0.36 ||
+      this.support.pos.distanceTo(this.crash.pos) < 3.1
+    )
+      return
+    const to = this.crash
+    this.landingTarget.copy(this.ball.pos)
+    this.passer = driver
+    this.crash = this.players.find((q) => q.team === this.team && q !== driver && q !== to)!
+    this.shooter = to
+    this.support = this.players[(1 - this.team) * 3 + (this.crash.id % 3)]
+    this.attack.copy(this.outlet)
+    this.play = 'Three-pointer'
+    this.lane *= -1
+    this.helper = false
+    this.enter('swing')
+  }
   private pass() {
     const t = this.time,
       from = this.handler,
       to = this.shooter
     from.reach = 1 - ease((t - 0.32) / 0.25)
+    from.dribble = this.passes > 0 ? 1 - ease(t / 0.18) : 0
     to.reach = ease((t - 0.24) / 0.35)
     this.catchPoint.copy(point(to, 0.44, -0.08, 1.36))
     to.hand.copy(this.catchPoint)
     if (this.tick <= 30) {
-      this.hold(from, point(from, 0.38, -0.06, 1.36))
+      const target = point(from, 0.38, -0.06, 1.36)
+      if (this.passes) target.lerp(this.landingTarget, from.dribble)
+      this.hold(from, target)
     } else if (this.tick <= 38) {
       if (this.tick === 31) {
         const delta = this.catchPoint.clone().sub(this.ball.pos)
@@ -308,6 +402,7 @@ export class HalfCourt {
       this.contactBodies(from, to)
       if (this.ball.pos.distanceTo(this.catchPoint) < 0.066) {
         this.handler = to
+        this.passes++
         this.catch(to)
         this.enter('drive')
       } else if (this.time > 1.45) this.recover()
@@ -330,6 +425,28 @@ export class HalfCourt {
     const target = point(p, 0.39, -0.385, 1.075)
     p.reach = 1
     p.dribble = ease(this.time / 0.22)
+    if (this.wonInAir && (p.jump || this.time < 0.4)) {
+      // Secure the ball above the head and tuck it on descent before
+      // taking a dribble. The ball remains subject to the bounded grip.
+      p.board = 1 - ease(this.time / 0.34)
+      p.dribble = 0
+      const high = point(p, 0.31, -0.08, 1.36 + p.jump)
+      // Carry the catch with the body in flight, then guide it in front
+      // of the visor on the way to the chest.
+      const above = p.pos.clone().add(this.secured)
+      above.z += p.jump
+      high.lerp(above, p.board)
+      const facing = forward(p.yaw)
+      const fromBody = high.clone().sub(p.pos).dot(facing)
+      const arc = 0.31 * Math.sin(Math.PI * clamp(this.time / 0.34))
+      high.addScaledVector(facing, Math.max(0, arc + 0.18 * (1 - p.board) - fromBody))
+      this.hold(p, high)
+      return
+    }
+    if (this.wonInAir) {
+      this.wonInAir = false
+      this.catchPoint.copy(b.pos)
+    }
     if (this.freeDribble) {
       b.step()
       this.contactBodies(p)
@@ -346,14 +463,24 @@ export class HalfCourt {
       return
     }
     this.carryTime += dt
-    if (!this.pushTicks && this.carryTime > 0.22 && dist > 1.12 && p.velocity.length() > 1.2) {
+    if (
+      !this.pushTicks &&
+      this.carryTime > (this.phase === 'clear' || this.secondChance ? 0.28 : 0.22) &&
+      dist > 1.12 &&
+      p.velocity.length() > 1.2
+    ) {
       this.pushTicks = 6
       // Aim the bounce ahead of the running hand. Once off the palm the
       // only horizontal impulse available is friction from the floor.
       const ahead = p.goal
         .clone()
         .sub(p.pos)
-        .clampLength(0, p.velocity.length() * (this.phase === 'clear' || !this.driving ? 0.419 : 0.477))
+        .clampLength(
+          0,
+          this.phase === 'clear' || this.secondChance
+            ? Math.max(this.phase === 'drive' ? 3.5 : 2.95, p.velocity.length()) * 0.461
+            : p.velocity.length() * (!this.driving ? 0.419 : 0.477),
+        )
       this.force.copy(target).sub(b.pos).add(ahead).divideScalar(0.457)
       this.force.z = -3.48
       this.force.sub(b.velocity).multiplyScalar(mass / (dt * this.pushTicks))
@@ -394,6 +521,7 @@ export class HalfCourt {
     } else p.rise()
     p.reach = 1
     p.drive = this.driving ? ease((n - load) / 24) : 0
+    if (this.driving) p.runningGather = 1 - p.drive
     p.dribble = 1 - ease(n / 15)
     p.lift = ease((n - load * 0.65) / (end - load * 0.65))
     p.dunk = dunk ? ease((n - 24) / 25) : 0
@@ -405,7 +533,7 @@ export class HalfCourt {
         p,
         dunk ? 0.34 : lay ? 0.39 : 0.267,
         dunk ? -0.055 : -0.15,
-        dunk ? 2.29 : lay ? 2.08 : 2.03,
+        dunk ? 2.37 : lay ? 2.08 : 2.03,
       )
       const u = clamp((n - load * 0.76) / (start - load * 0.76))
       const path = low.lerp(top, ease(u) * (dunk ? 1 : 0.75) + u * (dunk ? 0 : 0.25))
@@ -430,7 +558,8 @@ export class HalfCourt {
       this.ball.omega += (torque * dt) / ((2 * mass * 0.12 ** 2) / 3)
       this.push(p, this.force)
     }
-    if (n === end) {
+    const smothered = n > start && this.rotateInside && this.tryBlock(this.support)
+    if (n === end || smothered) {
       this.release.copy(this.ball.pos)
       this.shotAt = this.clock
       this.usage[this.play] = (this.usage[this.play] ?? 0) + 1
@@ -438,14 +567,140 @@ export class HalfCourt {
     }
   }
   private recover() {
-    // After a make the defending team checks. On a miss the closest
-    // available player can win the loose ball, including an attacker.
-    const near = this.ball.pos.clone().addScaledVector(this.ball.velocity, 0.22).setZ(0)
-    this.rebounder = this.players
-      .filter((p) => this.points === 0 || p.team !== this.team)
-      .sort((a, b) => a.pos.distanceToSquared(near) - b.pos.distanceToSquared(near))[0]
+    // The nearest eligible player on each team can chase a live miss.
+    // Only the defending team takes the ball after a made basket.
+    const near = this.ball.pos.clone().addScaledVector(this.ball.velocity, 0.24).setZ(0)
+    const order = [...this.players].sort(
+      (a, b) => a.pos.distanceToSquared(near) - b.pos.distanceToSquared(near),
+    )
+    this.rebounder = order.find((p) => !this.points || p.team !== this.team)!
+    this.challenger = this.points ? undefined : order.find((p) => p.team !== this.rebounder.team)
+    this.liveShot = this.phase === 'flight' || (this.phase === 'rebound' && this.liveShot)
+    this.reboundJump = false
+    this.wonInAir = false
     this.enter('rebound')
   }
+
+  private readGlass() {
+    const b = this.ball
+    const forecast = descent(b, 1.42)
+    const lead = Math.max(0.06, Math.min(0.52, forecast?.time ?? 0.12))
+    this.chase.copy(b.pos).addScaledVector(b.velocity, lead).setZ(0)
+    this.chase.x = Math.min(1.3, this.chase.x)
+    if (this.points || this.time > 1.1 || this.score[this.team] >= 11) return
+    // Take the ball high when both players arrive in time. Lower the
+    // meeting point if the rebound lacks height or the approach is late.
+    for (const rise of [0.59, 0.45, 0.29]) {
+      const contact = descent(b, reachHeight + rise)
+      if (!contact || contact.time > 0.46 || contact.time < 0.25) continue
+      const { time, at } = contact
+      if (at.x > 1.32 || at.x < -11.7 || Math.abs(at.y) > 7.1) continue
+      this.chase.copy(at).setZ(0)
+      for (const p of [this.rebounder, this.challenger]) {
+        if (!p || p.spring || p.vertical || p.jump || p.landing || p.pos.distanceTo(this.chase) > 2.1)
+          continue
+        p.spring = planRebound(at, p.pos, p.velocity, time)
+        if (p.spring) this.reboundJump = true
+      }
+      break
+    }
+  }
+
+  private contestBoard() {
+    const b = this.ball
+    if (this.liveShot && this.clock - this.shotAt < 0.68) this.followThrough()
+    b.step()
+    this.contactBodies(this.rebounder, this.challenger)
+    if (b.crossed && !this.points && this.liveShot) {
+      this.checkScore()
+      this.recover()
+      return
+    }
+    let best = Infinity
+    let winner: Player | undefined
+    for (const q of [this.rebounder, this.challenger]) {
+      if (!q) continue
+      const gap = Math.hypot(q.pos.x - b.pos.x, q.pos.y - b.pos.y)
+      if (q.spring) {
+        q.board = ease(q.spring.ticks / 26)
+        q.reach = q.board
+        q.hand.copy(q.spring.point)
+        // Limit the overhead reach. The player cannot chase a deflection
+        // with their hands after the point of takeoff has been chosen.
+        // Use the farther shoulder. Requiring both palms at the catch
+        // prevents the ball being secured above or behind the fingertips.
+        const center = q.pos.clone().setZ(1.7 + q.jump)
+        const dir = forward(q.yaw)
+        const delta = q.hand.lerp(b.pos, ease(q.spring.ticks / 28)).sub(center)
+        const ahead = delta.dot(dir)
+        const across = Math.abs(dir.x * delta.y - dir.y * delta.x)
+        const span = Math.hypot(ahead, across + 0.09, delta.z)
+        delta.multiplyScalar(Math.min(1, 0.75 / span))
+        delta.z = Math.min(0.71, delta.z)
+        q.hand.add(center)
+        if (
+          q.jump < 0.07 ||
+          b.velocity.z > 0 ||
+          ahead < -0.065 ||
+          span > 0.75 ||
+          b.pos.z > center.z + 0.71 ||
+          q.hand.distanceTo(b.pos) > 0.055
+        )
+          continue
+      } else {
+        if (q.jump > 0 || q.vertical > 0) continue
+        q.reach = clamp((1.25 - gap) * 1.55)
+        q.hand.copy(b.pos)
+        q.bend = q.reach * clamp(1.2 - b.pos.z)
+        if (gap >= 0.66 || b.pos.z > 1.68 || (b.pos.z <= 0.57 && b.bounces <= 1)) continue
+      }
+      if (gap < best) {
+        best = gap
+        winner = q
+      }
+    }
+    if (!winner) return
+    this.rebounder = winner
+    if (this.score[this.team] >= 11) {
+      this.enter('final')
+      return
+    }
+    const putback =
+      this.liveShot && !this.points && winner.team === this.team && winner.pos.length() < 4.7
+    this.wonInAir = !!winner.spring
+    if (this.wonInAir) {
+      this.secured.copy(b.pos).sub(winner.pos)
+      this.secured.z -= winner.jump
+    }
+    this.team = winner.team
+    this.points = 0
+    this.handler = winner
+    this.wing = this.players
+      .filter((p) => p.team === this.team && p !== winner)
+      .sort((a, b) => b.pos.y - a.pos.y)[0]
+    this.wingSpread = (this.random() - 0.5) * 1.15
+    this.possession++
+    this.catch(winner)
+    this.passes = 0
+    if (putback) {
+      // Retaining the ball in the paint keeps the play live. The rebounder
+      // must still secure it, land and collect a new plant before shooting.
+      this.secondChance = true
+      this.shooter = winner
+      this.passer = this.players.find((p) => p.team === this.team && p !== winner && p !== this.wing)!
+      this.crash = this.wing
+      this.support = this.players[(1 - this.team) * 3 + (this.crash.id % 3)]
+      this.lane = winner.pos.y >= 0 ? 1 : -1
+      this.play = winner.pos.length() < 1.77 ? 'Dunk' : winner.pos.length() < 3.35 ? 'Layup' : 'Jump shot'
+      this.attack.copy(finishSpot(this.play, this.lane))
+      this.coverage = this.random()
+      this.helper = false
+      this.timing = null
+      this.blocked = false
+      this.enter('drive')
+    } else this.enter('clear')
+  }
+
   private contactBodies(ignore?: Player, receiver?: Player) {
     const b = this.ball
     for (const p of this.players) {
@@ -466,44 +721,65 @@ export class HalfCourt {
     }
   }
 
+  private tryBlock(other: Player) {
+    if (other.team === this.team || other.contest < 0.75 || this.ball.crossed) return false
+    const hand = point(other, 0.23, -0.26, 1.26 + other.contest * 1.06 + other.jump)
+    const velocity = other.velocity.clone().setZ(other.vertical)
+    if (!this.ball.deflect(hand, 0.095, velocity, 1 / playerMass)) return false
+    this.blocked = true
+    if (other.jump > 0) other.vertical = velocity.z
+    other.velocity.copy(velocity).setZ(0)
+    return true
+  }
+
   private flight() {
+    const t = this.time
+    this.followThrough()
+    this.ball.step()
+    this.contactBodies()
+    for (const other of this.players) this.tryBlock(other)
+    this.checkScore()
+    // React to a rim carom while the ball is still above the players.
+    // A shot still on course for the rim stays live until it crosses.
+    if (!this.points && (this.ball.rimHit || this.blocked || t > 0.38)) {
+      const landing = descent(this.ball, rim)
+      const wide = landing && landing.time < 0.55 && Math.hypot(landing.at.x, landing.at.y) > 0.48
+      if (wide && landing.at.x < 0.18 && !this.ball.crossed) return this.recover()
+    }
+    if (t > 0.76 && (this.ball.pos.z < 2.4 || t > 2.5)) this.recover()
+  }
+  private followThrough() {
     const p = this.shooter,
-      t = this.time
+      t = this.clock - this.shotAt
     p.reach = 1 - ease((t - 0.24) / 0.42)
     p.lift = 1 - ease((t - 0.21) / 0.42)
     p.follow = ease(t / 0.12) * (1 - ease((t - 0.3) / 0.36))
     if (this.driving) p.drive = 1 - ease(t / 0.31)
     if (this.play === 'Dunk') p.dunk = 1 - ease((t - 0.48) / 0.18)
-    this.ball.step()
-    this.contactBodies()
-    if (!this.ball.crossed) {
-      for (const other of this.players) {
-        if (other.team === p.team || !other.contest) continue
-        const hand = point(other, 0.23, -0.26, 1.26 + other.contest * 1.06 + other.jump)
-        const velocity = other.velocity.clone().setZ(other.vertical)
-        if (this.ball.deflect(hand, 0.095, velocity, 1 / playerMass)) {
-          this.blocked = true
-          other.vertical = velocity.z
-          other.velocity.copy(velocity).setZ(0)
-        }
-      }
-    }
+  }
+  private checkScore() {
     if (this.ball.crossed && this.points === 0) {
       this.points = beyondArc(this.shotFrom) ? 3 : 2
       this.score[this.team] += this.points
       this.madeAt = this.clock
     }
-    if (t > 0.76 && (this.ball.pos.z < 2.4 || t > 2.5)) this.recover()
   }
 
   step() {
     if (this.phase === 'final') return
     this.time = ++this.tick * dt
     this.clock += dt
+    if (this.phase === 'rebound') this.readGlass()
     for (const p of this.players) {
+      p.runningGather =
+        p === this.shooter && this.phase === 'drive' && this.driving
+          ? ease((0.54 - p.pos.distanceTo(this.attack)) / 0.35)
+          : 0
+      p.board = Math.max(0, p.board - dt * 6)
       p.guard += ((p.team === this.team ? 0 : 1) - p.guard) * 0.09
       p.reach = p.drive = p.lift = p.follow = p.bend = p.dribble = p.dunk = 0
-      const contest = p.team !== this.team && p.id % 3 === this.shooter.id % 3
+      const low = this.rotateInside && p === this.support
+      const contest = low || (p.team !== this.team && p.id % 3 === this.shooter.id % 3)
       const close =
         this.phase === 'gather'
           ? this.time
@@ -512,9 +788,23 @@ export class HalfCourt {
             : 0
       p.contest = contest ? ease((close - 0.12) / 0.29) * (1 - ease((close - 0.72) / 0.48)) : 0
       if (p === this.shooter && this.phase === 'gather') continue
-      if (contest && this.phase === 'gather' && this.tick === motor.release[this.style] - 18)
-        p.vertical += 2.1 + this.coverage * 1.2
-      p.rise()
+      if (contest && this.phase === 'gather') {
+        const off = motor.release[this.style] - (low ? 39 : 18)
+        // A defender loads both legs and extends over the same number of
+        // floor contacts as a rebounder. Takeoff speed builds during stance.
+        if (this.tick > off - plantTicks && this.tick <= off && p.jump === 0) {
+          p.bend = 0.69 * Math.sin((Math.PI * (off - this.tick)) / plantTicks)
+          p.vertical += (low ? 4.19 - this.coverage * 2.3 : 2.1 + this.coverage * 1.2) / plantTicks
+          continue
+        }
+      }
+      if (p.spring && ++p.spring.ticks <= plantTicks) {
+        p.bend = Math.sin((Math.PI * p.spring.ticks) / plantTicks) * 0.77
+        p.vertical += (p.spring.normal / playerMass - gravity) * dt
+      } else {
+        p.rise()
+        if (p.spring && !p.jump) p.spring = undefined
+      }
     }
     this.routes()
     const p = this.handler
@@ -541,8 +831,12 @@ export class HalfCourt {
         break
       case 'drive':
         this.dribble(p)
+        if (this.phase === 'drive' && !this.secondChance) this.kickOut()
         if (
           this.phase === 'drive' &&
+          !this.wonInAir &&
+          !p.jump &&
+          !p.landing &&
           !this.freeDribble &&
           this.pushTicks === 0 &&
           this.carryTime > 0.12 &&
@@ -558,33 +852,9 @@ export class HalfCourt {
       case 'flight':
         this.flight()
         break
-      case 'rebound': {
-        this.ball.step()
-        this.contactBodies(this.rebounder)
-        const q = this.rebounder,
-          b = this.ball.pos,
-          dist = Math.hypot(q.pos.x - b.x, q.pos.y - b.y)
-        q.reach = clamp((1.2 - dist) * 1.55)
-        q.hand.copy(b)
-        q.bend = q.reach * clamp(1.2 - b.z)
-        if (dist < 0.66 && b.z < 1.68 && (b.z > 0.57 || this.ball.bounces > 1)) {
-          if (this.score[this.team] >= 11) {
-            this.enter('final')
-            break
-          }
-          this.team = q.team
-          this.points = 0
-          this.handler = q
-          this.wing = this.players
-            .filter((a) => a.team === this.team && a !== q)
-            .sort((a, b) => b.pos.y - a.pos.y)[0]
-          this.wingSpread = (this.random() - 0.5) * 1.15
-          this.possession++
-          this.catch(q)
-          this.enter('clear')
-        }
+      case 'rebound':
+        this.contestBoard()
         break
-      }
       case 'clear':
         this.dribble(p)
         if (

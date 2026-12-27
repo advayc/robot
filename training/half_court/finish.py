@@ -22,10 +22,10 @@ MASS = 0.62
 CONTACT = 9
 # Load, push and total ticks, target rise, time to hoop after separation.
 STROKES = [
-    (15, 14, 55, 0.356, 0.991),
-    (15, 14, 55, 0.337, 1.221),
-    (16, 16, 67, 0.614, 0.592),
-    (11, 15, 78, 1.090, 0.092),
+    (15, 14, 55, 0.385, 0.982),
+    (15, 14, 55, 0.35, 1.25),
+    (16, 16, 67, 0.61, 0.596),
+    (12, 16, 74, 0.975, 0.082),
 ]
 # Observation normalization in a court frame reflected about the lane.
 # Last two columns of the position/velocity groups are local height and
@@ -34,13 +34,13 @@ CENTERS = [
     [-3.05, 2.56, 2.03, 0.19, -0.18, 1.03],
     [-5.75, 4.77, 2.03, 0.19, -0.18, 1.03],
     [-1.01, 0.62, 2.08, 1.38, -0.78, 0.72],
-    [-0.24, 0.14, 2.29, 1.65, -0.85, -0.22],
+    [-0.24, 0.14, 2.37, 1.65, -0.85, -0.22],
 ]
 WIDTHS = [
-    [0.68, 0.68, 0.07, 0.75, 0.75, 1.00],
-    [0.96, 0.96, 0.07, 0.75, 0.75, 1.00],
-    [0.45, 0.45, 0.07, 1.25, 1.25, 1.00],
-    [0.17, 0.17, 0.05, 1.05, 1.1, 0.65],
+    [0.97, 0.97, 0.07, 0.75, 0.75, 1.00],
+    [1.53, 1.53, 0.07, 0.75, 0.75, 1.00],
+    [0.59, 0.59, 0.07, 1.25, 1.25, 1.00],
+    [0.24, 0.24, 0.05, 1.05, 1.1, 0.65],
 ]
 
 
@@ -77,7 +77,12 @@ class Stroke(nn.Module):
         a = force / MASS - GRAVITY * self.axis
         end = pos + contact * (velocity + contact * a / 2)
         v = velocity + contact * a
-        t = flight.unsqueeze(-1)
+        # As a shooter relocates, let the flight time grow with range.
+        # The shorter arc on close pull-ups keeps the release playable.
+        lateral = pos[..., :2].norm(dim=-1, keepdim=True)
+        reference = self.center[:, None, :2].norm(dim=-1, keepdim=True)
+        slope = self.axis.new_tensor([0.084, 0.068, 0.052, 0.0])[:, None, None]
+        t = flight.unsqueeze(-1) + (lateral - reference) * slope
         at_hoop = end + t * (v - GRAVITY * t * self.axis / 2)
         x, y, z = at_hoop.unbind(-1)
         x = torch.where(self.bank, GLASS - 0.73 * (x - GLASS), x)
@@ -162,8 +167,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--device", choices=["cuda", "cpu"], default="cuda" if torch.cuda.is_available() else "cpu"
     )
-    parser.add_argument("--updates", type=int, default=320)
+    parser.add_argument("--updates", type=int, default=480)
     parser.add_argument("--batch", type=int, default=4096)
-    parser.add_argument("--seed", type=int, default=18473)
+    parser.add_argument("--seed", type=int, default=27191)
     parser.add_argument("--output", type=Path, default=Path("."))
     train(parser.parse_args())

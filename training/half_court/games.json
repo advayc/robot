@@ -2,60 +2,64 @@
   "seed": "8519 + 17011 * i, starting at i = 0",
   "games": 100,
   "completed": 100,
-  "includedAllFinishes": 99,
+  "includedAllFinishes": 100,
   "shotsByPlayer": [
-    166,
-    229,
+    188,
     233,
-    210,
-    170,
-    185
+    255,
+    211,
+    175,
+    224
   ],
   "physicsHz": 120,
-  "shortestS": 49.408,
-  "longestS": 193.808,
-  "looseBeforeShot": 215,
-  "offensiveReboundsOnMiss": 82,
+  "shortestS": 51.825,
+  "longestS": 156.35,
+  "looseBeforeShot": 23,
+  "offensiveReboundsOnMiss": 226,
+  "airborneReboundsAbove2_3m": 200,
+  "secondChanceShots": 179,
+  "kickOutShots": 225,
+  "kickOutMakes": 91,
   "finishes": [
     {
       "name": "Jump shot",
-      "attempts": 155,
-      "scored": 132,
-      "blocked": 0,
-      "banked": 2,
-      "meanReleaseHeightM": 2.603,
+      "attempts": 188,
+      "scored": 143,
+      "blocked": 1,
+      "banked": 1,
+      "meanReleaseHeightM": 2.624,
       "meanGatherToReleaseS": 0.458,
-      "meanElevationDeg": 52.615
+      "meanElevationDeg": 53.201
     },
     {
       "name": "Three-pointer",
-      "attempts": 491,
-      "scored": 179,
-      "blocked": 65,
-      "banked": 0,
-      "meanReleaseHeightM": 2.629,
+      "attempts": 577,
+      "scored": 233,
+      "blocked": 95,
+      "banked": 2,
+      "meanReleaseHeightM": 2.644,
       "meanGatherToReleaseS": 0.458,
-      "meanElevationDeg": 46.641
+      "meanElevationDeg": 48.272
     },
     {
       "name": "Layup",
-      "attempts": 289,
-      "scored": 289,
-      "blocked": 0,
-      "banked": 289,
-      "meanReleaseHeightM": 2.817,
+      "attempts": 288,
+      "scored": 273,
+      "blocked": 15,
+      "banked": 273,
+      "meanReleaseHeightM": 2.815,
       "meanGatherToReleaseS": 0.558,
-      "meanElevationDeg": 50.998
+      "meanElevationDeg": 51.717
     },
     {
       "name": "Dunk",
-      "attempts": 258,
-      "scored": 258,
-      "blocked": 0,
-      "banked": 0,
-      "meanReleaseHeightM": 3.283,
-      "meanGatherToReleaseS": 0.65,
-      "meanElevationDeg": -53.343
+      "attempts": 233,
+      "scored": 208,
+      "blocked": 60,
+      "banked": 3,
+      "meanReleaseHeightM": 3.239,
+      "meanGatherToReleaseS": 0.617,
+      "meanElevationDeg": -46.122
     }
   ]
 }

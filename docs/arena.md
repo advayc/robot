@@ -4,17 +4,23 @@ The sport switcher opens basketball and badminton. Both run locally. Drag to orb
 
 ## Half-court game
 
-[Basketball](https://robots.advay.ca/arena) opens on a six-player game to 11. Choose a play before the pass or let the teams choose. With **2 players**, take turns calling plays and press Space or tap **Release** in the green zone. Skipping the timing input leaves the automatic controller in charge.
+Can a robot team create an open shot, then recover if it misses? [Play 3v3](https://robots.advay.ca/arena) to see six robots play to 11. Leave **Auto plays** on for team decisions or call a jumper, three, layup or dunk. With **2 players**, take turns on one screen. Tap **Release** or press Space in the green zone to time the shot. Skipping the input leaves the controller in charge. **½× replay** reruns the last play from the same seed and inputs while the live score stays frozen.
 
-The [team policy](../training/half_court/team.py) evaluates both wings and four finishes per wing, accounting for defenders, passing lanes and space to shoot. A shared acceleration controller moves all six players. It was trained through contact between six discs, with the reward based on creating an opening. The game still supplies the rules, player assignments, route goals, phase changes and a preference for trying less-used finishes.
+Three controllers trained for five rounds each on a Tesla T4. Training used simulated play. The [NBA film study on spacing](https://www.nba.com/news/finals-film-study-empty-corners-and-screen-angles) and [Jr. NBA rebounding guide](https://jr.nba.com/chris-bosh-shows-you-how-to-rebound/) informed the tactics and poses.
 
-The [finish controller](../training/half_court/finish.py) learns a vertical push-off per play and a palm force conditioned on the incoming ball position and velocity. Its loss measures the simulated flight after ground contact, hand contact, gravity and glass restitution. The [runtime](../src/arena/half-court/game.ts) integrates the 0.62 kg ball at 120 Hz, including on passes and dribbles. A spring and damper represent the grip. During the final 75 ms of a shot, the player receives the opposite reaction to the applied palm force. The ball can hit the rim, board or a defender. Only a downward crossing inside the ring scores.
+- **Create space.** The [team policy](../training/half_court/team.py) evaluates two receivers and four finishes per receiver. A shared controller accelerates players toward their assignments. Game rules set routes, vary defensive coverage and decide when to pass out of a drive to an open teammate.
+- **Finish.** The [shooting controller](../training/half_court/finish.py) learns the push against the floor and the force of the shooting hand. Jumpers use a continuous lift and a high release. Layups aim for the glass. Dunks release downward above the rim. A closing defender can deflect any of them.
+- **Recover.** One player from each side chases a miss. The [rebound controller](../training/half_court/rebound.py) predicts the force for the last 14 grounded steps of the simulation. Momentum carries each robot toward the falling ball. The winner must reach it with both hands for an overhead catch. An offensive rebound near the hoop leads to another shot after landing and planting.
 
-Jumpers and threes move from a low pocket through a high right-hand release, with the guide hand peeling away and the wrist rolling forward. The reference was the [one-motion jump shot](https://www.theguardian.com/sport/article/2024/jul/24/midas-touch-how-to-shoot-like-steph-curry-paris-olympics-2024). The motion is original to the robots. Layups bank off the glass. Dunks release downward above the rim. The half court uses a 3.048 m rim and a 7.239 m arc from the [NBA court specifications](https://official.nba.com/rule-no-1-court-dimensions-equipment/).
+The [game](../src/arena/half-court/game.ts) advances a 0.62 kg ball at 120 Hz. A spring and damper model grip. Hand forces transfer momentum between the ball and the player. Gravity, defenders, the glass and the rim affect the shot. Only a downward crossing inside the ring scores. The [court dimensions](https://official.nba.com/rule-no-1-court-dimensions-equipment/) include a 3.048 m rim and a 7.239 m arc.
 
-This is a reduced physics model with 88 kg players, planar body collisions, vertical jumps, an assisted grip and [inverse kinematics](../src/arena/half-court/rig.ts) on 1.61× G1 meshes. It omits joint torques, detailed finger contacts, fouls and full-court rules. The results apply to these game characters. The stock G1 has its own simulation below.
+The six players use 88 kg bodies with horizontal collisions and vertical jumps. [Inverse kinematics](../src/arena/half-court/rig.ts) poses the 1.61× G1 meshes over those trajectories. The game omits joint torques, finger-level contact, fouls and full-court rules. The G1 lab below simulates an individual robot's joints.
 
-In [100 seeded games](../training/half_court/games.json), all 100 reached a winner. Threes averaged 0.458 s from gather to release at 2.63 m, with 179 makes on 491 attempts and 65 blocks. All 289 bank layups and 258 dunks scored. These unusually high finishing rates reflect the narrow approach lanes and limited defense at the rim. A separate test disrupts each finish both before and after release to verify that a miss remains possible.
+### What the tests measured
+
+All [100 seeded games](../training/half_court/games.json) reached a winner and included all four finishes. The teams took 225 shots after kick-outs and 179 second-chance shots. They secured 200 rebounds above 2.3 m. They made 273 of 288 layups and 208 of 233 dunks, down from every attempt on the [previous run](https://github.com/advayc/vla-sim/blob/3490337/training/half_court/games.json). Finishing near the basket remains unusually easy. A deflection counts as a contact even if the ball still drops in.
+
+In [16,384 held-out jump trials](../training/half_court/rebound-report.json), mean distance from the target at the interception time dropped from 48.83 cm with a fixed 3,100 N push and no steering to 4.30 cm with the trained controller. Mean absolute vertical speed at that instant rose from 0.71 to 0.99 m/s. This test isolates jump accuracy. Opponents, rim bounces and catch checks only enter the game evaluation.
 
 ## G1 shooting lab
 
@@ -81,6 +87,7 @@ python training/half_court/finish.py --device cuda --output .cache/finish
 cp .cache/finish/finish.json src/arena/half-court/finish.json
 cp .cache/finish/finish-training.json training/half_court/finish-training.json
 python training/half_court/team.py --device cuda --model src/arena/half-court/team.json --report training/half_court/team-report.json
+python training/half_court/rebound.py --device cuda --model src/arena/half-court/rebound.json --report training/half_court/rebound-report.json
 node --import tsx scripts/evaluate-half-court.ts
 
 mkdir -p .cache/footwork
@@ -108,7 +115,7 @@ node scripts/validate_rally.mjs reports/sports/badminton-learning/rally/validati
 
 ## Verification
 
-Run `node --import tsx --test tests/half-court.test.ts tests/team.test.ts tests/humanoid-arena.test.ts tests/badminton-match.test.ts tests/badminton-rally.test.ts tests/badminton-training.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
+Run `node --import tsx --test tests/half-court.test.ts tests/basketball-rebound.test.ts tests/team.test.ts tests/humanoid-arena.test.ts tests/badminton-match.test.ts tests/badminton-rally.test.ts tests/badminton-training.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
 
 ## Archived stationary shooting benchmark
 

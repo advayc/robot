@@ -96,7 +96,7 @@ Separate V2 visibility-veto research locked a new predeclared protocol and froze
 
 The [Arena](https://robots.advay.ca/arena) has two sports. Both run locally. Use **½ speed** or the camera controls to study a play.
 
-- **[Basketball](https://robots.advay.ca/arena)** opens a game to 11 with trained 3v3 movement, play selection and shooting. Call a jumper, three, bank layup or dunk. The game uses simplified body physics. The [G1 lab](https://robots.advay.ca/arena?mode=shot) simulates individual joints and a two-handed shot in MuJoCo.
+- **[Basketball](https://robots.advay.ca/arena)** opens a 3v3 game to 11. Watch the robots draw a defender, pass to an open shooter and fight for a rebound. Call a jumper, three, bank layup or dunk, then replay the shot at half speed. The game uses simplified body physics. The [G1 lab](https://robots.advay.ca/arena?mode=shot) simulates individual joints and a two-handed shot in MuJoCo.
 - **[Badminton](https://robots.advay.ca/arena/badminton-return)** starts with two robots playing a full rally. Practice eight different strokes, simulate batches and train the racket over five rounds. The supported rally uses fixed grips. Choose **Forehand** for the free-racket experiment.
 
 [Motion, tuning and checks](docs/arena.md) explains how the browser simulates each drill and where the controllers still miss.

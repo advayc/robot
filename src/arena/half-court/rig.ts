@@ -1,5 +1,6 @@
 import * as T from 'three'
-import { clamp, ease, type Player } from './game'
+import { ease, type Player } from './game'
+import { Footwork } from './footwork'
 
 const V = T.Vector3,
   up = new V(0, 0, 1),
@@ -38,6 +39,8 @@ function handPose(fingers: T.Vector3, inward: T.Vector3, side = -1) {
 const grips = [-1, 1].map((side) =>
   handPose(new V(0.92, -0.29 * side, -0.25), new V(0.16, -0.87 * side, 0.47), side),
 )
+const contest = handPose(new V(0.085, 0, 1), new V(1, 0, -0.085))
+const contestPalm = new V(0.171, 0, 0).applyQuaternion(contest)
 const over = handPose(new V(1, 0.16, -0.26), new V(0.1, 0.08, -1))
 const pocket = handPose(new V(0.46, 0.84, 0.2), new V(0.34, -0.05, 1))
 const set = handPose(new V(-0.53, 0.13, 0.87), new V(0.84, 0.11, 0.52))
@@ -61,8 +64,8 @@ const armMounts = [-1, 1].map((side) => ({
 export class Athlete {
   group = new T.Group()
   links = new Map<string, T.Group>()
-  private feet = [new V(), new V()]
-  private planted = [false, false]
+  private steps = new Footwork()
+  private flex = 0
   private lastPlayer?: Player
   private lastTime = -1
   constructor(parts: Map<string, T.Group>) {
@@ -83,25 +86,54 @@ export class Athlete {
     this.group.rotation.z = p.yaw
     const dt = clock - this.lastTime
     const fresh = p !== this.lastPlayer || dt < 0 || dt > 0.12
+    if (!fresh && dt === 0) return
     this.lastPlayer = p
     this.lastTime = clock
-    const speed = p.velocity.length()
-    const air = ease(p.jump / 0.32)
-    const steps = (1 - air) * (1 - ease((p.bend + p.drive + p.lift) / 0.68))
-    const pace = clamp(speed / 3.6) * steps
-    const gait = Math.sin(p.stride) * pace
-    const guard = p.guard * (1 - p.contest)
+    const { feet, pace, guard, gait, turn, travel } = this.steps.step(p, fresh ? 0 : dt, fresh)
     const sway = Math.sin(clock * 3 + p.id * 2)
-    const crouch = 0.05 + 0.087 * guard + 0.245 * p.bend + 0.079 * pace + 0.03 * p.dribble - 0.04 * p.lift
-    const z = 1.265 - crouch + p.jump + 0.004 * sway - 0.035 * Math.cos(2 * p.stride) * pace
-    const hip = new V(-0.115 * p.bend - 0.032 * guard, -0.026 * gait, z)
-    const base = yaw(0.132 * gait + 0.14 * p.drive)
+    const rate = p.lift || p.runningGather || p.vertical ? 18 : 11.5
+    this.flex = fresh ? p.bend : this.flex + Math.max(-dt * rate, Math.min(dt * rate, p.bend - this.flex))
+    const moving = pace * (1 - p.lift) * (1 - p.contest) * (1 - p.board)
+    const crouch =
+      0.05 + 0.087 * guard + 0.245 * this.flex + 0.079 * moving + 0.03 * p.dribble - 0.04 * p.lift
+    const hip = new V(
+      -0.115 * this.flex - 0.032 * guard,
+      -0.026 * gait + 0.012 * sway,
+      1.265 - crouch + p.jump + 0.025 * p.board + 0.005 * sway - 0.035 * moving * (2 * gait * gait - 1),
+    )
+    const base = yaw(turn + 0.132 * gait + 0.14 * p.drive)
+    // Keep both soles on the court through a wide plant. If a leg would
+    // overextend, lower the hips instead of pulling the ankle off the floor.
+    for (const [i, { foot }] of feet.entries()) {
+      const root = new V(0, (i ? 1 : -1) * 0.11645 * scale, 0).applyQuaternion(base).add(hip)
+      const span = Math.hypot(root.x - foot.x, root.y - foot.y)
+      const length = (0.306 + 0.31757) * scale - 0.022
+      const ceiling = 0.13317 * scale + foot.z + Math.sqrt(Math.max(0, length * length - span * span))
+      hip.z = Math.max(0.875 + p.jump, Math.min(hip.z, ceiling))
+    }
     // Let momentum carry the hips through the basket while keeping the
     // visor back from the front iron until the player is below it.
     const recoil = p.dunk * p.lift * (0.106 + 0.197 * p.follow)
-    const spine = yaw(-0.21 * gait - 0.12 * p.dribble - 0.14 * p.lift).multiply(
-      pitch(0.082 + 0.19 * pace + 0.19 * guard + 0.32 * p.bend - 0.094 * p.lift + 0.016 * sway - recoil),
-    )
+    const hand = p.hand.clone().sub(p.pos).applyAxisAngle(up, -p.yaw)
+    const overhead = p.board * ease((hand.z - p.jump - 1.57) / 0.43)
+    const tuck = ease((p.reach - p.board) / 0.2) * ease(p.board / 0.2)
+    const lean = Math.max(-0.25, Math.min(0.25, 0.56 * hand.x)) * overhead * (1 - tuck) - 0.055 * tuck
+    const tilt = Math.max(-0.21, Math.min(0.21, 0.58 * hand.y)) * overhead
+    const spine = yaw((0.27 * turn - 0.21 * gait) * (1 - p.board) - 0.12 * p.dribble - 0.14 * p.lift)
+      .multiply(new T.Quaternion().setFromAxisAngle(new V(1, 0, 0), -0.11 * moving * travel.y - tilt))
+      .multiply(
+        pitch(
+          0.082 +
+            0.19 * moving * travel.x +
+            0.19 * guard +
+            0.32 * this.flex -
+            0.094 * p.lift +
+            0.016 * sway -
+            recoil -
+            0.08 * p.board +
+            lean,
+        ),
+      )
     const waist = hip.clone().add(new V(-0.006, 0, 0.071))
     this.place('pelvis', hip, base)
     this.place('waist_yaw_link', hip, spine)
@@ -114,61 +146,16 @@ export class Athlete {
       const put = (name: string, pos: T.Vector3, rot: T.Quaternion) =>
         this.place(prefix + name + '_link', pos, rot)
       const limb = (x: number, y: number, z: number) => new V(x, y * side, z)
-      const local = (v: T.Vector3) => v.applyAxisAngle(up, -p.yaw)
       const socket = hip
         .clone()
         .add(limb(0, 0.06445, -0.1027).multiplyScalar(scale).applyQuaternion(base))
       const thigh = socket
         .clone()
         .add(limb(0, 0.052, -0.03047).multiplyScalar(scale).applyQuaternion(base))
-      // Lock each loaded shoe in court coordinates. Release the heel, then
-      // bring the foot through at the cadence set by actual distance covered.
-      const phase = (p.stride / (2 * Math.PI) + (right ? 0.5 : 0)) % 1
-      const stride = 0.76 + speed * 0.126
-      const support = 0.5 - 0.12 * pace
-      const swing = clamp((phase - support) / (1 - support))
-      const arc = Math.sin(Math.PI * swing) ** 2
-      const travel =
-        phase < support ? support - 2 * phase : 2 * ease(swing) - support - 2 * (1 - support) * swing
-      const step = local(p.velocity.clone().normalize()).multiplyScalar(
-        stride * travel * clamp(speed / 1.35) * steps,
-      )
-      const pitchAngle =
-        0.43 * pace * Math.sin(2 * Math.PI * swing) + air * (0.21 + p.drive * (right ? 0.16 : 0.57))
-      const shoeQ = yaw(side * 0.098 + 0.11 * p.lift).multiply(pitch(pitchAngle))
-      const height =
-        0.057 * Math.cos(pitchAngle) +
-        Math.max(0.22 * Math.sin(pitchAngle), -0.105 * Math.sin(pitchAngle))
-      const foot = limb(
-        -0.055 - 0.054 * guard - side * (0.081 + 0.17 * p.drive) + step.x + 0.097 * p.lift,
-        Math.max(0.097, 0.212 + 0.079 * guard + 0.035 * p.bend - 0.035 * pace + side * step.y),
-        height + 0.19 * pace * arc + p.jump + p.drive * (right ? 0.39 : 0.08 * air),
-      )
-      const stance = phase < support && speed > 0.55 && p.jump === 0 && steps > 0
-      const anchor = this.feet[index]
-      if (stance && !fresh && this.planted[index]) {
-        const planted = local(anchor.clone().sub(p.pos))
-        foot.add(
-          planted
-            .sub(foot)
-            .clampLength(0, 0.13)
-            .multiplyScalar(steps * ease((support - phase) / 0.09) * ease((speed - 0.55) / 0.5)),
-        )
-      } else anchor.copy(foot).applyQuaternion(this.group.quaternion).add(p.pos)
-      this.planted[index] = stance
-      // A collision can reverse the root velocity in a single solver step.
-      // The swing foot still needs time to change direction.
-      if (!fresh) {
-        const previous = this.links.get(prefix + 'ankle_roll_link')!.position
-        const shift = foot
-          .clone()
-          .sub(previous)
-          .setZ(0)
-          .clampLength(0, 8 * dt)
-        foot.x = previous.x + shift.x
-        foot.y = previous.y + shift.y
-      }
-      const [knee, ankle] = chain(thigh, foot, limb(1, 0.115, 0), 0.306 * scale, 0.31757 * scale)
+      const { foot, yaw: heading, toe } = feet[index]
+      const shoeQ = yaw(heading).multiply(pitch(toe))
+      const poleKnee = limb(1, 0.115 + 0.13 * guard, 0).applyQuaternion(base)
+      const [knee, ankle] = chain(thigh, foot, poleKnee, 0.306 * scale, 0.31757 * scale)
       const top = thigh.clone().sub(knee).normalize(),
         bottom = knee.clone().sub(ankle).normalize()
       const hinge = unit(top, bottom)
@@ -193,16 +180,20 @@ export class Athlete {
         .clone()
         .add(limb(0, 0.0404, -0.00285).multiplyScalar(scale).applyQuaternion(spine))
       const idle = limb(
-        0.23 + 0.12 * guard + 0.29 * gait * side,
-        0.082 + 0.34 * guard,
-        -0.37 + 0.122 * guard + 0.095 * side * gait,
+        0.23 + 0.105 * guard + 0.31 * gait * side,
+        0.082 + 0.275 * guard + 0.021 * side * sway,
+        -0.37 + 0.122 * guard + 0.075 * moving + 0.102 * side * gait + 0.025 * sway,
       )
       if (!right) idle.lerp(new V(0.31, 0.22, -0.09), p.dribble)
       idle.lerp(right ? limb(0.16, 0.02, 0.548) : limb(0.23, 0.29, 0.25), p.contest)
+      idle.lerp(limb(0.18, 0.035, 0.52), p.board)
       idle.add(shoulder)
+      // The defender's collision sphere is centred over the finger bases.
+      const block = right ? ease((p.contest - 0.28) / 0.47) : 0
+      if (block) idle.lerp(new V(0.23, -0.26, 1.26 + 1.06 * p.contest + p.jump).sub(contestPalm), block)
       const lift = right ? p.lift : 0.52 * p.lift
       const reach = right ? p.reach : p.reach * (1 - p.dribble)
-      const aim = local(p.hand.clone().sub(p.pos))
+      const aim = hand.clone()
       const palm = grips[index].clone().slerp(tucked[index], ease((0.38 - aim.x) / 0.16))
       // Once the arms start relaxing, never seek the old release point.
       const follow = p.follow > 0 && p.reach < 1 ? 1 : p.follow
@@ -217,6 +208,13 @@ export class Athlete {
           .slerp(dunk, p.dunk)
           .slerp(over, p.dribble)
       } else palm.slerp(guide, ease((p.lift - 0.16) / 0.59))
+      if (overhead) {
+        const fingers = aim
+          .clone()
+          .sub(shoulder)
+          .add(limb(0, 0.134, 0))
+        palm.slerp(handPose(fingers, limb(0, -1, 0.07), side), overhead)
+      }
       const contact = new V(0.162, -0.134 * side, 0)
       const grip = aim.sub(contact.applyQuaternion(palm))
       if (right) {
@@ -229,12 +227,12 @@ export class Athlete {
       }
       const wrist = idle.lerp(grip, reach)
       // Avoid a fully folded elbow as a loose rebound passes the shoulder.
-      wrist.x = Math.max(wrist.x, shoulder.x + 0.102)
+      wrist.x = Math.max(wrist.x, shoulder.x + 0.102 - 0.46 * overhead - 0.063 * block)
       const previous = this.links.get(prefix + 'wrist_yaw_link')!
       if (!fresh) {
         wrist
           .sub(previous.position)
-          .clampLength(0, dt * (reach < 1 ? 7.8 : 11))
+          .clampLength(0, dt * (reach < 1 && !p.board ? 6.85 : 11))
           .add(previous.position)
       }
       // Rotate the bend plane with the forearm. A fixed downward pole
@@ -246,7 +244,7 @@ export class Athlete {
       const bend = unit(upper, fore)
       const upperQ = frame(unit(bend, upper), bend, upper).multiply(armMounts[index].upper)
       const lowerQ = frame(fore, bend, unit(fore, bend)).multiply(armMounts[index].lower)
-      const target = lowerQ.clone().slerp(palm, reach)
+      const target = lowerQ.clone().slerp(palm, reach).slerp(contest, block)
       const roll =
         fresh || reach === 1 ? target : previous.quaternion.clone().rotateTowards(target, dt * 24)
       put(

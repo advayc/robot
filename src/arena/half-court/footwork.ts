@@ -1,0 +1,214 @@
+import { Vector3 as V } from 'three'
+import { ease, type Player } from './game'
+import { gravity } from './dynamics'
+
+const up = new V(0, 0, 1)
+const angle = (v: number) => Math.atan2(Math.sin(v), Math.cos(v))
+
+class Shoe {
+  // Court-space contacts survive a change of heading or a stop.
+  at = new V()
+  from = new V()
+  previous = new V()
+  to = new V()
+  yaw = 0
+  fromYaw = 0
+  duration = 0
+  elapsed = 0
+  heel = 0
+  lift = 0
+  constructor(readonly side: number) {}
+  get swinging() {
+    return this.elapsed < this.duration
+  }
+}
+
+export class Footwork {
+  private shoes = [new Shoe(-1), new Shoe(1)]
+  private elapsed = 0
+  private airborne = false
+  private gathering = false
+  private previous = 0
+  private momentum = new V()
+
+  step(p: Player, dt: number, fresh: boolean) {
+    // A body contact can reverse centre velocity in a single simulation
+    // tick. Give the hips time to turn while preserving the new root path.
+    if (fresh) this.momentum.copy(p.velocity)
+    else
+      this.momentum.add(
+        p.velocity
+          .clone()
+          .sub(this.momentum)
+          .clampLength(0, 17 * dt),
+      )
+    const speed = this.momentum.length()
+    const travel = this.momentum.clone().applyAxisAngle(up, -p.yaw).divideScalar(Math.max(speed, 1))
+    const pace = ease(speed / 4)
+    const guard = p.guard * (1 - Math.max(p.contest, p.board))
+    const drive = Math.max(p.runningGather, p.drive)
+    const lateral = Math.abs(travel.y)
+    const run = pace * (1 - 0.45 * guard * lateral)
+    const turn = travel.y * (0.28 + 0.63 * pace) * (1 - drive) * (1 - p.lift)
+    const width = 0.21 + 0.079 * guard - 0.065 * pace * (1 - lateral) + 0.025 * p.bend
+    const period = 0.325 - 0.105 * pace - 0.025 * lateral
+    const duration = period * (0.81 + 0.4 * run)
+    const offset = (side: number) =>
+      new V(-0.05 - 0.032 * guard - side * (0.069 + 0.08 * drive), width * side, 0)
+        .applyAxisAngle(up, p.yaw + turn)
+        .add(p.pos)
+    const home = this.shoes.map((shoe) => offset(shoe.side))
+    const heading = (s: Shoe) => p.yaw + turn + 0.098 * s.side
+    const landed = !fresh && this.airborne && !p.jump
+    if (fresh || landed) {
+      for (const [i, s] of this.shoes.entries()) {
+        s.at.copy(home[i])
+        if (landed) s.at.addScaledVector(p.velocity, 0.057)
+        s.yaw = heading(s)
+        s.heel = s.lift = 0
+        s.duration = s.elapsed = 0
+      }
+      this.elapsed = fresh ? period : 0
+      this.previous = p.id % 2
+    }
+    this.airborne = p.jump > 0
+    this.elapsed += dt
+    const lastStep = p.runningGather > 0 && p.drive === 0
+    const plantLeft = lastStep && !this.gathering && !fresh
+    this.gathering = lastStep
+    // A shuffle closes the trailing foot before the next push-off. Sprint
+    // strides overlap briefly, leaving both shoes in the air.
+    if (
+      !this.airborne &&
+      (p.landing > 0 ? p.landing < 0.18 : p.bend < 0.45 && p.lift < 0.12 && !p.drive)
+    ) {
+      let index = -1
+      let need = 0.121
+      for (const [i, s] of this.shoes.entries()) {
+        if (plantLeft && i === 1 && !s.swinging) {
+          index = 1
+          break
+        }
+        if (lastStep || s.swinging) continue
+        const error = s.at.distanceTo(home[i])
+        if (this.elapsed < period && (error < 0.32 || this.elapsed < period * 0.73)) continue
+        const lead = home[i].clone().addScaledVector(p.velocity, period * 0.5)
+        const drift = Math.max(lead.distanceTo(s.at), 0.23 * Math.abs(angle(heading(s) - s.yaw)))
+        const score = drift + (i === this.previous ? 0 : 0.018) + 0.08 * s.side * travel.y
+        if (score > need) {
+          index = i
+          need = score
+        }
+      }
+      if (index >= 0) {
+        const s = this.shoes[index]
+        this.previous = index
+        this.elapsed = 0
+        s.elapsed = 0
+        s.duration = plantLeft ? 0.17 : duration
+        s.from.copy(s.at)
+        s.fromYaw = s.yaw
+      }
+    }
+
+    // Time to the floor follows the simulated vertical motion, even for a
+    // contested shot where the palm impulse changes the player's velocity.
+    const launchSpeed = Math.sqrt(p.vertical ** 2 + 2 * gravity * p.jump)
+    const rise = ease((launchSpeed - p.vertical) / (gravity * 0.17))
+    const settle = 1 - ease((launchSpeed + p.vertical) / (gravity * 0.17))
+    const air = this.airborne ? rise * (1 - settle) : 0
+    const lateralAxis = new V(-Math.sin(turn), Math.cos(turn), 0)
+    const feet = this.shoes.map((s, i) => {
+      const right = i === 0
+      s.previous.copy(s.at)
+      let swing = 0
+      let toe = 0
+      let lift = 0
+      if (s.swinging && !this.airborne) {
+        const tick = dt * (1 + p.bend * 0.9)
+        const remaining = Math.max(0, s.duration - s.elapsed - tick)
+        const progress = 1 - remaining / s.duration
+        const lead =
+          lastStep && !right ? Math.min(0.29, 0.43 / Math.max(speed, 1)) : (period - duration / 2) * 0.91
+        const goal = home[i].clone().addScaledVector(p.velocity, remaining + lead)
+        if (s.elapsed === 0) s.to.copy(goal)
+        else s.to.add(goal.sub(s.to).clampLength(0, dt * 6 * ease((1 - progress) / 0.3)))
+        swing = ease(progress / 0.55)
+        s.elapsed += tick
+        s.at.lerpVectors(s.from, s.to, ease(progress))
+        s.yaw = s.fromYaw + angle(heading(s) - s.fromYaw) * ease(progress)
+        const arc = Math.sin(Math.PI * progress)
+        toe = arc * (0.24 + 0.31 * run) * Math.cos(Math.PI * progress) * travel.x
+        lift = (0.059 + 0.093 * run) * arc * arc
+      }
+      const foot = s.at.clone().sub(p.pos).applyAxisAngle(up, -p.yaw)
+      let yaw = angle(s.yaw - p.yaw)
+      if (this.airborne) {
+        const land = home[i].addScaledVector(p.velocity, 0.057).sub(p.pos).applyAxisAngle(up, -p.yaw)
+        yaw += angle(heading(s) - s.yaw) * rise
+        const tuck = 0.055 + 0.06 * p.board
+        foot.lerp(new V(-0.11 - s.side * 0.065, s.side * 0.186, 0), rise).lerp(land, settle)
+        lift = s.lift * (1 - rise) + tuck * air
+        toe = s.heel * (1 - rise) + 0.38 * air
+      } else {
+        s.lift = lift
+        s.heel = toe
+      }
+      // Drive the right knee off a left-foot plant. The trailing shin folds
+      // back on a dunk while the layup leg follows through toward the glass.
+      const running = p.drive * (this.airborne ? 1 - settle : 1)
+      if (right) {
+        foot.lerp(new V(0.235 - p.dunk * 0.22, -0.174, 0), running)
+        lift += running * (0.357 + 0.031 * p.dunk)
+        toe += running * (0.06 + 0.36 * p.dunk)
+      } else {
+        foot.lerp(new V(-0.41 - p.dunk * 0.115, 0.174, 0), running * air)
+        lift += running * air * (0.04 + 0.15 * p.dunk)
+        toe += running * air * 0.34
+      }
+      if (swing) {
+        const outward = Math.max(0, 0.09 - s.side * lateralAxis.dot(foot)) * swing
+        foot.addScaledVector(lateralAxis, outward * s.side)
+      }
+      // The final extension pivots around the front of the loaded sole.
+      const push = 0.28 * ease(p.vertical / 3.3) * (1 - rise) * (right ? 1 - drive : 1)
+      const shift = 0.229 * (1 - Math.cos(push)) + 0.057 * Math.sin(push)
+      foot.x += shift * Math.cos(yaw)
+      foot.y += shift * Math.sin(yaw)
+      toe += push
+      // Lowest vertex of the scaled G1 sole under the current pitch.
+      foot.z = p.jump + lift + 0.0571 * Math.cos(toe) + (toe > 0 ? 0.2293 : -0.1061) * Math.sin(toe)
+      return { foot, yaw, toe, swing }
+    })
+    const [right, left] = feet
+    // Project the two sole footprints onto the stance axis. The travelling
+    // shoe yields to the weight-bearing one, including on a turning closeout.
+    const edge = ({ foot, yaw }: typeof left, side: number) => {
+      const tilt = side * Math.sin(yaw - turn)
+      return side * lateralAxis.dot(foot) + 0.061 * tilt - 0.117 * Math.abs(tilt)
+    }
+    const gap = edge(left, 1) + edge(right, -1)
+    for (const [i, { foot, swing }] of feet.entries()) {
+      if (!swing || (p.drive && i === 0)) continue
+      const s = this.shoes[i]
+      if (gap < 0.138) {
+        const delta = Math.min(0.4, 0.138 - gap)
+        foot.addScaledVector(
+          lateralAxis,
+          (s.side * delta * swing) / Math.max(0.7, left.swing + right.swing),
+        )
+      }
+      // Bound a late redirection from a collision, and keep the actual
+      // touchdown location for the next support phase.
+      s.at.copy(foot).setZ(0).applyAxisAngle(up, p.yaw).add(p.pos)
+      s.at
+        .sub(s.previous)
+        .clampLength(0, dt * 11.5)
+        .add(s.previous)
+      const height = foot.z
+      foot.copy(s.at).sub(p.pos).applyAxisAngle(up, -p.yaw).setZ(height)
+    }
+    const gait = Math.max(-1, Math.min(1, (feet[0].foot.x - feet[1].foot.x - 0.138) * 1.3)) * pace
+    return { feet, pace, gait, guard, turn, travel }
+  }
+}
