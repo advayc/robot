@@ -1,10 +1,18 @@
 # Arena
 
-The sport switcher opens two single-player drills. Each runs locally in MuJoCo. Drag to orbit, select **Grip** to follow the hands, or choose **½ speed** before starting. Slowing playback keeps the same physics timestep and scoring rules.
+The sport switcher opens basketball and badminton. Both run locally. Drag to orbit or use **½ speed** to see contact.
 
-## Basketball
+## Half-court game
 
-[Basketball](https://robots.advay.ca/arena) uses the free-base, 29-servo G1 with rigid rubber hands. A pose search and physical settling produced the initial two-handed hold. The ball center starts 0.99 m above the floor, 0.26 m in front of the robot. A local cross-entropy search in MuJoCo fitted the joint excursions and timing in [set-shot.json](../src/arena/humanoid/set-shot.json).
+[Basketball](https://robots.advay.ca/arena) runs a three-on-three game to 11. Choose a play for the next possession or leave the game on automatic. In **2 players** the teams take turns calling plays on one device. Tap **Release** or press Space in the green zone for a more accurate shot. Untimed shots use the automatic aim model.
+
+The [game](../src/arena/half-court/game.ts) simulates a pass to a wing, a dribble, a gather and a contested finish. Possession changes after a rebound or a basket. Jump shots and threes leave the shooting hand above the head. Layups bank off the glass. Dunks travel over the front rim before a downward release. The ball is controlled during handling. Once released, it advances at 120 Hz with gravity, rim, board and floor collisions. A basket requires a downward crossing inside the ring. The takeoff location determines the points.
+
+The half court uses a 3.048 m rim and a 7.239 m arc from the [NBA court specifications](https://official.nba.com/rule-no-1-court-dimensions-equipment/). The [rig](../src/arena/half-court/rig.ts) uses 1.61× G1 meshes, two-bone inverse kinematics, and scripted footwork. These are game characters. The game does not establish that a stock robot can run, jump or dunk, and it omits fouls and full-court rules.
+
+## Contact lab
+
+The [contact lab](https://robots.advay.ca/arena?mode=contact) uses the free-base, 29-servo G1 with rigid rubber hands. A pose search and physical settling produced the initial two-handed hold. The ball center starts 0.99 m above the floor, 0.26 m in front of the robot. A local cross-entropy search in MuJoCo fitted the joint excursions and timing in [set-shot.json](../src/arena/humanoid/set-shot.json).
 
 The [controller](../src/arena/humanoid/set-shot.ts) bends the knees, drives through the hips, extends the elbows and rolls the wrists. The guide arm relaxes first. Ankle feedback counters drift. Only servo targets change after reset. The 20 cm ball flies freely toward a 1.05 m practice hoop.
 
@@ -14,13 +22,17 @@ In the browser solver both styles kept contact with both rubber hands through th
 
 [Badminton](https://robots.advay.ca/arena/badminton-return) starts with an 88 g racket already in the fingers. A 0.76 s preparation brings the racket up and away from the hip before the feed. The original Unitree balance actor runs at 50 Hz. The [forehand](../src/arena/side-on-badminton/physics.js) adds joint offsets fitted to the racket position, face angle and speed at contact. The free arm counters the swing, then the arms settle back into guard. The simulation advances at 2,000 Hz.
 
-The standard forehand cleared the net by 25.9 cm. On the twelve selectable variations used during tuning, the G1 retained the racket for all three seconds and recovered in every case. Eleven returns were legal. Lob 06 landed on the near side. **Hold still** missed the standard feed. The [original trial records](g1-badminton-side-on.md) describe the earlier stroke.
+The local training pass used native MuJoCo and the pinned CPU ONNX actor. It varied ready poses and fitted shoulder, elbow, wrist and timing offsets by damped least squares on racket center, face normal and velocity at impact. Browser solver rollouts then screened follow-through and recovery candidates for clearance, grip slip and stance. A second search varied wrist pitch, roll, yaw and timing for closed grips. The runtime measures face orientation after preparation to select a bounded yaw correction. No feed index or target score enters the controller. The original balance network weights remain unchanged.
+
+The free shuttle uses quadratic drag acting 45 mm behind the center of mass. The controller computes angular velocity in world coordinates, separates spin about the shaft and applies airspeed-dependent damping to tumbling. The transverse coefficient is a simulation fit. See [The physics of badminton](https://iopscience.iop.org/article/10.1088/1367-2630/17/6/063001) for experimental work on the flip and stabilization. No measured 1:1 match to a particular shuttle is claimed.
+
+The standard forehand cleared the net by 25.6 cm. The standard lob and all twelve tuning variations returned legally with one contact episode, continuous grip for three seconds, less than 2 cm of grip drift and recovery. **Hold still** did not return the standard feed legally. A further 32 perturbations of the nominal feed all returned legally, with the same prepared grip and initial position offsets up to 7, 6 and 10 mm and velocity offsets up to 45, 35 and 60 mm/s respectively. These are local tests. The [original trial records](g1-badminton-side-on.md) describe the earlier stroke.
 
 The grip camera uses the articulated wrists, palms and fourteen finger links from the [pinned Unitree G1 model](https://github.com/google-deepmind/mujoco_menagerie/tree/0b8773ab17a2472e819ac366cd9f73d4df352435/unitree_g1). Each mesh tracks its simulated body. The feather skirt and string pattern follow the measured shuttle and racket poses. Rebuild the visual asset with `python scripts/g1_hand_assets.py` after installing the project dependencies. The [Unitree license](../public/licenses/unitree-g1.txt) covers these meshes.
 
 ## Verification
 
-Run `node --import tsx --test tests/humanoid-arena.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
+Run `node --import tsx --test tests/half-court.test.ts tests/humanoid-arena.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
 
 ## Archived stationary shooting benchmark
 

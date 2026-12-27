@@ -138,12 +138,9 @@
         <h2>Deformable physics, not a neural claim.</h2>
         <figure class="flex-diagram">
           <img
-            src="./media/diagrams/flex-baseline.svg"
+            src="./runtime/diagrams/flex-baseline.svg"
             alt="MuJoCo finite-element net, free rigid ball, fixed timestep physics, vertex mesh and measured contact; independent future NeDO comparison not connected."
           />
-          <figcaption>
-            <a href="./media/diagrams/flex-baseline.excalidraw" download>Editable Excalidraw diagram</a>
-          </figcaption>
         </figure>
         <p>
           The renderer takes the actual MuJoCo vertex positions and draws the indexed surface on each
@@ -158,8 +155,7 @@
         <h2 id="flex-qualification-title">Conventional trajectory qualified, neural solver not run.</h2>
         <p id="flex-portable-proof">The exact 40 kPa, 0.37 m drop was run independently on native CPU and actual MuJoCo WASM CPU. All 61 full mesh frames (81 vertices each) and 1,501 free-ball poses agree at the stored nine-decimal precision; all 1,246 contact ticks agree. The measured peak sag was 18.81478 cm with zero anchor drift. These are conventional physical solver measurements, not neural accuracy or GPU performance.</p>
         <figure class="flex-diagram">
-          <img src="./media/diagrams/flex-qualification.svg" width="1080" height="710" loading="lazy" alt="Actual conventional native and WASM trajectory parity, separate pinned NeDO source and rights/device prerequisites for a proposed but unexecuted procedural smoke." />
-          <figcaption><a href="./media/diagrams/flex-qualification.excalidraw" download>Editable trajectory and qualification diagram</a></figcaption>
+          <img src="./runtime/diagrams/flex-qualification.svg" width="1080" height="710" loading="lazy" alt="Actual conventional native and WASM trajectory parity, separate pinned NeDO source and rights/device prerequisites for a proposed but unexecuted procedural smoke." />
         </figure>
         <p id="flex-nedo-status">The pinned official NeDO code is CUDA-only; its source guard rejects a CPU request. No NeDO solver has been executed, no checkpoint downloaded or redistributed, and no hardware WebGPU speed claim is made. The proposed procedural smoke is a separate experiment, pending verified weight rights and an exact compatible NVIDIA runtime.</p>
         <p><a href="https://github.com/advayc/vla-sim/blob/codex/robot-visibility-and-flex-qualification/docs/nedo-qualification-plan.md">Read the source audit, measured trace and future qualification plan</a>.</p>

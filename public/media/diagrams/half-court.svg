@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310">
+ <rect width="1000" height="310" fill="#fffcf6" rx="20"/>
+ <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3.5">
+  <path stroke="#274161" d="M65 223 66 67Q175 62 264 65L262 223ZM168 65v55m-26-54 1 69q23 4 50-1l1-67M142 136q25 43 51-2M79 67v35C100 226 237 218 251 101V66"/>
+  <path stroke="#e0662f" stroke-dasharray="6 8" d="M152 210 90 147"/>
+  <path stroke="#e0662f" d="m94 167-7-22 23 5"/>
+  <circle fill="#3472bb" stroke="#274161" cx="161" cy="215" r="11"/>
+  <circle fill="#3472bb" stroke="#274161" cx="76" cy="136" r="11"/>
+  <circle fill="#3472bb" stroke="#274161" cx="235" cy="148" r="11"/>
+  <path stroke="#91a3ac" d="M311 137h49l-14-11m14 11-15 11M638 137h49l-14-11m14 11-15 11"/>
+  <path stroke="#274161" d="M405 221h193M574 80v139m-1-108-42 1 8 26h24l8-25"/>
+  <path stroke="#3472bb" stroke-dasharray="7 9" d="M416 175q80-178 134-74"/>
+  <circle fill="#ef793f" stroke="#71331a" cx="483" cy="79" r="17"/>
+  <path stroke="#71331a" d="M472 68q18 4 23 23m-21-1q14-4 19-22"/>
+  <path stroke="#274161" d="M763 221h154M886 52l-1 168m0-122h-61l8 39 36 2 11-38m-51-1 39 38m8-38-42 38"/>
+  <path stroke="#3472bb" d="M784 183q-3-67 22-96t39-16m-19 6 20-4-11-16"/>
+  <circle fill="#ef793f" stroke="#71331a" cx="856" cy="77" r="17"/>
+  <path stroke="#71331a" d="M846 66q17 8 20 22m-22-3q17-4 20-21"/>
+ </g>
+ <g fill="#182d46" font-size="27" text-anchor="middle">
+  <text x="164" y="274">Pass to the wing</text><text x="500" y="274">Shoot for three</text><text x="835" y="274">Or drive for two</text>
+ </g>
+</svg>

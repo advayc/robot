@@ -37,7 +37,7 @@ try {
   assert.ok(Number(await page.locator('#arena-canvas').getAttribute('data-geoms')) >= 29)
   await page.waitForFunction(() => !document.querySelector('#arena-learned').disabled)
   await page.waitForFunction(() => document.querySelector('.arena-diagram img').naturalWidth > 0)
-  assert.equal(await page.locator('a[href$="arena-shot.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('img[src$="/arena-shot.svg"]').count(), 1)
   assert.equal(await page.locator('#arena-shots').textContent(), '0')
   // Deliberately weak physical shot: no fabricated scoring just for actuation.
   await page.locator('#arena-command').fill('shoot at 20% power')

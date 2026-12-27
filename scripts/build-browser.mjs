@@ -6,7 +6,7 @@
  */
 import { build, context } from 'esbuild'
 import { createRequire } from 'node:module'
-import { mkdir, rm } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 
 const require = createRequire(import.meta.url)
 const outdir = 'public/runtime'
@@ -64,9 +64,30 @@ const options = {
   ],
 }
 
+// SVGs displayed as images cannot load a page's web fonts. Keep diagrams
+// self-contained so the letterforms also survive the offline export.
+async function buildDiagrams() {
+  const font = await readFile('public/fonts/Excalifont-Regular.woff2', 'base64')
+  const css =
+    '<style>@font-face{font-family:Excalifont;src:url(data:font/woff2;base64,' +
+    font +
+    ')}text,tspan{font-family:Excalifont,sans-serif;font-weight:400}</style>'
+  const dir = outdir + '/diagrams'
+  await mkdir(dir, { recursive: true })
+  for (const name of await readdir('public/media/diagrams')) {
+    if (!name.endsWith('.svg')) continue
+    const svg = await readFile('public/media/diagrams/' + name, 'utf8')
+    await writeFile(
+      dir + '/' + name,
+      svg.replace(/<svg[^>]*>/, (tag) => tag + css),
+    )
+  }
+}
+
 export async function buildBrowser({ watch = false } = {}) {
   await rm(outdir, { recursive: true, force: true })
   await mkdir(outdir, { recursive: true })
+  await buildDiagrams()
   if (!watch) return build(options)
   const session = await context(options)
   await session.rebuild()

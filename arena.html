@@ -7,7 +7,7 @@
     <title>Robot · Arena</title>
     <meta
       name="description"
-      content="Run a full-body set shot with a Unitree G1, slow the release and follow the ball through the hoop."
+      content="Call a play for six robots in a half-court basketball game. First team to 11 wins."
     />
   </head>
   <body>
@@ -22,7 +22,7 @@
     </header>
     <main id="main" class="wrap arena-main humanoid-arena showcase">
       <div class="court-heading">
-        <h1 class="visually-hidden">Unitree G1 basketball practice</h1>
+        <h1 class="visually-hidden">3-on-3 basketball</h1>
         <nav class="arena-sports" aria-label="Choose sport">
           <a href="/arena" aria-current="page">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -38,9 +38,82 @@
             >Badminton
           </a>
         </nav>
-        <span class="court-model">Unitree G1</span>
+        <span class="court-model" id="match-title">3 on 3 · First to 11</span>
       </div>
-      <section class="gym-stage" aria-label="Unitree G1 basketball practice gym">
+      <section class="gym-stage" id="match" aria-label="Half-court basketball">
+        <div class="gym-view">
+          <canvas
+            id="court"
+            tabindex="0"
+            aria-label="Three blue robots against three coral robots. Drag to orbit or zoom."
+          ></canvas>
+          <div class="gym-overlay">
+            <div class="gym-player">
+              <span role="status" id="match-state" data-state="loading">Loading court…</span>
+            </div>
+            <div class="teams" aria-label="Scoreboard">
+              <span>Blue <strong id="blue-score">0</strong></span>
+              <span>Coral <strong id="coral-score">0</strong></span>
+            </div>
+          </div>
+          <button type="button" id="release" aria-label="Time the release" hidden>
+            <span>Release</span><span class="meter"><i></i></span>
+          </button>
+          <div class="gym-bottom">
+            <span class="gym-readings" id="play-readout">First to 11</span>
+            <div aria-label="Game camera" class="gym-camera">
+              <button type="button" aria-pressed="true">Court</button>
+              <button type="button" aria-pressed="false">Follow</button>
+              <button type="button" aria-pressed="false">Rim</button>
+              <button type="button" aria-pressed="false">Overhead</button>
+            </div>
+          </div>
+        </div>
+        <div class="gym-toolbar">
+          <div class="gym-actions">
+            <select aria-label="Next play" id="play-call">
+              <option value="">Auto plays</option>
+              <option>Jump shot</option>
+              <option>Three-pointer</option>
+              <option>Layup</option>
+              <option>Dunk</option>
+            </select>
+            <button class="button primary" type="button" id="play" disabled>Play</button>
+            <button class="button" type="button" id="new-game" disabled>Reset</button>
+          </div>
+          <div class="gym-options">
+            <label><input type="checkbox" id="local" /> 2 players</label>
+            <label><input type="checkbox" id="slow" /> ½ speed</label>
+            <label><input type="checkbox" id="trace" /> Ball trace</label>
+          </div>
+        </div>
+      </section>
+      <details id="match-help" class="practice-notes">
+        <summary>How to play</summary>
+        <div>
+          <p>Choose the next play or let the teams run. First to 11 wins.</p>
+          <p>
+            2 players take turns on one screen. Tap Release or press Space in the green zone to aim. Skip
+            it for an automatic shot.
+          </p>
+          <figure class="arena-diagram">
+            <img
+              src="/runtime/diagrams/half-court.svg"
+              width="1000"
+              height="310"
+              alt="Pass to a wing, then shoot from outside the arc for three, or drive for a two-point layup or dunk."
+            />
+          </figure>
+          <nav class="research-breadcrumb" aria-label="Related research">
+            <a href="/research#sports">Sports archive</a>
+          </nav>
+          <p>
+            Game animation uses scaled G1s and simulated ball flight. For the physical grip test, open the
+            <a href="/arena?mode=contact">contact lab</a>.
+          </p>
+        </div>
+      </details>
+      <section hidden id="contact-lab" class="gym-stage" aria-label="G1 contact lab">
         <div class="gym-view">
           <canvas
             id="gym-canvas"
@@ -112,40 +185,21 @@
         <p id="gym-feedback" class="gym-feedback" role="status"></p>
         <p id="gym-error" role="alert" hidden></p>
       </section>
-      <details class="practice-notes">
-        <summary>How the shot works</summary>
+      <details hidden id="lab-help" class="practice-notes">
+        <summary>How the lab works</summary>
         <div>
-          <p id="gym-scope">
-            Choose Grip to follow the hands. Both shots start with bent elbows and the ball held at chest
-            height. The knees dip before the arms drive up. The ball rolls off the hands and the wrists
-            fold forward. High arc uses a quicker lift for more hang time.
-          </p>
           <p>
-            The G1 shoots a 20 cm ball at a 1.05 m practice hoop. The controller uses joint targets tuned
-            in simulation. MuJoCo determines the flight and whether the ball clears the rim. Each shot
-            starts from the same two-handed hold.
+            A real-size G1 pushes a 20 cm ball at a 1.05 m practice hoop in MuJoCo.
+            <a href="/arena">Back to the game</a>
           </p>
-          <p>
-            Coach commands include “shoot”, “pause”, “resume”, “reset” and “new match” to clear the score.
-          </p>
-          <nav class="research-breadcrumb" aria-label="Related research">
-            <a href="/research#sports">Sports archive</a>
-          </nav>
           <figure class="arena-diagram">
             <img
-              src="/media/diagrams/humanoid-arena-shot.svg"
+              src="/runtime/diagrams/humanoid-arena-shot.svg"
               width="1080"
               height="570"
-              alt="Reset, bounded servo commands, real MuJoCo hand and ball contact, rim and stance measurements, and physical link rendering."
+              alt="G1 hand contact, release and recovery in MuJoCo."
             />
-            <figcaption>
-              <a href="/media/diagrams/humanoid-arena-shot.excalidraw">Editable Excalidraw diagram</a>
-            </figcaption>
           </figure>
-          <p>
-            <a href="/training">Training lab</a> ·
-            <a href="https://github.com/advayc/robot/blob/main/docs/arena.md">Arena documentation</a>
-          </p>
         </div>
       </details>
     </main>

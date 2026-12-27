@@ -24,7 +24,7 @@ Click **Run** on the biped or choose **Live demo**. The sun or moon in the top b
 
 ## Workspace and research
 
-The home page is the four-body VLA workspace: choose a body, issue an instruction, inspect live vision and joints, or teach a routine. **Learn** explains that control loop. The separate **Research** archive preserves existing routes, experimental controllers, reports and earlier sports benchmarks without presenting them as the primary product. Unitree learned movement is attributed and bounded; sports pages remain measured drills or reduced models, not natural humanoid matches. No physics, weights or scoring rules were changed by this interface consolidation.
+The home page is the four-body VLA workspace: choose a body, issue an instruction, inspect live vision and joints, or teach a routine. **Learn** explains that control loop. The separate **Research** archive preserves existing routes, experimental controllers, reports and earlier sports benchmarks without presenting them as the primary product. Unitree learned movement is attributed and bounded; the half-court game is separate from the measured robot drills.
 
 ## Site architecture and deployment
 
@@ -92,11 +92,11 @@ Separate V2 visibility-veto research locked a new predeclared protocol and froze
 
 [Final qualification notes](docs/final-qualification-notes.md) preserve actual negative multi-step possession, regulation-height shooting, longer airborne pass and wider free-racket tests. Independent native V2 shadow studies remain inert/read-only, and the exact upstream NeDO T4/Triton and checkpoint-rights gates remain unexecuted. The verified draft PR11 runtime is unchanged by this source-only evidence closure. Full sports games, learned action grounding and a neural physics solver are not yet qualified.
 
-## Humanoid sports practice
+## Robot Arena
 
-The [Arena](https://robots.advay.ca/arena) has two single-player Unitree G1 drills. Use **Grip** and **½ speed** to watch the hands at contact, or turn on the trace to follow the flight.
+The [Arena](https://robots.advay.ca/arena) has two sports. Both run locally. Use **½ speed** or the camera controls to study a play.
 
-- **[Basketball](https://robots.advay.ca/arena)** starts in a bent-elbow chest hold. Choose a set shot or a high arc. Both use a 20 cm ball and a 1.05 m practice hoop.
+- **[Basketball](https://robots.advay.ca/arena)** runs a 3-on-3 half-court game to 11. Choose a jump shot, three-pointer, layup or dunk. Two players can take turns on one device. Scaled G1s use inverse kinematics and the released ball uses a separate flight and collision model. The [contact lab](https://robots.advay.ca/arena?mode=contact) retains the original free-base MuJoCo test.
 - **[Badminton](https://robots.advay.ca/arena/badminton-return)** offers a standard lob and twelve variations. The fingers hold a free racket. Compare the forehand with **Hold still**, or follow the feathered shuttle with the **Shuttle** camera.
 
 [Motion, tuning and checks](docs/arena.md) explains how the browser simulates each drill and where the controllers still miss.

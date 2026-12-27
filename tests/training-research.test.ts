@@ -172,7 +172,8 @@ test('server-rendered research component has accessible filters, explicit failur
   assert.match(html, /Actual CUDA/)
   assert.match(html, /No GPU starts here|no GPU starts here/)
   assert.match(html, /Verify a local report copy/)
-  assert.match(html, /research-ladder\.excalidraw/)
+  assert.match(html, /research-ladder\.svg/)
+  assert.doesNotMatch(html, /research-ladder\.excalidraw/)
   assert.match(html, /Export evidence dossier/)
 })
 

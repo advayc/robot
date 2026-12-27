@@ -288,14 +288,11 @@ export default function RecoveryBenchmarkPanel({ benchmark }: { benchmark: Recov
       </div>
       <figure className="lab-diagram research-diagram">
         <img
-          src="/media/diagrams/embodiment-recovery-benchmark.svg"
+          src="/runtime/diagrams/embodiment-recovery-benchmark.svg"
           alt="Four distinct source models share a frozen velocity-reset bank and common physical recovery gate, independently native and WASM evaluated, timing separate"
         />
         <figcaption>
-          Same measured task, distinct bodies and limits.{' '}
-          <a href="/media/diagrams/embodiment-recovery-benchmark.excalidraw" download>
-            Editable Excalidraw
-          </a>
+          Same measured task, distinct bodies and limits.
         </figcaption>
       </figure>
     </section>

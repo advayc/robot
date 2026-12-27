@@ -28,7 +28,7 @@ function buttons() {
   const ready = !!world && !!gym
   style.disabled = !ready || running
   checkbox('trail').disabled = !ready
-  for (const camera of document.querySelectorAll<HTMLButtonElement>('.gym-camera button'))
+  for (const camera of document.querySelectorAll<HTMLButtonElement>('#contact-lab .gym-camera button'))
     camera.disabled = !ready
   btn('shoot').disabled = !ready || running
   btn('pause').disabled = !ready || !running
@@ -235,5 +235,12 @@ async function init() {
     error(e)
   }
 }
-buttons()
-void init()
+if (new URLSearchParams(location.search).get('mode') === 'contact') {
+  el('match').hidden = el('match-help').hidden = true
+  el('contact-lab').hidden = el('lab-help').hidden = false
+  el('match-title').textContent = 'G1 contact lab'
+  buttons()
+  void init()
+} else {
+  void import('../half-court/main').then(({ start }) => start())
+}

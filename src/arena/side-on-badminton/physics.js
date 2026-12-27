@@ -65,27 +65,40 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
   })
   // Residual targets in radians on top of the live 50 Hz balance policy.
   // Both arms start flexed. The spare arm counters the striking shoulder.
+  // Fitted offsets for the guard, hit, follow-through and recovery.
   const forehand = [
-    ['right_shoulder_pitch_joint', 0.06, -2.400404],
-    ['right_shoulder_roll_joint', -0.25, -0.133329],
-    ['right_shoulder_yaw_joint', 0, 0.070865],
-    ['right_elbow_joint', -1, -0.130887],
-    ['right_wrist_roll_joint', 0.12, -0.006474],
-    ['right_wrist_pitch_joint', 0, -0.354745],
-    ['right_wrist_yaw_joint', 0, -0.126003],
-    ['left_shoulder_pitch_joint', -0.06, 0.854407],
-    ['left_elbow_joint', -0.22, -0.080513],
-    ['waist_pitch_joint', 0, -0.08],
-    ['left_hip_pitch_joint', 0, -0.05],
-    ['right_hip_pitch_joint', 0, -0.05],
-  ].map(([name, ready, stroke]) => {
+    ['right_shoulder_pitch_joint', 0.025, -2.644643, -1.94, 0.04],
+    ['right_shoulder_roll_joint', -0.235, -0.021097, -0.19, -0.25],
+    ['right_shoulder_yaw_joint', -0.021, 0.30006, 0.25, 0],
+    ['right_elbow_joint', -1.075, -0.097038, -0.65, -1.073],
+    ['right_wrist_roll_joint', 0.16, 0.030433, -0.052, 0.095],
+    ['right_wrist_pitch_joint', 0, -0.403552, -0.49, 0],
+    ['right_wrist_yaw_joint', 0, -0.25746, 0.09, 0],
+    ['left_shoulder_pitch_joint', -0.026, 0.311837, 0.48, -0.093],
+    ['left_elbow_joint', -0.28, -0.195655, -0.46, -0.35],
+    ['waist_pitch_joint', -0.027, -0.065, -0.095, 0],
+    ['left_hip_pitch_joint', 0, -0.05, -0.064, 0],
+    ['right_hip_pitch_joint', 0, -0.05, -0.056, 0],
+    ['left_knee_joint', 0, 0.02, 0.02, 0],
+    ['right_knee_joint', 0, 0.015, 0.02, 0],
+    ['left_ankle_pitch_joint', 0, -0.018, -0.009, 0],
+    ['right_ankle_pitch_joint', 0, -0.018, -0.01, 0],
+    ['waist_yaw_joint', 0, 0, 0.051, 0],
+    ['waist_roll_joint', 0.024, 0.01, 0.022, 0],
+    ['left_shoulder_roll_joint', 0.013, 0.06, 0.13, 0],
+    ['left_shoulder_yaw_joint', 0.04, 0.05, 0.069, 0],
+  ].map(([name, ready, stroke, through, guard], i) => {
     const a = id(19, name),
       j = id(3, name)
     return {
       a,
       ready,
       stroke,
-      arm: !name.includes('hip') && !name.includes('waist'),
+      through,
+      guard,
+      arm: i < 9,
+      racketArm: i < 7,
+      steer: name === 'right_wrist_yaw_joint',
       lo: m.jnt_range[2 * j],
       hi: m.jnt_range[2 * j + 1],
     }
@@ -152,8 +165,8 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       return x
     })
   }
-  async function control(t, state, params, prior, stroke) {
-    const last = stroke && t >= 0.36 ? d.ctrl.slice() : null
+  async function control(t, state, params, prior, stroke, correction = 0) {
+    const last = stroke ? d.ctrl.slice() : null
     const R = rot(Array.from(d.qpos.slice(3, 7))),
       obs = new Float32Array([
         ...d.qvel.slice(3, 6),
@@ -176,14 +189,35 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       )
     for (const [name, i] of Object.entries(fingers)) d.ctrl[i] = state.fingerTargets[name]
     if (stroke) {
-      const recover = smooth((t - 0.48) / 1.26)
-      const load =
-        t < 0 ? smooth((t + 0.76) / 0.64) : stroke === 'passive' ? 1 : 1 - smooth(t / 0.26) + recover
-      const swing = stroke === 'active' ? smooth((t - 0.136807) / 0.250066) * (1 - recover) : 0
-      for (const { a, ready, stroke: target, arm, lo, hi } of forehand) {
-        const offset = ready * load + target * swing
+      const rise = smooth((t - 0.15635811083174384) / 0.20316260609875872)
+      const drive = smooth(t / 0.39)
+      const lift = 1 - smooth(t / 0.277)
+      const relax = smooth((t - 0.53) / 1.05)
+      const finish = smooth((t - 0.36) / 0.28)
+      const blend = 0.28 + 0.29 * smooth((t - 0.34) / 0.02)
+      for (const {
+        a,
+        ready,
+        stroke: target,
+        through,
+        guard,
+        arm,
+        racketArm,
+        steer,
+        lo,
+        hi,
+      } of forehand) {
+        let offset
+        if (t < 0) offset = ready * smooth((t + 0.76) / 0.64)
+        else if (stroke === 'passive') offset = ready
+        else {
+          const hit = racketArm
+            ? ready * lift + (target + (steer ? correction : 0)) * rise
+            : ready * (1 - drive) + target * drive
+          offset = ((1 - finish) * hit + finish * through) * (1 - relax) + guard * relax
+        }
         const goal = clamp(d.ctrl[a] + offset, lo, hi)
-        d.ctrl[a] = last && arm ? goal + 0.55 * (last[a] - goal) : goal
+        d.ctrl[a] = arm ? goal + blend * (last[a] - goal) : goal
       }
       return raw
     }
@@ -224,21 +258,27 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
     }
     return raw
   }
-  function drag() {
+  function drag(feathers) {
     const v = Array.from(d.qvel.slice(55, 58)),
       speed = norm(v),
       f = v.map((x) => -0.001 * speed * x)
-    engine.mj_objectVelocity(m, d, 1, shuttle, velBuffer, 0)
+    if (!feathers) engine.mj_objectVelocity(m, d, 1, shuttle, velBuffer, 0)
     const off = mul(frame(d, shuttle), [0, 0, 0.045]),
       torque = [
         off[1] * f[2] - off[2] * f[1],
         off[2] * f[0] - off[0] * f[2],
         off[0] * f[1] - off[1] * f[0],
       ]
+    // The skirt damps tumbling much more than spin about the shaft. Scale
+    // transverse drag with airspeed, keeping the qualification run unchanged.
+    const axis = off.map((x) => x / 0.045)
+    const omega = feathers ? mul(frame(d, shuttle), d.qvel.subarray(58, 61)) : velBuffer
+    const spin = dot(axis, omega)
+    const damping = feathers ? 0.0000125 * speed : 0
     const a = d.xfrc_applied
     for (let i = 0; i < 3; i++) {
       a[shuttle * 6 + i] = f[i]
-      a[shuttle * 6 + 3 + i] = torque[i] - 0.000002 * velBuffer[i]
+      a[shuttle * 6 + 3 + i] = torque[i] - 0.000002 * omega[i] - damping * (omega[i] - spin * axis[i])
     }
   }
   const dt = 0.0005,
@@ -316,11 +356,22 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       priorImpact = false,
       passiveImpact = false,
       ratio = null
+    // Roll of the free handle can close the string bed even when the
+    // shoulder starts in the same pose. Countersteer only outside the guard.
+    const faceAngle = Math.atan2(-d.geom_xmat[9 * face + 3], -d.geom_xmat[9 * face])
+    const correction = clamp(1.9 * (0.42 - faceAngle), 0, 0.36)
     const trace = []
     for (let tick = 0; tick < 6000; tick++) {
       const t = tick * dt
       if (tick % 40 === 0)
-        prior = await control(t, state, params, prior, c.stance === 'ready' ? label : undefined)
+        prior = await control(
+          t,
+          state,
+          params,
+          prior,
+          c.stance === 'ready' ? label : undefined,
+          correction,
+        )
       if (
         !hit &&
         norm(
@@ -331,7 +382,7 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
         ) < 0.35
       )
         preState = { qpos: Array.from(d.qpos), qvel: Array.from(d.qvel), ctrl: Array.from(d.ctrl) }
-      drag()
+      drag(c.stance === 'ready')
       engine.mj_step(m, d)
       const ball = Array.from(d.qpos.slice(57, 60)),
         r = Array.from(d.site_xpos.slice(center * 3, center * 3 + 3)),

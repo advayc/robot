@@ -217,15 +217,12 @@
                 aria-label="Scrollable G1 pose control diagram"
               >
                 <img
-                  src="./media/diagrams/g1-pose.svg"
+                  src="./runtime/diagrams/g1-pose.svg"
                   width="1080"
                   height="550"
                   alt="Official G1 model and verified assets, stand settling, tested pose, bounded original position servos, MuJoCo dynamics, live render and measurement."
                 />
               </div>
-              <figcaption>
-                <a href="./media/diagrams/g1-pose.excalidraw" download>Editable Excalidraw source</a>
-              </figcaption>
             </figure>
           </details>
         </section>
@@ -247,7 +244,7 @@
               aria-label="Scrollable control loop diagram"
             >
               <img
-                src="./media/diagrams/control-loop.svg"
+                src="./runtime/diagrams/control-loop.svg"
                 width="1080"
                 height="640"
                 alt="Instruction and RGB image feed the VLA and planner. A controller check chooses the default gait or optional ONNX PPO. Both send joint targets to MuJoCo WASM, which returns camera and live-state observations."
@@ -256,8 +253,6 @@
             </div>
             <figcaption>
               Language selects movement; physics and feedback close the loop.
-              <a href="./media/diagrams/control-loop.svg">Full diagram</a>
-              <a href="./media/diagrams/control-loop.excalidraw" download>Editable Excalidraw source</a>
             </figcaption>
           </figure>
           <p>
@@ -284,7 +279,7 @@
               aria-label="Scrollable training and deployment diagram"
             >
               <img
-                src="./media/diagrams/training-pipeline.svg"
+                src="./runtime/diagrams/training-pipeline.svg"
                 width="1080"
                 height="640"
                 alt="Colab simulation worlds supply transitions and rewards to the PPO optimizer, which can run on NVIDIA CUDA. Checkpoint and export ONNX and a robot manifest, validate the exact export, then import it into a browser worker using WebGPU or WASM. MuJoCo simulation in the browser remains WASM."
@@ -293,10 +288,6 @@
             </div>
             <figcaption>
               Colab trains and qualifies a model. The browser runs the exported model locally.
-              <a href="./media/diagrams/training-pipeline.svg">Full diagram</a>
-              <a href="./media/diagrams/training-pipeline.excalidraw" download
-                >Editable Excalidraw source</a
-              >
             </figcaption>
           </figure>
           <dl class="compute-notes">

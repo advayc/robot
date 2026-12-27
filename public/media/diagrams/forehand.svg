@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310">
+ <rect width="1000" height="310" rx="20" fill="#fffcf6"/>
+ <defs>
+  <g id="racket" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <ellipse cy="-58" rx="35" ry="48" stroke="#23455c" stroke-width="5"/>
+   <path d="M0-11V83" stroke="#23455c" stroke-width="5"/>
+   <path d="M0 50v36" stroke="#d76430" stroke-width="13"/>
+   <path d="M-21-95v75M-10-103v89M0-105v93M10-102v88M21-93v72M-26-86h53M-32-72h64M-34-58h68M-31-44h62M-26-30h52" stroke="#568b83" stroke-width="1.5"/>
+  </g>
+  <g id="bird" stroke-width="3" stroke="#274161" stroke-linejoin="round">
+    <path d="M0-11-54-26q-6 22 0 49L0 10Z" fill="#f7f2e5"/>
+    <path d="M-8-6-54-13m46 12-48-1m48 8-46 6m14-33-1 39" fill="none" stroke-width="2"/>
+    <path d="M0-11a11 11 0 0 1 0 22h-7v-22Z" fill="#e77137"/>
+  </g>
+ </defs>
+ <use href="#racket" transform="translate(147 139) rotate(-37)"/>
+ <use href="#racket" transform="translate(429 163) rotate(49)"/>
+ <use href="#bird" transform="translate(508 125) rotate(-31) scale(-.89 .89)"/>
+ <use href="#bird" transform="translate(918 129) rotate(35)"/>
+ <g stroke-linecap="round" stroke-width="3.5" fill="none">
+  <path stroke="#138274" d="M212 63q63 45 19 114l-1-21m1 21 22-9M456 70l-8-18m25 12 1-19m18 28 10-18"/>
+  <path stroke="#138274" d="M802 214v-81l52 1v78m-51-48 50 2m-25-32v78m-25-25h50" />
+  <path stroke="#d76430" stroke-dasharray="7 9" d="M710 195Q784 43 852 84"/>
+  <path stroke="#91a3ac" d="M302 137h49l-14-11m14 11-15 11M620 137h49l-14-11m14 11-15 11"/>
+ </g>
+ <g fill="#182d46" font-size="27" text-anchor="middle">
+  <text x="164" y="274">Load the racket</text><text x="473" y="274">Strike the cork</text><text x="827" y="274">Turn nose first</text>
+ </g>
+</svg>

@@ -39,7 +39,7 @@ try {
   assert.ok(Number(await page.locator('#arena-canvas').getAttribute('data-geoms')) >= 10)
   await page.waitForFunction(() => !document.querySelector('#arena-learned').disabled)
   await page.waitForFunction(() => document.querySelector('.arena-diagram img').naturalWidth > 0)
-  assert.equal(await page.locator('a[href$="badminton-return.excalidraw"]').count(), 1)
+  assert.equal(await page.locator('img[src$="/badminton-return.svg"]').count(), 1)
   const coach = async (text) => {
     await page.locator('#arena-command').fill(text)
     await page.locator('#arena-command-run').click()
