@@ -1,0 +1,18 @@
+{
+  "seed": 973761,
+  "attempts": 128,
+  "fixed": {
+    "contacts": 128,
+    "downward": 128,
+    "meanVelocityErrorMps": 0.470427298359649,
+    "peakSupportN": 1660.8105999607722,
+    "peakJointRadS": 18.90858012072696
+  },
+  "trained": {
+    "contacts": 128,
+    "downward": 128,
+    "meanVelocityErrorMps": 0.20718045544577296,
+    "peakSupportN": 2453.712329992931,
+    "peakJointRadS": 18.85694673296959
+  }
+}

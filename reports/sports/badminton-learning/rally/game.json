@@ -1,0 +1,2140 @@
+{
+  "measured": {
+    "gait.json": "e996927f0275ac666705f46f8817c46d87f5c51193659525fdc71f8447ed61c2",
+    "impact.json": "b999d3e1aced7acda6d829224a8a390dc5d6bf9929c44aaa21eabfe7a26501a1",
+    "smash.json": "70413c35cd9acb911030e952626e8d89ef7ad1893b5800e24b3bae923621fe21",
+    "defense.js": "af1405dedc05e3f30a763f8dc75a4fa876f14456cb39dc968fc09993ca84f9ee",
+    "footwork.js": "a800b73642872d3e12e25f086eceb49308e148935460887b2dc457b45654ec48",
+    "rally.js": "07ff3a51730e0f6d601dca63ee17ba626cbef2a8d093c3245351dd7b0bdcad9d",
+    "match.ts": "3d7567e6c06927bdfe8975a515a955b9e2925f81fd9af39b333b9f345b8e8443",
+    "rally.xml": "5e26cb48bc5958d8f69d151fe63585962e17e7ea495fb3a997104dc4f42ab61b"
+  },
+  "hz": 2000,
+  "goal": 21,
+  "summary": {
+    "winner": 0,
+    "score": [
+      21,
+      16
+    ],
+    "points": 37,
+    "timeouts": 0,
+    "hits": 361,
+    "corkFaceHits": 359,
+    "crossings": 359,
+    "counts": {
+      "serve": 37,
+      "drive": 34,
+      "lift": 89,
+      "smash": 57,
+      "block": 53,
+      "drop": 19,
+      "net": 4,
+      "backhand": 65,
+      "clear": 3
+    },
+    "meanPlayerDistanceM": 4.05756,
+    "airborneHits": 57,
+    "downward": 57,
+    "blocks": 53,
+    "meanStrikeHeightM": 1.85011,
+    "meanExitSpeedMps": 11.89894,
+    "peakJointRadS": 19.05873,
+    "peakSupportN": 2738.30818,
+    "longestFlightS": 0.354,
+    "maxFlightMotorN": 0
+  },
+  "points": [
+    {
+      "seed": 1,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        0,
+        1
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 9.9665,
+      "strokes": [
+        "serve",
+        "drive",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop",
+        "net",
+        "lift",
+        "smash"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        4.83048,
+        4.30099
+      ],
+      "spanM": [
+        1.20888,
+        1.37147,
+        1.13643,
+        0.8089
+      ],
+      "peakJointRadS": 18.71513,
+      "peakSupportN": 1786.11949,
+      "peakRiseM": 0.15232,
+      "flightS": 0.341,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 3.3185,
+          "heightM": 1.83809,
+          "downMps": 0.79589,
+          "speedMps": 11.88721,
+          "netMarginM": 0.09181,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 9.0015,
+          "heightM": 1.83689,
+          "downMps": 0.84067,
+          "speedMps": 12.13698,
+          "netMarginM": 0.08908,
+          "defended": false
+        }
+      ]
+    },
+    {
+      "seed": 35180,
+      "server": 1,
+      "serviceRight": false,
+      "score": [
+        0,
+        2
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 9.431,
+      "strokes": [
+        "serve",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 9,
+      "crossings": 9,
+      "distanceM": [
+        3.2356,
+        3.00202
+      ],
+      "spanM": [
+        1.08992,
+        0.74826,
+        1.07033,
+        0.59058
+      ],
+      "peakJointRadS": 17.22513,
+      "peakSupportN": 1979.95873,
+      "peakRiseM": 0.1637,
+      "flightS": 0.3535,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 3.7165,
+          "heightM": 1.8584,
+          "downMps": 0.83587,
+          "speedMps": 11.88825,
+          "netMarginM": 0.09973,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 6.22,
+          "heightM": 1.85252,
+          "downMps": 0.8161,
+          "speedMps": 11.73183,
+          "netMarginM": 0.09317,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 70359,
+      "server": 1,
+      "serviceRight": true,
+      "score": [
+        1,
+        2
+      ],
+      "winner": 0,
+      "reason": "net",
+      "durationS": 7.701,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "clear",
+        "drop"
+      ],
+      "faceHits": 6,
+      "crossings": 6,
+      "distanceM": [
+        3.43883,
+        3.44487
+      ],
+      "spanM": [
+        0.83157,
+        1.29142,
+        1.44519,
+        0.8077
+      ],
+      "peakJointRadS": 18.30296,
+      "peakSupportN": 1639.69597,
+      "peakRiseM": 0.15535,
+      "flightS": 0.3435,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 2.643,
+          "heightM": 1.84907,
+          "downMps": 0.78448,
+          "speedMps": 12.05904,
+          "netMarginM": 0.09822,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 105538,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        2,
+        2
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 9.3,
+      "strokes": [
+        "serve",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand",
+        "lift",
+        "drop"
+      ],
+      "faceHits": 9,
+      "crossings": 9,
+      "distanceM": [
+        3.88687,
+        3.35798
+      ],
+      "spanM": [
+        1.21094,
+        1.11108,
+        0.87912,
+        0.83246
+      ],
+      "peakJointRadS": 17.65237,
+      "peakSupportN": 1815.88101,
+      "peakRiseM": 0.15216,
+      "flightS": 0.3405,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 3.657,
+          "heightM": 1.84554,
+          "downMps": 0.8003,
+          "speedMps": 12.02991,
+          "netMarginM": 0.09372,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 140717,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        2,
+        3
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 6.649,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop"
+      ],
+      "faceHits": 6,
+      "crossings": 6,
+      "distanceM": [
+        2.76715,
+        2.5749
+      ],
+      "spanM": [
+        1.10764,
+        0.96255,
+        1.45042,
+        0.68397
+      ],
+      "peakJointRadS": 17.16319,
+      "peakSupportN": 1785.52163,
+      "peakRiseM": 0.15223,
+      "flightS": 0.3405,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 2.5815,
+          "heightM": 1.83742,
+          "downMps": 0.66805,
+          "speedMps": 12.00074,
+          "netMarginM": 0.09862,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 175896,
+      "server": 1,
+      "serviceRight": false,
+      "score": [
+        3,
+        3
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 12.274,
+      "strokes": [
+        "serve",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 12,
+      "crossings": 12,
+      "distanceM": [
+        5.03928,
+        4.15209
+      ],
+      "spanM": [
+        0.64975,
+        1.11778,
+        1.44548,
+        0.38569
+      ],
+      "peakJointRadS": 18.74792,
+      "peakSupportN": 2078.50461,
+      "peakRiseM": 0.16424,
+      "flightS": 0.354,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 3.7225,
+          "heightM": 1.86037,
+          "downMps": 0.82164,
+          "speedMps": 11.56392,
+          "netMarginM": 0.08589,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 9.1545,
+          "heightM": 1.8432,
+          "downMps": 0.96606,
+          "speedMps": 12.15502,
+          "netMarginM": 0.10118,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 211075,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        4,
+        3
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 9.307,
+      "strokes": [
+        "serve",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand",
+        "drive",
+        "lift"
+      ],
+      "faceHits": 9,
+      "crossings": 9,
+      "distanceM": [
+        3.32839,
+        3.91065
+      ],
+      "spanM": [
+        1.19006,
+        0.38366,
+        1.35922,
+        0.79155
+      ],
+      "peakJointRadS": 16.4988,
+      "peakSupportN": 1920.451,
+      "peakRiseM": 0.162,
+      "flightS": 0.352,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 3.686,
+          "heightM": 1.8541,
+          "downMps": 0.76367,
+          "speedMps": 11.68872,
+          "netMarginM": 0.09122,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 246254,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        5,
+        3
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 9.516,
+      "strokes": [
+        "serve",
+        "drive",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop",
+        "net",
+        "lift"
+      ],
+      "faceHits": 9,
+      "crossings": 9,
+      "distanceM": [
+        3.62477,
+        4.25794
+      ],
+      "spanM": [
+        1.25224,
+        0.89405,
+        1.11653,
+        1.37312
+      ],
+      "peakJointRadS": 16.28429,
+      "peakSupportN": 2101.57392,
+      "peakRiseM": 0.1571,
+      "flightS": 0.346,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 3.343,
+          "heightM": 1.84747,
+          "downMps": 0.75656,
+          "speedMps": 11.50067,
+          "netMarginM": 0.07481,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 281433,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        6,
+        3
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 12.483,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "drive",
+        "backhand",
+        "lift",
+        "drop",
+        "backhand",
+        "backhand",
+        "lift",
+        "drop"
+      ],
+      "faceHits": 11,
+      "crossings": 11,
+      "distanceM": [
+        7.61919,
+        6.80034
+      ],
+      "spanM": [
+        1.35665,
+        0.95006,
+        1.10413,
+        1.13674
+      ],
+      "peakJointRadS": 14.20261,
+      "peakSupportN": 1800.63677,
+      "peakRiseM": 0.00706,
+      "flightS": 0,
+      "flightMotorN": 0,
+      "smashes": []
+    },
+    {
+      "seed": 316612,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        6,
+        4
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 2.606,
+      "strokes": [
+        "serve",
+        "drive"
+      ],
+      "faceHits": 2,
+      "crossings": 2,
+      "distanceM": [
+        1.18239,
+        0.8306
+      ],
+      "spanM": [
+        0.92628,
+        0.66251,
+        0.68315,
+        0.1444
+      ],
+      "peakJointRadS": 16.00619,
+      "peakSupportN": 647.51037,
+      "peakRiseM": 0.00005,
+      "flightS": 0,
+      "flightMotorN": 0,
+      "smashes": []
+    },
+    {
+      "seed": 351791,
+      "server": 1,
+      "serviceRight": true,
+      "score": [
+        6,
+        5
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 10.8145,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 11,
+      "crossings": 11,
+      "distanceM": [
+        3.63625,
+        2.9749
+      ],
+      "spanM": [
+        1.54137,
+        0.80603,
+        0.91541,
+        0.62296
+      ],
+      "peakJointRadS": 18.58009,
+      "peakSupportN": 1912.70716,
+      "peakRiseM": 0.1594,
+      "flightS": 0.3485,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 2.5715,
+          "heightM": 1.85325,
+          "downMps": 0.80251,
+          "speedMps": 11.72308,
+          "netMarginM": 0.0937,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 5.1455,
+          "heightM": 1.84903,
+          "downMps": 0.76531,
+          "speedMps": 12.10183,
+          "netMarginM": 0.09604,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 7.663,
+          "heightM": 1.84794,
+          "downMps": 0.74847,
+          "speedMps": 11.78139,
+          "netMarginM": 0.10265,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 386970,
+      "server": 1,
+      "serviceRight": false,
+      "score": [
+        7,
+        5
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 8.7825,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop"
+      ],
+      "faceHits": 8,
+      "crossings": 8,
+      "distanceM": [
+        2.3155,
+        3.35183
+      ],
+      "spanM": [
+        1.00104,
+        0.59226,
+        1.30392,
+        0.59076
+      ],
+      "peakJointRadS": 17.29467,
+      "peakSupportN": 1946.6224,
+      "peakRiseM": 0.16329,
+      "flightS": 0.3535,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 4.696,
+          "heightM": 1.85605,
+          "downMps": 0.68565,
+          "speedMps": 12.08862,
+          "netMarginM": 0.11467,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 422149,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        7,
+        6
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 11.669,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "drive",
+        "backhand"
+      ],
+      "faceHits": 12,
+      "crossings": 12,
+      "distanceM": [
+        4.9538,
+        4.19015
+      ],
+      "spanM": [
+        1.54349,
+        0.6377,
+        1.1032,
+        0.85825
+      ],
+      "peakJointRadS": 17.32091,
+      "peakSupportN": 2077.2009,
+      "peakRiseM": 0.16433,
+      "flightS": 0.354,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 4.6805,
+          "heightM": 1.85442,
+          "downMps": 0.89601,
+          "speedMps": 11.8879,
+          "netMarginM": 0.10965,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 7.23,
+          "heightM": 1.86259,
+          "downMps": 0.90095,
+          "speedMps": 11.65329,
+          "netMarginM": 0.10126,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 457328,
+      "server": 1,
+      "serviceRight": true,
+      "score": [
+        7,
+        7
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 9.1945,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop",
+        "net",
+        "lift",
+        "smash"
+      ],
+      "faceHits": 9,
+      "crossings": 9,
+      "distanceM": [
+        3.31711,
+        3.3225
+      ],
+      "spanM": [
+        1.05551,
+        1.05013,
+        1.0507,
+        0.60578
+      ],
+      "peakJointRadS": 18.67163,
+      "peakSupportN": 1980.38294,
+      "peakRiseM": 0.16353,
+      "flightS": 0.3535,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 2.5575,
+          "heightM": 1.86152,
+          "downMps": 0.85426,
+          "speedMps": 11.97083,
+          "netMarginM": 0.1086,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 8.23,
+          "heightM": 1.84263,
+          "downMps": 0.85901,
+          "speedMps": 12.09473,
+          "netMarginM": 0.07553,
+          "defended": false
+        }
+      ]
+    },
+    {
+      "seed": 492507,
+      "server": 1,
+      "serviceRight": false,
+      "score": [
+        8,
+        7
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 9.9505,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "drive"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        3.39243,
+        3.88445
+      ],
+      "spanM": [
+        0.94667,
+        0.84504,
+        1.39136,
+        0.647
+      ],
+      "peakJointRadS": 16.32855,
+      "peakSupportN": 2442.40545,
+      "peakRiseM": 0.16109,
+      "flightS": 0.3505,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 4.7765,
+          "heightM": 1.84856,
+          "downMps": 0.88431,
+          "speedMps": 11.77459,
+          "netMarginM": 0.09899,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 7.2955,
+          "heightM": 1.84289,
+          "downMps": 0.84464,
+          "speedMps": 11.91343,
+          "netMarginM": 0.09997,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 527686,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        9,
+        7
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 10.5825,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand",
+        "drive",
+        "backhand"
+      ],
+      "faceHits": 11,
+      "crossings": 11,
+      "distanceM": [
+        4.10081,
+        3.65123
+      ],
+      "spanM": [
+        1.22574,
+        0.57013,
+        1.53011,
+        0.55755
+      ],
+      "peakJointRadS": 17.20084,
+      "peakSupportN": 2143.8995,
+      "peakRiseM": 0.15888,
+      "flightS": 0.3485,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 2.631,
+          "heightM": 1.84823,
+          "downMps": 0.77105,
+          "speedMps": 12.10897,
+          "netMarginM": 0.10145,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 5.153,
+          "heightM": 1.85165,
+          "downMps": 0.84614,
+          "speedMps": 11.95722,
+          "netMarginM": 0.10493,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 562865,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        9,
+        8
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 10.371,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "drive",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "drive"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        3.99189,
+        4.7409
+      ],
+      "spanM": [
+        1.45332,
+        0.32859,
+        1.23858,
+        1.00428
+      ],
+      "peakJointRadS": 18.30833,
+      "peakSupportN": 1585.76382,
+      "peakRiseM": 0.15576,
+      "flightS": 0.344,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 7.7115,
+          "heightM": 1.85024,
+          "downMps": 0.90345,
+          "speedMps": 11.87966,
+          "netMarginM": 0.10286,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 598044,
+      "server": 1,
+      "serviceRight": true,
+      "score": [
+        9,
+        9
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 12.04,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand"
+      ],
+      "faceHits": 13,
+      "crossings": 13,
+      "distanceM": [
+        4.65709,
+        3.89319
+      ],
+      "spanM": [
+        1.78319,
+        0.95279,
+        0.995,
+        0.6532
+      ],
+      "peakJointRadS": 17.39876,
+      "peakSupportN": 2069.42565,
+      "peakRiseM": 0.16437,
+      "flightS": 0.354,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 2.5785,
+          "heightM": 1.8619,
+          "downMps": 0.86746,
+          "speedMps": 11.598,
+          "netMarginM": 0.09181,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 5.944,
+          "heightM": 1.83899,
+          "downMps": 0.75987,
+          "speedMps": 11.94482,
+          "netMarginM": 0.10369,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 8.4465,
+          "heightM": 1.85594,
+          "downMps": 0.9436,
+          "speedMps": 11.62154,
+          "netMarginM": 0.09055,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 633223,
+      "server": 1,
+      "serviceRight": false,
+      "score": [
+        9,
+        10
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 11.82,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "drive",
+        "drive",
+        "backhand",
+        "backhand",
+        "lift",
+        "clear",
+        "drop",
+        "backhand"
+      ],
+      "faceHits": 11,
+      "crossings": 11,
+      "distanceM": [
+        6.40115,
+        5.24859
+      ],
+      "spanM": [
+        1.54572,
+        0.89028,
+        0.89441,
+        1.11024
+      ],
+      "peakJointRadS": 16.02028,
+      "peakSupportN": 1222.24877,
+      "peakRiseM": 0.00703,
+      "flightS": 0,
+      "flightMotorN": 0,
+      "smashes": []
+    },
+    {
+      "seed": 668402,
+      "server": 1,
+      "serviceRight": true,
+      "score": [
+        10,
+        10
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 10.268,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        3.65318,
+        5.02442
+      ],
+      "spanM": [
+        1.30858,
+        1.08429,
+        1.04778,
+        0.90543
+      ],
+      "peakJointRadS": 16.50317,
+      "peakSupportN": 2259.32423,
+      "peakRiseM": 0.1597,
+      "flightS": 0.349,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 2.537,
+          "heightM": 1.84884,
+          "downMps": 0.80007,
+          "speedMps": 11.96473,
+          "netMarginM": 0.10047,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 9.2995,
+          "heightM": 1.85037,
+          "downMps": 0.8251,
+          "speedMps": 11.95092,
+          "netMarginM": 0.08475,
+          "defended": false
+        }
+      ]
+    },
+    {
+      "seed": 703581,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        11,
+        10
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 11.7375,
+      "strokes": [
+        "serve",
+        "drive",
+        "backhand",
+        "backhand",
+        "drive",
+        "backhand",
+        "drive",
+        "backhand",
+        "backhand",
+        "lift",
+        "drop"
+      ],
+      "faceHits": 11,
+      "crossings": 11,
+      "distanceM": [
+        6.63684,
+        5.469
+      ],
+      "spanM": [
+        1.19222,
+        1.07483,
+        1.35038,
+        0.59385
+      ],
+      "peakJointRadS": 15.98072,
+      "peakSupportN": 1113.84095,
+      "peakRiseM": 0.00705,
+      "flightS": 0,
+      "flightMotorN": 0,
+      "smashes": []
+    },
+    {
+      "seed": 738760,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        11,
+        11
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 12.478,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop",
+        "backhand"
+      ],
+      "faceHits": 12,
+      "crossings": 12,
+      "distanceM": [
+        6.44262,
+        4.65689
+      ],
+      "spanM": [
+        1.32477,
+        1.34277,
+        1.22096,
+        0.85925
+      ],
+      "peakJointRadS": 17.11763,
+      "peakSupportN": 2079.37441,
+      "peakRiseM": 0.16431,
+      "flightS": 0.354,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 4.7945,
+          "heightM": 1.83768,
+          "downMps": 0.7509,
+          "speedMps": 11.84936,
+          "netMarginM": 0.0934,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 7.3545,
+          "heightM": 1.86102,
+          "downMps": 0.86109,
+          "speedMps": 12.04673,
+          "netMarginM": 0.10672,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 773939,
+      "server": 1,
+      "serviceRight": false,
+      "score": [
+        12,
+        11
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 12.2075,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 12,
+      "crossings": 12,
+      "distanceM": [
+        4.60689,
+        6.10754
+      ],
+      "spanM": [
+        1.26343,
+        0.72419,
+        1.23671,
+        1.11894
+      ],
+      "peakJointRadS": 19.05873,
+      "peakSupportN": 1813.93985,
+      "peakRiseM": 0.1521,
+      "flightS": 0.3405,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 4.74,
+          "heightM": 1.83621,
+          "downMps": 0.87555,
+          "speedMps": 11.86629,
+          "netMarginM": 0.10208,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 9.061,
+          "heightM": 1.84281,
+          "downMps": 0.61116,
+          "speedMps": 12.19091,
+          "netMarginM": 0.1039,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 809118,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        13,
+        11
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 11.264,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop",
+        "net",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 11,
+      "crossings": 11,
+      "distanceM": [
+        4.64351,
+        5.79363
+      ],
+      "spanM": [
+        1.12708,
+        0.94398,
+        1.85613,
+        1.35807
+      ],
+      "peakJointRadS": 17.1539,
+      "peakSupportN": 2738.30818,
+      "peakRiseM": 0.15759,
+      "flightS": 0.3465,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 2.5505,
+          "heightM": 1.85135,
+          "downMps": 0.81629,
+          "speedMps": 12.05088,
+          "netMarginM": 0.10601,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 8.1195,
+          "heightM": 1.84951,
+          "downMps": 1.0195,
+          "speedMps": 11.54604,
+          "netMarginM": 0.06751,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 844297,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        14,
+        11
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 11.3635,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop",
+        "backhand",
+        "lift",
+        "smash"
+      ],
+      "faceHits": 11,
+      "crossings": 11,
+      "distanceM": [
+        3.51987,
+        4.15841
+      ],
+      "spanM": [
+        0.5081,
+        0.73175,
+        0.8357,
+        0.79847
+      ],
+      "peakJointRadS": 18.59672,
+      "peakSupportN": 2070.89286,
+      "peakRiseM": 0.16429,
+      "flightS": 0.354,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 4.8215,
+          "heightM": 1.85989,
+          "downMps": 1.04983,
+          "speedMps": 11.55106,
+          "netMarginM": 0.09178,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 10.3895,
+          "heightM": 1.84495,
+          "downMps": 0.76175,
+          "speedMps": 12.15369,
+          "netMarginM": 0.10404,
+          "defended": false
+        }
+      ]
+    },
+    {
+      "seed": 879476,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        14,
+        12
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 11.323,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand"
+      ],
+      "faceHits": 12,
+      "crossings": 12,
+      "distanceM": [
+        4.22805,
+        3.17757
+      ],
+      "spanM": [
+        1.44406,
+        0.61127,
+        1.11755,
+        0.57595
+      ],
+      "peakJointRadS": 18.08333,
+      "peakSupportN": 2066.94493,
+      "peakRiseM": 0.16427,
+      "flightS": 0.354,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 2.649,
+          "heightM": 1.83689,
+          "downMps": 0.7556,
+          "speedMps": 12.03196,
+          "netMarginM": 0.09365,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 5.228,
+          "heightM": 1.85715,
+          "downMps": 0.82455,
+          "speedMps": 11.96071,
+          "netMarginM": 0.10109,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 7.803,
+          "heightM": 1.85885,
+          "downMps": 0.82266,
+          "speedMps": 11.6772,
+          "netMarginM": 0.09813,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 914655,
+      "server": 1,
+      "serviceRight": true,
+      "score": [
+        15,
+        12
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 9.603,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        2.4529,
+        3.74057
+      ],
+      "spanM": [
+        0.96675,
+        0.2208,
+        1.49807,
+        0.84883
+      ],
+      "peakJointRadS": 17.30272,
+      "peakSupportN": 2083.4081,
+      "peakRiseM": 0.16441,
+      "flightS": 0.354,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 2.546,
+          "heightM": 1.85952,
+          "downMps": 0.8564,
+          "speedMps": 11.69711,
+          "netMarginM": 0.09903,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 5.8505,
+          "heightM": 1.83898,
+          "downMps": 0.67261,
+          "speedMps": 11.81324,
+          "netMarginM": 0.09485,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 949834,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        15,
+        13
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 12.1685,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "drive",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop"
+      ],
+      "faceHits": 12,
+      "crossings": 12,
+      "distanceM": [
+        4.81865,
+        5.39574
+      ],
+      "spanM": [
+        1.45473,
+        0.71898,
+        1.21867,
+        1.24725
+      ],
+      "peakJointRadS": 18.06459,
+      "peakSupportN": 1786.75184,
+      "peakRiseM": 0.15227,
+      "flightS": 0.3405,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 5.445,
+          "heightM": 1.84325,
+          "downMps": 0.89291,
+          "speedMps": 11.93743,
+          "netMarginM": 0.09816,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 8.0315,
+          "heightM": 1.83772,
+          "downMps": 0.86977,
+          "speedMps": 12.13037,
+          "netMarginM": 0.1015,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 985013,
+      "server": 1,
+      "serviceRight": false,
+      "score": [
+        16,
+        13
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 10.4445,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        3.71272,
+        3.97567
+      ],
+      "spanM": [
+        1.1241,
+        0.82665,
+        1.48148,
+        0.74501
+      ],
+      "peakJointRadS": 17.41288,
+      "peakSupportN": 1755.02195,
+      "peakRiseM": 0.16074,
+      "flightS": 0.3505,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 4.832,
+          "heightM": 1.85325,
+          "downMps": 0.74391,
+          "speedMps": 12.04171,
+          "netMarginM": 0.10196,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 7.308,
+          "heightM": 1.85454,
+          "downMps": 0.76143,
+          "speedMps": 12.06918,
+          "netMarginM": 0.11037,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 1020192,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        16,
+        14
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 10.6565,
+      "strokes": [
+        "serve",
+        "drive",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "drop",
+        "backhand"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        5.5865,
+        4.00219
+      ],
+      "spanM": [
+        1.33862,
+        0.73521,
+        1.11952,
+        0.68929
+      ],
+      "peakJointRadS": 17.20773,
+      "peakSupportN": 2049.46619,
+      "peakRiseM": 0.16422,
+      "flightS": 0.354,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 5.4735,
+          "heightM": 1.856,
+          "downMps": 0.78639,
+          "speedMps": 11.69584,
+          "netMarginM": 0.09337,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 1055371,
+      "server": 1,
+      "serviceRight": true,
+      "score": [
+        17,
+        14
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 8.2435,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 8,
+      "crossings": 8,
+      "distanceM": [
+        2.46335,
+        3.15253
+      ],
+      "spanM": [
+        1.13839,
+        0.73431,
+        1.42915,
+        1.12325
+      ],
+      "peakJointRadS": 17.29991,
+      "peakSupportN": 1973.08753,
+      "peakRiseM": 0.16366,
+      "flightS": 0.3535,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 2.551,
+          "heightM": 1.86058,
+          "downMps": 0.83422,
+          "speedMps": 12.06243,
+          "netMarginM": 0.1153,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 5.0795,
+          "heightM": 1.86018,
+          "downMps": 0.88674,
+          "speedMps": 11.96757,
+          "netMarginM": 0.11463,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 1090550,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        17,
+        15
+      ],
+      "winner": 1,
+      "reason": "in",
+      "durationS": 9.825,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "smash",
+        "block",
+        "drive"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        4.3622,
+        3.35797
+      ],
+      "spanM": [
+        1.13508,
+        1.27872,
+        0.81672,
+        0.87892
+      ],
+      "peakJointRadS": 17.22757,
+      "peakSupportN": 2115.61513,
+      "peakRiseM": 0.15851,
+      "flightS": 0.348,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 4.661,
+          "heightM": 1.84863,
+          "downMps": 0.89225,
+          "speedMps": 11.65981,
+          "netMarginM": 0.09945,
+          "defended": true
+        },
+        {
+          "player": 1,
+          "time": 7.1335,
+          "heightM": 1.8525,
+          "downMps": 0.92586,
+          "speedMps": 11.86552,
+          "netMarginM": 0.11057,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 1125729,
+      "server": 1,
+      "serviceRight": false,
+      "score": [
+        18,
+        15
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 10.638,
+      "strokes": [
+        "serve",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "drive",
+        "backhand",
+        "lift"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        4.16409,
+        5.93129
+      ],
+      "spanM": [
+        0.98147,
+        0.97682,
+        1.18517,
+        0.87655
+      ],
+      "peakJointRadS": 17.61298,
+      "peakSupportN": 1884.31905,
+      "peakRiseM": 0.15543,
+      "flightS": 0.3445,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 4.8025,
+          "heightM": 1.84705,
+          "downMps": 0.76243,
+          "speedMps": 12.11783,
+          "netMarginM": 0.10043,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 1160908,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        19,
+        15
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 5.7335,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 5,
+      "crossings": 5,
+      "distanceM": [
+        1.7385,
+        1.80221
+      ],
+      "spanM": [
+        0.85775,
+        0.64482,
+        1.53196,
+        0.72461
+      ],
+      "peakJointRadS": 16.14737,
+      "peakSupportN": 1771.16213,
+      "peakRiseM": 0.15375,
+      "flightS": 0.3425,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 2.5575,
+          "heightM": 1.84203,
+          "downMps": 0.74601,
+          "speedMps": 11.82529,
+          "netMarginM": 0.09862,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 1196087,
+      "server": 0,
+      "serviceRight": false,
+      "score": [
+        19,
+        16
+      ],
+      "winner": 1,
+      "reason": "short",
+      "durationS": 6.9805,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "lift",
+        "clear",
+        "drop"
+      ],
+      "faceHits": 6,
+      "crossings": 6,
+      "distanceM": [
+        3.02898,
+        3.11887
+      ],
+      "spanM": [
+        0.88341,
+        0.75719,
+        1.11254,
+        0.76166
+      ],
+      "peakJointRadS": 17.31361,
+      "peakSupportN": 1956.40661,
+      "peakRiseM": 0.16339,
+      "flightS": 0.3535,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 2.616,
+          "heightM": 1.86192,
+          "downMps": 0.89015,
+          "speedMps": 12.08936,
+          "netMarginM": 0.11154,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 1231266,
+      "server": 1,
+      "serviceRight": true,
+      "score": [
+        20,
+        16
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 10.523,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "drive",
+        "backhand",
+        "lift",
+        "drop",
+        "lift"
+      ],
+      "faceHits": 10,
+      "crossings": 10,
+      "distanceM": [
+        2.9666,
+        6.3589
+      ],
+      "spanM": [
+        0.61948,
+        0.72288,
+        1.44187,
+        1.27007
+      ],
+      "peakJointRadS": 17.21177,
+      "peakSupportN": 1960.4549,
+      "peakRiseM": 0.16369,
+      "flightS": 0.3535,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 1,
+          "time": 2.6405,
+          "heightM": 1.85615,
+          "downMps": 0.80946,
+          "speedMps": 11.99059,
+          "netMarginM": 0.1105,
+          "defended": true
+        }
+      ]
+    },
+    {
+      "seed": 1266445,
+      "server": 0,
+      "serviceRight": true,
+      "score": [
+        21,
+        16
+      ],
+      "winner": 0,
+      "reason": "in",
+      "durationS": 10.9885,
+      "strokes": [
+        "serve",
+        "lift",
+        "smash",
+        "block",
+        "drive",
+        "backhand",
+        "backhand",
+        "lift",
+        "smash",
+        "block",
+        "lift"
+      ],
+      "faceHits": 11,
+      "crossings": 11,
+      "distanceM": [
+        4.56905,
+        3.83256
+      ],
+      "spanM": [
+        1.12053,
+        0.842,
+        1.23434,
+        0.68119
+      ],
+      "peakJointRadS": 18.67891,
+      "peakSupportN": 1708.8266,
+      "peakRiseM": 0.15574,
+      "flightS": 0.344,
+      "flightMotorN": 0,
+      "smashes": [
+        {
+          "player": 0,
+          "time": 2.5435,
+          "heightM": 1.85013,
+          "downMps": 0.83973,
+          "speedMps": 11.94674,
+          "netMarginM": 0.10276,
+          "defended": true
+        },
+        {
+          "player": 0,
+          "time": 7.8245,
+          "heightM": 1.84918,
+          "downMps": 0.89715,
+          "speedMps": 11.7469,
+          "netMarginM": 0.09573,
+          "defended": true
+        }
+      ]
+    }
+  ]
+}

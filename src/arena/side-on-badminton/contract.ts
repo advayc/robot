@@ -1,9 +1,10 @@
 import { loadExact, type ColdState, type RenderMeta } from '../table-tennis/contract'
+import type { Service } from './match'
 export { loadExact, type RenderMeta }
 export type Drill = 'rally' | 'serve' | 'drive' | 'lift' | 'backhand' | 'clear' | 'drop' | 'smash' | 'net'
 export type Policy = { yaw: number; pitch: number; power: number }
 export const ASSETS = {
-  rally: 'ef732c5c9e06f82747481f1916e197105d8f7f631d9b8a896347119eda8ab6f9',
+  rally: '5e26cb48bc5958d8f69d151fe63585962e17e7ea495fb3a997104dc4f42ab61b',
   xml: '548b0ba156d122a7874f09e089d95e9e49152a96ad0e5861b13e840a770b66f2',
   contract: '7937936398cee9a35a17597cd0764c60098aeb0f84e868f01e308ad2a8589c4f',
   actor: '2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28',
@@ -58,6 +59,7 @@ export type Frame = Pose & {
   drill?: Drill
   point?: {
     stroke: string
+    airborne?: boolean
     player: number
     speed: number
     winner: number | null
@@ -77,7 +79,8 @@ export type WorkerReply =
     }
   | { type: 'error'; message: string }
 export type WorkerCommand =
-  | { type: 'init' | 'pause' | 'resume' }
+  | { type: 'init'; service?: Service }
+  | { type: 'pause' | 'resume' }
   | {
       type: 'reset' | 'start'
       attempt: number
@@ -85,6 +88,7 @@ export type WorkerCommand =
       passive: boolean
       slow: boolean
       drill?: Drill
+      service?: Service
       seed?: number
       policy?: Policy
     }

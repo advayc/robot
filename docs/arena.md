@@ -32,11 +32,23 @@ In the browser solver both styles kept contact with both rubber hands through th
 
 ## Badminton
 
-[Badminton](https://robots.advay.ca/arena/badminton-return) opens on **Full rally**. Try **Player** to follow Blue's feet or **Wide** to see each change of direction. Two G1s track one free shuttle in a [shared MuJoCo scene](../public/arena/side-on-badminton/rally.xml). Each player predicts the descending interception, plants to hit, then uses the outgoing flight time to recover toward center. The [racket policy](../scripts/fit_rally.py) proposes a face angle and speed. Physical contacts determine whether the shot goes back over the net.
+[Badminton](https://robots.advay.ca/arena/badminton-return) opens on **Game to 21**. Press **Play** for continuous singles. The point winner serves next, from the right on even scores and the left on odd scores. At 20–20 a player needs a two-point lead, with a deciding point at 29–29. **Quick game to 5** is a straight race. **Full rally** plays one point. Select **Blue** or **Orange** to follow either robot, or replay a point at half speed without changing the score.
 
-The [footwork controller](../src/arena/side-on-badminton/footwork.js) chooses stride length, stance width, shoe clearance, knee bend and transfer timing from the displacement, time available and two stance targets. The swing foot follows an arc while the supporting foot targets a fixed court position. Torque-limited joints and a frictional contact under each shoe carry the load. Three force-limited slides assist each pelvis and hold its orientation. The grip is fixed. This is a supported simulation of short and midcourt exchanges with a dropped serve feed. It does not model independent free-base balance, full match rules or motion-captured human form.
+Two G1s play one free shuttle in a [shared MuJoCo scene](../public/arena/side-on-badminton/rally.xml). At each impact the receiver predicts the descending interception. The [footwork controller](../src/arena/side-on-badminton/footwork.js) picks a stride, step height, knee bend, stance and weight transfer. The [racket policy](../scripts/fit_rally.py) aims the face. A reachable short lift can trigger a jump smash. The legs push off, switch in the air and flex on landing. The opponent can block to keep the point alive. A deeper lift calls for a standing overhead. A tight drop can draw a lunge and a net reply.
 
-Select **Serve**, **Drive**, **Lift**, **Backhand**, **Overhead clear**, **Drop**, **Smash** or **Net shot** for an isolated attempt. [Rally checks](../reports/sports/badminton-learning/rally/validation.json) compare play on the same 12 seeds across these modes. [Footwork checks](../reports/sports/badminton-learning/rally/footwork.json) measure actual body positions, shoe contact loads and recovery. Across those 12 points, players covered 5.98 m each on average, up from 0.99 m. The comparison includes both wider shot placement and changes to the physical model. Eleven points finished in bounds and one return fell short.
+The court runs at 2,000 physics steps per second. Each pelvis has three force-limited slides and fixed orientation. The vertical motor switches off for the jump, including the push and landing. The horizontal supports remain active. The robots use fixed grips and a dropped serve feed. This models supported singles with simplified officiating. It does not demonstrate independent balance or professional shot speeds.
+
+Select **Serve**, **Drive**, **Lift**, **Backhand**, **Overhead clear**, **Drop**, **Jump smash** or **Net shot** for an isolated attempt. The [rally report](../reports/sports/badminton-learning/rally/validation.json) checks each mode on the same 12 seeds. The [footwork report](../reports/sports/badminton-learning/rally/footwork.json) compares movement and support with the earlier grounded controller. The [game report](../reports/sports/badminton-learning/rally/game.json) records each score, service side, shot sequence, flight and peak load.
+
+With the shipped settings and seed 1, Blue won 21–16. The game took 371 seconds of simulated play. All 57 airborne strikes drove the shuttle downward and 53 drew a block. The peak vertical contact force was 2.74 kN. Across the separate 12-seed comparison the robots covered less distance per player per point, 4.08 m against 5.98 m in the grounded version. Both shot placement and stroke selection changed.
+
+### Jump smash training
+
+The [sampler](../scripts/smash_rollouts.mjs) ran 6,000 simulated jumps. It retained 5,598 trials after contact, launch direction, load and joint speed checks. The [trainer](../scripts/fit_smash.py) fitted 4,477 examples across five rounds on an NVIDIA Tesla T4. A separate seed with 1,121 examples selected [round five](../reports/sports/badminton-learning/rally/smash-fit.json). Contact height, incoming velocity and the intended outgoing velocity determine racket yaw, pitch, face speed and leg extension. The game limits the extension command to a narrower range than the sampler.
+
+The [paired evaluation](../reports/sports/badminton-learning/rally/smash-evaluation.json) uses 128 fresh feeds and measures outgoing velocity nine milliseconds after contact. The fixed and trained commands both produced 128 downward hits. The mean velocity error fell from 0.47 to 0.21 m/s. The largest vertical contact force increased from 1.66 to 2.45 kN. This is an isolated strike test. Blocks and point outcomes are measured in the game.
+
+The movement references include [split steps in World Championship singles](https://pubmed.ncbi.nlm.nih.gov/39752623/), [rear-court footwork](https://badminton-insight.com/4-types-of-footwork-into-the-forehand-rear-court-corner/) and [jump-smash mechanics](https://pubmed.ncbi.nlm.nih.gov/33663330/). All model training data came from the simulator.
 
 ### Footwork training
 
@@ -77,7 +89,16 @@ for i in 0 1 2 3 4; do
 done
 python scripts/fit_footwork.py .cache/footwork/train-*.json --device cuda --output src/arena/side-on-badminton/gait.json --report reports/sports/badminton-learning/rally/gait-fit.json
 node scripts/footwork_rollouts.mjs reports/sports/badminton-learning/rally/gait-evaluation.json 256 935791 evaluate
-node scripts/validate_footwork.mjs reports/sports/badminton-learning/rally/footwork.json 12
+git show 0084f56:reports/sports/badminton-learning/rally/footwork.json > .cache/footwork/grounded.json
+node scripts/validate_footwork.mjs reports/sports/badminton-learning/rally/footwork.json 12 .cache/footwork/grounded.json
+
+mkdir -p .cache/smash
+for i in 0 1 2 3 4; do
+  node scripts/smash_rollouts.mjs ".cache/smash/jump-$i.json" 1200 "$((642013 + i * 7907))"
+done
+python scripts/fit_smash.py .cache/smash/jump-*.json --device cuda --output src/arena/side-on-badminton/smash.json --report reports/sports/badminton-learning/rally/smash-fit.json
+node scripts/smash_rollouts.mjs reports/sports/badminton-learning/rally/smash-evaluation.json 128 973761 evaluate
+node --import tsx scripts/validate_match.mjs reports/sports/badminton-learning/rally/game.json
 
 node scripts/rally_rollouts.mjs .cache/impacts.json
 python scripts/fit_rally.py .cache/impacts.json src/arena/side-on-badminton/impact.json --device cuda --report reports/sports/badminton-learning/rally/fit.json
@@ -87,7 +108,7 @@ node scripts/validate_rally.mjs reports/sports/badminton-learning/rally/validati
 
 ## Verification
 
-Run `node --import tsx --test tests/half-court.test.ts tests/team.test.ts tests/humanoid-arena.test.ts tests/badminton-rally.test.ts tests/badminton-training.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
+Run `node --import tsx --test tests/half-court.test.ts tests/team.test.ts tests/humanoid-arena.test.ts tests/badminton-match.test.ts tests/badminton-rally.test.ts tests/badminton-training.test.ts tests/side-on-badminton-core.test.ts` to check contact, release, scoring, grip and recovery. The tests also replay the earlier controllers separately so their historical results stay reproducible.
 
 ## Archived stationary shooting benchmark
 
