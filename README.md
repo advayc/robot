@@ -35,10 +35,14 @@ The [biped](https://github.com/advayc/humanoid-robot) and [quadruped](https://gi
 
 ## Sports
 
+[![The same badminton drill with a standing swing, first jump and higher jump](public/media/site/robot-training.webp)](https://www.advay.ca/projects/robot#demo)
+
+[Watch the 40-second film](https://www.advay.ca/projects/robot#demo) to compare early swings and missed shots with later attempts, then see a ten-shot singles point and a 3-on-3 possession. Choose **Badminton** under the player to replay the serve and both jump smashes in slow motion.
+
 | [Basketball](https://robots.advay.ca/arena) | [Badminton](https://robots.advay.ca/arena/badminton-return) |
 | --- | --- |
 | ![A blue G1 finishing a dunk against two defenders](public/media/site/arena-basketball.webp) | ![Two G1 players tracking a shuttle across the net](public/media/site/arena-badminton.webp) |
-| Call **Drive & kick** to set up a three with two passes. Play to 11 with jumpers, layups and dunks, or take turns timing releases on one screen. A 120 Hz simulation combines trained shot and rebound forces with simplified bodies, assisted grips and joint posing. | Play to 21, follow a [full rally](https://robots.advay.ca/arena/badminton-return?drill=rally) or practice eight strokes including the [jump smash](https://robots.advay.ca/arena/badminton-return?drill=smash). Two G1s share a free shuttle in MuJoCo at 2,000 Hz. The players use fixed grips and horizontal supports during footwork and jumps. |
+| Call **Drive & kick** to set up a three with two passes. Play to 11 with jumpers, layups and dunks, or take turns timing releases on one screen. A 120 Hz simulation combines trained shot and rebound forces with simplified bodies, assisted grips and joint posing. | Play to 21, watch a [full rally](https://robots.advay.ca/arena/badminton-return?drill=rally) or practice eight strokes including the [jump smash](https://robots.advay.ca/arena/badminton-return?drill=smash). A low backhand serve starts the point. Both G1s chase wide returns, lunge at the net and recover for the next shot. MuJoCo simulates one shuttle at 2,000 Hz with fixed racket grips and assisted footwork. |
 
 Use **Experiments** to compare each recorded round, see which controller shipped and find the older labs. The [sports guide](docs/arena.md) explains the physics, training runs and their limits. The [evidence map](docs/phase-evidence-map.md) covers previous experiments and unresolved failures.
 

@@ -24,6 +24,73 @@ function play(sim: Court, drill: Drill, seed = 1, hz = 60, inspect?: () => void)
   }
 }
 
+test('a low backhand serve drops from the guide hand into either diagonal box', async () => {
+  const engine = await load()
+  const sim = createRally(engine, xml)
+  const { m, d } = sim
+  const first = SHUTTLE_OFFSET
+  try {
+    const shoes = [0, 1].flatMap((player) =>
+      ['left', 'right'].map(
+        (leg) =>
+          3 * engine.mj_name2id(m, engine.mjtObj.mjOBJ_GEOM.value, leg + '_foot4_collision' + player),
+      ),
+    )
+    const feet = () => shoes.flatMap((i) => [d.geom_xpos[i], d.geom_xpos[i + 1], d.geom_xpos[i + 2]])
+    for (const server of [0, 1] as const) {
+      const side = 1 - 2 * server
+      const thumb =
+        3 * engine.mj_name2id(m, engine.mjtObj.mjOBJ_BODY.value, 'left_hand_thumb_2_link' + server)
+      for (const serviceRight of [true, false]) {
+        const point = sim.run({ drill: 'rally', seed: 1, server, serviceRight }, 500)
+        let planted: number[] | undefined
+        let held = 0
+        let struck = false
+        for (const frame of point) {
+          if (d.time < 0.5) {
+            held = d.qpos[first + 2]
+            assert.ok(Math.hypot(...d.qvel.slice(first, first + 3)) < 0.001)
+            assert.ok(Math.hypot(...[0, 1, 2].map((j) => d.xpos[thumb + j] - d.qpos[first + j])) < 0.055)
+          }
+          if (d.time > 0.45) {
+            const pos = feet()
+            planted ??= pos
+            for (const [i, x] of pos.entries())
+              assert.ok(Math.abs(x - planted[i]) < 0.005, 'foot moved during the serve')
+          }
+          const hit = frame.contacts[0]
+          if (hit) {
+            assert.equal(hit.player, server)
+            assert.ok(hit.face && hit.cork && hit.stroke === 'serve')
+            assert.ok(
+              hit.position[2] < 1.15 && held - hit.position[2] > 0.06 && held - hit.position[2] < 0.09,
+            )
+            struck = true
+            break
+          }
+          assert.ok(d.time < 0.7, 'no service contact')
+        }
+        assert.ok(struck)
+        // Stop the rally planner before it schedules a return. Step the
+        // original shuttle to check where an untouched serve would land.
+        let margin = null
+        while (d.qpos[first + 2] > 0.025 && d.time < 2) {
+          sim.step()
+          if (margin === null && side * (d.qpos[first + 1] - 1) > 0)
+            margin = d.qpos[first + 2] - 1.524 - 0.035
+        }
+        assert.ok(margin !== null && margin > 0.03 && margin < 0.25, 'the serve should skim the net')
+        assert.ok(d.qpos[first + 2] <= 0.025)
+        const width = (d.qpos[first] - 0.5) * side * (serviceRight ? -1 : 1)
+        const depth = side * (d.qpos[first + 1] - 1)
+        assert.ok(width > 0 && width < 2.59 && depth > 1.98 && depth < 2.5, 'short diagonal landing')
+      }
+    }
+  } finally {
+    sim.close()
+  }
+})
+
 test('one free shuttle crosses between independently actuated players until the rally ends', async () => {
   assert.equal(createHash('sha256').update(xml).digest('hex'), ASSETS.rally)
   const sim = createRally(await load(), xml)
@@ -37,6 +104,8 @@ test('one free shuttle crosses between independently actuated players until the 
     const poses: { time: number; radius: number[] }[] = []
     const min = rails.map(() => Infinity),
       max = rails.map(() => -Infinity)
+    const travel = [0, 0]
+    const peak = [0, 0]
     let last: number[] | undefined
     const r = play(sim, 'rally', 1, 2000, () => {
       const p = Array.from(d.qpos.slice(SHUTTLE_OFFSET, SHUTTLE_OFFSET + 3)) as number[]
@@ -49,6 +118,11 @@ test('one free shuttle crosses between independently actuated players until the 
         }
       }
       last = p
+      for (const [i, offset] of [0, PLAYER_DOF].entries()) {
+        const speed = Math.hypot(d.qvel[offset], d.qvel[offset + 1])
+        travel[i] += speed * m.opt.timestep
+        peak[i] = Math.max(peak[i], speed)
+      }
       poses.push({
         time: d.time,
         radius: [0, PLAYER_DOF].map((base) => Math.hypot(d.qpos[base] - 0.635, d.qpos[base + 1] + 0.04)),
@@ -63,6 +137,14 @@ test('one free shuttle crosses between independently actuated players until the 
       assert.ok(max[i + 1] - min[i + 1] > 0.75, 'both players move from deep to short shots')
       assert.ok(max[i + 2] - min[i + 2] > 0.032, 'knees absorb the plant')
     }
+    assert.ok(
+      travel.every((metres) => metres > 5),
+      'both players cover five metres in the opening point',
+    )
+    assert.ok(
+      peak.every((speed) => speed > 1.95),
+      'both players accelerate to chase a wide shot',
+    )
     const recoveries = [0, 0]
     for (let i = 0; i < r.contacts.length - 1; i++) {
       const { player, time } = r.contacts[i]
@@ -252,6 +334,28 @@ test('deep recovery and backhand preparation stay controlled under load', async 
       assert.ok(r.contacts.length >= 7)
       assert.ok(peakWrist < 23 && peakAnkle < 20)
       assert.ok(peakSupport < 2500, 'avoid jamming the toe into the court')
+    }
+  } finally {
+    sim.close()
+  }
+})
+
+test('a deep forehand and a cross-court retreat brake without a hard toe strike', async () => {
+  const sim = createRally(await load(), xml)
+  try {
+    // At full physics resolution these paths previously peaked at 4.9 and 5.9 kN.
+    for (const [seed, serviceRight] of [
+      [562865, true],
+      [633223, false],
+    ] as const) {
+      let loadN = 0
+      let hits = 0
+      for (const frame of sim.run({ drill: 'rally', server: 1, serviceRight, seed }, 2000)) {
+        hits = frame.contacts.length
+        for (const b of [0, PLAYER_DOF]) loadN = Math.max(loadN, sim.d.qfrc_constraint[b + 2])
+      }
+      assert.ok(hits >= 6, 'exercise the retreat after the approach')
+      assert.ok(loadN < 3600, 'a trailing foot jammed during recovery')
     }
   } finally {
     sim.close()

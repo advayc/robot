@@ -32,13 +32,11 @@ function blend(base, pose, trunk, guide, racket) {
 }
 
 export function groundedStroke({ keys, q, v }, stroke) {
-  if (stroke === 'block' || stroke === 'smash') return
+  if (stroke === 'block' || stroke === 'smash' || stroke === 'serve') return
   const [ready, load, hit, release, guard] = keys
   const overhead = stroke === 'clear' || stroke === 'drop'
   const back = stroke === 'backhand'
-  const serve = stroke === 'serve'
   const net = stroke === 'net'
-  const quick = serve || net
   const low = net || stroke === 'lift'
   const before = atContact(load, q, v, -0.021)
   const after = atContact(release, q, v, 0.021)
@@ -46,13 +44,13 @@ export function groundedStroke({ keys, q, v }, stroke) {
   // Waist, guide shoulder and elbow. Track a high feed with the free hand,
   // open both elbows on the backhand and lean into a low pickup.
   const prep = load[1].slice()
-  prep[0] = back ? 0.16 : overhead ? -0.24 : quick ? -0.09 : -0.17
+  prep[0] = back ? 0.16 : overhead ? -0.24 : net ? -0.09 : -0.17
   prep[1] = back ? 0.05 : -0.06
   prep[2] = overhead ? -0.035 : low ? 0.225 : 0.11
-  prep[3] = overhead ? -1.02 : serve ? -1.09 : back ? -0.68 : -0.81
-  prep[4] = serve ? 0.06 : back ? 0.62 : 0.39
-  prep[5] = serve ? -0.55 : -0.09
-  prep[6] = serve ? 0.39 : 0.24
+  prep[3] = overhead ? -1.02 : back ? -0.68 : -0.81
+  prep[4] = back ? 0.62 : 0.39
+  prep[5] = -0.09
+  prep[6] = 0.24
   // Keep the clear and drop preparation alike until the wrist turns.
   if (overhead) prep.splice(10, 7, -1.9, -0.6, -0.36, 0.72, 0.24, -0.26, -0.46)
   else if (back) prep.splice(10, 7, -0.9, -0.47, 0.38, -0.12, -0.9, -0.71, -0.31)
@@ -88,19 +86,13 @@ export function groundedStroke({ keys, q, v }, stroke) {
 
   const early = ready[1].map((x, j) => load[1][j] * 0.66 + x * 0.34)
   const late = guard[1].map((x, j) => release[1][j] * 0.5 + x * 0.5)
-  const wind = blend(
-    early,
-    prep,
-    serve ? 0 : overhead ? 0.12 : 0.31,
-    serve ? 0.42 : overhead ? 0.64 : 0.78,
-    serve ? 0.42 : 0.78,
-  )
+  const wind = blend(early, prep, overhead ? 0.12 : 0.31, overhead ? 0.64 : 0.78, 0.78)
   const extend = blend(release[1], follow, 0.27, 0.49, 0.85)
   const reset = blend(late, fold, 0.57, 0.6, 0.75)
-  const loadTime = serve ? -0.17 : Math.max(ready[0] * 0.5, -0.327)
-  const reachTime = quick ? 0.175 : 0.195
-  const foldTime = quick ? 0.385 : 0.407
-  const rest = [quick ? 0.56 : 0.67, guard[1], guard[2]]
+  const loadTime = Math.max(ready[0] * 0.5, -0.327)
+  const reachTime = net ? 0.175 : 0.195
+  const foldTime = net ? 0.385 : 0.407
+  const rest = [net ? 0.56 : 0.67, guard[1], guard[2]]
   const reach = carry(after, reachTime, extend, [foldTime, reset])
   const recovery = carry([reachTime, extend], foldTime, reset, rest)
   // Solve the coupled tangent equations for the two recovery knots.

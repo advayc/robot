@@ -23,6 +23,7 @@ const files = [
   'defense.js',
   'smash.js',
   'strokes.js',
+  'service.js',
   'footwork.js',
   'sole.js',
   'rally.js',
