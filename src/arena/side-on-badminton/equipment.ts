@@ -83,14 +83,14 @@ export function racketHead(size: number[], rimRadius: number) {
   if (!(halfThickness > 0 && a > 0 && b > 0 && rimRadius > 0)) throw Error('Invalid racket face geometry')
   const group = new T.Group()
   const frame = mesh(
-    new T.TubeGeometry(new Ellipse(a, b, 0), 96, rimRadius * 0.72, 10, true),
+    new T.TubeGeometry(new Ellipse(a, b, 0), 96, rimRadius * 0.8, 10, true),
     material(0x233d50, 0.39, 0.32),
   )
   frame.name = 'visual-carbon-frame'
   group.add(frame)
   for (const sign of [-1, 1]) {
     const badge = mesh(
-      new T.TubeGeometry(new Ellipse(a, b, sign * rimRadius * 0.42), 96, rimRadius * 0.12, 5, true),
+      new T.TubeGeometry(new Ellipse(a, b, sign * rimRadius * 0.72), 96, rimRadius * 0.135, 5, true),
       material(0xf07b40, 0.46, 0.12),
     )
     badge.name = 'visual-frame-trim'
@@ -156,16 +156,17 @@ export function shuttleFeathers(vertices: number[]) {
       const s = j / layers
       // Narrow bases and rounded wide tips, with a little exposed quill.
       const t = 0.32 + 0.68 * s
-      const width = 0.231 * Math.min(1, 0.18 + s * 5)
+      const width = 0.231 * Math.min(1, 0.18 + s * 4.4)
       for (let k = 0; k <= across; k++) {
         const arc = Math.PI * (k / across - 0.5)
         const v = Math.sin(arc)
         const tip = Math.pow(s, 6) * (1 - Math.cos(arc)) * 0.078
-        const u = t - tip
-        const r = radial(u) * inset - 0.001 * (v * v + 0.45 * v) - (v === 0 ? 0 : 0.00032)
+        // Angle the barbs out towards the tip on either side of the shaft.
+        const u = t - tip + 0.044 * Math.abs(v) * Math.sin(Math.PI * s)
+        const r = radial(u) * inset - 0.001 * (v * v + 0.45 * v) - (v === 0 ? 0 : 0.00044)
         const p = point(u, center(u) + v * width, r)
         positions.push(p.x, p.y, p.z)
-        const light = (0.8 + 0.17 * s - 0.055 * v) * (v === 0 ? 1 : j % 2 ? 0.9 : 0.94)
+        const light = (0.76 + 0.22 * s - 0.078 * v) * (v === 0 ? 1.06 : j % 2 ? 0.83 : 0.99)
         colors.push(light, light * 0.98, light * 0.925)
       }
       if (j === layers) continue
@@ -188,7 +189,12 @@ export function shuttleFeathers(vertices: number[]) {
   vanes.computeVertexNormals()
   const feathers = mesh(
     vanes,
-    new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: T.DoubleSide }),
+    new T.MeshStandardMaterial({
+      vertexColors: true,
+      emissive: 0x495251,
+      roughness: 0.92,
+      side: T.DoubleSide,
+    }),
   )
   feathers.name = 'visual-16-feather-vanes'
   group.add(feathers)
@@ -213,7 +219,7 @@ export function shuttleFeathers(vertices: number[]) {
 }
 
 export function cork(radius: number) {
-  const leather = new T.MeshStandardMaterial({ color: 0xfff9ea, roughness: 0.92 })
+  const leather = new T.MeshStandardMaterial({ color: 0xfffbf1, emissive: 0x464948, roughness: 0.92 })
   const cap = new T.Mesh(
     new T.SphereGeometry(radius, 40, 18, 0, 2 * Math.PI, Math.PI / 2, Math.PI / 2).rotateX(Math.PI / 2),
     leather,

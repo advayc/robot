@@ -17,6 +17,7 @@ import {
 } from './contract'
 import { createRally } from './rally.js'
 import { createSideOnPhysics } from './physics.js'
+import type { Service } from './match'
 const ctx = self as unknown as {
   postMessage: (value: WorkerReply, transfer?: Transferable[]) => void
   onmessage: (ev: MessageEvent<WorkerCommand>) => void
@@ -70,7 +71,7 @@ function emit(result: Result, finished = false) {
 }
 function emitPoint(
   state: {
-    contacts: { stroke: string; player: number; exitSpeed: number }[]
+    contacts: { stroke: string; airborne?: boolean; player: number; exitSpeed: number }[]
     clearances: number[]
     winner: number | null
     reason: string
@@ -96,6 +97,7 @@ function emitPoint(
     point: {
       player: last?.player ?? 0,
       stroke: last?.stroke ?? '',
+      airborne: last?.airborne,
       speed: last?.exitSpeed ?? 0,
       winner: state.winner,
       reason: state.reason,
@@ -118,7 +120,7 @@ function message() {
   if (drill) return running ? 'In play' : 'Ready'
   return running ? 'Returning the shuttle' : 'Ready to return'
 }
-async function init() {
+async function init(service?: Service) {
   if (initialized) return
   const [court, xml, contractBytes, actorBytes, engine] = await Promise.all([
     loadExact('/arena/side-on-badminton/rally.xml', ASSETS.rally),
@@ -140,7 +142,7 @@ async function init() {
   rally = createRally(engine, new TextDecoder().decode(court))
   snapshot = rally.snapshot(meta)
   drill = 'rally'
-  rally.reset({ drill, seed: 1 })
+  rally.reset({ drill, seed: 1, ...service })
   send({
     type: 'ready',
     meta,
@@ -153,7 +155,7 @@ async function init() {
 }
 async function command(c: WorkerCommand) {
   if (c.type === 'init') {
-    await init()
+    await init(c.service)
     return
   }
   if (!physics) throw Error('Physical solver not ready')
@@ -178,7 +180,7 @@ async function command(c: WorkerCommand) {
     running = c.type === 'start'
     paused = false
     if (drill) {
-      const options = { drill, seed: c.seed, policy: c.policy }
+      const options = { drill, seed: c.seed, policy: c.policy, ...c.service }
       rally.reset(options)
       rate = c.slow ? 0.5 : 1
       wallStarted = performance.now()

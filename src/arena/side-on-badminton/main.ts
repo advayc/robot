@@ -4,6 +4,7 @@ import { SideOnBadmintonView, type BadmintonCamera } from './renderer'
 import { initTraining } from './training'
 import { feedSeed } from './training-loop'
 import { DRILLS } from './rally.js'
+import { SinglesGame, names, type Service } from './match'
 import type { Drill, Policy, Frame, WorkerCommand, WorkerReply, RenderMeta } from './contract'
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById('bd-' + id) as T
 const feed = el<HTMLSelectElement>('feed'),
@@ -11,7 +12,7 @@ const feed = el<HTMLSelectElement>('feed'),
   slow = el<HTMLInputElement>('slow'),
   command = el<HTMLInputElement>('command'),
   canvas = el<HTMLCanvasElement>('canvas')
-const cameras: BadmintonCamera[] = ['wide', 'court', 'player', 'top', 'shuttle', 'grip-camera']
+const cameras: BadmintonCamera[] = ['wide', 'court', 'player', 'orange', 'top', 'shuttle', 'grip-camera']
 const buttons = ['start', 'pause', 'reset', 'command-run'].map((id) => el<HTMLButtonElement>(id))
 const replay = el<HTMLButtonElement>('replay')
 let view: SideOnBadmintonView | undefined,
@@ -28,43 +29,82 @@ let view: SideOnBadmintonView | undefined,
   displayStatus = 'loading',
   seed = 1,
   selectedPolicy: Policy | undefined,
+  game: SinglesGame | undefined = new SinglesGame(21),
+  service: Service | undefined = game.service,
+  betweenPoints = false,
+  nextPoint: number | undefined,
   blue = 0,
   orange = 0,
   round = 0
-const chosen = () => DRILLS.find((name) => name === mode.value)
+const chosen = () => (game ? 'rally' : DRILLS.find((name) => name === mode.value))
+function selectMode(value: string) {
+  mode.value = value
+  round = 0
+  game = value === 'game' ? new SinglesGame(21) : value === 'quick' ? new SinglesGame(5) : undefined
+  service = game?.service
+  counts()
+}
 const policyFor = initTraining((drill, trialSeed, policy) => {
   if (!ready) return
-  if (running) reset()
-  mode.value = drill
+  if (running || betweenPoints) reset()
+  selectMode(drill)
   seed = trialSeed
   selectedPolicy = policy
   canvas.scrollIntoView({ block: 'center' })
   start(true)
 })
 function status(state: string, text: string) {
+  if (state === displayStatus && el('status').textContent === text) return
   displayStatus = state
   el('status').dataset.state = state
   el('status').textContent = text
 }
+function serviceLabel({ server, serviceRight }: Service) {
+  return `${names[server]} serves · ${serviceRight ? 'Right' : 'Left'}`
+}
 function setButtons() {
   const drill = chosen()
   feed.hidden = !!drill
-  buttons[0].textContent = drill === 'rally' ? 'Play' : drill ? 'Hit' : 'Return'
-  const game = drill === 'rally'
-  el('left').textContent = game ? 'Blue' : drill ? 'In' : 'Returns'
-  el('middle').textContent = game ? 'Hits' : 'Attempts'
-  el('right').textContent = game ? 'Orange' : 'Misses'
-  feed.disabled = mode.disabled = slow.disabled = !ready || running
+  const rally = drill === 'rally'
+  el('player').textContent = rally ? 'Blue' : 'Player'
+  el('orange').hidden = !rally
+  if (!rally && el('orange').getAttribute('aria-pressed') === 'true') {
+    el('orange').setAttribute('aria-pressed', 'false')
+    el('player').setAttribute('aria-pressed', 'true')
+    view?.setCamera('player', false)
+  }
+  const over = game && game.winner !== null
+  const startLabel = rally ? 'Play' : drill ? 'Hit' : 'Return'
+  buttons[0].textContent = over ? 'New game' : betweenPoints ? 'Next' : startLabel
+  el('left').textContent = rally ? names[0] : drill ? 'In' : 'Returns'
+  el('middle').textContent = rally ? 'Hits' : 'Attempts'
+  el('right').textContent = rally ? names[1] : 'Misses'
+  const serving = replaying && running ? service : over ? undefined : game?.service
+  for (const [player, id] of ['left', 'right'].entries()) {
+    const label = el(id)
+    label.toggleAttribute('data-serving', serving?.server === player)
+    if (serving?.server === player) label.setAttribute('aria-label', serviceLabel(serving))
+    else label.removeAttribute('aria-label')
+  }
+  el('stage').hidden = !game || (replaying && running)
+  if (game) el('stage').textContent = betweenPoints ? serviceLabel(game.service) : game.situation
+  feed.disabled = slow.disabled = !ready || running
+  mode.disabled = !ready || (running && !game)
   el<HTMLInputElement>('trail').disabled = !ready
   for (const camera of cameras) el<HTMLButtonElement>(camera).disabled = !ready
   command.disabled = buttons[3].disabled = !ready
-  buttons[0].disabled = !ready || running
+  buttons[0].disabled = !ready || running || (betweenPoints && paused)
   replay.disabled = !ready || running || !recorded
-  buttons[1].disabled = !running
+  buttons[1].disabled = !running && !betweenPoints
   buttons[1].textContent = paused ? 'Resume' : 'Pause'
   buttons[2].disabled = !ready
 }
+function cancelNext() {
+  window.clearTimeout(nextPoint)
+  betweenPoints = false
+}
 function error(err: unknown) {
+  cancelNext()
   running = paused = ready = false
   status('error', 'Physics stopped')
   el('error').hidden = false
@@ -77,6 +117,7 @@ function post(message: WorkerCommand) {
 }
 function start(isReplay = false) {
   if (!ready || running) throw Error('Finish or reset the current physical attempt')
+  cancelNext()
   replaying = isReplay
   recorded = false
   running = true
@@ -84,6 +125,8 @@ function start(isReplay = false) {
   el('feedback').textContent = ''
   const drill = chosen()
   if (!isReplay) {
+    if (game && game.winner !== null) game = new SinglesGame(game.target)
+    service = game?.service
     seed = feedSeed(1, round)
     selectedPolicy = drill ? policyFor(drill) : undefined
   }
@@ -92,6 +135,7 @@ function start(isReplay = false) {
   post({
     type: 'start',
     drill,
+    service,
     seed,
     policy: selectedPolicy,
     attempt: ++attempt,
@@ -101,18 +145,22 @@ function start(isReplay = false) {
   })
   setButtons()
 }
-function reset(clear = false) {
+function reset(clear = false, modeChanged = false) {
   if (!ready) throw Error('Physical solver is loading')
+  cancelNext()
   running = paused = recorded = replaying = false
+  if (game || modeChanged) selectMode(mode.value)
   if (clear) {
     score = attempts = blue = orange = round = 0
     counts()
   }
   el('feedback').textContent = ''
+  seed = feedSeed(1, round)
   post({
     type: 'reset',
     drill: chosen(),
-    seed: feedSeed(1, round),
+    service,
+    seed,
     attempt: ++attempt,
     index: Number(feed.value),
     passive: mode.value === 'passive',
@@ -121,14 +169,22 @@ function reset(clear = false) {
   setButtons()
 }
 function pause() {
+  if (betweenPoints) {
+    if (paused) return start()
+    window.clearTimeout(nextPoint)
+    paused = true
+    status('paused', 'Paused')
+    setButtons()
+    return
+  }
   if (!running) throw Error('No return in progress')
   post({ type: paused ? 'resume' : 'pause' })
 }
 function counts(hits = 0) {
   if (chosen() === 'rally') {
-    el('score').textContent = String(blue)
+    el('score').textContent = String(game?.points[0] ?? blue)
     el('attempts').textContent = String(hits)
-    el('misses').textContent = String(orange)
+    el('misses').textContent = String(game?.points[1] ?? orange)
     return
   }
   el('score').textContent = String(score)
@@ -136,6 +192,7 @@ function counts(hits = 0) {
   el('misses').textContent = String(attempts - score)
 }
 function read(frame: Frame) {
+  const previousHits = lastFrame?.result.episodes
   lastFrame = frame
   view?.update(frame)
   const r = frame.result
@@ -166,20 +223,19 @@ function read(frame: Frame) {
   el('contact').hidden = !!frame.point && !frame.point.stroke
   if (frame.point) {
     const point = frame.point
+    const stroke = point.airborne && point.stroke === 'smash' ? 'jump smash' : point.stroke
     canvas.dataset.hits = String(r.episodes)
     canvas.dataset.winner = point.winner === null ? '' : String(point.winner)
     canvas.dataset.seed = String(seed)
     delete canvas.dataset.gripRetained
     delete canvas.dataset.recovered
     delete canvas.dataset.energyValid
-    el('contact').textContent = point.stroke
-      ? point.stroke[0].toUpperCase() + point.stroke.slice(1)
-      : 'Ready'
+    el('contact').textContent = stroke ? stroke[0].toUpperCase() + stroke.slice(1) : 'Ready'
     el('impact').textContent = point.speed ? point.speed.toFixed(1) + ' m/s' : '—'
     if (frame.drill === 'rally') {
-      counts(r.episodes)
-      if (!replaying && running && !paused && point.stroke && !frame.finished) {
-        status('running', (point.player === 0 ? 'Blue' : 'Orange') + ' · ' + point.stroke)
+      if (previousHits !== r.episodes) counts(r.episodes)
+      if (!replaying && running && !paused && stroke && !frame.finished) {
+        status('running', names[point.player] + ' · ' + stroke)
       }
     }
   } else {
@@ -191,7 +247,8 @@ function read(frame: Frame) {
     recorded = true
     if (!replaying) {
       if (frame.drill) round++
-      if (frame.drill === 'rally') {
+      if (game) game.award(frame.point?.winner ?? null)
+      else if (frame.drill === 'rally') {
         if (frame.point?.winner === 0) blue++
         if (frame.point?.winner === 1) orange++
       } else {
@@ -217,18 +274,12 @@ feed.addEventListener('change', () => safely(() => reset()))
 slow.addEventListener('change', () => {
   if (lastFrame?.time === 0) read(lastFrame)
 })
-mode.addEventListener('change', () =>
-  safely(() => {
-    round = 0
-    counts()
-    reset()
-  }),
-)
+mode.addEventListener('change', () => safely(() => reset(false, true)))
 el<HTMLInputElement>('trail').addEventListener('change', (ev) =>
   view?.setTrail((ev.target as HTMLInputElement).checked),
 )
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && running && !paused) post({ type: 'pause' })
+  if (document.hidden && (running || betweenPoints) && !paused) pause()
 })
 for (const camera of cameras)
   el(camera).addEventListener('click', () => {
@@ -243,24 +294,24 @@ el('coach').addEventListener('submit', (ev) => {
       .trim()
       .replace(/[.!?]+$/, '')
       .replace(/\s+/g, ' ')
-    if (DRILLS.includes(c as Drill) || c === 'start') {
+    if (DRILLS.includes(c as Drill) || c === 'game' || c === 'quick' || c === 'start') {
       if (running) throw Error('Finish or reset this point.')
-      if (c !== 'start') mode.value = c
+      if (c !== 'start' && c !== mode.value) selectMode(c)
       start()
     } else if (['return', 'return the shuttle', 'hit the shuttle'].includes(c)) {
       if (running) throw Error('Finish or reset the current return.')
-      mode.value = 'active'
+      selectMode('active')
       start()
     } else if (['passive', 'passive control'].includes(c)) {
       if (running) throw Error('Finish or reset the current return.')
-      mode.value = 'passive'
+      selectMode('passive')
       start()
     } else if (c === 'pause' || c === 'resume') {
       if ((c === 'pause' && paused) || (c === 'resume' && !paused))
         throw Error('Already ' + (paused ? 'paused' : 'running'))
       pause()
     } else if (c === 'reset' || c === 'new session') reset(c === 'new session')
-    else throw Error('Try rally, a shot name, return, pause, resume or reset.')
+    else throw Error('Try game, rally, a shot name, return, pause, resume or reset.')
     el('feedback').textContent = ''
   })
 })
@@ -274,7 +325,7 @@ async function onReady(meta: RenderMeta, labels: string[]) {
   }
   ready = true
   if (lastFrame) view.update(lastFrame)
-  status('ready', 'Ready to rally')
+  status('ready', game ? serviceLabel(game.service) : 'Ready to rally')
   setButtons()
   const draw = (now: number) => {
     view?.render(now)
@@ -301,23 +352,34 @@ try {
         running = paused = true
       } else if (data.state === 'finished') {
         running = paused = false
+        if (!replaying && game?.winner === null) {
+          betweenPoints = true
+          if (document.hidden) paused = true
+          else nextPoint = window.setTimeout(() => safely(start), 2000)
+        }
       } else if (data.state === 'ready' && ready) running = paused = false
       if (ready || displayStatus !== 'loading') {
         if (replaying && data.state === 'running') status(data.state, 'Slow replay')
         else if (replaying && data.state === 'finished') status(data.state, 'Replay complete')
+        else if (betweenPoints && paused) status('paused', 'Paused')
+        else if (game && data.state === 'finished' && game.winner !== null)
+          status(data.state, `${names[game.winner]} wins`)
+        else if (game && (data.state === 'ready' || data.state === 'running'))
+          status(data.state, serviceLabel(game.service))
         else status(data.state, data.message)
       }
       setButtons()
     }
   }
   worker.onerror = (ev) => error(ev.message || 'Physical worker failed')
-  post({ type: 'init' })
+  post({ type: 'init', service })
   setButtons()
 } catch (e) {
   error(e)
 }
 window.addEventListener('pagehide', (event) => {
   if (event.persisted) return
+  cancelNext()
   worker?.terminate()
   view?.dispose()
 })

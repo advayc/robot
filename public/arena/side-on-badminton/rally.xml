@@ -10,7 +10,7 @@
       <inertial pos="0 0 -0.07605" quat="1 0 -0.000399148 0" mass="3.813" diaginertia="0.010549 0.0093089 0.0079184" />
       <joint name="cross0" type="slide" axis="0.296280873 -0.955100856 0" />
       <joint name="depth0" type="slide" axis="0.955100856 0.296280873 0" />
-      <joint name="rise0" type="slide" axis="0 0 1" range="-.14 .065" />
+      <joint name="rise0" type="slide" axis="0 0 1" range="-.14 .38" />
       <geom name="pelvis_collision0" size="0.07" pos="0 0 -0.08" type="sphere" condim="1" priority="0" contype="0" conaffinity="4" />
       <body name="left_hip_pitch_link0" pos="0 0.064452 -0.1027">
         <inertial pos="0.002741 0.047791 -0.02606" quat="0.954862 0.293964 0.0302556 0.030122" mass="1.35" diaginertia="0.00181517 0.00153422 0.00116212" />
@@ -239,7 +239,7 @@
       <inertial pos="0 0 -0.07605" quat="1 0 -0.000399148 0" mass="3.813" diaginertia="0.010549 0.0093089 0.0079184" />
       <joint name="cross1" type="slide" axis="0.296280873 -0.955100856 0" />
       <joint name="depth1" type="slide" axis="0.955100856 0.296280873 0" />
-      <joint name="rise1" type="slide" axis="0 0 1" range="-.14 .065" />
+      <joint name="rise1" type="slide" axis="0 0 1" range="-.14 .38" />
       <geom name="pelvis_collision1" size="0.07" pos="0 0 -0.08" type="sphere" condim="1" priority="0" contype="0" conaffinity="4" />
       <body name="left_hip_pitch_link1" pos="0 0.064452 -0.1027">
         <inertial pos="0.002741 0.047791 -0.02606" quat="0.954862 0.293964 0.0302556 0.030122" mass="1.35" diaginertia="0.00181517 0.00153422 0.00116212" />

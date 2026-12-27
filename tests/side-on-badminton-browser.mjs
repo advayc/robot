@@ -39,12 +39,66 @@ try {
   )
   const canvas = page.locator('#bd-canvas')
   assert.equal(await canvas.getAttribute('data-equipment-visual'), 'open-16-feather-shuttle-woven-racket')
-  assert.equal(await page.locator('#bd-mode').inputValue(), 'rally')
+  assert.equal(await page.locator('#bd-mode').inputValue(), 'game')
+  assert.equal(await page.locator('#bd-status').textContent(), 'Blue serves · Right')
+  assert.equal(await page.locator('#bd-stage').textContent(), 'Game to 21')
   assert.equal(await canvas.getAttribute('data-players'), '2')
   assert.equal(await canvas.getAttribute('data-actual-finger-bodies'), '28')
   assert.equal(await canvas.getAttribute('data-mapped-cad-bodies'), '88')
   if (process.env.SIDE_ON_BADMINTON_SCREENSHOT)
     await page.screenshot({ path: process.env.SIDE_ON_BADMINTON_SCREENSHOT })
+  const endOfPoint = (seed) =>
+    page.waitForFunction(
+      (expected) =>
+        document.querySelector('#bd-canvas')?.dataset.seed === String(expected) &&
+        document.querySelector('#bd-status')?.dataset.state === 'finished',
+      seed,
+      { polling: 40 },
+    )
+  const score = () =>
+    page.locator('#bd-score, #bd-misses').evaluateAll((nodes) => nodes.map((n) => Number(n.textContent)))
+  await page.locator('#bd-orange').click()
+  await page.locator('#bd-start').click()
+  await page.waitForFunction(
+    () => document.querySelector('#bd-contact')?.textContent === 'Jump smash',
+    undefined,
+    { polling: 30 },
+  )
+  assert.equal(await page.locator('#bd-orange').getAttribute('aria-pressed'), 'true')
+  await endOfPoint(1)
+  const firstWinner = Number(await canvas.getAttribute('data-winner'))
+  const serverName = ['Blue', 'Orange'][firstWinner]
+  assert.deepEqual(await score(), firstWinner === 0 ? [1, 0] : [0, 1])
+  assert.equal(await page.locator('#bd-stage').textContent(), `${serverName} serves · Left`)
+  await page.waitForFunction(
+    (expected) =>
+      document.querySelector('#bd-canvas')?.dataset.seed === '35180' &&
+      document.querySelector('#bd-status')?.textContent === expected,
+    `${serverName} · serve`,
+    { polling: 40 },
+  )
+  await page.locator('#bd-court').click()
+  await endOfPoint(35180)
+  // The break lasts two seconds. Avoid waiting for two more WebGL frames
+  // for Playwright's pointer stability check before dispatching the click.
+  await page.locator('#bd-pause').evaluate((button) => button.click())
+  assert.equal(await page.locator('#bd-status').getAttribute('data-state'), 'paused')
+  const [blue, orange] = await score()
+  assert.equal(blue + orange, 2)
+  await page.waitForTimeout(2100)
+  assert.equal(await canvas.getAttribute('data-seed'), '35180')
+  await page.locator('#bd-pause').click()
+  await page.waitForFunction(() => document.querySelector('#bd-canvas')?.dataset.seed === '70359')
+  await page.locator('#bd-reset').click()
+  await page.waitForFunction(() => document.querySelector('#bd-status')?.dataset.state === 'ready')
+  assert.deepEqual(await score(), [0, 0])
+  await page.locator('#bd-mode').selectOption('quick')
+  assert.equal(await page.locator('#bd-stage').textContent(), 'Game to 5')
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const id of ['score', 'attempts', 'misses']) assert.ok(await page.locator('#bd-' + id).isVisible())
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.locator('#bd-mode').selectOption('rally')
   await page.locator('#bd-start').click()
   await page.waitForFunction(() => document.querySelector('#bd-status')?.dataset.state === 'finished')
   const hits = Number(await canvas.getAttribute('data-hits'))

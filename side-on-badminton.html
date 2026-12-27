@@ -7,7 +7,7 @@
     <title>Robot · G1 Badminton</title>
     <meta
       name="description"
-      content="Play a two-robot rally, practice eight shots and train racket contact in MuJoCo."
+      content="Watch two G1 robots play singles, practice eight shots and train racket contact in MuJoCo."
     />
   </head>
   <body>
@@ -50,6 +50,7 @@
           <div class="gym-overlay">
             <div class="gym-player">
               <span id="bd-status" role="status" data-state="loading">Loading court…</span>
+              <span id="bd-stage" hidden></span>
             </div>
             <dl class="gym-score" aria-label="Physical scoreboard">
               <div>
@@ -78,7 +79,8 @@
             </div>
             <div class="gym-camera" aria-label="Gym camera">
               <button type="button" disabled id="bd-court" aria-pressed="true">Court</button
-              ><button type="button" disabled id="bd-player" aria-pressed="false">Player</button
+              ><button type="button" disabled id="bd-player" aria-pressed="false">Blue</button
+              ><button type="button" disabled id="bd-orange" aria-pressed="false">Orange</button
               ><button type="button" disabled id="bd-grip-camera" aria-pressed="false">Grip</button
               ><button type="button" disabled id="bd-shuttle" aria-pressed="false">Shuttle</button
               ><button type="button" disabled id="bd-wide" aria-pressed="false">Wide</button
@@ -90,9 +92,13 @@
           <div class="gym-actions">
             <label class="visually-hidden" for="bd-feed">Shuttle feed</label
             ><select id="bd-feed" disabled hidden></select
-            ><label class="visually-hidden" for="bd-mode">Practice mode</label
+            ><label class="visually-hidden" for="bd-mode">Game or practice</label
             ><select id="bd-mode" disabled>
-              <option value="rally">Full rally</option>
+              <optgroup label="Singles">
+                <option value="game">Game to 21</option>
+                <option value="quick">Quick game to 5</option>
+                <option value="rally">Full rally</option>
+              </optgroup>
               <optgroup label="Practice">
                 <option value="serve">Serve</option>
                 <option value="drive">Drive</option>
@@ -100,7 +106,7 @@
                 <option value="backhand">Backhand</option>
                 <option value="clear">Overhead clear</option>
                 <option value="drop">Drop</option>
-                <option value="smash">Smash</option>
+                <option value="smash">Jump smash</option>
                 <option value="net">Net shot</option>
               </optgroup>
               <optgroup label="Free-grip lab">
@@ -124,16 +130,17 @@
       <details class="practice-notes">
         <summary>How it works</summary>
         <div>
+          <p>Win by two at 20-all. At 29-all the next point wins. Quick games end at five.</p>
           <p>
-            Watch the footwork in Player view. Both robots use trained steps, balance supports and fixed
-            grips. MuJoCo resolves shoe and racket contact.
+            Follow Blue or Orange to see the footwork. Both robots use balance supports and fixed grips.
+            MuJoCo simulates each step and hit.
           </p>
           <form id="bd-coach" aria-label="Local physical skill command">
             <label class="visually-hidden" for="bd-command">Coach instruction</label
             ><input
               id="bd-command"
               autocomplete="off"
-              placeholder="Try “rally” or “smash”"
+              placeholder="Try “game” or “smash”"
               maxlength="90"
               disabled
             /><button class="button" id="bd-command-run" type="submit" disabled>Run</button>

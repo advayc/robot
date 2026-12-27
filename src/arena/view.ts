@@ -18,7 +18,11 @@ export function geometry(type: number, size: number[]) {
   throw new Error('Unsupported sports geometry type ' + type)
 }
 
-function canvasTexture(width: number, height: number, draw: (ctx: CanvasRenderingContext2D) => void) {
+export function canvasTexture(
+  width: number,
+  height: number,
+  draw: (ctx: CanvasRenderingContext2D) => void,
+) {
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height

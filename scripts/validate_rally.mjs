@@ -64,6 +64,7 @@ try {
   const report = {
     modelSHA256: sha(xml),
     policySHA256: sha(weights),
+    smashSHA256: sha(readFileSync('src/arena/side-on-badminton/smash.json')),
     footworkSHA256: sha(readFileSync('src/arena/side-on-badminton/gait.json')),
     calibrationSHA256: sha(settings),
     seeds,

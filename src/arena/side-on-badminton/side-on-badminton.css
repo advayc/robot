@@ -11,6 +11,22 @@
 #bd-status[data-state='error'] {
   color: #ffb9a4;
 }
+#bd-stage {
+  font: 550 0.7rem/1.3 var(--body);
+}
+#bd-left[data-serving]::after,
+#bd-right[data-serving]::after {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.25rem;
+  border-radius: 50%;
+  background: #8ecbff;
+}
+#bd-right[data-serving]::after {
+  background: #ffb774;
+}
 #bd-speed[data-realtime='false'] {
   color: #ffdb9d;
 }
@@ -30,5 +46,21 @@
     grid-column: 1 / -1;
     width: 100%;
     min-width: 0;
+  }
+}
+@media (max-width: 23rem) {
+  .showcase.side-on-badminton-page .gym-score > div {
+    display: flex;
+    flex-direction: column;
+  }
+  #bd-stage {
+    font-size: 0.62rem;
+  }
+}
+
+@media (max-width: 26rem) {
+  .showcase.side-on-badminton-page .gym-camera button {
+    padding-inline: clamp(0.17rem, calc((100vw - 16rem) / 15), 0.48rem);
+    font-size: 0.68rem;
   }
 }

@@ -14,6 +14,9 @@ function blend(t) {
 
 // [pelvis drop, right-foot advance] in metres, relative to the ready stance.
 export const READY = [0, 0]
+// Widen the base and stay low as the opponent strikes. The trained gait
+// receives the same two stance features. Foot placement sets the span.
+export const SPLIT = [-0.034, 0.022, 0.195]
 export function plant(forward, backhand, overhead) {
   const approach = clamp(forward / 0.72, -1, 1)
   if (overhead) return [0.007, -0.042]
@@ -28,8 +31,10 @@ export function features(dx, dy, seconds, start = READY, finish = READY) {
     seconds,
     distance / seconds,
     (0.955 * dx - 0.296 * dy) / Math.max(0.01, distance),
-    ...start,
-    ...finish,
+    start[0],
+    start[1],
+    finish[0],
+    finish[1],
   ]
 }
 
@@ -56,7 +61,7 @@ function schedule(from, to, seconds, action, start, finish) {
           Math.round(length / (0.283 - 0.062 * Math.abs(lateral) + 0.05 * stride)),
           Math.ceil((length * Math.abs(lateral)) / 0.27),
         )
-  const intensity = Math.min(1, length / 0.26)
+  const intensity = Math.min(1, Math.max(length / 0.26, start[2] || finish[2] ? 0.44 : 0))
   const lift = (0.057 + 0.021 * clearance) * intensity
   const lead = lateral >= 0 ? 1 : 0
   const feet = [[], []]
@@ -65,7 +70,7 @@ function schedule(from, to, seconds, action, start, finish) {
     const sign = foot === 0 ? -1 : 1
     const spread =
       p === 0 || p === 1
-        ? 0.157
+        ? ((p === 0 ? start : finish)[2] ?? 0.157)
         : Math.max(0.123 + 0.026 * width, (0.095 + (length * Math.abs(lateral)) / (n - 1)) * 0.5)
     const advance = p === 0 ? start[1] : p === 1 ? finish[1] : 0
     // Keep the trailing ankle within its pitch range on long fore-aft
@@ -202,16 +207,63 @@ export function footwork(engine, m, probe, solve) {
       for (let foot = 0; foot < 2; foot++) leg(q, foot, soles[foot])
       keys.push([t0 + s * duration, q, new Array(LOWER_DOF).fill(0), load])
     }
+    return tangents(keys, duration)
+  }
+  function tangents(keys, duration) {
+    const count = keys.length - 1
     for (let i = 1; i < count; i++) {
       keys[i][2] = keys[i + 1][1].map((x, j) => ((x - keys[i - 1][1][j]) * count) / (2 * duration))
     }
     probe.qpos.set(stance)
     return keys
   }
+  // A planted countermovement and extension launch the robot. While airborne,
+  // the leg targets trade places and the vertical slide is unpowered.
+  function jump(at, hit, launch) {
+    const release = hit - 0.17
+    // Measured extension-to-flight timing for the G1. This schedules knee
+    // flexion, while MuJoCo determines the actual takeoff and touchdown.
+    const span = 0.145 * launch
+    const land = release + span
+    const start = release - 0.31
+    const end = land + 0.31
+    const keys = []
+    const high = 0.014
+    const low = -0.086
+    const push = (2 * (high - low)) / launch
+    const count = Math.ceil((end - start) / 0.009)
+    for (let i = 0; i <= count; i++) {
+      const t = start + ((end - start) * i) / count
+      const u = Math.min(t - release, land - t)
+      const flight = clamp((t - release) / (land - release), 0, 1)
+      const swap = blend(flight)
+      const tuck = Math.sin(Math.PI * flight) ** 2
+      const rise =
+        u < -push
+          ? low * blend((u + 0.31) / (0.31 - push))
+          : u < 0
+            ? low + (high - low) * ((u + push) / push) ** 2
+            : high + 4.905 * u * (span - u)
+      const q = stance.slice()
+      q.splice(0, 3, ...at, rise)
+      for (let foot = 0; foot < 2; foot++) {
+        const sign = 2 * foot - 1
+        const sole = [
+          at[0] + 0.157 * sign,
+          at[1] + 0.012 + sign * (-0.039 + 0.11 * swap - 0.056 * tuck),
+          Math.max(0, rise - high) + (foot ? 0.066 : 0.098) * tuck,
+        ]
+        leg(q, foot, sole)
+        q[7 + 6 * foot] += 0.36 * tuck
+      }
+      keys.push([t, q, new Array(LOWER_DOF).fill(0), 0.5])
+    }
+    return { keys: tangents(keys, end - start), start, end, release, land }
+  }
   // Map the desired normal loads back to joint torque using J_z transposed.
   // Actual normal force and traction come from the MuJoCo floor contacts.
   const weight = m.body_subtreemass[1] * 9.81
-  function support(d, tau, player, path) {
+  function support(d, tau, player, path, leap) {
     let load = 0.5
     if (path && path.length > 1 && d.time > path[0][0] && d.time < path.at(-1)[0]) {
       const i = ((d.time - path[0][0]) / (path.at(-1)[0] - path[0][0])) * (path.length - 1)
@@ -222,7 +274,12 @@ export function footwork(engine, m, probe, solve) {
       P = d.geom_xpos,
       A = d.xanchor,
       U = d.xaxis
-    const force = 0.88 * weight
+    let force = 0.88 * weight
+    if (leap) {
+      // Unload during flight and ramp knee braking over 18 ms at touchdown.
+      const phase = d.time < leap.release ? 1 : blend((d.time - leap.land + 0.004) / 0.018)
+      force = clamp(tau[base + 2] + d.qfrc_bias[base + 2], 0, 1120) * phase
+    }
     tau[base + 2] -= force
     for (let foot = 0; foot < 2; foot++) {
       const f = force * (foot === 0 ? load : 1 - load)
@@ -237,5 +294,5 @@ export function footwork(engine, m, probe, solve) {
     jp.delete()
     jr.delete()
   }
-  return { steps, stance, support, close }
+  return { jump, steps, stance, support, close }
 }

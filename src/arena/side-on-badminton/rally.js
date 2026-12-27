@@ -1,4 +1,6 @@
-import { footwork, plant, READY, PLAYER_DOF, SHUTTLE_OFFSET, LOWER_DOF } from './footwork.js'
+import attack from './smash.json' with { type: 'json' }
+import { block, blockIntercept, defense } from './defense.js'
+import { footwork, plant, READY, SPLIT, PLAYER_DOF, SHUTTLE_OFFSET, LOWER_DOF } from './footwork.js'
 import impact from './impact.json' with { type: 'json' }
 import calibration from '../../../reports/sports/badminton-learning/racket-calibration.json' with { type: 'json' }
 
@@ -42,6 +44,37 @@ function solve(J, e, damping = 0.003) {
   return J[0].map((_, k) => A.reduce((s, r, i) => s + r.at(-1) * J[i][k], 0))
 }
 
+// Match the trained normal speed and jump to the predicted interception.
+// For a shorter lift, turn a steeper angle down into the open court.
+export function smashVelocity(p, target) {
+  const depth = 1 - p[1]
+  const slope = clamp((target[0] - p[0]) / (target[1] - p[1]), -0.24, 0.24)
+  const speed = 11.72 / Math.hypot(1, slope)
+  return [speed * slope, speed, clamp(-1.24 + 1.22 * (depth - 1.16), -1.55, -0.61)]
+}
+export function attackAction(p, incoming, target, policy = ZERO) {
+  const outgoing = smashVelocity(p, target)
+  const h = infer(attack, [p[2], ...incoming, ...outgoing])
+  const a = h.map((x, i) => attack.bias[i] + attack.unit[i] * x)
+  return [
+    clamp(a[0] + policy.yaw, -0.23, 0.29),
+    clamp(a[1] + policy.pitch, 0.005, 0.245),
+    clamp(a[2] + policy.power, 7.15, 8.95),
+    // Keep both feet inside the tested landing window for the scissor step.
+    clamp(a[3], 2.408, 2.474),
+  ]
+}
+function infer(model, inputs) {
+  let h = inputs.map((x, i) => (x - model.center[i]) / model.scale[i])
+  for (const { weights, bias } of model.layers) {
+    const last = weights.length === model.unit.length
+    h = weights.map((row, i) => {
+      const y = dot(row, h) + bias[i]
+      return last ? y : Math.tanh(y)
+    })
+  }
+  return h
+}
 const ZERO = { pitch: 0, yaw: 0, power: 0 }
 const xyz = (x, j) => Array.from(x.subarray(j, j + 3))
 const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0)
@@ -90,12 +123,7 @@ export function predictImpact(position, incoming, outgoing, policy = ZERO) {
     Math.atan2(n[2], Math.hypot(n[0], n[1])),
     dot(n, incoming) + impulse / 1.49,
   ]
-  let h = [...position, ...incoming, ...outgoing].map((x, i) => (x - impact.center[i]) / impact.scale[i])
-  for (const { weights, bias } of impact.layers)
-    h = weights.map((w, i) => {
-      const y = dot(w, h) + bias[i]
-      return weights.length === 3 ? y : Math.tanh(y)
-    })
+  const h = infer(impact, [...position, ...incoming, ...outgoing])
   const action = h.map((x, i) => base[i] + x * impact.unit[i])
   return [
     clamp(action[0] + policy.yaw, -0.65, 0.65),
@@ -146,35 +174,52 @@ export function createRally(engine, xml, presets = calibration.settings) {
     }
     return J
   }
-  function plan(intercept, [yaw, pitch, speed]) {
+  function plan(intercept, [yaw, pitch, speed], jumpShot = false, lunge = false) {
     const n = [Math.sin(yaw) * Math.cos(pitch), Math.cos(yaw) * Math.cos(pitch), Math.sin(pitch)]
     const target = [...intercept.map((p, i) => p - 0.021 * n[i]), ...n]
     const q = [...strike]
-    if (intercept[0] < 0.05) q.splice(10, 7, ...backhand)
+    if (lunge) q.splice(0, 7, 0.21, -0.048, 0.205, 0.52, 0.83, -0.24, 1.05)
+    if (jumpShot) q.splice(10, 7, -2.63, -0.55, -0.32, 1.29, 0.07, 1.1, -0.46)
+    else if (intercept[0] < 0.05) q.splice(10, 7, ...backhand)
     else if (intercept[2] > 1.36) q.splice(10, 7, ...overhead)
     for (let j = 0; j < 8; j++) {
       const x = kinematics(q)
       const err = x.map((v, i) => target[i] - v)
       if (norm(err) < 1e-5) break
-      const dq = solve(jacobian(q, x, 10), err)
+      const dq = solve(jacobian(q, x, jumpShot ? 0 : 10), err)
+      if (jumpShot) for (let i = 0; i < 3; i++) q[i] = clamp(q[i] + dq[i], -0.29, 0.29)
       for (let i = 10; i < 17; i++)
         q[i] = clamp(
-          q[i] + dq[i - 10],
+          q[i] + dq[jumpShot ? i : i - 10],
           m.jnt_range[2 * LOWER_DOF + i * 2] + 0.1,
           m.jnt_range[2 * LOWER_DOF + i * 2 + 1] - 0.1,
         )
     }
     const x = kinematics(q)
     const J = jacobian(q, x, 0).slice(0, 3)
-    const residual = n.map((v, i) => v * speed - rate.reduce((s, r, j) => s + r * J[i][j], 0))
-    const v = [
-      ...rate,
-      ...solve(
-        J.map((r) => r.slice(10)),
-        residual,
-        0.002,
-      ),
-    ].map((x) => clamp(x, -16, 16))
+    // A smash only constrains speed along the string-bed normal, leaving
+    // the shoulder and elbow free to swing through a near-extended pose.
+    const v = [...rate]
+    if (!jumpShot) {
+      const residual = n.map((v, i) => v * speed - rate.reduce((s, r, j) => s + r * J[i][j], 0))
+      v.push(
+        ...solve(
+          J.map((r) => r.slice(10)),
+          residual,
+          0.002,
+        ).map((x) => clamp(x, -16, 16)),
+      )
+    } else {
+      const proj = J[0].map((_, i) => J.reduce((s, r, j) => s + r[i] * n[j], 0))
+      const bias = [0.33, 0.35, 0.15, 0.49, 0.21, 0.12, 0.07]
+      const scale =
+        (speed - dot(proj.slice(0, 10), rate)) /
+        dot(
+          bias,
+          proj.slice(10).map((x) => x * x),
+        )
+      for (let j = 10; j < 17; j++) v[j] = clamp(scale * bias[j - 10] * proj[j], -16, 16)
+    }
     const reach = (amount) =>
       q.map((p, i) =>
         clamp(
@@ -195,10 +240,37 @@ export function createRally(engine, xml, presets = calibration.settings) {
       ],
     }
   }
-  const { steps, stance, support, close: releaseFeet } = footwork(engine, m, probe, solve)
+  const { jump, steps, stance, support, close: releaseFeet } = footwork(engine, m, probe, solve)
+  function smash(at, hit, action) {
+    const motion = plan([0.155, -0.74, 1.702], action, true)
+    const { q, keys } = motion
+    keys[0][0] = -0.63
+    const load = keys[1][1]
+    keys[1][0] = -0.213
+    load.splice(0, 7, -0.27, -0.04, -0.042, -0.91, 0.48, 0.1, 0.4)
+    load[10] = -2.62
+    load[11] = -0.86
+    load[12] = -0.72
+    load[13] = 0.36
+    keys[3][0] = 0.155
+    keys[3][1] = q.map((x, j) => x + (keys[3][1][j] - x) * 0.89)
+    keys.splice(4, 0, [
+      0.36,
+      [0.5, 0.05, 0.31, 0.31, 0.36, 0.2, 0.75, 0.15, 0, 0, -1.73, 0.08, 0.23, 1.57, 0.42, 0.5, -0.22],
+      zero,
+    ])
+    const leap = jump(at, hit, action[3])
+    return { ...motion, hit, leap, finish: [0, 0.11], stroke: 'smash', action }
+  }
+  function motionAt(player, time) {
+    const motion = motions[player]
+    return motion?.previous && time < motion.previous.leap.end ? motion.previous : motion
+  }
   function target(player, time) {
     const base = PLAYER_DOF * player
-    const path = motions[player]?.path
+    const motion = motionAt(player, time)
+    const leap = motion?.leap
+    const path = leap && time >= leap.start ? leap.keys : motion?.path
     if (path && time < path.at(-1)[0] && time >= path[0][0]) spline(path, time, base)
     else {
       goal.set(path ? path[time < path[0][0] ? 0 : path.length - 1][1] : stance, base)
@@ -206,7 +278,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
       acc.fill(0, base, base + LOWER_DOF)
     }
     const start = base + LOWER_DOF
-    const { keys, hit } = motions[player] ?? {}
+    const { keys, hit } = motion ?? {}
     const t = time - hit
     if (!keys || t < keys[0][0] || t >= keys.at(-1)[0]) {
       goal.set(guard, start)
@@ -260,24 +332,45 @@ export function createRally(engine, xml, presets = calibration.settings) {
   // Feeding all tracking errors through the coupled inertia matrix lets a
   // clipped hip motor drive a light ankle away from its target.
   const gains = [30, 30, 26, 0.17, 0.24, 0.033, 0.085, 0.01, 0.007, 0.17, 0.24, 0.033, 0.085, 0.01, 0.007]
+  const swingGain = [
+    0.13, 0.26, 0.25, 0.07, 0.07, 0.017, 0.03, 0.006, 0.006, 0.006, 0.1, 0.08, 0.025, 0.05, 0.009, 0.009,
+    0.009,
+  ]
   const feedback = new Float64Array(SHUTTLE_OFFSET)
   function control() {
     target(0, d.time)
     target(1, d.time)
     const q = d.qpos,
       v = d.qvel
+    const near = motionAt(0, d.time),
+      far = motionAt(1, d.time)
     for (let i = 0; i < SHUTTLE_OFFSET; i++) {
       const j = i % PLAYER_DOF
+      const motion = i < PLAYER_DOF ? near : far
       const correction = 180 * (vel[i] - v[i]) + 8100 * (goal[i] - q[i])
       acceleration[i] = acc[i] + (j < LOWER_DOF ? 0 : correction)
       if (j < LOWER_DOF) feedback[i] = gains[j] * correction
+      // The standing clear needs full coupled acceleration through the overhead
+      // swing. Clipping it can trap the cork against the rising racket face.
+      else if (motion?.leap || (motion?.stroke !== 'clear' && Math.abs(correction) > 180)) {
+        acceleration[i] = acc[i] + clamp(0.9 * correction, -180, 180)
+        feedback[i] = 0.22 * swingGain[j - LOWER_DOF] * correction
+      } else feedback[i] = 0
     }
     engine.mj_mulM(m, d, torque, acceleration)
     const tau = torque.GetView(),
       bias = d.qfrc_bias,
       ctrl = d.ctrl
-    for (let player = 0; player < 2; player++) support(d, tau, player, motions[player]?.path)
+    for (let player = 0; player < 2; player++) {
+      const { path, leap } = (player === 0 ? near : far) ?? {}
+      const jumping = leap && d.time >= leap.start && d.time <= leap.end
+      support(d, tau, player, jumping ? leap.keys : path, jumping ? leap : undefined)
+    }
     for (let i = 0; i < SHUTTLE_OFFSET; i++) ctrl[i] = tau[i] + bias[i] + feedback[i]
+    for (let player = 0; player < 2; player++) {
+      const { leap } = (player === 0 ? near : far) ?? {}
+      if (leap && d.time >= leap.start && d.time <= leap.end) ctrl[PLAYER_DOF * player + 2] = 0
+    }
   }
   function drag() {
     const v = d.qvel,
@@ -319,7 +412,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
     d.qpos.set(pos, SHUTTLE_OFFSET)
     const n = v.map((x) => -x / norm(v)),
       w = Math.sqrt(0.5 * (1 + n[2]))
-    d.qpos.set([w, -n[1] / (2 * w), n[0] / (2 * w), 0], SHUTTLE_OFFSET + 3)
+    d.qpos.set(w === 0 ? [0, 1, 0, 0] : [w, -n[1] / (2 * w), n[0] / (2 * w), 0], SHUTTLE_OFFSET + 3)
     d.qvel.set(v, SHUTTLE_OFFSET)
     engine.mj_forward(m, d)
   }
@@ -350,60 +443,89 @@ export function createRally(engine, xml, presets = calibration.settings) {
     const side = 1 - 2 * player
     const p = local(position, side),
       incoming = vector(velocity, side)
+    // An early counter can arrive while the attacker is still landing.
+    // Finish absorbing the impact before starting another approach.
+    const prior = motions[player]
+    const previous = prior?.leap && prior.hit + prior.keys.at(-1)[0] > d.time ? prior : undefined
+    const start = previous ? Math.max(previous.leap.end, d.time) : d.time
+    const current = previous
+      ? previous.leap.keys.at(-1)[1].slice(0, 2)
+      : Array.from(d.qpos.slice(PLAYER_DOF * player, PLAYER_DOF * player + 2))
+    const counter = stroke === 'block' ? defense(p, current) : undefined
+    const jumping = stroke === 'smash'
+    const lunge = !initial && !counter && p[1] > -0.22 && p[2] < 1.34 && stroke !== 'backhand'
     const reach =
-      stroke === 'clear'
-        ? [0.34, 0.16]
-        : stroke === 'smash'
-          ? [0.29, 0.2]
-          : stroke === 'backhand'
-            ? [-0.19, 0.44]
-            : p[2] > 1.36
-              ? [0.29, 0.195]
-              : [0.635, 0.31]
+      counter?.reach ??
+      (jumping
+        ? [0.29, 0.22]
+        : lunge
+          ? [0.52, 0.476]
+          : stroke === 'clear'
+            ? [0.34, 0.16]
+            : stroke === 'backhand'
+              ? [-0.19, 0.44]
+              : p[2] > 1.36
+                ? [0.29, 0.195]
+                : [0.635, 0.31])
     const offset = [p[0] + 0.135 - reach[0], p[1] + 0.96 - reach[1]]
-    const travel = hit - d.time
-    const current = Array.from(d.qpos.slice(PLAYER_DOF * player, PLAYER_DOF * player + 2))
+    const travel = hit - start
     if (initial) {
       current[0] = offset[0] + (stroke === 'serve' ? 0 : 0.095)
       current[1] = offset[1] - (stroke === 'serve' ? 0 : 0.055)
       d.qpos.set(current, PLAYER_DOF * player)
     }
     const dist = norm(difference(offset, current))
-    // The approach needs a 90 ms plant before the predicted contact.
-    const reachLimit = Math.max(0.001, (travel - 0.09) * 1.035)
+    // Save 90 ms for a planted shot or 480 ms to load and jump.
+    const reachLimit = Math.max(
+      0.001,
+      jumping ? (travel - 0.48) * 1.1 : (travel - 0.09) * (counter ? 0.82 : 1.035),
+    )
     const destination = offset.map(
       (x, j) => current[j] + (x - current[j]) * Math.min(1, reachLimit / Math.max(0.0001, dist)),
     )
-    const finish = initial
-      ? READY
-      : plant(destination[1] - current[1], stroke === 'backhand', p[2] > 1.36)
+    const finish = lunge
+      ? [-0.042, 0.104]
+      : initial || jumping
+        ? READY
+        : plant(destination[1] - current[1], counter?.backhand ?? stroke === 'backhand', p[2] > 1.36)
     const rel = [p[0] - destination[0], p[1] - destination[1], p[2] - finish[0]]
-    if (!initial && travel < 0.43) return false
+    if (!initial && travel < (counter ? 0.33 : 0.43)) return false
     const path = steps(
       current,
       destination,
-      d.time,
-      hit - 0.09,
+      start,
+      hit - (jumping ? 0.48 : 0.09),
       undefined,
       motions[player]?.finish,
       finish,
     )
-    if (dist > reachLimit + 0.115) {
-      motions[player] = { path, finish }
+    if (dist > reachLimit + (counter ? 0.05 : 0.115)) {
+      motions[player] = { path, finish, previous, keys: previous?.keys, hit: previous?.hit }
       return false
+    }
+    if (jumping) {
+      const action = attackAction(p, incoming, local(target, side), player === 0 ? policy : ZERO)
+      motions[player] = { ...smash(destination, hit, action), path, target }
+      return true
     }
     const v = aim(p, local(target, side), t)
     const action = predictImpact(rel, incoming, v, player === 0 ? policy : undefined)
-    const motion = plan(rel, action)
+    const motion = plan(rel, action, false, lunge)
     // Start winding up during the approach. A late backhand can saturate
     // the 5 Nm wrist motor and overshoot the pitch limit.
     if (!initial) motion.keys[0][0] = -Math.min(0.63, travel)
     if (initial && stroke !== 'serve') motion.keys[0][0] = -0.645
-    if (stroke === 'smash') {
-      motion.keys[3][0] = 0.108
-      motion.keys[3][1] = motion.q.map((x, j) => x + (motion.keys[3][1][j] - x) * 0.63)
+    if (counter) block(motion, travel, counter.backhand)
+    if (previous) {
+      const first = PLAYER_DOF * player + LOWER_DOF
+      spline(previous.keys, start - previous.hit, first)
+      motion.keys[0] = [
+        -travel,
+        Array.from(goal.slice(first, first + 17)),
+        Array.from(vel.slice(first, first + 17)),
+      ]
     }
-    motions[player] = { ...motion, hit, path, finish, stroke, action, target, v }
+    motions[player] = { ...motion, hit, path, finish, stroke, action, target, v, previous }
     return true
   }
   const feeds = {
@@ -415,7 +537,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
     backhand: [1.13, 1.38, [-0.49, -2.91, -3.98], 1.07],
     clear: [1.465, 1.16, [0.04, -3.42, -4.63], 1.51],
     drop: [1.594, 1.08, [0.12, -2.41, -3.61], 0.85],
-    smash: [1.688, 0.49, [0.02, -3.1, -3.4], 0.55],
+    smash: [1.857, 1.075, [0.02, -2.36, -4.66], 0.55],
     net: [0.94, 0.63, [-0.03, -2.32, -4.11], 0.96],
   }
   // Browser training starts at the shipped calibration. Reset removes
@@ -428,31 +550,58 @@ export function createRally(engine, xml, presets = calibration.settings) {
       power: base.power + policy.power,
     }
   }
-  function reset({ drill = 'rally', seed = 1, policy } = {}) {
+  function reset({ drill = 'rally', seed = 1, policy, server = 0, serviceRight = true } = {}) {
     if (!DRILLS.includes(drill)) throw Error('Unknown badminton drill')
     currentDrill = drill
     rng = seed >>> 0
     const [h, depth, entry, t] = feeds[drill]
     const serve = drill === 'rally' || drill === 'serve'
-    const x = drill === 'backhand' ? -0.06 : drill === 'serve' ? 0.975 : 0.5
+    if (drill !== 'rally') server = 0
+    const side = 1 - 2 * server
+    const game = drill === 'rally'
+    const x = game
+      ? serviceRight
+        ? 1.52
+        : 0.455
+      : drill === 'backhand'
+        ? -0.06
+        : drill === 'serve'
+          ? 0.975
+          : 0.5
     const contact = [
       x + jitter(0.06),
       1 - depth + jitter(0.049),
       h + jitter(drill === 'smash' || drill === 'clear' ? 0.015 : 0.032),
     ]
     const v = entry.map((x) => (x === 0 ? x : x + jitter(0.12)))
-    const duration = serve ? 0.375 : 0.67
+    const duration = serve ? 0.375 : drill === 'smash' ? 0.87 : 0.67
     const start = fly(contact, v, -duration)
-    feed(start.p, start.v)
-    const target =
-      drill === 'rally' ? [0.72 + jitter(0.185), 3.12 + jitter(0.21), 1.13] : [...TARGETS[drill], 0.021]
-    mount(0, contact, v, duration, serve ? 'serve' : drill, target, t, commands(drill, policy), true)
+    feed(local(start.p, side), vector(start.v, side))
+    const target = game
+      ? [0.5 + (serviceRight ? -1 : 1) * (0.47 + jitter(0.1332)), 3.12 + jitter(0.21), 1.13]
+      : [...TARGETS[drill], 0.021]
+    mount(
+      server,
+      local(contact, side),
+      vector(v, side),
+      duration,
+      serve ? 'serve' : drill,
+      local(target, side),
+      t,
+      commands(drill, policy),
+      true,
+    )
     const waiting = stance.slice()
-    waiting[0] = drill === 'rally' ? 0.565 : -2.46
-    waiting[1] = drill === 'rally' ? -0.165 : 0
-    motions[1] = { path: [[0, waiting]] }
-    d.qpos.set(waiting, PLAYER_DOF)
-    if (serve) motions[0].keys[0][0] = -duration
+    waiting[0] = game ? (serviceRight ? 1.08 : 0.19) : -2.46
+    waiting[1] = game ? -0.29 : 0
+    motions[1 - server] = { path: [[0, waiting]] }
+    d.qpos.set(waiting, PLAYER_DOF * (1 - server))
+    if (serve) motions[server].keys[0][0] = -duration
+    if (game) {
+      const keys = motions[server].keys
+      keys[0][1] = guard.map((x, j) => 0.54 * x + 0.46 * keys[1][1][j])
+      d.qpos.set(keys[0][1], PLAYER_DOF * server + LOWER_DOF)
+    }
     engine.mj_forward(m, d)
   }
   // After a hit, use the opponent's predicted contact time to get back to
@@ -460,11 +609,12 @@ export function createRally(engine, xml, presets = calibration.settings) {
   function recover(player, time) {
     const motion = motions[player]
     const from = motion.path.at(-1)[1].slice(0, 2)
-    const delta = [0.46 - from[0], -0.14 - from[1]]
+    const close = motion.stroke === 'drop'
+    const delta = [0.46 - from[0], (close ? 0.21 : -0.14) - from[1]]
     const start = d.time + 0.083,
       end = time - 0.065
     if (end - start < 0.32 || norm(delta) < 0.105) return
-    const fraction = Math.min(0.96, ((end - start) * 0.89) / norm(delta))
+    const fraction = Math.min(0.96, ((end - start) * (close ? 1.02 : 0.89)) / norm(delta))
     motion.path = steps(
       from,
       from.map((x, i) => x + fraction * delta[i]),
@@ -472,39 +622,95 @@ export function createRally(engine, xml, presets = calibration.settings) {
       end,
       undefined,
       motion.finish,
-      READY,
+      SPLIT,
     )
-    motion.finish = READY
+    motion.finish = SPLIT
   }
   function receive(player, prior, policy) {
+    const side = 1 - 2 * player
     const last = motions[1 - player].stroke
-    const high = last === 'lift'
-    const desired = high
-      ? 1.517 + jitter(0.025)
-      : random() < 0.72
-        ? 1.064 + jitter(0.038)
-        : 1.19 + jitter(0.055)
+    const current = Array.from(d.qpos.slice(PLAYER_DOF * player, PLAYER_DOF * player + 2))
+    if (last === 'smash') {
+      const sample = blockIntercept(intercept, side, current, d.time)
+      if (!sample) return
+      const { p, v, t } = sample
+      const shot = defense(local(p, side), current)
+      mount(player, p, v, t, 'block', local(shot.target, side), shot.flight, policy)
+      return
+    }
+    const high = last === 'lift' || last === 'clear'
+    const overhead = high && intercept(1.857)
+    if (overhead && local(overhead.p, side)[1] > -0.9) {
+      // Only attack a short lift when there is time to get behind it, plant
+      // both feet and jump. Leave deeper lifts for a standing overhead.
+      const sample = intercept(1.857 + jitter(0.014))
+      if (sample) {
+        const { p, v, t } = sample
+        const [x, y] = local(p, side)
+        const distance = Math.hypot(x - 0.155 - current[0], y + 0.74 - current[1])
+        if (y > -0.58 && y < 0.49 && t - d.time > 0.78 && distance < (t - d.time - 0.48) * 1.1) {
+          const sideLine = prior > 7 && random() < 0.58
+          const dx = sideLine ? (random() < 0.5 ? -1.05 : 1.05) : random() < 0.55 ? -0.32 : 0.45
+          const width = 0.5 + dx + jitter(0.09)
+          const attack = local([width, 2.83, 0.89], side)
+          recover(1 - player, t)
+          mount(player, p, v, t, 'smash', attack, 0.4, policy)
+          return
+        }
+      }
+    }
+    const desired =
+      last === 'net'
+        ? 0.962 + jitter(0.034)
+        : high
+          ? 1.517 + jitter(0.025)
+          : random() < 0.72
+            ? 1.064 + jitter(0.038)
+            : 1.283 + jitter(0.055)
     const sample = intercept(desired)
     if (!sample) return
     const { p, v, t } = sample
-    const side = 1 - 2 * player
     if ((p[1] - 1) * side >= -0.1) return
     recover(1 - player, t)
     const rel = local(p, side)
-    const across = rel[0] < 0.16
+    const across = rel[0] < 0.16 || (current[0] > 0.9 && rel[0] < 0.255)
     const attacking = prior >= 7 && random() < Math.min(0.85, 0.14 * (prior - 6))
     const stroke = high ? 'drop' : across ? 'backhand' : p[2] < 1.13 ? 'lift' : 'drive'
     const long = stroke === 'lift'
     const depth = long ? 2.83 + jitter(0.245) : high ? 1.03 + jitter(0.22) : 1.79 + jitter(0.45)
+    // After a backhand exchange, play down the line to the open forehand.
+    const redirect = last === 'backhand' && stroke === 'backhand'
     const width =
-      (random() < 0.5 ? 1 : -1) *
-      (attacking ? 1.68 + jitter(0.21) : long ? 0.73 + jitter(0.26) : 0.86 + jitter(0.28))
+      (random() < 0.5 && !redirect ? 1 : -1) *
+      (attacking
+        ? 1.68 + jitter(0.21)
+        : long
+          ? 0.73 + jitter(0.26)
+          : redirect
+            ? 1.04 + jitter(0.25)
+            : 0.86 + jitter(0.28))
     const target = local([0.5 + width, 1 + depth, long ? 1.525 : 1.13], side)
-    const flight = (long ? 1.24 : high ? 0.974 : 1.053) + jitter(0.041)
-    mount(player, p, v, t, stroke, target, flight, policy)
+    const drive = stroke === 'drive'
+    const flight = (long ? 1.24 : high ? 0.974 : drive ? 0.82 : 1.053) + jitter(0.041)
+    if (last === 'drop' && rel[1] > -0.48 && !across && !attacking) {
+      // A soft reply to a tight drop pulls the other player to the net.
+      const net = local([0.49 + jitter(0.47), 1.97 + jitter(0.12), 1.01], side)
+      mount(player, p, v, t, 'net', net, 0.89, policy)
+      return
+    }
+    if (last === 'lift' && !attacking && rel[0] > 0.58 && rel[1] > -1.95 && random() < 0.74) {
+      const clear = local([1.15 + jitter(0.22), 3.61 + jitter(0.19), 1.52], side)
+      mount(player, p, v, t, 'clear', clear, 1.308, policy)
+      return
+    }
+    if (long && !attacking && (prior <= 3 || random() < 0.54)) {
+      const short = local([0.46 + jitter(0.22), 2.545 + jitter(0.115), 1.55], side)
+      mount(player, p, v, t, stroke, short, 1.225 + jitter(0.065), policy)
+    } else mount(player, p, v, t, stroke, target, flight, policy)
   }
   function* run(options = {}, hz = 60) {
-    const { drill = 'rally', policy } = options
+    const { drill = 'rally', policy, serviceRight } = options
+    const server = drill === 'rally' ? (options.server ?? 0) : 0
     reset(options)
     const contacts = [],
       clearances = []
@@ -517,6 +723,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
     for (let i = 1; i <= 48000; i++) {
       step()
       const p = xyz(d.qpos, SHUTTLE_OFFSET)
+      let onRacket = false
       if (d.ncon && end === Infinity) {
         const set = d.contact
         for (let j = 0; j < d.ncon; j++) {
@@ -543,9 +750,13 @@ export function createRally(engine, xml, presets = calibration.settings) {
           if (other === floor) {
             state.landing = p
             const inside = Math.abs(p[0] - 0.5) <= 2.59 && Math.abs(p[1] - 1) <= 6.7
-            const last = contacts.at(-1)?.player ?? 0
+            const last = contacts.at(-1)?.player ?? server
             const cleared = lastCrossing === contacts.length - 1 && contacts.length > 0
-            const service = drill !== 'serve' || (p[0] <= 0.5 && p[1] >= 2.98)
+            const serve = local(p, 1 - 2 * server)
+            const diagonal = drill === 'serve' || (drill === 'rally' && contacts.length === 1)
+            const service =
+              !diagonal ||
+              (serve[1] >= 2.98 && (serviceRight === false ? serve[0] >= 0.5 : serve[0] <= 0.5))
             const legal =
               inside &&
               service &&
@@ -568,12 +779,18 @@ export function createRally(engine, xml, presets = calibration.settings) {
             end = d.time + 0.32
             break
           }
+          onRacket = true
           if (!active) {
             active = {
               player,
               time: d.time,
               position: p,
               stroke: motions[player]?.stroke ?? 'block',
+              airborne: Boolean(
+                motions[player]?.leap &&
+                d.qfrc_constraint[PLAYER_DOF * player + 2] < 1 &&
+                d.qpos[PLAYER_DOF * player + 2] > 0.08,
+              ),
               exitSpeed: 0,
               face: faces[player] === other,
               cork: a === cork || b === cork,
@@ -588,7 +805,9 @@ export function createRally(engine, xml, presets = calibration.settings) {
         }
         set.delete()
       }
-      if (active && d.time - active.time >= 0.009) {
+      // One sustained contact is a single strike. Wait for actual separation
+      // before sampling outgoing velocity or accepting a second hit.
+      if (active && !onRacket && d.time - active.time >= 0.009) {
         active.exitVelocity = xyz(d.qvel, SHUTTLE_OFFSET)
         active.exitSpeed = norm(active.exitVelocity)
         if (active.stroke === 'smash' && active.exitVelocity[2] >= 0) active.stroke = 'drive'
@@ -671,6 +890,8 @@ export function createRally(engine, xml, presets = calibration.settings) {
     step,
     feed,
     steps,
+    smash,
+    fly,
     close,
     motions,
     center,

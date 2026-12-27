@@ -2,11 +2,10 @@ import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { addVisor, loadG1Visual, type G1Visual } from '../humanoid/gym'
-import { geometry } from '../view'
-import { maple, courtWalls } from '../humanoid/court'
+import { canvasTexture, geometry } from '../view'
 import { cork, COURT_CAMERA, racketHead, shuttleFeathers } from './equipment'
 import type { Frame, Pose, RenderMeta } from './contract'
-export type BadmintonCamera = 'wide' | 'court' | 'player' | 'top' | 'shuttle' | 'grip-camera'
+export type BadmintonCamera = 'wide' | 'court' | 'player' | 'orange' | 'top' | 'shuttle' | 'grip-camera'
 function mat(color: number, roughness = 0.65, metalness = 0) {
   return new T.MeshStandardMaterial({ color, roughness, metalness })
 }
@@ -41,6 +40,155 @@ function wrapHandle(handle: T.Mesh, [radius, half]: number[]) {
   }
 }
 
+// A single surface keeps the painted lines and the players' shadows together,
+// even at a shallow sideline angle. Coordinates are centimetres from the net.
+function matchFloor() {
+  const map = canvasTexture(1024, 2048, (ctx) => {
+    ctx.translate(512, 1024)
+    ctx.fillStyle = '#163465'
+    ctx.fillRect(-512, -1024, 1024, 2048)
+    ctx.fillStyle = '#106958'
+    ctx.fillRect(-360, -760, 720, 1520)
+    ctx.fillStyle = '#001e2b1c'
+    for (const x of [-180, 0, 180]) ctx.fillRect(x, -760, 1, 1520)
+    ctx.fillStyle = '#f3fcf8'
+    // The singles and doubles boundaries include all 4 cm of white paint.
+    for (const s of [-1, 1]) {
+      for (const x of [259, 305]) ctx.fillRect(s * x, -670, -s * 4, 1340)
+      for (const y of [594, 670]) ctx.fillRect(-305, s * y, 610, -s * 4)
+      ctx.fillRect(-305, s * 198, 610, s * 4)
+      ctx.fillRect(-2, s * 198, 4, s * (670 - 198))
+    }
+    ctx.scale(1, 1.72)
+    const falloff = ctx.createRadialGradient(0, 0, 45, 0, 0, 560)
+    falloff.addColorStop(0, '#80ffec10')
+    falloff.addColorStop(0.5, '#05284d08')
+    falloff.addColorStop(0.86, '#00112935')
+    falloff.addColorStop(1, '#00091a58')
+    ctx.fillStyle = falloff
+    ctx.fillRect(-512, -600, 1024, 1200)
+  })
+  const floor = new T.Mesh(
+    new T.PlaneGeometry(10.24, 20.48).translate(0.5, 1, 0),
+    new T.MeshStandardMaterial({ map, roughness: 0.66 }),
+  )
+  floor.receiveShadow = true
+  return floor
+}
+
+// Repeat a dim bank of seats and padded boards. All four inward-facing
+// sections share one texture, leaving an unobstructed view from outside.
+function stands(scene: T.Scene) {
+  const map = canvasTexture(512, 512, (ctx) => {
+    ctx.fillStyle = '#081322'
+    ctx.fillRect(0, 0, 512, 512)
+    for (let row = 0; row < 9; row++) {
+      const y = 387 - 34 * row
+      const shell = ctx.createLinearGradient(0, y, 0, y + 28)
+      shell.addColorStop(0, '#33526a')
+      shell.addColorStop(0.16, '#182e49')
+      shell.addColorStop(1, '#091324')
+      ctx.fillStyle = shell
+      for (let i = 0; i < 10; i++) {
+        ctx.beginPath()
+        ctx.roundRect(4 + i * 43, y, 40, 27, 7)
+        ctx.fill()
+      }
+      ctx.fillStyle = '#172a40'
+      ctx.fillRect(440, y + 23, 66, 3)
+    }
+    const fade = ctx.createLinearGradient(0, 0, 0, 415)
+    fade.addColorStop(0, '#081120')
+    fade.addColorStop(1, '#0811201a')
+    ctx.fillStyle = fade
+    ctx.fillRect(0, 0, 512, 415)
+    const board = ctx.createLinearGradient(0, 420, 0, 512)
+    board.addColorStop(0, '#275880')
+    board.addColorStop(1, '#091831')
+    ctx.fillStyle = board
+    ctx.fillRect(0, 420, 512, 92)
+    ctx.fillStyle = '#45789b'
+    ctx.fillRect(0, 420, 512, 2)
+    ctx.fillStyle = '#08192b'
+    ctx.fillRect(0, 420, 2, 92)
+    ctx.transform(1, 0, -0.75, 1, 380, 0)
+    for (let i = 0; i < 7; i++) {
+      ctx.fillStyle = i < 2 ? '#438d99' : '#325679'
+      ctx.fillRect(8 + i * 18, 420, 11, 92)
+    }
+  })
+  map.wrapS = T.RepeatWrapping
+  map.offset.x = 0.16
+  const material = new T.MeshBasicMaterial({ map })
+  for (const s of [-1, 1]) {
+    for (const [width, x, y, angle] of [
+      [10.24, 0, s * 10.24, s === 1 ? 0 : Math.PI],
+      [20.48, s * 5.12, 0, (-s * Math.PI) / 2],
+    ]) {
+      const panel = new T.PlaneGeometry(width, 5.12)
+      const uv = panel.attributes.uv
+      for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) * width) / 5.12)
+      const mesh = new T.Mesh(panel, material)
+      mesh.position.set(x + 0.5, y + 1, 2.56)
+      mesh.rotation.set(Math.PI / 2, 0, angle, 'ZXY')
+      scene.add(mesh)
+    }
+  }
+}
+
+function competitionNet([, halfWidth, halfHeight]: number[]) {
+  // Mipmapped cord intersections avoid a flickering checkerboard at distance.
+  const map = canvasTexture(32, 32, (ctx) => {
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(14, 0, 3, 32)
+    ctx.fillRect(0, 14, 32, 3)
+  })
+  map.wrapS = map.wrapT = T.RepeatWrapping
+  map.repeat.set(320, 40)
+  const width = 2 * halfWidth
+  const mesh = new T.Mesh(
+    new T.PlaneGeometry(width, 2 * halfHeight).rotateX(Math.PI / 2).rotateZ(Math.PI / 2),
+    new T.MeshBasicMaterial({
+      map,
+      color: 0x061122,
+      transparent: true,
+      side: T.DoubleSide,
+      depthWrite: false,
+    }),
+  )
+  mesh.material.forceSinglePass = true
+  const tape = new T.Mesh(new T.BoxGeometry(0.014, width, 0.04), mat(0xf6fbfd))
+  tape.position.z = halfHeight - 0.02
+  tape.castShadow = true
+  const cord = new T.Mesh(new T.BoxGeometry(0.005, width, 0.009), mat(0x203b4f))
+  cord.position.z = -halfHeight + 0.006
+  mesh.add(tape, cord)
+  return mesh
+}
+
+// A brief exposure in the spectator cameras makes fast shots legible
+// without increasing the shuttle's apparent diameter or predicting its path.
+function shuttleBlur() {
+  const g = new T.PlaneGeometry(0.034, 1).translate(0, -0.5, 0)
+  g.attributes.position.setX(2, -0.006)
+  g.attributes.position.setX(3, 0.006)
+  g.setAttribute(
+    'color',
+    new T.Float32BufferAttribute([1, 1, 1, 0.65, 1, 1, 1, 0.65, 1, 1, 1, 0, 1, 1, 1, 0], 4),
+  )
+  const material = new T.MeshBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    depthWrite: false,
+    side: T.DoubleSide,
+  })
+  material.forceSinglePass = true
+  const blur = new T.Mesh(g, material)
+  blur.matrixAutoUpdate = false
+  blur.visible = false
+  return blur
+}
+
 export class SideOnBadmintonView {
   private renderer: T.WebGLRenderer
   private scene = new T.Scene()
@@ -48,6 +196,7 @@ export class SideOnBadmintonView {
   private orbit: OrbitControls
   private bodyGroups = new Map<number, T.Group>()
   private pelvis: T.Group
+  private awayPelvis: T.Group
   private footShadows: { ankle: T.Group; shadow: T.Mesh<T.CircleGeometry, T.MeshBasicMaterial> }[] = []
   private dynamic = new Map<number, T.Object3D>()
   private opponent = new T.Group()
@@ -59,6 +208,10 @@ export class SideOnBadmintonView {
   private trailBuffer = new Float32Array(3 * 361)
   private trail: T.Line
   private trailN = 0
+  private blur = shuttleBlur()
+  private previousTime = -1
+  private blurStart = -1
+  private viewDirection = new T.Vector3()
   private handleId = -1
   private ballId = -1
   private observer: ResizeObserver
@@ -90,24 +243,24 @@ export class SideOnBadmintonView {
     this.renderer.toneMappingExposure = 0.95
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = T.PCFShadowMap
-    this.scene.background = new T.Color('#203453')
+    this.scene.background = new T.Color('#081120')
     const pmrem = new T.PMREMGenerator(this.renderer),
       env = new RoomEnvironment()
     this.scene.environment = pmrem.fromScene(env, 0.04).texture
     this.scene.environmentIntensity = 0.43
     env.dispose()
     pmrem.dispose()
-    this.scene.add(new T.HemisphereLight(0xf2f6ff, 0xbe9b77, 1.2))
-    const key = new T.DirectionalLight(0xfff5e4, 2.25)
-    key.position.set(4, -2, 6)
-    key.target.position.set(0, 1.5, 0.25)
+    this.scene.add(new T.HemisphereLight(0xebf4ff, 0x729ca2, 0.93))
+    const key = new T.DirectionalLight(0xfffaf4, 2.5)
+    key.position.set(3.7, -1.8, 7.6)
+    key.target.position.set(0.5, 1, 0.25)
     key.castShadow = true
     Object.assign(key.shadow.camera, { left: -7, right: 7, top: 8, bottom: -8, near: 0.1, far: 15 })
     key.shadow.camera.updateProjectionMatrix()
     key.shadow.mapSize.set(1536, 1536)
     key.shadow.normalBias = 0.006
     this.scene.add(key, key.target)
-    const fill = new T.DirectionalLight(0xe5efff, 1.2)
+    const fill = new T.DirectionalLight(0xd2ebff, 1.05)
     fill.position.set(-3, 4, 4)
     this.scene.add(fill)
     const names = new Map(meta.bodies.map((b) => [b.name, b.id]))
@@ -180,6 +333,7 @@ export class SideOnBadmintonView {
       this.scene.add(group)
     }
     this.pelvis = this.bodyGroups.get(names.get('pelvis')!)!
+    this.awayPelvis = this.awayBodies.get(names.get('pelvis')!)!
     // A soft occlusion under the sole supplements the angled light's cast shadow.
     const contact = new T.CircleGeometry(1, 24)
     const colors = new Float32Array(contact.attributes.position.count * 4)
@@ -197,7 +351,6 @@ export class SideOnBadmintonView {
           depthWrite: false,
         })
         const shadow = new T.Mesh(contact, material)
-        shadow.scale.set(0.17, 0.09, 1)
         this.footShadows.push({ ankle: bodies.get(id)!, shadow })
         parent.add(shadow)
       }
@@ -209,6 +362,12 @@ export class SideOnBadmintonView {
       // Racket rim colliders remain in MuJoCo, but are represented visually
       // by a single continuous inset frame in the face's compiled geom frame.
       if (g.name.startsWith('racket_rim_')) continue
+      if (g.name === 'floor' || g.name === 'net') {
+        const mesh = g.name === 'floor' ? matchFloor() : competitionNet(g.size)
+        this.dynamic.set(g.id, mesh)
+        this.scene.add(mesh)
+        continue
+      }
       if (g.name === 'racket_face' || g.name === 'shuttle_skirt') {
         const detail =
           g.name === 'racket_face'
@@ -219,10 +378,7 @@ export class SideOnBadmintonView {
         this.scene.add(detail)
         continue
       }
-      const floor = g.name === 'floor',
-        isNet = g.name === 'net',
-        ball = g.name === 'shuttle_cork'
-      if (ball) {
+      if (g.name === 'shuttle_cork') {
         const mesh = cork(g.size[0])
         mesh.traverse((obj) => {
           obj.castShadow = true
@@ -236,24 +392,17 @@ export class SideOnBadmintonView {
       const material = new T.MeshStandardMaterial({
         color,
         roughness: 0.48,
-        transparent: isNet,
-        opacity: isNet ? 0.025 : 1,
-        depthWrite: !isNet,
       })
       if (g.name === 'racket_handle') material.color.setHex(0x1a2738)
       if (g.name === 'racket_shaft') material.color.setHex(0x203348)
-      if (floor) {
-        material.map = maple(9.6, 16.8)
-        material.color.set(0xffffff)
-      }
-      const mesh = new T.Mesh(floor ? new T.PlaneGeometry(9.6, 16.8) : geometry(g.type, g.size), material)
-      mesh.castShadow = !floor && !isNet
+      if (g.name.startsWith('net_post')) material.color.setHex(0x103d7c)
+      const mesh = new T.Mesh(geometry(g.type, g.size), material)
+      mesh.castShadow = true
       mesh.receiveShadow = true
       if (g.name === 'racket_handle') {
         this.handleId = g.id
         wrapHandle(mesh, g.size)
       }
-      if (isNet) this.netDetail(mesh, g.size)
       this.dynamic.set(g.id, mesh)
       this.scene.add(mesh)
     }
@@ -279,7 +428,7 @@ export class SideOnBadmintonView {
     canvas.dataset.mappedCadBodies = String(this.bodyGroups.size)
     canvas.dataset.physicsHz = String(meta.physicsHz)
     canvas.dataset.visualTriangles = String(tris)
-    this.room()
+    stands(this.scene)
     this.trailGeo.setAttribute(
       'position',
       new T.BufferAttribute(this.trailBuffer, 3).setUsage(T.DynamicDrawUsage),
@@ -291,7 +440,7 @@ export class SideOnBadmintonView {
     )
     this.trail.frustumCulled = false
     this.trail.visible = false
-    this.scene.add(this.trail)
+    this.scene.add(this.trail, this.blur)
     this.camera.up.set(0, 0, 1)
     this.camera.position.set(-2.6, -2.15, 1.78)
     this.orbit = new OrbitControls(this.camera, canvas)
@@ -312,45 +461,6 @@ export class SideOnBadmintonView {
     this.observer = new ResizeObserver(() => this.resize())
     this.observer.observe(canvas.parentElement!)
     this.resize()
-  }
-  private room() {
-    courtWalls(this.scene, 4.8, 8.4)
-    const paint = mat(0xfffdf4, 0.86)
-    const court = new T.Mesh(new T.PlaneGeometry(6.65, 13.95), mat(0x24685d, 0.78))
-    court.position.set(0.5, 1, 0.001)
-    court.receiveShadow = true
-    this.scene.add(court)
-    const line = (x: number, y: number, w: number, h: number) => {
-      const mesh = new T.Mesh(new T.PlaneGeometry(w, h), paint)
-      mesh.position.set(x, y, 0.002)
-      this.scene.add(mesh)
-    }
-    // BWF nominal 13.4m×6.1m doubles; 5.18m singles; 1.98m short service line.
-    for (const sign of [-1, 1]) {
-      line(0.5 + sign * 3.05, 1, 0.04, 13.4)
-      line(0.5 + sign * 2.59, 1, 0.04, 13.4)
-      line(0.5, 1 + sign * 6.7, 6.1, 0.04)
-      line(0.5, 1 + sign * 5.94, 6.1, 0.04)
-      line(0.5, 1 + sign * 1.98, 6.1, 0.04)
-      line(0.5, 1 + (sign * (1.98 + 6.7)) / 2, 0.04, 6.7 - 1.98)
-    }
-  }
-  private netDetail(mesh: T.Mesh, size: number[]) {
-    const [, a, b] = size,
-      p: number[] = []
-    for (let y = -a; y <= a + 0.001; y += 0.045) p.push(0, y, -b, 0, y, b)
-    for (let z = -b; z <= b + 0.001; z += 0.045) p.push(0, -a, z, 0, a, z)
-    const g = new T.BufferGeometry()
-    g.setAttribute('position', new T.Float32BufferAttribute(p, 3))
-    mesh.add(
-      new T.LineSegments(
-        g,
-        new T.LineBasicMaterial({ color: 0x14263a, transparent: true, opacity: 0.55 }),
-      ),
-    )
-    const tape = new T.Mesh(new T.BoxGeometry(0.025, 2 * a, 0.04), mat(0xeff1ea))
-    tape.position.z = b - 0.02
-    mesh.add(tape)
   }
   private pose(frame: Pose, bodies: Map<number, T.Group>, geoms: Map<number, T.Object3D>) {
     for (const [id, group] of bodies) {
@@ -397,10 +507,13 @@ export class SideOnBadmintonView {
     if (frame.opponent) this.pose(frame.opponent, this.awayBodies, this.awayRacket)
     for (const { ankle, shadow } of this.footShadows) {
       if (!shadow.parent?.visible) continue
-      this.delta.set(0.04, 0, 0).applyQuaternion(ankle.quaternion)
+      this.delta.set(0.04, 0, -0.035).applyQuaternion(ankle.quaternion)
       shadow.position.addVectors(ankle.position, this.delta)
-      shadow.material.opacity = 0.46 * Math.exp(-28 * Math.max(0, shadow.position.z - 0.035))
+      const height = Math.max(0, shadow.position.z)
+      shadow.scale.set(0.184 + height * 0.42, 0.104 + height * 0.5, 1)
+      shadow.material.opacity = 0.66 / (1 + 20 * height)
       shadow.position.z = 0.004
+      this.delta.set(1, 0, 0).applyQuaternion(ankle.quaternion)
       shadow.rotation.z = Math.atan2(this.delta.y, this.delta.x)
     }
     if (this.drill !== frame.drill) {
@@ -412,30 +525,49 @@ export class SideOnBadmintonView {
       if (this.mode) this.setCamera(this.mode, false)
     }
     if (this.mode === 'shuttle' || this.mode === 'grip-camera') this.followEquipment()
-    if (this.mode === 'player' && frame.opponent) {
-      // Track only floor travel. The player should still rise and dip in frame.
-      const target = this.cameraMove?.toTarget ?? this.orbit.target
-      this.delta.set(this.pelvis.position.x - target.x, this.pelvis.position.y + 0.28 - target.y, 0)
-      const eye = this.cameraMove?.to ?? this.camera.position
-      eye.add(this.delta)
-      target.add(this.delta)
-    }
-    if (frame.time < this.lastTime) {
+    if ((this.mode === 'player' || this.mode === 'orange') && frame.opponent)
+      this.followPlayer(
+        this.cameraMove?.to ?? this.camera.position,
+        this.cameraMove?.toTarget ?? this.orbit.target,
+      )
+    if (frame.time === 0 || frame.time < this.lastTime) {
       this.trailN = 0
-      this.trailGeo.setDrawRange(0, 0)
-    }
-    if (this.trailN === 361) {
-      this.trailBuffer.copyWithin(0, 3)
-      this.trailN--
+      this.previousTime = -1
+      this.lastTime = -1
     }
     if (frame.time > this.lastTime) {
-      const p = this.dynamic.get(this.ballId)!.position
-      this.trailBuffer.set([p.x, p.y, p.z], 3 * this.trailN++)
+      if (this.trailN === 361) {
+        this.trailBuffer.copyWithin(0, 3)
+        this.trailN--
+      }
+      // Use the last two 120 Hz samples or one 60 Hz sample. Never span a dropped frame.
+      const back = frame.time - this.previousTime < 0.021 ? 2 : 1
+      this.blurStart = frame.time - this.lastTime < 0.025 ? this.trailN - back : -1
+      this.previousTime = this.lastTime
+      this.dynamic.get(this.ballId)!.position.toArray(this.trailBuffer, 3 * this.trailN++)
       this.trailGeo.attributes.position.needsUpdate = true
       this.trailGeo.setDrawRange(0, this.trailN)
     }
     this.lastTime = frame.time
     this.drawDirty = true
+  }
+  private exposeShuttle() {
+    this.blur.visible = false
+    if (
+      this.blurStart < 0 ||
+      this.trail.visible ||
+      (this.mode !== 'court' && this.mode !== 'wide' && this.mode !== 'top')
+    )
+      return
+    const cork = this.dynamic.get(this.ballId)!.position
+    this.focus.fromArray(this.trailBuffer, 3 * this.blurStart)
+    this.delta.subVectors(cork, this.focus)
+    if (this.delta.lengthSq() < 0.05 ** 2) return
+    this.camera.getWorldDirection(this.viewDirection)
+    this.focus.crossVectors(this.delta, this.viewDirection).normalize()
+    this.blur.matrix.makeBasis(this.focus, this.delta, this.viewDirection).setPosition(cork)
+    this.blur.matrixWorldNeedsUpdate = true
+    this.blur.visible = true
   }
   setTrail(on: boolean) {
     this.trail.visible = on
@@ -452,7 +584,24 @@ export class SideOnBadmintonView {
     this.camera.position.add(this.delta)
     this.orbit.target.copy(center)
   }
+  private followPlayer(eye: T.Vector3, target: T.Vector3) {
+    // Track only floor travel. The player should still rise and dip in frame.
+    const orange = this.mode === 'orange'
+    const player = orange ? this.awayPelvis : this.pelvis
+    const side = orange ? -1 : 1
+    target.set(player.position.x, player.position.y + side * 0.28, 1)
+    // A slight front angle separates the strings and wrist. Stay on the
+    // player's side of the net even on the last step of a forecourt lunge.
+    const distance = Math.max(1, 0.92 / this.camera.aspect)
+    eye.set(
+      target.x + side * 3.42 * distance,
+      1 + side * Math.min(-0.14, side * (target.y - 1) + 1.1 * distance),
+      target.z + 0.72 * distance,
+    )
+  }
   setCamera(mode: BadmintonCamera, animate = true) {
+    if (mode === 'orange' && this.drill !== 'rally') mode = 'player'
+    if (mode === 'orange' || this.mode === 'orange') animate = false
     this.mode = mode
     this.cameraMove = undefined
     this.orbit.minDistance = 0.09
@@ -467,7 +616,10 @@ export class SideOnBadmintonView {
       this.drawDirty = true
       return
     }
-    const map: Record<Exclude<BadmintonCamera, 'shuttle' | 'grip-camera'>, [number[], number[]]> = {
+    const map: Record<
+      Exclude<BadmintonCamera, 'shuttle' | 'grip-camera' | 'orange'>,
+      [number[], number[]]
+    > = {
       wide: [[...COURT_CAMERA.position], [...COURT_CAMERA.target]],
       court: [
         [-2.32, -1.88, 2.06],
@@ -492,20 +644,14 @@ export class SideOnBadmintonView {
         minAspect = baseline ? 0.7 : 1.56
         map[mode] = baseline
           ? [
-              [0.5, -8.25, 6.65],
-              [0.5, -0.23, 1.05],
+              [0.5, -8.1, 7.15],
+              [0.5, 0.18, 1.27],
             ]
           : [
-              [-6.69, -1.12, 3.35],
-              [0.5, 0.85, 1.1],
+              [-6.64, -0.45, 2.85],
+              [0.5, 0.95, 1.12],
             ]
-      } else if (mode === 'player') {
-        const { x, y } = this.pelvis.position
-        map.player = [
-          [x + 3.25, y + 0.6, 1.7],
-          [x, y + 0.28, 0.9],
-        ]
-      } else {
+      } else if (mode === 'top') {
         minAspect = portrait ? 0.6 : 1.68
         map.top = [portrait ? [0.5, 0.99, 15] : [0.49, 1, 9.5], [0.5, 1, 0]]
       }
@@ -524,13 +670,15 @@ export class SideOnBadmintonView {
         [0.5, 1, 0],
       ]
     }
-    const [p, t] = map[mode]
+    const [p, t] = map[mode === 'orange' ? 'player' : mode]
     const target = new T.Vector3(...t)
     const eye = new T.Vector3(...p)
-    eye
-      .sub(target)
-      .multiplyScalar(Math.max(1, minAspect / this.camera.aspect))
-      .add(target)
+    if ((mode === 'player' || mode === 'orange') && this.drill === 'rally') this.followPlayer(eye, target)
+    else
+      eye
+        .sub(target)
+        .multiplyScalar(Math.max(1, minAspect / this.camera.aspect))
+        .add(target)
     if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.camera.position.copy(eye)
       this.orbit.target.copy(target)
@@ -571,12 +719,12 @@ export class SideOnBadmintonView {
     }
     if (this.orbit.update()) this.drawDirty = true
     if (this.drawDirty) {
-      // Resolve the painted lines above the mat without clipping a close-up grip.
       const near = this.orbit.getDistance() < 1.35 ? 0.015 : 0.09
       if (near !== this.camera.near) {
         this.camera.near = near
         this.camera.updateProjectionMatrix()
       }
+      this.exposeShuttle()
       this.renderer.render(this.scene, this.camera)
       this.drawDirty = false
     }

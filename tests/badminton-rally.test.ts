@@ -125,6 +125,21 @@ test('every drill has a measured hit, a net crossing and a free landing', async 
   }
 })
 
+test('a rising overhead clear releases the cork cleanly on off-centre feeds', async () => {
+  const sim = createRally(await load(), xml)
+  try {
+    for (const seed of [7311417, 1021215659, 2661747186]) {
+      const point = play(sim, 'clear', seed)
+      assert.equal(point.contacts.length, 1)
+      const hit = point.contacts[0]
+      assert.ok(hit.cork && hit.face && hit.exitVelocity[2] > 6)
+      assert.ok(point.reason === 'in' && point.landing && point.landing[1] > 5)
+    }
+  } finally {
+    sim.close()
+  }
+})
+
 test('a lateral approach transfers weight between grippy, torque-driven feet', async () => {
   const engine = await load()
   const sim = createRally(engine, xml)
@@ -231,6 +246,82 @@ test('deep recovery and backhand preparation stay controlled under load', async 
       assert.ok(r.contacts.length >= 7)
       assert.ok(peakWrist < 23 && peakAnkle < 20)
       assert.ok(peakSupport < 2500, 'avoid jamming the toe into the court')
+    }
+  } finally {
+    sim.close()
+  }
+})
+
+test('a floor push launches the smash, both feet clear and land, and a block keeps play alive', async () => {
+  const engine = await load()
+  const sim = createRally(engine, xml)
+  const { m, d } = sim
+  const feet = ['left', 'right'].map((side) =>
+    engine.mj_name2id(m, engine.mjtObj.mjOBJ_GEOM.value, side + '_foot4_collision1'),
+  )
+  const pelvis = engine.mj_name2id(m, engine.mjtObj.mjOBJ_BODY.value, 'pelvis1')
+  const samples: { t: number; height: number; load: number; motor: number; sole: number }[] = []
+  try {
+    const point = play(sim, 'rally', 1, 1000, () => {
+      samples.push({
+        t: d.time,
+        height: d.subtree_com[3 * pelvis + 2],
+        load: d.qfrc_constraint[PLAYER_DOF + 2],
+        motor: d.ctrl[PLAYER_DOF + 2],
+        sole: Math.min(...feet.map((g) => d.geom_xpos[g * 3 + 2] - 0.01)),
+      })
+    })
+    const index = point.contacts.findIndex((c) => c.airborne && c.stroke === 'smash')
+    assert.ok(index > 0)
+    const c = point.contacts[index]
+    assert.equal(c.player, 1)
+    assert.ok(c.face && c.cork && c.exitSpeed > 10 && c.exitVelocity[2] < -0.35)
+    assert.ok(c.position[2] > 1.8 && point.clearances[index] > 0)
+    assert.equal(point.contacts[index + 1].stroke, 'block')
+    assert.equal(point.contacts[index + 1].player, 0)
+    assert.ok(point.contacts[index + 1].time - c.time < 0.5)
+    assert.ok(point.contacts.slice(index + 2).some((hit) => hit.stroke === 'net'))
+    const around = (start: number, end: number) =>
+      samples.filter((f) => f.t >= c.time + start && f.t < c.time + end)
+    const air = around(-0.1, 0.1)
+    assert.ok(air.length >= 199 && air.every((f) => f.sole > 0.045 && f.load < 1 && f.motor === 0))
+    assert.ok(around(-0.32, -0.1).some((f) => f.load > 650 && f.motor === 0))
+    assert.ok(around(0.1, 0.4).some((f) => f.sole < 0.002 && f.load > 350 && f.motor === 0))
+    // A free body's centre of mass accelerates under gravity even as the
+    // legs change pose. Sample before the cork imparts a reaction impulse.
+    const before = around(-0.12, -0.015)
+    const a = (before[0].height - 2 * before[50].height + before[100].height) / 0.05 ** 2
+    assert.ok(Math.abs(a + 9.81) < 0.04, 'unassisted ballistic flight')
+    assert.ok(Math.max(...samples.map((s) => s.load)) < 2500)
+  } finally {
+    sim.close()
+  }
+})
+
+test('either robot can serve from both courts and a missed serve awards the receiver', async () => {
+  const sim = createRally(await load(), xml)
+  try {
+    for (const server of [0, 1]) {
+      for (const serviceRight of [true, false]) {
+        const side = 1 - 2 * server
+        let altered = false
+        const point = sim.run({ drill: 'rally', seed: 1, server, serviceRight }, 120)
+        for (;;) {
+          const r = point.next()
+          if (r.done) {
+            assert.equal(r.value.contacts.length, 0)
+            assert.equal(r.value.winner, 1 - server)
+            break
+          }
+          if (!altered) {
+            const x = sim.d.qpos[server * PLAYER_DOF] - 0.135
+            assert.equal(x > 0.5, serviceRight)
+            assert.ok((sim.d.qpos[SHUTTLE_OFFSET + 1] - 1) * side < -1.98)
+            sim.d.qvel[SHUTTLE_OFFSET] += 3
+            altered = true
+          }
+        }
+      }
     }
   } finally {
     sim.close()
