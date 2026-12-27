@@ -1,3 +1,41 @@
+import forehandModel from './forehand.json' with { type: 'json' }
+
+// Estimate the incoming cork at stroke time using just its measured position
+// and velocity. Free flight has the same quadratic drag as the contact solver.
+function observe(angle, position, velocity) {
+  let [x, y, z] = position
+  let [vx, vy, vz] = velocity
+  for (let i = 0; i < 700; i++) {
+    const k = 1 - 0.0001 * Math.hypot(vx, vy, vz)
+    vx *= k
+    vy *= k
+    vz = k * vz - 0.0005 * 9.81
+    x += vx * 0.0005
+    y += vy * 0.0005
+    z += vz * 0.0005
+  }
+  return [angle, x, y, z]
+}
+
+// Distilled by scripts/fit_forehand.py. Each candidate lead has its own
+// steering prediction and score. The angular limits match the training grid.
+export function predictForehand(observation, model = forehandModel) {
+  const { center, scale, hidden, action, leads } = model
+  const normalized = observation.map((x, i) => (x - center[i]) / scale[i])
+  function evaluate(layer, x) {
+    return layer.weight.map((row, i) => row.reduce((v, w, j) => v + w * x[j], layer.bias[i]))
+  }
+  const features = [...normalized, ...evaluate(hidden, normalized).map(Math.tanh)]
+  const prediction = evaluate(action, features)
+  const scores = prediction.slice(leads.length)
+  const index = scores.indexOf(Math.max(...scores))
+  const yaw = Math.min(0.54, Math.max(-0.42, prediction[index] * 0.24))
+  // A large inward stroke pulls the robot off balance if the arm stays
+  // extended. Bring the elbow back sooner, after the shuttle has left.
+  const followThrough = Math.min(0.28, Math.max(0.16, 0.41 + 0.9 * yaw))
+  return { yaw, lead: leads[index], followThrough }
+}
+
 /** The same actual solver and strict physical scoring gate are used by both Node
  * parity qualification and the offline browser worker. No future poses or results
  * are loaded. A generator yields only on measured nearest display ticks. */
@@ -99,6 +137,7 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       arm: i < 9,
       racketArm: i < 7,
       steer: name === 'right_wrist_yaw_joint',
+      shoulder: name === 'right_shoulder_pitch_joint',
       lo: m.jnt_range[2 * j],
       hi: m.jnt_range[2 * j + 1],
     }
@@ -165,7 +204,14 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       return x
     })
   }
-  async function control(t, state, params, prior, stroke, correction = 0) {
+  async function control(
+    t,
+    state,
+    params,
+    prior,
+    stroke,
+    { yaw: steering = 0, lead = 0, followThrough = 0.28 } = {},
+  ) {
     const last = stroke ? d.ctrl.slice() : null
     const R = rot(Array.from(d.qpos.slice(3, 7))),
       obs = new Float32Array([
@@ -189,11 +235,13 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       )
     for (const [name, i] of Object.entries(fingers)) d.ctrl[i] = state.fingerTargets[name]
     if (stroke) {
-      const rise = smooth((t - 0.15635811083174384) / 0.20316260609875872)
+      // An earlier shoulder start spreads the lift over more control ticks.
+      // Keep the same peak time and shorten the draw by 6 rad/s of lead.
+      const rise = smooth((t - (0.15635811083174384 - lead)) / (0.20316260609875872 + lead))
       const drive = smooth(t / 0.39)
       const lift = 1 - smooth(t / 0.277)
       const relax = smooth((t - 0.53) / 1.05)
-      const finish = smooth((t - 0.36) / 0.28)
+      const finish = smooth((t - 0.36) / followThrough)
       const blend = 0.28 + 0.29 * smooth((t - 0.34) / 0.02)
       for (const {
         a,
@@ -204,6 +252,7 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
         arm,
         racketArm,
         steer,
+        shoulder,
         lo,
         hi,
       } of forehand) {
@@ -211,8 +260,9 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
         if (t < 0) offset = ready * smooth((t + 0.76) / 0.64)
         else if (stroke === 'passive') offset = ready
         else {
+          const adjustment = steer ? steering : shoulder ? 6 * lead : 0
           const hit = racketArm
-            ? ready * lift + (target + (steer ? correction : 0)) * rise
+            ? ready * lift + (target + adjustment) * rise
             : ready * (1 - drive) + target * drive
           offset = ((1 - finish) * hit + finish * through) * (1 - relax) + guard * relax
         }
@@ -318,7 +368,7 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       },
     }
   }
-  async function* run(c, label, frameHz = 60) {
+  async function* run(c, label, frameHz = 60, policy = predictForehand) {
     const state = c.initialMeasuredMovingGripState,
       params = c[label + 'Params']
     reset(c)
@@ -356,10 +406,11 @@ export function createSideOnPhysics(engine, m, d, p, actor, ort) {
       priorImpact = false,
       passiveImpact = false,
       ratio = null
-    // Roll of the free handle can close the string bed even when the
-    // shoulder starts in the same pose. Countersteer only outside the guard.
     const faceAngle = Math.atan2(-d.geom_xmat[9 * face + 3], -d.geom_xmat[9 * face])
-    const correction = clamp(1.9 * (0.42 - faceAngle), 0, 0.36)
+    const correction =
+      c.stance === 'ready' && label === 'active'
+        ? policy(observe(faceAngle, d.qpos.subarray(57, 60), d.qvel.subarray(55, 58)))
+        : undefined
     const trace = []
     for (let tick = 0; tick < 6000; tick++) {
       const t = tick * dt

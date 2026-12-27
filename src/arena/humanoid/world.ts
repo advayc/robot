@@ -3,7 +3,7 @@ import type { Engine } from '../../sim/physics'
 import { crossing, smoothstep, tilt, type Vec3 } from './scoring'
 import { cradle, setShot } from './set-shot'
 
-export type ShotStyle = 'set' | 'arc' | 'lift'
+export type ShotStyle = 'set' | 'arc' | 'lift' | 'trained'
 
 type Initial = { qpos: number[]; qvel: number[]; ctrl: number[]; qaccWarmstart?: number[] }
 type Controller = {
@@ -17,7 +17,7 @@ type Controller = {
   ankleFeedback: null
 }
 type ScoreGate = {
-  hoopCenter: [number, number, number]
+  hoopCenter: Vec3
   clearanceRadius: number
   minReleasedSeconds: number
   requireBothHands: true
@@ -34,6 +34,15 @@ export type ShotContract = {
   scoreGate: ScoreGate
   upright: Upright
   scope: string
+}
+type TrainedContract = Pick<
+  ShotContract,
+  'initial' | 'timestep' | 'scoreGate' | 'upright' | 'timeoutSeconds'
+> & {
+  controller: {
+    holdSeconds: number
+    drive(ctrl: Float64Array, t: number, data: MjData): void
+  }
 }
 const finite = (v: unknown, n: number): v is number[] =>
   Array.isArray(v) && v.length === n && v.every((x) => typeof x === 'number' && Number.isFinite(x))
@@ -118,11 +127,14 @@ export class HumanoidShotWorld {
   private maxTilt = 0
   private minHeight = Infinity
   private maxBallHeight = 0
+  private releaseHeight: number | null = null
   constructor(
     private engine: Engine,
     xml: string,
-    private contract: ShotContract,
+    private contract: ShotContract | TrainedContract,
   ) {
+    const trained = 'drive' in contract.controller
+    this.style = trained ? 'trained' : 'lift'
     this.m = engine.MjModel.from_xml_string(xml)
     this.d = new engine.MjData(this.m)
     const m = this.m
@@ -153,21 +165,21 @@ export class HumanoidShotWorld {
         free < 0 ||
         m.jnt_qposadr[free] !== 36 ||
         m.jnt_dofadr[free] !== 35 ||
-        !near(m.geom_size[this.ballId * 3], 0.1) ||
+        !near(m.geom_size[this.ballId * 3], trained ? 0.12 : 0.1) ||
+        (trained && !near(m.body_mass[m.geom_bodyid[this.ballId]], 0.62)) ||
         !near(m.geom_size[engine.mj_name2id(m, 5, 'rim_0') * 3], 0.012)
       )
         throw new Error(
           'Humanoid sports model does not match its controller dimensions, hands, ball or rim.',
         )
+      const c = contract.controller
+      const targets =
+        'drive' in c ? [contract.initial.ctrl] : [contract.initial.ctrl, c.swingCtrl, c.recoveryCtrl]
       for (let i = 0; i < 29; i++) {
         if (!m.actuator_ctrllimited[i] || !m.actuator_forcelimited[i])
           throw new Error('Missing original physical servo limits.')
-        for (const v of [
-          contract.initial.ctrl[i],
-          contract.controller.swingCtrl[i],
-          contract.controller.recoveryCtrl[i],
-        ])
-          if (!between(v, m.actuator_ctrlrange[2 * i], m.actuator_ctrlrange[2 * i + 1]))
+        for (const target of targets)
+          if (!between(target[i], m.actuator_ctrlrange[2 * i], m.actuator_ctrlrange[2 * i + 1]))
             throw new Error('Controller target outside physical servo range.')
       }
       this.reset()
@@ -181,9 +193,11 @@ export class HumanoidShotWorld {
     }
   }
   reset(style = this.style) {
+    if ((style === 'trained') !== 'drive' in this.contract.controller)
+      throw new Error('Shot style requires a different basketball model.')
     this.style = style
     this.engine.mj_resetData(this.m, this.d)
-    const a: Initial = style === 'lift' ? this.contract.initial : cradle
+    const a: Initial = style === 'lift' || style === 'trained' ? this.contract.initial : cradle
     this.d.qpos.set(a.qpos)
     this.d.qvel.set(a.qvel)
     this.d.ctrl.set(a.ctrl)
@@ -194,6 +208,7 @@ export class HumanoidShotWorld {
     this.left = this.right = this.made = false
     this.touchingLeft = this.touchingRight = false
     this.lastContact = -Infinity
+    this.releaseHeight = null
     this.finalPads.clear()
     this.holdSteps = this.holdBoth = 0
     this.fell = false
@@ -241,7 +256,9 @@ export class HumanoidShotWorld {
     const c = this.contract.controller,
       t = this.time,
       initial = this.contract.initial
-    if (this.style !== 'lift') {
+    if ('drive' in c) {
+      c.drive(this.d.ctrl as Float64Array, t, this.d)
+    } else if (this.style === 'set' || this.style === 'arc') {
       setShot(this.d.ctrl as Float64Array, this.style, t, this.d.qpos[0] - cradle.qpos[0], this.d.qvel[0])
     } else {
       const s1 = smoothstep((t - c.holdSeconds) / c.swingSeconds),
@@ -268,6 +285,9 @@ export class HumanoidShotWorld {
       if (left || right) {
         this.left ||= left
         this.right ||= right
+      }
+      if (this.style === 'trained' ? this.touchingLeft || this.touchingRight : left || right) {
+        this.releaseHeight = pos[2]
         this.lastContact = this.time
       }
       if (this.measuredCrossing === null) {
@@ -330,6 +350,7 @@ export class HumanoidShotWorld {
       finalFootPads: this.finalPads.size,
       crossingTime: this.crossingTime,
       secondsSinceContact: this.releaseGap,
+      releaseHeight: this.releaseHeight,
       upright:
         rootHeight >= u.minRootHeight &&
         rootTilt <= u.maxRootTilt &&

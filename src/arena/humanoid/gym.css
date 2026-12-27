@@ -299,9 +299,14 @@ body:has(.humanoid-arena) .skip:not(:focus) {
 .showcase.arena-main {
   padding-block: 0 2rem;
 }
+.showcase [hidden] {
+  display: none !important;
+}
 .court-heading,
 .showcase .arena-sports,
-.showcase .arena-sports a {
+.showcase .arena-sports a,
+.court-mode,
+.court-mode nav {
   display: flex;
   align-items: center;
 }
@@ -339,6 +344,33 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   font: 550 0.85rem var(--mono);
   color: var(--muted);
 }
+.court-mode {
+  gap: 1.2rem;
+}
+.court-mode nav {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 3px;
+}
+.court-mode a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  border-radius: 6px;
+  padding: 0.52rem 0.9rem;
+}
+.court-mode a[aria-current] {
+  background: var(--page);
+  box-shadow: 0 1px 3px #1425361c;
+  color: var(--ink);
+}
+.court-mode a:hover {
+  color: var(--accent-ink);
+}
 .showcase .gym-view {
   height: clamp(400px, min(51vw, calc(100svh - 17rem)), 650px);
 }
@@ -375,6 +407,24 @@ body:has(.humanoid-arena) .skip:not(:focus) {
 }
 .showcase .gym-toolbar {
   gap: 1.2rem;
+  justify-content: space-between;
+}
+.showcase .gym-actions .primary {
+  min-width: 6rem;
+}
+.showcase .gym-actions button:not(.primary) {
+  min-width: 5rem;
+}
+.showcase .gym-options {
+  flex-wrap: wrap;
+}
+.showcase .slow-replay {
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+.showcase #bd-coach .button {
+  min-height: 2.5rem;
+  font-size: 0.85rem;
 }
 .showcase .gym-options input {
   margin: 0;
@@ -422,13 +472,50 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   .showcase .gym-readings {
     align-self: center;
   }
+  .showcase .gym-score > div {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .showcase .gym-score dd {
+    font-size: 0.92rem;
+    margin: 0;
+  }
+  .showcase .gym-score {
+    padding: 0.52rem 0.62rem;
+    gap: 0.6rem;
+  }
+  .showcase .gym-stage:not(#match) .gym-view {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .showcase .gym-stage:not(#match) .gym-bottom {
+    display: contents;
+  }
+  .showcase .gym-stage:not(#match) .gym-readings {
+    justify-content: center;
+    color: #d7e1ec;
+    border: 0;
+    border-radius: 0;
+  }
+  .showcase .gym-stage:not(#match) .gym-camera {
+    position: absolute;
+    bottom: 2.45rem;
+    justify-self: center;
+  }
 }
 @media (max-width: 54rem) {
-  .showcase .gym-actions {
-    width: 100%;
-  }
   .showcase .gym-view {
     height: clamp(410px, 61svh, 520px);
+  }
+  .showcase.side-on-badminton-page .gym-actions,
+  .showcase.side-on-badminton-page .gym-options {
+    width: 100%;
+    justify-content: center;
+  }
+  .court-model {
+    display: none;
   }
 }
 @media (max-width: 40rem) {
@@ -442,8 +529,22 @@ body:has(.humanoid-arena) .skip:not(:focus) {
     font-size: 1rem;
     gap: 0.38rem;
   }
-  .court-model {
+  .court-mode a[aria-current],
+  .court-mode #shot-link span,
+  .court-mode nav:not(:has([aria-current])) #game-link {
     display: none;
+  }
+  .court-mode nav {
+    background: none;
+    padding: 0;
+    border-color: var(--strong-line);
+  }
+  .court-mode a {
+    display: block;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.78rem;
+    color: var(--ink);
+    text-transform: capitalize;
   }
   .showcase .gym-toolbar {
     gap: 0.6rem;
@@ -461,10 +562,10 @@ body:has(.humanoid-arena) .skip:not(:focus) {
     padding: 0.4rem;
   }
   .showcase .gym-score > div {
-    min-width: 2rem;
+    gap: 0.18rem;
   }
   .showcase .gym-score dd {
-    font-size: 1.08rem;
+    font-size: 0.86rem;
   }
   .showcase .gym-score dt {
     font-size: 0.61rem;
@@ -472,6 +573,11 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   .showcase .gym-readings {
     font-size: 0.66rem;
     gap: 0.45rem;
+  }
+  .showcase .gym-actions,
+  .showcase .gym-options {
+    width: 100%;
+    justify-content: space-between;
   }
   .showcase .gym-camera button {
     padding: 0.62rem 0.48rem;
@@ -486,10 +592,24 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   .showcase #gym-style {
     flex-basis: 100%;
   }
+  .showcase #gym-range {
+    flex-basis: 5.25rem;
+  }
   .showcase .gym-options {
     margin-left: 0;
+    gap: 0.4rem;
   }
-  .showcase .gym-actions button {
+  .showcase .gym-options label {
+    font-size: 0.77rem;
+  }
+  .showcase .slow-replay {
+    margin-right: 0;
+    padding-inline: 0.62rem;
+    font-size: 0.78rem;
+  }
+  .showcase .gym-actions button:not(.primary),
+  .showcase .gym-actions .primary {
+    min-width: 4.4rem;
     padding-inline: 0.62rem;
   }
   .showcase #gym-stance,
@@ -502,6 +622,29 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   }
 }
 @media (max-width: 23rem) {
+  .showcase #gym-range {
+    flex-basis: 100%;
+  }
+  .showcase .arena-sports {
+    gap: 0.58rem;
+  }
+  .showcase .arena-sports a {
+    font-size: 0.92rem;
+  }
+  .showcase .arena-sports svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .court-mode a {
+    padding-inline: 0.42rem;
+  }
+  .showcase .gym-options {
+    justify-content: center;
+  }
+  .showcase .gym-options label,
+  .showcase .slow-replay {
+    font-size: 0.7rem;
+  }
   .showcase .gym-camera button {
     padding-inline: 0.28rem;
     font-size: 0.69rem;

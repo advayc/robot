@@ -10,6 +10,7 @@ const feed = el<HTMLSelectElement>('feed'),
   canvas = el<HTMLCanvasElement>('canvas')
 const cameras: BadmintonCamera[] = ['wide', 'court', 'player', 'top', 'shuttle', 'grip-camera']
 const buttons = ['start', 'pause', 'reset', 'command-run'].map((id) => el<HTMLButtonElement>(id))
+const replay = el<HTMLButtonElement>('replay')
 let view: SideOnBadmintonView | undefined,
   worker: Worker | undefined,
   lastFrame: Frame | undefined,
@@ -17,6 +18,7 @@ let view: SideOnBadmintonView | undefined,
   running = false,
   paused = false,
   recorded = false,
+  replaying = false,
   attempt = 0,
   score = 0,
   attempts = 0,
@@ -32,6 +34,7 @@ function setButtons() {
   for (const camera of cameras) el<HTMLButtonElement>(camera).disabled = !ready
   command.disabled = buttons[3].disabled = !ready
   buttons[0].disabled = !ready || running
+  replay.disabled = !ready || running || !recorded
   buttons[1].disabled = !running
   buttons[1].textContent = paused ? 'Resume' : 'Pause'
   buttons[2].disabled = !ready
@@ -47,25 +50,26 @@ function post(message: WorkerCommand) {
   if (!worker) throw Error('Actual solver not loaded')
   worker.postMessage(message)
 }
-function start() {
+function start(isReplay = false) {
   if (!ready || running) throw Error('Finish or reset the current physical attempt')
+  replaying = isReplay
   recorded = false
   running = true
   paused = false
   el('feedback').textContent = ''
-  status('running', 'Returning the shuttle')
+  status('running', replaying ? 'Slow replay' : 'Returning the shuttle')
   post({
     type: 'start',
     attempt: ++attempt,
     index: Number(feed.value),
     passive: mode.value === 'passive',
-    slow: slow.checked,
+    slow: replaying || slow.checked,
   })
   setButtons()
 }
 function reset(clear = false) {
   if (!ready) throw Error('Physical solver is loading')
-  running = paused = recorded = false
+  running = paused = recorded = replaying = false
   if (clear) {
     score = attempts = 0
     counts()
@@ -97,9 +101,9 @@ function read(frame: Frame) {
   if (frame.wallSeconds > 0.15) {
     const speed = frame.time / frame.wallSeconds
     el('speed').textContent = `Measured · ${speed.toFixed(2)}×`
-    el('speed').dataset.realtime = String(speed >= (slow.checked ? 0.45 : 0.9))
+    el('speed').dataset.realtime = String(speed >= (replaying || slow.checked ? 0.45 : 0.9))
   } else {
-    el('speed').textContent = slow.checked ? 'Target · ½×' : 'Target · 1×'
+    el('speed').textContent = replaying || slow.checked ? 'Target · ½×' : 'Target · 1×'
     delete el('speed').dataset.realtime
   }
   el('contact').textContent = 'Racket · ' + (r.active ? 'Active hit' : r.hit ? 'Passive hit' : '—')
@@ -116,9 +120,11 @@ function read(frame: Frame) {
   el('impact').textContent = 'Impact · ' + (r.normalCOR === null ? '—' : `COR ${r.normalCOR.toFixed(3)}`)
   if (frame.finished && running && !recorded) {
     recorded = true
-    attempts++
-    score += Number(r.legal)
-    counts()
+    if (!replaying) {
+      attempts++
+      score += Number(r.legal)
+      counts()
+    }
   }
 }
 function safely(fn: () => void) {
@@ -129,10 +135,13 @@ function safely(fn: () => void) {
   }
 }
 buttons[0].addEventListener('click', () => safely(start))
+replay.addEventListener('click', () => safely(() => start(true)))
 buttons[1].addEventListener('click', () => safely(pause))
 buttons[2].addEventListener('click', () => safely(() => reset()))
 feed.addEventListener('change', () => safely(() => reset()))
-slow.addEventListener('change', () => safely(() => reset()))
+slow.addEventListener('change', () => {
+  if (lastFrame?.time === 0) read(lastFrame)
+})
 mode.addEventListener('change', () => safely(() => reset()))
 el<HTMLInputElement>('trail').addEventListener('change', (ev) =>
   view?.setTrail((ev.target as HTMLInputElement).checked),
@@ -211,7 +220,11 @@ try {
       } else if (data.state === 'finished') {
         running = paused = false
       } else if (data.state === 'ready' && ready) running = paused = false
-      if (ready || displayStatus !== 'loading') status(data.state, data.message)
+      if (ready || displayStatus !== 'loading') {
+        if (replaying && data.state === 'running') status(data.state, 'Slow replay')
+        else if (replaying && data.state === 'finished') status(data.state, 'Replay complete')
+        else status(data.state, data.message)
+      }
       setButtons()
     }
   }

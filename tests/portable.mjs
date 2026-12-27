@@ -146,6 +146,22 @@ try {
   assert.ok(Math.abs(parseFloat(await page.textContent('#time')) - 2.73) < 0.025)
   assert.equal(await page.textContent('#problem'), '')
   await visit('arena')
+  await page.waitForFunction(
+    () => document.querySelector('#arena-status')?.dataset.state === 'ready',
+    null,
+    { timeout: 180000 },
+  )
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-controller'), 'trained')
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-hoop-height'), '3.05')
+  await page.locator('#gym-shoot').click()
+  await page.waitForFunction(
+    () => document.querySelector('#gym-canvas')?.dataset.finished === 'true',
+    null,
+    { timeout: 180000 },
+  )
+  assert.equal(await page.locator('#gym-makes').textContent(), '1')
+  assert.equal(await page.locator('#gym-canvas').getAttribute('data-upright'), 'true')
+  await visit('arena?mode=game')
   await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready',null,{timeout:180000})
   assert.equal(await page.locator('#court').getAttribute('data-players'),'6')
   await page.locator('#play-call').selectOption('Dunk')
@@ -679,6 +695,7 @@ try {
     assert.equal(await canvas.getAttribute('data-scored'),'false')
     await page.locator('#bd-mode').selectOption('active')
     await page.locator('#bd-feed').selectOption('6')
+    await page.locator('.practice-notes summary').click()
     await page.locator('#bd-command').fill('return the shuttle')
     await page.locator('#bd-command-run').click()
     await page.waitForFunction(()=>document.querySelector('#bd-attempts')?.textContent==='3',null,{timeout:240000})

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" width="1000" height="310">
+  <rect width="1000" height="310" rx="20" fill="#fffcf6"/>
+  <defs>
+    <g id="ball" stroke="#203756" stroke-width="3.3">
+      <circle r="39" fill="#f18748"/>
+      <path d="M-39 0h78M0-39V39M-24-30q32 28 0 60M24-30Q-6 0 24 30" fill="none"/>
+    </g>
+    <g id="hand" fill="#ebf3f5" stroke="#23455c" stroke-width="4" stroke-linejoin="round">
+      <path d="m-72 65 12-25c-14-9-19-39-13-59q2-7 8-3l5 23-4-35q4-10 10-4l6 34 1-37q7-5 10 5l1 39 22-20q8-1 5 9l-28 46-12 33Z"/>
+      <path d="m-64 44 24 11-7 16-24-10Z" fill="#138274"/>
+    </g>
+  </defs>
+  <use href="#ball" transform="translate(165 116) rotate(-19)"/>
+  <use href="#hand" transform="translate(165 134)"/>
+  <use href="#hand" transform="translate(165 134) scale(-1 1)"/>
+  <use href="#ball" transform="translate(534 78) rotate(24) scale(.82)"/>
+  <use href="#hand" transform="translate(464 156) rotate(48)"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5">
+    <path stroke="#138274" d="M389 140q9-70 91-91l-11 19m11-19-23-8"/>
+    <path stroke="#91a3ac" d="M302 137h49l-14-11m14 11-15 11M620 137h49l-14-11m14 11-15 11"/>
+    <path stroke="#d76430" stroke-dasharray="7 9" d="M700 96q77-86 131-39"/>
+    <path stroke="#23455c" d="M934 45v120m-21-31h21"/>
+    <path stroke="#138274" d="m779 139 29 81h72l27-81m-120 28 113 1m-103 25h93m-89-54 22 80m3-80 9 80m17-80-3 80m31-80-18 80"/>
+    <ellipse cx="844" cy="136" rx="67" ry="8" stroke="#d76430" stroke-width="6"/>
+  </g>
+  <use href="#ball" transform="translate(844 89) rotate(71) scale(.78)"/>
+  <g fill="#182d46" font-size="27" text-anchor="middle">
+    <text x="164" y="274">Hold with both hands</text>
+    <text x="484" y="274">Lift and release</text>
+    <text x="835" y="274">Clear the rim</text>
+  </g>
+</svg>
