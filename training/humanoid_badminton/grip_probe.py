@@ -7,7 +7,7 @@ or held by synthetic force. Initialization places the racket at a real
 candidate palm/finger geometry; every trial then uses gravity and contacts.
 """
 from __future__ import annotations
-import argparse,json,hashlib,math
+import json,hashlib,math
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import numpy as np
@@ -55,7 +55,7 @@ class Grip:
         self.foot_geoms=[{m.geom(f'{side}_foot{i}_collision').id for i in range(1,8)} for side in ('left','right')]
         self.arms=np.array([[self.a.names.index(side+"_"+n+"_joint") for n in ("shoulder_pitch","shoulder_roll","shoulder_yaw","elbow","wrist_roll","wrist_pitch","wrist_yaw")] for side in ("left","right")]);self.arm_target=None
     def actor(self,d,phase,prior,fingers,arm_target=None,command=None,arm_gain=1.):
-        m=self.m;a=self.a
+        a=self.a
         phase=(phase+.02/.6)%1;R=np.empty(9);mj.mju_quat2Mat(R,d.qpos[3:7]);R=R.reshape(3,3)
         cmd=np.zeros(3) if command is None else np.asarray(command)
         gait=[0,0] if np.linalg.norm(cmd)<.1 else [math.sin(2*math.pi*phase),math.cos(2*math.pi*phase)]

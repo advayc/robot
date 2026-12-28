@@ -8,7 +8,7 @@ Zero residual is the original external actor, not our newly trained skill.
 """
 from __future__ import annotations
 from pathlib import Path
-import hashlib,json,math
+import hashlib,math
 import xml.etree.ElementTree as ET
 import numpy as np
 import mujoco as mj

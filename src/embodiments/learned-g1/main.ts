@@ -1,10 +1,7 @@
 import './learned.css'
 import '../../site/shell'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
-import * as ort from 'onnxruntime-web/wasm'
-import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
-import { OfficialG1World, verifyPolicy, type VelocityCommand } from './world'
+import { createG1Actor, fetchBytes, loadG1Assets, type G1Actor } from './browser-policy'
+import { OfficialG1World, type VelocityCommand } from './world'
 import { OfficialG1View, loadOfficialVisual } from './view'
 import { parseInstruction } from './language'
 import { type LanguageRun, type GroundedPose } from './language-runner'
@@ -372,44 +369,22 @@ function frame(now: number) {
   drawNeeded = false
   requestAnimationFrame(frame)
 }
-async function get(path: string) {
-  const r = await fetch(path)
-  if (!r.ok) throw new Error('Missing ' + path)
-  return new Uint8Array(await r.arrayBuffer())
-}
 async function init() {
+  let actor: G1Actor | undefined
   try {
-    const base = '/policies/unitree-g1/'
-    const [engine, raw, xml, onnx, glb] = await Promise.all([
-      load({ locateFile: () => binary }),
-      get(base + 'manifest.json'),
-      get(base + 'physics.xml'),
-      get(base + 'velocity.onnx'),
-      get('/embodiments/g1.glb'),
-    ])
-    const manifest = await verifyPolicy(JSON.parse(new TextDecoder().decode(raw)), xml, onnx, glb)
-    ort.env.wasm.numThreads = 1
-    ort.env.wasm.proxy = false
-    ort.env.wasm.wasmPaths = { wasm: new URL(wasm, location.href).href }
-    const session = await ort.InferenceSession.create(onnx, { executionProviders: ['wasm'] })
-    if (session.inputNames.join() !== 'obs' || session.outputNames.join() !== 'actions')
-      throw new Error('ONNX signature mismatch')
-    const infer = async (obs: Float32Array) => {
-      const result = await session.run({ obs: new ort.Tensor('float32', obs, [1, 98]) })
-      const y = result.actions
-      if (y.type !== 'float32' || y.dims.join() !== '1,29')
-        throw new Error('Typed ONNX outputs incompatible')
-      return y.data as Float32Array
-    }
+    const { engine, manifest, xml, onnx, glb } = await loadG1Assets()
+    actor = await createG1Actor(onnx)
     const visual = await loadOfficialVisual(glb)
-    world = new OfficialG1World(engine, new TextDecoder().decode(xml), manifest, infer)
+    world = new OfficialG1World(engine, new TextDecoder().decode(xml), manifest, actor.infer)
     view = new OfficialG1View(el<HTMLCanvasElement>('canvas'), world, visual)
     try {
-      learnedGrounder = await loadGrounder(await get('/policies/visual-grounder/marker-grounder.json'))
+      learnedGrounder = await loadGrounder(
+        await fetchBytes('/policies/visual-grounder/marker-grounder.json'),
+      )
       el('model-status').textContent = 'Learned locator ready · diagnostic queries only'
       try {
         visibilityGate = await loadVisibilityGate(
-          await get('/policies/visual-grounder/visibility-gate-v2.json'),
+          await fetchBytes('/policies/visual-grounder/visibility-gate-v2.json'),
         )
         el('model-status').textContent =
           'Learned locator ready · diagnostic queries only · V2 visibility veto ready'
@@ -428,6 +403,7 @@ async function init() {
     reset()
     requestAnimationFrame(frame)
   } catch (e) {
+    await actor?.release()
     world?.dispose()
     world = undefined
     error(e)

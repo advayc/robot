@@ -397,9 +397,6 @@ body:has(.arena-main) .skip:not(:focus) {
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.badminton-main .arena-viewport {
-  height: clamp(350px, 45vw, 570px);
-}
 .badminton-main .match-score {
   gap: 0.5rem;
 }
@@ -408,11 +405,6 @@ body:has(.arena-main) .skip:not(:focus) {
 }
 .badminton-main .court-title p:last-child {
   text-wrap: balance;
-}
-@media (max-width: 52rem) {
-  .badminton-main .arena-viewport {
-    height: clamp(300px, 67vw, 500px);
-  }
 }
 
 .badminton-main .telemetry-strip {

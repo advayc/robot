@@ -17,7 +17,7 @@ export type PairedCarryPlan = CarryPlan & {
     minBothHandFraction: number
   }
 }
-type Contact = {
+export type Contact = {
   named: [Set<number>, Set<number>]
   anatomical: [boolean, boolean]
   floor: boolean
@@ -184,9 +184,9 @@ export class PairedCarryPhase {
     }
     this.valid =
       this.valid &&
-      Array.from(this.d.qpos).every(Number.isFinite) &&
-      Array.from(this.d.qvel).every(Number.isFinite) &&
-      Array.from(this.d.actuator_force).every(Number.isFinite)
+      this.d.qpos.every(Number.isFinite) &&
+      this.d.qvel.every(Number.isFinite) &&
+      this.d.actuator_force.every(Number.isFinite)
     this.floorTicks += Number(c.floor)
     this.forbiddenTicks += Number(c.forbidden)
     this.receiverContactTicks += Number(c.anatomical[1])

@@ -5,7 +5,7 @@ import numpy as np
 import mujoco as mj
 import onnx
 from onnx.reference import ReferenceEvaluator
-from .model import ONNX_SHA, DT, DECIMATION, sha
+from .model import ONNX_SHA, DT, sha
 
 class Teacher:
     def __init__(self,policy_dir):

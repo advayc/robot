@@ -9,7 +9,7 @@ import argparse,json,hashlib,math
 from pathlib import Path
 import numpy as np
 import mujoco as mj
-from .env import HumanoidBadminton,DT,digest
+from .env import HumanoidBadminton,digest
 
 def mirror(q,names):
     out=[]

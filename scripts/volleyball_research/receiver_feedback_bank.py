@@ -4,7 +4,6 @@ from pathlib import Path
 import numpy as np,mujoco as mj
 from training.volleyball_residual.receiver_curriculum import receiver_model,run,PROFILES,score
 from training.volleyball_residual.teammate import make_pair,prepare
-from training.volleyball_residual.teacher import Teacher
 
 PROFILES_FB=(None,(.6,0.,.04,.20),(1.2,0.,.04,.25),(.6,.5,.04,.20),(1.2,.5,.04,.25),(1.2,.5,0.,.25),(1.6,0.,0.,.30))
 

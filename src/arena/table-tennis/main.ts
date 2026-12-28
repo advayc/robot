@@ -43,8 +43,9 @@ function post(message: WorkerCommand) {
   if (!worker) throw Error('Actual solver not loaded')
   worker.postMessage(message)
 }
-function start() {
+function start(requestedMode = mode.value) {
   if (!ready || running) throw Error('Finish or reset the current physical attempt')
+  mode.value = requestedMode
   recorded = false
   running = true
   paused = false
@@ -80,7 +81,10 @@ function read(frame: Frame) {
     const speed = frame.time / frame.wallSeconds
     el('speed').textContent = `Measured · ${speed.toFixed(2)}×${speed < 0.9 ? ' (slower)' : ''}`
     el('speed').dataset.realtime = String(speed >= 0.9)
-  } else el('speed').textContent = 'Target · 1×'
+  } else {
+    delete el('speed').dataset.realtime
+    el('speed').textContent = 'Target · 1×'
+  }
   el('contact').textContent =
     'Paddle · ' + (r.active ? 'Active hit' : r.hit ? 'Passive hit' : r.ownBounce ? 'Own bounce' : '—')
   el('net').textContent = 'Net · ' + (r.outgoing === null ? '—' : `${(100 * r.outgoing).toFixed(1)} cm`)
@@ -118,11 +122,12 @@ el<HTMLInputElement>('trail').addEventListener('change', (ev) =>
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && running && !paused) post({ type: 'pause' })
 })
-for (const camera of ['wide', 'table', 'player', 'top'] as TableCamera[])
+const cameras: TableCamera[] = ['wide', 'table', 'player', 'top']
+for (const camera of cameras)
   el(camera).addEventListener('click', () => {
-    view?.setCamera(camera)
-    for (const c of ['wide', 'table', 'player', 'top'])
-      el(c).setAttribute('aria-pressed', String(camera === c))
+    if (!view) return
+    view.setCamera(camera)
+    for (const c of cameras) el(c).setAttribute('aria-pressed', String(camera === c))
   })
 el('coach').addEventListener('submit', (ev) => {
   ev.preventDefault()
@@ -133,11 +138,9 @@ el('coach').addEventListener('submit', (ev) => {
       .replace(/[.!?]+$/, '')
       .replace(/\s+/g, ' ')
     if (['return', 'return the ball', 'hit the ball', 'start'].includes(c)) {
-      mode.value = 'active'
-      start()
+      start('active')
     } else if (['passive', 'passive control'].includes(c)) {
-      mode.value = 'passive'
-      start()
+      start('passive')
     } else if (c === 'pause' || c === 'resume') {
       if ((c === 'pause' && paused) || (c === 'resume' && !paused))
         throw Error('Already ' + (paused ? 'paused' : 'running'))

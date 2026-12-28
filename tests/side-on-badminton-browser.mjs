@@ -1,33 +1,15 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const ctx = await browser.newContext({
-    viewport: { width: 1280, height: 800 },
-    reducedMotion: 'reduce',
-  })
-  await ctx.route('**/*', (route) => {
-    const u = new URL(route.request().url())
-    if (u.origin === origin || ['blob:', 'data:'].includes(u.protocol)) return route.continue()
-    errors.push(u.href)
-    return route.abort()
-  })
-  const page = await ctx.newPage()
-  page.setDefaultTimeout(180000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`)
-  })
+import { withOfflinePage } from './offline-page.mjs'
+
+const options = {
+  viewport: { width: 1280, height: 800 },
+  reducedMotion: 'reduce',
+  chromeExecutable: process.env.CHROME_EXECUTABLE,
+  timeout: 180000,
+}
+
+await withOfflinePage(options, async ({ page, url, errors }) => {
   await page.goto(url + 'arena/badminton-return')
   await page.waitForFunction(() =>
     ['ready', 'error'].includes(document.querySelector('#bd-status')?.dataset.state),
@@ -180,7 +162,4 @@ try {
   console.log(
     'G1 side-on badminton browser: actual articulated fingers, exact free racket and shuttle, active legal return, passive control, corrected grip on Lob 06, energy and recovery, honest live timing, offline assets, mobile layout.',
   )
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

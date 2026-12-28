@@ -72,6 +72,23 @@ export async function verifyCarryPlan(raw: unknown, xml: Uint8Array): Promise<Ca
   )
   return p
 }
+const freshTelemetry = (hands: number, ballHeight: number) => ({
+  stage: 'ready',
+  hands,
+  pads: 8,
+  ballAdvance: 0,
+  footAdvance: 0,
+  pelvisAdvance: 0,
+  ballHeight,
+  maxRelativeDrift: 0,
+  maxLift: 0,
+  supportedSeconds: 0,
+  maxStanceSlip: 0,
+  maxTilt: 0,
+  peakForceFraction: 0,
+  finalRootSpeed: 0,
+  dualContactFraction: 1,
+})
 export class CarryWorld {
   readonly m: MjModel
   readonly d: MjData
@@ -85,7 +102,7 @@ export class CarryWorld {
   private ticks = 0
   private stage = 0
   private phase = 0
-  private previous: number[]
+  private previous: number[] = []
   private roots: number[] = []
   private ballStart: number[] = []
   private startFeet: number[][] = []
@@ -95,23 +112,7 @@ export class CarryWorld {
   private contactGap = 0
   private liftStreak = 0
   private longestLift = 0
-  telemetry = {
-    stage: 'ready',
-    hands: 2,
-    pads: 8,
-    ballAdvance: 0,
-    footAdvance: 0,
-    pelvisAdvance: 0,
-    ballHeight: 0,
-    maxRelativeDrift: 0,
-    maxLift: 0,
-    supportedSeconds: 0,
-    maxStanceSlip: 0,
-    maxTilt: 0,
-    peakForceFraction: 0,
-    finalRootSpeed: 0,
-    dualContactFraction: 1,
-  }
+  telemetry = freshTelemetry(2, 0)
   constructor(
     private engine: Engine,
     xml: string,
@@ -131,7 +132,6 @@ export class CarryWorld {
     this.pads = ['left', 'right'].map((s) =>
       Array.from({ length: 4 }, (_, i) => geom(s + '_contact_' + i)),
     )
-    this.previous = plan.initialCtrl.slice()
     try {
       check(
         m.nq === 43 && m.nv === 41 && m.nu === 29 && m.neq === 0 && near(this.dt, 0.002),
@@ -197,7 +197,7 @@ export class CarryWorld {
           f = other(this.floor)
         if (b === this.floor) ground = true
         if (this.hands.includes(b)) hands.add(b)
-        if (this.pads.flat().includes(f)) pads.add(f)
+        if (this.pads[0].includes(f) || this.pads[1].includes(f)) pads.add(f)
         k.delete()
       }
     } finally {
@@ -230,23 +230,7 @@ export class CarryWorld {
     this.initialRelative = this.relative()
     const s = this.contacts()
     check(s.hands === 2 && s.pads.every((n) => n === 4) && !s.ground, 'initial cradle contact')
-    this.telemetry = {
-      stage: 'ready',
-      hands: s.hands,
-      pads: 8,
-      ballAdvance: 0,
-      footAdvance: 0,
-      pelvisAdvance: 0,
-      ballHeight: this.d.qpos[38],
-      maxRelativeDrift: 0,
-      maxLift: 0,
-      supportedSeconds: 0,
-      maxStanceSlip: 0,
-      maxTilt: 0,
-      peakForceFraction: 0,
-      finalRootSpeed: 0,
-      dualContactFraction: 1,
-    }
+    this.telemetry = freshTelemetry(s.hands, this.d.qpos[38])
   }
   step() {
     check(!this.finished, 'reset before another possession step')

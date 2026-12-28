@@ -1,5 +1,5 @@
 """Editable Excalidraw and SVG diagram for the tested G1 scripted step."""
-from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, MUTED, CARD
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD
 s=Scene("G1 supported single step","Four bounded stages produce original position-servo targets. MuJoCo free-base physics computes a true stance-supported swing and recovery; measured balance, contact and force gates must pass.",1080,560)
 s.text(40,22,1000,"G1 / SCRIPTED SINGLE STEP",24,ACCENT)
 s.box(36,82,228,128,"1. Reset + lower","Home keyframe\n3s settle + shallow\ncontrolled knee bend",BLUE_BG,"#9eb6cf",BLUE)

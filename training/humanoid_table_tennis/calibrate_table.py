@@ -1,6 +1,6 @@
-import itertools,math,json
+import itertools,json
 from pathlib import Path
-import numpy as np,mujoco as mj
+import mujoco as mj
 from xml.etree import ElementTree as E
 from training.humanoid_table_tennis.physics import *
 def drop(tc,dr,dt=.001,h=.30,x=0,y=1.6):

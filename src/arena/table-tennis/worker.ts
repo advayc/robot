@@ -119,7 +119,6 @@ async function pump() {
       if (world.finished) {
         wallAccumulated = elapsed()
         running = false
-        emit(world.frame(wallAccumulated))
         status(
           'finished',
           world.result().legal ? 'Legal return · upright recovery' : 'Return not qualified',
@@ -129,7 +128,7 @@ async function pump() {
       // Pace only when physical simulation runs ahead of wall time. Never skip
       // solver ticks, enlarge dt, or change gravity to fake realtime. If slower,
       // the UI displays the actual measured simulated/wall-time ratio.
-      await delay(Math.min(24, Math.max(0, world.d.time * 1000 - elapsed() * 1000)))
+      await delay(Math.min(24, world.d.time * 1000 - elapsed() * 1000))
     }
   } catch (e) {
     running = paused = false
@@ -137,7 +136,6 @@ async function pump() {
     send({ type: 'error', message: e instanceof Error ? e.message : String(e) })
   } finally {
     looping = false
-    if (pending.length) void pump()
   }
 }
 ctx.onmessage = ({ data }) => {

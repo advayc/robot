@@ -4,13 +4,13 @@ Native simulation-only compatibility and prepared teammate stages. Each actor
 keeps original 98→29 ABI and independent source-limit 14 finger servos.
 """
 from __future__ import annotations
-import argparse,copy,hashlib,json
+import argparse,copy,json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import mujoco as mj
 import numpy as np
-from .articulated_hands import make_model,SRC
-from .model import ROOT,POLICY_DIR,DT,txt
+from .articulated_hands import make_model
+from .model import ROOT,POLICY_DIR,txt
 from .teacher import Teacher
 from .standing_volley import smooth
 

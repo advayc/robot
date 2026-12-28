@@ -125,7 +125,8 @@ export class HumanoidBadmintonWorld {
     const a = this.spec.aerodynamics,
       d = this.d
     const v = Array.from(d.qvel.slice(35, 38) as Float64Array)
-    const f = v.map((x) => -a.dragCoefficient * Math.hypot(...v) * x)
+    const speed = Math.hypot(...v)
+    const f = v.map((x) => -a.dragCoefficient * speed * x)
     this.engine.mj_objectVelocity(this.m, d, 1, this.shuttle, this.velocityBuffer, 0)
     const r = d.xmat,
       k = this.shuttle * 9,
@@ -153,13 +154,14 @@ export class HumanoidBadmintonWorld {
       duration = this.use.swingSeconds ?? c.swingSeconds
     const a = smoothstep((t - this.use.delaySeconds) / duration),
       b = smoothstep((t - c.recoveryStartSeconds) / c.recoverySeconds)
-    for (let i = 0; i < 29; i++) d.ctrl[i] = (pre[i] + (swing[i] - pre[i]) * a) * (1 - b) + pre[i] * b
+    for (let i = 0; i < 29; i++)
+      d.ctrl[i] = (pre[i] + (swing[i] - pre[i]) * a) * (1 - b) + c.recoveryCtrl[i] * b
     this.drag()
     this.engine.mj_step(this.m, d)
     this.ticks++
     if (
-      !Array.from(d.qpos as Float64Array).every(Number.isFinite) ||
-      !Array.from(d.qvel as Float64Array).every(Number.isFinite) ||
+      !d.qpos.every(Number.isFinite) ||
+      !d.qvel.every(Number.isFinite) ||
       Math.abs(d.time - this.time) > 1e-5
     )
       throw new Error('Invalid humanoid badminton dynamics.')

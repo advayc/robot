@@ -2,7 +2,6 @@
 import hashlib
 import json
 from pathlib import Path
-import mujoco as mj
 import numpy as np
 from training.humanoid_sports.g1_dribble_curriculum import Court,XML
 from training.humanoid_sports.validate_dribble_world import evaluate

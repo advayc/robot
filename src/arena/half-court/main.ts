@@ -218,7 +218,14 @@ export async function start() {
       if (document.hidden && running) toggle()
     })
     document.addEventListener('keydown', (e) => {
-      if (e.code !== 'Space' || e.repeat) return
+      if (e.code !== 'Space' || e.repeat || e.defaultPrevented) return
+      if (
+        e.target !== play &&
+        e.target !== release &&
+        e.target instanceof Element &&
+        e.target.closest('input, select, button, textarea, [contenteditable]')
+      )
+        return
       if (!release.hidden) {
         e.preventDefault()
         control('release')

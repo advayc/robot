@@ -2,7 +2,7 @@
 Pinned artifact 9f77178 exact ONNX and matching reference model. No hardware.
 """
 from pathlib import Path
-import json,hashlib,xml.etree.ElementTree as ET
+import json,hashlib
 import numpy as np,onnx,mujoco as mj
 from onnx.reference import ReferenceEvaluator
 P=Path(__file__).resolve().parents[1]/'public/policies/unitree-g1'
@@ -35,7 +35,7 @@ floor=m.geom('floor').id;footids=[[m.geom(f'{s}_foot{i}_collision').id for i in 
 def eval_cmd(cmd,seconds=8):
  cmd=np.array(cmd,dtype=np.float32)
  mj.mj_resetDataKeyframe(m,d,0)
- first=d.qpos[:3].copy();last=np.zeros(29,np.float32);phase=0.;v=[];peakt=0.;minz=2;fr=0;foot_swings=[0,0];alternating=[False,False];contact_prev=[False,False]
+ first=d.qpos[:3].copy();last=np.zeros(29,np.float32);phase=0.;v=[];peakt=0.;minz=2;fr=0;foot_swings=[0,0];contact_prev=[False,False]
  states=[]
  for k in range(round(seconds/.02)):
   R=np.zeros(9);mj.mju_quat2Mat(R,d.qpos[3:7]);R=R.reshape(3,3)

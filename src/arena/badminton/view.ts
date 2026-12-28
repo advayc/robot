@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { geometry, flatLine, type CameraMode } from '../view'
+import { setGeomRotation, geometry, flatLine, type CameraMode } from '../view'
 import type { BadmintonWorld } from './world'
 
 /** Every transform comes directly from native MuJoCo geom poses. */
@@ -11,7 +11,6 @@ export class BadmintonView {
   private camera = new T.PerspectiveCamera(36, 1, 0.02, 100)
   private orbit: OrbitControls
   private meshes: T.Mesh[] = []
-  private matrix = new T.Matrix4()
   private floor: T.Mesh
   private mode: CameraMode = 'court'
   private dirty = true
@@ -237,25 +236,7 @@ export class BadmintonView {
         j = 3 * i,
         mesh = this.meshes[i]
       mesh.position.set(p[j], p[j + 1], p[j + 2])
-      this.matrix.set(
-        r[k],
-        r[k + 1],
-        r[k + 2],
-        0,
-        r[k + 3],
-        r[k + 4],
-        r[k + 5],
-        0,
-        r[k + 6],
-        r[k + 7],
-        r[k + 8],
-        0,
-        0,
-        0,
-        0,
-        1,
-      )
-      mesh.quaternion.setFromRotationMatrix(this.matrix)
+      setGeomRotation(mesh.quaternion, r, k)
     }
     if (record && this.world.time - this.last >= 0.008 && this.count < this.buffer.length / 3) {
       this.buffer.set(this.world.shuttle, this.count * 3)

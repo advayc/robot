@@ -1,8 +1,7 @@
 import json
-import numpy as np
 import pytest
 from training.humanoid_sports.g1_basketball import POLICY,run
-from training.humanoid_sports.g1_learn import BASE,candidate,contexts,compare,reward
+from training.humanoid_sports.g1_learn import candidate,contexts,compare,reward
 from training.humanoid_sports.g1_basketball_warp import WarpHumanoid
 
 
@@ -10,6 +9,7 @@ def test_candidate_changes_only_throw_trajectory_and_preserves_default():
     source=POLICY.read_bytes()
     base=json.loads(source)
     c=candidate(base,[-1.75,1.85,.46])
+    assert base == json.loads(source)
     assert base["controller"]["swingSeconds"]==.45
     assert c["controller"]["swingSeconds"]==.46
     for off in (15,22):
@@ -31,7 +31,14 @@ def test_independent_reset_contexts_and_backend_comparison():
     assert agreement["scoredAgreement"]==2
     assert agreement["recoveredAgreement"]==2
     assert agreement["maxFinalRootHeightDeltaM"]==0.
-    altered=[dict(r) for r in rows];altered[0]["resetBallDx"]+=1.
+    altered = [dict(r) for r in rows]
+    altered[0]["scored"] = not rows[0]["scored"]
+    altered[0]["finalRootHeightM"] += 0.125
+    changed = compare(rows, altered)
+    assert changed["scoredAgreement"] == 1
+    assert changed["scoreDisagreementIndices"] == [0]
+    assert changed["maxFinalRootHeightDeltaM"] == pytest.approx(0.125)
+    altered[0]["resetBallDx"] += 1.
     with pytest.raises(ValueError):
         compare(rows,altered)
 
@@ -78,6 +85,7 @@ def test_recorded_experimental_holdout_evidence():
     assert report["training"]["trainSeed"]!=report["cpuHoldout"]["seed"]
     assert report["training"]["validationSeed"]!=report["cpuHoldout"]["seed"]
     assert exported["params"]==report["exportedParams"]
+    assert exported["controllerContract"] == candidate(json.loads(POLICY.read_text()), exported["params"])
     holdout=report["cpuHoldout"]
     assert holdout["baseline"]["scoreAndRecover"]==9
     assert holdout["candidate"]["scoreAndRecover"]==11
@@ -87,4 +95,16 @@ def test_recorded_experimental_holdout_evidence():
         case=next(x for x in holdout["candidate"]["cases"] if x["scored"]==scored)
         replay=run(exported["controllerContract"],dx=case["resetBallDx"],dz=case["resetBallDz"],
                    swing_delta=case["swingDurationDelta"])
-        assert replay=={k:v for k,v in case.items() if k!="reward"}
+        # Solver rounding varies by CPU. Keep inputs, timestamps, decisions and contact events exact.
+        expected = {k: v for k, v in case.items() if k != "reward"}
+        for key, tolerance in {
+            "peakHandNormalForceN": 1e-5, "peakBallHeightM": 1e-8,
+            "minimumRootHeightM": 1e-10, "finalRootHeightM": 1e-10,
+            "maximumRootTiltRad": 1e-9, "finalRootTiltRad": 1e-9, "finalRootSpeed": 1e-9,
+        }.items():
+            expected[key] = pytest.approx(expected[key], abs=tolerance)
+        crossing = expected["crossing"].copy()
+        crossing["xy"] = pytest.approx(crossing["xy"], abs=1e-7)
+        crossing["offsetM"] = pytest.approx(crossing["offsetM"], abs=1e-8)
+        expected["crossing"] = crossing
+        assert replay == expected

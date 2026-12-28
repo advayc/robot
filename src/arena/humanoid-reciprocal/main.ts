@@ -141,7 +141,6 @@ function reset(nextMode: ExchangeMode = mode) {
   acc = 0
   world.reset(selected(), mode)
   gym.reset()
-  gym.sync()
   // The explicit reset state is always drawn once, even when later 3D updates are paused.
   if (viewPaused) {
     gym.render(performance.now())

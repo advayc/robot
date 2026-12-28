@@ -1,36 +1,16 @@
 // Exercise the real exported browser route, WASM physics and optional learned action.
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
+import { withOfflinePage } from './offline-page.mjs'
 
-const server = await preview()
-const url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const context = await browser.newContext({
-    viewport: { width: 1280, height: 960 },
-    colorScheme: 'light',
-    reducedMotion: 'reduce',
-  })
-  await context.route('**/*', (route) => {
-    const request = new URL(route.request().url())
-    if (request.origin === origin || ['data:', 'blob:'].includes(request.protocol))
-      return route.continue()
-    errors.push('External request: ' + request.href)
-    return route.abort()
-  })
-  const page = await context.newPage()
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
-  })
-  page.setDefaultTimeout(90000)
+const options = {
+  viewport: { width: 1280, height: 960 },
+  colorScheme: 'light',
+  reducedMotion: 'reduce',
+  chromeExecutable: process.env.CHROME_EXECUTABLE,
+  timeout: 90000,
+}
+
+await withOfflinePage(options, async ({ page, url, errors }) => {
   await page.goto(url + 'arena/basketball')
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
   assert.equal(await page.locator('#arena-canvas').getAttribute('data-physics'), 'mujoco')
@@ -102,7 +82,4 @@ try {
   console.log(
     'Arena real MuJoCo browser: weak shot miss, learned shots 3/3 at 2.21/2.57/2.96 m, contact and rim gates, scoreboard, pause, reset, coach, responsive theme, offline route passed.',
   )
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

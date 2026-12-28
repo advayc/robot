@@ -1,5 +1,4 @@
 from single_step_search import *
-from hashlib import sha256
 from scipy.spatial.transform import Rotation
 args={'z':.77,'shift':.085,'lift':.035,'swing':.30}
 stages,err=plan(**args);assert stages and err<1e-5

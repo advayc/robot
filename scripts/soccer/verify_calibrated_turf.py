@@ -1,6 +1,6 @@
 """Full exact G1 world soccer ball material verification, no active robot-ball interactions."""
 from probe_calibrated_ground_ball import *
-from calibrate_turf import drop,roll
+from calibrate_turf import drop
 import math
 SRC={
  'requirements':'https://digitalhub.fifa.com/asset/f13cc722-c116-47c8-b5a9-2e65e469a301/FIFA-quality-programme-for-football-turf-Test-Manual-II-Test-requirements.pdf',

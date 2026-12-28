@@ -1,5 +1,4 @@
 from pathlib import Path
-import os
 import runpy,json,math
 s=runpy.run_path(str(Path(__file__).with_name('teammate_withdraw.py')));np=s['np'];mj=s['mj'];make_pair=s['make_pair'];prepare=s['prepare'];execute=s['execute'];t=s['t'];p=s['p'];xml,f=make_pair(p,.65,x_offset=1.,yaw_b=math.pi);m=mj.MjModel.from_xml_string(xml);prep=prepare(m,t,f,.2,.2,'right');assert prep[0]['valid']
 def strong(r):

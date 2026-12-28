@@ -1,7 +1,6 @@
 """Run the exact paired G1 guard → fixed soft-ball release → recovery drill."""
 import hashlib
 import json
-from pathlib import Path
 import numpy as np
 import mujoco as mj
 from .court import ROOT, SOURCE, HULLS, SPEC, build, STARTS, BALL_POSITION

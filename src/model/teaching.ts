@@ -43,6 +43,7 @@ function fit(rows: KernelRow[], labels: Target[]): Memory {
 export function validateLesson(row: Lesson): Lesson {
   if (
     !row ||
+    typeof row.robot !== 'string' ||
     !Object.hasOwn(names, row.robot) ||
     typeof row.phrase !== 'string' ||
     row.phrase.length > 130

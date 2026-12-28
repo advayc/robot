@@ -1,4 +1,4 @@
-import math,json,itertools
+import json,itertools
 import numpy as np,mujoco as mj
 from pathlib import Path
 from training.humanoid_badminton.grip_probe import Grip

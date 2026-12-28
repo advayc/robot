@@ -1,6 +1,5 @@
 """Sealed native holdout for actual benign soccer foot-only ground pass/dribble."""
 from probe_ground_ball import *
-import argparse
 P=ROOT/'reports';P.mkdir(exist_ok=True)
 def pass_gate(r):
  b=r['ballDisplacement']
@@ -10,7 +9,7 @@ def calibration():
  case_reset({'x':3.,'y':0.})
  d.qpos[qball:qball+3]=[3,0,1.5]
  mj.mj_forward(m,d)
- heights=[];first=None;peak_after=R;ratio=0.;vz0=None
+ first=None;peak_after=R;ratio=0.;vz0=None
  for i in range(600):
   pre=float(d.qvel[vball+2]);mj.mj_step(m,d)
   _,_,_,ground=contacts()

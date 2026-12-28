@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { addVisor, loadG1Visual, type G1Visual } from '../humanoid/gym'
 import { dressAthlete } from '../humanoid/uniform'
-import { geometry } from '../view'
+import { setGeomRotation, geometry } from '../view'
 import { competitionNet, matchFloor } from './court'
 import { addVenue } from './venue'
 import { cork, COURT_CAMERA, racketHead, shuttleFeathers } from './equipment'
@@ -81,7 +81,6 @@ export class SideOnBadmintonView {
   private awayBodies = new Map<number, T.Group>()
   private awayRacket = new Map<number, T.Object3D>()
   private drill?: Frame['drill']
-  private matrix = new T.Matrix4()
   private endRotation = new T.Quaternion()
   private endPosition = new T.Vector3()
   private trailGeo = new T.BufferGeometry()
@@ -332,28 +331,6 @@ export class SideOnBadmintonView {
     this.observer.observe(canvas.parentElement!)
     this.resize()
   }
-  private geomRotation(pose: Pose, i: number, rotation: T.Quaternion) {
-    const r = pose.geomMat
-    this.matrix.set(
-      r[i],
-      r[i + 1],
-      r[i + 2],
-      0,
-      r[i + 3],
-      r[i + 4],
-      r[i + 5],
-      0,
-      r[i + 6],
-      r[i + 7],
-      r[i + 8],
-      0,
-      0,
-      0,
-      0,
-      1,
-    )
-    return rotation.setFromRotationMatrix(this.matrix)
-  }
   private pose(
     bodies: Map<number, T.Group>,
     geoms: Map<number, T.Object3D>,
@@ -374,10 +351,10 @@ export class SideOnBadmintonView {
     }
     for (const [id, mesh] of geoms) {
       mesh.position.fromArray(frame.geomPos, id * 3)
-      this.geomRotation(frame, id * 9, mesh.quaternion)
+      setGeomRotation(mesh.quaternion, frame.geomMat, id * 9)
       if (end) {
         mesh.position.lerp(this.endPosition.fromArray(end.geomPos, id * 3), mix)
-        mesh.quaternion.slerp(this.geomRotation(end, id * 9, this.endRotation), mix)
+        mesh.quaternion.slerp(setGeomRotation(this.endRotation, end.geomMat, id * 9), mix)
       }
     }
   }

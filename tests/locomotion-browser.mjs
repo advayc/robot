@@ -12,7 +12,7 @@ if (!fixture || !qualified)
   throw new Error(
     'Generate synthetic fixtures with tests/locomotion-fixture.py and set both fixture paths.',
   )
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const origin = new URL(server.resolvedUrls.local[0]).origin
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -113,6 +113,5 @@ try {
     'Browser checks: hash rejection, real WASM trial, eligibility gating, language dispatch, robot mismatch, original gait.',
   )
 } finally {
-  await browser.close()
-  await new Promise((resolve) => server.httpServer.close(resolve))
+  await browser.close().finally(server.close)
 }

@@ -62,12 +62,7 @@ function emit(result: Result, finished = false) {
     result,
     finished,
   }
-  ctx.postMessage({ type: 'frame', attempt, frame }, [
-    frame.bodyPos.buffer,
-    frame.bodyQuat.buffer,
-    frame.geomPos.buffer,
-    frame.geomMat.buffer,
-  ] as Transferable[])
+  postFrame(frame)
 }
 function emitPoint(
   state: {
@@ -104,6 +99,9 @@ function emitPoint(
     },
     finished,
   }
+  postFrame(frame)
+}
+function postFrame(frame: Frame) {
   const poses = frame.opponent ? [frame, frame.opponent] : [frame]
   ctx.postMessage(
     { type: 'frame', attempt, frame },
@@ -277,7 +275,7 @@ async function pump() {
         episodes: r.episodes,
         landing: r.landing,
       })
-      await delay(Math.min(24, Math.max(0, (physics!.d.time / rate - elapsed()) * 1000)))
+      await delay(Math.min(24, (physics!.d.time / rate - elapsed()) * 1000))
     }
   } catch (e) {
     running = paused = false
@@ -285,7 +283,6 @@ async function pump() {
     send({ type: 'error', message: e instanceof Error ? e.message : String(e) })
   } finally {
     looping = false
-    if (pending.length) void pump()
   }
 }
 ctx.onmessage = ({ data }) => {

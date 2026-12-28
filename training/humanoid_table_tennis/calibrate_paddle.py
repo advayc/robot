@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse,json,itertools
 from pathlib import Path
 from xml.etree import ElementTree as E
-import numpy as np,mujoco as mj
+import mujoco as mj
 from .physics import add_ball,drag,BALL_RADIUS
 REFERENCE='https://sasportssience.blob.core.windows.net/ijtts/IJTTS_3_pdf%20files/IJTTS_3_17_49_Araki_Collisional.pdf#page=11'
 def reference(v):return min(1.,9.86*(v*100.)**(-.392))

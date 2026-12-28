@@ -2,7 +2,6 @@ from pathlib import Path
 import os
 import itertools,json
 import mujoco as mj,numpy as np
-from pathlib import Path
 from training.volleyball_residual.standing_volley import scaled_model,smooth,update_envelope
 from training.volleyball_residual.teacher import Teacher,Controller
 p=Path(os.environ.get('ROBOT_G1_POLICY_DIR','public/policies/unitree-g1'));t=Teacher(p);m=mj.MjModel.from_xml_string(scaled_model(p));inds=np.array([[t.names.index(side+'_'+n+'_joint') for n in ('shoulder_pitch','shoulder_roll','shoulder_yaw','elbow','wrist_roll','wrist_pitch','wrist_yaw')] for side in ('left','right')]);d=mj.MjData(m);mj.mj_resetDataKeyframe(m,d,0);c=Controller(t,m)

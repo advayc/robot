@@ -1,5 +1,5 @@
 """Render the editable humanoid sports physics/control diagram."""
-from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, LINE, MUTED
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, LINE
 
 s=Scene("Humanoid basketball practice",
         "Reset a measured G1 and ball state, apply bounded joint position targets, advance the real free-base robot and ball through MuJoCo, then measure the two-hand contact, rim crossing and stance. The render reads physical body transforms.", height=570)

@@ -1,10 +1,9 @@
 from pathlib import Path
-import os
-import runpy,json,itertools
+import runpy,json
 s=runpy.run_path(str(Path(__file__).with_name('rubber_pose.py')));np=s['np'];mj=s['mj'];m=s['m'];t=s['t'];Controller=s['Controller'];inds=s['inds'];drive=s['drive'];smooth=s['smooth'];ready,d,c=s['prepare'](-1.2,.25,0.,.7)
 print('PREP',json.dumps(ready),flush=True);q=d.qpos.copy();v=d.qvel.copy();u=d.ctrl.copy();pr=c.previous.copy();phase=c.phase;target=np.asarray(ready['target']);origin=np.asarray(ready['center']);ball=m.geom('volleyball').id;hands={side+'_'+geom for side in ('left','right') for geom in ('hand_collision','rubber_hand_contact')};print('root',q[:7].tolist(),flush=True)
 def trial(dx,dy,dz,vx,vy,vz,sp,el,start,dur,roll=0.,wrist=0.,cap=5.,reset=.6):
- d=mj.MjData(m);d.qpos[:]=q;d.qvel[:]=v;d.ctrl[:]=u;d.qpos[36:39]=origin+[dx,dy,dz];d.qpos[39:43]=[1,0,0,0];d.qvel[35:]=[vx,vy,vz,0,0,0];mj.mj_forward(m,d);c=Controller(t,m);c.previous=pr.copy();c.phase=phase;initial=any(ball in ct.geom and ct.dist<=0 for ct in d.contact);first={};episodes=[];last=0;touch_out=[];apex=-1;apexpos=None;maxvz=-9;stats=dict(minHeightM=2.,peakTiltRad=0.,peakForceFraction=0.);ok=True;record=False;settled=[]
+ d=mj.MjData(m);d.qpos[:]=q;d.qvel[:]=v;d.ctrl[:]=u;d.qpos[36:39]=origin+[dx,dy,dz];d.qpos[39:43]=[1,0,0,0];d.qvel[35:]=[vx,vy,vz,0,0,0];mj.mj_forward(m,d);c=Controller(t,m);c.previous=pr.copy();c.phase=phase;initial=any(ball in ct.geom and ct.dist<=0 for ct in d.contact);first={};episodes=[];last=0;touch_out=[];apex=-1;apexpos=None;maxvz=-9;stats=dict(minHeightM=2.,peakTiltRad=0.,peakForceFraction=0.);ok=True;record=False
  for k in range(600):
   time=k*.005
   if k%4==0:

@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 import xml.etree.ElementTree as ET
-from pathlib import Path
 import mujoco as mj
 import numpy as np
 from training.humanoid_defense.court import ROOT, SOURCE, HULLS, SPEC, build, text

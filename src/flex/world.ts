@@ -43,6 +43,7 @@ export class FlexWorld {
   readonly ballGeom: number
   readonly rest: Float64Array
   readonly triangles: Uint32Array
+  readonly modelXml: string
   private steps = 0
   private contactSteps = 0
   private peakCenterSag = 0
@@ -57,11 +58,9 @@ export class FlexWorld {
     height = 0.37,
   ) {
     this.settings = validateSettings(material, height)
-    if (!xml.includes('young="40000"') || xml.match(/young="40000"/g)?.length !== 1)
-      throw Error('Unexpected flex source model.')
-    this.m = engine.MjModel.from_xml_string(
-      xml.replace('young="40000"', `young="${materials[material]}"`),
-    )
+    if (xml.match(/young="40000"/g)?.length !== 1) throw Error('Unexpected flex source model.')
+    this.modelXml = xml.replace('young="40000"', `young="${materials[material]}"`)
+    this.m = engine.MjModel.from_xml_string(this.modelXml)
     this.d = new engine.MjData(this.m)
     try {
       const m = this.m
@@ -129,12 +128,13 @@ export class FlexWorld {
   step() {
     if (this.finished) return
     this.engine.mj_step(this.m, this.d)
-    this.steps++
+    const next = this.steps + 1
     const v = this.vertices
     if (
       this.ball.some((x) => !Number.isFinite(x)) ||
       v.some((x) => !Number.isFinite(x)) ||
-      Math.abs(this.d.time - this.steps * dt) > 1e-6
+      !Number.isFinite(this.d.time) ||
+      Math.abs(this.d.time - next * dt) > 1e-6
     )
       throw Error('Invalid simulation state. Reset the trial.')
     for (const i of pins)
@@ -168,11 +168,12 @@ export class FlexWorld {
         contacts.delete()
       }
     }
-    if (this.finished) {
+    if (next === stepsPerTrial) {
       const warnings = this.d.warning
       for (let i = 0; i < warnings.size(); i++)
         if (warnings.get(i)!.number > 0) throw Error('MuJoCo reported an invalid physics state.')
     }
+    this.steps = next
   }
   dispose() {
     this.d.delete()

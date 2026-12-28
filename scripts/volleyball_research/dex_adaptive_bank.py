@@ -1,12 +1,8 @@
 from pathlib import Path
-import runpy,json,math,itertools
-from xml.etree import ElementTree as ET
-from pathlib import Path
-s=runpy.run_path(str(Path(__file__).with_name('dex_adaptive.py')));mj=s['mj'];np=s['np'];orig=s['m'];trial=s['trial'];root=trial.__globals__;src=ET.fromstring(Path('reports/volleyball/receive-set/articulated-court.xml').read_text());contacts=src.find('contact')
-for i in range(orig.ngeom):
- hand=orig.geom(i).name
- if '_hand_' in hand or 'articulated_palm' in hand:ET.SubElement(contacts,'pair',geom1=hand,geom2='volleyball',condim='3',solref='-35000 -22',solimp='.95 .99 .001',friction='.7 .7 .015 .001 .001')
-root['m']=mj.MjModel.from_xml_string(ET.tostring(src,encoding='unicode'))
+import runpy,json,math
+from scripts.volleyball_research.measurements import tap_model
+s=runpy.run_path(str(Path(__file__).with_name('dex_adaptive.py')));mj=s['mj'];np=s['np'];orig=s['m'];trial=s['trial'];root=trial.__globals__
+root['m'] = tap_model(orig)
 def allowed(n):return '_hand_' in n or 'articulated_palm' in n
 def gate(r):
  if len(r['episodes'])<2 or len(r['flights'])<2 or not r['recovered'] or r['initialOverlap']:return False
