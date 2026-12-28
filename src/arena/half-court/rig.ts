@@ -71,8 +71,9 @@ export class Athlete {
   private dribbleLean = 0
   private handling = 0
   private catchTurn = 0
+  private closeoutSide = -1
   private lastJump = 0
-  private lastPlayer?: Player
+  private lastPlayerId = -1
   private lastTime = -1
   private twist = [0, 0]
   constructor(parts: Map<string, T.Group>) {
@@ -88,13 +89,15 @@ export class Athlete {
     g.position.copy(p)
     g.quaternion.copy(q)
   }
-  pose(p: Player, clock: number) {
+  pose(p: Player, clock: number, ball?: T.Vector3) {
     this.group.position.copy(p.pos)
     this.group.rotation.z = p.yaw
     const dt = clock - this.lastTime
-    const fresh = p !== this.lastPlayer || dt < 0 || dt > 0.12
+    // Interpolation produces a fresh pose snapshot on every frame. A slot
+    // keeps its gait and joint history until the game or replay clock resets.
+    const fresh = p.id !== this.lastPlayerId || clock === 0 || dt < 0 || dt > 0.12
     if (!fresh && dt === 0) return
-    this.lastPlayer = p
+    this.lastPlayerId = p.id
     this.lastTime = clock
     const rise = fresh ? 0 : p.jump - this.lastJump
     this.lastJump = p.jump
@@ -102,6 +105,12 @@ export class Athlete {
     const sway = Math.sin(clock * 3 + p.id * 2)
     const fade = (previous: number, target: number, rate: number) =>
       fresh ? target : previous + Math.max(-dt * rate, Math.min(dt * rate, target - previous))
+    // Show a high hand on the ball side. Keep the other arm across the
+    // passing lane. A small dead band avoids switching on a straight dribble.
+    if (ball && p.closeout > 0.01) {
+      const across = (ball.y - p.pos.y) * Math.cos(p.yaw) - (ball.x - p.pos.x) * Math.sin(p.yaw)
+      if (Math.abs(across) > 0.12) this.closeoutSide = fade(this.closeoutSide, Math.sign(across), 9)
+    } else this.closeoutSide = -1
     // A rebound can become a dribble in one tick. Give the palms time to
     // turn over and carry the weight through the landing.
     this.handling = fade(this.handling, p.dribble, 8.75)
@@ -118,10 +127,20 @@ export class Athlete {
     this.flex = fade(this.flex, Math.max(p.bend, p.landingBend, pressure, 0.59 * low), rate)
     const wristLimit = dt * 16.5
     const accelerating = p.passLoad > 0 || p.lift > 0 || p.runningGather > 0 || p.board > 0
-    const swingLimit = dt * (accelerating ? 26.5 : 16.5)
+    const swingLimit = dt * (accelerating ? 26 : 16.5)
     const moving = pace * (1 - p.lift) * (1 - p.contest) * (1 - p.board)
+    // Lateral shuffles keep a low base and open hands. Save the full
+    // counter-swing for forward sprints.
+    const slide = guard * Math.abs(travel.y)
+    const counter = gait * (1 - 0.83 * slide)
     const crouch =
-      0.05 + 0.087 * guard + 0.245 * this.flex + 0.079 * moving + 0.039 * this.handling - 0.04 * p.lift
+      0.05 +
+      0.087 * guard +
+      0.039 * slide +
+      0.245 * this.flex +
+      0.079 * moving +
+      0.039 * this.handling -
+      0.04 * p.lift
     const hip = new V(
       -0.105 * this.flex - 0.032 * guard + 0.055 * p.passFollow + 0.032 * low,
       -0.026 * gait + 0.012 * sway + 0.055 * this.catchTurn - 0.042 * low,
@@ -213,14 +232,13 @@ export class Athlete {
       const mount = shoulderMount(waist, spine, scale, side)
       const { shoulder } = mount
       const idle = limb(
-        0.237 + 0.116 * guard + 0.245 * gait * side,
-        0.093 + 0.203 * guard + 0.018 * side * sway,
-        -0.363 + 0.135 * guard + 0.133 * moving + 0.121 * side * gait + 0.019 * sway,
+        0.237 + 0.116 * guard + 0.245 * counter * side,
+        0.093 + 0.203 * guard + 0.094 * slide + 0.018 * side * sway,
+        -0.363 + 0.135 * guard + 0.133 * moving + 0.121 * side * counter + 0.019 * sway,
       )
       if (!right) idle.lerp(new V(0.271 - 0.115 * gait, 0.156, -0.186 - 0.097 * gait), this.handling)
-      // High hand to take away the catch-and-shoot, other arm wide across
-      // the passing lane. Keep the shoulders low until the shooting gather.
-      idle.lerp(right ? limb(0.32, 0.055, 0.35) : limb(0.22, 0.45, -0.055), p.closeout)
+      const upHand = (1 + side * this.closeoutSide) / 2
+      idle.lerp(limb(0.22 + 0.1 * upHand, 0.45 - 0.395 * upHand, -0.055 + 0.405 * upHand), p.closeout)
       const raised = !p.blockSide || p.blockSide === side
       idle.lerp(raised ? limb(0.16, 0.02, 0.548) : limb(0.23, 0.29, 0.25), p.contest)
       idle.lerp(limb(0.18, 0.035, 0.52), p.board)
@@ -296,7 +314,7 @@ export class Athlete {
       const open = Math.max(0, this.catchTurn * side)
       const pole = unit(Y, wrist.clone().sub(shoulder)).add(limb(0, 0.35 - 0.24 * lift + open, 0))
       const arm = solveArm(shoulder, wrist, pole, scale, side, straightWrist)
-      const high = Math.max(block, right ? p.closeout * (1 - p.contest) : 0)
+      const high = Math.max(block, upHand * p.closeout * (1 - p.contest))
       const target = arm.lowerQ.clone().slerp(palm, reach).slerp(contest[index], high)
       const roll = fresh ? target : previous.quaternion.clone().rotateTowards(target, wristLimit)
       if (!fresh) {

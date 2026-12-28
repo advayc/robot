@@ -7,6 +7,7 @@ import gait from './gait.json'
 export type Swing = { yaw: number; lift: number; speed: number }
 export type Read = { y: number; z: number; reaction: number }
 export type Gait = typeof gait
+export type Reaction = { elapsed: number; scored: boolean }
 const clamp = (x: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x))
 const ease = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x))
 const blend = (t: number, a: number, b: number) => ease((t - a) / (b - a))
@@ -193,7 +194,7 @@ function rightBoot(t: number, { lift, speed }: Swing, g: Gait): Boot {
   return { sole: new V(x, y, z), heading, pitch: tilt }
 }
 
-export function kickerPose(team: Side, t: number, command: Swing, g: Gait = gait) {
+export function kickerPose(team: Side, t: number, command: Swing, g: Gait = gait, reaction?: Reaction) {
   const left = leftBoot(t),
     right = rightBoot(t, command, g)
   const world = (v: V) => v.applyAxisAngle(upAxis, command.yaw).setX(v.x + spot)
@@ -209,14 +210,32 @@ export function kickerPose(team: Side, t: number, command: Swing, g: Gait = gait
   // even when the last stride gets longer or a support foot stays down.
   const balance = 0.53 * blend(t, 0.167, 0.395) * (1 - blend(t, 0.586, 0.85))
   const swing = (run + balance) * Math.tanh(1.18 * right.sole.clone().sub(left.sole).dot(lane(1, 0)))
+  // Only respond to a judged result, once the kicking foot is back down.
+  // Counter-rotate through the shoulders as the right forearm pumps.
+  const after = reaction?.elapsed ?? 0
+  const response = blend(after, 0.16, 0.56) * (1 - blend(after, 0.64, 1.24))
+  const pump = reaction?.scored ? response : 0
+  const exhale = reaction?.scored ? 0 : response
   const hips =
     command.yaw +
     approach * (1 - blend(t, -0.197, 0.043)) +
     0.113 * swing +
     0.243 * blend(t, -0.057, 0.122) * (1 - recover)
   const torsoYaw =
-    command.yaw + approach * (1 - wind) - 0.122 * swing + 0.105 * wind - 0.434 * release + 0.329 * recover
-  const lean = 0.055 + 0.156 * run + 0.255 * blend(t, -0.102, 0.095) * (1 - blend(t, 0.14, 0.55))
+    command.yaw +
+    approach * (1 - wind) -
+    0.122 * swing +
+    0.105 * wind -
+    0.434 * release +
+    0.329 * recover +
+    0.28 * pump -
+    0.12 * exhale
+  const lean =
+    0.055 -
+    0.073 * pump +
+    0.18 * exhale +
+    0.156 * run +
+    0.255 * blend(t, -0.102, 0.095) * (1 - blend(t, 0.14, 0.55))
   const roll = -g.strikeRoll * wind * (1 - blend(t, 0.002, 0.34))
   const base = yaw(hips).multiply(new Quaternion().setFromAxisAngle(xAxis, roll))
   const spine = yaw(torsoYaw)
@@ -233,14 +252,32 @@ export function kickerPose(team: Side, t: number, command: Swing, g: Gait = gait
     const through = side > 0 ? 0.53 : -0.78
     const open = side > 0 ? 1.407 : 0.487
     const finish = side > 0 ? 0.21 : 0.69
+    const lift = side < 0 ? pump : 0
     const angle =
       -0.235 +
+      0.96 * lift +
+      0.15 * exhale +
       0.08 * run +
       g.shoulder * drive +
       (back * wind + (through - back) * release - through * recover)
-    const spread = 0.14 + 0.075 * run + open * wind + (finish - open) * release - finish * recover
+    const spread =
+      0.14 +
+      0.075 * run +
+      open * wind +
+      (finish - open) * release -
+      finish * recover +
+      0.19 * pump +
+      0.26 * exhale
     const flex =
-      0.48 + 1.088 * run + 0.44 * balance + 0.26 * drive + 0.24 * wind + 0.33 * release - 0.57 * recover
+      0.48 +
+      1.088 * run +
+      0.44 * balance +
+      0.26 * drive +
+      0.24 * wind +
+      0.33 * release -
+      0.57 * recover +
+      1.44 * lift -
+      0.15 * exhale
     const upper = new V(
       Math.sin(angle) * Math.cos(spread),
       side * Math.sin(spread),
@@ -299,12 +336,13 @@ export function readShot(pos: V, velocity: V, reaction: number, errorY: number, 
   }
 }
 
-export function keeperPose(team: Side, t: number, read?: Read) {
+export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reaction) {
   const age = read ? Math.max(0, t - read.reaction) : 0
-  const reach = ease((age - 0.025) / 0.245)
   const y = read?.y ?? 0,
     z = read?.z ?? 1
   const side = Math.abs(y) > 0.7 ? Math.sign(y) : 0
+  const reset = blend(reaction?.elapsed ?? 0, 0.18, 0.88)
+  const reach = ease((age - 0.025) / 0.245) * (side ? 1 : 1 - reset)
   // Start with a wide guard and accelerate across the line from the
   // opposite foot. A continuous velocity ramp avoids jumping at push-off.
   const guard = 0.248 + 0.027 * Math.sin(11 * t) * (1 - blend(t, -0.34, 0)) + 0.104 * blend(t, -0.36, 0)
@@ -319,8 +357,13 @@ export function keeperPose(team: Side, t: number, read?: Read) {
   const speedY = clamp((Math.abs(y) - 0.82) / 0.305, 1.35, 4.35)
   const settled = side ? blend(launch, 0.31, 0.57) : 0
   const tilt = clamp(1.49 - 0.5 * (z - 0.58), 0.86, 1.46)
-  const roll = side * (tilt * blend(age, 0.035, 0.375) + (1.51 - tilt) * blend(launch, 0.27, 0.51))
-  const lean = 0.165 * (1 - reach)
+  // Let the slide finish first. Fold the top leg under the body and
+  // brace the lower palm on the turf before pushing the chest upright.
+  const braceDown = reset * blend(slide, 0, 0.19)
+  const rise = blend(braceDown, 0.16, 1)
+  const roll =
+    side * (tilt * blend(age, 0.035, 0.375) + (1.51 - tilt) * blend(launch, 0.27, 0.51) - 0.68 * rise)
+  const lean = 0.165 * (1 - reach) + 0.16 * rise
   const flight = (s: number) => standing + speedZ * s - 4.905 * s * s
   const absorb = landing - 0.06
   const height =
@@ -330,7 +373,7 @@ export function keeperPose(team: Side, t: number, read?: Read) {
   const pelvis = new V(
     side ? -0.93 * travel : -0.09 * reach,
     side ? side * speedY * travel : y * 0.215 * reach,
-    side ? height : standing + (z - 1) * 0.094 * reach,
+    side ? height + 0.135 * rise : standing + (z - 1) * 0.094 * reach,
   )
   const base = yaw(Math.PI).multiply(new Quaternion().setFromAxisAngle(xAxis, roll))
   const spine = base.clone().multiply(pitch(lean))
@@ -355,7 +398,17 @@ export function keeperPose(team: Side, t: number, read?: Read) {
     const brace = sign === side ? blend(launch, landing - 0.155, landing + 0.045) : 0
     const extension = target.sub(shoulder).clampLength(0, 0.671).lerp(rest, Math.max(brace, settled))
     hand.lerp(extension.add(shoulder), reach)
-    hand.z = Math.max(0.115, hand.z)
+    if (braceDown) {
+      const support = sign === side
+      const anchor = new V(
+        pelvis.x - (support ? 0.285 : 0.52),
+        pelvis.y + side * (support ? 0.61 : 0.035),
+        support ? 0.085 : 0.37 + 0.13 * rise,
+      )
+      hand.lerp(anchor, support ? blend(braceDown, 0, 0.48) : braceDown)
+      hand.sub(shoulder).clampLength(0, 0.67).add(shoulder)
+    }
+    hand.z = Math.max(0.115 - 0.03 * braceDown, hand.z)
     // Turn the bend plane with the reaching arm. A fixed hint can become
     // parallel with the reach and flip the elbow halfway through a dive.
     const turn = new Quaternion().setFromUnitVectors(
@@ -368,6 +421,12 @@ export function keeperPose(team: Side, t: number, read?: Read) {
       .multiplyScalar(sign * Math.sin(elbowOpen))
       .addScaledVector(up, -Math.cos(elbowOpen))
       .applyQuaternion(turn)
+    // Rotate the lower elbow away from the turf before the forearm
+    // folds back into a supporting position.
+    if (side === sign && reaction) {
+      const prop = blend(reaction.elapsed, 0.025, 0.3) * blend(launch, landing - 0.14, landing + 0.1)
+      pole.lerp(new V(-1, -side * 0.35, 0.42), prop)
+    }
     const { elbow } = solveArm(shoulder, hand, pole, scale, -sign)
     const hip = pelvis
       .clone()
@@ -383,6 +442,14 @@ export function keeperPose(team: Side, t: number, read?: Read) {
         .addScaledVector(right, sign * (0.092 - 0.16 * settled))
       trail.x += 0.147 * sign * side + 0.348 * tuck
       foot.lerp(trail, sign === side ? blend(age, 0.074, 0.26) : blend(age, 0.041, 0.205))
+      if (braceDown) {
+        const floor = pelvis.clone()
+        const support = sign === side
+        floor.x += support ? 0.147 : 0.07
+        floor.y -= side * (support ? 0.88 : 0.45)
+        floor.z = support ? 0.08 : 0.1
+        foot.lerp(floor, braceDown)
+      }
       foot.z = Math.max(0.071 * Math.abs(up.y), foot.z)
     }
     const shoe = base.clone().multiply(yaw(-sign * 0.09))

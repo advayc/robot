@@ -30,6 +30,7 @@ export interface SportGame {
   court: { length: number; width: number; netHeight?: number }
   players: AthletePose[]
   ball: Point
+  netted?: boolean // only a legal goal can stretch the inside of the net
   radius: number
   score: [number, number]
   winner: Side | null

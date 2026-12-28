@@ -2,6 +2,8 @@ import * as T from 'three'
 import { canvasTexture } from '../view'
 import { crest, stands } from '../half-court/venue'
 import type { SportGame } from './contract'
+import { goalNet } from '../penalties/net'
+import { halfWidth, height, tube } from '../penalties/physics'
 export type FieldSport = 'volleyball' | 'dodgeball' | 'penalties'
 const V = T.Vector3
 
@@ -110,28 +112,29 @@ export function buildVenue(scene: T.Scene, sport: FieldSport, court: SportGame['
     mesh.castShadow = true
     scene.add(mesh)
   }
+  const goal = soccer ? goalNet() : null
   const points: T.Vector3[] = []
   function net(origin: T.Vector3, a: T.Vector3, b: T.Vector3) {
     for (const [along, across] of [
       [a, b],
       [b, a],
     ]) {
-      const n = Math.ceil(along.length() / (soccer ? 0.14 : 0.1))
+      const n = Math.ceil(along.length() / 0.1)
       for (let i = 0; i <= n; i++) {
         const start = origin.clone().addScaledVector(along, i / n)
         points.push(start, start.clone().add(across))
       }
     }
   }
-  if (soccer) {
+  if (goal) {
+    scene.add(goal.mesh)
+    const edge = halfWidth + tube
+    const top = height + tube
     for (const sign of [-1, 1]) {
-      const y = sign * 3.72
-      post(new V(0, y, 0), new V(0, y, 2.5), 0.06)
-      net(new V(0, y, 0), new V(1.8, 0, 0), new V(0, 0, 2.5))
+      const y = sign * edge
+      post(new V(0, y, 0), new V(0, y, top), tube)
     }
-    post(new V(0, -3.78, 2.5), new V(0, 3.78, 2.5), 0.06)
-    net(new V(1.8, -3.72, 0), new V(0, 7.44, 0), new V(0, 0, 2.5))
-    net(new V(0, -3.72, 2.5), new V(0, 7.44, 0), new V(1.8, 0, 0))
+    post(new V(0, -edge - tube, top), new V(0, edge + tube, top), tube)
   } else if (court.netHeight) {
     const h = court.netHeight,
       w = court.width / 2 + 0.48
@@ -155,19 +158,20 @@ export function buildVenue(scene: T.Scene, sport: FieldSport, court: SportGame['
       new T.LineSegments(
         new T.BufferGeometry().setFromPoints(points),
         new T.LineBasicMaterial({
-          color: soccer ? 0xeaf2f5 : 0x142333,
+          color: 0x142333,
           transparent: true,
-          opacity: soccer ? 0.4 : 0.58,
+          opacity: 0.58,
           depthWrite: false,
         }),
       ),
     )
-  return (camera: T.Vector3) => {
+  function prepare(camera: T.Vector3) {
     const n = plane.normal.set(center - camera.x, -camera.y, 0)
     const slope = camera.z / Math.max(1, n.length())
     n.normalize()
     plane.constant = -center * n.x + 7 + 36 * T.MathUtils.smoothstep(slope, 0.41, 0.8)
   }
+  return { prepare, goal }
 }
 
 export function matchBall(sport: FieldSport, radius: number) {

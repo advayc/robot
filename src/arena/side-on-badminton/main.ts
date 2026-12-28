@@ -351,7 +351,7 @@ async function onReady(meta: RenderMeta, labels: string[]) {
   setButtons()
   const draw = (now: number) => {
     const pose = running && !paused && playback.sample(now, replaying || slow.checked ? 0.5 : 1)
-    if (pose) view?.update(pose.a, pose.b, pose.fraction)
+    if (pose) view?.update(pose.a, pose.b, pose.fraction, pose.passed)
     view?.render(now)
     requestAnimationFrame(draw)
   }

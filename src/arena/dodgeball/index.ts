@@ -18,7 +18,7 @@ import {
   type Contact,
 } from './physics'
 import { chooseAttack, defend, type Attack, type Policy } from './policy'
-import { elbows, followTime, Grip, pose } from './poses'
+import { elbows, exitTime, followTime, Grip, pose } from './poses'
 import trained from './controller.json'
 
 const names = ['Blue', 'Coral']
@@ -72,6 +72,7 @@ export class Dodgeball implements SportGame {
   private grip = new Grip()
   private gatherTime = 0
   private retriever?: Robot
+  private winningCatch?: Robot
   private statusUntil = 0
   private ticks = 0
   private rest = new V()
@@ -102,6 +103,7 @@ export class Dodgeball implements SportGame {
   }
 
   private startRound() {
+    this.winningCatch = undefined
     for (const p of this.players) {
       Object.assign(p, new Robot(p.id))
       p.lane = ((p.id % 3) - 1) * 2.63
@@ -163,13 +165,13 @@ export class Dodgeball implements SportGame {
 
   private eliminate(victim: Robot, caught: boolean) {
     victim.active = false
-    victim.exit = 0.48
+    victim.exit = exitTime
+    victim.caughtOut = caught
     victim.goal.copy(victim.pos)
     victim.defense = 'guard'
     const team = other(victim.team)
     const alive = this.remaining
     if (alive[victim.team] === 0) {
-      victim.out = true
       this.score[team]++
       this.mode = 'break'
       this.elapsed = 0
@@ -188,6 +190,11 @@ export class Dodgeball implements SportGame {
       p.velocity.addScaledVector(this.velocity.clone().sub(p.velocity).setZ(0), mass / (mass + robotMass))
       this.eliminate(shooter, true)
       if (this.mode !== 'break') this.take(p)
+      else {
+        this.winningCatch = p
+        this.grip.take(p, this.ball)
+        this.velocity.set(0, 0, 0)
+      }
     } else {
       this.stats[shooter.team].hits++
       deflect(p, this.velocity, result.normal)
@@ -259,9 +266,10 @@ export class Dodgeball implements SportGame {
 
   private steer(p: Robot) {
     if (!p.active) {
-      p.move(this.rest.set(p.pos.x + p.sign, p.pos.y, 0), 0, 4)
+      p.move(this.ball, 0, 8, true)
       p.exit -= dt
-      if (p.exit <= 0) p.out = true
+      if (p.exit <= 0 && p.velocity.lengthSq() === 0 && p.leftFoot.z === 0 && p.rightFoot.z === 0)
+        p.out = true
       return
     }
     if (this.mode === 'held' && p === this.thrower) {
@@ -350,12 +358,37 @@ export class Dodgeball implements SportGame {
     }
   }
 
+  // The round has already been scored. Finish jumps, braking steps and
+  // follow-throughs without running tactics or drawing the next random seed.
+  private settleRound() {
+    if (!this.winningCatch) advance(this.ball, this.velocity, dt)
+    for (const p of this.players) {
+      if (p.out) continue
+      p.defense = 'guard'
+      if (p.active) p.move(this.ball, 0, 8, true)
+      else this.steer(p)
+      pose(p, null)
+      if (p === this.winningCatch)
+        this.grip.carry(
+          p,
+          this.attack,
+          this.policies[p.team],
+          this.ball,
+          this.velocity,
+          this.elapsed,
+          Infinity,
+        )
+      else elbows(p, smooth((p.follow - 0.42) / 0.12))
+    }
+  }
+
   step() {
     if (this.winner !== null) return
     this.clock = ++this.ticks * dt
     this.elapsed += dt
     if (this.mode === 'break') {
       if (this.clock >= this.statusUntil) this.startRound()
+      else this.settleRound()
       return
     }
     if (this.mode === 'loose') {

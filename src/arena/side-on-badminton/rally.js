@@ -822,7 +822,7 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
       mount(player, p, v, t, stroke, short, 1.225 + jitter(0.065), policy)
     } else mount(player, p, v, t, stroke, target, flight, policy)
   }
-  function* run(options = {}, hz = 60) {
+  function* run(options = {}, hz = 60, sampleImpacts = false) {
     const { drill = 'rally', policy, serviceRight } = options
     const server = drill === 'rally' ? (options.server ?? 0) : 0
     reset(options)
@@ -831,7 +831,8 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
     const state = { contacts, clearances, landing: null, winner: null, reason: '', netHit: false }
     let active = null,
       end = Infinity,
-      lastCrossing = -1
+      lastCrossing = -1,
+      impactTick = -Infinity
     let prev = xyz(d.qpos, SHUTTLE_OFFSET),
       lastTime = 0
     for (let i = 1; i <= 48000; i++) {
@@ -862,6 +863,7 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
             continue
           }
           if (other === floor) {
+            impactTick = i
             state.landing = p
             const inside = Math.abs(p[0] - 0.5) <= 2.59 && Math.abs(p[1] - 1) <= 6.7
             const last = contacts.at(-1)?.player ?? server
@@ -883,6 +885,7 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
             break
           }
           if (net.has(other)) {
+            if (!state.netHit) impactTick = i
             state.netHit = true
             continue
           }
@@ -903,6 +906,7 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
           }
           onRacket = true
           if (!active) {
+            impactTick = i
             active = {
               player,
               time: d.time,
@@ -947,10 +951,13 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
       }
       prev = p
       if (d.time >= end) break
-      if (d.time >= lastTime + 1 / hz - dt * 0.5) {
-        yield state
-        lastTime += 1 / hz
-      }
+      // Keep the regular sampling clock. Around contact the cork can reverse
+      // within a single interval, so playback also needs the actual strike and
+      // the early rebound at 0.5, 2 and 4 ms. Training still sees uniform samples.
+      const due = d.time >= lastTime + 1 / hz - dt * 0.5
+      if (due) lastTime += 1 / hz
+      const age = i - impactTick
+      if (due || (sampleImpacts && (age === 0 || age === 1 || age === 4 || age === 8))) yield state
     }
     if (!state.reason) state.reason = 'time'
     return state

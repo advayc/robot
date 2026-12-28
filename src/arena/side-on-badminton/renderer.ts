@@ -1,3 +1,4 @@
+import { ShuttlePath } from './shuttle-path'
 import { courtDetail } from '../match/detail'
 import { selectCamera } from '../match/camera'
 import * as T from 'three'
@@ -88,12 +89,9 @@ export class SideOnBadmintonView {
   private endRotation = new T.Quaternion()
   private endPosition = new T.Vector3()
   private trailGeo = new T.BufferGeometry()
-  private trailBuffer = new Float32Array(3 * 361)
+  private flight = new ShuttlePath()
   private trail: T.Line
-  private trailN = 0
   private blur = shuttleBlur()
-  private previousTime = -1
-  private blurStart = -1
   private viewDirection = new T.Vector3()
   private handleId = -1
   private ballId = -1
@@ -304,12 +302,21 @@ export class SideOnBadmintonView {
     this.updateVenue = addVenue(this.scene)
     this.trailGeo.setAttribute(
       'position',
-      new T.BufferAttribute(this.trailBuffer, 3).setUsage(T.DynamicDrawUsage),
+      new T.BufferAttribute(this.flight.positions, 3).setUsage(T.DynamicDrawUsage),
+    )
+    this.trailGeo.setAttribute(
+      'color',
+      new T.BufferAttribute(this.flight.colors, 4).setUsage(T.DynamicDrawUsage),
     )
     this.trailGeo.setDrawRange(0, 0)
     this.trail = new T.Line(
       this.trailGeo,
-      new T.LineBasicMaterial({ color: 0xf5b054, transparent: true, opacity: 0.85 }),
+      new T.LineBasicMaterial({
+        color: 0xffbf61,
+        vertexColors: true,
+        transparent: true,
+        depthWrite: false,
+      }),
     )
     this.trail.frustumCulled = false
     this.trail.visible = false
@@ -386,7 +393,7 @@ export class SideOnBadmintonView {
       }
     }
   }
-  update(frame: Frame, end?: Frame, mix = 0) {
+  update(frame: Frame, end?: Frame, mix = 0, passed: Frame[] = []) {
     const time = end ? T.MathUtils.lerp(frame.time, end.time, mix) : frame.time
     if (time > 0 && time === this.lastTime) return
     this.canvas.dataset.presentedTime = String(time)
@@ -419,38 +426,25 @@ export class SideOnBadmintonView {
         this.cameraMove?.to ?? this.camera.position,
         this.cameraMove?.toTarget ?? this.orbit.target,
       )
-    if (time === 0 || time < this.lastTime) {
-      this.trailN = 0
-      this.previousTime = -1
-      this.lastTime = -1
-    }
-    if (time > this.lastTime) {
-      if (this.trailN === 361) {
-        this.trailBuffer.copyWithin(0, 3)
-        this.trailN--
-      }
-      // Use the last two 120 Hz samples or one 60 Hz sample. Never span a dropped frame.
-      const back = time - this.previousTime < 0.021 ? 2 : 1
-      this.blurStart = time - this.lastTime < 0.025 ? this.trailN - back : -1
-      this.previousTime = this.lastTime
-      this.dynamic.get(this.ballId)!.position.toArray(this.trailBuffer, 3 * this.trailN++)
-      this.trailGeo.attributes.position.needsUpdate = true
-      this.trailGeo.setDrawRange(0, this.trailN)
-    }
+    const n = this.flight.update(
+      this.ballId,
+      passed,
+      frame,
+      time,
+      this.dynamic.get(this.ballId)!.position,
+    )
+    this.trailGeo.attributes.position.needsUpdate = true
+    this.trailGeo.attributes.color.needsUpdate = true
+    this.trailGeo.setDrawRange(0, n)
     this.lastTime = time
     this.drawDirty = true
   }
   private exposeShuttle() {
     this.blur.visible = false
-    if (
-      this.blurStart < 0 ||
-      this.trail.visible ||
-      (this.mode !== 'court' && this.mode !== 'wide' && this.mode !== 'top')
-    )
+    if (this.trail.visible || (this.mode !== 'court' && this.mode !== 'wide' && this.mode !== 'top'))
       return
     const cork = this.dynamic.get(this.ballId)!.position
-    this.focus.fromArray(this.trailBuffer, 3 * this.blurStart)
-    this.delta.subVectors(cork, this.focus)
+    this.delta.subVectors(cork, this.flight.exposureStart)
     if (this.delta.lengthSq() < 0.05 ** 2) return
     this.camera.getWorldDirection(this.viewDirection)
     this.focus.crossVectors(this.delta, this.viewDirection).normalize()
@@ -559,8 +553,9 @@ export class SideOnBadmintonView {
               [0.5, 0.18, 1.27],
             ]
           : [
-              [-6.64, -0.45, 2.85],
-              [0.5, 0.95, 1.12],
+              // Keep the apex of a deep lift below the scoreboard.
+              [-7, -0.45, 2.85],
+              [0.5, 0.95, 1.22],
             ]
       } else if (mode === 'top') {
         // Include both baselines (13.4 m) and doubles sidelines (6.1 m).

@@ -1,4 +1,5 @@
 import { courtDetail } from './detail'
+import { spot } from '../penalties/physics'
 import * as T from 'three'
 import { arenaLight } from '../half-court/venue'
 import { loadG1Visual, playerLinks, type G1Visual } from '../humanoid/gym'
@@ -47,7 +48,7 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
   const fill = new T.DirectionalLight(0xdde8ff, 0.86)
   fill.position.set(3, 4, 6)
   scene.add(sun, sun.target, fill, new T.HemisphereLight(0xe2edff, 0xc4b89e, 0.86))
-  const prepare = buildVenue(scene, sport, game.court)
+  const { prepare, goal } = buildVenue(scene, sport, game.court)
   const athletes = game.players.map((p, i) => new MatchAthlete(parts, p.team, i + 1))
   const updateShadows = playerShadows(scene, parts, athletes)
   const ball = matchBall(sport, game.radius)
@@ -86,7 +87,7 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
     depth: soccer ? 8.4 : game.court.width,
     height: soccer ? 2.9 : sport === 'volleyball' ? 4.6 : 2.6,
     eye: soccer ? new V(-1, -0.47, 0.37) : undefined,
-    followEye: soccer ? new V(-1, -0.17, 0.24) : undefined,
+    penaltySpot: soccer ? spot : undefined,
   })
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas
@@ -121,6 +122,7 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
     updateShadows()
     delta.copy(ball.position)
     ball.position.copy(frame.ball)
+    goal?.update(frame.ball, !!frame.netted)
     const { x, y, z } = ball.position
     const ground = shadows[players.length]
     ground.position.set(x, y, 0.003)

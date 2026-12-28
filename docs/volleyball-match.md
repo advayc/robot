@@ -12,6 +12,14 @@ The game sweeps the flight segment against the net and antennas and interpolates
 
 [Movement](../src/arena/volleyball/motion.ts) drives the shared G1 inverse kinematics with world-space hand targets, yaw, lean, roll, knee loading, and ballistic jumps. It limits reach using the scaled arm links and wrist offset. This is a kinematic sports simulation. Contact impulses, hand shapes and joint targets are modeled, with no torque control, calibrated ball deformation, incidental body contacts or physical robot deployment.
 
+## Footwork and jump timing
+
+[Footwork](../src/arena/volleyball/footwork.ts) advances at the same 120 Hz as the ball. Each support sole holds its court position and heading while the other shoe lifts, turns and plants. The stride shortens on lateral cuts, and a defender can bend deeper to keep the planted ankle within reach. The separation of the boots drives the opposite arm swing.
+
+The last step finishes before takeoff. The knees extend into the ballistic arc and bend again on landing, matching the vertical speed of the pelvis at both transitions. The hitting leg folds farther back on serves and spikes. Blockers keep a more symmetric tuck. The right hand sweeps through the original impact target with a continuous velocity into the follow-through. Outgoing ball velocity still comes from the shot solver.
+
+The [match tests](../tests/volleyball-match.test.ts) check the full seed 7 game for planted sole drift, shoe clearance and takeoff and landing continuity. They also check all three jump strokes from both sides of the net. These measurements describe the kinematic targets, without measuring ground reaction forces or dynamic balance.
+
 ## Training and evaluation
 
 Run from the repository root with Node and the installed project dependencies.

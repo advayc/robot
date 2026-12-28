@@ -232,3 +232,95 @@ test('the runtime uses the final trained policy and the report separates evaluat
   assert.equal(heldOut.baseline.games, heldOut.trained.games)
   assert.ok(heldOut.trained.reward > heldOut.baseline.reward)
 })
+
+test('a full replay keeps support soles fixed and both boots clear through every cut and jump', () => {
+  const game = new Volleyball(7)
+  const sample = (p: Athlete) => ({
+    height: p.pos.z,
+    feet: [
+      { ...p.leftFoot, yaw: p.leftFootYaw },
+      { ...p.rightFoot, yaw: p.rightFootYaw },
+    ],
+  })
+  const last = game.players.map(sample)
+  let plants = 0,
+    takeoffs = 0,
+    landings = 0
+  while (game.winner === null) {
+    game.step()
+    assert.ok(game.tick <= 34160)
+    for (const p of game.players) {
+      const before = last[p.id],
+        next = sample(p)
+      last[p.id] = next
+      const [left, right] = next.feet
+      assert.ok(Math.hypot(left.x - right.x, left.y - right.y) > 0.18)
+      if (!next.height) assert.equal(Math.min(left.z, right.z), 0)
+      if (!before.height && next.height) takeoffs++
+      if (before.height && !next.height) landings++
+      for (let i = 0; i < 2; ++i) {
+        const old = before.feet[i],
+          foot = next.feet[i]
+        const travel = distance(old, foot)
+        assert.ok(foot.z >= next.height && travel < 0.145)
+        if (!old.z && !foot.z) {
+          assert.equal(travel, 0)
+          assert.equal(old.yaw, foot.yaw)
+          // A fixed target still skates if the G1 leg has to clamp its reach.
+          const offset = (i ? -1 : 1) * (0.06445 + 0.052) * 1.48
+          const dx = foot.x - 0.031 * 1.48 * Math.cos(foot.yaw) - p.pos.x + offset * Math.sin(p.yaw)
+          const dy = foot.y - 0.031 * 1.48 * Math.sin(foot.yaw) - p.pos.y - offset * Math.cos(p.yaw)
+          const dz = 1.1 - 0.32 * p.crouch - (0.1027 + 0.03047 + 0.0355) * 1.48
+          assert.ok(Math.hypot(dx, dy, dz) < (0.306 + 0.31757) * 1.48)
+          plants++
+        }
+        if (!!before.height !== !!next.height) {
+          assert.ok(travel < 0.035 && p.crouch < 0.11)
+          assert.ok(Math.abs(i ? p.rightFootPitch : p.leftFootPitch) < 0.01)
+        }
+      }
+    }
+  }
+  assert.ok(plants > 250000 && takeoffs > 100 && landings === takeoffs)
+  assert.equal(game.tick, 34160)
+  assert.deepEqual(game.score, [13, 15])
+})
+
+test('jump strokes extend from a loaded stance, drive through contact and absorb touchdown', () => {
+  for (const team of [0, 1] as const) {
+    for (const kind of ['Serve', 'Spike', 'Block'] as const) {
+      const p = new Athlete(team, 0)
+      const f = facing(team)
+      const target = point(-f, 0, kind === 'Serve' ? 2.575 : kind === 'Spike' ? 2.72 : 2.56)
+      p.prepare(kind, target, 1, 0)
+      Object.assign(p.pos, p.aim)
+      let hip = 0,
+        velocity = 0,
+        load = 0,
+        absorption = 0
+      for (let tick = 0; tick <= 210; ++tick) {
+        const previous = p.rightHand
+        const wasAirborne = p.pos.z > 0
+        p.move(tick * dt)
+        p.pose(tick * dt, target, false)
+        const height = 1.1 + p.pos.z - 0.32 * p.crouch
+        const speed = (height - hip) / dt
+        const airborne = p.pos.z > 0
+        if (wasAirborne !== airborne) {
+          assert.ok(Math.abs(speed - velocity) < 0.35)
+          assert.ok(Math.abs(speed) > 2.8)
+        }
+        hip = height
+        velocity = speed
+        if (tick < 120) load = Math.max(load, p.crouch)
+        else absorption = Math.max(absorption, p.crouch)
+        if (kind !== 'Block' && (tick === 120 || tick === 121)) {
+          assert.ok((f * (p.rightHand.x - previous.x)) / dt > 5.5)
+          assert.ok(p.rightFoot.z - p.leftFoot.z > 0.1 && p.rightFootPitch > 0.5)
+          if (tick === 120) assert.ok(atPalm(target, p.rightHand))
+        }
+      }
+      assert.ok(load > 0.7 && absorption > 0.7 && p.crouch < 0.2)
+    }
+  }
+})

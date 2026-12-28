@@ -39,7 +39,7 @@ export class Match {
       if (--this.rest === 0) {
         this.rally = this.serve()
         this.changedEnds = false
-      }
+      } else this.rally.recover()
       return
     }
     const { rally, score } = this

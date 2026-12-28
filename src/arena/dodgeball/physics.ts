@@ -27,6 +27,8 @@ export class Robot implements AthletePose {
   readonly goal = new V()
   readonly leftHand = new V()
   readonly rightHand = new V()
+  readonly leftTravel = new V()
+  readonly rightTravel = new V()
   readonly rightElbow = new V()
   readonly leftElbow = new V()
   readonly rightFoot = new V()
@@ -44,6 +46,7 @@ export class Robot implements AthletePose {
   ready = 0
   evade = 0
   readonly pocket = new V()
+  readonly scoopTarget = new V()
   readonly pelvis = new V()
   yaw = 0
   crouch = 0
@@ -52,6 +55,7 @@ export class Robot implements AthletePose {
   out = false
   active = true
   exit = 0
+  caughtOut = false
   anticipation = 0
   defense: Defense = 'guard'
   reaction = 0

@@ -208,6 +208,63 @@ test('seeded public games agree tick for tick through the opening exchanges', ()
   assert.deepEqual(a.players, b.players)
 })
 
+test('retrieval, takeoff and elimination preserve motion through changes of state', () => {
+  let exits = 0,
+    jumps = 0,
+    reaches = 0,
+    roundEnds = 0
+  const delta = new V()
+  for (const seed of [1, 9, 143, 8519, 25530, 42541]) {
+    const game = new Dodgeball(seed)
+    const before = game.players.map((p) => ({
+      active: p.active,
+      out: p.out,
+      height: p.pos.z,
+      feet: [p.rightFoot.z, p.leftFoot.z],
+      hands: [p.rightHand.clone(), p.leftHand.clone()],
+      travel: [new V(), new V()],
+    }))
+    while (game.winner === null && game.clock < 300) {
+      const mode = game.mode
+      game.step()
+      for (const p of game.players) {
+        const last = before[p.id]
+        if (last.active && !p.active) {
+          assert.equal(p.out, false, 'the contact frame must show both players')
+          if (game.mode === 'break') roundEnds++
+        }
+        if (!last.out && p.out) {
+          assert.equal(p.velocity.length(), 0)
+          assert.deepEqual(last.feet, [0, 0])
+          assert.ok(last.hands[1].z > p.pelvis.z + 0.85, 'exit signalled overhead')
+          exits++
+        }
+        for (const i of [0, 1]) {
+          const hand = i ? p.leftHand : p.rightHand
+          const foot = i ? p.leftFoot : p.rightFoot
+          if (!last.height && p.pos.z > 0) {
+            assert.ok(foot.z >= last.feet[i], 'a swinging shoe dropped on takeoff')
+            jumps++
+          }
+          delta.subVectors(hand, last.hands[i])
+          if (p.active && p.scoop > 0 && game.mode === 'loose' && mode !== 'break') {
+            assert.ok(delta.distanceTo(last.travel[i]) / dt < 8, 'abrupt reversal during a reach')
+            reaches++
+          }
+          last.hands[i].copy(hand)
+          last.travel[i].copy(delta)
+          last.feet[i] = foot.z
+        }
+        last.height = p.pos.z
+        last.active = p.active
+        last.out = p.out
+      }
+    }
+    assert.notEqual(game.winner, null)
+  }
+  assert.ok(exits > 50 && jumps > 10 && reaches > 10000 && roundEnds > 15)
+})
+
 function createRigs(game: Dodgeball) {
   const manifest = JSON.parse(readFileSync('public/embodiments/g1.json', 'utf8')) as {
     renderedBodies: string[]

@@ -2,6 +2,7 @@ import { Vector3 as V, MathUtils, Euler, Quaternion } from 'three'
 import { frame, unit, yaw } from '../match/ik'
 import type { AthletePose } from '../match/contract'
 import { TABLE } from './contract'
+import { Shuffle } from './footwork'
 import {
   blade,
   bounce,
@@ -34,6 +35,7 @@ const z = new V(0, 0, 1)
 type Swing = {
   time: number
   ready: number
+  gripStart: number
   pos: V
   velocity: V
   normal: V
@@ -61,7 +63,20 @@ class Striker implements AthletePose {
   swing?: Swing
   private velocity = new V()
   private base: V
-  private side = 0
+  gripAngle = 0
+  private readonly feet: Shuffle
+  get leftFoot() {
+    return this.feet.leftFoot
+  }
+  get rightFoot() {
+    return this.feet.rightFoot
+  }
+  get leftFootYaw() {
+    return this.feet.leftFootYaw
+  }
+  get rightFootYaw() {
+    return this.feet.rightFootYaw
+  }
 
   constructor(
     readonly team: Player,
@@ -72,6 +87,7 @@ class Striker implements AthletePose {
     this.base = new V(-dir * 2.12, 0.08 * dir, 0)
     this.pos = this.base.clone()
     this.pos.y = y
+    this.feet = new Shuffle(dir, this.pos)
     this.normal.set(dir, 0, 0)
   }
 
@@ -92,15 +108,28 @@ class Striker implements AthletePose {
     const hand = s?.backhand ? 1 : -1
     const goal = s && time > s.ready && t < 0.045 ? s.target : this.base
     const dv = goal.clone().sub(pos).multiplyScalar(9).clampLength(0, 1.92).sub(this.velocity)
-    if (!service || time > hold + 0.44) {
+    if (time >= hold && (!service || time > hold + 0.44)) {
       this.velocity.add(dv.clampLength(0, 8.7 * dt))
       pos.addScaledVector(this.velocity, dt)
     }
-    this.crouch = 0.82 + 0.14 * wind - 0.19 * follow
+    // Stay tall while waiting, then compress into the shot. The ready
+    // position no longer holds both knees in a full squat between balls.
+    const dip = Math.sin(Math.PI * smooth(time, 0, hold)) ** 2
+    const rise = 0.072 * (1 - weight)
+    this.crouch = 0.82 + 0.14 * wind - 0.19 * follow + 0.105 * dip - rise / 0.32
+    this.feet.step(pos, this.velocity, goal, -t, 0.06 - hand * 0.06 * wind)
     this.lean = 0.33 + 0.075 * weight + 0.055 * wind
     this.roll = -0.13 * hand * weight + this.velocity.y * dir * 0.038
     this.yaw = (dir === 1 ? 0 : Math.PI) + hand * (0.31 * wind - 0.36 * follow)
-    this.leftHand.set(0.35 * dir, dir * (0.35 - 0.08 * hand * wind), 1.03 + 0.07 * follow).add(pos)
+    // The free arm reaches ahead during preparation and tucks beside
+    // the chest as the paddle comes across the body.
+    this.leftHand
+      .set(
+        dir * (0.35 + 0.145 * wind - 0.115 * follow),
+        dir * (0.35 - 0.09 * hand * wind + 0.08 * hand * follow),
+        1.03 + 0.15 * wind + 0.075 * follow - 0.04 * dip + rise,
+      )
+      .add(pos)
     if (service) {
       const lift = time - hold
       this.presenting = 1 - smooth(lift, 0, 0.21)
@@ -115,21 +144,35 @@ class Striker implements AthletePose {
     }
 
     this.previous.copy(this.paddle)
-    this.paddle.set(0.5 * dir, -0.09 * dir, 1.035).add(pos)
+    this.paddle.set(0.5 * dir, -0.09 * dir, 1.035 - 0.04 * dip + rise).add(pos)
     if (service)
       this.paddle.lerp(new V(0.33 * dir, -0.38 * dir, 1.04).add(pos), 1 - smooth(time - hold, 0.05, 0.29))
     this.normal.set(dir, 0.6 * dir, 0).normalize()
     if (s) {
-      const path = s.pos.clone().addScaledVector(s.velocity, MathUtils.clamp(t, -0.07, 0.085))
+      // Use the measured stroke velocity through the collision window.
+      // Outside it, ease into the backswing and brake through the finish.
+      const travel =
+        Math.abs(t) <= 0.063
+          ? t
+          : Math.sign(t) * (0.063 + 0.029 * Math.tanh((Math.abs(t) - 0.063) / 0.029))
+      const path = s.pos.clone().addScaledVector(s.velocity, travel)
       path.y += dir * hand * (wind * 0.14 - follow * 0.21)
       path.z += follow * 0.13 - wind * 0.035
-      this.paddle.lerp(path, weight)
-      this.normal.lerp(s.normal, weight).normalize()
-      this.side += MathUtils.clamp((s.backhand ? 1 : -1) - this.side, -dt * 9, dt * 9)
+      const prep =
+        smooth(t, Math.max(-0.465, s.ready - s.time - 0.05), -0.067) * (1 - smooth(t, 0.07, 0.36))
+      this.paddle.lerp(path, prep)
+      this.normal.lerp(s.normal, prep).normalize()
+      // Turn the blade by angle, avoiding a fast flip through vertical.
+      const turn = smooth(time, s.ready - 0.05, Math.min(s.time - 0.067, s.ready + 0.219))
+      this.gripAngle = MathUtils.lerp(s.gripStart, hand, turn) * (1 - smooth(t, 0.125, 0.35))
     }
     // The blade has a fixed grip. Constrain the handle to the reach of the
     // crouched robot. A late shuffle can leave the paddle outside the ball.
-    this.axis.set(0, dir * this.side * 0.84, 0.55)
+    const tip =
+      Math.abs(this.gripAngle) === 1
+        ? this.gripAngle * 0.84
+        : Math.tan(Math.atan2(0.84, 0.55) * this.gripAngle) * 0.55
+    this.axis.set(0, dir * tip, 0.55)
     this.axis.addScaledVector(this.normal, -this.normal.dot(this.axis)).normalize()
     const shoulder = this.shoulder(-1)
     const delta = this.paddle.clone().addScaledVector(this.axis, -grip).sub(shoulder)
@@ -184,6 +227,9 @@ export class Rally {
   private ticks = 0
   label = 'Ready'
   speed = 0
+  get resolved() {
+    return this.ref.result !== undefined
+  }
   get time() {
     return this.ticks * dt
   }
@@ -241,6 +287,7 @@ export class Rally {
     p.swing = {
       time: this.time + delay,
       ready: this.time + 0.105,
+      gripStart: p.gripAngle,
       pos: contact,
       normal,
       velocity,
@@ -305,11 +352,30 @@ export class Rally {
     this.anticipate()
   }
 
+  // During the between-point pause the umpire and clock are frozen.
+  // Finish the stroke, recover to neutral and let the loose ball run out.
+  recover() {
+    if (!this.ref.result) return
+    this.ticks++
+    this.move()
+    const { ball, v } = this
+    fly(ball, v)
+    cross(ball, v)
+    if (onTable(ball, v)) bounce(ball, v)
+    if (ball.z < TABLE.ballRadius) {
+      ball.z = TABLE.ballRadius
+      v.x *= 0.92
+      v.y *= 0.92
+      v.z = v.z < -0.2 ? -0.48 * v.z : 0
+    }
+    this.samples = 0
+  }
+
   step() {
     const { ref, ball, v } = this
     if (ref.result) return
     this.ticks++
-    if (this.time < hold) return
+    if (this.time < hold) return this.move()
     if (this.ticks === Math.ceil(hold / dt)) this.prepareServe()
     this.move()
     fly(ball, v)

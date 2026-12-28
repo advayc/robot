@@ -222,3 +222,69 @@ test('complete seeded matches end legally, replay is deterministic and uses no l
     assert.equal(JSON.stringify(match.score), original)
   }
 })
+
+test('singles shuffles keep support shoes fixed and land before forehand and backhand contacts', () => {
+  let shuffles = 0
+  const contacts = new Set<string>()
+  for (const seed of [0, 2, 17, 23, 30, 42, 44]) {
+    const { rally } = new Match('rally', seed)
+    const feet = rally.players.map((p) => [p.leftFoot.clone(), p.rightFoot.clone()])
+    const wrists = rally.players.map((p) => p.wrist.clone())
+    let tick = 0
+    while (!rally.ref.result && rally.time < 60) {
+      const last = rally.ref.hits
+      rally.step()
+      tick++
+      for (const [i, p] of rally.players.entries()) {
+        const width = (p.leftFoot.y - p.rightFoot.y) * p.dir
+        assert.ok(width >= 0.38 && width <= 0.87)
+        assert.equal(Math.min(p.leftFoot.z, p.rightFoot.z), 0)
+        for (const [side, foot] of [p.leftFoot, p.rightFoot].entries()) {
+          const previous = feet[i][side]
+          if (foot.z === 0 && previous.z === 0) assert.ok(foot.equals(previous))
+          if (foot.z === 0 && previous.z > 0) shuffles++
+          assert.ok(foot.distanceTo(previous) < 6 * dt)
+          previous.copy(foot)
+        }
+        if (tick % 8 === 0) {
+          // A sudden forehand/backhand change used to turn the wrist
+          // more than 18 degrees in one 60 Hz frame.
+          assert.ok(wrists[i].angleTo(p.wrist) < (15 * Math.PI) / 180)
+          wrists[i].copy(p.wrist)
+        }
+      }
+      if (last !== rally.ref.hits) {
+        const p = rally.players[rally.ref.hitter]
+        contacts.add(rally.label.split(' ')[0])
+        assert.equal(p.leftFoot.z + p.rightFoot.z, 0)
+      }
+    }
+  }
+  assert.ok(shuffles > 40)
+  assert.deepEqual(contacts, new Set(['Serve', 'Backhand', 'Forehand']))
+})
+
+test('both athletes finish their strokes during the point break without changing the call or score', () => {
+  const match = new Match(1, 2)
+  const { rally } = match
+  while (!rally.ref.result && rally.time < 60) match.step()
+  assert.ok(rally.ref.result)
+  const score = JSON.stringify(match.score)
+  const call = rally.ref.result
+  const count = rally.ref.hits
+  const end = rally.time
+  const finalBall = rally.ball.clone()
+  for (let tick = 0; tick < 480; tick++) match.step()
+  assert.equal(match.rally, rally)
+  assert.equal(rally.ref.result, call)
+  assert.equal(rally.ref.hits, count)
+  assert.equal(JSON.stringify(match.score), score)
+  assert.ok(Math.abs(rally.time - end - 1) < 1e-9)
+  assert.ok(rally.ball.distanceTo(finalBall) > 0.1)
+  assert.ok(rally.ball.z >= 0.02)
+  for (const p of rally.players) {
+    assert.ok(p.pos.distanceTo(new V(-p.dir * 2.12, 0.08 * p.dir, 0)) < 0.1)
+    assert.ok(p.crouch < 0.7)
+    assert.ok(p.axis.z > 0.99)
+  }
+})

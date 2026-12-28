@@ -18,7 +18,11 @@ This is a simulation of those rules. It does not model every possible infraction
 
 The [controller](../src/arena/table-tennis/rally.ts) predicts where the live ball will go using gravity, quadratic drag and the current velocity. The player shifts toward an intercept, prepares a forehand or backhand and swings through. A moving disk has to reach the ball before the paddle can apply an impulse. The normal speed comes from measured paddle travel. The [flight model](../src/arena/table-tennis/flight.ts) advances the 40 mm ball at 480 Hz. The trace samples it at 120 Hz.
 
-The G1s have assisted balance, bounded lateral acceleration and reach, fixed paddle grips and inverse-kinematic limbs. The right hand uses a fixed pose from the articulated grip experiment. The model omits spin, finger dynamics, full-body collisions and flexible net deformation. It approximates the top edge by testing the ball centre over the playing surface at bounce height. Each new point starts from a fresh setup. The separate [free-paddle lab](https://robots.advay.ca/arena/table-tennis?mode=lab) still tests a single return with a free paddle and articulated fingers in MuJoCo.
+The [footwork controller](../src/arena/table-tennis/footwork.ts) schedules short shuffles at 480 Hz. The outside foot opens the stance, then the trailing foot closes the gap. A planted foot keeps its position and heading while the torso turns. The player rises 7.2 cm between strokes, lowers into the next shot and brings the blade back through neutral before switching sides. The free arm leads the backswing and folds toward the chest during the finish.
+
+After a point, the players complete their strokes and return toward the ready position during the break. The loose ball continues to bounce, but the point decision and game clock stay fixed. The follow camera stays with the court. The next serve starts from a fresh setup.
+
+The G1s have assisted balance, bounded lateral acceleration and reach, fixed paddle grips and inverse-kinematic limbs. The right hand uses a fixed pose from the articulated grip experiment. The model omits spin, finger dynamics, full-body collisions and flexible net deformation. It approximates the top edge by testing the ball centre over the playing surface at bounce height. The separate [free-paddle lab](https://robots.advay.ca/arena/table-tennis?mode=lab) still tests a single return with a free paddle and articulated fingers in MuJoCo.
 
 ## Training and evaluation
 

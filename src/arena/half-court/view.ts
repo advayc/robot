@@ -356,7 +356,7 @@ export class CourtView {
     this.lastSpin = ball.spin
     for (const player of players) {
       const a = this.athletes[player.id]
-      a.pose(player, clock)
+      a.pose(player, clock, ball.pos)
       const shadow = this.shadows[player.id]
       shadow.position.copy(player.pos)
       shadow.position.z = 0.002

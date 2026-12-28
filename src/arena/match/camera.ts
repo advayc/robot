@@ -7,7 +7,7 @@ type Frame = {
   depth: number
   height: number
   eye?: Vector3
-  followEye?: Vector3
+  penaltySpot?: number
 }
 type Mode = 'Court' | 'Orbit' | 'Follow' | 'Overhead'
 
@@ -30,6 +30,7 @@ export class MatchCamera {
   private focus = new Vector3()
   private distance = 1
   private aspect = 0
+  private shotProgress = 0
 
   constructor(
     private camera: PerspectiveCamera,
@@ -78,7 +79,7 @@ export class MatchCamera {
     this.aspect = this.camera.aspect
     const back = this.direction
     if (this.mode === 'Overhead') back.set(portrait ? -0.001 : 0, portrait ? 0 : -0.001, 1)
-    else if (this.mode === 'Follow') back.copy(this.frame.followEye ?? new Vector3(-0.52, -1, 0.47))
+    else if (this.mode === 'Follow') back.set(-0.52, -1, 0.47)
     else if (portrait) back.set(-1, -0.09, 0.66)
     else if (eye) back.copy(eye)
     else back.set(-0.14, -1, 0.46)
@@ -107,8 +108,32 @@ export class MatchCamera {
     if (dt <= 0 || this.camera.aspect !== this.aspect) this.fit()
     const { target } = this.orbit
     this.focus.copy(this.frame.center)
+    if (this.mode === 'Follow' && this.frame.penaltySpot !== undefined) {
+      // Start wide behind the run-up. Ease into the goal mouth with the
+      // shot, then hold on the keeper even when the ball rebounds.
+      const spot = this.frame.penaltySpot
+      const progress = MathUtils.smoothstep(ball.x, spot, 0)
+      this.shotProgress = dt > 0 ? Math.max(progress, this.shotProgress) : progress
+      const zoom = this.shotProgress
+      const width = Math.max(1, 1.48 / this.camera.aspect)
+      this.focus.set(
+        spot * 0.76 * (1 - zoom),
+        0.94 * (1 - zoom) + zoom * MathUtils.clamp(ball.y * 0.56, -2.25, 2.25),
+        1.03 + zoom * MathUtils.clamp(0.1 * (ball.z - 1), -0.1, 0.21),
+      )
+      const ease = dt > 0 ? 1 - Math.exp(-13 * dt) : 1
+      target.lerp(this.focus, ease)
+      this.focus.set(
+        spot * (1 - zoom) - (8.45 - 1.05 * zoom) * width,
+        -2.82 + 2.74 * zoom ** 5,
+        2.64 - 1.01 * zoom ** 5,
+      )
+      this.camera.position.lerp(this.focus, ease)
+      this.orbit.update()
+      return
+    }
     if (this.mode === 'Follow') {
-      this.focus.lerp(ball, this.frame.followEye ? 0.71 : 0.86)
+      this.focus.lerp(ball, 0.86)
       this.focus.z = Math.max(0.85, this.focus.z)
       // Limit lag on quick changes of direction without amplifying bounce jitter.
       target.lerp(this.focus, dt > 0 ? 1 - Math.exp(-9 * dt) : 1)

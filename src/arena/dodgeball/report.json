@@ -359,7 +359,7 @@
       "rounds": 411,
       "shortestS": 67.625,
       "longestS": 276.925,
-      "meanS": 154.1892,
+      "meanS": 154.1889,
       "totals": {
         "throws": 3521,
         "hits": 1519,
@@ -384,7 +384,7 @@
         "maxHandVelocityErrorMps": 0,
         "maxBallVelocityErrorMps": 0,
         "meanFirstFollowThroughMps": 12.8325,
-        "groundedFootTicks": 9241395,
+        "groundedFootTicks": 9390342,
         "maxGroundedFootTravelM": 0
       }
     },

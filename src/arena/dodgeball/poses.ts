@@ -11,6 +11,7 @@ const idle = new V(),
   cross = new V()
 const driveTime = 12 * dt
 export const followTime = 0.54
+export const exitTime = 0.92
 
 function change(a: number, b: number, rate: number) {
   return a + clamp((b - a) * 0.26, -rate * dt, rate * dt)
@@ -68,7 +69,13 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
   const duck = p.defense === 'duck'
   const reaching = p.defense === 'catch'
   const brace = Math.sin((Math.PI * p.landing) / 0.27)
-  const hit = !p.active
+  // An eliminated thrower finishes the throw. A struck defender first
+  // absorbs the impact at the knees, then signals the exit with a raised hand.
+  const leaving = !p.active
+  const sinceHit = exitTime - p.exit
+  const recoil = leaving && !p.caughtOut ? 1 - smooth((sinceHit - 0.14) / 0.36) : 0
+  const signal = leaving ? smooth((sinceHit - 0.18) / 0.44) : 0
+  if (pickup) p.scoopTarget.copy(pickup)
   p.scoop = clamp(p.scoop + (pickup ? 3.5 : -3.2) * dt, 0, 1)
   p.feet.update(p, remaining)
   const step = p.feet.swing
@@ -84,15 +91,15 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
   p.yaw = p.heading - 0.44 * load + 0.55 * hips
   p.torsoYaw = p.heading - 0.975 * load + 1.41 * chest + 0.1 * step * (1 - load)
   p.ready = change(p.ready, prepare, 4)
-  p.evade = change(p.evade, +(slip || duck || hit), 6)
+  p.evade = change(p.evade, slip || duck ? 1 : recoil, 6)
   const stance = 0.16 + 0.049 * speed + 0.4 * brace + 0.15 * p.ready
-  const bend = duck || hit ? 1 : slip ? 0.6 : p.pos.z > 0 ? 0.07 : stance + 0.36 * load - 0.29 * hips
-  p.crouch = change(p.crouch, clamp(Math.max(low, bend), 0, 1), 6.5)
+  const bend = duck ? 1 : slip ? 0.6 : p.pos.z > 0 ? 0.07 : stance + 0.36 * load - 0.29 * hips
+  p.crouch = change(p.crouch, clamp(Math.max(low, bend, recoil), 0, 1), 6.5)
   const forward = p.velocity.y * Math.sin(p.heading) + p.velocity.x * Math.cos(p.heading)
   const lateral = p.velocity.y * Math.cos(p.heading) - p.velocity.x * Math.sin(p.heading)
   p.lean = change(
     p.lean,
-    hit ? -0.34 : duck ? 1.11 : 0.13 + low * 1.19 + 0.041 * forward - 0.24 * load + 0.56 * chest,
+    duck ? 1.11 : 0.13 + low * 1.19 + 0.041 * forward - 0.24 * load + 0.56 * chest - 0.47 * recoil,
     6.8,
   )
   p.roll = change(
@@ -115,12 +122,16 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
     )
     if (p.evade) idle.lerp(p.local(rear, 0.15, 0.52 * side, h - 0.12), p.evade)
     idle.lerp(p.local(rear, 0.34, 0.226 * side, 0.13), low)
-    if (pickup && low > 0.6) {
+    // A bounce can put the ball above the tracking speed for one tick.
+    // Release the last reach with the squat instead of snapping the arms
+    // back to the centre of the stance and immediately reaching out again.
+    if (low > 0.6) {
+      const target = p.scoopTarget
       const c = Math.cos(p.heading),
         s = Math.sin(p.heading)
-      const x = pickup.x - 0.03 * c - side * 0.091 * s
-      const y = pickup.y - 0.03 * s + side * 0.091 * c
-      idle.lerp(rear.set(x, y, pickup.z + 0.018), smooth((low - 0.6) / 0.4))
+      const x = target.x - 0.03 * c - side * 0.091 * s
+      const y = target.y - 0.03 * s + side * 0.091 * c
+      idle.lerp(rear.set(x, y, target.z + 0.018), smooth((low - 0.6) / 0.4))
     }
     if (p.anticipation) {
       const d = rear.subVectors(p.pocket, p.pos)
@@ -139,9 +150,32 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
       } else p.local(rear, -0.018, 0.36, h + 0.055)
       idle.lerp(rear, smooth(p.follow / 0.34))
     }
+    if (signal) {
+      if (side > 0) p.local(rear, 0.12, 0.39 + 0.16 * Math.sin(Math.PI * signal), h + 0.98)
+      else p.local(rear, 0.11, -0.31, h - 0.16)
+      idle.lerp(rear, signal)
+    }
+    // Carry wrist momentum through the first frames of an aborted scoop
+    // or dodge. Active reaches and the throwing path keep their exact targets.
+    const travel = side < 0 ? p.rightTravel : p.leftTravel
+    previous.copy(hand)
     if (!hand.lengthSq() || (side < 0 && p.follow)) hand.copy(idle)
-    else hand.add(idle.sub(hand).clampLength(0, 7.2 * dt))
+    else {
+      idle.sub(hand)
+      if (
+        p.active &&
+        p.defense === 'guard' &&
+        !pickup &&
+        !p.follow &&
+        remaining === Infinity &&
+        (p.scoop > 0 || p.evade > 0.01 || p.anticipation > 0)
+      ) {
+        idle.multiplyScalar(0.22).addScaledVector(travel, 0.52)
+      }
+      hand.add(idle.clampLength(0, 7.2 * dt))
+    }
     reachable(p, hand, side)
+    travel.subVectors(hand, previous)
   }
 }
 
@@ -174,7 +208,8 @@ export class Grip {
   carry(p: Robot, shot: Attack, policy: Policy, ball: V, velocity: V, held: number, remaining: number) {
     const raised = shot.style === 'Overhand'
     const load = smooth((shot.windup - remaining) / (shot.windup - driveTime))
-    const pump = shot.fake ? Math.sin(Math.PI * clamp((held - 0.45) / 0.44, 0, 1)) ** 2 : 0
+    const pump =
+      shot.fake && remaining < Infinity ? Math.sin(Math.PI * clamp((held - 0.45) / 0.44, 0, 1)) ** 2 : 0
     const gather = smooth(held / (this.right.z < 0.5 ? 0.31 : 0.24))
     const h = p.pelvis.z - p.pos.z
     const free = Math.max(load, pump)

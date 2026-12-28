@@ -24,73 +24,9 @@ const sides = ['right', 'left'] as const
 type WristTarget = { position?: V; rotation: Quaternion; weight?: number }
 type WristTargets = Partial<Record<'left' | 'right', WristTarget>>
 
-// Keep the support foot planted in court coordinates until the other foot
-// lands. A change of direction shortens the next step, including lateral cuts.
-class Steps {
-  private feet = [new V(), new V()]
-  private from = new V()
-  private to = new V()
-  private centre = new V()
-  private swing = 0
-  private duration = 0
-  private elapsed = 0
-  private last = -1
-  private airborne = false
-  targets(p: AthletePose, time: number, base: Quaternion) {
-    if (p.rightFoot && p.leftFoot) return [vec(p.rightFoot), vec(p.leftFoot)]
-    const dt = time - this.last
-    this.last = time
-    const pos = vec(p.pos)
-    const lift = p.pos.z - this.centre.z
-    const travel = pos.clone().sub(this.centre).setZ(0)
-    this.centre.copy(pos)
-    const home = [-1, 1].map((side) =>
-      new V(-side * 0.05, side * (0.19 + 0.09 * p.crouch), 0).applyQuaternion(base).add(pos),
-    )
-    if (dt < 0 || dt > 0.2 || travel.length() > 0.9) {
-      this.duration = 0
-      this.feet = home
-    } else if (dt > 0 && (p.pos.z > 0 || this.airborne)) {
-      // Carry the takeoff stance into the jump instead of snapping both
-      // feet under the hips on the first airborne frame.
-      this.duration = 0
-      const tuck = Math.min(1, p.pos.z / 0.4)
-      this.feet.forEach((foot, i) => {
-        home[i].add(new V(-0.18 * tuck, 0, 0.1 * tuck).applyQuaternion(base))
-        foot.z += lift
-        foot.add(travel).lerp(home[i], 1 - Math.exp(-14 * dt))
-        if (lift < 0) foot.z = Math.min(foot.z, p.pos.z * 1.6)
-      })
-    } else if (dt > 0) {
-      const velocity = travel.divideScalar(dt).clampLength(0, 6)
-      const speed = velocity.length()
-      if (!this.duration) {
-        const error = this.feet.map((foot, i) => foot.distanceTo(home[i]))
-        this.swing = error[0] > error[1] ? 0 : 1
-        if (error[this.swing] > 0.13 || speed > 0.35) {
-          this.elapsed = 0
-          this.duration = Math.max(0.105, 0.23 - 0.025 * speed)
-          this.from.copy(this.feet[this.swing])
-          this.to.copy(home[this.swing]).addScaledVector(velocity, 1.25 * this.duration)
-        }
-      }
-      if (this.duration) {
-        const u = Math.min(1, (this.elapsed += dt) / this.duration)
-        const foot = this.feet[this.swing]
-        foot.lerpVectors(this.from, this.to, u * u * (3 - 2 * u))
-        foot.z += Math.sin(u * Math.PI) * (0.05 + 0.023 * speed)
-        if (u === 1) this.duration = 0
-      }
-    }
-    this.airborne = p.pos.z > 0
-    return [p.rightFoot ? vec(p.rightFoot) : this.feet[0], p.leftFoot ? vec(p.leftFoot) : this.feet[1]]
-  }
-}
-
 export class MatchAthlete {
   readonly group = new Group()
   readonly links = new Map<string, Group>()
-  private steps = new Steps()
   private arms = [new ArmBend(), new ArmBend()]
   constructor(parts: Map<string, Group>, team: Side, number: number) {
     for (const [name, part] of parts) {
@@ -121,7 +57,6 @@ export class MatchAthlete {
       .multiply(roll(p.roll ?? 0))
       .multiply(pitch(p.lean ?? 0))
     const hip = p.pelvis ? vec(p.pelvis) : vec(p.pos).add(new V(0, 0, 1.1 - 0.32 * p.crouch))
-    const feet = this.steps.targets(p, time, base)
     const waist = new V(-0.006, 0, 0.055).applyQuaternion(base).add(hip)
     this.place('pelvis', hip, base)
     this.place('waist_yaw_link', hip, spine)
@@ -138,7 +73,13 @@ export class MatchAthlete {
       const footPitch = i ? p.leftFootPitch : p.rightFootPitch
       const shoe = footYaw === undefined ? base.clone().multiply(yaw(s * 0.09)) : yaw(footYaw)
       if (footPitch) shoe.multiply(pitch(footPitch))
-      const goal = offset(-0.031, 0, 0.0355, shoe).add(feet[i])
+      // The sport controls footfalls on its physics clock. A pose without
+      // boot targets gets a stationary guard, independent of render history.
+      const sole = i ? p.leftFoot : p.rightFoot
+      const foot = sole
+        ? vec(sole)
+        : new V(-s * 0.05, s * (0.19 + 0.09 * p.crouch), 0).applyQuaternion(base).add(vec(p.pos))
+      const goal = offset(-0.031, 0, 0.0355, shoe).add(foot)
       const [knee, ankle] = chain(root, goal, offset(1, 0.14, 0, base), 0.306 * scale, 0.31757 * scale)
       const thigh = root.clone().sub(knee).normalize(),
         shin = knee.clone().sub(ankle).normalize()

@@ -5,7 +5,18 @@ import { assessGait, leg } from '../scripts/fit-penalty-gait'
 import { createGame, Shootout, winnerAfter } from '../src/arena/penalties'
 import { control, randomSource } from '../src/arena/penalties/controller'
 import { keeperPose, kickerPose, plantTime, toe } from '../src/arena/penalties/motion'
-import { Ball, dt, goalLine, halfWidth, height, radius, spot } from '../src/arena/penalties/physics'
+import { Playback } from '../src/arena/match/playback'
+import { goalNet } from '../src/arena/penalties/net'
+import {
+  Ball,
+  dt,
+  goalLine,
+  halfWidth,
+  height,
+  netDepth,
+  radius,
+  spot,
+} from '../src/arena/penalties/physics'
 import gait from '../src/arena/penalties/gait.json'
 import motor from '../src/arena/penalties/motor.json'
 import report from '../src/arena/penalties/report.json'
@@ -335,4 +346,84 @@ test('the public factory replays every tick deterministically', () => {
   assert.notEqual(a.winner, null)
   assert.deepEqual(a.score, b.score)
   assert.equal(a.winner, b.winner)
+})
+
+test('the net gives under a scored shot and unloads without adding rebound energy', () => {
+  const grid = goalNet()
+  const knots = grid.mesh.geometry.getAttribute('position')
+  const rest = knots.array.slice()
+  const shot = new Ball()
+  shot.kicked = true
+  shot.pos.set(-0.15, 0.37, 1.12)
+  shot.velocity.set(23, 0, 0)
+  let furthest = 0,
+    framesLoaded = 0
+  const impact = new V()
+  for (let i = 0; i < 95; i++) {
+    shot.advance()
+    assert.ok(shot.crossing?.goal || shot.pos.x <= radius)
+    if (shot.pos.x > furthest) {
+      impact.copy(shot.pos)
+      furthest = shot.pos.x
+    }
+    if (shot.pos.x + radius > netDepth) framesLoaded++
+  }
+  assert.ok(furthest > netDepth + 0.27 && furthest < netDepth + 0.6)
+  assert.ok(framesLoaded > 10)
+  assert.ok(shot.velocity.x < 0 && shot.velocity.x > -5)
+  grid.update(impact, false)
+  assert.deepEqual(knots.array, rest, 'a wide shot cannot stretch the inside of the net')
+  grid.update(impact, true)
+  let bulge = 0
+  for (let i = 0; i < knots.count; i++) {
+    bulge = Math.max(bulge, knots.getX(i))
+    if (rest[i * 3] === 0) assert.equal(knots.getX(i), 0, 'post anchor moved')
+  }
+  assert.ok(Math.abs(bulge - (furthest + radius)) < 0.025)
+  grid.update(shot.pos, true)
+  assert.deepEqual(knots.array, rest)
+})
+
+test('the keeper braces and rises after landing and the scorer reacts only to a judged goal', () => {
+  for (const seed of [1, 2, 5, 9, 20]) {
+    const game = new Shootout(seed),
+      replay = new Playback()
+    const keeper = game.players[1]
+    let lowest = keeper.pelvis!.z,
+      raised = 0,
+      braced = false,
+      netFrames = 0
+    for (let tick = 0; tick < 460; tick++) {
+      const previous = game.players[1]
+      game.step()
+      if (game.kicker !== 0) break
+      replay.record(game)
+      if (!game.history.length) continue
+      const p = game.players[1]
+      lowest = Math.min(lowest, p.pelvis!.z)
+      for (const key of [
+        'rightElbow',
+        'leftElbow',
+        'rightHand',
+        'leftHand',
+        'rightFoot',
+        'leftFoot',
+      ] as const) {
+        assert.ok(p[key]!.z >= 0)
+        assert.ok(new V().copy(previous[key]!).distanceTo(p[key]!) < 0.12, key + ' jumped on landing')
+      }
+      const palm = p.roll! > 0 ? p.rightHand! : p.leftHand!
+      if (palm.z < 0.105) braced = true
+      raised = Math.max(raised, game.players[0].rightHand!.z)
+      if (game.netted) netFrames++
+    }
+    const end = replay.sample(replay.length - 1)
+    const scored = game.history[0].result === 'Goal'
+    assert.equal(raised > 1.48, scored)
+    assert.equal(end.netted, scored)
+    assert.equal(netFrames > 0, scored)
+    assert.ok(lowest < 0.34 && braced)
+    assert.ok(end.players[1].pelvis!.z > lowest + 0.1)
+    assert.ok(Math.abs(end.players[1].roll!) < 1)
+  }
 })

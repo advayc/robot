@@ -255,7 +255,8 @@ export class Court {
     }
     this.line.visible = trace
     this.updateShadows()
-    if (this.previous !== rally.feed || dt > 0) this.camera.update(ball, dt)
+    // Leave the follow camera on the players when the dead ball rolls away.
+    if (this.previous !== rally.feed || (dt > 0 && !rally.resolved)) this.camera.update(ball, dt)
     this.previous = rally.feed
     this.lastTime = time
     this.draw()

@@ -1,14 +1,10 @@
 import type { AthletePose, Point, Side } from '../match/contract'
 import { clamp, dt, facing, gravity, point, radius } from './flight'
+import { Footwork, mix, ramp } from './footwork'
 
 export type Stroke = 'Serve' | 'Receive' | 'Set' | 'Spike' | 'Dig' | 'Block'
 export type Action = { kind: Stroke; at: number; target: Point }
 
-const mix = (a: number, b: number, t: number) => a + (b - a) * t
-function ramp(t: number) {
-  t = clamp(t, 0, 1)
-  return t * t * (3 - 2 * t)
-}
 function blend(a: Point, b: Point, t: number) {
   return point(mix(a.x, b.x, t), mix(a.y, b.y, t), mix(a.z, b.z, t))
 }
@@ -38,8 +34,22 @@ export class Athlete implements AthletePose {
   aim = point()
   reactAt = 0
   action: Action | null = null
-  private jump = { apex: -1, height: 0 }
-  private stride = 0
+  private jump = { apex: -1, height: 0, attack: false }
+  private feet = new Footwork()
+  readonly leftFoot = this.feet.left.at
+  readonly rightFoot = this.feet.right.at
+  get leftFootYaw() {
+    return this.feet.left.yaw
+  }
+  get rightFootYaw() {
+    return this.feet.right.yaw
+  }
+  get leftFootPitch() {
+    return this.feet.left.pitch
+  }
+  get rightFootPitch() {
+    return this.feet.right.pitch
+  }
   private lastYaw = 0
   private posed = false
 
@@ -63,7 +73,7 @@ export class Athlete implements AthletePose {
     this.run(target.x - f * reach, target.y + (drive ? f * 0.21 : 0), now + (kind === 'Dig' ? 0.135 : 0))
     this.action = { kind, target, at }
     const height = jumpHeight[kind]
-    if (height) this.jump = { apex: at, height }
+    if (height) this.jump = { apex: at, height, attack: drive }
   }
 
   move(now: number) {
@@ -83,7 +93,6 @@ export class Athlete implements AthletePose {
     }
     this.pos.x += this.vx * dt
     this.pos.y += this.vy * dt
-    this.stride += Math.hypot(this.vx, this.vy) * 4.8 * dt
     this.pos.x = -facing(this.team) * clamp(-facing(this.team) * this.pos.x, 0.38, 8.2)
     this.pos.y = clamp(this.pos.y, -4.45, 4.45)
   }
@@ -143,42 +152,55 @@ export class Athlete implements AthletePose {
     const ready = ramp((time + 0.37) / 0.29) * ramp((0.34 - time) / 0.25)
     const half = Math.sqrt((2 * this.jump.height) / gravity)
     const land = Math.abs(now - this.jump.apex) - half
-    const load = half ? ramp((land + 0.16) / 0.18) * ramp((0.26 - land) / 0.24) : 0
     const direction = Math.atan2(f * (ball.y - this.pos.y), Math.max(0.6, f * (ball.x - this.pos.x)))
     const turn = clamp(direction, -1.3, 1.3) * (1 - ready * (passing ? 0.45 : 1))
     this.lastYaw += clamp(turn - this.lastYaw, -8 * dt, 8 * dt)
     this.yaw = (f === 1 ? 0 : Math.PI) + this.lastYaw
-    const stance = 0.18 + (0.11 * Math.min(speed, 2)) / 2
+    const stance = 0.18 + (0.11 * Math.min(speed, 2)) / 2 + 0.19 * ramp((speed - 3) / 2.5)
     const grounded = mix(stance, passing ? (a?.kind === 'Dig' ? 1 : 0.8) : 0.36, ready)
-    this.crouch = clamp(grounded * (1 - ramp(this.pos.z / 0.22)) + 0.46 * load, 0, 1)
+    // Match pelvis speed on either side of the ballistic arc. The knees
+    // finish extending at liftoff and absorb the landing over the next 130 ms.
+    const compression = 0.72
+    this.crouch = a ? grounded : Math.max(grounded, this.crouch - 0.045)
+    if (half && land < 0.34) {
+      const bendTime = (2 * compression * 0.32) / (gravity * half)
+      const bend = 1 - clamp(land / bendTime, 0, 1)
+      this.crouch = mix(compression * (1 - bend * bend), grounded, ramp((land - bendTime) / 0.18))
+    }
+    const untilLift = half && now <= this.jump.apex + half + dt ? this.jump.apex - half - now : Infinity
+    this.feet.update(this, untilLift, half, this.jump.attack)
     this.lean = mix(0.12 + 0.02 * speed, passing ? 0.49 : drive ? 0.22 * Math.sin(9 * time) : 0.02, ready)
     this.roll =
       passing && a ? -0.32 * ready * clamp(f * (a.target.y - this.pos.y), -1, 1) : -0.024 * f * this.vy
     for (const side of [1, -1]) {
-      const swing = side * 0.17 * Math.sin(this.stride) * Math.min(1, speed / 2)
+      const swing = side * 0.2 * this.feet.counter
       let hand = this.local(0.36 + swing, 0.27 * side, 1.04 + 0.065 * Math.cos(now * 5 + this.id))
       if (holding && side === 1) {
         hand = point(ball.x, ball.y, ball.z - 0.13)
-      } else if (side === 1 && a?.kind === 'Serve' && time < -0.35) {
+      } else if (side === 1 && a?.kind === 'Serve' && time < -0.28) {
         const release = this.local(0.41, 0.16, 1.34 - 0.13 + 0.32 * 0.18)
         hand = blend(release, this.local(0.46, 0.27, 1.91), ramp((time + 0.79) / 0.44))
       } else if (a && time >= -0.58 && time < 0.4) {
         const p = a.target
         const recover = ramp((0.4 - time) / 0.23)
         if (drive) {
-          const cock = this.local(-0.28, -0.35, 1.83)
-          const strike = point(p.x - f * 0.135, p.y, p.z - 0.01)
-          const finish = this.local(0.65, -0.08, 1.32)
           const up = ramp((time + 0.58) / 0.3)
-          const swingHand =
-            time < 0
-              ? blend(cock, strike, ramp((time + 0.17) / 0.17))
-              : blend(strike, finish, ramp(time / 0.22))
-          hand = blend(
-            hand,
-            side === -1 ? swingHand : this.local(0.46, 0.27, 1.91 - 0.95 * ramp((time + 0.18) / 0.24)),
-            up * recover,
-          )
+          if (side === -1) {
+            // Two Hermite segments share an impact tangent. Never pause
+            // at the ball before sweeping across the body on the descent.
+            const cock = this.local(-0.31, -0.44, 1.9)
+            const strike = point(p.x - f * 0.135, p.y, p.z - 0.01)
+            const finish = this.local(0.53, 0.08, 1.32)
+            const u = clamp(time < 0 ? 1 + time / 0.18 : time / 0.23, 0, 1)
+            const wrist = time < 0 ? blend(cock, strike, ramp(u)) : blend(strike, finish, ramp(u))
+            const tangent = time < 0 ? -0.18 * u * u * (1 - u) : 0.23 * u * (1 - u) ** 2
+            wrist.x += f * 6.6 * tangent
+            wrist.z -= 1.8 * tangent
+            hand = blend(hand, wrist, up * recover)
+          } else {
+            const pull = ramp((time + 0.18) / 0.24)
+            hand = blend(hand, this.local(0.46 - 0.25 * pull, 0.27, 1.91 - 0.95 * pull), up * recover)
+          }
         } else if (block) {
           hand = blend(hand, point(p.x, p.y + side * f * 0.135, p.z), ready)
         } else {

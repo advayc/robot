@@ -16,22 +16,27 @@ type Pose = Pick<
   | 'crouch'
   | 'wrist'
   | 'presenting'
+  | 'leftFoot'
+  | 'rightFoot'
+  | 'leftFootYaw'
+  | 'rightFootYaw'
   | 'paddle'
   | 'axis'
   | 'normal'
 >
-export type PointPose = Pick<Rally, 'ball' | 'samples' | 'trace' | 'feed'> & {
+export type PointPose = Pick<Rally, 'ball' | 'samples' | 'trace' | 'feed' | 'resolved'> & {
   players: Pose[]
   time: number
 }
 
-function capture({ ball, time, players, trace, samples, feed }: Rally): PointPose {
+function capture({ ball, time, players, trace, samples, feed, resolved }: Rally): PointPose {
   return {
     ball: ball.clone(),
     time,
     trace,
     samples,
     feed,
+    resolved,
     players: players.map((p) => ({
       team: p.team,
       dir: p.dir,
@@ -44,6 +49,10 @@ function capture({ ball, time, players, trace, samples, feed }: Rally): PointPos
       crouch: p.crouch,
       wrist: p.wrist.clone(),
       presenting: p.presenting,
+      leftFoot: p.leftFoot.clone(),
+      rightFoot: p.rightFoot.clone(),
+      leftFootYaw: p.leftFootYaw,
+      rightFootYaw: p.rightFootYaw,
       paddle: p.paddle.clone(),
       axis: p.axis.clone(),
       normal: p.normal.clone(),
@@ -66,7 +75,7 @@ export class PointPlayback {
       !prev ||
       this.source !== rally ||
       rally.time - prev.time > 1.01 * dt ||
-      rally.ref.result ||
+      prev.resolved !== rally.resolved ||
       fraction >= 1 ||
       prev.time >= rally.time
     )
@@ -76,7 +85,8 @@ export class PointPlayback {
     next.ball.lerp(prev.ball, 1 - fraction)
     next.players.forEach((p, i) => {
       const a = prev.players[i]
-      for (const k of ['pos', 'leftHand', 'rightHand', 'paddle'] as const) p[k].lerp(a[k], 1 - fraction)
+      for (const k of ['pos', 'leftHand', 'rightHand', 'paddle', 'leftFoot', 'rightFoot'] as const)
+        p[k].lerp(a[k], 1 - fraction)
       for (const k of ['lean', 'roll', 'crouch', 'presenting'] as const)
         p[k] = MathUtils.lerp(a[k], p[k], fraction)
       p.yaw = angle(a.yaw, p.yaw, fraction)

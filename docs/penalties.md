@@ -14,6 +14,10 @@ A sphere on the rotating boot transfers an impulse to the 430 g ball. The game r
 
 The keeper starts in a wide stance, observes the moving ball once after a seeded reaction delay and commits to a predicted interception. The keeper pushes sideways, reaches with both hands and folds the upper leg on landing. The collision capsules use the same shoulder mounts and joint solvers as the displayed G1. Four physics substeps per tick resolve contacts near the goal. A save or frame hit can rebound into the goal. The whole ball must cross the line inside the 7.32 m by 2.44 m opening.
 
+**Follow** starts behind the striker, moves toward the goal with the shot and holds on the keeper through rebounds. Once the game records the result, the striker pumps an arm after a goal or drops the shoulders after a miss. A diving keeper plants the lower palm on the turf and pushes the chest up. These assisted poses start after the decision so they cannot turn a save into a goal.
+
+After a goal, contact with the rear, side or roof of the net compresses a damped spring. The [net mesh](../src/arena/penalties/net.ts) forms a pocket around the ball using the same contact planes during live play and replay. This approximates net tension without simulating individual strands. Shots outside the goal do not interact with the net.
+
 ## Human movement references
 
 - [Scurr and Hall, 2009, Tables 1–3](https://www.jssm.org/volume08/iss2/cap/jssm-08-230.pdf) filmed seven right-footed recreational players taking penalties. Most used three to five strides. At their chosen approach angles, the mean support-foot position was 9.7 cm behind and 32.7 cm beside the ball. The reported knee angles and kicking-leg range informed the motion fit.

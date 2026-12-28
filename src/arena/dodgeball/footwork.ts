@@ -13,6 +13,8 @@ export class Footwork {
   private phase = 1
   private period = 0
   private airborne = false
+  private takeoffLift = [0, 0]
+  private takeoffPitch = [0, 0]
   private planted = false
   private started = false
   private right = new V()
@@ -71,15 +73,23 @@ export class Footwork {
     }
     if (p.pos.z > 0) {
       // Tuck both feet gradually from the actual take-off stance.
+      if (!this.airborne) {
+        this.takeoffLift[0] = p.rightFoot.z
+        this.takeoffLift[1] = p.leftFoot.z
+        this.takeoffPitch[0] = p.rightFootPitch
+        this.takeoffPitch[1] = p.leftFootPitch
+      }
       this.airborne = true
       this.phase = 1
       const tuck = smooth(p.pos.z / 0.48)
+      const carry = p.vertical > 0 ? 1 - smooth(p.pos.z / 0.24) : 0
       for (const side of [-1, 1]) {
         const foot = side < 0 ? p.rightFoot : p.leftFoot
         foot.addScaledVector(p.velocity, dt).lerp(side < 0 ? right : left, 0.12)
-        foot.z = p.pos.z + 0.1 * tuck
+        foot.z = p.pos.z + 0.1 * tuck + carry * this.takeoffLift[side < 0 ? 0 : 1]
       }
-      p.leftFootPitch = p.rightFootPitch = 0.24 * tuck
+      p.rightFootPitch = 0.24 * tuck + carry * this.takeoffPitch[0]
+      p.leftFootPitch = 0.24 * tuck + carry * this.takeoffPitch[1]
       return
     }
     if (this.airborne) {

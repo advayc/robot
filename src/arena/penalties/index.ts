@@ -64,6 +64,7 @@ function outcome(ball: Ball, time: number): Result | null {
 
 const names = ['Blue', 'Coral']
 const approachTicks = 210
+const recoveryTicks = 132
 
 export class Shootout implements SportGame {
   readonly court = { length: 16.5, width: 40.32 }
@@ -98,6 +99,10 @@ export class Shootout implements SportGame {
 
   get ball() {
     return this.football.pos
+  }
+
+  get netted() {
+    return !!this.football.crossing?.goal
   }
 
   private place() {
@@ -139,7 +144,7 @@ export class Shootout implements SportGame {
       blocked,
       launchSpeed: this.launchSpeed,
     })
-    this.hold = 132
+    this.hold = recoveryTicks
     this.phase = result
     const play =
       result === 'Goal' && frame
@@ -158,12 +163,18 @@ export class Shootout implements SportGame {
     const { swing, reaction, errorY, errorZ } = this.command
     const ball = this.football
     const previous = this.striker
-    this.striker = kickerPose(this.kicker, t, swing, this.gait)
+    const reactionState = this.hold
+      ? {
+          elapsed: (recoveryTicks - this.hold + 1) * dt,
+          scored: this.netted,
+        }
+      : undefined
+    this.striker = kickerPose(this.kicker, t, swing, this.gait, reactionState)
     this.players[this.kicker] = this.striker
     if (ball.kicked && !this.read && t >= reaction)
       this.read = readShot(ball.pos, ball.velocity, t, errorY, errorZ)
     const last = this.keeper
-    this.keeper = keeperPose(last.pose.team, t, this.read)
+    this.keeper = keeperPose(last.pose.team, t, this.read, reactionState)
     this.players[last.pose.team] = this.keeper.pose
     if (!ball.kicked && !this.hold) {
       ball.strike(toe(previous), toe(this.striker))

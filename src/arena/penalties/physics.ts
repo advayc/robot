@@ -5,7 +5,8 @@ export const radius = 0.11
 export const spot = -11
 export const halfWidth = 3.66
 export const height = 2.44
-const tube = 0.06
+export const tube = 0.06
+export const netDepth = 1.8
 const ballMass = 0.43
 const gravity = 9.81
 const drag = 0.014
@@ -131,15 +132,23 @@ export class Ball {
     }
   }
 
-  private net() {
+  // After a legal crossing the net can stretch behind, beside or above
+  // the ball. A strand can push the ball back, never pull it toward the
+  // net after separation. Each panel removes energy only while loaded.
+  private net(h: number) {
     const p = this.pos,
       v = this.velocity
-    if (p.x > 1.7 && v.x > 0) v.set(-v.x * 0.07, v.y * 0.22, v.z * 0.2)
-    if (Math.abs(p.y) > halfWidth - radius && p.y * v.y > 0) {
-      v.y *= -0.12
-      v.x *= 0.45
-    }
-    if (p.z > height - radius && v.z > 0) v.z *= -0.14
+    const resist = (stretch: number, speed: number) =>
+      stretch > 0 ? Math.max(0, 245 * stretch + 33 * speed) * h : 0
+    const rear = resist(p.x + radius - netDepth, v.x)
+    const side = resist(Math.abs(p.y) + radius - halfWidth - tube, Math.sign(p.y) * v.y)
+    const roof = resist(p.z + radius - height - tube, v.z)
+    if (rear + side + roof === 0) return
+    // Sliding along the mesh also loses speed. Scale friction by the
+    // normal impulse, so a glancing touch leaves the flight mostly intact.
+    v.x = (v.x - rear) * Math.exp(-0.05 * (side + roof))
+    v.y = (v.y - Math.sign(p.y) * side) * Math.exp(-0.05 * (rear + roof))
+    v.z = (v.z - roof) * Math.exp(-0.05 * (rear + side))
   }
 
   advance(keeper?: Segment[], previous?: Segment[], openGoal = false) {
@@ -176,7 +185,7 @@ export class Ball {
         this.turf(0)
         this.crossing = goalLine(start, p)
       }
-      if (this.crossing?.goal) this.net()
+      if (this.crossing?.goal && !openGoal) this.net(h)
     }
   }
 }

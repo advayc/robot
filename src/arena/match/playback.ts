@@ -1,6 +1,6 @@
 import type { AthletePose, Point, SportGame } from './contract'
 
-export type Frame = Pick<SportGame, 'ball' | 'players' | 'clock' | 'phase' | 'detail'>
+export type Frame = Pick<SportGame, 'ball' | 'netted' | 'players' | 'clock' | 'phase' | 'detail'>
 
 const mix = (a: number, b: number, f: number) => a + f * (b - a)
 export const angle = (a: number, b: number, f: number) =>
@@ -61,6 +61,7 @@ export function interpolate(a: Frame, b: Frame, fraction: number): Frame {
     clock: mix(a.clock, b.clock, fraction),
     ball: between(a.ball, b.ball, fraction),
     players: a.players.map((p, i) => pose(p, b.players[i], fraction)),
+    netted: a.netted,
     phase: a.phase,
     detail: a.detail,
   }
@@ -77,11 +78,12 @@ export class Playback {
   clear() {
     this.frames.length = this.next = 0
   }
-  record({ ball, clock, players, phase, detail }: Frame) {
+  record({ ball, netted, clock, players, phase, detail }: Frame) {
     this.frames[this.next] = {
       ball: { x: ball.x, y: ball.y, z: ball.z },
       clock,
       phase,
+      netted,
       detail,
       players: players.map((p) => pose(p, p, 0)),
     }
