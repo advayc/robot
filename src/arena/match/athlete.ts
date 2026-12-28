@@ -2,13 +2,27 @@ import { Group, Quaternion, Vector3 as V } from 'three'
 import { addVisor } from '../humanoid/gym'
 import { dressAthlete } from '../humanoid/uniform'
 import type { AthletePose, Point, Side } from './contract'
-import { armMounts, chain, frame, pitch, unit, yaw } from './ik'
+import {
+  ArmBend,
+  chain,
+  frame,
+  palmLength,
+  pitch,
+  placeArm,
+  shoulderMount,
+  solveArm,
+  solveGrip,
+  unit,
+  yaw,
+} from './ik'
 
 const scale = 1.48
 const X = new V(1, 0, 0)
 const roll = (a: number) => new Quaternion().setFromAxisAngle(X, a)
 const vec = (p: Point) => new V(p.x, p.y, p.z)
 const sides = ['right', 'left'] as const
+type WristTarget = { position?: V; rotation: Quaternion; weight?: number }
+type WristTargets = Partial<Record<'left' | 'right', WristTarget>>
 
 // Keep the support foot planted in court coordinates until the other foot
 // lands. A change of direction shortens the next step, including lateral cuts.
@@ -21,19 +35,32 @@ class Steps {
   private duration = 0
   private elapsed = 0
   private last = -1
+  private airborne = false
   targets(p: AthletePose, time: number, base: Quaternion) {
+    if (p.rightFoot && p.leftFoot) return [vec(p.rightFoot), vec(p.leftFoot)]
     const dt = time - this.last
     this.last = time
     const pos = vec(p.pos)
+    const lift = p.pos.z - this.centre.z
     const travel = pos.clone().sub(this.centre).setZ(0)
     this.centre.copy(pos)
     const home = [-1, 1].map((side) =>
       new V(-side * 0.05, side * (0.19 + 0.09 * p.crouch), 0).applyQuaternion(base).add(pos),
     )
-    if (p.rightFoot && p.leftFoot) return [vec(p.rightFoot), vec(p.leftFoot)]
-    if (dt < 0 || dt > 0.2 || travel.length() > 0.9 || p.pos.z > 0.001) {
+    if (dt < 0 || dt > 0.2 || travel.length() > 0.9) {
       this.duration = 0
       this.feet = home
+    } else if (dt > 0 && (p.pos.z > 0 || this.airborne)) {
+      // Carry the takeoff stance into the jump instead of snapping both
+      // feet under the hips on the first airborne frame.
+      this.duration = 0
+      const tuck = Math.min(1, p.pos.z / 0.4)
+      this.feet.forEach((foot, i) => {
+        home[i].add(new V(-0.18 * tuck, 0, 0.1 * tuck).applyQuaternion(base))
+        foot.z += lift
+        foot.add(travel).lerp(home[i], 1 - Math.exp(-14 * dt))
+        if (lift < 0) foot.z = Math.min(foot.z, p.pos.z * 1.6)
+      })
     } else if (dt > 0) {
       const velocity = travel.divideScalar(dt).clampLength(0, 6)
       const speed = velocity.length()
@@ -55,6 +82,7 @@ class Steps {
         if (u === 1) this.duration = 0
       }
     }
+    this.airborne = p.pos.z > 0
     return [p.rightFoot ? vec(p.rightFoot) : this.feet[0], p.leftFoot ? vec(p.leftFoot) : this.feet[1]]
   }
 }
@@ -63,6 +91,7 @@ export class MatchAthlete {
   readonly group = new Group()
   readonly links = new Map<string, Group>()
   private steps = new Steps()
+  private arms = [new ArmBend(), new ArmBend()]
   constructor(parts: Map<string, Group>, team: Side, number: number) {
     for (const [name, part] of parts) {
       const link = part.clone(true)
@@ -75,21 +104,20 @@ export class MatchAthlete {
   }
   palm(side: 'right' | 'left') {
     const wrist = this.links.get(side + '_wrist_yaw_link')!
-    return new V(0.14, 0, 0).applyQuaternion(wrist.quaternion).add(wrist.position)
+    return new V(palmLength, 0, 0).applyQuaternion(wrist.quaternion).add(wrist.position)
   }
   private place(name: string, pos: V, q: Quaternion) {
     const link = this.links.get(name)!
     link.position.copy(pos)
     link.quaternion.copy(q)
   }
-  pose(p: AthletePose, time: number) {
+  pose(p: AthletePose, time: number, wrists?: WristTargets) {
     this.group.visible = !p.out
     if (p.out) return
     const heading = yaw(p.yaw)
     const base =
       p.pelvis && p.leftFoot && p.rightFoot ? heading.clone().multiply(roll(p.roll ?? 0)) : heading
-    const spine = heading
-      .clone()
+    const spine = yaw(p.torsoYaw ?? p.yaw)
       .multiply(roll(p.roll ?? 0))
       .multiply(pitch(p.lean ?? 0))
     const hip = p.pelvis ? vec(p.pelvis) : vec(p.pos).add(new V(0, 0, 1.1 - 0.32 * p.crouch))
@@ -106,7 +134,10 @@ export class MatchAthlete {
         new V(x, s * y, z).multiplyScalar(scale).applyQuaternion(q)
       const socket = offset(0, 0.06445, -0.1027, base).add(hip)
       const root = offset(0, 0.052, -0.03047, base).add(socket)
-      const shoe = base.clone().multiply(yaw(s * 0.09))
+      const footYaw = i ? p.leftFootYaw : p.rightFootYaw
+      const footPitch = i ? p.leftFootPitch : p.rightFootPitch
+      const shoe = footYaw === undefined ? base.clone().multiply(yaw(s * 0.09)) : yaw(footYaw)
+      if (footPitch) shoe.multiply(pitch(footPitch))
       const goal = offset(-0.031, 0, 0.0355, shoe).add(feet[i])
       const [knee, ankle] = chain(root, goal, offset(1, 0.14, 0, base), 0.306 * scale, 0.31757 * scale)
       const thigh = root.clone().sub(knee).normalize(),
@@ -120,33 +151,36 @@ export class MatchAthlete {
       put('ankle_pitch', offset(0, 0, 0.01756, shoe).add(ankle), shoe)
       put('ankle_roll', ankle, shoe)
 
-      const hub = offset(0.004, 0.10021, 0.24778, spine).add(waist)
-      const shoulder = offset(0, 0.0404, -0.00285, spine).add(hub)
+      const mount = shoulderMount(waist, spine, scale, s)
+      const { shoulder } = mount
       const hand = i ? p.leftHand : p.rightHand
-      const target = hand ? vec(hand) : offset(0.22, 0.085, -0.29, spine).add(shoulder)
-      // The wrist pivots behind the palm. Face the fingers along the reach
-      // vector, then solve the two rigid links to that offset pivot.
-      const fingers = target.clone().sub(shoulder).normalize()
-      const wrist = target.addScaledVector(fingers, -0.14)
-      const pole = unit(new V(0, 1, 0).applyQuaternion(spine), fingers).add(offset(0, 0.29, 0, spine))
-      const [elbow, tip] = chain(shoulder, wrist, pole, 0.1845 * scale, 0.18428 * scale)
-      const upper = shoulder.clone().sub(elbow).normalize(),
-        fore = tip.clone().sub(elbow).normalize()
-      const bend = unit(upper, fore)
-      const upperQ = frame(unit(bend, upper), bend, upper).multiply(armMounts[i].upper)
-      const lowerQ = frame(fore, bend, unit(fore, bend)).multiply(armMounts[i].lower)
-      put('shoulder_pitch', hub, spine.clone().multiply(roll(s * 0.279)))
-      put('shoulder_roll', shoulder, upperQ)
-      put('shoulder_yaw', offset(0, 0.00624, -0.1032, upperQ).add(shoulder), upperQ)
-      put('elbow', elbow, lowerQ)
-      const pivot = offset(0.1, 0.001888, -0.01, lowerQ).add(elbow)
-      put('wrist_roll', pivot, lowerQ)
-      put('wrist_pitch', offset(0.038, 0, 0, lowerQ).add(pivot), lowerQ)
-      put(
-        'wrist_yaw',
-        tip,
-        new Quaternion().setFromUnitVectors(X.clone().applyQuaternion(lowerQ), fingers).multiply(lowerQ),
-      )
+      const hint = i ? p.leftElbow : p.rightElbow
+      const wrist = wrists?.[side]
+      const target =
+        wrist?.position ?? (hand ? vec(hand) : offset(0.22, 0.085, -0.29, spine).add(shoulder))
+      const reach = target.clone().sub(shoulder)
+      const pole = hint
+        ? vec(hint).sub(shoulder)
+        : unit(new V(0, 1, 0).applyQuaternion(spine), reach).add(offset(0, 0.29, 0, spine))
+      const guide = this.arms[i].guide(shoulder, reach, pole, time, !!hint)
+      if (!wrist) {
+        placeArm(put, mount, solveArm(shoulder, target, guide, scale, s), scale, s)
+        continue
+      }
+      let pivot = wrist.position
+      let palm = wrist.rotation
+      if (!pivot) {
+        // The serve specifies a virtual palm along the reach. Fade from
+        // that pivot back to the free-hand solution as the toss leaves.
+        const free = solveArm(shoulder, target, guide, scale, s)
+        const rotation = free.lowerQ.multiply(pitch(free.flex))
+        const fingers = X.clone()
+          .applyQuaternion(rotation)
+          .lerp(reach.normalize(), wrist.weight ?? 1)
+        pivot = target.clone().addScaledVector(fingers, -palmLength)
+        palm = rotation.slerp(wrist.rotation, wrist.weight ?? 1)
+      }
+      placeArm(put, mount, solveGrip(shoulder, pivot, guide, scale, s, palm), scale, s, palm)
     }
   }
 }

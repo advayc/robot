@@ -3,140 +3,278 @@
   "sessions": 20,
   "trainingSeed": 84301,
   "strikesPerSession": 512,
-  "fitted": 9191,
+  "fitted": 9344,
   "targetsPerSplit": 256,
   "validationSeed": 39841,
-  "selectedSession": 2,
-  "validationRmseM": 0.002539871069288906,
+  "selectedSession": 7,
+  "validationRmseM": 0.0006980851938862737,
   "testSeed": 57913,
-  "baselineTestRmseM": 0.23430192176534742,
-  "testRmseM": 0.0025306589972464407,
+  "baselineTestRmseM": 0.28193736113628176,
+  "testRmseM": 0.0007178286568064401,
   "rounds": [
     {
       "session": 1,
-      "fitted": 458,
-      "validationRmseM": 0.0025814626167453966
+      "fitted": 468,
+      "validationRmseM": 0.0008392835702187075
     },
     {
       "session": 2,
-      "fitted": 464,
-      "validationRmseM": 0.002539871069288906
+      "fitted": 473,
+      "validationRmseM": 0.0007198817252592512
     },
     {
       "session": 3,
-      "fitted": 474,
-      "validationRmseM": 0.002597933873896244
+      "fitted": 480,
+      "validationRmseM": 0.0007305150618862515
     },
     {
       "session": 4,
-      "fitted": 459,
-      "validationRmseM": 0.0026354596484487744
+      "fitted": 468,
+      "validationRmseM": 0.0007399684452042939
     },
     {
       "session": 5,
-      "fitted": 446,
-      "validationRmseM": 0.0026663656961107185
+      "fitted": 455,
+      "validationRmseM": 0.0007294586350598467
     },
     {
       "session": 6,
-      "fitted": 451,
-      "validationRmseM": 0.0026492554522515367
+      "fitted": 455,
+      "validationRmseM": 0.0007096363833047211
     },
     {
       "session": 7,
-      "fitted": 462,
-      "validationRmseM": 0.0026536270430145455
+      "fitted": 471,
+      "validationRmseM": 0.0006980851938862737
     },
     {
       "session": 8,
-      "fitted": 449,
-      "validationRmseM": 0.0026417350131715265
+      "fitted": 459,
+      "validationRmseM": 0.0007024999744146923
     },
     {
       "session": 9,
-      "fitted": 459,
-      "validationRmseM": 0.002634355708505586
+      "fitted": 464,
+      "validationRmseM": 0.0007035830279982851
     },
     {
       "session": 10,
-      "fitted": 455,
-      "validationRmseM": 0.0026453571257396566
+      "fitted": 463,
+      "validationRmseM": 0.000701674400389509
     },
     {
       "session": 11,
-      "fitted": 466,
-      "validationRmseM": 0.0026589837743683582
+      "fitted": 469,
+      "validationRmseM": 0.0007073227749345705
     },
     {
       "session": 12,
-      "fitted": 466,
-      "validationRmseM": 0.0026406827429515532
+      "fitted": 475,
+      "validationRmseM": 0.0007118908909964269
     },
     {
       "session": 13,
-      "fitted": 456,
-      "validationRmseM": 0.002665116038523693
+      "fitted": 462,
+      "validationRmseM": 0.0007176434981331098
     },
     {
       "session": 14,
-      "fitted": 461,
-      "validationRmseM": 0.0026788898903459396
+      "fitted": 468,
+      "validationRmseM": 0.000720161651443732
     },
     {
       "session": 15,
-      "fitted": 455,
-      "validationRmseM": 0.0026882551105945974
+      "fitted": 467,
+      "validationRmseM": 0.0007211513895867719
     },
     {
       "session": 16,
-      "fitted": 452,
-      "validationRmseM": 0.0026877232357252864
+      "fitted": 462,
+      "validationRmseM": 0.000721552314746638
     },
     {
       "session": 17,
-      "fitted": 465,
-      "validationRmseM": 0.0026872594606378777
+      "fitted": 469,
+      "validationRmseM": 0.0007187729611885991
     },
     {
       "session": 18,
-      "fitted": 466,
-      "validationRmseM": 0.002694599449300992
+      "fitted": 472,
+      "validationRmseM": 0.0007142656023373688
     },
     {
       "session": 19,
-      "fitted": 464,
-      "validationRmseM": 0.0026967036757274384
+      "fitted": 474,
+      "validationRmseM": 0.0007127284624078061
     },
     {
       "session": 20,
-      "fitted": 463,
-      "validationRmseM": 0.002703748387897561
+      "fitted": 470,
+      "validationRmseM": 0.000712122035145465
     }
   ],
+  "motion": {
+    "method": "Seeded search over six gait parameters, lower loss wins",
+    "seed": 12119,
+    "candidates": 16,
+    "swings": [
+      {
+        "speed": 15,
+        "lift": 0.065,
+        "yaw": -0.25
+      },
+      {
+        "speed": 17,
+        "lift": 0.155,
+        "yaw": 0.1
+      },
+      {
+        "speed": 19,
+        "lift": 0.256,
+        "yaw": 0.25
+      },
+      {
+        "speed": 21.7,
+        "lift": 0.39,
+        "yaw": 0
+      }
+    ],
+    "initialLoss": 20.40938927584178,
+    "loss": 0.5603472279608277,
+    "rounds": [
+      {
+        "session": 1,
+        "loss": 8.818302430592919
+      },
+      {
+        "session": 2,
+        "loss": 5.454120575243597
+      },
+      {
+        "session": 3,
+        "loss": 3.718545282290652
+      },
+      {
+        "session": 4,
+        "loss": 3.283046660525261
+      },
+      {
+        "session": 5,
+        "loss": 2.2233571987702563
+      },
+      {
+        "session": 6,
+        "loss": 1.8026761439298506
+      },
+      {
+        "session": 7,
+        "loss": 1.1688154022561588
+      },
+      {
+        "session": 8,
+        "loss": 1.0851635338456818
+      },
+      {
+        "session": 9,
+        "loss": 0.8751099156554418
+      },
+      {
+        "session": 10,
+        "loss": 0.8100830058510597
+      },
+      {
+        "session": 11,
+        "loss": 0.7364282774758567
+      },
+      {
+        "session": 12,
+        "loss": 0.7309273842629509
+      },
+      {
+        "session": 13,
+        "loss": 0.6091100672376114
+      },
+      {
+        "session": 14,
+        "loss": 0.5674567963999329
+      },
+      {
+        "session": 15,
+        "loss": 0.5674567963999329
+      },
+      {
+        "session": 16,
+        "loss": 0.5635152796503241
+      },
+      {
+        "session": 17,
+        "loss": 0.5635152796503241
+      },
+      {
+        "session": 18,
+        "loss": 0.5635152796503241
+      },
+      {
+        "session": 19,
+        "loss": 0.561735724906469
+      },
+      {
+        "session": 20,
+        "loss": 0.5603472279608277
+      }
+    ],
+    "probe": {
+      "speed": 17,
+      "lift": 0.2,
+      "yaw": 0
+    },
+    "before": {
+      "loss": 20.84301519497142,
+      "strike": 127.17309859480993,
+      "support": 130.99620719774106,
+      "folded": 89.68861010948577,
+      "plant": 141.82548854750453,
+      "follow": 104.75875090747215,
+      "peakReach": 0.9164922898131154,
+      "peakHandSpeed": 7.862564274008281,
+      "armRmseM": 0.09241913553686479
+    },
+    "after": {
+      "loss": 0.27088284266825297,
+      "strike": 154.3900106290907,
+      "support": 137.8411871859098,
+      "folded": 88.74791760949869,
+      "plant": 151.39759048859435,
+      "follow": 134.7582997178357,
+      "peakReach": 0.9166347136005669,
+      "peakHandSpeed": 7.82192177935129,
+      "armRmseM": 0.018136006133688834
+    }
+  },
   "evaluation": {
     "seeds": "8519 + 17011 * i, i = 0 to 99",
     "games": 100,
-    "wins": [57, 43],
-    "early": 40,
+    "wins": [60, 40],
+    "early": 44,
     "regulation": 29,
-    "suddenDeath": 31,
+    "suddenDeath": 27,
     "shortest": 6,
     "longest": 42,
-    "fastestS": 21.53,
-    "slowestS": 143.58,
-    "kicks": 1158,
-    "meanKmh": 85.11,
-    "blocks": 322,
-    "deflectedIn": 140,
-    "frame": 116,
-    "frameIn": 44,
+    "fastestS": 21.34,
+    "slowestS": 142.04,
+    "kicks": 1143,
+    "meanKmh": 89.73,
+    "blocks": 304,
+    "deflectedIn": 121,
+    "frame": 92,
+    "frameIn": 32,
     "outcomes": {
-      "Goal": 888,
-      "Saved": 182,
-      "Wide": 25,
-      "Crossbar": 30,
-      "Post": 16,
-      "Over": 17
+      "Goal": 873,
+      "Saved": 183,
+      "Wide": 27,
+      "Crossbar": 24,
+      "Post": 20,
+      "Over": 16
     }
   }
 }

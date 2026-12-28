@@ -7,7 +7,7 @@ const server = await preview(),
 const b = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
   headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+  args: ['--enable-unsafe-swiftshader'],
 })
 const errors = []
 try {
@@ -181,7 +181,7 @@ try {
   assert.equal(await page.locator('#gym-contact').textContent(), 'Hands · Both')
   assert.deepEqual(
     (await page.locator('.arena-sports a').allTextContents()).map((t) => t.trim()),
-    ['Basketball', 'Badminton'],
+    ['Basketball', 'Badminton', 'Table tennis', 'Volleyball', 'Dodgeball', 'Penalties'],
   )
   await page.waitForFunction(() => document.querySelector('#lab-help img')?.naturalWidth > 0)
   assert.equal(await page.locator('img[src$="/humanoid-arena-shot.svg"]').count(), 1)

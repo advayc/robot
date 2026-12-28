@@ -7,6 +7,7 @@ export interface AthletePose {
   // Standing pelvis at pos.z + 1.10; shoulders at +1.46; arm reach 0.73 m.
   pos: Point
   yaw: number // 0 faces +X, pi faces -X
+  torsoYaw?: number // absolute facing above the waist, independent of the hips
   crouch: number // 0..1, lowers pelvis and shoulders by 0.32 m
   lean?: number // radians forward, about local Y
   roll?: number // radians about local X, positive tilts to player's right
@@ -14,8 +15,14 @@ export interface AthletePose {
   // Optional WORLD targets, centres of palms or boot soles. Otherwise auto stride/guard.
   leftHand?: Point
   rightHand?: Point
+  leftElbow?: Point // preferred elbow position in world coordinates
+  rightElbow?: Point
   leftFoot?: Point
   rightFoot?: Point
+  leftFootPitch?: number // positive toes down, about the sole centre
+  rightFootPitch?: number
+  leftFootYaw?: number // absolute heading of the shoe, in radians
+  rightFootYaw?: number
   out?: boolean // hidden when eliminated
 }
 export interface SportGame {

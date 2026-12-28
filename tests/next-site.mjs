@@ -63,16 +63,19 @@ try {
     ['embodiments', /Embodiment lab/],
     ['g1-locomotion', /Learned G1 locomotion/],
     ['arena', /Robot · Arena/],
-    ['arena/basketball', /Robot · Arena \/ Shooting benchmark/],
+    ['arena/basketball', /Robot · Arena/],
     ['arena/carry', /Robot · Basketball possession/],
     ['arena/humanoid-badminton', /Robot · G1 Badminton Research/],
-    ['arena/dodgeball', /Dodgeball footwork practice/],
+    ['arena/dodgeball/footwork', /Dodgeball footwork practice/],
+    ['arena/dodgeball', /3v3 dodgeball/],
+    ['arena/volleyball', /3v3 volleyball/],
+    ['arena/penalties', /Penalty shootout/],
     ['arena/reciprocal', /Reciprocal basketball/],
     ['arena/soccer', /Soccer ground practice/],
     ['arena/table-tennis', /G1 Table Tennis/],
     ['arena/badminton-return', /G1 Badminton/],
     ['training', /Robot training lab/],
-    ['arena/badminton', /Robot · Arena \/ Badminton/],
+    ['arena/badminton', /G1 Badminton/],
     ['flex', /Deformable physics lab/],
     ['humanoid-defense', /Humanoid volleyball defense/],
     ['humanoid-pass', /Paired humanoid volleyball pass/],
@@ -146,7 +149,7 @@ try {
   await page.locator('#nav-research').click()
   await page.waitForURL(origin + '/research')
   assert.equal(await page.locator('#sports').getAttribute('open'), null)
-  assert.deepEqual(await page.locator('#showcase a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/arena', '/arena/badminton-return'])
+  assert.deepEqual(await page.locator('#showcase a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/arena', '/arena/badminton-return', '/arena/table-tennis', '/arena/volleyball', '/arena/dodgeball', '/arena/penalties'])
   await page.locator('#sports summary').click()
   assert.equal(await page.locator('#sports a[href="/arena/carry"]').count(), 1)
   assert.equal(await page.locator('#sports a[href="/humanoid-defense"]').count(), 1)
@@ -169,7 +172,7 @@ try {
   assert.ok(await page.locator('#match').isHidden())
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Humanoid Arena/mobile fit')
   assert.equal(await page.locator('.research-breadcrumb a[href="/research#sports"]').count(), 1)
-  assert.deepEqual(await page.locator('.arena-sports a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/arena', '/arena/badminton-return'])
+  assert.deepEqual(await page.locator('.arena-sports a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/arena', '/arena/badminton-return', '/arena/table-tennis', '/arena/volleyball', '/arena/dodgeball', '/arena/penalties'])
   await visit('arena/carry')
   await page.setViewportSize({ width: 390, height: 850 })
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
@@ -220,7 +223,7 @@ try {
   await page.setViewportSize({ width: 390, height: 850 })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Reciprocal basketball/mobile fit')
   await page.setViewportSize({ width: 1240, height: 850 })
-  await visit('arena/dodgeball')
+  await visit('arena/dodgeball/footwork')
   await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
   assert.equal(await page.locator('#learned-canvas').getAttribute('data-visual-triangles'), '393270')
   assert.equal(await page.locator('img[src$="/g1-foam-dodgeball.svg"]').count(), 1)
@@ -235,7 +238,7 @@ try {
   await page.setViewportSize({width:320,height:850})
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Soccer/mobile fit')
   await page.setViewportSize({width:1240,height:850})
-  await visit('arena/table-tennis')
+  await visit('arena/table-tennis?mode=lab')
   await page.waitForFunction(() => ['ready','error'].includes(document.querySelector('#tt-status')?.dataset.state), null, {timeout:180000})
   assert.equal(await page.locator('#tt-status').getAttribute('data-state'),'ready')
   const ttCanvas=page.locator('#tt-canvas')
@@ -245,7 +248,7 @@ try {
   assert.equal(await ttCanvas.getAttribute('data-physics-hz'),'4000')
   await page.locator('#tt-start').click()
   await page.waitForFunction(() => parseFloat(document.querySelector('#tt-time')?.textContent ?? '0') > 0)
-  assert.equal(page.url(), origin + '/arena/table-tennis')
+  assert.equal(page.url(), origin + '/arena/table-tennis?mode=lab')
   await page.locator('#tt-reset').click()
   await page.waitForFunction(() => document.querySelector('#tt-status')?.dataset.state === 'ready')
   await page.setViewportSize({width:390,height:850})
@@ -268,11 +271,6 @@ try {
   await page.setViewportSize({width:390,height:850})
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Side-on badminton/mobile fit')
   await page.setViewportSize({width:1240,height:850})
-  await visit('arena/badminton')
-  await page.waitForURL(origin + '/arena/badminton')
-  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
-  assert.equal(await page.locator('img[src$="/badminton-return.svg"]').count(), 1)
-  assert.equal(await page.locator('header a[href="/research"]').count(), 1)
   await visit('training')
   await page.waitForFunction(() => document.querySelector('.lab-metrics:not(.recovery-overview)')?.innerText.includes('16/16'))
   await page.getByLabel('Recorded experiment').selectOption('multi')

@@ -1,4 +1,16 @@
-import { chain, frame, armMounts, unit, pitch, yaw } from '../match/ik'
+import {
+  chain,
+  frame,
+  placeArm,
+  shoulderMount,
+  solveArm,
+  steerArm,
+  straightWrist,
+  wristAngles,
+  unit,
+  pitch,
+  yaw,
+} from '../match/ik'
 import * as T from 'three'
 import { ease, type Player } from './game'
 import { Footwork } from './footwork'
@@ -62,6 +74,7 @@ export class Athlete {
   private lastJump = 0
   private lastPlayer?: Player
   private lastTime = -1
+  private twist = [0, 0]
   constructor(parts: Map<string, T.Group>) {
     for (const [name, original] of parts) {
       const link = original.clone(true)
@@ -197,12 +210,8 @@ export class Athlete {
       put('ankle_pitch', ankle.clone().add(new V(0, 0, 0.01756 * scale).applyQuaternion(shoeQ)), shoeQ)
       put('ankle_roll', ankle, shoeQ)
 
-      const hub = waist
-        .clone()
-        .add(limb(0.004, 0.10021, 0.24778).multiplyScalar(scale).applyQuaternion(spine))
-      const shoulder = hub
-        .clone()
-        .add(limb(0, 0.0404, -0.00285).multiplyScalar(scale).applyQuaternion(spine))
+      const mount = shoulderMount(waist, spine, scale, side)
+      const { shoulder } = mount
       const idle = limb(
         0.237 + 0.116 * guard + 0.245 * gait * side,
         0.093 + 0.203 * guard + 0.018 * side * sway,
@@ -286,60 +295,22 @@ export class Athlete {
       // Open the far elbow so a cross-body catch clears the torso.
       const open = Math.max(0, this.catchTurn * side)
       const pole = unit(Y, wrist.clone().sub(shoulder)).add(limb(0, 0.35 - 0.24 * lift + open, 0))
-      const [elbow, tip] = chain(shoulder, wrist, pole, 0.1845 * scale, 0.18428 * scale)
-      const upper = shoulder.clone().sub(elbow).normalize(),
-        fore = tip.clone().sub(elbow).normalize()
-      const bend = unit(upper, fore)
-      const upperQ = frame(unit(bend, upper), bend, upper).multiply(armMounts[index].upper)
-      const lowerQ = frame(fore, bend, unit(fore, bend)).multiply(armMounts[index].lower)
+      const arm = solveArm(shoulder, wrist, pole, scale, side, straightWrist)
       const high = Math.max(block, right ? p.closeout * (1 - p.contest) : 0)
-      const target = lowerQ.clone().slerp(palm, reach).slerp(contest[index], high)
+      const target = arm.lowerQ.clone().slerp(palm, reach).slerp(contest[index], high)
       const roll = fresh ? target : previous.quaternion.clone().rotateTowards(target, wristLimit)
-      // Bound the two link arcs independently. Rebuild the chain from the
-      // filtered rotations so even a late deflection cannot stretch the arm.
       if (!fresh) {
-        const steer = (name: string, q: T.Quaternion) => {
-          const current = this.links.get(prefix + name + '_link')!.quaternion
-          const delta = current.angleTo(q)
-          if (delta <= swingLimit) return false
-          q.slerp(current, 1 - swingLimit / delta)
-          return true
-        }
-        const upperChanged = steer('shoulder_roll', upperQ)
-        const lowerChanged = steer('elbow', lowerQ)
-        if (upperChanged) {
-          elbow
-            .set(0, 0, -0.1845 * scale)
-            .applyQuaternion(armMounts[index].upper.clone().invert())
-            .applyQuaternion(upperQ)
-            .add(shoulder)
-        }
-        if (upperChanged || lowerChanged) {
-          tip
-            .set(0.18428 * scale, 0, 0)
-            .applyQuaternion(armMounts[index].lower.clone().invert())
-            .applyQuaternion(lowerQ)
-            .add(elbow)
-        }
+        steerArm(
+          arm,
+          this.links.get(prefix + 'shoulder_yaw_link')!.quaternion,
+          this.links.get(prefix + 'elbow_link')!.quaternion,
+          swingLimit,
+        )
       }
-      put(
-        'shoulder_pitch',
-        hub,
-        spine.clone().multiply(new T.Quaternion().setFromAxisAngle(new V(1, 0, 0), side * 0.279)),
-      )
-      put('shoulder_roll', shoulder, upperQ)
-      put(
-        'shoulder_yaw',
-        shoulder.clone().add(limb(0, 0.00624, -0.1032).multiplyScalar(scale).applyQuaternion(upperQ)),
-        upperQ,
-      )
-      put('elbow', elbow, lowerQ)
-      const wristBase = elbow
-        .clone()
-        .add(limb(0.1, 0.001888, -0.01).multiplyScalar(scale).applyQuaternion(lowerQ))
-      put('wrist_roll', wristBase, lowerQ)
-      put('wrist_pitch', wristBase.add(new V(0.038 * scale, 0, 0).applyQuaternion(lowerQ)), lowerQ)
-      put('wrist_yaw', tip, roll)
+      // The ball model prescribes a straight elbow-to-wrist length.
+      // Roll the forearm cuff into the grip without shortening that span.
+      arm.twist = this.twist[index] = fade(this.twist[index], wristAngles(arm.lowerQ, roll).twist, 10)
+      placeArm(put, mount, arm, scale, side, roll, 0.18428 * scale)
     }
   }
 }

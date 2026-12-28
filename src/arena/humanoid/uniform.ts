@@ -6,6 +6,8 @@ type Sport = 'basketball' | 'badminton'
 // Sections measured in each G1 link's own frame in mm. Torso +X faces forward.
 type Section = [height: number, back: number, front: number, halfWidth: number]
 const shirt: Section[] = [
+  // Tuck the hem inside the waistband through torso lean and counter-rotation.
+  [-77, -48, 53, 60],
   [-45, -60, 65, 77],
   [-39, -66, 71, 82],
   [0, -64, 72, 83],

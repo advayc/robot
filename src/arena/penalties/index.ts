@@ -1,6 +1,6 @@
 import type { AthletePose, Side, SportGame } from '../match/contract'
 import { control, randomSource } from './controller'
-import { keeperPose, kickerPose, readShot, toe, type Read } from './motion'
+import { keeperPose, kickerPose, plantTime, readShot, toe, type Read, type Gait } from './motion'
 import { Ball, dt, height, radius, type Crossing } from './physics'
 import motor from './motor.json'
 
@@ -35,7 +35,7 @@ function plan(random: () => number) {
   const target = {
     y: (random() < 0.5 ? -1 : 1) * (wide ? 1.8 + random() * 1.6 : random() * 1.8),
     z: random() < 0.34 ? 1.65 + random() * 0.57 : 0.31 + random() * 1.17,
-    speed: 15 + random() * 4,
+    speed: 16.3 + random() * 3.9,
   }
   const swing = control(target, motor)
   swing.yaw += 0.038 * jitter()
@@ -86,10 +86,13 @@ export class Shootout implements SportGame {
   private keeper = keeperPose(1, -approachTicks * dt)
   private striker: ReturnType<typeof kickerPose>
 
-  constructor(seed: number) {
+  constructor(
+    seed: number,
+    private readonly gait?: Gait,
+  ) {
     this.random = randomSource(seed)
     this.command = plan(this.random)
-    this.striker = kickerPose(0, this.tick * dt, this.command.swing)
+    this.striker = kickerPose(0, this.tick * dt, this.command.swing, this.gait)
     this.place()
   }
 
@@ -120,7 +123,7 @@ export class Shootout implements SportGame {
     this.command = plan(this.random)
     this.launchSpeed = 0
     this.read = undefined
-    this.striker = kickerPose(this.kicker, this.tick * dt, this.command.swing)
+    this.striker = kickerPose(this.kicker, this.tick * dt, this.command.swing, this.gait)
     this.keeper = keeperPose(this.kicker === 0 ? 1 : 0, this.tick * dt)
     this.place()
   }
@@ -155,7 +158,7 @@ export class Shootout implements SportGame {
     const { swing, reaction, errorY, errorZ } = this.command
     const ball = this.football
     const previous = this.striker
-    this.striker = kickerPose(this.kicker, t, swing)
+    this.striker = kickerPose(this.kicker, t, swing, this.gait)
     this.players[this.kicker] = this.striker
     if (ball.kicked && !this.read && t >= reaction)
       this.read = readShot(ball.pos, ball.velocity, t, errorY, errorZ)
@@ -172,7 +175,7 @@ export class Shootout implements SportGame {
     }
     const result = outcome(ball, t)
     if (result) this.finish(result)
-    else if (!ball.kicked) this.phase = t < -1.46 ? 'Set' : t < -0.12 ? 'Run-up' : 'Plant'
+    else if (!ball.kicked) this.phase = t < -1.52 ? 'Set' : t < plantTime ? 'Run-up' : 'Plant'
     else {
       this.phase = ball.blocked
         ? 'Parry'

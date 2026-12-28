@@ -211,13 +211,12 @@ try {
   assert.equal(await page.locator('#carry-ball').textContent(), '3.7 cm')
   assert.equal(await page.locator('#carry-pads').textContent(), 'Sole pads · 8/8')
   console.log('Physical basketball possession step passed')
-  await visit('arena/basketball')
-  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
-  await page.waitForFunction(() => !document.querySelector('#arena-learned')?.disabled)
-  await page.locator('#arena-learned').click()
-  await page.waitForFunction(() => document.querySelector('#arena-shots')?.textContent === '1')
-  assert.equal(await page.locator('#arena-makes').textContent(), '1')
-  assert.equal(await page.locator('#arena-contact').textContent(), 'Yes')
+  await visit('arena/penalties')
+  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
+  await page.locator('#play').click()
+  await page.waitForFunction(() => Number(document.querySelector('#court')?.dataset.time) > 1)
+  await page.locator('#play').click()
+  assert.equal(await page.locator('#court').getAttribute('data-physics-hz'), '120')
   await visit('training')
   await page.waitForFunction(() => document.querySelector('.lab-metrics:not(.recovery-overview)')?.innerText.includes('16/16'))
   await page.getByLabel('Recorded experiment').selectOption('multi')
@@ -237,13 +236,12 @@ try {
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-scored'), 'false')
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-upright'), 'true')
   console.log('Genuine G1 racket selected return and difficult miss passed')
-  await visit('arena/badminton')
-  await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready')
-  await page.waitForFunction(() => !document.querySelector('#arena-learned')?.disabled)
-  await page.locator('#arena-learned').click()
-  await page.waitForFunction(() => document.querySelector('#arena-shots')?.textContent === '1')
-  assert.equal(await page.locator('#arena-makes').textContent(), '1')
-  assert.equal(await page.locator('#arena-contact').textContent(), 'Active')
+  await visit('arena/volleyball')
+  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
+  await page.locator('#play').click()
+  await page.waitForFunction(() => Number(document.querySelector('#court')?.dataset.time) > 1)
+  await page.locator('#play').click()
+  assert.equal(await page.locator('#court').getAttribute('data-physics-hz'), '120')
   await visit('flex')
   await page.waitForFunction(() => document.querySelector('#flex-status')?.dataset.state === 'ready')
   await page.getByLabel('Elastic modulus').selectOption('soft')
@@ -260,9 +258,9 @@ try {
   await page.locator('#g1-stand').click()
   await page.waitForFunction(() => document.querySelector('#g1-state')?.dataset.state === 'done')
   assert.ok(Math.abs(parseFloat(await page.locator('#g1-height').innerText()) - 0.792) < .003)
-  console.log('Benchmarks, Training Lab, deformables and G1 poses passed')
+  console.log('Matches, Training Lab, deformables and G1 poses passed')
   assert.deepEqual(errors, [])
-  console.log('Portable core segment passed: actual legacy tour, adapted arms, physical sports, benchmarks, flex and G1 poses; no off-origin/page errors.')
+  console.log('Portable core segment passed: actual legacy tour, adapted arms, physical sports, matches, flex and G1 poses; no off-origin/page errors.')
   }
   if (segment === 'all' || segment === 'motion') {
   // A fresh G1 page separates the long independent linked-step test from
@@ -376,7 +374,7 @@ try {
     assert.deepEqual(errors, [])
   }
   if (segment === 'all' || segment === 'team' || segment === 'team-dodgeball') {
-    await visit('arena/dodgeball')
+    await visit('arena/dodgeball/footwork')
     await page.waitForFunction(() => document.querySelector('#learned-status')?.dataset.state === 'ready', null, {timeout:180000})
     const foamLane = page.locator('#learned-scenario')
     const foamCanvas = page.locator('#learned-canvas')
@@ -554,7 +552,7 @@ try {
     assert.deepEqual(errors,[])
   }
   if (segment==='all' || segment==='table-tennis') {
-    await visit('arena/table-tennis')
+    await visit('arena/table-tennis?mode=lab')
     await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('#tt-status')?.dataset.state),null,{timeout:180000})
     assert.equal(await page.locator('#tt-status').getAttribute('data-state'),'ready')
     const canvas=page.locator('#tt-canvas')
@@ -781,7 +779,7 @@ try {
     console.log('Actual offline conventional medium flex trial, measured export matches source reference, mobile and explicit unexecuted NeDO research boundary passed')
     assert.deepEqual(errors,[])
   }
-  if (segment === 'all') console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, standard-ball volleyball exchange, physical basketball possession, G1 badminton research, basketball benchmark, badminton return, deformables, G1 poses, linked two-step movement, official learned G1 live command changes, actual grounded RGB language, reciprocal physical basketball, matched dodgeball footwork, optional triple and acquired basketball, actual soccer and table tennis practice, recorded Training Lab and evidence ledger evidence passed.')
+  if (segment === 'all') console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, standard-ball volleyball exchange, physical basketball possession, G1 badminton research, penalty shootout, volleyball match, deformables, G1 poses, linked two-step movement, official learned G1 live command changes, actual grounded RGB language, reciprocal physical basketball, matched dodgeball footwork, optional triple and acquired basketball, actual soccer and table tennis practice, recorded Training Lab and evidence ledger evidence passed.')
 } finally {
   await browser?.close()
   if (server?.exitCode === null) {

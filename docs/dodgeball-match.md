@@ -1,31 +1,56 @@
 # G1 dodgeball
 
-Six simulated G1 players share one foam ball on a 16 × 9 m court. The first side to win three rounds wins the match. Opening possession alternates by round. Each team stays on its half. A live hit eliminates the player struck. A catch eliminates the thrower and gives the catcher possession. A floor or boundary touch ends the threat, and a player must chase down the loose ball and reach it with both hands. Teams reset only between rounds.
+Six simulated G1 players share one foam ball on a 16 × 9 m court. The first side to win three rounds wins the match. Opening possession alternates. Each team stays on its half. A live hit eliminates the player struck. A two-hand catch eliminates the thrower and transfers possession. A floor or boundary touch ends the threat. Play continues while a player tracks and gathers the loose ball. Teams reset between rounds.
 
-## What moves the ball
+## Throwing motion
 
-The match runs at 120 Hz. A grip constraint carries the ball through the approach, pump fake, windup and release. The throwing hand accelerates along a cubic curve whose final tangent matches a ballistic shot at the moving opponent. Release transfers horizontal recoil to the thrower. The 140 g ball has a radius of 0.0889 m, matching the nominal equipment in the [foam-ball study](g1-foam-dodgeball-defense.md).
+The right-handed thrower steps onto the right foot and strides into a left-foot plant. The pelvis shifts back as the chest turns away from the target. The hips start opening about 210 ms before release, the chest follows at 162 ms and the throwing elbow leads the loaded hand. The free arm retracts as the throwing shoulder advances. The throwing arm stays bent through the shoulder turn and reaches its highest point late in the forward swing. Overhand throws leave from above shoulder height, with a lower arm path for sidearm and skimming throws. After release the palm continues along the launch direction, crosses the body over the lead leg, then returns to guard.
 
-After release the ball travels under 9.81 m/s² gravity. Four flight substeps per tick check the ground, boundaries and opposing players. Body capsules follow the stance, trunk, jump and palm targets. A catch requires both palms to overlap the incoming ball, a forward-facing reception and relative speed below 17.6 m/s. A failed reach can result in a hand hit. Body deflections transfer horizontal momentum. A missed throw bounces and slows until recovered.
+Three studies informed the sequence.
 
-This is a one-ball game variant with assisted balance and inverse kinematics. The controller observes simulation state directly. Robot contacts use simplified collision shapes, and the court edges act as rebound boundaries. The results measure simulated game tactics. They do not establish torque-level control, hardware performance or a physical G1's ability to grip or catch a moving foam ball.
+- [Serrien and Baeyens' review of handball throws](https://pmc.ncbi.nlm.nih.gov/articles/PMC6162978/) describes the progression from hip rotation through the trunk to the arm.
+- [Wagner and colleagues' comparison of handball throwing techniques](https://www.jssm.org/researchjssm-10-73.xml.xml) describes bracing the lead leg during a standing throw with a run-up.
+- [A dodgeball motion-capture study](https://doi.org/10.5332/hatsuhatsu.2011.52_1) found differences in arm motion between overhand and sidearm throws with similar hip and trunk rotation. Its sample comprised eight primary-school players, so it informs the arm paths only.
+
+The timing, reach limits and speed range are simulation choices. For context, the [2016 NCDA throwing contest](https://ncdadodgeball.com/blog/2016-wes-hopkins-fastest-arm-contest/6973) recorded 416 collegiate throws averaging about 25.3 m/s. A contest with different players and equipment provides only a rough speed comparison.
+
+## What moves the players and ball
+
+The match runs at 120 Hz. All six players brake as they approach a goal and turn with bounded angular acceleration. Foot placement anticipates motion, leaves room for the supporting foot in a lateral shuffle and remains fixed in court coordinates during contact. Each step drives the opposite arm. Defenders shade the carrier, lower their stance during the windup and can commit to a sidestep, duck, jump or catch. A short prediction of the loose ball's motion and a preference for the current retriever reduce changes of assignment.
+
+The carrier retains the actual grip from the pickup or catch. A moving-target intercept calculation fixes the aim 12 ticks before release. The hand drives through a curved path and carries the ball through a final full tick on the launch tangent. That last measured palm displacement divided by the tick duration sets the launch velocity. The thrower receives horizontal recoil. The ball weighs 140 g and has a radius of 0.0889 m, matching the nominal equipment in the [foam-ball study](g1-foam-dodgeball-defense.md).
+
+After release gravity is 9.81 m/s². Four flight substeps per tick check the floor, boundaries and opposing players. Collision capsules follow the tilted trunk, bent arms, palms and legs. A catch requires both palms to overlap the ball, closing motion toward the front of the player and relative speed below 20.65 m/s. A failed reach can result in a hand hit. Body deflections transfer horizontal momentum. A loose ball bounces and slows until recovered.
+
+Balance is assisted and the visual joints use inverse kinematics. The controller observes the simulation state directly. Contact shapes are simplified. The model omits aerodynamic drag, finger forces and joint torque limits. These results describe the simulation and do not establish physical G1 throwing or catching ability.
 
 ## Training and evaluation
 
-The [trainer](../scripts/train-dodgeball.ts) ran 20 local CPU sessions. Each evaluated six parameter sets against the preceding policy over three seeds from both sides, for 720 complete training matches. The reward combines match result, round margin and elimination margin. Each update blends the two highest-scoring candidates into the previous policy. Randomness comes from seeded generators.
+The [trainer](../scripts/train-dodgeball.ts) ran 24 local CPU sessions. Each compared six candidates to the preceding policy over three seeds from both sides, for 864 complete training matches. Rewards combine match result, round margin and elimination margin. Each update blends the two highest-scoring candidates into the previous policy. The [controller](../src/arena/dodgeball/controller.json) fits approach depth, target lead, preference for moving targets, catch width, sidestep distance, low-throw frequency and overhand power. Higher effort increases speed and aim dispersion. Step timing and joint paths are procedural.
 
-The [fitted controller](../src/arena/dodgeball/controller.json) sets the approach distance, lateral lead, preference for moving targets, catch width, sidestep distance and proportion of low throws. It learned to approach closer to the centre line, reducing its nominal distance from 2.65 m to 1.25 m. The [session history and evaluation](../src/arena/dodgeball/report.json) include the starting parameters, each update and the evaluation seed formulas.
+The [report](../src/arena/dodgeball/report.json) includes the starting parameters, session history and evaluation seed formulas. The 300 evaluation games use seeds excluded from fitting. Each policy comparison uses 50 paired seeds with sides swapped.
 
-All 300 evaluation matches finished within the 360-second limit. These seeds were excluded from fitting. Each comparison against another policy used the same 50 seeds with sides swapped.
+The fitted team aimed to throw from 1.21 m behind the centre line, compared with the starting setting of 2.65 m. Its overhand power setting changed from 0.48 to 0.832. Both opponents below use the same updated motion controller.
 
-| Matchup                                                         | Games won | Rounds won |
-| --------------------------------------------------------------- | --------- | ---------- |
-| Trained vs. starting policy                                     | 100–0     | 300–26     |
-| Trained vs. starting policy given the trained approach distance | 63–37     | 236–183    |
+| Matchup                                                     | Games won | Rounds won |
+| ----------------------------------------------------------- | --------- | ---------- |
+| Trained vs. starting policy                                 | 93–7      | 288–87     |
+| Trained vs. starting policy with the trained approach depth | 69–31     | 249–164    |
 
-The second comparison shows how much the approach distance matters. These win rates apply to the tested opponents and simulation settings.
+Blue and Coral won 57 and 43 of the 100 self-play matches. These games lasted 67.62 to 276.93 simulated seconds and averaged 154.19 seconds. Across 411 rounds the robots made 2,146 overhand throws, 558 sidearm throws and 817 low throws. The 3,521 releases produced 1,519 hits, 253 catches and 1,749 misses. On 1,746 misses the target had attempted an evasion. That count includes throws which may have missed a stationary player. A separate regression replays the ball against an inert copy of the defender to verify real saves from jumping, ducking and sidestepping.
 
-In 100 self-play games Blue and Coral each won 50. The games lasted 50.47 to 168.88 simulated seconds and averaged 104.68 seconds. Across 418 rounds, the robots attempted 1,230 low throws, 950 sidearm throws and 602 overhand throws. The 2,782 releases produced 1,655 hits, 170 catches and 957 misses. On 955 misses the intended target had committed to an evasion. This count includes throws that might have missed a stationary player. A separate test freezes the defender at the start of a move and verifies that a sidestep, duck and jump each prevent a collision in the opening exchanges of seed 1.
+### Motion checks
+
+The previous implementation at `43ece05` was replayed on the same 100 self-play seeds. This compares two versions of the whole game, including changes to movement, shot selection and defence. It does not isolate the effect of training.
+
+| Measure                                                            | Previous version    | Current version       |
+| ------------------------------------------------------------------ | ------------------- | --------------------- |
+| Overhands as a share of throws                                     | 602 / 2,782 (21.6%) | 2,146 / 3,521 (60.9%) |
+| Mean overhand speed                                                | 15.49 m/s           | 22.37 m/s             |
+| Overhand speed range                                               | 13.87–17.12 m/s     | 21.04–23.68 m/s       |
+| Largest difference between final palm velocity and launch velocity | 17.32 m/s           | 0.0000 m/s            |
+
+The simulator recorded a left-foot plant at 3,521 of 3,521 releases. A plant requires ground contact at least 30 cm ahead of the right foot along the shot direction. The hand continued forward at an average of 12.83 m/s over the first tick after release. Across 9,241,395 consecutive grounded foot samples, maximum movement of a planted target was 0.0000 m. These checks use the 120 Hz simulation targets. The tests also run the shared G1 joint solver and check the actual palm and ankle positions over a shorter sample.
 
 ## Reproduce locally
 
@@ -36,6 +61,4 @@ node --import tsx --test tests/dodgeball-match.test.ts
 node --import tsx scripts/train-dodgeball.ts --evaluate
 ```
 
-The tests cover contact geometry, rebound physics, a perturbed throw, a stationary-defender comparison, complete seeded games, scoring, deterministic replay, controller evaluation and the shared G1 rig's throwing arm. The rig test substitutes an empty canvas for uniform textures and runs the actual joint solver.
-
-To retrain and replace the two JSON files, run `node --import tsx scripts/train-dodgeball.ts`.
+To refit the controller and replace both JSON files, run `node --import tsx scripts/train-dodgeball.ts`.

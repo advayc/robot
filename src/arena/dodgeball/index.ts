@@ -18,7 +18,7 @@ import {
   type Contact,
 } from './physics'
 import { chooseAttack, defend, type Attack, type Policy } from './policy'
-import { driveTime, followTime, grip, pose, throwPose } from './poses'
+import { elbows, followTime, Grip, pose } from './poses'
 import trained from './controller.json'
 
 const names = ['Blue', 'Coral']
@@ -69,7 +69,8 @@ export class Dodgeball implements SportGame {
   private opener: Side
   private elapsed = 0
   private duration = 0
-  private gather = new V()
+  private grip = new Grip()
+  private gatherTime = 0
   private retriever?: Robot
   private statusUntil = 0
   private ticks = 0
@@ -106,13 +107,16 @@ export class Dodgeball implements SportGame {
       p.lane = ((p.id % 3) - 1) * 2.63
       p.pos.set(-p.sign * (4.1 + this.random() * 1.22), p.lane + this.random() * 0.52 - 0.26, 0)
       p.goal.copy(p.pos)
-      p.yaw = p.team === 0 ? 0 : Math.PI
-      pose(p, this.clock, null, 0, 0)
+      p.heading = p.team === 0 ? 0 : Math.PI
+      pose(p, null)
+      elbows(p)
     }
     const holder = this.players[this.opener * 3 + Math.floor(this.random() * 3)]
     this.opener = other(this.opener)
     holder.local(this.ball, 0.385, -0.09, 1.18)
-    grip(holder, this.ball, 1)
+    holder.local(holder.leftHand, 0.355, 0.001, 1.18)
+    holder.local(holder.rightHand, 0.355, -0.181, 1.18)
+    elbows(holder)
     this.take(holder)
     this.announce('Round ' + this.round, label(holder) + ' opens play', 0.8)
   }
@@ -122,14 +126,8 @@ export class Dodgeball implements SportGame {
     this.retriever = undefined
     this.elapsed = 0
     this.thrower = p
-    this.gather.subVectors(this.ball, p.pos)
-    const c = Math.cos(p.yaw),
-      s = Math.sin(p.yaw)
-    this.gather.set(
-      c * this.gather.x + s * this.gather.y,
-      c * this.gather.y - s * this.gather.x,
-      this.gather.z,
-    )
+    this.grip.take(p, this.ball)
+    this.gatherTime = p.scoop > 0.5 ? 0.29 : 0.07
     this.velocity.set(0, 0, 0)
     const policy = this.policies[p.team]
     const foes = this.players.filter((q) => q.team !== p.team && q.active)
@@ -138,7 +136,8 @@ export class Dodgeball implements SportGame {
     const depth = clamp(policy.depth + this.random() * 1.16 - 0.58, 1.05, 3.9)
     const lateral = p.pos.y * 0.46 + target.pos.y * 0.54 + 1.5 * (this.random() - 0.5)
     p.goal.set(-p.sign * depth, clamp(lateral, -limitY, limitY), 0)
-    this.duration = windup + clamp(p.goal.distanceTo(p.pos) / 3.6 + 0.34, 0.72, 1.95) + (fake ? 0.36 : 0)
+    const approach = p.goal.distanceTo(p.pos) / 3.8 + 0.66 + this.gatherTime + (fake ? 0.27 : 0)
+    this.duration = Math.ceil((windup + Math.max(0.92, approach)) / dt) * dt
     for (const q of this.players) {
       q.defense = 'guard'
       q.nextMove = 0
@@ -157,7 +156,7 @@ export class Dodgeball implements SportGame {
     if (this.attack.fake) stats.fakes++
     for (const q of this.players) {
       if (q.team === p.team || !q.active) continue
-      q.reaction = 0.14 + this.random() * 0.144
+      q.reaction = 0.075 + this.random() * 0.115
     }
     this.announce(this.attack.style, label(p) + ' throws at ' + label(this.attack.target), 0.2)
   }
@@ -231,11 +230,15 @@ export class Dodgeball implements SportGame {
 
   private recover() {
     const side = this.ball.x < 0 ? 0 : 1
-    if (!this.retriever || this.retriever.team !== side || this.velocity.length() > 1.5) {
+    if (!this.retriever || this.retriever.team !== side || this.velocity.lengthSq() > 2.25) {
+      // A short lead on rolling balls prevents stuttering between two
+      // equally close retrievers as the ball crosses a coverage lane.
       let best = Infinity
+      const previous = this.retriever
+      this.rest.copy(this.ball).addScaledVector(this.velocity, 0.24)
       for (const p of this.players) {
         if (p.team !== side || !p.active) continue
-        const cost = p.pos.distanceToSquared(this.ball)
+        const cost = p.pos.distanceToSquared(this.rest) - (previous === p ? 1.2 : 0)
         if (cost < best) {
           this.retriever = p
           best = cost
@@ -262,8 +265,16 @@ export class Dodgeball implements SportGame {
       return
     }
     if (this.mode === 'held' && p === this.thrower) {
-      const planting = this.duration - this.elapsed < this.attack.windup
-      p.move(this.attack.target.pos, planting ? 0.47 : 3.8, 11)
+      const remaining = this.duration - this.elapsed
+      const running = smooth((this.elapsed - this.gatherTime) / 0.16)
+      const speed = remaining < 0.6 ? 0 : running * 3.8
+      const aim = this.attack.target
+      this.rest.copy(aim.pos).addScaledVector(aim.velocity, 0.12)
+      p.move(this.rest, speed, 11, remaining < 0.28)
+      return
+    }
+    if (p.follow > 0.33) {
+      p.move(this.ball, 0, 9, true)
       return
     }
     if (this.mode === 'loose' && p === this.retriever) {
@@ -304,14 +315,20 @@ export class Dodgeball implements SportGame {
     if (this.clock >= p.nextMove) {
       const defending = this.mode !== 'loose' && p.team !== this.thrower.team
       const lane = this.remaining[p.team] === 1 ? 0 : p.lane
-      const side = this.random() * (defending ? 2.8 : 1.9) - (defending ? 1.4 : 0.95)
-      p.goal.set(-p.sign * (3.36 + this.random() * 2.35), clamp(lane + side, -limitY, limitY), 0)
-      p.nextMove = this.clock + 0.62 + 0.87 * this.random()
+      const shade = clamp((this.ball.y - lane) * (defending ? 0.18 : 0.1), -0.78, 0.78)
+      const side = (this.random() - 0.5) * (defending ? 2.42 : 1.7)
+      const depth = (defending ? 4.25 : 3.24) + this.random() * 1.7
+      p.goal.set(-p.sign * depth, clamp(lane + shade + side, -limitY, limitY), 0)
+      p.nextMove = this.clock + 0.82 + 0.82 * this.random()
     }
     // Off-ball players shade the carrier while keeping a buffer for the run-up.
     const focus =
       p.team === this.thrower.team ? this.rest.set(p.sign * 4, this.ball.y * 0.5, 0) : this.thrower.pos
-    p.move(focus, 2.42, 8)
+    if (this.mode === 'loose') {
+      // Track a loose ball while staying open to play across the court.
+      this.rest.set(p.pos.x + p.sign * Math.max(1.25, p.sign * (this.ball.x - p.pos.x)), this.ball.y, 0)
+      p.move(this.rest, 2.1, 7.3)
+    } else p.move(focus, 2.42, 8)
   }
 
   private separate() {
@@ -347,25 +364,27 @@ export class Dodgeball implements SportGame {
     }
     for (const p of this.players) if (!p.out) this.steer(p)
     this.separate()
-    const remaining = this.duration - this.elapsed
+    const remaining = Math.max(0, Math.round((this.duration - this.elapsed) / dt) * dt)
     for (const p of this.players) {
       if (p.out) continue
       const scoop =
         p === this.retriever && p.pos.distanceToSquared(this.ball) < 0.86 && this.velocity.length() < 2.5
       const winding = p === this.thrower && this.mode === 'held'
-      const load = winding ? smooth(1 - remaining / this.attack.windup) : 0
-      const push = winding ? smooth(1 - remaining / driveTime) : 0
-      pose(p, this.clock, scoop ? this.ball : null, load - push, push)
+      const prepare =
+        this.mode === 'held' && p.team !== this.thrower.team
+          ? smooth((this.attack.windup + 0.22 - remaining) / 0.55)
+          : 0
+      pose(p, scoop ? this.ball : null, winding ? remaining : Infinity, prepare)
+      if (!winding) elbows(p, smooth((p.follow - 0.42) / 0.12))
     }
     if (this.mode === 'held') {
       const p = this.thrower
-      throwPose(
+      this.grip.carry(
         p,
         this.attack,
         this.policies[p.team],
         this.ball,
         this.velocity,
-        this.gather,
         this.elapsed,
         remaining,
       )

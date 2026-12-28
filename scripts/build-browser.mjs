@@ -4,6 +4,7 @@
  * explicit bundling step keeps Emscripten/ONNX Web Workers out of server
  * modules and gives them stable same-origin entry points even in a portable ZIP.
  */
+import { buildCourtMeshes } from './court-meshes.mjs'
 import { build, context } from 'esbuild'
 import { createRequire } from 'node:module'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -19,10 +20,9 @@ const options = {
     research: 'src/site/research.ts',
     embodiments: 'src/browser/embodiments.ts',
     arena: 'src/arena/humanoid/main.ts',
+    match: 'src/arena/match/main.ts',
     carry: 'src/arena/humanoid-carry/main.ts',
     reciprocal: 'src/arena/humanoid-reciprocal/main.ts',
-    basketball: 'src/arena/main.ts',
-    badminton: 'src/arena/badminton/main.ts',
     'humanoid-defense': 'src/humanoid-defense/main.ts',
     'humanoid-pass': 'src/humanoid-pass/main.ts',
     flex: 'src/flex/main.ts',
@@ -88,7 +88,7 @@ async function buildDiagrams() {
 export async function buildBrowser({ watch = false } = {}) {
   await rm(outdir, { recursive: true, force: true })
   await mkdir(outdir, { recursive: true })
-  await buildDiagrams()
+  await Promise.all([buildDiagrams(), buildCourtMeshes(outdir)])
   if (!watch) return build(options)
   const session = await context(options)
   await session.rebuild()

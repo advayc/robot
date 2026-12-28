@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Vector3 as V } from 'three'
+import { assessGait, leg } from '../scripts/fit-penalty-gait'
 import { createGame, Shootout, winnerAfter } from '../src/arena/penalties'
 import { control, randomSource } from '../src/arena/penalties/controller'
-import { keeperPose, kickerPose, toe } from '../src/arena/penalties/motion'
+import { keeperPose, kickerPose, plantTime, toe } from '../src/arena/penalties/motion'
 import { Ball, dt, goalLine, halfWidth, height, radius, spot } from '../src/arena/penalties/physics'
+import gait from '../src/arena/penalties/gait.json'
 import motor from '../src/arena/penalties/motor.json'
 import report from '../src/arena/penalties/report.json'
 
@@ -94,6 +96,77 @@ test('the run-up ends in a planted left foot, boot contact, then ballistic fligh
   assert.ok(plant.distanceTo(g.players[0].leftFoot!) < 1e-9)
 })
 
+test('the trained stride stays in reach and each landing holds without skating', () => {
+  for (const yaw of [-0.395, 0.37])
+    for (const lift of [0.065, 0.21, 0.39])
+      for (const speed of [14.8, 18, 21.7]) {
+        const cmd = { yaw, lift, speed }
+        const approach = new V(Math.cos(yaw - 0.44), Math.sin(yaw - 0.44), 0)
+        const landings = []
+        let previous = kickerPose(0, -210 * dt, cmd)
+        for (let i = -209; i <= 120; i++) {
+          const p = kickerPose(0, i * dt, cmd)
+          assert.ok(p.pelvis.z > 1.035 && p.pelvis.z < 1.18)
+          assert.ok(p.pelvis.distanceTo(previous.pelvis) < 4.35 * dt)
+          for (const side of ['left', 'right'] as const) {
+            const foot = side === 'left' ? 'leftFoot' : 'rightFoot'
+            const angle = side === 'left' ? p.leftFootPitch : p.rightFootPitch
+            // Bounds of the scaled G1 boot relative to the centre of its sole.
+            const clearance = p[foot].z - (angle > 0 ? 0.165 : -0.144) * Math.sin(angle)
+            assert.ok(clearance >= -1e-9)
+            assert.ok(leg(p, side).reach < (0.306 + 0.31757) * 1.48 - 0.0003)
+            if (p[foot].z === 0) {
+              if (previous[foot].z > 0) landings.push(side)
+              else assert.ok(p[foot].distanceTo(previous[foot]) < 1e-9)
+            }
+          }
+          for (const joint of ['leftHand', 'rightHand', 'leftElbow', 'rightElbow'] as const)
+            assert.ok(p[joint].distanceTo(previous[joint]) < 8.1 * dt)
+          if (i >= -140 && i < -55) {
+            const feet = p.rightFoot.dot(approach) - p.leftFoot.dot(approach)
+            const arms = p.leftHand.dot(approach) - p.rightHand.dot(approach)
+            if (Math.abs(feet) > 0.15) assert.ok(arms * feet > 0)
+          }
+          previous = p
+        }
+        assert.deepEqual(landings, ['left', 'right', 'left', 'right', 'left', 'right', 'left', 'right'])
+        assert.deepEqual(previous, kickerPose(0, 1.5, cmd))
+      }
+})
+
+test('the downswing accelerates through a locked plant and powers the shot', () => {
+  const cmd = { speed: 18, lift: 0.18, yaw: 0 }
+  const pose = (tick: number) => kickerPose(0, tick * dt, cmd)
+  const speed = (tick: number) => toe(pose(tick)).distanceTo(toe(pose(tick - 1))) / dt
+  const plant = kickerPose(0, plantTime, cmd)
+  assert.ok(plant.leftFoot.distanceTo(new V(spot - 0.1, 0.33, 0)) < 1e-10)
+  assert.ok(plant.torsoYaw - plant.yaw > 0.35)
+  assert.ok(plant.leftHand.y - plant.pelvis.y > 0.7)
+  assert.ok(plant.rightFoot.z > 0.45 && plant.rightFootPitch > 1.1)
+  assert.ok(leg(plant, 'right').angle < 100)
+  assert.ok(leg(pose(0), 'right').angle > 150)
+  assert.ok(leg(pose(0), 'left').angle > 130)
+  assert.ok(speed(-5) < speed(-2) && speed(-2) < speed(0) && speed(0) > speed(5))
+  assert.ok(pose(12).rightFoot.x > spot + 0.8 && pose(12).rightFoot.z > 0.55)
+  const launch = (bootSpeed: number) => {
+    const swing = { ...cmd, speed: bootSpeed }
+    const ball = new Ball()
+    ball.strike(toe(kickerPose(0, -dt, swing)), toe(kickerPose(0, 0, swing)))
+    return ball.velocity.length()
+  }
+  assert.ok(launch(20) > launch(16) + 5)
+})
+
+test('exported gait reproduces the probe measured after 20 training rounds', () => {
+  const { motion } = report
+  assert.equal(motion.rounds.length, 20)
+  assert.ok(motion.loss < motion.initialLoss / 10)
+  const actual = assessGait(motion.probe, gait)
+  for (const key of Object.keys(actual) as (keyof typeof actual)[])
+    assert.ok(Math.abs(actual[key] - motion.after[key]) < 1e-9)
+  assert.ok(actual.armRmseM < motion.before.armRmseM / 3)
+})
+
 test('the boot can miss and an external deflection changes the result', () => {
   const missed = new Shootout(12)
   missed.ball.y += 0.56
@@ -136,7 +209,13 @@ test('high and low dives keep limbs above the turf through landing without jumps
         const current = keeperPose(1, tick * dt, read)
         for (const [j, part] of current.parts.entries()) {
           assert.ok(part.a.z >= 0 && part.b.z >= 0)
-          assert.ok(part.b.distanceTo(previous.parts[j].b) < 0.15)
+          assert.ok(part.b.distanceTo(previous.parts[j].b) < 0.12)
+        }
+        for (const j of [2, 8]) {
+          const parts = current.parts
+          assert.ok(parts[j].a.distanceTo(parts[j + 1].b) < 0.68)
+          assert.ok(parts[j + 3].a.distanceTo(parts[j + 4].b) < 0.922)
+          assert.deepEqual(parts[j].b, j === 2 ? current.pose.leftElbow : current.pose.rightElbow)
         }
         previous = current
       }
@@ -188,6 +267,7 @@ test('100 full games reproduce the report, alternate sides, score once and stop'
     suddenDeath = 0,
     deflectedIn = 0,
     frameIn = 0,
+    totalSpeed = 0,
     kicks = 0
   for (let i = 0; i < 100; i++) {
     const game = new Shootout(8519 + 17011 * i)
@@ -204,6 +284,7 @@ test('100 full games reproduce the report, alternate sides, score once and stop'
       assert.equal(winnerAfter(tally, count), null)
       assert.equal(shot.team, count % 2)
       assert.ok(shot.launchSpeed > 16 && shot.launchSpeed < 31)
+      totalSpeed += shot.launchSpeed
       assert.equal(shot.result === 'Goal', !!shot.crossing?.goal)
       if (shot.result === 'Goal') {
         tally[shot.team]++
@@ -233,6 +314,8 @@ test('100 full games reproduce the report, alternate sides, score once and stop'
   assert.equal(expected.games, 100)
   assert.deepEqual(wins, expected.wins)
   assert.equal(kicks, expected.kicks)
+  assert.equal(+((3.6 * totalSpeed) / kicks).toFixed(2), expected.meanKmh)
+  assert.ok(expected.meanKmh > 87)
   assert.equal(early, expected.early)
   assert.equal(suddenDeath, expected.suddenDeath)
   assert.equal(deflectedIn, expected.deflectedIn)

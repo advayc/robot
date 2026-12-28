@@ -1,13 +1,14 @@
 // node --import tsx scripts/train-dodgeball.ts [--evaluate]
 import { writeFileSync } from 'node:fs'
 import { format } from 'prettier'
+import { Vector3 as V } from 'three'
 import { Dodgeball } from '../src/arena/dodgeball/index'
 import { baseline, type Policy } from '../src/arena/dodgeball/policy'
-import { clamp, randomSource } from '../src/arena/dodgeball/physics'
+import { clamp, dt, randomSource } from '../src/arena/dodgeball/physics'
 import controller from '../src/arena/dodgeball/controller.json'
 
 const round = (n: number) => Math.round(n * 10000) / 10000
-const sessions = 20
+const sessions = 24
 const pairs = 3
 const population = 6
 const fields = Object.keys(baseline) as (keyof Policy)[]
@@ -17,12 +18,103 @@ const limits: Record<keyof Policy, [number, number]> = {
   pressure: [-0.45, 1.25],
   catchWidth: [0.15, 0.53],
   stride: [0.68, 1.45],
-  lowRate: [0.18, 0.48],
+  lowRate: [0.1, 0.28],
+  power: [0.25, 1],
 }
 
-function play(seed: number, blue: Policy, coral: Policy) {
+// Observe complete games without changing the simulated state. Positions
+// here are the controller's world-space targets, before display interpolation.
+class Motion {
+  private feet = Array.from({ length: 12 }, () => new V())
+  private hand = new V()
+  private ball = new V()
+  private delta = new V()
+  private overhands = 0
+  private speed = 0
+  private fastest = 0
+  private slowest = Infinity
+  private plants = 0
+  private stanceTicks = 0
+  private slide = 0
+  private launchError = 0
+  private handError = 0
+  private followSpeed = 0
+  private followTicks = 0
+  private wasReleased = false
+
+  tick(game: Dodgeball) {
+    const thrower = game.thrower
+    const mode = game.mode
+    const following = mode === 'live' && this.wasReleased
+    this.hand.copy(thrower.rightHand)
+    this.ball.copy(game.ball)
+    game.step()
+    this.wasReleased = mode === 'held' && game.mode === 'live'
+    if (this.wasReleased) {
+      const speed = game.velocity.length()
+      this.handError = Math.max(
+        this.handError,
+        this.delta.subVectors(thrower.rightHand, this.hand).divideScalar(dt).distanceTo(game.velocity),
+      )
+      this.launchError = Math.max(
+        this.launchError,
+        this.delta.subVectors(game.ball, this.ball).divideScalar(dt).distanceTo(game.velocity),
+      )
+      if (
+        thrower.leftFoot.z === 0 &&
+        this.delta.subVectors(thrower.leftFoot, thrower.rightFoot).dot(game.velocity) > 0.3 * speed
+      )
+        this.plants++
+      if (game.attack.style === 'Overhand') {
+        this.overhands++
+        this.speed += speed
+        this.fastest = Math.max(this.fastest, speed)
+        this.slowest = Math.min(this.slowest, speed)
+      }
+    }
+    if (following) {
+      this.followTicks++
+      this.followSpeed +=
+        this.delta
+          .subVectors(thrower.rightHand, this.hand)
+          .divideScalar(dt)
+          .dot(thrower.releaseVelocity) / thrower.releaseVelocity.length()
+    }
+    for (const p of game.players) {
+      if (p.out) continue
+      for (let i = 0; i < 2; i++) {
+        const foot = i ? p.leftFoot : p.rightFoot
+        const before = this.feet[p.id * 2 + i]
+        if (mode !== 'break' && game.clock > dt && foot.z === 0 && before.z === 0) {
+          this.stanceTicks++
+          this.slide = Math.max(this.slide, foot.distanceTo(before))
+        }
+        before.copy(foot)
+      }
+    }
+  }
+
+  summary() {
+    return {
+      overhandMeanMps: round(this.speed / this.overhands),
+      overhandMinMps: round(this.slowest),
+      overhandMaxMps: round(this.fastest),
+      oppositeFootPlants: this.plants,
+      maxHandVelocityErrorMps: round(this.handError),
+      maxBallVelocityErrorMps: round(this.launchError),
+      meanFirstFollowThroughMps: round(this.followSpeed / this.followTicks),
+      groundedFootTicks: this.stanceTicks,
+      maxGroundedFootTravelM: round(this.slide),
+    }
+  }
+}
+
+function play(seed: number, blue: Policy, coral: Policy, motion?: Motion) {
   const game = new Dodgeball(seed, [blue, coral])
-  while (game.winner === null && game.clock < 360) game.step()
+  while (game.winner === null && game.clock < 480) {
+    if (motion) motion.tick(game)
+    else game.step()
+  }
   if (game.winner === null) throw new Error('Incomplete match on seed ' + seed)
   return game
 }
@@ -98,6 +190,7 @@ function train() {
 
 function evaluate(policy: Policy) {
   const games = 100
+  const motion = new Motion()
   const wins = [0, 0]
   let shortest = Infinity,
     longest = 0,
@@ -115,7 +208,7 @@ function evaluate(policy: Policy) {
   const versusBaseline = comparison()
   const versusPressOnly = comparison()
   for (let i = 0; i < games; i++) {
-    const game = play(8519 + 17011 * i, policy, policy)
+    const game = play(8519 + 17011 * i, policy, policy, motion)
     wins[game.winner!]++
     shortest = Math.min(shortest, game.clock)
     longest = Math.max(longest, game.clock)
@@ -147,6 +240,7 @@ function evaluate(policy: Policy) {
       longestS: round(longest),
       meanS: round(seconds / games),
       totals,
+      motion: motion.summary(),
     },
     versusBaseline,
     versusPressOnly,

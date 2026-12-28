@@ -1,3 +1,4 @@
+import { CourtPlayback } from './playback'
 import { loadG1Visual, type G1Visual } from '../humanoid/gym'
 import { HalfCourt, dt, type PlayCall } from './game'
 import { CourtView, type Angle } from './view'
@@ -57,6 +58,8 @@ export async function start() {
       accumulator = 0,
       wait = true,
       frame = 0
+    const live = new CourtPlayback(),
+      review = new CourtPlayback()
     const view = new CourtView(canvas, visual, manifest, game)
     canvas.dataset.controller = 'trained-3v3'
     canvas.dataset.physicsHz = String(1 / dt)
@@ -68,7 +71,13 @@ export async function start() {
         '--aim',
         (game.timing === null ? game.meter : game.timing + 0.81) * 100 + '%',
       )
-      view.render(shown, input('trace').checked, snap)
+      const pose = replay
+        ? review.sample(shown, replay.lag / dt)
+        : game.phase === 'final'
+          ? game
+          : live.sample(shown, accumulator / dt)
+      canvas.dataset.displayTime = pose.clock.toFixed(6)
+      view.render(pose, input('trace').checked, snap)
       if (replay) {
         canvas.dataset.replayTime = shown.clock.toFixed(3)
         canvas.dataset.replayPhase = shown.phase
@@ -141,6 +150,7 @@ export async function start() {
       while (accumulator >= dt) {
         const prev = game.phase
         const before = game.clock
+        if (accumulator < 2 * dt) live.remember(game)
         game.step()
         if (prev === 'check' && game.phase === 'swing') {
           possessionStart = game.clock
@@ -171,6 +181,7 @@ export async function start() {
         replay.lag += elapsed * 0.5
         while (replay.lag >= dt) {
           if (replay.game.clock >= replay.end || replay.game.phase === 'final') return toggleReplay()
+          if (replay.lag < 2 * dt) review.remember(replay.game)
           replayStep(replay)
           replay.lag -= dt
         }
@@ -211,7 +222,6 @@ export async function start() {
     for (const btn of cameraButtons)
       btn.onclick = () => {
         view.setCamera(btn.textContent as Angle)
-        for (const b of cameraButtons) b.setAttribute('aria-pressed', String(btn === b))
         paint(true)
       }
     document.addEventListener('visibilitychange', () => {

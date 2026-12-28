@@ -19,23 +19,12 @@ export function features(target: Target) {
   const y = target.y / 3,
     z = target.z - 1.2,
     s = (target.speed - 17) / 2
-  return [
-    1,
-    y,
-    z,
-    s,
-    y * y,
-    y * z,
-    y * s,
-    z * z,
-    z * s,
-    s * s,
-    y * y * y,
-    y * y * z,
-    y * y * s,
-    z * s * s,
-    s * s * s,
-  ]
+  // All monomials through degree four, including lift/speed coupling.
+  const basis: number[] = []
+  for (let degree = 0; degree <= 4; degree++)
+    for (let i = 0; i <= degree; i++)
+      for (let j = 0; j <= degree - i; j++) basis.push(y ** i * z ** j * s ** (degree - i - j))
+  return basis
 }
 
 export function control(target: Target, motor: Motor): Swing {

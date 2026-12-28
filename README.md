@@ -1,6 +1,6 @@
 # Robot
 
-Give four simulated robots instructions in English. Move a marker while a robot walks toward it, swap two cubes, or teach a new phrase. The same browser also runs two sports with their own trained controllers.
+Give four simulated robots instructions in English. Move a marker while a robot walks toward it, swap two cubes, or teach a new phrase. The same browser also runs six sports with their own trained controllers.
 
 [Open the simulator](https://robots.advay.ca/) · [3v3 basketball](https://robots.advay.ca/arena) · [Badminton singles](https://robots.advay.ca/arena/badminton-return) · [Training and experiments](https://robots.advay.ca/research) · [Watch the 39-second tour in 1080p60](https://robots.advay.ca/about#robots)
 
@@ -48,7 +48,17 @@ The [biped](https://github.com/advayc/humanoid-robot) and [quadruped](https://gi
 | ![A blue G1 finishing a dunk against two defenders](public/media/site/arena-basketball.webp) | ![Two G1 players tracking a shuttle across the net](public/media/site/arena-badminton.webp) |
 | Call **Drive & kick** to set up a three with two passes. Play to 11 with jumpers, layups and dunks, or take turns timing releases on one screen. A 120 Hz simulation combines trained shot and rebound forces with simplified bodies, assisted grips and joint posing. | Play to 21, watch a [full rally](https://robots.advay.ca/arena/badminton-return?drill=rally) or practice eight strokes including the [jump smash](https://robots.advay.ca/arena/badminton-return?drill=smash). A low backhand serve starts the point. Both G1s chase wide returns, lunge at the net and recover for the next shot. MuJoCo simulates one shuttle at 2,000 Hz with fixed racket grips and assisted footwork. |
 
-Use **Experiments** to compare each recorded round, see which controller shipped and find the older labs. The [sports guide](docs/arena.md) explains the physics, training runs and their limits. The [evidence map](docs/phase-evidence-map.md) covers previous experiments and unresolved failures.
+| [Table tennis](https://robots.advay.ca/arena/table-tennis) | [Volleyball](https://robots.advay.ca/arena/volleyball) |
+| --- | --- |
+| ![Two G1 robots playing singles on a blue table](public/media/site/arena-table-tennis.webp) | ![Two teams of three in a volleyball rally](public/media/site/arena-volleyball.webp) |
+| Follow the ball through the serve and returns. Play one point, a game to 11 or a best-of-three or best-of-five match with deuce and changes of ends. | Watch the receiver dig, the setter move under the ball and the hitter jump against a block. Teams rotate on a change of serve and play to 15, win by two. |
+| [**Dodgeball**](https://robots.advay.ca/arena/dodgeball) | [**Penalty shootout**](https://robots.advay.ca/arena/penalties) |
+| ![Blue and Coral robots facing off in dodgeball](public/media/site/arena-dodgeball.webp) | ![The striker follows through as the ball travels toward goal](public/media/site/arena-penalties.webp) |
+| Three robots a side wind up for overhand throws, jump, duck, sidestep and catch. A hit eliminates the target, a catch eliminates the thrower. Win three rounds to take the match. | Watch the run-up, kick and diving save from behind the striker. Each side has five attempts, with early finishes and sudden death. |
+
+Select **Orbit** to drag and zoom, **Follow** to track the action or **Overhead** to see spacing. Use **½× replay** to review a play without changing the score.
+
+Each sport has at least 20 local CPU training rounds. Dodgeball runs 24 rounds, and penalty kicks have separate fits for movement and placement. Open **Experiments → Match training** to compare rounds and see which settings shipped. The older labs remain under **Experiments**. The [sports guide](docs/arena.md) explains the physics, training runs and their limits. The [evidence map](docs/phase-evidence-map.md) covers previous experiments and unresolved failures.
 
 ## Teach a routine
 
@@ -82,6 +92,7 @@ npm run test:workspace
 npm run test:commands
 npm run test:language
 npm run test:showcase
+npm run test:sports
 npm run test:humanoid-arena
 npm run test:side-on-badminton
 ```

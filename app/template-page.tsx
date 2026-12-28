@@ -1,3 +1,4 @@
+import { sportLinks, sports, type Sport } from './arena/sports'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Metadata } from 'next'
@@ -10,8 +11,6 @@ type Page =
   | 'research'
   | 'embodiments'
   | 'arena'
-  | 'badminton'
-  | 'basketball'
   | 'flex'
   | 'humanoid-defense'
   | 'humanoid-pass'
@@ -20,6 +19,8 @@ type Page =
   | 'humanoid-badminton'
   | 'g1-locomotion'
   | 'dodgeball'
+  | 'side-on-badminton'
+  | 'table-tennis'
   | 'soccer'
 
 function template(page: Page) {
@@ -31,7 +32,14 @@ function template(page: Page) {
   if (!body) throw new Error('Missing body in ' + page + '.html')
   // Next loads exactly one runtime for each page, after hydration, rather than
   // executing the old Vite development entry script or booting in SSR.
-  return { html, body: body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '') }
+  const content =
+    page in sports
+      ? body.replace(
+          /(<nav class="arena-sports" aria-label="Choose sport">)\s*<\/nav>/,
+          (_, start) => start + sportLinks(page as Sport) + '</nav>',
+        )
+      : body
+  return { html, body: content.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '') }
 }
 
 function attribute(tag: string, name: string) {
@@ -50,15 +58,13 @@ export function pageMetadata(page: Page): Metadata {
   const path =
     page === 'index'
       ? '/'
-      : page === 'badminton' ||
-          page === 'basketball' ||
-          page === 'carry' ||
-          page === 'reciprocal' ||
-          page === 'humanoid-badminton' ||
-          page === 'dodgeball' ||
-          page === 'soccer'
-        ? '/arena/' + page
-        : '/' + page
+      : page === 'dodgeball'
+        ? '/arena/dodgeball/footwork'
+        : page in sports
+          ? sports[page as Sport][1]
+          : ['carry', 'reciprocal', 'humanoid-badminton', 'soccer'].includes(page)
+            ? '/arena/' + page
+            : '/' + page
 
   const image = meta('og:image') ?? 'https://robots.advay.ca/brand/share.png'
   return {

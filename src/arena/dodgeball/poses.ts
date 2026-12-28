@@ -4,135 +4,247 @@ import { aim, type Attack, type Policy } from './policy'
 
 const idle = new V(),
   rear = new V(),
-  release = new V(),
-  drive = new V()
-export const driveTime = 0.1
-export const followTime = 0.42
+  shoulder = new V(),
+  axis = new V(),
+  pole = new V(),
+  previous = new V(),
+  cross = new V()
+const driveTime = 12 * dt
+export const followTime = 0.54
 
 function change(a: number, b: number, rate: number) {
-  return a + clamp(b - a, -rate * dt, rate * dt)
+  return a + clamp((b - a) * 0.26, -rate * dt, rate * dt)
 }
 
-export function pose(p: Robot, time: number, pickup: V | null, load: number, push: number) {
+function reachable(p: Robot, hand: V, side: number) {
+  p.shoulder(shoulder, side)
+  hand.sub(shoulder).clampLength(0.185, 0.678).add(shoulder)
+}
+
+// Approximate the G1 hinge by two links including its flexing palm.
+// Carry the previous bend plane through near-vertical arm reaches.
+export function elbows(p: Robot, cock = 0) {
+  for (const side of [-1, 1]) {
+    const elbow = side < 0 ? p.rightElbow : p.leftElbow
+    const hand = side < 0 ? p.rightHand : p.leftHand
+    const load = side < 0 ? cock : 0
+    p.shoulder(shoulder, side)
+    axis.subVectors(hand, shoulder)
+    const d = Math.max(0.01, axis.length())
+    axis.normalize()
+    const forward = -0.15 + 0.71 * load
+    const lateral = side * (0.45 + 0.55 * load)
+    const c = Math.cos(p.heading),
+      s = Math.sin(p.heading)
+    pole.set(forward * c - lateral * s, forward * s + lateral * c, -1 + 0.95 * load)
+    pole.addScaledVector(axis, -pole.dot(axis)).normalize()
+    if (elbow.lengthSq()) {
+      previous.subVectors(elbow, shoulder)
+      previous.addScaledVector(axis, -previous.dot(axis)).normalize()
+      const angle = Math.atan2(cross.crossVectors(previous, pole).dot(axis), previous.dot(pole))
+      const limit = dt * 12
+      if (Math.abs(angle) > limit) {
+        const step = Math.sign(angle) * limit
+        pole
+          .copy(previous)
+          .multiplyScalar(Math.cos(step))
+          .addScaledVector(cross.crossVectors(axis, previous), Math.sin(step))
+      }
+    }
+    const flex = -1.52 * Math.max(0, 1 - d / 0.35)
+    const upper = 0.1845 * 1.48
+    const lower = Math.hypot(0.20424 + 0.20808 * Math.cos(flex), -0.0148 - 0.20808 * Math.sin(flex))
+    const along = (upper ** 2 - lower ** 2 + d ** 2) / (2 * d)
+    elbow
+      .copy(shoulder)
+      .addScaledVector(axis, along)
+      .addScaledVector(pole, Math.sqrt(Math.max(0, upper ** 2 - along ** 2)))
+  }
+}
+
+export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare = 0) {
   const speed = p.velocity.length()
-  const step = Math.sin(time * 12.5 + p.id) * Math.min(1, speed / 2.6)
   const slip = p.defense === 'slip'
   const duck = p.defense === 'duck'
   const reaching = p.defense === 'catch'
-  const follow = p.follow / followTime
   const brace = Math.sin((Math.PI * p.landing) / 0.27)
   const hit = !p.active
-  p.scoop = change(p.scoop, pickup ? 1 : 0, 3.4)
+  p.scoop = clamp(p.scoop + (pickup ? 3.5 : -3.2) * dt, 0, 1)
+  p.feet.update(p, remaining)
+  const step = p.feet.swing
   const low = smooth(p.scoop)
-  const stance = 0.14 + 0.055 * speed + 0.03 * step + 0.4 * brace
-  const bend = duck || hit ? 1 : slip ? 0.64 : p.pos.z > 0 ? 0.08 : stance + 0.35 * load - 0.28 * push
-  p.crouch = change(p.crouch, clamp(Math.max(low, bend), 0, 1), 5.4)
+  const elapsed = p.follow ? followTime - p.follow : -remaining
+  const recover = p.follow ? smooth(p.follow / 0.42) : 1
+  // Turn the hips open ahead of the chest, pull the free arm back, and
+  // bring the throwing shoulder through over the braced opposite foot.
+  const load = smooth((elapsed + 0.52) / 0.31) * recover
+  const hips = smooth((elapsed + 0.21) / 0.225) * recover
+  const chest = smooth((elapsed + 0.162) / 0.201) * recover
+  const transfer = smooth((elapsed + 0.235) / 0.29) * recover
+  p.yaw = p.heading - 0.44 * load + 0.55 * hips
+  p.torsoYaw = p.heading - 0.975 * load + 1.41 * chest + 0.1 * step * (1 - load)
+  p.ready = change(p.ready, prepare, 4)
+  p.evade = change(p.evade, +(slip || duck || hit), 6)
+  const stance = 0.16 + 0.049 * speed + 0.4 * brace + 0.15 * p.ready
+  const bend = duck || hit ? 1 : slip ? 0.6 : p.pos.z > 0 ? 0.07 : stance + 0.36 * load - 0.29 * hips
+  p.crouch = change(p.crouch, clamp(Math.max(low, bend), 0, 1), 6.5)
+  const forward = p.velocity.y * Math.sin(p.heading) + p.velocity.x * Math.cos(p.heading)
+  const lateral = p.velocity.y * Math.cos(p.heading) - p.velocity.x * Math.sin(p.heading)
   p.lean = change(
     p.lean,
-    hit ? -0.34 : duck ? 1.11 : low * 1.16 + 0.11 - 0.23 * load + 0.28 * follow,
-    5.7,
+    hit ? -0.34 : duck ? 1.11 : 0.13 + low * 1.19 + 0.041 * forward - 0.24 * load + 0.56 * chest,
+    6.8,
   )
-  const lateral = p.velocity.y * Math.cos(p.yaw) - p.velocity.x * Math.sin(p.yaw)
-  p.roll = change(p.roll, clamp(-lateral * (slip ? 0.132 : 0.048), -0.47, 0.47) + load * 0.11, 5.5)
-  p.local(p.pelvis, -0.07 * low, 0, 1.1 - 0.32 * p.crouch - 0.242 * low)
-  p.anticipation = change(p.anticipation, +reaching, 6.9)
+  p.roll = change(
+    p.roll,
+    clamp(-lateral * (slip ? 0.11 : 0.052), -0.37, 0.37) + 0.083 * load - 0.16 * chest,
+    4.7,
+  )
+  const shift = -0.105 * load + 0.247 * transfer
+  p.local(p.pelvis, shift - 0.07 * low, 0.51 * shift, 1.1 - 0.32 * p.crouch - 0.242 * low + p.feet.bob)
+  p.feet.support(p)
+  p.anticipation = clamp(p.anticipation + (reaching ? 8.25 : -5.4) * dt, 0, 1)
   const h = p.pelvis.z - p.pos.z
   for (const side of [-1, 1]) {
     const hand = side < 0 ? p.rightHand : p.leftHand
-    p.local(idle, 0.34 + 0.095 * side * step, 0.297 * side, h + 0.054 + 0.072 * side * step)
-    if (slip || duck || hit) idle.lerp(p.local(rear, 0.14, 0.55 * side, h - 0.15), 0.75)
+    p.local(
+      idle,
+      0.32 - 0.16 * side * step,
+      0.3 * side,
+      h + 0.075 - 0.108 * side * step + 0.087 * p.ready,
+    )
+    if (p.evade) idle.lerp(p.local(rear, 0.15, 0.52 * side, h - 0.12), p.evade)
     idle.lerp(p.local(rear, 0.34, 0.226 * side, 0.13), low)
     if (pickup && low > 0.6) {
-      const x = pickup.x - 0.03 * Math.cos(p.yaw) - side * 0.091 * Math.sin(p.yaw)
-      const y = pickup.y - 0.03 * Math.sin(p.yaw) + side * 0.091 * Math.cos(p.yaw)
+      const c = Math.cos(p.heading),
+        s = Math.sin(p.heading)
+      const x = pickup.x - 0.03 * c - side * 0.091 * s
+      const y = pickup.y - 0.03 * s + side * 0.091 * c
       idle.lerp(rear.set(x, y, pickup.z + 0.018), smooth((low - 0.6) / 0.4))
     }
     if (p.anticipation) {
-      const d = p.pocket.clone().sub(p.pos)
-      const yaw = p.yaw
-      const y = clamp(-d.x * Math.sin(yaw) + d.y * Math.cos(yaw), -0.18, 0.18)
-      p.local(rear, 0.5, y + side * 0.095, clamp(d.z, 0.94, 1.56))
+      const d = rear.subVectors(p.pocket, p.pos)
+      const y = clamp(-d.x * Math.sin(p.heading) + d.y * Math.cos(p.heading), -0.2, 0.2)
+      p.local(rear, 0.5, y + side * 0.095, clamp(d.z, 0.89, 1.56))
       idle.lerp(rear, smooth(p.anticipation))
     }
-    if (follow) {
+    // After release the palm keeps travelling along the outgoing tangent
+    // before folding diagonally over the opposite thigh and returning to guard.
+    if (p.follow) {
       if (side < 0) {
-        const cross = smooth((1 - follow) / 0.64)
-        idle.lerp(
-          p.local(rear, 0.61 - 0.23 * cross, -0.2 + 0.45 * cross, h + 0.39 - 0.42 * cross),
-          smooth(follow / 0.54),
-        )
-      } else idle.lerp(p.local(rear, -0.16, 0.38, h - 0.07), follow)
+        const through = smooth((elapsed - 0.008) / 0.186)
+        const reach = 0.008 * (1 - Math.exp(-elapsed / 0.008))
+        rear.copy(p.releaseHand).addScaledVector(p.releaseVelocity, reach)
+        rear.lerp(p.local(axis, 0.405, 0.135, h - 0.055), through)
+      } else p.local(rear, -0.018, 0.36, h + 0.055)
+      idle.lerp(rear, smooth(p.follow / 0.34))
     }
-    if (!hand.lengthSq()) hand.copy(idle)
-    else hand.add(idle.sub(hand).clampLength(0, 6.5 * dt))
-    const shoulder = p.shoulder(rear, side)
-    hand.sub(shoulder).clampLength(0, 0.682).add(shoulder)
+    if (!hand.lengthSq() || (side < 0 && p.follow)) hand.copy(idle)
+    else hand.add(idle.sub(hand).clampLength(0, 7.2 * dt))
+    reachable(p, hand, side)
   }
 }
 
-export function grip(p: Robot, ball: V, amount: number) {
-  const c = Math.cos(p.yaw),
-    s = Math.sin(p.yaw)
-  p.rightHand.set(ball.x - 0.03 * c + 0.091 * s, ball.y - 0.03 * s - 0.091 * c, ball.z)
-  p.leftHand.lerp(idle.set(ball.x - 0.03 * c - 0.091 * s, ball.y - 0.03 * s + 0.091 * c, ball.z), amount)
+// Cached in the carrier's frame. Acquiring possession preserves both palms
+// and the actual ball offset from the catch or pickup on the preceding tick.
+function relative(p: Robot, v: V, out: V) {
+  const c = Math.cos(p.heading),
+    s = Math.sin(p.heading)
+  const dx = v.x - p.pos.x,
+    dy = v.y - p.pos.y
+  out.set(c * dx + s * dy, c * dy - s * dx, v.z - p.pos.z)
 }
 
-export function throwPose(
-  p: Robot,
-  shot: Attack,
-  policy: Policy,
-  ball: V,
-  velocity: V,
-  start: V,
-  held: number,
-  remaining: number,
-) {
-  const raised = shot.style === 'Overhand'
-  const side = raised ? -0.255 : -0.51
-  const high = raised ? 1.69 : 1.12
-  const load = smooth(1 - (remaining - driveTime) / (shot.windup - driveTime))
-  const fake = shot.fake ? Math.sin(Math.PI * clamp((held - 0.45) / 0.44, 0, 1)) : 0
-  p.local(ball, 0.385 - fake * 0.2, -0.09 - fake * 0.205, p.pelvis.z - p.pos.z + 0.12 + 0.245 * fake)
-  ball.lerp(p.local(rear, start.x, start.y, start.z), 1 - smooth(held / (start.z < 0.5 ? 0.235 : 0.32)))
-  p.local(rear, -0.255, side, high)
-  ball.lerp(rear, load)
-  // Sweep outside the shoulder instead of cutting through the chest.
-  const sweep = 0.255 * Math.sin(Math.PI * load)
-  ball.x += sweep * Math.sin(p.yaw)
-  ball.y -= sweep * Math.cos(p.yaw)
-  // Start the overhand lift before the hand passes the shoulder plane.
-  // A purely lateral reach leaves the elbow hinge indeterminate.
-  if (raised) ball.z += 0.19 * Math.sin(Math.PI * load)
-  const u = clamp(1 - remaining / driveTime, 0, 1)
-  if (u > 0) {
-    // Cubic hand drive. The release tangent is the solved launch velocity,
-    // so releasing the grip does not insert a position or speed discontinuity.
-    p.local(release, raised ? 0.69 : 0.65, raised ? -0.24 : -0.37, raised ? 1.57 : 1.17)
-    aim(shot, policy, release, velocity)
-    drive.subVectors(velocity, p.velocity)
-    ball.lerpVectors(rear, release, smooth(u)).addScaledVector(drive, driveTime * u * u * (u - 1))
-    const arc = (raised ? 0.12 : 0.035) * Math.sin(Math.PI * u) ** 2
-    ball.x += arc * Math.sin(p.yaw)
-    ball.y -= arc * Math.cos(p.yaw)
-    if (!raised) ball.z -= 0.045 * Math.sin(Math.PI * u) ** 2
+export class Grip {
+  private right = new V()
+  private left = new V()
+  private offset = new V()
+  private driveStart = new V()
+  private driving = false
+  private lastHand = new V()
+
+  take(p: Robot, ball: V) {
+    this.driving = false
+    relative(p, p.rightHand, this.right)
+    relative(p, p.leftHand, this.left)
+    relative(p, ball, this.offset)
+    this.offset.sub(this.right)
   }
-  // Bring the grip in if standing up or turning would otherwise pull it
-  // outside the rigid arm's reach. Hands stay on the same carried ball.
-  if (held < 0.41) {
-    const shoulder = p.shoulder(rear, -1)
-    const offset = idle.set(
-      0.03 * Math.cos(p.yaw) - 0.091 * Math.sin(p.yaw),
-      0.03 * Math.sin(p.yaw) + 0.091 * Math.cos(p.yaw),
-      0,
+
+  carry(p: Robot, shot: Attack, policy: Policy, ball: V, velocity: V, held: number, remaining: number) {
+    const raised = shot.style === 'Overhand'
+    const load = smooth((shot.windup - remaining) / (shot.windup - driveTime))
+    const pump = shot.fake ? Math.sin(Math.PI * clamp((held - 0.45) / 0.44, 0, 1)) ** 2 : 0
+    const gather = smooth(held / (this.right.z < 0.5 ? 0.31 : 0.24))
+    const h = p.pelvis.z - p.pos.z
+    const free = Math.max(load, pump)
+    const unwind = smooth(1 - remaining / 0.18)
+    const c = Math.cos(p.heading),
+      s = Math.sin(p.heading)
+    const settle = (v: V, start: V, side: number) => {
+      p.local(v, start.x, start.y, start.z)
+      v.lerp(
+        p.local(idle, 0.355 - pump * 0.17, side * 0.091 - 0.09 - pump * 0.18, h + 0.13 + 0.32 * pump),
+        gather,
+      )
+    }
+    settle(p.leftHand, this.left, 1)
+    p.leftHand.lerp(
+      p.local(idle, 0.49 - 0.508 * unwind, 0.28 + 0.08 * unwind, h + 0.36 - 0.305 * unwind),
+      free,
     )
-    shoulder.add(offset)
-    ball.sub(shoulder).clampLength(0, 0.68).add(shoulder)
+    reachable(p, p.leftHand, 1)
+    const hand = p.rightHand
+    settle(hand, this.right, -1)
+    const arc = Math.sin(Math.PI * load)
+    hand.lerp(p.local(idle, -0.446, raised ? -0.429 : -0.59, raised ? 1.765 : 1.4), load)
+    hand.x += s * 0.207 * arc
+    hand.y -= c * 0.207 * arc
+    hand.z += (raised ? 0.16 : 0.035) * arc
+    if (remaining <= driveTime + 1e-8) {
+      if (!this.driving) {
+        this.driving = true
+        this.driveStart.copy(hand)
+        const height = raised
+          ? 1.82 + 0.08 * (shot.height - 1.2)
+          : shot.style === 'Skimmer'
+            ? 1.16
+            : 1.345
+        p.local(p.releaseHand, raised ? 0.687 : 0.613, raised ? -0.227 : -0.467, height)
+        // Commit once. Changes to the target during the last twelve ticks
+        // cannot bend the throw or drag the wrist sideways.
+        const release = idle.copy(p.releaseHand)
+        release.x += c * 0.095
+        release.y += s * 0.095
+        aim(shot, policy, release, p.releaseVelocity, driveTime)
+      }
+      const u = clamp(1 - remaining / driveTime, 0, 1)
+      const end = p.releaseHand,
+        speed = p.releaseVelocity
+      // Hermite drive to one tick before release. Its final tangent is
+      // continued for a full tick, giving an exact discrete launch velocity.
+      const t = Math.min(1, (u * 12) / 11)
+      const duration = driveTime - dt
+      hand.lerpVectors(this.driveStart, idle.copy(end).addScaledVector(speed, -dt), smooth(t))
+      hand.addScaledVector(speed, duration * t * t * (t - 1))
+      const arc = Math.sin(Math.PI * t) ** 2
+      hand.x += s * 0.052 * arc
+      hand.y -= c * 0.052 * arc
+      // Delay the high point until the elbow has led the shoulder turn.
+      // A symmetric arch straightens the elbow early, forcing it to fold
+      // and straighten a second time during the last 60 ms.
+      hand.z += (raised ? 0.91 * t ** 6 : -0.044) * arc
+      if (remaining <= 1e-8) hand.copy(end)
+    }
+    reachable(p, hand, -1)
+    const x = (1 - gather) * this.offset.x + gather * (0.03 + 0.065 * free)
+    const y = (1 - gather) * this.offset.y + gather * 0.091 * (1 - free)
+    const z = (1 - gather) * this.offset.z
+    ball.set(x * c - y * s, x * s + y * c, z)
+    if (gather === 1) ball.setLength(0.095)
+    ball.add(hand)
+    if (remaining <= 1e-8) velocity.copy(hand).sub(this.lastHand).divideScalar(dt)
+    this.lastHand.copy(hand)
+    elbows(p, load)
   }
-  const free = Math.max(load, fake)
-  grip(p, ball, 1 - free)
-  p.rightHand.lerp(
-    idle.copy(ball).addScaledVector(rear.set(Math.cos(p.yaw), Math.sin(p.yaw), 0), -0.095),
-    free,
-  )
-  p.leftHand.lerp(p.local(idle, 0.53 - 0.68 * u, 0.28, 1.32 - 0.35 * u), free)
 }

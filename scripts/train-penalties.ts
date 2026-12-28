@@ -4,19 +4,22 @@ import { fileURLToPath } from 'node:url'
 import { format, resolveConfig } from 'prettier'
 import { control, features, randomSource, type Motor } from '../src/arena/penalties/controller'
 import { Ball, dt } from '../src/arena/penalties/physics'
-import { kickerPose, toe, type Swing } from '../src/arena/penalties/motion'
+import { kickerPose, toe, type Gait, type Swing } from '../src/arena/penalties/motion'
+import { fitGait } from './fit-penalty-gait'
+
+const sessions = 20
 
 // Disable the frame and keeper only when measuring the underlying motor map.
 // Use the same boot sweep, contact mass, drag, gravity and turf as the game.
-function trial(command: Swing) {
+function trial(command: Swing, gait: Gait) {
   const ball = new Ball()
-  ball.strike(toe(kickerPose(0, -dt, command)), toe(kickerPose(0, 0, command)))
+  ball.strike(toe(kickerPose(0, -dt, command, gait)), toe(kickerPose(0, 0, command, gait)))
   for (let tick = 0; !ball.crossing && tick < 150; tick++) ball.advance(undefined, undefined, true)
   if (!ball.crossing) throw new Error('Failed training strike')
   return { ...ball.crossing, bounced: ball.bounced }
 }
 
-function placementError(seed: number, motor?: Motor) {
+function placementError(seed: number, gait: Gait, motor?: Motor) {
   const rng = randomSource(seed)
   let squared = 0
   for (let i = 0; i < 256; i++) {
@@ -29,13 +32,14 @@ function placementError(seed: number, motor?: Motor) {
             lift: (target.z - 0.11) / 11 + 0.1,
             speed: target.speed,
           },
+      gait,
     )
     squared += (target.y - result.y) ** 2 + (target.z - result.z) ** 2
   }
   return Math.sqrt(squared / 256)
 }
 
-function train() {
+function train(gait: Gait) {
   const rng = randomSource(84301)
   const size = features({ y: 0, z: 0, speed: 0 }).length
   const motor: Motor = { yaw: Array(size).fill(0), lift: Array(size).fill(0) }
@@ -46,11 +50,11 @@ function train() {
   )
   const rounds = []
   let best: (Motor & { selectedSession: number; validationRmseM: number }) | undefined
-  for (let session = 1; session <= 20; session++) {
+  for (let session = 1; session <= sessions; session++) {
     let fitted = 0
     for (let i = 0; i < 512; i++) {
-      const command = { yaw: (rng() - 0.5) * 0.68, lift: 0.08 + rng() * 0.3, speed: 14.8 + 4.4 * rng() }
-      const result = trial(command)
+      const command = { yaw: (rng() - 0.5) * 0.68, lift: 0.08 + rng() * 0.3, speed: 14.8 + 5.8 * rng() }
+      const result = trial(command, gait)
       // Bounce creates several solutions for the same low placement.
       if (result.bounced) continue
       const target = { ...result, speed: command.speed }
@@ -66,7 +70,7 @@ function train() {
       }
       fitted++
     }
-    const validationRmseM = placementError(39841, motor)
+    const validationRmseM = placementError(39841, gait, motor)
     rounds.push({ session, fitted, validationRmseM })
     // Regression continues in place. Preserve a copy of the best weights,
     // breaking ties in favour of the earliest checkpoint.
@@ -87,8 +91,8 @@ function train() {
       selectedSession: best.selectedSession,
       validationRmseM: best.validationRmseM,
       testSeed: 57913,
-      baselineTestRmseM: placementError(57913),
-      testRmseM: placementError(57913, best),
+      baselineTestRmseM: placementError(57913, gait),
+      testRmseM: placementError(57913, gait, best),
       rounds,
     },
   }
@@ -100,7 +104,7 @@ async function save(name: string, result: unknown) {
   writeFileSync(filepath, await format(JSON.stringify(result, null, 2), { ...options, filepath }))
 }
 
-async function evaluate() {
+async function evaluate(gait?: Gait) {
   const { Shootout } = await import('../src/arena/penalties/index')
   const outcomes: Record<string, number> = {}
   const games = 100,
@@ -118,7 +122,7 @@ async function evaluate() {
     fastestS = Infinity,
     slowestS = 0
   for (let i = 0; i < games; i++) {
-    const game = new Shootout(8519 + i * 17011)
+    const game = new Shootout(8519 + i * 17011, gait)
     while (game.winner === null && game.clock < 360) game.step()
     if (game.winner === null) throw new Error('Incomplete game ' + i)
     if (game.score[game.winner] <= game.score[1 - game.winner])
@@ -167,10 +171,12 @@ async function evaluate() {
 if (process.argv.includes('--evaluate')) {
   console.log(await evaluate())
 } else {
-  const { checkpoint, report } = train()
+  const motion = fitGait(sessions)
+  const { checkpoint, report } = train(motion.checkpoint)
+  await save('gait.json', motion.checkpoint)
   await save('motor.json', checkpoint)
   // Import the production controller only after exporting the selected weights.
-  const result = { ...report, evaluation: await evaluate() }
+  const result = { ...report, motion: motion.report, evaluation: await evaluate(motion.checkpoint) }
   await save('report.json', result)
   console.log(result)
 }

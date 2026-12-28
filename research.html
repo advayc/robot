@@ -7,7 +7,7 @@
     <title>Experiments and training · Robot</title>
     <meta
       name="description"
-      content="Follow the training runs behind the four robots, basketball and badminton. Explore the earlier physics and motion experiments."
+      content="Follow the training runs behind four robots and six sports. Explore the earlier physics and motion experiments."
     />
     <link rel="canonical" href="https://robots.advay.ca/research" />
     <script type="module" src="/src/site/research.ts"></script>
@@ -31,6 +31,7 @@
         <a href="#simulator" aria-current="true">Simulator</a>
         <a href="#basketball">Basketball</a>
         <a href="#badminton">Badminton</a>
+        <a href="#matches">Match training</a>
       </nav>
       <section class="study" id="simulator" aria-labelledby="sim-title">
         <div>
@@ -69,8 +70,8 @@
         <div>
           <h2 id="basket-title">A second chance at the rim</h2>
           <p>
-            Three controllers trained for five rounds each on a Tesla T4. The browser runs the six players
-            and the ball at 120 Hz.
+            The three original controllers trained for five rounds each on a Tesla T4. The defense trained
+            separately for 20 rounds on CPU. All six players and the ball run at 120 Hz.
           </p>
           <ol class="method">
             <li>
@@ -139,6 +140,27 @@
           </figcaption>
         </figure>
       </section>
+      <section class="study" id="matches" aria-labelledby="match-training-title" hidden>
+        <div>
+          <h2 id="match-training-title">What changed with training?</h2>
+          <p>
+            Choose a sport to see what the controller practiced. The highlighted round supplies the
+            settings you see on court.
+          </p>
+          <figure>
+            <img
+              id="match-photo"
+              width="720"
+              height="405"
+              src="/media/site/arena-table-tennis.webp"
+              alt=""
+              loading="lazy"
+            />
+            <figcaption id="match-finding"></figcaption>
+          </figure>
+        </div>
+        <div class="results" data-run="matches"></div>
+      </section>
       <nav id="showcase" aria-label="Play the sports">
         <a href="/arena"
           ><img
@@ -147,7 +169,7 @@
             width="720"
             height="405"
             loading="lazy"
-          /><span>Play basketball</span></a
+          /><span>3v3 basketball</span></a
         >
         <a href="/arena/badminton-return"
           ><img
@@ -156,7 +178,43 @@
             width="720"
             height="405"
             loading="lazy"
-          /><span>Play badminton</span></a
+          /><span>Badminton singles</span></a
+        >
+        <a href="/arena/table-tennis"
+          ><img
+            src="/media/site/arena-table-tennis.webp"
+            alt=""
+            width="720"
+            height="405"
+            loading="lazy"
+          /><span>Table tennis</span></a
+        >
+        <a href="/arena/volleyball"
+          ><img
+            src="/media/site/arena-volleyball.webp"
+            alt=""
+            width="720"
+            height="405"
+            loading="lazy"
+          /><span>3v3 volleyball</span></a
+        >
+        <a href="/arena/dodgeball"
+          ><img
+            src="/media/site/arena-dodgeball.webp"
+            alt=""
+            width="720"
+            height="405"
+            loading="lazy"
+          /><span>3v3 dodgeball</span></a
+        >
+        <a href="/arena/penalties"
+          ><img
+            src="/media/site/arena-penalties.webp"
+            alt=""
+            width="720"
+            height="405"
+            loading="lazy"
+          /><span>Penalty shootout</span></a
         >
       </nav>
       <section id="archive" aria-labelledby="archive-heading">
@@ -181,7 +239,6 @@
           <summary>Sports drills</summary>
           <div>
             <h4>Basketball</h4>
-            <a href="/arena/basketball">Stationary shooter</a>
             <a href="/arena?mode=contact">Two-hand lift</a>
             <a href="/arena?mode=shot">G1 shooting lab</a>
             <a href="/arena/carry">Carry and release</a>
@@ -189,15 +246,14 @@
           </div>
           <div>
             <h4>Badminton</h4>
-            <a href="/arena/badminton">Mechanical return</a>
             <a href="/arena/humanoid-badminton">Wrist-mounted racket</a>
             <a href="/arena/badminton-return?drill=forehand">Free-grip forehand</a>
           </div>
           <div>
             <h4>Other sports</h4>
-            <a href="/arena/table-tennis">Table tennis</a>
+            <a href="/arena/table-tennis?mode=lab">Free-paddle return</a>
             <a href="/arena/soccer">Soccer ground control</a>
-            <a href="/arena/dodgeball">Dodgeball footwork</a>
+            <a href="/arena/dodgeball/footwork">Dodgeball footwork</a>
             <a href="/humanoid-defense">Volleyball defense</a>
             <a href="/humanoid-pass">Two-touch volleyball</a>
           </div>

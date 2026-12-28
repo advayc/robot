@@ -1,6 +1,6 @@
 # G1 table-tennis practice
 
-Open [Table tennis](https://robots.advay.ca/arena/table-tennis) under
+Open [Table tennis](https://robots.advay.ca/arena/table-tennis?mode=lab) under
 [Experiments](https://robots.advay.ca/research#sports) to replay the
 [staged G1 return](g1-table-tennis-research.md). The exact model hash, source ONNX actor hash, both passive
 material report hashes, nominal measured cold state, and 12 frozen independent
@@ -57,7 +57,7 @@ already slower than 1× here, so no false real-time claim is made. See
 [the core profile](../reports/sports/table-tennis/ui-core-profile.json) for the exact measurements.
 
 The tested Next revision built all 20 static routes available then, including
-`/arena/table-tennis`. Actual Chromium software-rendered browser acceptance
+`/arena/table-tennis?mode=lab`. Actual Chromium software-rendered browser acceptance
 passed the nominal legal return, passive no-score and authentic case-index-8
 miss, real physical grip/recovery and actual table energy, zero external
 network requests or browser errors, and zero mobile horizontal overflow. The

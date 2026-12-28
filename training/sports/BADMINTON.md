@@ -1,7 +1,6 @@
 # Planar badminton return benchmark
 
-Open [Mechanical return](https://robots.advay.ca/arena/badminton) under
-[Experiments](https://robots.advay.ca/research#sports). This drill tests
+The stationary web page has retired. This drill tests
 one stroke from a fixed base. For the two-player MuJoCo court at
 `/arena/badminton-return`, see [badminton singles](../../docs/arena.md#badminton).
 
@@ -85,8 +84,8 @@ node scripts/verify_badminton_wasm.mjs artifacts/sports/badminton/wasm-replay.js
 node --import tsx --test tests/badminton-arena.test.ts
 ```
 
-The replay checks MuJoCo physics. Use `npm run test:badminton` on a built
-site to check the stationary drill in a browser.
+The replay checks MuJoCo physics. Run the numerical checks with
+`node --import tsx --test tests/badminton-arena.test.ts`.
 
 The [planar badminton notebook](../../notebooks/Badminton_learning.ipynb)
 uses CPU MuJoCo and the same pinned dependencies. This trainer has no CUDA

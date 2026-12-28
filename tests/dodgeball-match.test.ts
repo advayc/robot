@@ -106,7 +106,7 @@ test('first to three in complete 3v3 matches, with strikes, evasions, catches an
       velocity.copy(game.velocity)
       game.step()
       const next = game.mode
-      if (prev !== 'break') assert.ok(game.ball.distanceTo(old) < 0.165, 'ball skipped a contact')
+      if (prev !== 'break') assert.ok(game.ball.distanceTo(old) < 25 * dt, 'ball skipped a contact')
       assert.ok(game.ball.z >= radius - 1e-10)
       if (prev === 'live' && next === 'live') {
         assert.ok(Math.abs(game.velocity.z - velocity.z + gravity * dt) < 1e-9)
@@ -117,7 +117,16 @@ test('first to three in complete 3v3 matches, with strikes, evasions, catches an
         assert.ok(holder.rightHand.distanceTo(game.ball) < 0.105)
         assert.ok(holder.rightHand.distanceTo(holder.shoulder(shoulder, -1)) < 0.685)
         assert.ok(game.velocity.x * holder.sign > 0)
-        assert.ok(game.velocity.length() > 13 && game.velocity.length() < 19)
+        assert.ok(game.velocity.length() > 16.8 && game.velocity.length() < 24.31)
+        assert.ok(Math.abs(game.velocity.length() - game.attack.speed) < 1e-7)
+        const lastHand = lastHands[holder.id]
+        const gripVelocity = holder.rightHand.clone().sub(lastHand).divideScalar(dt)
+        const ballVelocity = game.ball.clone().sub(old).divideScalar(dt)
+        assert.ok(gripVelocity.distanceTo(game.velocity) < 1e-8)
+        assert.ok(ballVelocity.distanceTo(game.velocity) < 1e-8)
+        assert.equal(holder.leftFoot.z, 0)
+        const stance = holder.leftFoot.clone().sub(holder.rightFoot)
+        assert.ok(stance.dot(game.velocity.clone().normalize()) > 0.3)
         seen.add(game.attack.style)
         cocked = false
       }
@@ -126,7 +135,7 @@ test('first to three in complete 3v3 matches, with strikes, evasions, catches an
         assert.ok(p.active && game.attack.target.active && p.team !== game.attack.target.team)
         const dx = p.rightHand.x - p.pos.x,
           dy = p.rightHand.y - p.pos.y
-        if (dx * Math.cos(p.yaw) + dy * Math.sin(p.yaw) < -0.18) cocked = true
+        if (dx * Math.cos(p.heading) + dy * Math.sin(p.heading) < -0.18) cocked = true
         assert.ok(p.rightHand.distanceTo(game.ball) < 0.161)
         if (prev === 'live') {
           caught++
@@ -155,7 +164,10 @@ test('first to three in complete 3v3 matches, with strikes, evasions, catches an
           }
         }
         active[p.id] = p.active
-        if (prev !== 'break') assert.ok(lastHands[p.id].distanceTo(p.rightHand) < 0.17)
+        if (prev !== 'break') {
+          const limit = p === holder && (prev === 'held' || p.follow > 0.5) ? 24.4 : 10.5
+          assert.ok(lastHands[p.id].distanceTo(p.rightHand) < limit * dt)
+        }
         lastHands[p.id].copy(p.rightHand)
         if (!p.active) continue
         assert.ok(-p.sign * p.pos.x >= 0.55 && Math.abs(p.pos.x) <= limitX)
@@ -196,7 +208,7 @@ test('seeded public games agree tick for tick through the opening exchanges', ()
   assert.deepEqual(a.players, b.players)
 })
 
-test('the G1 rig keeps its throwing palm at the ball and its elbow on a continuous path', () => {
+function createRigs(game: Dodgeball) {
   const manifest = JSON.parse(readFileSync('public/embodiments/g1.json', 'utf8')) as {
     renderedBodies: string[]
   }
@@ -205,18 +217,21 @@ test('the G1 rig keeps its throwing palm at the ball and its elbow on a continuo
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'document')
   const context: object = new Proxy({}, { get: () => () => context })
   const canvas = { getContext: () => context }
-  let rig: MatchAthlete
   try {
     Object.defineProperty(globalThis, 'document', {
       configurable: true,
       value: { createElement: () => canvas },
     })
-    rig = new MatchAthlete(parts, 0, 1)
+    return game.players.map((p) => new MatchAthlete(parts, p.team, p.id + 1))
   } finally {
     if (previous) Object.defineProperty(globalThis, 'document', previous)
     else Reflect.deleteProperty(globalThis, 'document')
   }
+}
+
+test('the G1 rig keeps its throwing palm at the ball and its elbow on a continuous path', () => {
   const game = new Dodgeball(9)
+  const rigs = createRigs(game)
   const elbow = new V()
   let winding = false,
     throws = 0,
@@ -229,6 +244,7 @@ test('the G1 rig keeps its throwing palm at the ball and its elbow on a continuo
       continue
     }
     const p = game.thrower
+    const rig = rigs[p.id]
     rig.pose(p, game.clock)
     const joint = rig.links.get('right_elbow_link')!.position
     if (winding) assert.ok(joint.distanceTo(elbow) < 0.19, 'right elbow flipped at ' + game.clock)
@@ -247,7 +263,15 @@ test('the G1 rig keeps its throwing palm at the ball and its elbow on a continuo
 })
 
 test('the shipped controller matches the fitted parameters and wins on paired seeds', () => {
-  assert.equal(report.history.length, 20)
+  assert.equal(report.history.length, 24)
+  assert.equal(report.trainingGames, 864)
+  const { totals, motion } = report.evaluation.selfPlay
+  assert.equal(motion.oppositeFootPlants, totals.throws)
+  assert.equal(motion.maxGroundedFootTravelM, 0)
+  assert.equal(motion.maxHandVelocityErrorMps, 0)
+  assert.equal(motion.maxBallVelocityErrorMps, 0)
+  assert.ok(motion.overhandMeanMps > 20 && motion.meanFirstFollowThroughMps > 12)
+  assert.ok(totals.Overhand > totals.throws / 2)
   assert.deepEqual(report.history.at(-1)?.policy, trained)
   assert.deepEqual(report.baseline, baseline)
   assert.notDeepEqual(trained, baseline)
@@ -264,31 +288,218 @@ test('the shipped controller matches the fitted parameters and wins on paired se
 })
 
 test('sidestepping, ducking and jumping each clear a throw that would strike a stationary robot', () => {
-  const game = new Dodgeball(1)
   const saves = new Set<string>()
-  let frozen: Robot | undefined
-  let wouldHit = false
-  while (game.clock < 25 && game.winner === null) {
-    const mark = game.attack.target
-    const prev = game.mode
-    game.step()
-    if (game.mode === 'live') {
-      if (!frozen && ['slip', 'jump', 'duck'].includes(mark.defense)) {
-        // Carry an inert copy beside the live game. It never changes the ball.
-        frozen = new Robot(mark.id)
-        for (const key of ['pos', 'pelvis', 'leftHand', 'rightHand'] as const) frozen[key].copy(mark[key])
-        for (const key of ['crouch', 'yaw', 'lean', 'roll'] as const) frozen[key] = mark[key]
-        frozen.defense = mark.defense
+  for (const seed of [1, 9, 143, 8519, 25530, 42541]) {
+    const game = new Dodgeball(seed)
+    let frozen: Robot | undefined
+    let wouldHit = false
+    while (game.winner === null && game.clock < 300 && saves.size < 3) {
+      const mark = game.attack.target
+      const prev = game.mode
+      game.step()
+      if (game.mode === 'live') {
+        if (!frozen && ['slip', 'jump', 'duck'].includes(mark.defense)) {
+          // Carry an inert copy beside the live game. It never changes the ball.
+          frozen = new Robot(mark.id)
+          for (const key of [
+            'pos',
+            'pelvis',
+            'leftHand',
+            'rightHand',
+            'leftFoot',
+            'rightFoot',
+            'rightElbow',
+            'leftElbow',
+          ] as const)
+            frozen[key].copy(mark[key])
+          for (const key of ['crouch', 'yaw', 'heading', 'torsoYaw', 'lean', 'roll'] as const)
+            frozen[key] = mark[key]
+          frozen.defense = mark.defense
+        }
+        if (frozen && contact(frozen, game.ball, game.velocity)) wouldHit = true
+      } else if (prev === 'live') {
+        if (frozen && wouldHit && game.phase === 'Evaded') {
+          assert.ok(mark.active)
+          saves.add(frozen.defense)
+        }
+        frozen = undefined
+        wouldHit = false
       }
-      if (frozen && contact(frozen, game.ball, game.velocity)) wouldHit = true
-    } else if (prev === 'live') {
-      if (frozen && wouldHit && game.phase === 'Evaded') {
-        assert.ok(mark.active)
-        saves.add(frozen.defense)
-      }
-      frozen = undefined
-      wouldHit = false
     }
   }
   assert.deepEqual([...saves].sort(), ['duck', 'jump', 'slip'])
+})
+
+test('all six players keep stance feet still through shuffles, changes of direction and pickups', () => {
+  const game = new Dodgeball(8519)
+  const rigs = createRigs(game)
+  const previous = game.players.map((p) => ({
+    leftAnkle: new V(),
+    rightAnkle: new V(),
+    yaw: p.yaw,
+    torso: p.torsoYaw,
+    turn: p.turnRate,
+    leftFoot: p.leftFoot.clone(),
+    rightFoot: p.rightFoot.clone(),
+    pelvis: p.pelvis.clone(),
+    leftHand: p.leftHand.clone(),
+    steps: 0,
+  }))
+  let grounded = 0
+  while (game.winner === null && game.clock < 90) {
+    const prior = game.mode
+    game.step()
+    for (const p of game.players) {
+      const old = previous[p.id]
+      if (prior !== 'break' && !p.out) {
+        assert.ok(Math.abs(p.yaw - old.yaw) <= 5.5 * dt)
+        assert.ok(Math.abs(p.torsoYaw - old.torso) <= 11 * dt)
+        assert.ok(Math.abs(p.turnRate - old.turn) <= 34.01 * dt)
+        assert.ok(p.pelvis.distanceTo(old.pelvis) < 11 * dt)
+        assert.ok(p.leftHand.distanceTo(old.leftHand) < 9 * dt)
+        const rig = rigs[p.id]
+        const checkRig = game.clock <= 15
+        if (checkRig) rig.pose(p, game.clock)
+        for (const side of ['left', 'right'] as const) {
+          const foot = p[`${side}Foot`]
+          const before = old[`${side}Foot`]
+          const contact = foot.z === 0 && before.z === 0
+          if (contact) {
+            assert.equal(foot.distanceTo(before), 0)
+            grounded++
+          }
+          if (checkRig) {
+            const ankle = rig.links.get(side + '_ankle_roll_link')!.position
+            const last = old[`${side}Ankle`]
+            if (contact && last.lengthSq()) assert.ok(ankle.distanceTo(last) < 1e-5)
+            last.copy(ankle)
+            assert.ok(rig.palm(side).distanceTo(p[`${side}Hand`]) < 0.012)
+          }
+          if (before.z > 0 && foot.z === 0) old.steps++
+          assert.ok(foot.distanceTo(before) < 19 * dt)
+        }
+      }
+      old.yaw = p.yaw
+      old.torso = p.torsoYaw
+      old.turn = p.turnRate
+      old.leftFoot.copy(p.leftFoot)
+      old.rightFoot.copy(p.rightFoot)
+      old.leftHand.copy(p.leftHand)
+      old.pelvis.copy(p.pelvis)
+    }
+  }
+  assert.ok(grounded > 10000)
+  assert.ok(previous.every((p) => p.steps > 10))
+})
+
+test('overarm throws load the rear hip, lead with the elbow, then follow across the planted leg', () => {
+  const game = new Dodgeball(9)
+  let measured = 0
+  const samples: { hip: number; waist: number; chest: number; lead: number; foot: V }[] = []
+  const forward = new V(),
+    delta = new V()
+  while (game.winner === null && game.clock < 90 && measured < 4) {
+    game.step()
+    const p = game.thrower
+    if (game.attack.style !== 'Overhand') continue
+    forward.set(Math.cos(p.heading), Math.sin(p.heading), 0)
+    if (game.mode === 'held') {
+      samples.push({
+        hip: delta.subVectors(p.pelvis, p.pos).dot(forward),
+        waist: p.yaw - p.heading,
+        chest: p.torsoYaw - p.heading,
+        lead: delta.subVectors(p.rightElbow, p.rightHand).dot(forward),
+        foot: p.leftFoot.clone(),
+      })
+      continue
+    }
+    if (!samples.length || game.mode !== 'live') continue
+    assert.ok(game.ball.z > 1.78 && game.velocity.length() > 18.8)
+    const loaded = samples.at(-25)!
+    const opening = samples.at(-18)!
+    assert.ok(loaded.hip < -0.08 && loaded.chest < -0.9)
+    assert.ok(opening.waist > loaded.waist + 0.08)
+    assert.ok(opening.chest < -0.94, 'chest must lag the hip turn')
+    assert.ok(samples.at(-12)!.lead > 0.14)
+    assert.ok(samples.slice(-12).every((frame) => frame.foot.distanceTo(p.leftFoot) < 1e-9))
+    assert.ok(delta.subVectors(p.pelvis, p.pos).dot(forward) > 0.09)
+    assert.ok(p.torsoYaw - p.heading > 0.24)
+    const release = p.rightHand.clone()
+    game.step()
+    assert.ok(delta.subVectors(p.rightHand, release).dot(forward) > 0.085)
+    for (let i = 1; i < 23; i++) game.step()
+    const lateral = new V(-forward.y, forward.x, 0)
+    assert.ok(delta.subVectors(p.rightHand, p.pos).dot(lateral) > 0.08)
+    assert.ok(p.rightHand.z < p.pelvis.z + 0.05)
+    samples.length = 0
+    measured++
+  }
+  assert.equal(measured, 4)
+})
+
+test('overarm drive keeps a bent elbow until the final extension', () => {
+  for (const seed of [35, 38, 100]) {
+    const game = new Dodgeball(seed)
+    const p = game.thrower
+    const shoulder = new V()
+    const angle = () => {
+      p.shoulder(shoulder, -1)
+      return (shoulder.sub(p.rightElbow).angleTo(p.rightHand.clone().sub(p.rightElbow)) * 180) / Math.PI
+    }
+    const drive: number[] = []
+    while (game.mode === 'held' && game.clock < 5) {
+      game.step()
+      drive.push(angle())
+    }
+    assert.equal(game.attack.style, 'Overhand')
+    assert.notEqual(game.velocity.length(), 0)
+    const release = drive.pop()!
+    // A symmetric hand path used to open to 162 degrees, then fold to
+    // 76 degrees, then straighten again, all in less than a tenth of a second.
+    assert.ok(Math.max(...drive.slice(-12)) < 130)
+    assert.ok(release > drive.at(-1)! + 10)
+    game.step()
+    assert.ok(angle() > release + 10)
+  }
+})
+
+test('a late change of target direction cannot steer the wrist or the free ball', () => {
+  const game = new Dodgeball(9)
+  const p = game.thrower
+  while (game.clock < 4 && p.releaseVelocity.lengthSq() === 0) game.step()
+  assert.equal(game.mode, 'held')
+  const expected = p.releaseVelocity.clone()
+  assert.ok(expected.length() > 16)
+  const target = game.attack.target
+  target.pos.y += target.pos.y > 0 ? -2 : 2
+  target.velocity.y *= -1
+  for (let i = 0; i < 12; i++) game.step()
+  assert.equal(game.mode, 'live')
+  assert.ok(game.velocity.distanceTo(expected) < 1e-8)
+  const next = game.ball.clone().addScaledVector(expected, dt)
+  next.z -= (gravity * dt ** 2) / 2
+  game.step()
+  assert.ok(game.ball.distanceTo(next) < 1e-8)
+})
+
+test('the assigned retriever keeps a close race regardless of player order', () => {
+  for (const id of [0, 2]) {
+    const game = new Dodgeball(1)
+    const assigned = game.players[id],
+      rival = game.players[2 - id]
+    game.mode = 'loose'
+    assigned.pos.set(-4, 1, 0)
+    rival.pos.set(-4, -1, 0)
+    game.players[1].pos.set(-7, 3, 0)
+    game.velocity.set(2, 0, 0)
+    game.ball.set(-4, 0.5, 0.55)
+    game.step()
+    assert.equal(assigned.goal.y, game.ball.y)
+    game.ball.y = -0.1
+    game.step()
+    assert.equal(assigned.goal.y, game.ball.y)
+    game.ball.y = -0.8
+    game.step()
+    assert.equal(rival.goal.y, game.ball.y)
+  }
 })

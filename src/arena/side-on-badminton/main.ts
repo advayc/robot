@@ -13,7 +13,17 @@ const feed = el<HTMLSelectElement>('feed'),
   slow = el<HTMLInputElement>('slow'),
   command = el<HTMLInputElement>('command'),
   canvas = el<HTMLCanvasElement>('canvas')
-const cameras: BadmintonCamera[] = ['wide', 'court', 'player', 'orange', 'top', 'shuttle', 'grip-camera']
+const cameras: BadmintonCamera[] = [
+  'wide',
+  'court',
+  'orbit',
+  'follow',
+  'player',
+  'orange',
+  'top',
+  'shuttle',
+  'grip-camera',
+]
 const buttons = ['start', 'pause', 'reset', 'command-run'].map((id) => el<HTMLButtonElement>(id))
 const replay = el<HTMLButtonElement>('replay')
 let view: SideOnBadmintonView | undefined,
@@ -291,7 +301,6 @@ document.addEventListener('visibilitychange', () => {
 for (const camera of cameras)
   el(camera).addEventListener('click', () => {
     view?.setCamera(camera)
-    for (const c of cameras) el(c).setAttribute('aria-pressed', String(camera === c))
   })
 el('coach').addEventListener('submit', (ev) => {
   ev.preventDefault()

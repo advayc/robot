@@ -1,5 +1,5 @@
-import TemplatePage, { pageMetadata } from '../../template-page'
-export const metadata = pageMetadata('dodgeball')
-export default function DodgeballPage() {
-  return <TemplatePage page="dodgeball" />
+import MatchPage, { matchMetadata } from '../match-page'
+export const metadata = matchMetadata('dodgeball')
+export default function Page() {
+  return <MatchPage sport="dodgeball" />
 }

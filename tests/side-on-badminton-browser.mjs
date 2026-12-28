@@ -8,7 +8,7 @@ const server = await preview(),
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
   headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+  args: ['--enable-unsafe-swiftshader'],
 })
 const errors = []
 try {
@@ -119,7 +119,7 @@ try {
   await page.waitForFunction(() => document.querySelector('.arena-diagram img')?.naturalWidth > 0)
   assert.deepEqual(
     (await page.locator('.arena-sports a').allTextContents()).map((t) => t.trim()),
-    ['Basketball', 'Badminton'],
+    ['Basketball', 'Badminton', 'Table tennis', 'Volleyball', 'Dodgeball', 'Penalties'],
   )
   await page.locator('#bd-shuttle').click()
   assert.equal(await page.locator('#bd-shuttle').getAttribute('aria-pressed'), 'true')

@@ -7,7 +7,7 @@ const server = await preview(),
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
   headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+  args: ['--enable-unsafe-swiftshader'],
 })
 const errors = []
 try {
@@ -27,7 +27,48 @@ try {
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`)
   })
-  await page.goto(url + 'arena/table-tennis')
+  await page.goto(url + 'arena/table-tennis?seed=3&drill=rally')
+  const court = page.locator('#court')
+  await page.waitForFunction(() =>
+    ['ready', 'error'].includes(document.querySelector('#match-state')?.dataset.state),
+  )
+  assert.equal(
+    await page.locator('#match-state').getAttribute('data-state'),
+    'ready',
+    await page.locator('#gym-error').textContent(),
+  )
+  assert.equal(await court.getAttribute('data-players'), '2')
+  assert.equal(await court.getAttribute('data-physics-hz'), '480')
+  assert.equal(await page.locator('#tt-format').inputValue(), 'rally')
+  assert.equal(await page.locator('#tt-canvas').count(), 0)
+  await page.locator('#play').click()
+  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'finished')
+  assert.ok(Number(await court.getAttribute('data-hits')) >= 3)
+  const score = () => page.locator('.teams strong').allTextContents()
+  const result = await score()
+  assert.equal(
+    result.map(Number).reduce((a, b) => a + b),
+    1,
+  )
+  await page.locator('#match-replay').click()
+  await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'replay')
+  await page.locator('#play').click()
+  assert.equal(await page.locator('#match-state').getAttribute('data-state'), 'paused')
+  await page.locator('#match-replay').click()
+  assert.deepEqual(await score(), result)
+  await page.locator('#tt-format').selectOption('5')
+  assert.deepEqual(await score(), ['0', '0'])
+  for (const name of ['Follow', 'Overhead', 'Orbit', 'Court']) {
+    await page.getByRole('button', { name, exact: true }).click()
+    assert.equal(await court.getAttribute('data-camera'), name.toLowerCase())
+  }
+  await page.setViewportSize({ width: 320, height: 740 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.setViewportSize({ width: 1280, height: 800 })
+  console.log(
+    'Table tennis singles, scoring, replay, match formats, camera modes and mobile width verified',
+  )
+  await page.goto(url + 'arena/table-tennis?mode=lab')
   await page.waitForFunction(() =>
     ['ready', 'error'].includes(document.querySelector('#tt-status')?.dataset.state),
   )

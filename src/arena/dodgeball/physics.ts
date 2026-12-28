@@ -1,7 +1,9 @@
 import { Vector3 as V } from 'three'
+import { angle, clamp, dt, smooth } from './math'
+import { Footwork } from './footwork'
 import type { AthletePose, Side } from '../match/contract'
 
-export const dt = 1 / 120
+export { angle, clamp, dt, smooth }
 export const gravity = 9.81
 export const radius = 0.0889
 export const mass = 0.14
@@ -9,13 +11,6 @@ export const robotMass = 48
 export const court = { length: 16, width: 9 }
 export const limitX = court.length / 2 - 0.42
 export const limitY = court.width / 2 - 0.42
-export const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
-export const smooth = (v: number) => {
-  v = clamp(v, 0, 1)
-  return v * v * (3 - 2 * v)
-}
-export const angle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
-
 export function randomSource(seed: number) {
   return () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
@@ -32,6 +27,22 @@ export class Robot implements AthletePose {
   readonly goal = new V()
   readonly leftHand = new V()
   readonly rightHand = new V()
+  readonly rightElbow = new V()
+  readonly leftElbow = new V()
+  readonly rightFoot = new V()
+  readonly leftFoot = new V()
+  readonly feet = new Footwork()
+  readonly releaseHand = new V()
+  readonly releaseVelocity = new V()
+  rightFootPitch = 0
+  leftFootPitch = 0
+  rightFootYaw = 0
+  leftFootYaw = 0
+  torsoYaw = 0
+  heading = 0
+  turnRate = 0
+  ready = 0
+  evade = 0
   readonly pocket = new V()
   readonly pelvis = new V()
   yaw = 0
@@ -55,18 +66,28 @@ export class Robot implements AthletePose {
     this.sign = this.team === 0 ? 1 : -1
   }
 
-  local(v: V, forward: number, left: number, z: number) {
-    const c = Math.cos(this.yaw),
-      s = Math.sin(this.yaw)
+  local(v: V, forward: number, left: number, z: number, yaw = this.heading) {
+    const c = Math.cos(yaw),
+      s = Math.sin(yaw)
     return v.set(this.pos.x + c * forward - s * left, this.pos.y + s * forward + c * left, this.pos.z + z)
   }
 
   // Acceleration-limited ground motion. Airborne players cannot change their trajectory.
-  move(facing: V, speed: number, accel: number) {
+  move(facing: V, speed: number, accel: number, lock = false) {
     const p = this.pos
     const dx = this.goal.x - p.x,
       dy = this.goal.y - p.y
-    const gain = Math.min(7, speed / Math.max(0.001, Math.hypot(dx, dy)))
+    // Brake ahead of the goal. The final proportional term approaches a
+    // standing position without overshooting into a second corrective step.
+    const distance = Math.max(0.001, Math.hypot(dx, dy))
+    // A full sprint needs the feet under the line of travel. During a
+    // pivot shuffle into position, then lengthen the stride when aligned.
+    const alignment = (dx * Math.cos(this.heading) + dy * Math.sin(this.heading)) / distance
+    const pace =
+      this.defense === 'slip'
+        ? speed
+        : Math.min(speed, 2.35 + 2 * smooth(alignment) * (1 - smooth(Math.abs(this.turnRate) / 4.9)))
+    const gain = Math.min(5.8, pace / distance, Math.sqrt((1.7 * accel) / distance))
     const vx = dx * gain - this.velocity.x,
       vy = dy * gain - this.velocity.y
     const weight = Math.min(1, (dt * accel) / Math.max(0.001, Math.hypot(vx, vy)))
@@ -83,8 +104,10 @@ export class Robot implements AthletePose {
     }
     p.addScaledVector(this.velocity, dt)
     this.bound()
-    const turn = angle(Math.atan2(facing.y - p.y, facing.x - p.x) - this.yaw)
-    this.yaw += clamp(turn, -6.2 * dt, 6.2 * dt)
+    const turn = angle(Math.atan2(facing.y - p.y, facing.x - p.x) - this.heading)
+    const desired = lock ? 0 : clamp(turn * 8, -4.9, 4.9)
+    this.turnRate += clamp(desired - this.turnRate, -34 * dt, 34 * dt)
+    this.heading += this.turnRate * dt
     this.landing = Math.max(0, this.landing - dt)
     this.follow = Math.max(0, this.follow - dt)
   }
@@ -97,10 +120,13 @@ export class Robot implements AthletePose {
     const z = side * 0.2081 * Math.sin(this.roll) + up * Math.cos(this.roll)
     const c = Math.cos(this.yaw),
       s = Math.sin(this.yaw)
+    const cx = Math.cos(this.torsoYaw),
+      sx = Math.sin(this.torsoYaw)
+    const tilt = 0.055 * Math.sin(this.roll)
     return v.set(
-      this.pelvis.x + c * (reach - 0.006) - s * y,
-      this.pelvis.y + s * (reach - 0.006) + c * y,
-      this.pelvis.z + 0.055 + z,
+      this.pelvis.x - c * 0.006 + s * tilt + cx * reach - sx * y,
+      this.pelvis.y - s * 0.006 - c * tilt + sx * reach + cx * y,
+      this.pelvis.z + 0.055 * Math.cos(this.roll) + z,
     )
   }
 
@@ -134,27 +160,41 @@ export function contact(p: Robot, ball: V, velocity: V): Contact | null {
   if (
     p.defense === 'catch' &&
     Math.max(left, right) <= (radius + 0.071) ** 2 &&
-    velocity.distanceToSquared(p.velocity) < 17.6 ** 2 &&
+    velocity.distanceToSquared(p.velocity) < 20.65 ** 2 &&
     velocity.x * Math.cos(p.yaw) + velocity.y * Math.sin(p.yaw) < -2
   )
     return 'catch'
 
-  const height = p.pelvis.z - p.pos.z
   const lateral = -Math.sin(p.roll),
     lean = Math.sin(p.lean),
     up = Math.cos(p.lean) * Math.cos(p.roll)
-  const torso = (v: V, dz: number) => p.local(v, dz * lean, dz * lateral, height + dz * up)
+  const torso = (v: V, dz: number) => {
+    const c = Math.cos(p.torsoYaw),
+      s = Math.sin(p.torsoYaw)
+    const side = lateral * Math.cos(p.lean)
+    return v.set(
+      p.pelvis.x + dz * (c * lean - s * side),
+      p.pelvis.y + dz * (s * lean + c * side),
+      p.pelvis.z + dz * up,
+    )
+  }
   if (intersects(ball, p.pelvis, torso(a, 0.385), 0.206)) return { part: 'body', normal: normal.clone() }
   if (intersects(ball, torso(a, 0.47), torso(b, 0.68), 0.152))
     return { part: 'head', normal: normal.clone() }
   for (const side of [-1, 1]) {
     const hand = side < 0 ? p.rightHand : p.leftHand
-    if (intersects(ball, p.shoulder(a, side), hand, 0.051))
+    const elbow = side < 0 ? p.rightElbow : p.leftElbow
+    const bend = elbow.lengthSq() ? elbow : hand
+    if (intersects(ball, p.shoulder(a, side), bend, 0.051) || intersects(ball, bend, hand, 0.051))
       return { part: 'hand', normal: normal.clone() }
-    p.local(a, 0, side * 0.14, height - 0.13)
-    p.local(b, 0.055 + 0.24 * p.crouch, side * 0.19, height * 0.48)
+    const foot = side < 0 ? p.rightFoot : p.leftFoot
+    p.local(a, 0, side * 0.16, p.pelvis.z - p.pos.z - 0.13, p.yaw)
+    b.lerpVectors(a, foot, 0.5)
+    const bendKnee = 0.075 + 0.21 * p.crouch
+    b.x += Math.cos(p.yaw) * bendKnee
+    b.y += Math.sin(p.yaw) * bendKnee
     if (intersects(ball, a, b, 0.094)) return { part: 'leg', normal: normal.clone() }
-    p.local(a, -0.04, side * 0.21, 0.084)
+    a.copy(foot).z += 0.084
     if (intersects(ball, a, b, 0.077)) return { part: 'leg', normal: normal.clone() }
   }
   return null
