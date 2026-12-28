@@ -137,6 +137,13 @@ test('one free shuttle crosses between independently actuated players until the 
       assert.ok(max[i + 1] - min[i + 1] > 0.75, 'both players move from deep to short shots')
       assert.ok(max[i + 2] - min[i + 2] > 0.032, 'knees absorb the plant')
     }
+    // In rally.xml the depth slides start 1.96 m from the net and run
+    // toward it. Measure the retreat on the body, independently of playback.
+    assert.ok(1.96 - Math.min(min[1], min[4]) > 3.25, 'a deep lift pulls the defender back')
+    assert.ok(
+      r.contacts.some((c) => c.stroke === 'lift' && c.exitSpeed > 11.8),
+      'the racket must actually accelerate the shuttle on the deep return',
+    )
     assert.ok(
       travel.every((metres) => metres > 5),
       'both players cover five metres in the opening point',

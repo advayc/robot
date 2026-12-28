@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import load from '@mujoco/mujoco'
 import { createRally, DRILLS, TARGETS } from '../src/arena/side-on-badminton/rally.js'
+import singles from '../src/arena/side-on-badminton/singles.json' with { type: 'json' }
+import fit from '../reports/sports/badminton-learning/rally/singles-fit.json' with { type: 'json' }
 import {
   runSession,
   trialCount,
@@ -14,6 +16,17 @@ import {
 } from '../src/arena/side-on-badminton/training-loop'
 
 const session: Session = { mode: 'train', drill: 'drive', seed: 91, count: 18, policies: {} }
+
+test('singles ships the selected checkpoint from paired full-point searches', () => {
+  assert.equal(fit.rounds.length, 20)
+  assert.equal(new Set(fit.rounds.map((r) => r.seed)).size, fit.rounds.length)
+  for (const { rewards, winner } of fit.rounds) {
+    assert.equal(rewards.length, 3)
+    assert.equal(winner.reward, Math.max(...rewards))
+  }
+  assert.deepEqual(singles, fit.rounds[fit.selectedRound - 1].winner.params)
+})
+
 const landing = (x: number, y: number) => ({
   landing: [x, y, 0],
   contacts: [],

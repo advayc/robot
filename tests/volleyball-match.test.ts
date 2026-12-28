@@ -1,0 +1,234 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import type { Point, Side } from '../src/arena/match/contract'
+import { createGame, Volleyball } from '../src/arena/volleyball'
+import {
+  advance,
+  court,
+  descent,
+  dt,
+  facing,
+  landing,
+  launch,
+  netFault,
+  other,
+  point,
+  predict,
+  radius,
+  won,
+} from '../src/arena/volleyball/flight'
+import { Athlete, atPalm, contactFraction, type Stroke } from '../src/arena/volleyball/motion'
+import exported from '../src/arena/volleyball/policy.json'
+import report from '../src/arena/volleyball/training.json'
+
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)
+
+test('a free serve follows the same drag and gravity model as the intercept predictor', () => {
+  const origin = point(-7.3, -1.2, 2.575)
+  const target = point(6.05, 2.88, radius)
+  const duration = 142 * dt
+  const v = launch(origin, target, duration)
+  const p = { ...origin },
+    velocity = { ...v }
+  const t = descent(origin, v, 1.05)
+  assert.ok(t > 0 && t < duration)
+  assert.ok(Math.abs(predict(origin, v, t).z - 1.05) < 0.001)
+  for (let step = 1; step <= 142; step++) {
+    advance(p, velocity)
+    assert.ok(distance(p, predict(origin, v, step * dt)) < 1e-9)
+  }
+  assert.ok(distance(p, target) < 1e-9)
+  assert.ok(velocity.x < v.x && velocity.z < 0)
+})
+
+test('swept tests distinguish blocks, clearances, tape, and antenna faults', () => {
+  const high = court.netHeight + radius + 0.01
+  assert.equal(netFault(point(-0.2, 1, high), point(0.2, 1, high)), null)
+  assert.equal(netFault(point(-0.2, 0, high - 0.03), point(0.2, 0, high - 0.03)), 'Net')
+  assert.equal(netFault(point(0.15, 0, 1.5), point(-0.15, 0, 1.3)), 'Net')
+  assert.equal(netFault(point(0.15, 4, 3), point(-0.15, 4, 3)), 'Antenna')
+  const t = contactFraction(point(-0.25, 0, 2.5), point(0.25, 0, 2.5), point(0, 0, 2.5))
+  assert.ok(Math.abs(t - 0.194) < 1e-9)
+  assert.ok(contactFraction(point(-0.25, 0, 2.5), point(0.25, 0, 2.5), point(0, 0.16, 2.5)) > 1)
+})
+
+test('lines count in, a touch out loses the rally, and extended games have no cap', () => {
+  assert.deepEqual(landing(point(-7, -4, radius), 0), { winner: 1, out: false })
+  assert.deepEqual(landing(point(7, 4, radius), 1), { winner: 0, out: false })
+  assert.deepEqual(landing(point(7.001, 3, radius), 0), { winner: 1, out: true })
+  assert.deepEqual(landing(point(-4, -4.001, radius), 1), { winner: 0, out: true })
+  assert.equal(won([14, 0], 0), false)
+  assert.equal(won([15, 13], 0), true)
+  assert.equal(won([15, 14], 0), false)
+  assert.equal(won([31, 32], 1), false)
+  assert.equal(won([31, 33], 1), true)
+})
+
+test('same seeds produce identical matches and distinct seeds produce different serves', () => {
+  const a = createGame(7),
+    b = createGame(7),
+    c = createGame(11)
+  for (let i = 0; i < 210; ++i) {
+    a.step()
+    b.step()
+    c.step()
+  }
+  assert.equal(a.clock, 210 / 120)
+  assert.deepEqual(a, b)
+  assert.notDeepEqual(a.ball, c.ball)
+})
+
+test('a late dig cannot reach through the torso to intercept a ball behind it', () => {
+  for (const team of [0, 1] as const) {
+    const p = new Athlete(team, 0)
+    const f = facing(team)
+    p.pos.x = -4 * f
+    const ball = point(p.pos.x - 0.12 * f, 0, 0.83)
+    p.prepare('Dig', ball, 1, 0.9)
+    p.pose(1, ball, false)
+    for (const palm of [p.leftHand, p.rightHand]) {
+      assert.ok(f * (palm.x - p.pos.x) > 0)
+      assert.equal(atPalm(ball, palm), false)
+    }
+  }
+})
+
+test('a tied game at 14 continues through a one-point lead', () => {
+  const game = new Volleyball(20)
+  game.score[0] = game.score[1] = 14
+  let reachedMatchPoint = false
+  while (game.winner === null) {
+    game.step()
+    assert.ok(game.clock < 600)
+    if (game.score[0] + game.score[1] === 29) {
+      reachedMatchPoint = true
+      assert.equal(game.winner, null)
+    }
+  }
+  assert.ok(reachedMatchPoint)
+  assert.equal(game.score[game.winner] - game.score[other(game.winner)], 2)
+})
+
+test('complete games use reachable strokes, legal sequences, rotation, and one point per rally', () => {
+  const strokes = new Set<Stroke>()
+  const reasons = new Set<string>()
+  const servers = new Set<number>()
+  const winners = new Set<Side>()
+  let fastest = 0,
+    longest = 0
+  for (const seed of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+    const g = new Volleyball(seed)
+    assert.equal(g.players.length, 6)
+    let last = g.lastContact
+    let serveTeam = g.serving
+    const server = [1, 4]
+    let points = 0
+    let rally = 0
+    while (g.winner === null) {
+      const before = { ...g.ball }
+      const flight = g.phase !== 'Service' && g.phase !== 'Point'
+      const free = flight && predict(before, g.velocity, dt)
+      g.step()
+      assert.ok(g.clock < 1200 && g.ball.z >= radius)
+      if (free && points === g.score[0] + g.score[1] && g.lastContact?.tick !== g.tick) {
+        assert.ok(distance(g.ball, free) < 1e-9, 'no in-flight steering between actual touches')
+      }
+      if (g.tick % 12 === 0) {
+        for (const p of g.players) {
+          assert.ok(p.pos.x * facing(p.team) < -0.3)
+          assert.ok(p.pos.z >= 0 && p.pos.z <= 0.66)
+          assert.ok(p.crouch >= 0 && p.crouch <= 1)
+          assert.ok(distance(p.shoulder(1), p.leftHand) < 0.686)
+          assert.ok(distance(p.shoulder(-1), p.rightHand) < 0.686)
+          for (const q of g.players) {
+            if (q.id > p.id) assert.ok(distance(p.pos, q.pos) > 0.6, 'separate player stances')
+          }
+        }
+      }
+      const hit = g.lastContact
+      if (hit && hit.tick === g.tick) {
+        const p = g.players[hit.player]
+        ++rally
+        strokes.add(hit.kind)
+        assert.ok(
+          Math.min(distance(hit.position, p.leftHand), distance(hit.position, p.rightHand)) <=
+            radius + 0.048 + 1e-8,
+          'the ball overlaps a reachable palm at impact',
+        )
+        assert.ok(
+          contactFraction(before, hit.position, p.leftHand) <= 1 + 1e-8 ||
+            contactFraction(before, hit.position, p.rightHand) <= 1 + 1e-8,
+          'actual palm intersection',
+        )
+        if (hit.kind === 'Serve') {
+          assert.equal(rally, 1)
+          assert.equal(p.team, serveTeam)
+          assert.equal(p.id, server[p.team])
+          assert.ok(Math.abs(p.pos.x) > court.length / 2)
+          servers.add(p.id)
+        } else {
+          assert.ok(last)
+          assert.notEqual(hit.player, last.player)
+          const same = p.team === g.players[last.player].team
+          if (hit.kind === 'Receive') assert.ok(!same && last.kind === 'Serve')
+          if (hit.kind === 'Dig') assert.ok(!same && (last.kind === 'Spike' || last.kind === 'Block'))
+          if (hit.kind === 'Set') assert.ok(same && (last.kind === 'Receive' || last.kind === 'Dig'))
+          if (hit.kind === 'Block')
+            assert.ok(!same && last.kind === 'Spike' && hit.position.z > court.netHeight)
+          if (hit.kind === 'Spike') {
+            assert.ok(same && last.kind === 'Set')
+            fastest = Math.max(fastest, Math.hypot(hit.velocity.x, hit.velocity.y, hit.velocity.z))
+          }
+        }
+        if (['Serve', 'Block', 'Spike'].includes(hit.kind)) assert.ok(p.pos.z > 0.4)
+        if (hit.kind === 'Dig') assert.ok(p.crouch > 0.9)
+        last = hit
+      }
+      if (g.score[0] + g.score[1] !== points) {
+        assert.equal(g.score[0] + g.score[1], ++points)
+        assert.ok(last && rally > 0)
+        const reason = g.detail.split(' · ')[1]
+        reasons.add(reason)
+        const team = g.players[last.player].team
+        const scorer =
+          reason === 'Net' || reason === 'Antenna' ? other(team) : landing(g.ball, team).winner
+        assert.equal(g.serving, scorer)
+        if (scorer !== serveTeam) server[scorer] = scorer * 3 + ((server[scorer] + 1) % 3)
+        assert.equal(g.winner, won(g.score, scorer) ? scorer : null)
+        serveTeam = scorer
+        longest = Math.max(longest, rally)
+        rally = 0
+        last = null
+      }
+    }
+    winners.add(g.winner)
+    assert.equal(g.stats.Serve, points)
+    assert.ok(won(g.score, g.winner))
+    const end = JSON.stringify(g)
+    for (let i = 0; i < 120; ++i) g.step()
+    assert.equal(JSON.stringify(g), end)
+  }
+  assert.equal(strokes.size, 6)
+  assert.equal(servers.size, 6)
+  assert.equal(winners.size, 2)
+  assert.ok(fastest > 16 && longest >= 12)
+  for (const reason of ['Ace', 'Kill', 'Stuff block', 'Out', 'Net'])
+    assert.ok(reasons.has(reason), reason)
+})
+
+test('the runtime uses the final trained policy and the report separates evaluation seeds', () => {
+  const { training, heldOut } = report
+  assert.equal(training.rounds, 20)
+  assert.equal(training.log.length, 20)
+  assert.equal(training.matches, training.rounds * training.population * training.gamesPerCandidate)
+  assert.deepEqual(training.log.at(-1)?.mean, exported)
+  assert.deepEqual(new Volleyball(1).policy, exported)
+  assert.ok(
+    training.log.every(
+      (round) => round.startSeed + training.gamesPerCandidate <= heldOut.trained.startSeed,
+    ),
+  )
+  assert.equal(heldOut.baseline.startSeed, heldOut.trained.startSeed)
+  assert.equal(heldOut.baseline.games, heldOut.trained.games)
+  assert.ok(heldOut.trained.reward > heldOut.baseline.reward)
+})

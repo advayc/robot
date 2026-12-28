@@ -1,5 +1,5 @@
-// Exercise the actual game loop without a renderer. Training only sees the
-// simplified rollout losses, never these complete games or their outcomes.
+// Exercise the actual game loop without a renderer. None of these seeds
+// participate in fitting or selecting the defensive policy.
 import { writeFileSync } from 'node:fs'
 import { HalfCourt, dt, plays } from '../src/arena/half-court/game'
 
@@ -15,6 +15,14 @@ const finishes = plays.map((name) => ({
   angleDeg: 0,
 }))
 const shotsByPlayer = [0, 0, 0, 0, 0, 0]
+const catches = [
+  { type: 'wing', count: 0, gap: 0, closed: 0 },
+  { type: 'kick-out', count: 0, gap: 0, closed: 0 },
+]
+let jumping = 0,
+  late = 0,
+  shots = 0,
+  challenged = 0
 let completed = 0,
   fullRange = 0,
   fastest = Infinity,
@@ -35,6 +43,25 @@ for (let i = 0; i < games; i++) {
     const last = g.phase
     g.step()
     if (g.phase === last) continue
+    if ((last === 'swing' && g.phase === 'drive') || g.phase === 'flight') {
+      const guards = g.players.filter((p) => p.team !== g.team)
+      const gap = (p: (typeof guards)[number]) => p.pos.distanceTo(g.shooter.pos)
+      if (g.phase === 'drive') {
+        const row = catches[g.passes - 1]
+        const nearest = Math.min(...guards.map(gap))
+        row.count++
+        row.gap += nearest
+        if (nearest < 1.5) row.closed++
+      } else {
+        shots++
+        if (guards.some((p) => p.contest >= 0.75 && gap(p) < 1.5)) challenged++
+        for (const p of guards) {
+          if (p.jump < 0.05 || p.contest < 0.75) continue
+          jumping++
+          if (gap(p) > 2) late++
+        }
+      }
+    }
     const shot = finishes[plays.indexOf(g.play)]
     if (g.phase === 'gather') gather = g.clock
     if (g.phase === 'flight') {
@@ -87,6 +114,18 @@ const report = {
   secondChanceShots,
   kickOutShots,
   kickOutMakes,
+  defense: {
+    catches: catches.map(({ type, count, gap, closed }) => ({
+      type,
+      count,
+      meanGapM: accuracy(gap / count),
+      within1_5m: closed,
+    })),
+    shots,
+    handUpWithin1_5m: challenged,
+    airborneContests: jumping,
+    airborneFurtherThan2m: late,
+  },
   finishes: finishes.map(({ releaseHeightM, releaseFromGatherS, angleDeg, ...s }) => ({
     ...s,
     meanReleaseHeightM: accuracy(releaseHeightM / s.attempts),
@@ -94,5 +133,5 @@ const report = {
     meanElevationDeg: accuracy(angleDeg / s.attempts),
   })),
 }
-writeFileSync('training/half_court/games.json', JSON.stringify(report, null, 2) + '\n')
+writeFileSync(process.argv[2] ?? 'training/half_court/games.json', JSON.stringify(report, null, 2) + '\n')
 if (completed !== games) throw new Error('Some games did not reach a result within 240 s')

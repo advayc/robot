@@ -1,0 +1,45 @@
+# Three-a-side robot volleyball
+
+The arena plays one game to 15. A team needs a two-point lead, including after 14–14. The rally winner serves next. When serve changes sides, the new serving team rotates once. A 14 × 8 m court and a 2.24 m net suit the six scaled G1 athletes.
+
+## How a rally works
+
+The server tosses from its left hand and strikes with the right at the peak of a jump. Two wings cover the backcourt. The nearest wing predicts when the ball will fall to passing height, then accelerates toward that intercept. The middle normally sets to the other wing. If the middle digs a deflection, a wing takes the second touch. Attackers read the block before choosing a line or cross-court shot. The blocker's hands can redirect the ball into a new dig.
+
+[Flight](../src/arena/volleyball/flight.ts) integrates a 0.105 m radius ball at 120 Hz with 9.81 m/s² gravity and linear drag of 0.16 per second. A shot solver sets the outgoing velocity at impact. The ball flies freely between touches. A timed swing requires overlap with a reachable palm at impact. A block uses the ball's swept path through the step to detect contact with either hand. An unsuccessful reach leaves the incoming trajectory intact.
+
+The game sweeps the flight segment against the net and antennas and interpolates the first floor contact before making a line call. A ball landing on a boundary is in. For this format a net collision stops the attack and ends the rally. There are no tape rollovers. The server receives a fresh ball between points.
+
+[Movement](../src/arena/volleyball/motion.ts) drives the shared G1 inverse kinematics with world-space hand targets, yaw, lean, roll, knee loading, and ballistic jumps. It limits reach using the scaled arm links and wrist offset. This is a kinematic sports simulation. Contact impulses, hand shapes and joint targets are modeled, with no torque control, calibrated ball deformation, incidental body contacts or physical robot deployment.
+
+## Training and evaluation
+
+Run from the repository root with Node and the installed project dependencies.
+
+```sh
+node --import tsx scripts/train-volleyball.ts
+node --import tsx scripts/train-volleyball.ts --verify
+node --import tsx --test tests/volleyball-match.test.ts
+```
+
+The first command overwrites the policy and its report. The verification command independently replays all 80 evaluation games and checks every recorded metric without changing files.
+
+The [trainer](../scripts/train-volleyball.ts) runs 20 rounds of cross-entropy search on the same match engine used in the browser. Each round evaluates 12 candidates over four complete games using common seeds and retains the top four to update the sampling distribution. That gives 960 training games on seeds 10000–10079. Both teams use the candidate. Each policy controls the depth and width of serve reception and dig coverage, the shift toward the set, and the blocker's lateral read.
+
+The reward weights successful receives per serve at 40%, digs per spike at 43%, and blocks per spike at 17%. The game credits a block when the hands deflect the shot, even if the attacking team subsequently digs it. A spike can therefore contribute to both ratios. The trained values ship in [policy.json](../src/arena/volleyball/policy.json). The [report](../src/arena/volleyball/training.json) records every round, then separately compares the initial and final policies over the same 40 unseen seeds, 50000–50039.
+
+### Held-out match results
+
+| Measure | Initial positioning | Trained positioning |
+| --- | ---: | ---: |
+| Completed games | 40 | 40 |
+| Points | 1,045 | 1,088 |
+| Successful serve receptions | 86.79% | 99.17% |
+| Digs per 100 spikes | 42.52 | 46.05 |
+| Blocks per 100 spikes | 21.99 | 18.50 |
+| Contacts per point | 5.86 | 6.85 |
+| Longest rally in contacts | 28 | 29 |
+| Mean game time in simulated seconds | 240.95 | 277.77 |
+| Weighted reward | 0.5674 | 0.6262 |
+
+The trained formation returned more serves and dug more attacks per spike. Its block rate fell by 3.49 percentage points. The teams played longer rallies overall. Both sides used the same policy, so these measurements describe rally quality in self-play.

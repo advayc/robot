@@ -1,0 +1,244 @@
+{
+  "rounds": 20,
+  "population": 20,
+  "elites": 5,
+  "trainingPerCandidate": 25,
+  "validation": 100,
+  "calls": [
+    "Jump shot",
+    "Three-pointer",
+    "Layup",
+    "Dunk",
+    "Drive & kick"
+  ],
+  "initial": {
+    "loss": 2.185943,
+    "points": 185,
+    "shots": 97,
+    "meanCatchGapM": 1.506471
+  },
+  "selected": {
+    "round": 8,
+    "policy": {
+      "cushion": 1.398241,
+      "shade": 0.465041,
+      "lead": 0.112897,
+      "trail": 1.243732,
+      "sprint": 4.573202,
+      "brake": 2.741078,
+      "stunt": 0.34612,
+      "sink": 0.524473,
+      "jumpGap": 1.32959,
+      "layupDrop": -0.326329,
+      "dunkDrop": -0.205972
+    },
+    "validation": {
+      "loss": 1.580054,
+      "points": 137,
+      "shots": 99,
+      "meanCatchGapM": 1.376769
+    }
+  },
+  "history": [
+    {
+      "round": 1,
+      "bestTrainingLoss": 1.550301,
+      "validation": {
+        "loss": 2.027578,
+        "points": 180,
+        "shots": 100,
+        "meanCatchGapM": 1.485291
+      }
+    },
+    {
+      "round": 2,
+      "bestTrainingLoss": 1.725447,
+      "validation": {
+        "loss": 1.92469,
+        "points": 170,
+        "shots": 99,
+        "meanCatchGapM": 1.437341
+      }
+    },
+    {
+      "round": 3,
+      "bestTrainingLoss": 1.671099,
+      "validation": {
+        "loss": 1.832495,
+        "points": 163,
+        "shots": 100,
+        "meanCatchGapM": 1.43222
+      }
+    },
+    {
+      "round": 4,
+      "bestTrainingLoss": 1.594688,
+      "validation": {
+        "loss": 1.871196,
+        "points": 166,
+        "shots": 99,
+        "meanCatchGapM": 1.39467
+      }
+    },
+    {
+      "round": 5,
+      "bestTrainingLoss": 1.040047,
+      "validation": {
+        "loss": 1.706635,
+        "points": 152,
+        "shots": 100,
+        "meanCatchGapM": 1.380354
+      }
+    },
+    {
+      "round": 6,
+      "bestTrainingLoss": 1.545301,
+      "validation": {
+        "loss": 1.71162,
+        "points": 146,
+        "shots": 97,
+        "meanCatchGapM": 1.343041
+      }
+    },
+    {
+      "round": 7,
+      "bestTrainingLoss": 1.363857,
+      "validation": {
+        "loss": 1.623408,
+        "points": 140,
+        "shots": 98,
+        "meanCatchGapM": 1.350194
+      }
+    },
+    {
+      "round": 8,
+      "bestTrainingLoss": 1.596123,
+      "validation": {
+        "loss": 1.580054,
+        "points": 137,
+        "shots": 99,
+        "meanCatchGapM": 1.376769
+      }
+    },
+    {
+      "round": 9,
+      "bestTrainingLoss": 1.419277,
+      "validation": {
+        "loss": 1.603947,
+        "points": 140,
+        "shots": 99,
+        "meanCatchGapM": 1.364358
+      }
+    },
+    {
+      "round": 10,
+      "bestTrainingLoss": 1.807595,
+      "validation": {
+        "loss": 1.607669,
+        "points": 140,
+        "shots": 99,
+        "meanCatchGapM": 1.347788
+      }
+    },
+    {
+      "round": 11,
+      "bestTrainingLoss": 0.986885,
+      "validation": {
+        "loss": 1.63388,
+        "points": 140,
+        "shots": 98,
+        "meanCatchGapM": 1.341196
+      }
+    },
+    {
+      "round": 12,
+      "bestTrainingLoss": 1.585196,
+      "validation": {
+        "loss": 1.635862,
+        "points": 140,
+        "shots": 98,
+        "meanCatchGapM": 1.344833
+      }
+    },
+    {
+      "round": 13,
+      "bestTrainingLoss": 1.435499,
+      "validation": {
+        "loss": 1.664713,
+        "points": 140,
+        "shots": 97,
+        "meanCatchGapM": 1.332107
+      }
+    },
+    {
+      "round": 14,
+      "bestTrainingLoss": 1.260801,
+      "validation": {
+        "loss": 1.657259,
+        "points": 140,
+        "shots": 97,
+        "meanCatchGapM": 1.329169
+      }
+    },
+    {
+      "round": 15,
+      "bestTrainingLoss": 1.262827,
+      "validation": {
+        "loss": 1.678814,
+        "points": 142,
+        "shots": 97,
+        "meanCatchGapM": 1.332356
+      }
+    },
+    {
+      "round": 16,
+      "bestTrainingLoss": 1.744826,
+      "validation": {
+        "loss": 1.706508,
+        "points": 144,
+        "shots": 97,
+        "meanCatchGapM": 1.33347
+      }
+    },
+    {
+      "round": 17,
+      "bestTrainingLoss": 1.231956,
+      "validation": {
+        "loss": 1.685036,
+        "points": 142,
+        "shots": 97,
+        "meanCatchGapM": 1.321661
+      }
+    },
+    {
+      "round": 18,
+      "bestTrainingLoss": 1.51314,
+      "validation": {
+        "loss": 1.678243,
+        "points": 142,
+        "shots": 97,
+        "meanCatchGapM": 1.325841
+      }
+    },
+    {
+      "round": 19,
+      "bestTrainingLoss": 1.421405,
+      "validation": {
+        "loss": 1.675241,
+        "points": 142,
+        "shots": 97,
+        "meanCatchGapM": 1.322551
+      }
+    },
+    {
+      "round": 20,
+      "bestTrainingLoss": 1.612537,
+      "validation": {
+        "loss": 1.704108,
+        "points": 142,
+        "shots": 96,
+        "meanCatchGapM": 1.313993
+      }
+    }
+  ]
+}

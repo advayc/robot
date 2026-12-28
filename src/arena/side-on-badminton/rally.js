@@ -10,6 +10,7 @@ import {
 import { overheadSwing, strikeRates } from './smash.js'
 import { soleClearance } from './sole.js'
 import { groundedStroke } from './strokes.js'
+import singles from './singles.json' with { type: 'json' }
 import attack from './smash.json' with { type: 'json' }
 import { block, blockIntercept, BLOCK_PREP, defense, prepareBlock } from './defense.js'
 import {
@@ -75,14 +76,14 @@ export function smashVelocity(p, target) {
   const speed = 13.25 / Math.hypot(1, slope)
   return [speed * slope, speed, clamp(-2.8 + 1.75 * (depth - 1.16), -3.24, -1.9)]
 }
-export function attackAction(p, incoming, target, policy = ZERO) {
+export function attackAction(p, incoming, target, policy = ZERO, attackBias = 0) {
   const outgoing = smashVelocity(p, target)
   const h = infer(attack, [p[2], ...incoming, ...outgoing])
   const a = h.map((x, i) => attack.bias[i] + attack.unit[i] * x)
   return [
     clamp(a[0] + policy.yaw, -0.28, 0.37),
     clamp(a[1] + policy.pitch, -0.08, 0.17),
-    clamp(a[2] + policy.power, 7.3, 10.6),
+    clamp(a[2] + attackBias + policy.power, 7.3, 10.6),
     // Keep both feet inside the tested landing window for the scissor step.
     clamp(a[3], 3.211, 3.22),
   ]
@@ -137,7 +138,7 @@ function aim(p, target, t) {
   }
   return fly(p, v, 0.006).v
 }
-export function predictImpact(position, incoming, outgoing, policy = ZERO) {
+export function predictImpact(position, incoming, outgoing, policy = ZERO, maxSpeed = 6.8) {
   const delta = difference(outgoing, incoming)
   const impulse = norm(delta)
   const n = delta.map((v) => v / impulse)
@@ -151,12 +152,12 @@ export function predictImpact(position, incoming, outgoing, policy = ZERO) {
   return [
     clamp(action[0] + policy.yaw, -0.65, 0.65),
     clamp(action[1] + policy.pitch, -0.1, 1.32),
-    clamp(action[2] + policy.power, 1, 6.8),
+    clamp(action[2] + policy.power, 1, maxSpeed),
   ]
 }
 
 /** @param {Partial<Record<import('./contract').Drill, import('./contract').Policy>>} [presets] */
-export function createRally(engine, xml, presets = calibration.settings) {
+export function createRally(engine, xml, presets = calibration.settings, tactics = singles) {
   const m = engine.MjModel.from_xml_string(xml)
   // Each side has three limited support axes and 29 joint motors. The last
   // six velocities are exclusively the free shuttle's translation and spin.
@@ -532,8 +533,11 @@ export function createRally(engine, xml, presets = calibration.settings) {
       1.075,
     )
     const reachLimit = Math.max(0.001, (travel - plantTime) * (jumping ? 1.03 : counter ? 0.9 : pace))
+    // Brake on a lost retreat instead of driving into a last-second plant.
+    const late = dist > reachLimit + (counter ? 0.05 : 0.115)
+    const reachDistance = late && offset[1] < current[1] ? 0.86 * reachLimit : reachLimit
     const destination = offset.map(
-      (x, j) => current[j] + (x - current[j]) * Math.min(1, reachLimit / Math.max(0.0001, dist)),
+      (x, j) => current[j] + (x - current[j]) * Math.min(1, reachDistance / Math.max(0.0001, dist)),
     )
     const finish = lunge
       ? [-0.042, 0.104]
@@ -551,12 +555,18 @@ export function createRally(engine, xml, presets = calibration.settings) {
       motions[player]?.finish,
       finish,
     )
-    if (dist > reachLimit + (counter ? 0.05 : 0.115)) {
+    if (late) {
       motions[player] = { path, finish, previous, keys: previous?.keys, hit: previous?.hit }
       return false
     }
     if (jumping) {
-      const action = attackAction(p, incoming, local(target, side), player === 0 ? policy : ZERO)
+      const action = attackAction(
+        p,
+        incoming,
+        local(target, side),
+        player === 0 ? policy : ZERO,
+        currentDrill === 'rally' ? tactics.smash : undefined,
+      )
       motions[player] = { ...smash(destination, hit, action), path, target }
       return true
     }
@@ -564,7 +574,13 @@ export function createRally(engine, xml, presets = calibration.settings) {
     const action =
       stroke === 'serve'
         ? serviceAction(v, policy)
-        : predictImpact(rel, incoming, v, player === 0 ? policy : undefined)
+        : predictImpact(
+            rel,
+            incoming,
+            v,
+            player === 0 ? policy : undefined,
+            stroke === 'lift' && !initial ? tactics.power : undefined,
+          )
     const motion = plan(rel, action, false, lunge, stroke === 'serve')
     // Start winding up during the approach. A late backhand can saturate
     // the 5 Nm wrist motor and overshoot the pitch limit.
@@ -674,19 +690,27 @@ export function createRally(engine, xml, presets = calibration.settings) {
   // Leave time to unload the trailing foot. Recovery has less urgency
   // than a timed interception and can use the slower of the two limits.
   function retreatPace(dx, dy, pace, limit) {
+    // Plant the outside foot before transferring the hips across a diagonal lunge.
+    if (dx < -0.6 && dy > 0.6) return Math.min(pace, 1.26)
     if (dy > -0.16) return pace
     if (acrossBody(dx, dy)) return Math.min(pace, limit)
+    if (dy < -0.9) return Math.min(pace, 1.11)
     // On a deep forehand the player must brake before straightening up
     // for the overhead. Keep the final plant under the hip.
     return dx > 0 && dy < -0.45 && Math.hypot(dx, dy) > 1 ? Math.min(pace, 1.26) : pace
   }
   // After a hit, use the opponent's predicted contact time to get back to
   // base. Start in follow-through and leave a short two-foot plant to react.
-  function recover(player, time) {
+  function recover(player, time, blocking = false) {
     const motion = motions[player]
     const from = motion.path.at(-1)[1].slice(0, 2)
-    const close = motion.stroke === 'drop'
-    const delta = [0.46 - from[0], (close ? 0.16 : -0.165) - from[1]]
+    // Follow in behind a drop. Keep the guard within blocking reach on
+    // a short lift, but make room for a deeper overhead after a soft reply.
+    let base = -0.165
+    if (motion.stroke === 'drop') base = 0.16
+    else if (!blocking && motion.stroke === 'lift') base = -0.245
+    else if (!blocking && ['net', 'block', 'clear'].includes(motion.stroke)) base = -tactics.home
+    const delta = [0.46 - from[0], base - from[1]]
     const start = d.time + 0.058,
       end = time - 0.042
     if (end - start < 0.32 || norm(delta) < 0.105) return
@@ -732,7 +756,7 @@ export function createRally(engine, xml, presets = calibration.settings) {
           const dx = sideLine ? (random() < 0.5 ? -1.05 : 1.05) : random() < 0.55 ? -0.32 : 0.45
           const width = 0.5 + dx + jitter(0.09)
           const attack = local([width, 2.83, 0.89], side)
-          recover(1 - player, t)
+          recover(1 - player, t, true)
           if (mount(player, p, v, t, 'smash', attack, 0.4, policy)) prepareBlock(motions[1 - player], t)
           return
         }
@@ -759,7 +783,11 @@ export function createRally(engine, xml, presets = calibration.settings) {
     const attacking = prior >= 7 && random() < Math.min(0.85, 0.14 * (prior - 6))
     const stroke = high ? 'drop' : across ? 'backhand' : p[2] < 1.13 ? 'lift' : 'drive'
     const long = stroke === 'lift'
-    const depth = long ? 2.995 + jitter(0.245) : high ? 0.99 + jitter(0.16) : 2.16 + jitter(0.385)
+    const depth = long
+      ? (last === 'net' ? 3.065 : tactics.deep) + jitter(0.13)
+      : high
+        ? 0.99 + jitter(0.16)
+        : 2.16 + jitter(0.385)
     // After a backhand exchange, play down the line to the open forehand.
     const redirect = last === 'backhand' && stroke === 'backhand'
     const width =
@@ -767,26 +795,30 @@ export function createRally(engine, xml, presets = calibration.settings) {
       (attacking
         ? 1.81 + jitter(0.22)
         : long
-          ? 0.92 + jitter(0.212)
+          ? tactics.width + jitter(0.2)
           : redirect
             ? 1.32 + jitter(0.22)
             : 1.1 + jitter(0.25))
     const target = local([0.5 + width, 1 + depth, long ? 1.525 : 1.13], side)
     const drive = stroke === 'drive'
-    const flight = (long ? 1.23 : high ? 0.91 : drive ? 0.794 : 0.95) + jitter(0.041)
+    const flight =
+      (long ? 1.275 : high ? 0.91 : drive ? 0.794 - tactics.pace : 0.95 - tactics.pace) + jitter(0.041)
     if (last === 'drop' && rel[1] > -0.48 && !across && !attacking) {
       // A soft reply to a tight drop pulls the other player to the net.
-      const net = local([0.55 + jitter(0.74), 1.91 + jitter(0.12), 1.01], side)
-      mount(player, p, v, t, 'net', net, 0.89, policy)
+      const net = local([0.55 + 0.14 * (rel[0] - 0.5) + jitter(0.6), 2.34 + jitter(0.105), 1.01], side)
+      mount(player, p, v, t, 'net', net, 0.885, policy)
       return
     }
     if (last === 'lift' && !attacking && rel[0] > 0.58 && rel[1] > -1.95 && random() < 0.74) {
-      const clear = local([1.43 + jitter(0.23), 3.88 + jitter(0.18), 1.52], side)
+      const clear = local([1.43 + jitter(0.23), 1 + tactics.deep + jitter(0.18), 1.52], side)
       mount(player, p, v, t, 'clear', clear, 1.308, policy)
       return
     }
-    if (long && !attacking && (prior <= 3 || random() < 0.54)) {
-      const short = local([0.46 + jitter(0.22), 2.545 + jitter(0.115), 1.55], side)
+    if (long && !attacking && (prior <= 3 || random() < tactics.shortChance)) {
+      const short = local(
+        [0.46 + jitter(0.22), (last === 'net' ? 2.75 : 2.545) + jitter(0.115), 1.55],
+        side,
+      )
       mount(player, p, v, t, stroke, short, 1.225 + jitter(0.065), policy)
     } else mount(player, p, v, t, stroke, target, flight, policy)
   }

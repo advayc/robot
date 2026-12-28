@@ -1,0 +1,576 @@
+{
+  "device": "CPU · MuJoCo WASM",
+  "pointsPerCandidate": 1,
+  "selectedRound": 6,
+  "initial": {
+    "smash": 0.05,
+    "home": 0.435,
+    "deep": 3.41,
+    "pace": 0.028,
+    "power": 7.86,
+    "width": 0.665,
+    "shortChance": 0.25
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "seed": 3129404317,
+      "rewards": [
+        22.90744,
+        28.90943,
+        22.81285
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.05604,
+          "home": 0.42905,
+          "deep": 3.46483,
+          "pace": 0.02252,
+          "power": 7.82581,
+          "width": 0.62447,
+          "shortChance": 0.18301
+        },
+        "reward": 28.90943,
+        "hits": 9,
+        "travel": 0.74418,
+        "back": 2.13571,
+        "depthM": 3.25393,
+        "speed": 9.1691,
+        "peak": 2474.21857,
+        "joint": 22.23523
+      }
+    },
+    {
+      "round": 2,
+      "seed": 1212333797,
+      "rewards": [
+        19.26044,
+        19.26114,
+        19.26326
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.02,
+          "home": 0.40554,
+          "deep": 3.45892,
+          "pace": 0.021,
+          "power": 7.71349,
+          "width": 0.59629,
+          "shortChance": 0.165
+        },
+        "reward": 19.26326,
+        "hits": 4,
+        "travel": 0.44814,
+        "back": 0.34503,
+        "depthM": 2.52615,
+        "speed": 8.82447,
+        "peak": 915.58392,
+        "joint": 14.78082
+      }
+    },
+    {
+      "round": 3,
+      "seed": 1862335277,
+      "rewards": [
+        25.27044,
+        25.27313,
+        25.22053
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.02,
+          "home": 0.36027,
+          "deep": 3.40568,
+          "pace": 0.021,
+          "power": 7.85446,
+          "width": 0.60519,
+          "shortChance": 0.20016
+        },
+        "reward": 25.27313,
+        "hits": 7,
+        "travel": 0.57555,
+        "back": 1.25803,
+        "depthM": 2.93528,
+        "speed": 9.5589,
+        "peak": 2500.79172,
+        "joint": 19.2283
+      }
+    },
+    {
+      "round": 4,
+      "seed": 2148450421,
+      "rewards": [
+        26.54209,
+        26.43626,
+        26.48895
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.02,
+          "home": 0.36027,
+          "deep": 3.40568,
+          "pace": 0.021,
+          "power": 7.85446,
+          "width": 0.60519,
+          "shortChance": 0.20016
+        },
+        "reward": 26.54209,
+        "hits": 9,
+        "travel": 0.51466,
+        "back": 1.45819,
+        "depthM": 2.82392,
+        "speed": 9.55247,
+        "peak": 2752.38938,
+        "joint": 19.39132
+      }
+    },
+    {
+      "round": 5,
+      "seed": 375205565,
+      "rewards": [
+        26.46895,
+        22.78978,
+        24.9633
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.02,
+          "home": 0.36027,
+          "deep": 3.40568,
+          "pace": 0.021,
+          "power": 7.85446,
+          "width": 0.60519,
+          "shortChance": 0.20016
+        },
+        "reward": 26.46895,
+        "hits": 8,
+        "travel": 0.53347,
+        "back": 1.30174,
+        "depthM": 3.00979,
+        "speed": 9.92406,
+        "peak": 2522.75828,
+        "joint": 19.18488
+      }
+    },
+    {
+      "round": 6,
+      "seed": 1258382853,
+      "rewards": [
+        12.90216,
+        12.90216,
+        13.84727
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.00748,
+          "home": 0.36,
+          "deep": 3.34448,
+          "pace": 0.02408,
+          "power": 7.76916,
+          "width": 0.62455,
+          "shortChance": 0.23341
+        },
+        "reward": 13.84727,
+        "hits": 4,
+        "travel": 0.39879,
+        "back": 0.18686,
+        "depthM": 2.40394,
+        "speed": 7.79968,
+        "peak": 904.41599,
+        "joint": 16.05931
+      }
+    },
+    {
+      "round": 7,
+      "seed": 2041873997,
+      "rewards": [
+        30.37007,
+        28.69431,
+        27.8159
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.00748,
+          "home": 0.36,
+          "deep": 3.34448,
+          "pace": 0.02408,
+          "power": 7.76916,
+          "width": 0.62455,
+          "shortChance": 0.23341
+        },
+        "reward": 30.37007,
+        "hits": 11,
+        "travel": 0.60129,
+        "back": 2.40447,
+        "depthM": 2.85605,
+        "speed": 9.49392,
+        "peak": 2507.86102,
+        "joint": 19.21221
+      }
+    },
+    {
+      "round": 8,
+      "seed": 2505289621,
+      "rewards": [
+        25.1641,
+        25.97548,
+        25.27288
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.0258,
+          "home": 0.36,
+          "deep": 3.32,
+          "pace": 0.021,
+          "power": 7.69883,
+          "width": 0.62837,
+          "shortChance": 0.22483
+        },
+        "reward": 25.97548,
+        "hits": 8,
+        "travel": 0.49662,
+        "back": 1.21805,
+        "depthM": 2.94728,
+        "speed": 9.83311,
+        "peak": 2280.22249,
+        "joint": 19.19385
+      }
+    },
+    {
+      "round": 9,
+      "seed": 207618525,
+      "rewards": [
+        27.861,
+        27.91914,
+        27.9702
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.00743,
+          "home": 0.36,
+          "deep": 3.32,
+          "pace": 0.02493,
+          "power": 7.78643,
+          "width": 0.65806,
+          "shortChance": 0.19374
+        },
+        "reward": 27.9702,
+        "hits": 10,
+        "travel": 0.61908,
+        "back": 1.93464,
+        "depthM": 2.82956,
+        "speed": 8.40846,
+        "peak": 2700.78396,
+        "joint": 16.94144
+      }
+    },
+    {
+      "round": 10,
+      "seed": 1031707941,
+      "rewards": [
+        30.68983,
+        30.61127,
+        30.8145
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.02,
+          "home": 0.36,
+          "deep": 3.33737,
+          "pace": 0.02351,
+          "power": 7.91229,
+          "width": 0.67391,
+          "shortChance": 0.18478
+        },
+        "reward": 30.8145,
+        "hits": 11,
+        "travel": 0.68592,
+        "back": 1.52359,
+        "depthM": 3.1048,
+        "speed": 9.95112,
+        "peak": 2541.19134,
+        "joint": 15.9674
+      }
+    },
+    {
+      "round": 11,
+      "seed": 2079891821,
+      "rewards": [
+        28.08798,
+        28.17274,
+        19.50894
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.00075,
+          "home": 0.36,
+          "deep": 3.36485,
+          "pace": 0.02452,
+          "power": 7.80573,
+          "width": 0.67124,
+          "shortChance": 0.20103
+        },
+        "reward": 28.17274,
+        "hits": 9,
+        "travel": 0.66963,
+        "back": 2.25997,
+        "depthM": 2.89862,
+        "speed": 8.71103,
+        "peak": 2412.48517,
+        "joint": 16.12615
+      }
+    },
+    {
+      "round": 12,
+      "seed": 2755342005,
+      "rewards": [
+        29.26382,
+        29.56799,
+        28.17721
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.02,
+          "home": 0.36399,
+          "deep": 3.3392,
+          "pace": 0.02429,
+          "power": 7.85046,
+          "width": 0.68176,
+          "shortChance": 0.23724
+        },
+        "reward": 29.56799,
+        "hits": 10,
+        "travel": 0.58073,
+        "back": 1.96811,
+        "depthM": 3.25992,
+        "speed": 9.78294,
+        "peak": 2713.58943,
+        "joint": 19.22731
+      }
+    },
+    {
+      "round": 13,
+      "seed": 1079469309,
+      "rewards": [
+        26.99229,
+        22.71827,
+        22.75682
+      ],
+      "winner": {
+        "params": {
+          "smash": -0.02,
+          "home": 0.36399,
+          "deep": 3.3392,
+          "pace": 0.02429,
+          "power": 7.85046,
+          "width": 0.68176,
+          "shortChance": 0.23724
+        },
+        "reward": 26.99229,
+        "hits": 8,
+        "travel": 0.79641,
+        "back": 1.13452,
+        "depthM": 2.7388,
+        "speed": 9.43102,
+        "peak": 2271.871,
+        "joint": 15.97232
+      }
+    },
+    {
+      "round": 14,
+      "seed": 1015178309,
+      "rewards": [
+        25.05771,
+        25.0679,
+        25.06526
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.03384,
+          "home": 0.38166,
+          "deep": 3.32,
+          "pace": 0.0248,
+          "power": 7.7493,
+          "width": 0.6913,
+          "shortChance": 0.20735
+        },
+        "reward": 25.0679,
+        "hits": 8,
+        "travel": 0.58706,
+        "back": 1.02363,
+        "depthM": 2.5226,
+        "speed": 9.25248,
+        "peak": 2361.657,
+        "joint": 19.21884
+      }
+    },
+    {
+      "round": 15,
+      "seed": 731204749,
+      "rewards": [
+        24.8639,
+        24.85868,
+        24.86851
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.02393,
+          "home": 0.36,
+          "deep": 3.32,
+          "pace": 0.02314,
+          "power": 7.66866,
+          "width": 0.69191,
+          "shortChance": 0.19599
+        },
+        "reward": 24.86851,
+        "hits": 7,
+        "travel": 0.60118,
+        "back": 1.59519,
+        "depthM": 2.85469,
+        "speed": 8.50981,
+        "peak": 2274.13116,
+        "joint": 15.96641
+      }
+    },
+    {
+      "round": 16,
+      "seed": 462241237,
+      "rewards": [
+        26.80288,
+        26.71631,
+        26.80201
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.02393,
+          "home": 0.36,
+          "deep": 3.32,
+          "pace": 0.02314,
+          "power": 7.66866,
+          "width": 0.69191,
+          "shortChance": 0.19599
+        },
+        "reward": 26.80288,
+        "hits": 8,
+        "travel": 0.56515,
+        "back": 1.31983,
+        "depthM": 2.89712,
+        "speed": 10.42558,
+        "peak": 2293.33808,
+        "joint": 19.34536
+      }
+    },
+    {
+      "round": 17,
+      "seed": 4195047453,
+      "rewards": [
+        32.06203,
+        28.60934,
+        28.7023
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.02393,
+          "home": 0.36,
+          "deep": 3.32,
+          "pace": 0.02314,
+          "power": 7.66866,
+          "width": 0.69191,
+          "shortChance": 0.19599
+        },
+        "reward": 32.06203,
+        "hits": 11,
+        "travel": 0.81724,
+        "back": 2.20862,
+        "depthM": 3.09076,
+        "speed": 9.66922,
+        "peak": 2229.38842,
+        "joint": 15.98852
+      }
+    },
+    {
+      "round": 18,
+      "seed": 2295642981,
+      "rewards": [
+        24.05984,
+        24.06524,
+        24.09239
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.00235,
+          "home": 0.36,
+          "deep": 3.32,
+          "pace": 0.02205,
+          "power": 7.6059,
+          "width": 0.69082,
+          "shortChance": 0.17138
+        },
+        "reward": 24.09239,
+        "hits": 7,
+        "travel": 0.57279,
+        "back": 1.39808,
+        "depthM": 2.66127,
+        "speed": 8.98868,
+        "peak": 2760.66049,
+        "joint": 18.01665
+      }
+    },
+    {
+      "round": 19,
+      "seed": 3797059501,
+      "rewards": [
+        24.25931,
+        24.25246,
+        24.26854
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.02972,
+          "home": 0.36266,
+          "deep": 3.33151,
+          "pace": 0.0222,
+          "power": 7.61112,
+          "width": 0.69063,
+          "shortChance": 0.165
+        },
+        "reward": 24.26854,
+        "hits": 7,
+        "travel": 0.63107,
+        "back": 1.02532,
+        "depthM": 2.65198,
+        "speed": 8.78981,
+        "peak": 2583.87493,
+        "joint": 16.0562
+      }
+    },
+    {
+      "round": 20,
+      "seed": 2383535349,
+      "rewards": [
+        25.38387,
+        25.3866,
+        25.38274
+      ],
+      "winner": {
+        "params": {
+          "smash": 0.05335,
+          "home": 0.36,
+          "deep": 3.32258,
+          "pace": 0.02287,
+          "power": 7.6,
+          "width": 0.69939,
+          "shortChance": 0.165
+        },
+        "reward": 25.3866,
+        "hits": 10,
+        "travel": 0.4855,
+        "back": 0.82166,
+        "depthM": 2.36621,
+        "speed": 8.54336,
+        "peak": 2627.38361,
+        "joint": 15.97162
+      }
+    }
+  ]
+}

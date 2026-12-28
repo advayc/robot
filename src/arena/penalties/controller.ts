@@ -1,0 +1,45 @@
+import type { Swing } from './motion'
+
+export function randomSource(seed: number) {
+  let state = seed >>> 0
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0
+    let n = Math.imul(state ^ (state >>> 15), state | 1)
+    n ^= n + Math.imul(n ^ (n >>> 7), n | 61)
+    return ((n ^ (n >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+export type Target = { y: number; z: number; speed: number }
+export type Motor = { yaw: number[]; lift: number[] }
+
+// The inverse model maps desired placement and boot speed to joint targets.
+// Normalize metre and speed ranges to keep the least-squares fit conditioned.
+export function features(target: Target) {
+  const y = target.y / 3,
+    z = target.z - 1.2,
+    s = (target.speed - 17) / 2
+  return [
+    1,
+    y,
+    z,
+    s,
+    y * y,
+    y * z,
+    y * s,
+    z * z,
+    z * s,
+    s * s,
+    y * y * y,
+    y * y * z,
+    y * y * s,
+    z * s * s,
+    s * s * s,
+  ]
+}
+
+export function control(target: Target, motor: Motor): Swing {
+  const x = features(target)
+  const dot = (w: number[]) => w.reduce((sum, value, i) => sum + value * x[i], 0)
+  return { yaw: dot(motor.yaw), lift: dot(motor.lift), speed: target.speed }
+}

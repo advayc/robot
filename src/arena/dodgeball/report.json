@@ -1,0 +1,318 @@
+{
+  "method": "Paired evolutionary policy search in full simulated matches",
+  "sessions": 20,
+  "population": 6,
+  "gamesPerCandidate": 6,
+  "trainingGames": 720,
+  "baseline": {
+    "lead": 0.6,
+    "depth": 2.65,
+    "pressure": 0.45,
+    "catchWidth": 0.32,
+    "stride": 1.06,
+    "lowRate": 0.3
+  },
+  "history": [
+    {
+      "session": 1,
+      "bestCandidateWins": 6,
+      "bestCandidateReward": 2.3633,
+      "policy": {
+        "lead": 0.8572,
+        "depth": 2.013,
+        "pressure": 0.6945,
+        "catchWidth": 0.4386,
+        "stride": 1.0542,
+        "lowRate": 0.2591
+      }
+    },
+    {
+      "session": 2,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.1058,
+      "policy": {
+        "lead": 0.8312,
+        "depth": 1.8259,
+        "pressure": 0.9536,
+        "catchWidth": 0.4739,
+        "stride": 1.218,
+        "lowRate": 0.2261
+      }
+    },
+    {
+      "session": 3,
+      "bestCandidateWins": 6,
+      "bestCandidateReward": 1.9317,
+      "policy": {
+        "lead": 0.6952,
+        "depth": 1.4585,
+        "pressure": 0.9846,
+        "catchWidth": 0.512,
+        "stride": 1.1719,
+        "lowRate": 0.282
+      }
+    },
+    {
+      "session": 4,
+      "bestCandidateWins": 4,
+      "bestCandidateReward": 0.3517,
+      "policy": {
+        "lead": 0.6952,
+        "depth": 1.5175,
+        "pressure": 0.9846,
+        "catchWidth": 0.512,
+        "stride": 1.1719,
+        "lowRate": 0.282
+      }
+    },
+    {
+      "session": 5,
+      "bestCandidateWins": 6,
+      "bestCandidateReward": 1.8858,
+      "policy": {
+        "lead": 0.7823,
+        "depth": 1.2676,
+        "pressure": 0.9826,
+        "catchWidth": 0.5242,
+        "stride": 1.3298,
+        "lowRate": 0.279
+      }
+    },
+    {
+      "session": 6,
+      "bestCandidateWins": 4,
+      "bestCandidateReward": 0.6367,
+      "policy": {
+        "lead": 0.7975,
+        "depth": 1.314,
+        "pressure": 1.0503,
+        "catchWidth": 0.5173,
+        "stride": 1.3383,
+        "lowRate": 0.2734
+      }
+    },
+    {
+      "session": 7,
+      "bestCandidateWins": 3,
+      "bestCandidateReward": 0.1525,
+      "policy": {
+        "lead": 0.8892,
+        "depth": 1.3639,
+        "pressure": 0.8857,
+        "catchWidth": 0.4965,
+        "stride": 1.2402,
+        "lowRate": 0.3135
+      }
+    },
+    {
+      "session": 8,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.365,
+      "policy": {
+        "lead": 0.9848,
+        "depth": 1.2184,
+        "pressure": 1.0237,
+        "catchWidth": 0.466,
+        "stride": 1.14,
+        "lowRate": 0.3589
+      }
+    },
+    {
+      "session": 9,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.2842,
+      "policy": {
+        "lead": 1.0745,
+        "depth": 1.1719,
+        "pressure": 1.1084,
+        "catchWidth": 0.4841,
+        "stride": 1.2372,
+        "lowRate": 0.3667
+      }
+    },
+    {
+      "session": 10,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.2217,
+      "policy": {
+        "lead": 1.0302,
+        "depth": 1.2615,
+        "pressure": 1.1215,
+        "catchWidth": 0.4453,
+        "stride": 1.365,
+        "lowRate": 0.399
+      }
+    },
+    {
+      "session": 11,
+      "bestCandidateWins": 4,
+      "bestCandidateReward": 0.7983,
+      "policy": {
+        "lead": 1.1117,
+        "depth": 1.1857,
+        "pressure": 0.915,
+        "catchWidth": 0.4211,
+        "stride": 1.3338,
+        "lowRate": 0.4191
+      }
+    },
+    {
+      "session": 12,
+      "bestCandidateWins": 3,
+      "bestCandidateReward": -0.0533,
+      "policy": {
+        "lead": 1.1117,
+        "depth": 1.2882,
+        "pressure": 0.8784,
+        "catchWidth": 0.4211,
+        "stride": 1.2144,
+        "lowRate": 0.4191
+      }
+    },
+    {
+      "session": 13,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.1867,
+      "policy": {
+        "lead": 1.0748,
+        "depth": 1.3644,
+        "pressure": 0.8918,
+        "catchWidth": 0.3865,
+        "stride": 1.1231,
+        "lowRate": 0.4157
+      }
+    },
+    {
+      "session": 14,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.3025,
+      "policy": {
+        "lead": 1.0145,
+        "depth": 1.311,
+        "pressure": 0.8571,
+        "catchWidth": 0.4117,
+        "stride": 1.1465,
+        "lowRate": 0.4257
+      }
+    },
+    {
+      "session": 15,
+      "bestCandidateWins": 4,
+      "bestCandidateReward": 0.6733,
+      "policy": {
+        "lead": 0.9772,
+        "depth": 1.3379,
+        "pressure": 0.7369,
+        "catchWidth": 0.4203,
+        "stride": 1.169,
+        "lowRate": 0.4573
+      }
+    },
+    {
+      "session": 16,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.2917,
+      "policy": {
+        "lead": 1.024,
+        "depth": 1.3088,
+        "pressure": 0.6563,
+        "catchWidth": 0.4516,
+        "stride": 1.2429,
+        "lowRate": 0.4701
+      }
+    },
+    {
+      "session": 17,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.365,
+      "policy": {
+        "lead": 0.9829,
+        "depth": 1.2976,
+        "pressure": 0.6718,
+        "catchWidth": 0.4838,
+        "stride": 1.198,
+        "lowRate": 0.4768
+      }
+    },
+    {
+      "session": 18,
+      "bestCandidateWins": 6,
+      "bestCandidateReward": 1.5717,
+      "policy": {
+        "lead": 0.9492,
+        "depth": 1.3925,
+        "pressure": 0.8414,
+        "catchWidth": 0.4827,
+        "stride": 1.1619,
+        "lowRate": 0.4721
+      }
+    },
+    {
+      "session": 19,
+      "bestCandidateWins": 5,
+      "bestCandidateReward": 1.3117,
+      "policy": {
+        "lead": 0.9446,
+        "depth": 1.288,
+        "pressure": 0.7925,
+        "catchWidth": 0.4722,
+        "stride": 1.2097,
+        "lowRate": 0.4661
+      }
+    },
+    {
+      "session": 20,
+      "bestCandidateWins": 4,
+      "bestCandidateReward": 0.6275,
+      "policy": {
+        "lead": 0.9873,
+        "depth": 1.2483,
+        "pressure": 0.8003,
+        "catchWidth": 0.4678,
+        "stride": 1.215,
+        "lowRate": 0.4495
+      }
+    }
+  ],
+  "evaluation": {
+    "selfPlay": {
+      "seed": "8519 + 17011 * i",
+      "games": 100,
+      "wins": [50, 50],
+      "rounds": 418,
+      "shortestS": 50.4667,
+      "longestS": 168.875,
+      "meanS": 104.6837,
+      "totals": {
+        "throws": 2782,
+        "hits": 1655,
+        "catches": 170,
+        "dodges": 955,
+        "misses": 957,
+        "recoveries": 2243,
+        "fakes": 844,
+        "Skimmer": 1230,
+        "Sidearm": 950,
+        "Overhand": 602,
+        "slip": 2334,
+        "jump": 211,
+        "duck": 149,
+        "catch": 191
+      }
+    },
+    "versusBaseline": {
+      "seed": "31000001 + 37003 * floor(i / 2), alternating sides",
+      "games": 100,
+      "trainedWins": 100,
+      "trainedRounds": 300,
+      "opponentRounds": 26
+    },
+    "versusPressOnly": {
+      "seed": "31000001 + 37003 * floor(i / 2), alternating sides",
+      "games": 100,
+      "trainedWins": 63,
+      "trainedRounds": 236,
+      "opponentRounds": 183
+    }
+  }
+}

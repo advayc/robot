@@ -49,9 +49,13 @@ export class Footwork {
     const drive = Math.max(p.runningGather, p.drive)
     const lateral = Math.abs(travel.y)
     const run = pace * (1 - 0.45 * guard * lateral)
-    const turn = travel.y * (0.28 + 0.63 * pace) * (1 - drive) * (1 - p.lift)
-    const width = 0.21 + 0.079 * guard - 0.065 * pace * (1 - lateral) + 0.025 * p.bend
-    const period = 0.325 - 0.105 * pace - 0.025 * lateral
+    // Enter the slide with a short braking step and keep the pelvis square
+    // as the lead foot opens. At sprint speed allow a full running stride.
+    const slide = guard * lateral * (1 - ease((speed - 3.4) / 1.45))
+    const chop = p.closeout * ease((2.1 - p.pos.distanceTo(p.goal)) / 1.6)
+    const turn = travel.y * (0.28 + 0.63 * pace) * (1 - drive) * (1 - p.lift) * (1 - 0.52 * slide)
+    const width = 0.21 + 0.079 * guard - 0.065 * pace * (1 - lateral) + 0.025 * p.bend + 0.034 * slide
+    const period = 0.325 - 0.105 * pace - 0.025 * lateral - 0.042 * chop - 0.019 * slide
     const duration = period * (0.81 + 0.4 * run)
     const offset = (side: number) =>
       new V(-0.05 - 0.032 * guard - side * (0.069 + 0.08 * drive), width * side, 0)
@@ -143,7 +147,7 @@ export class Footwork {
         const swingTime = progress + 0.076 * run * Math.sin(Math.PI * progress)
         const arc = Math.sin(Math.PI * swingTime)
         toe = arc * ((0.31 + 0.52 * run) * Math.cos(Math.PI * swingTime) + 0.14 * run) * travel.x
-        lift = (0.059 + 0.116 * run) * arc * arc
+        lift = (0.059 + 0.116 * run) * arc * arc * (1 - 0.36 * Math.max(slide, chop))
       }
       const foot = s.at.clone().sub(p.pos).applyAxisAngle(up, -p.yaw)
       let yaw = angle(s.yaw - p.yaw)

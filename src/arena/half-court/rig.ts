@@ -1,34 +1,13 @@
+import { chain, frame, armMounts, unit, pitch, yaw } from '../match/ik'
 import * as T from 'three'
 import { ease, type Player } from './game'
 import { Footwork } from './footwork'
+import { raisedHand } from './defense'
 
 const V = T.Vector3,
   up = new V(0, 0, 1),
   Y = new V(0, 1, 0)
 const scale = 1.61
-const unit = (x: T.Vector3, y: T.Vector3) => new V().crossVectors(x, y).normalize()
-const pitch = (a: number) => new T.Quaternion().setFromAxisAngle(Y, a)
-const yaw = (a: number) => new T.Quaternion().setFromAxisAngle(up, a)
-function frame(x: T.Vector3, y: T.Vector3, z: T.Vector3) {
-  return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z))
-}
-
-// Analytic two-bone solve. Clamp unreachable requests at full extension,
-// preserving the original link lengths even at the top of the jump.
-export function chain(root: T.Vector3, end: T.Vector3, pole: T.Vector3, a: number, b: number) {
-  const axis = end.clone().sub(root).normalize()
-  const dist = Math.max(Math.abs(a - b) + 0.001, Math.min(a + b - 0.0003, root.distanceTo(end)))
-  const along = (a * a - b * b + dist * dist) / (2 * dist)
-  const perp = pole.clone().addScaledVector(axis, -axis.dot(pole))
-  if (perp.lengthSq() < 1e-8) perp.crossVectors(axis, Math.abs(axis.z) < 0.9 ? up : Y)
-  perp.normalize()
-  const joint = root
-    .clone()
-    .addScaledVector(axis, along)
-    .addScaledVector(perp, Math.sqrt(Math.max(0, a * a - along * along)))
-  return [joint, root.clone().addScaledVector(axis, dist)]
-}
-
 // The mesh has local +X along the fingers and local +Y into the right palm.
 // Measure the ball centre in this frame, then solve back to the wrist pivot.
 function handPose(fingers: T.Vector3, inward: T.Vector3, side = -1) {
@@ -39,8 +18,8 @@ function handPose(fingers: T.Vector3, inward: T.Vector3, side = -1) {
 const grips = [-1, 1].map((side) =>
   handPose(new V(0.92, -0.29 * side, -0.25), new V(0.16, -0.87 * side, 0.47), side),
 )
-const contest = handPose(new V(0.085, 0, 1), new V(1, 0, -0.085))
-const contestPalm = new V(0.171, 0, 0).applyQuaternion(contest)
+const contest = [-1, 1].map((side) => handPose(new V(0.085, 0, 1), new V(1, 0, -0.085), side))
+const contestPalm = new V(0.171, 0, 0).applyQuaternion(contest[0])
 const over = handPose(new V(1, 0.16, -0.26), new V(0.1, 0.08, -1))
 const pocket = handPose(new V(0.46, 0.84, 0.2), new V(0.34, -0.05, 1))
 const set = handPose(new V(-0.53, 0.13, 0.87), new V(0.84, 0.11, 0.52))
@@ -53,18 +32,6 @@ const passPalms = [-1, 1].map((side) =>
 const dunk = handPose(new V(0.4, 0.25, 0.9), new V(0.85, 0.33, -0.43))
 const guide = handPose(new V(0.35, 0.11, 1), new V(-0.1, -1, 0.07), 1)
 const tucked = [-1, 1].map((side) => handPose(new V(0.13, -0.07 * side, 1), new V(0, -side, -0.07), side))
-// The castings are slightly offset from the axes of the analytical links.
-const armMounts = [-1, 1].map((side) => ({
-  upper: new T.Quaternion().setFromUnitVectors(
-    new V(0.015783, side * 0.00624, -0.183718).normalize(),
-    new V(0, 0, -1),
-  ),
-  lower: new T.Quaternion().setFromUnitVectors(
-    new V(0.184, side * 0.001888, -0.01).normalize(),
-    new V(1, 0, 0),
-  ),
-}))
-
 const armLength = (0.1845 + 0.18428) * scale
 const palmOffset = (side: number) => new V(0.162, -0.134 * side, 0)
 
@@ -92,6 +59,7 @@ export class Athlete {
   private dribbleLean = 0
   private handling = 0
   private catchTurn = 0
+  private lastJump = 0
   private lastPlayer?: Player
   private lastTime = -1
   constructor(parts: Map<string, T.Group>) {
@@ -115,6 +83,8 @@ export class Athlete {
     if (!fresh && dt === 0) return
     this.lastPlayer = p
     this.lastTime = clock
+    const rise = fresh ? 0 : p.jump - this.lastJump
+    this.lastJump = p.jump
     const { feet, pace, guard, gait, turn, travel } = this.steps.step(p, fresh ? 0 : dt, fresh)
     const sway = Math.sin(clock * 3 + p.id * 2)
     const fade = (previous: number, target: number, rate: number) =>
@@ -239,12 +209,16 @@ export class Athlete {
         -0.363 + 0.135 * guard + 0.133 * moving + 0.121 * side * gait + 0.019 * sway,
       )
       if (!right) idle.lerp(new V(0.271 - 0.115 * gait, 0.156, -0.186 - 0.097 * gait), this.handling)
-      idle.lerp(right ? limb(0.16, 0.02, 0.548) : limb(0.23, 0.29, 0.25), p.contest)
+      // High hand to take away the catch-and-shoot, other arm wide across
+      // the passing lane. Keep the shoulders low until the shooting gather.
+      idle.lerp(right ? limb(0.32, 0.055, 0.35) : limb(0.22, 0.45, -0.055), p.closeout)
+      const raised = !p.blockSide || p.blockSide === side
+      idle.lerp(raised ? limb(0.16, 0.02, 0.548) : limb(0.23, 0.29, 0.25), p.contest)
       idle.lerp(limb(0.18, 0.035, 0.52), p.board)
       idle.add(shoulder)
       // The defender's collision sphere is centred over the finger bases.
-      const block = right ? ease((p.contest - 0.28) / 0.47) : 0
-      if (block) idle.lerp(new V(0.23, -0.26, 1.26 + 1.06 * p.contest + p.jump).sub(contestPalm), block)
+      const block = raised ? ease((p.contest - 0.28) / 0.47) : 0
+      if (block) idle.lerp(new V(...raisedHand(p, side)).sub(contestPalm), block)
       const lift = right ? p.lift : 0.52 * p.lift
       const reach = right ? p.reach : p.reach * (1 - this.handling)
       const aim = hand.clone()
@@ -297,10 +271,15 @@ export class Athlete {
         shoulder.x + 0.099 - 0.46 * overhead - 0.082 * block - 0.23 * low - 0.16 * this.handling,
       )
       if (!fresh) {
+        // A shot-blocker's arm travels up with the body. Limit the reach
+        // relative to that motion so the palm doesn't lag behind the block.
+        const start = block
+          ? previous.position.clone().setZ(previous.position.z + rise)
+          : previous.position
         wrist
-          .sub(previous.position)
+          .sub(start)
           .clampLength(0, dt * (reach < 1 && !p.board ? 6.85 : 11))
-          .add(previous.position)
+          .add(start)
       }
       // Rotate the bend plane with the forearm. A fixed downward pole
       // crosses the reach axis on an overhead dunk and flips the elbow.
@@ -313,7 +292,8 @@ export class Athlete {
       const bend = unit(upper, fore)
       const upperQ = frame(unit(bend, upper), bend, upper).multiply(armMounts[index].upper)
       const lowerQ = frame(fore, bend, unit(fore, bend)).multiply(armMounts[index].lower)
-      const target = lowerQ.clone().slerp(palm, reach).slerp(contest, block)
+      const high = Math.max(block, right ? p.closeout * (1 - p.contest) : 0)
+      const target = lowerQ.clone().slerp(palm, reach).slerp(contest[index], high)
       const roll = fresh ? target : previous.quaternion.clone().rotateTowards(target, wristLimit)
       // Bound the two link arcs independently. Rebuild the chain from the
       // filtered rotations so even a late deflection cannot stretch the arm.
