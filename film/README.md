@@ -1,19 +1,22 @@
 # Robot recordings
 
-The [current tour](../public/media/robot-tour.mp4) is a silent 39-second, 1080p60 montage of the 3v3 court, badminton singles and all four simulator bodies. It includes half-speed sports replays and accelerated workbench footage. The launch edit and earlier films described below document older versions.
+The [current tour](../public/media/robot-tour.mp4) is a silent 42-second, 1080p60 montage of all six sports and four simulator bodies. It includes slow-motion sports replays and accelerated workbench footage. The launch edit and earlier films described below document older versions.
 
 ## Current sports recordings and tour
 
-The [shot list](plays.json) sets simulation times, playback rates and camera paths. The basketball edit starts with **Drive & kick** on the default seed, then shows a rebound, a bank layup and a dunk from an automatic game. The badminton edit follows seed 1, then shows the same point from three closer angles. The cameras read the live rigs and MuJoCo snapshots. A half-speed shot samples 120 simulated poses per second. The recorder renders 2560 × 1440 frames and downsamples to 1920 × 1080 for H.264 playback at 60 fps.
+The [shot list](plays.json) sets simulation times, playback rates and camera paths. The basketball edit starts with **Drive & kick** on the default seed, then shows a rebound, a bank layup a dunk and a putback. The badminton edit follows seed 1, then shows the same point in close-up. The cameras read the live rigs and MuJoCo snapshots. A half-speed shot samples 120 simulated poses per second. The recorder renders 2560 × 1440 frames and downsamples to 1920 × 1080 for H.264 playback at 60 fps.
 
 After `npm run build`, install FFmpeg with libx264 and Chromium for Playwright. Set `CHROMIUM_PATH` to use another local Chromium. Run the recorder without `--record` to check framing at 960 × 540 first.
 
 ```sh
 node film/sports.mjs basketball --record
 node film/sports.mjs badminton --record
+node film/matches.mjs table-tennis volleyball dodgeball penalties --record
 ```
 
-Both write to `artifacts/motion/v04/` by default. Set `FILM_DIR` for another output directory. To recut the tour, place the four 1080p60 workbench masters from the portfolio (`biped.mp4`, `quad.mp4`, `spot.mp4`, `arms.mp4`) beside the sports masters. Biped and Spot run at normal speed, Quadruped at 1.25× and Twin arms at 1.5×. Run `python3 film/tour.py artifacts/motion/v04` with Python 3.9 or later to write the MP4 and a Premiere-compatible XML timeline. The XML references local files. Relink them after moving the edit. Copy the reviewed tour to `public/media/robot-tour.mp4` to publish it.
+[The match recorder](matches.mjs) uses the same simulation and pose history as live play. It follows a 17-stroke table tennis rally (seed 30), a volleyball block (20), a catch and a low hit in dodgeball (147) and two penalties (1). Each MP4 has a companion JSON with shot timings and contact frames.
+
+The recorders write to `artifacts/motion/v06/` by default. Set `FILM_DIR` for another output directory. To recut the tour, place the four 1080p60 workbench masters from the portfolio (`biped.mp4`, `quad.mp4`, `spot.mp4`, `arms.mp4`) beside the sports masters. Biped and Spot run at normal speed, Quadruped at 1.25× and Twin arms at 1.5×. Run `python3 film/tour.py artifacts/motion/v06` with Python 3.9 or later to write the MP4 and a Premiere-compatible XML timeline. The XML references local files. Relink them after moving the edit. Copy the reviewed tour to `public/media/robot-tour.mp4` to publish it.
 
 ## Earlier films
 
