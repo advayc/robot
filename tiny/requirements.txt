@@ -1,0 +1,12 @@
+# Python 3.11. The core simulator and official benchmark environments
+numpy==2.4.6
+mujoco==4.2.0
+gymnasium==1.4.0
+gymnasium-robotics==1.4.3
+# Offscreen film generation
+moderngl==5.13.0
+glcontext==3.3.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+# Connected mesh surfaces and the table-tennis fitting experiment
+scipy==1.17.1
