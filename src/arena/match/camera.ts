@@ -8,8 +8,9 @@ type Frame = {
   height: number
   eye?: Vector3
   penaltySpot?: number
+  diamond?: boolean
 }
-type Mode = 'Court' | 'Orbit' | 'Follow' | 'Overhead'
+type Mode = 'Wide' | 'Court' | 'Orbit' | 'Follow' | 'Overhead' | 'Pitcher' | 'Hitter'
 
 // Manual camera input must also retire the previous preset in the toolbar.
 // Otherwise a frozen follow camera still looks as if it is tracking the play.
@@ -48,7 +49,11 @@ export class MatchCamera {
     bar.classList.add('gym-camera')
     bar.setAttribute('role', 'group')
     bar.setAttribute('aria-label', 'Game camera')
-    for (const name of ['Court', 'Orbit', 'Follow', 'Overhead'] as const) {
+    const modes: Mode[] = frame.diamond
+      ? ['Pitcher', 'Hitter', 'Wide', 'Follow']
+      : ['Court', 'Orbit', 'Follow', 'Overhead']
+    if (frame.diamond) this.mode = 'Hitter'
+    for (const name of modes) {
       const button = document.createElement('button')
       button.type = 'button'
       button.textContent = name
@@ -107,6 +112,19 @@ export class MatchCamera {
     if (this.mode === 'Orbit') return
     if (dt <= 0 || this.camera.aspect !== this.aspect) this.fit()
     const { target } = this.orbit
+    if (this.mode === 'Pitcher' || this.mode === 'Hitter') {
+      const mound = this.mode === 'Pitcher'
+      // Look down the pitch line, offset just enough to see the release
+      // past the near player's shoulder. Fit both feet and the raised bat.
+      target.set(mound ? -17.4 : -0.32, mound ? 0 : -0.51, 1.19)
+      const scale = Math.max(1, 1.11 / this.aspect)
+      this.camera.position
+        .set(mound ? -4.6 : 4.4, mound ? -2.15 : 1.83, 1.02)
+        .multiplyScalar(scale)
+        .add(target)
+      this.orbit.update()
+      return
+    }
     this.focus.copy(this.frame.center)
     if (this.mode === 'Follow' && this.frame.penaltySpot !== undefined) {
       // Start wide behind the run-up. Ease into the goal mouth with the

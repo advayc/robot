@@ -123,6 +123,7 @@ try {
     '/arena/dodgeball/footwork',
     '/arena/volleyball',
     '/arena/penalties',
+    '/arena/baseball',
     '/arena/table-tennis?mode=lab',
     '/arena/table-tennis',
     '/arena/badminton-return',

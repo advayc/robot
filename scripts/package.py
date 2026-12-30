@@ -19,7 +19,7 @@ from 15 cm away, then bow". Drag blue in the scene or on the overhead map.
 Ask "Which is closer, red or green?" and then "Face the other one".
 
 Learn shows how the neural network sees the scene and chooses a skill. Sports
-opens six robot games. Experiments includes training notes and older
+opens seven robot games. Experiments includes training notes and older
 trials. The question mark opens the guide.
 
 Use Teach a routine to save phrases or new joint motions. Export all saves

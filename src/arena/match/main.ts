@@ -5,6 +5,7 @@ import { Playback } from './playback'
 import type { FieldSport } from './venue'
 
 const games = {
+  baseball: () => import('../baseball'),
   volleyball: () => import('../volleyball'),
   dodgeball: () => import('../dodgeball'),
   penalties: () => import('../penalties'),
@@ -23,7 +24,13 @@ async function start() {
   const param = new URLSearchParams(location.search).get('seed')
   let seed = param === null ? (sport === 'volleyball' ? 20 : 1) : Number(param) >>> 0
   let game = createGame(seed)
+  const pitch = el<HTMLSelectElement>('pitch-type')
+  const swing = el<HTMLSelectElement>('swing-timing')
+  function configure() {
+    if ('configure' in game) game.configure(pitch.value, swing.value)
+  }
   const render = await createView(canvas, sport, game)
+  configure()
   const attempts = document.getElementById('attempts')
   let attemptsShown = -1
   function updateAttempts() {
@@ -126,6 +133,16 @@ async function start() {
     paint()
     if (running || cursor >= 0) request = requestAnimationFrame(loop)
   }
+  if (pitch && swing) {
+    pitch.onchange = swing.onchange = () => {
+      configure()
+      if (!ticks) {
+        history.clear()
+        history.record(game)
+        paint()
+      }
+    }
+  }
   play.onclick = () => {
     if (cursor >= 0) cursor = -1
     else running = !running
@@ -137,6 +154,7 @@ async function start() {
     ticks = lag = 0
     history.clear()
     game = createGame(++seed)
+    configure()
     history.record(game)
     schedule()
   }

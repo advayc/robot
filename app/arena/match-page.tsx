@@ -15,6 +15,10 @@ const descriptions = {
     '3v3 dodgeball',
     'First to three rounds. Dodge incoming throws or catch the ball to eliminate the thrower.',
   ],
+  baseball: [
+    'Baseball practice',
+    'Blue pitches and Coral bats. Coral scores one point for a fair hit. Blue scores one for a miss or a foul. First to three wins. Practice covers pitching and hitting only, with no running or fielding.',
+  ],
 }
 type Game = keyof typeof descriptions
 export function matchMetadata(sport: Game): Metadata {
@@ -100,6 +104,29 @@ export default function MatchPage({ sport }: { sport: Game }) {
               </label>
             </div>
           </div>
+          {sport === 'baseball' && (
+            <div className="pitch-controls" role="group" aria-label="Next pitch">
+              <label>
+                Pitch type
+                <select id="pitch-type" aria-describedby="pitch-help">
+                  <option value="auto">Auto mix</option>
+                  <option value="fastball">Fastball</option>
+                  <option value="changeup">Changeup</option>
+                </select>
+              </label>
+              <label>
+                Swing timing
+                <select id="swing-timing" aria-describedby="pitch-help">
+                  <option value="auto">Auto</option>
+                  <option value="early">Early</option>
+                  <option value="on-time">On time</option>
+                  <option value="late">Late</option>
+                  <option value="take">Take</option>
+                </select>
+              </label>
+              <p id="pitch-help">Blue pitches. Coral bats. Changes apply to the next pitch.</p>
+            </div>
+          )}
           {sport === 'penalties' && (
             <div id="attempts" role="group" aria-label="Last five kicks per side" />
           )}

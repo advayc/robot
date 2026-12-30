@@ -34,6 +34,9 @@ export interface SportGame {
   court: { length: number; width: number; netHeight?: number }
   players: AthletePose[]
   ball: Point
+  // Optional impact within the tick ending at this frame. Preserve the
+  // reversal during slow motion even when neither endpoint touches the bat.
+  contact?: { fraction: number; position: Point }
   ballRotation?: Quaternion // integrated on the simulation clock
   netted?: boolean // only a legal goal can stretch the inside of the net
   radius: number
