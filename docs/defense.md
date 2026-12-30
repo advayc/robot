@@ -4,7 +4,9 @@ Call **Drive & kick** in [3v3 basketball](https://robots.advay.ca/arena) and wat
 
 The rotations draw on the [NBA film study of Toronto's baseline help and recovery](https://www.nba.com/news/schuhmann-film-study-raptors-defense). The [Nuggets film study](https://www.nba.com/news/finals-film-study-nuggets-defense-puts-them-one-win-away-from-a-championship) illustrates how a grounded closeout preserves a second defensive effort. Off the ball, defenders turn their shoulders to see both the ball and their assignment, following the [Jr. NBA defensive cues](https://jr.nba.com/faq/defense/).
 
-On a closeout the guard shortens the last steps, raises one hand and spreads the other arm across the passing lane. The guard can contest from the floor if still sprinting or too close to jump safely. A rotating defender at the rim raises both hands, spreading them and bending the elbows when a palm would enter the net. Players lean into the new direction on a cut and load their knees under braking. The wrist solver and the ball collision test use the same palm targets. To approximate [NBA Rule 11](https://official.nba.com/rule-no-11-basket-interference-goaltending/), the hand collision test excludes banked shots, balls above the cylinder and descending balls above the rim. There is no whistle or automatic award of points.
+Away from the ball a helper stands taller with the feet closer together. The defender [widens and lowers the stance](motion-court.md#stance-and-weight-transfer) as a low ball approaches or a closeout begins. A high pass overhead has less effect. On a cut, players lean into the new direction and bend their knees under braking. On a closeout the guard shortens the last steps, raises one hand and spreads the other arm across the passing lane.
+
+The guard can contest from the floor if still sprinting or too close to jump safely. A rotating defender at the rim raises both hands, spreading them and bending the elbows when a palm would enter the net. The wrist solver and the ball collision test use the same palm targets. To approximate [NBA Rule 11](https://official.nba.com/rule-no-11-basket-interference-goaltending/), the hand collision test excludes banked shots, balls above the cylinder and descending balls above the rim. There is no whistle or automatic award of points.
 
 ## Training
 
@@ -14,7 +16,7 @@ Each of 20 rounds tests 20 candidates against the same 25 openings, five per cal
 
 ## Full games
 
-The [evaluator](../scripts/evaluate-half-court.ts) uses a third seed range, runs both teams through rebounds and second chances and counts a basket only when the ball crosses the rim. The comparison includes the changes to defense, the faster kick-out pass and the later [movement changes](motion-court.md), including the timing of loose-ball pickups. Each version completed all 100 games and showed every finish in each game. The two versions start at identical seeds but their possessions diverge after altered plays.
+The [evaluator](../scripts/evaluate-half-court.ts) uses a third seed range, runs both teams through rebounds and second chances and counts a basket only when the ball crosses the rim. The comparison includes the changes to defense, the faster kick-out pass and the revised [timing of loose-ball pickups](motion-court.md#earlier-dribble-and-pickup-changes). Each version completed all 100 games and showed every finish in each game. The two versions start at identical seeds but their possessions diverge after altered plays. The subsequent stance and weight transfer changes affect the rendered poses. Rerunning the same 100 seeds produced a byte-for-byte match with the new game report below.
 
 | Measure | [Previous game](https://github.com/advayc/robot/blob/b0d57d3/training/half_court/games.json) | [New game](../training/half_court/games.json) |
 | --- | ---: | ---: |

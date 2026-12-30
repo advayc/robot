@@ -15,11 +15,13 @@ import attack from './smash.json' with { type: 'json' }
 import { block, blockIntercept, BLOCK_PREP, defense, prepareBlock } from './defense.js'
 import {
   acrossBody,
+  timeLanding,
   footwork,
   plant,
   READY,
   SPLIT,
   JUMP_PREP,
+  LANDING_ADVANCE,
   PLAYER_DOF,
   SHUTTLE_OFFSET,
   LOWER_DOF,
@@ -40,7 +42,9 @@ export const TARGETS = {
   net: [0.35, 1.79],
 }
 const dt = 0.0005
-export const SMASH_HEIGHT = 1.99
+const extraRise = 0.063
+export const SMASH_HEIGHT = 1.99 + extraRise
+const jumpApproachSpeed = 1.17
 const guard = [
   0.03, -0.02, 0.12, -0.24, 0.29, 0.05, 0.1, 0.1, 0.03, 0.03, -0.79, -0.36, -0.41, 0.42, 0.68, 0.15, 0.2,
 ]
@@ -78,12 +82,14 @@ export function smashVelocity(p, target) {
 }
 export function attackAction(p, incoming, target, policy = ZERO, attackBias = 0) {
   const outgoing = smashVelocity(p, target)
-  const h = infer(attack, [p[2], ...incoming, ...outgoing])
+  // Keep the height relative to the airborne player in the fit's
+  // calibration range. The higher contact permits a steeper, faster swing.
+  const h = infer(attack, [p[2] - extraRise, ...incoming, ...outgoing])
   const a = h.map((x, i) => attack.bias[i] + attack.unit[i] * x)
   return [
     clamp(a[0] + policy.yaw, -0.28, 0.37),
-    clamp(a[1] + policy.pitch, -0.08, 0.17),
-    clamp(a[2] + attackBias + policy.power, 7.3, 10.6),
+    clamp(a[1] - 0.062 + policy.pitch, -0.08, 0.17),
+    clamp(a[2] + 1.2 + attackBias + policy.power, 7.3, 10.6),
     // Keep both feet inside the tested landing window for the scissor step.
     clamp(a[3], 3.211, 3.22),
   ]
@@ -265,7 +271,7 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
   function smash(at, hit, action) {
     const motion = plan([0.155, -0.74, 1.702], action, true)
     const leap = jump(at, hit, action[3])
-    return { ...motion, hit, leap, finish: [0, 0.11], stroke: 'smash', action }
+    return { ...motion, hit, leap, finish: [0, LANDING_ADVANCE], stroke: 'smash', action }
   }
   function motionAt(player, time) {
     const motion = motions[player]
@@ -303,6 +309,10 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
     const base = PLAYER_DOF * player
     const motion = motionAt(player, time)
     const leap = motion?.leap
+    if (leap && time >= motion.hit && !leap.braking) {
+      timeLanding(leap, motion.hit, d.qpos[base + 2])
+      leap.braking = true
+    }
     const path = leap && time >= leap.start ? leap.keys : motion?.path
     if (path && time < path.at(-1)[0] && time >= path[0][0]) spline(path, time, base)
     else {
@@ -532,7 +542,10 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
       1.43 - 0.21 * clamp(diagonal, 0, 1),
       1.075,
     )
-    const reachLimit = Math.max(0.001, (travel - plantTime) * (jumping ? 1.03 : counter ? 0.9 : pace))
+    const reachLimit = Math.max(
+      0.001,
+      (travel - plantTime) * (jumping ? jumpApproachSpeed : counter ? 0.9 : pace),
+    )
     // Brake on a lost retreat instead of driving into a last-second plant.
     const late = dist > reachLimit + (counter ? 0.05 : 0.115)
     const reachDistance = late && offset[1] < current[1] ? 0.86 * reachLimit : reachLimit
@@ -764,7 +777,12 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
         const { p, v, t } = sample
         const [x, y] = local(p, side)
         const distance = Math.hypot(x - 0.155 - current[0], y + 0.74 - current[1])
-        if (y > -0.58 && y < 0.49 && t - d.time > 0.78 && distance < (t - d.time - JUMP_PREP) * 1.03) {
+        if (
+          y > -0.58 &&
+          y < 0.49 &&
+          t - d.time > 0.78 &&
+          distance < (t - d.time - JUMP_PREP) * jumpApproachSpeed
+        ) {
           const sideLine = prior > 7 && random() < 0.58
           const dx = sideLine ? (random() < 0.5 ? -1.05 : 1.05) : random() < 0.55 ? -0.32 : 0.45
           const width = 0.5 + dx + jitter(0.09)

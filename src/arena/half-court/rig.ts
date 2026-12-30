@@ -70,6 +70,8 @@ export class Athlete {
   links = new Map<string, T.Group>()
   private steps = new Footwork()
   private flex = 0
+  private stance = 0
+  private height = 0
   private dribbleLean = 0
   private handling = 0
   private catchTurn = 0
@@ -103,7 +105,12 @@ export class Athlete {
     this.lastTime = clock
     const rise = fresh ? 0 : p.jump - this.lastJump
     this.lastJump = p.jump
-    const { feet, pace, guard, gait, turn, travel } = this.steps.step(p, fresh ? 0 : dt, fresh)
+    const { feet, pace, guard, gait, turn, travel, slide } = this.steps.step(
+      p,
+      fresh ? 0 : dt,
+      fresh,
+      ball,
+    )
     const sway = Math.sin(clock * 3 + p.id * 2)
     const fade = (previous: number, target: number, rate: number) =>
       fresh ? target : previous + Math.max(-dt * rate, Math.min(dt * rate, target - previous))
@@ -130,21 +137,24 @@ export class Athlete {
     // A bounce can return behind the hip during an accelerating drive.
     // Take the shoulder back with it, or lean over a long forward bounce.
     const scoop = this.handling * low * Math.max(-1, Math.min(1, (hand.x - 0.31) / 0.29))
-    const pressure = 0.44 * p.passLoad + 0.41 * p.receiving
+    const pressure = Math.max(0.43 * p.passLoad, 0.35 * p.receiving)
     const rate = p.vertical > 0 || p.lift ? 14 : 8.2
-    const stretch = this.handling * ease((hand.x - 0.43) / 0.26)
-    this.flex = fade(
-      this.flex,
-      Math.max(p.bend, p.landingBend, pressure, (0.59 + 0.28 * stretch) * low),
-      rate,
-    )
+    const stretch = this.handling * ease((hand.x - 0.42) / 0.26)
+    // Reserve a deeper reach for a live pickup below the hip. On a
+    // routine waist-high bounce the elbow and wrist do most of the work.
+    const pickup = p.reach * (1 - p.board) * ease((1.18 + p.jump - hand.z) / 0.38)
+    const twoHands = low * (1 - this.handling)
+    // A crossover or a bounce behind the hip needs a lower shoulder
+    // for the hand transfer. Stay taller on a straight drive.
+    const transfer = this.handling * Math.max(cross, ease((0.24 - hand.x) / 0.27))
+    const depth = (1 - 0.69 * this.handling + Math.max(0.36 * stretch, 0.22 * transfer)) * pickup
+    this.flex = fade(this.flex, Math.max(p.bend, p.landingBend, pressure, depth), rate)
     const wristLimit = dt * 16.5
     const accelerating = p.passLoad > 0 || p.lift > 0 || p.runningGather > 0 || p.board > 0
     const swingLimit = dt * (accelerating ? 26 : 16.5)
     const moving = pace * (1 - p.lift) * (1 - p.contest) * (1 - p.board)
     // Lateral shuffles keep a low base and open hands. Save the full
     // counter-swing for forward sprints.
-    const slide = guard * Math.abs(travel.y)
     const counter = gait * (1 - 0.83 * slide)
     // During a cut the support force tilts toward the new path. Let the
     // knees absorb braking while the chest rotates independently to track
@@ -153,23 +163,25 @@ export class Athlete {
     const load = p.acceleration
       .clone()
       .applyAxisAngle(up, -p.yaw)
-      .multiplyScalar(free / 9.81)
+      .multiplyScalar((free * (1 - twoHands)) / 9.81)
       .clampLength(0, 1)
     const brake = Math.max(0, -load.dot(travel))
-    const crouch =
-      0.05 +
-      0.087 * guard +
-      0.039 * slide +
-      0.245 * this.flex +
-      0.079 * moving +
-      0.051 * brake +
-      0.039 * this.handling -
-      0.04 * p.lift
+    // Motion, guarding and braking describe the same supporting legs.
+    // Blend their depth requirements instead of stacking three squats.
+    const airborne = p.jump > 0
+    const ready = 0.023 + 0.042 * guard + 0.017 * slide
+    const stride = 0.021 + 0.044 * moving + 0.026 * brake
+    const control = 0.083 * this.handling
+    const stance = airborne ? 0.014 : Math.max(ready, stride, control) * (1 - 0.65 * p.lift)
+    this.stance = fresh ? stance : this.stance + (stance - this.stance) * (1 - Math.exp(-14 * dt))
+    const crouch = this.stance + 0.211 * this.flex
     const hip = new V(
-      -0.105 * this.flex -
-        0.032 * guard +
+      -0.017 +
+        0.029 * p.lift -
+        0.087 * this.flex -
+        0.022 * guard +
         0.055 * p.passFollow +
-        0.032 * low +
+        0.061 * low +
         0.033 * load.x +
         0.079 * scoop,
       -0.026 * gait +
@@ -177,18 +189,23 @@ export class Athlete {
         0.055 * this.catchTurn -
         0.042 * low * (1 - 2 * cross) +
         0.044 * load.y,
-      1.265 - crouch + p.jump + 0.025 * p.board + 0.005 * sway - 0.035 * moving * (2 * gait * gait - 1),
+      1.265 - crouch + p.jump + 0.003 * sway - 0.017 * moving * (2 * gait * gait - 1),
     )
     const base = yaw(turn + 0.132 * gait + 0.14 * p.drive + 0.18 * this.catchTurn)
-    // Keep both soles on the court through a wide plant. If a leg would
-    // overextend, lower the hips instead of pulling the ankle off the floor.
+    // Keep a soft knee through weight transfer. Only the support leg
+    // should determine body height when the other leg is in recovery.
+    const desired = hip.z
     for (const [i, { foot }] of feet.entries()) {
       const root = new V(0, (i ? 1 : -1) * 0.11645 * scale, 0).applyQuaternion(base).add(hip)
       const span = Math.hypot(root.x - foot.x, root.y - foot.y)
-      const length = (0.306 + 0.31757) * scale - 0.022
+      const length = (0.306 + 0.31757) * scale - 0.012
       const ceiling = 0.13317 * scale + foot.z + Math.sqrt(Math.max(0, length * length - span * span))
-      hip.z = Math.max(0.875 + p.jump, Math.min(hip.z, ceiling))
+      hip.z = Math.max(desired - 0.09, Math.min(hip.z, ceiling))
     }
+    // The leg-reach ceiling rises rapidly at toe-off. Bound the return
+    // to stance separately from ballistic motion and active takeoff.
+    this.height = fade(this.height, hip.z - p.jump, p.vertical > 0 || p.landing || p.bend ? 4.2 : 1.15)
+    hip.z = this.height + p.jump
     // Let momentum carry the hips through the basket while keeping the
     // visor back from the front iron until the player is below it.
     const recoil = p.dunk * p.lift * (0.066 + 0.237 * p.follow)
@@ -208,22 +225,24 @@ export class Athlete {
           -0.07 * moving * travel.y -
             0.192 * load.y -
             tilt +
-            0.14 * low * (1 - 2 * cross) -
+            0.221 * low * (this.handling - 2 * cross) -
             0.053 * p.drive,
         ),
       )
       .multiply(
         pitch(
-          0.082 +
-            0.135 * moving * travel.x +
-            0.178 * load.x +
-            0.19 * guard +
-            0.29 * this.flex +
-            0.142 * low +
+          0.055 +
+            0.124 * moving * travel.x +
+            0.132 * load.x +
+            0.122 * guard +
+            0.276 * this.flex +
+            0.151 * low +
+            0.115 * twoHands +
+            0.09 * this.handling +
             0.212 * scoop +
             0.09 * p.passFollow -
             0.094 * p.lift +
-            0.016 * sway -
+            0.01 * sway -
             recoil -
             0.08 * p.board +
             lean,
@@ -271,9 +290,9 @@ export class Athlete {
       const mount = shoulderMount(waist, spine, scale, side)
       const { shoulder } = mount
       const idle = limb(
-        0.237 + 0.116 * guard + 0.245 * counter * side,
-        0.093 + 0.203 * guard + 0.094 * slide + 0.018 * side * sway,
-        -0.363 + 0.135 * guard + 0.133 * moving + 0.121 * side * counter + 0.019 * sway,
+        0.16 + 0.16 * guard + 0.084 * moving + 0.28 * counter * side,
+        0.058 + 0.196 * guard + 0.092 * slide + 0.016 * side * sway,
+        -0.483 + 0.215 * guard + 0.206 * moving + 0.15 * side * counter + 0.015 * sway,
       )
       if (!right) idle.lerp(new V(0.271 - 0.115 * gait, 0.156, -0.186 - 0.097 * gait), this.handling)
       const upHand = (1 + side * this.closeoutSide) / 2
@@ -356,7 +375,9 @@ export class Athlete {
       // crosses the reach axis on an overhead dunk and flips the elbow.
       // Open the far elbow so a cross-body catch clears the torso.
       const open = Math.max(0, this.catchTurn * side)
-      const pole = unit(Y, wrist.clone().sub(shoulder)).add(limb(0, 0.35 - 0.24 * lift + open, 0))
+      const pole = unit(Y, wrist.clone().sub(shoulder)).add(
+        limb(0, 0.35 - 0.24 * lift + open + 0.22 * p.receiving, 0),
+      )
       const arm = solveArm(shoulder, wrist, pole, scale, side, straightWrist)
       const high = Math.max(block, upHand * p.closeout * (1 - p.contest))
       const target = arm.lowerQ.clone().slerp(palm, reach).slerp(contest[index], high)

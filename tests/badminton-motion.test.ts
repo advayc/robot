@@ -14,14 +14,15 @@ test('the jump swing turns through contact and carries the racket across the bod
   try {
     for (const seed of [1, 145, 2661747186]) {
       const swing = measureSmash(engine, sim, seed)
-      assert.ok(swing.riseFromTakeoffM > 0.24 && swing.peakClearanceM > 0.29, 'body and feet rise')
-      assert.ok(swing.flightSeconds > 0.46 && swing.flightMotorPeakN === 0, 'unpowered flight')
+      assert.ok(swing.riseFromTakeoffM > 0.31 && swing.peakClearanceM > 0.37, 'body and feet rise')
+      assert.ok(swing.flightSeconds > 0.52 && swing.flightMotorPeakN === 0, 'unpowered vertical flight')
       assert.ok(Math.abs(swing.contactAfterApexMs) < 25, 'intercept near the apex')
       assert.ok(swing.peakSupportN < 2500, 'control the floor load through push-off and landing')
-      assert.ok(swing.waistArcDeg > 45 && swing.wristRollArcDeg > 40, 'load and rotate into the shot')
+      assert.ok(swing.waistArcDeg > 60 && swing.wristRollArcDeg > 60, 'load and rotate into the shot')
       assert.ok(Math.abs(swing.peakSpeedOffsetMs) < 10, 'string bed peaks near impact')
-      assert.ok(swing.followThroughMinMps > 2, 'no pause in the first part of the follow-through')
-      assert.ok(swing.acrossMidlineM > 0.1, 'finish to the left of the pelvis')
+      assert.ok(swing.contactHeightM > 2.02 && swing.exitSpeedMps > 14 && swing.downwardMps > 3.3)
+      assert.ok(swing.followThroughMinMps > 3, 'no pause in the first part of the follow-through')
+      assert.ok(swing.acrossMidlineM > 0.17, 'finish to the left of the pelvis')
       assert.ok(swing.upperBodyPeakRadS < 15, 'no sudden joint whip on recovery')
     }
   } finally {
@@ -63,20 +64,33 @@ test('the free hand leads a jump smash and both knees absorb the landing progres
   const guide = height('left_wrist_yaw')
   const shoulder = height('left_shoulder_pitch')
   const racket = height('right_wrist_yaw')
+  const leftAnkleY = height('left_ankle_pitch') - 1
+  const rightAnkleY = height('right_ankle_pitch') - 1
   try {
     let lead = -Infinity
     let follow = -Infinity
+    let leadingFrames = 0
+    let behind = 0
+    let ahead = 0
     let last: number[] | undefined
     let landingSamples = 0
     let largestChange = 0
     for (const point of sim.run({ drill: 'smash', seed: 1 }, 120)) {
+      assert.ok(d.qpos[2] > m.jnt_range[4] && d.qpos[2] < m.jnt_range[5], 'stay off both slide stops')
       const hit = point.contacts[0]
+      const stride = d.xpos[rightAnkleY] - d.xpos[leftAnkleY]
       if (!hit) {
-        lead = Math.max(lead, d.xpos[guide] - d.xpos[shoulder])
+        const reach = d.xpos[guide] - d.xpos[shoulder]
+        lead = Math.max(lead, reach)
+        if (reach > 0.16 && d.xpos[guide] > d.xpos[racket] + 0.06) leadingFrames++
+        if (d.qpos[2] > 0.1) behind = Math.min(behind, stride)
         continue
       }
       const elapsed = d.time - hit.time
-      if (elapsed < 0.01) follow = d.xpos[racket] - d.xpos[guide]
+      if (elapsed < 0.01) {
+        follow = d.xpos[racket] - d.xpos[guide]
+        ahead = stride
+      }
       if (elapsed < 0.1 || elapsed >= 0.35) continue
       const knees = [d.qvel[6], d.qvel[12]]
       if (last) {
@@ -89,10 +103,41 @@ test('the free hand leads a jump smash and both knees absorb the landing progres
       last = knees
       landingSamples++
     }
-    assert.ok(lead > 0.07, 'guide wrist reaches above its shoulder before contact')
+    assert.ok(lead > 0.24 && leadingFrames >= 10, 'guide hand reaches high before the racket hand')
+    assert.ok(behind < -0.12 && ahead > 0.1, 'the racket leg swings through before impact')
     assert.ok(follow > 0.45, 'guide arm folds while the racket arm extends overhead')
     assert.ok(landingSamples >= 29)
     assert.ok(largestChange < 7, 'no abrupt knee reversal in a single 120 Hz sample')
+  } finally {
+    sim.close()
+  }
+})
+
+test('a shorter push still gives the knees time to absorb the jump landing', async () => {
+  const engine = await load()
+  const sim = createRally(engine, xml)
+  const { d } = sim
+  try {
+    // Point 11 of the seed-1 game used to land on a nearly straight leg.
+    const point = { drill: 'rally', seed: 351791, server: 1, serviceRight: true }
+    let peak = 0
+    let blocked = false
+    for (const frame of sim.run(point, 2000)) {
+      const hit = frame.contacts[2]
+      if (!hit) continue
+      const elapsed = d.time - hit.time
+      if (elapsed < 0.15) continue
+      assert.equal(d.ctrl[PLAYER_DOF + 2], 0, 'vertical motor stays off through braking')
+      peak = Math.max(peak, d.qfrc_constraint[PLAYER_DOF + 2])
+      if (elapsed >= 0.4) {
+        assert.equal(hit.player, 1)
+        assert.ok(hit.airborne && hit.face && hit.cork)
+        blocked = frame.contacts[3]?.stroke === 'block'
+        break
+      }
+    }
+    assert.ok(blocked, 'the defender still reaches the smash')
+    assert.ok(peak > 500 && peak < 2500, 'control the measured support force at touchdown')
   } finally {
     sim.close()
   }

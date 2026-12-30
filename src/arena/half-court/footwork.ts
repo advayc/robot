@@ -31,8 +31,9 @@ export class Footwork {
   private gathering = false
   private previous = 0
   private momentum = new V()
+  private attention = 0
 
-  step(p: Player, dt: number, fresh: boolean) {
+  step(p: Player, dt: number, fresh: boolean, ball?: V) {
     // A body contact can reverse centre velocity in a single simulation
     // tick. Give the hips time to turn while preserving the new root path.
     if (fresh) this.momentum.copy(p.velocity)
@@ -46,18 +47,24 @@ export class Footwork {
     const speed = this.momentum.length()
     const travel = this.momentum.clone().applyAxisAngle(up, -p.yaw).divideScalar(Math.max(speed, 1))
     const pace = ease(speed / 4)
-    const guard = p.guard * (1 - Math.max(p.contest, p.board))
+    // A help defender can stand taller. Tighten the stance as the ball
+    // approaches, without dipping under every pass or high rebound.
+    const distance = ball ? Math.hypot(ball.x - p.pos.x, ball.y - p.pos.y) : Infinity
+    const near = ball ? ease((3.55 - distance) / 2.45) * ease((3.1 - ball.z) / 1.1) : 0
+    const ready = Math.max(near, p.closeout)
+    this.attention = fresh ? ready : this.attention + (ready - this.attention) * (1 - Math.exp(-dt * 11))
+    const guard = p.guard * (0.24 + 0.76 * this.attention) * (1 - Math.max(p.contest, p.board))
     const drive = Math.max(p.runningGather, p.drive)
     const lateral = Math.abs(travel.y)
     const run = pace * (1 - 0.45 * guard * lateral)
     // Enter the slide with a short braking step and keep the pelvis square
     // as the lead foot opens. At sprint speed allow a full running stride.
-    const slide = guard * lateral * (1 - ease((speed - 3.4) / 1.45))
+    const slide = guard * lateral * ease(speed / 2.1) * (1 - ease((speed - 3.4) / 1.45))
     const chop = p.closeout * ease((2.1 - p.pos.distanceTo(p.goal)) / 1.6)
     const turn = travel.y * (0.28 + 0.63 * pace) * (1 - drive) * (1 - p.lift) * (1 - 0.52 * slide)
     const width = 0.21 + 0.079 * guard - 0.065 * pace * (1 - lateral) + 0.025 * p.bend + 0.034 * slide
-    const period = 0.325 - 0.105 * pace - 0.025 * lateral - 0.042 * chop - 0.019 * slide
-    const duration = period * (0.81 + 0.4 * run)
+    const period = 0.315 - 0.108 * pace - 0.017 * lateral - 0.03 * chop - 0.014 * slide
+    const duration = period * (0.78 + 0.36 * run)
     const offset = (side: number) =>
       new V(-0.05 - 0.032 * guard - side * (0.069 + 0.08 * drive), width * side, 0)
         .applyAxisAngle(up, p.yaw + turn)
@@ -85,7 +92,9 @@ export class Footwork {
     // strides overlap briefly, leaving both shoes in the air.
     if (
       !this.airborne &&
-      (p.landing > 0 ? p.landing < 0.18 : p.bend < 0.45 && p.lift < 0.12 && !p.drive)
+      (p.landing > 0
+        ? p.landing < 0.18
+        : (p.bend < 0.45 || (p.reach && speed > 1.5)) && p.lift < 0.12 && !p.drive)
     ) {
       let index = -1
       let need = 0.121
@@ -96,10 +105,14 @@ export class Footwork {
         }
         if (lastStep || s.swinging) continue
         const error = s.at.distanceTo(home[i])
-        if (this.elapsed < period && (error < 0.32 || this.elapsed < period * 0.73)) continue
+        // Release a trailing plant before the travelling hip outruns the
+        // leg. A long reaching pickup cannot freeze the feet mid-stride.
+        const trail = home[i].clone().sub(s.at).dot(this.momentum) / Math.max(speed, 1)
+        if (trail < 0.32 && this.elapsed < period && (error < 0.31 || this.elapsed < period * 0.73))
+          continue
         const lead = home[i].clone().addScaledVector(p.velocity, period * 0.5)
         const drift = Math.max(lead.distanceTo(s.at), 0.23 * Math.abs(angle(heading(s) - s.yaw)))
-        const score = drift + (i === this.previous ? 0 : 0.018) + 0.08 * s.side * travel.y
+        const score = drift + (i === this.previous ? 0 : 0.018) + 0.055 * s.side * travel.y
         if (score > need) {
           index = i
           need = score
@@ -156,6 +169,9 @@ export class Footwork {
         const arc = Math.sin(Math.PI * swingTime)
         toe = arc * ((0.31 + 0.52 * run) * Math.cos(Math.PI * swingTime) + 0.14 * run) * travel.x
         lift = (0.059 + 0.116 * run) * arc * arc * (1 - 0.36 * Math.max(slide, chop))
+        // Ease the last few millimetres of heel contact into compression.
+        // The toe can roll while the loaded sole is still on the ground.
+        lift *= ease(lift / 0.011)
         clearance = ease((lift - 0.005) / 0.021)
         const rotation = s.fromYaw + (s.toYaw - s.fromYaw) * stride - s.yaw
         const limit = 15 * dt * clearance
@@ -242,6 +258,6 @@ export class Footwork {
       foot.y += shift * Math.sin(yaw)
     }
     const gait = Math.tanh((feet[0].foot.x - feet[1].foot.x - 0.138) * 1.4) * pace * (1 - air)
-    return { feet, pace, gait, guard, turn, travel }
+    return { feet, pace, gait, guard, turn, travel, slide }
   }
 }
