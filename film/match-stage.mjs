@@ -7,13 +7,14 @@ import { Court } from '../src/arena/table-tennis/court'
 import { closeGrip } from '../src/arena/table-tennis/singles'
 import { Match } from '../src/arena/table-tennis/match'
 import { dt as tableStep } from '../src/arena/table-tennis/flight'
+import { createGame as baseball } from '../src/arena/baseball'
 import { createGame as volleyball } from '../src/arena/volleyball'
 import { createGame as dodgeball } from '../src/arena/dodgeball'
 import { createGame as penalties } from '../src/arena/penalties'
 
 const canvas = document.querySelector('canvas')
-const games = { 'table-tennis': (seed) => new Match(1, seed), volleyball, dodgeball, penalties }
-const seeds = { 'table-tennis': 30, volleyball: 20, dodgeball: 147, penalties: 1 }
+const games = { 'table-tennis': (seed) => new Match(1, seed), volleyball, dodgeball, penalties, baseball }
+const seeds = { 'table-tennis': 30, volleyball: 20, dodgeball: 147, penalties: 1, baseball: 1 }
 const fps = 60
 const vector = (p) => new Vector3(p.x, p.y, p.z)
 const point = (p, dx, dy, z) => [p.x + dx, p.y + dy, z]
@@ -328,7 +329,84 @@ function penaltyEdit(events) {
   ]
 }
 
+function baseballEdit(events) {
+  const deliveries = events.filter((e) => ['Fastball', 'Changeup'].includes(e.phase))
+  const hits = events.filter((e) => e.phase === 'Fair hit')
+  if (deliveries.length < 3 || hits.length !== 3 || deliveries[2].phase !== 'Changeup') return
+  const [first, second, third] = deliveries
+  const [a, b, c] = hits
+  return [
+    shot(
+      'windup',
+      first.t - 1.34,
+      first.t + 0.075,
+      0.5,
+      35,
+      [-14.25, -4.43, 1.96],
+      [-18.02, 0, 1.16],
+      [-16.7, -4.5, 1.33],
+      [-17.13, 0, 1.19],
+    ),
+    shot(
+      'barrel',
+      first.t + 0.075,
+      a.t + 0.43,
+      0.5,
+      36,
+      [4.18, 1.45, 1.78],
+      [-0.61, -0.41, 1.22],
+      [3.91, 2.22, 1.25],
+      [-0.56, -0.47, 1.17],
+    ),
+    shot(
+      'over the shoulder',
+      second.t - 0.91,
+      second.t + 0.44,
+      1,
+      32,
+      [-23.23, -1.91, 2.24],
+      [-17.65, 0.31, 1.11],
+      [-21.36, -1.57, 1.95],
+      [-15.68, 0.37, 1.15],
+    ),
+    shot(
+      'opposite field',
+      second.t + 0.44,
+      b.t + 0.32,
+      0.5,
+      34,
+      [3.32, -3.71, 2.04],
+      [-0.52, -0.46, 1.09],
+      [3.47, -3.17, 1.87],
+      [-0.41, -0.32, 1.11],
+    ),
+    shot(
+      'changeup',
+      third.t - 0.83,
+      third.t + 0.025,
+      0.5,
+      35,
+      [-14.91, -3.45, 1.73],
+      [-17.83, 0, 1.12],
+      [-15.74, -3.98, 1.04],
+      [-17.43, 0, 1.07],
+    ),
+    shot(
+      'drive',
+      third.t + 0.025,
+      c.t + 0.66,
+      0.5,
+      35,
+      [4.38, 0.62, 2.81],
+      [-0.68, -0.56, 1.11],
+      [3.91, 2.96, 1.43],
+      [-1.15, -0.61, 1.11],
+    ),
+  ]
+}
+
 const edits = {
+  baseball: baseballEdit,
   'table-tennis': tableEdit,
   volleyball: volleyEdit,
   dodgeball: dodgeEdit,

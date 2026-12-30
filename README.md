@@ -1,8 +1,8 @@
 # Robot
 
-Give four simulated robots instructions in English. Move a marker while a robot walks toward it, swap two cubes, or teach a new phrase. The same browser also runs six sports with their own trained controllers.
+Give four simulated robots instructions in English. Move a marker while a robot walks toward it, swap two cubes, or teach a new phrase. The same browser also runs seven sports with a mix of learned and programmed controllers.
 
-[Open the simulator](https://robots.advay.ca/) · [3v3 basketball](https://robots.advay.ca/arena) · [Badminton singles](https://robots.advay.ca/arena/badminton-return) · [Training and experiments](https://robots.advay.ca/research) · [Watch the 42-second tour in 1080p60](https://robots.advay.ca/about#robots)
+[Open the simulator](https://robots.advay.ca/) · [3v3 basketball](https://robots.advay.ca/arena) · [Badminton singles](https://robots.advay.ca/arena/badminton-return) · [Training and experiments](https://robots.advay.ca/research) · [Watch the 46-second tour in 1080p60](https://robots.advay.ca/about#robots)
 
 ![A biped and its three targets beside the command panel in Robot](public/media/site/simulator-light.webp)
 
@@ -41,7 +41,7 @@ The [biped](https://github.com/advayc/humanoid-robot) and [quadruped](https://gi
 
 [![The same badminton drill with a standing swing, first jump and higher jump](public/media/site/robot-training.webp)](https://www.advay.ca/projects/robot#demo)
 
-[Watch all six recordings](https://www.advay.ca/projects/robot#demo) or select **Full demo** for the 42-second tour. The earlier **Training film** compares the first swings and missed shots with later attempts. The [movement notes](docs/arena.md#motion-and-playback) link each sport to its biomechanics references and simulation tests.
+[Watch all seven recordings](https://www.advay.ca/projects/robot#demo) or select **Full demo** for the 46-second tour. The earlier **Training film** compares the first swings and missed shots with later attempts. The [movement notes](docs/arena.md#motion-and-playback) link each sport to its biomechanics references and simulation tests.
 
 | [Basketball](https://robots.advay.ca/arena) | [Badminton](https://robots.advay.ca/arena/badminton-return) |
 | --- | --- |
@@ -56,9 +56,17 @@ The [biped](https://github.com/advayc/humanoid-robot) and [quadruped](https://gi
 | ![Coral releasing an overhand throw](public/media/site/arena-dodgeball.webp) | ![A keeper diving to parry a penalty](public/media/site/arena-penalties.webp) |
 | Three robots a side wind up for overhand throws, jump, duck, sidestep and catch. A hit eliminates the target, a catch eliminates the thrower. Win three rounds to take the match. | Watch the run-up, kick and diving save from behind the striker. Each side has five attempts, with early finishes and sudden death. |
 
-Select **Orbit** to drag and zoom, **Follow** to track the action or **Overhead** to see spacing. Use **½× replay** to review a play without changing the score.
+### [Baseball practice](https://robots.advay.ca/arena/baseball)
 
-Each sport has at least 20 local CPU training rounds. Dodgeball runs 24 rounds, and penalty kicks have separate fits for movement and placement. Open **Experiments → Match training** to compare rounds and see which settings shipped. The older labs remain under **Experiments**. The [sports guide](docs/arena.md) explains the physics, training runs and their limits. The [evidence map](docs/phase-evidence-map.md) covers previous experiments and unresolved failures.
+[![Coral at bat against a Blue pitcher](public/media/site/arena-baseball.webp)](https://robots.advay.ca/arena/baseball)
+
+Choose a fastball or a changeup. Set the swing early, on time or late, or take the pitch. The bat has to meet the ball in flight. Compare pitch speed, exit speed and launch angle from the **Pitcher** and **Hitter** views. Coral scores a fair hit and Blue scores a miss, a take or a foul. First to three wins.
+
+### Watching a game
+
+Drag to orbit and scroll to zoom. Choose **Follow** to track the action. Baseball has a **Wide** view and the other courts offer **Overhead** for spacing. Use **½× replay** to review a play without changing the score.
+
+The first six sports each have at least 20 local CPU training rounds. Baseball uses a programmed delivery and swing. Dodgeball runs 24 rounds, and penalty kicks have separate fits for movement and placement. Open **Experiments → Match training** to compare rounds and see which settings shipped. The older labs remain under **Experiments**. The [sports guide](docs/arena.md) explains the physics, training runs and their limits. The [evidence map](docs/phase-evidence-map.md) covers previous experiments and unresolved failures.
 
 ## Teach a routine
 

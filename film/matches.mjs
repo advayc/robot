@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 import { chromium } from 'playwright'
 
-const all = ['table-tennis', 'volleyball', 'dodgeball', 'penalties']
+const all = ['table-tennis', 'volleyball', 'dodgeball', 'penalties', 'baseball']
 const args = process.argv.slice(2)
 const full = args.includes('--record')
 const smoke = args.includes('--smoke')
@@ -21,7 +21,7 @@ if ((full && smoke) || requested.some((a) => !all.includes(a)))
 const root = fileURLToPath(new URL('../', import.meta.url))
 const folder = resolve(
   root,
-  process.env.FILM_DIR ?? (full ? 'artifacts/motion/v06' : 'artifacts/motion/boards'),
+  process.env.FILM_DIR ?? (full ? 'artifacts/motion/v07' : 'artifacts/motion/boards'),
 )
 const width = board ? 640 : 2560
 const height = (width * 9) / 16
