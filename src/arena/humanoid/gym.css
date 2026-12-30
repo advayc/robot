@@ -1,4 +1,3 @@
-@import '../arena.css';
 @import '../../site/site.css';
 
 .humanoid-arena {
@@ -694,7 +693,7 @@ body:has(.humanoid-arena) .skip:not(:focus) {
 #match .gym-camera button {
   cursor: pointer;
 }
-#match .gym-camera button[aria-pressed='true'] {
+.showcase .gym-camera button[aria-pressed='true'] {
   background: #e8ecf3;
   color: #122035;
 }
@@ -781,4 +780,150 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   height: 0.9rem;
   border-radius: 3px;
   background: white;
+}
+
+/* Keep every sport reachable without dragging a carousel over the court. */
+.showcase .court-heading {
+  flex-wrap: wrap;
+}
+.showcase .court-heading .arena-sports {
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  flex-wrap: wrap;
+}
+.showcase .court-heading .arena-sports a {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.showcase .court-heading .arena-sports svg {
+  stroke-linecap: round;
+}
+.showcase .gym-camera {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 64rem) {
+  .showcase .court-model {
+    display: none;
+  }
+  .showcase .court-heading .arena-sports {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    width: 100%;
+    gap: 0 0.5rem;
+    justify-content: space-between;
+  }
+  .showcase .court-heading .arena-sports a {
+    font-size: clamp(0.8rem, 3.4vw, 1rem);
+    gap: 0.32rem;
+    min-height: 2.1rem;
+  }
+}
+@media (max-width: 26rem) {
+  .showcase .court-heading .arena-sports svg {
+    display: none;
+  }
+  .showcase .court-heading .arena-sports a[aria-current] {
+    color: var(--accent-ink);
+  }
+}
+@media (max-width: 40rem) {
+  .showcase[data-sport] #match .gym-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .showcase[data-sport] #play-readout {
+    display: block;
+    font: 550 0.74rem/1.35 var(--body);
+    text-align: center;
+  }
+}
+
+.arena-diagram {
+  margin: 0.9rem 0 1.2rem;
+}
+.arena-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.arena-diagram figcaption {
+  font-size: 0.82rem;
+  margin-top: 0.35rem;
+}
+#attempts {
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+#attempts div {
+  flex: 1 0 min(25rem, 100%);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+}
+#attempts span {
+  text-align: center;
+  font-weight: 500;
+}
+#attempts [data-goal='true'] {
+  font-weight: 750;
+  color: var(--ink);
+}
+@media (max-width: 40rem) {
+  /* Reserve a separate row so controls never obscure either end line. */
+  .showcase :is(#match, .gym-stage:not(#match)) .gym-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: clamp(390px, 58svh, 530px);
+    background: #101b29;
+  }
+  .showcase .gym-view canvas {
+    grid-row: 2;
+    min-height: 0;
+    min-width: 0;
+  }
+  .showcase :is(#match, .gym-stage:not(#match)) :is(.gym-bottom, .gym-overlay) {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.22rem;
+    padding: 0.32rem;
+  }
+  .showcase .gym-overlay {
+    grid-row: 1;
+  }
+  .showcase :is(#match, .gym-stage:not(#match)) .gym-bottom {
+    grid-row: 3;
+  }
+  .showcase :is(#match, .gym-stage:not(#match)) .gym-camera {
+    position: static;
+    border: 0;
+    padding: 0;
+  }
+  .showcase .gym-bottom .gym-readings {
+    border: 0;
+    padding: 0.25rem;
+  }
+  .showcase .gym-overlay .gym-player {
+    border: 0;
+  }
+  .showcase #match .gym-camera button {
+    font-size: clamp(0.68rem, 3vw, 0.77rem);
+    padding-inline: clamp(0.34rem, 1.6vw, 0.65rem);
+  }
+  #attempts {
+    padding-inline: 0.5rem;
+    font-size: clamp(0.61rem, 2.6vw, 0.78rem);
+  }
 }

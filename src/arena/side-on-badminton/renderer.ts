@@ -1,3 +1,6 @@
+import { ShuttlePath } from './shuttle-path'
+import { courtDetail } from '../match/detail'
+import { selectCamera } from '../match/camera'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -8,7 +11,8 @@ import { competitionNet, matchFloor } from './court'
 import { addVenue } from './venue'
 import { cork, COURT_CAMERA, racketHead, shuttleFeathers } from './equipment'
 import type { Frame, Pose, RenderMeta } from './contract'
-export type BadmintonCamera = 'wide' | 'court' | 'player' | 'orange' | 'top' | 'shuttle' | 'grip-camera'
+export type BadmintonCamera =
+  'wide' | 'court' | 'orbit' | 'follow' | 'player' | 'orange' | 'top' | 'shuttle' | 'grip-camera'
 function mat(color: number, roughness = 0.65, metalness = 0) {
   return new T.MeshStandardMaterial({ color, roughness, metalness })
 }
@@ -84,12 +88,9 @@ export class SideOnBadmintonView {
   private endRotation = new T.Quaternion()
   private endPosition = new T.Vector3()
   private trailGeo = new T.BufferGeometry()
-  private trailBuffer = new Float32Array(3 * 361)
+  private flight = new ShuttlePath()
   private trail: T.Line
-  private trailN = 0
   private blur = shuttleBlur()
-  private previousTime = -1
-  private blurStart = -1
   private viewDirection = new T.Vector3()
   private handleId = -1
   private ballId = -1
@@ -300,18 +301,28 @@ export class SideOnBadmintonView {
     this.updateVenue = addVenue(this.scene)
     this.trailGeo.setAttribute(
       'position',
-      new T.BufferAttribute(this.trailBuffer, 3).setUsage(T.DynamicDrawUsage),
+      new T.BufferAttribute(this.flight.positions, 3).setUsage(T.DynamicDrawUsage),
+    )
+    this.trailGeo.setAttribute(
+      'color',
+      new T.BufferAttribute(this.flight.colors, 4).setUsage(T.DynamicDrawUsage),
     )
     this.trailGeo.setDrawRange(0, 0)
     this.trail = new T.Line(
       this.trailGeo,
-      new T.LineBasicMaterial({ color: 0xf5b054, transparent: true, opacity: 0.85 }),
+      new T.LineBasicMaterial({
+        color: 0xffbf61,
+        vertexColors: true,
+        transparent: true,
+        depthWrite: false,
+      }),
     )
     this.trail.frustumCulled = false
     this.trail.visible = false
     this.scene.add(this.trail, this.blur)
     this.camera.up.set(0, 0, 1)
     this.camera.position.set(-2.6, -2.15, 1.78)
+    courtDetail(this.scene)
     this.orbit = new OrbitControls(this.camera, canvas)
     this.orbit.target.set(0, 0.8, 0.91)
     this.orbit.enableDamping = true
@@ -322,6 +333,7 @@ export class SideOnBadmintonView {
     this.orbit.addEventListener('start', () => {
       this.cameraMove = undefined
       this.mode = undefined
+      selectCamera(canvas, 'Orbit')
       this.orbit.minDistance = 0.09
     })
     this.orbit.addEventListener('change', () => {
@@ -358,7 +370,7 @@ export class SideOnBadmintonView {
       }
     }
   }
-  update(frame: Frame, end?: Frame, mix = 0) {
+  update(frame: Frame, end?: Frame, mix = 0, passed: Frame[] = []) {
     const time = end ? T.MathUtils.lerp(frame.time, end.time, mix) : frame.time
     if (time > 0 && time === this.lastTime) return
     this.canvas.dataset.presentedTime = String(time)
@@ -384,44 +396,32 @@ export class SideOnBadmintonView {
       this.canvas.dataset.mappedCadBodies = String(frame.opponent ? 88 : 44)
       if (this.mode) this.setCamera(this.mode, false)
     }
+    if (this.mode === 'follow') this.followPlay(this.lastTime < 0 ? 0 : time - this.lastTime)
     if (this.mode === 'shuttle' || this.mode === 'grip-camera') this.followEquipment()
     if ((this.mode === 'player' || this.mode === 'orange') && frame.opponent)
       this.followPlayer(
         this.cameraMove?.to ?? this.camera.position,
         this.cameraMove?.toTarget ?? this.orbit.target,
       )
-    if (time === 0 || time < this.lastTime) {
-      this.trailN = 0
-      this.previousTime = -1
-      this.lastTime = -1
-    }
-    if (time > this.lastTime) {
-      if (this.trailN === 361) {
-        this.trailBuffer.copyWithin(0, 3)
-        this.trailN--
-      }
-      // Use the last two 120 Hz samples or one 60 Hz sample. Never span a dropped frame.
-      const back = time - this.previousTime < 0.021 ? 2 : 1
-      this.blurStart = time - this.lastTime < 0.025 ? this.trailN - back : -1
-      this.previousTime = this.lastTime
-      this.dynamic.get(this.ballId)!.position.toArray(this.trailBuffer, 3 * this.trailN++)
-      this.trailGeo.attributes.position.needsUpdate = true
-      this.trailGeo.setDrawRange(0, this.trailN)
-    }
+    const n = this.flight.update(
+      this.ballId,
+      passed,
+      frame,
+      time,
+      this.dynamic.get(this.ballId)!.position,
+    )
+    this.trailGeo.attributes.position.needsUpdate = true
+    this.trailGeo.attributes.color.needsUpdate = true
+    this.trailGeo.setDrawRange(0, n)
     this.lastTime = time
     this.drawDirty = true
   }
   private exposeShuttle() {
     this.blur.visible = false
-    if (
-      this.blurStart < 0 ||
-      this.trail.visible ||
-      (this.mode !== 'court' && this.mode !== 'wide' && this.mode !== 'top')
-    )
+    if (this.trail.visible || (this.mode !== 'court' && this.mode !== 'wide' && this.mode !== 'top'))
       return
     const cork = this.dynamic.get(this.ballId)!.position
-    this.focus.fromArray(this.trailBuffer, 3 * this.blurStart)
-    this.delta.subVectors(cork, this.focus)
+    this.delta.subVectors(cork, this.flight.exposureStart)
     if (this.delta.lengthSq() < 0.05 ** 2) return
     this.camera.getWorldDirection(this.viewDirection)
     this.focus.crossVectors(this.delta, this.viewDirection).normalize()
@@ -431,6 +431,22 @@ export class SideOnBadmintonView {
   }
   setTrail(on: boolean) {
     this.trail.visible = on
+    this.drawDirty = true
+  }
+  // Track the played shuttle from the sideline, smoothing the high-frequency
+  // reversals at the racket. Keep room below the cork for footwork and landings.
+  private followPlay(dt: number) {
+    const cork = this.dynamic.get(this.ballId)!.position
+    const target = this.orbit.target
+    this.focus.set(0.5, 1, 1.25).lerp(cork, 0.78)
+    this.focus.z = Math.max(1.05, this.focus.z)
+    target.lerp(this.focus, dt > 0 ? 1 - Math.exp(-8 * dt) : 1)
+    target.sub(cork).clampLength(0, 1.65).add(cork)
+    this.camera.position
+      .set(-4.85, -1.45, 1.67)
+      .multiplyScalar(Math.max(1, 1.07 / this.camera.aspect))
+      .add(target)
+    this.orbit.update()
     this.drawDirty = true
   }
   private followEquipment() {
@@ -462,8 +478,14 @@ export class SideOnBadmintonView {
   setCamera(mode: BadmintonCamera, animate = true) {
     if (mode === 'orange' && this.drill !== 'rally') mode = 'player'
     if (mode === 'orange' || this.mode === 'orange') animate = false
-    this.mode = mode
+    selectCamera(this.canvas, document.getElementById('bd-' + mode)?.textContent ?? mode)
+    this.mode = mode === 'orbit' ? undefined : mode
     this.cameraMove = undefined
+    if (mode === 'orbit') return
+    if (mode === 'follow') {
+      this.followPlay(0)
+      return
+    }
     this.orbit.minDistance = 0.09
     if (mode === 'shuttle' || mode === 'grip-camera') {
       this.followEquipment()
@@ -477,7 +499,7 @@ export class SideOnBadmintonView {
       return
     }
     const map: Record<
-      Exclude<BadmintonCamera, 'shuttle' | 'grip-camera' | 'orange'>,
+      Exclude<BadmintonCamera, 'orbit' | 'follow' | 'shuttle' | 'grip-camera' | 'orange'>,
       [number[], number[]]
     > = {
       wide: [[...COURT_CAMERA.position], [...COURT_CAMERA.target]],
@@ -508,12 +530,17 @@ export class SideOnBadmintonView {
               [0.5, 0.18, 1.27],
             ]
           : [
-              [-6.64, -0.45, 2.85],
-              [0.5, 0.95, 1.12],
+              // Keep the apex of a deep lift below the scoreboard.
+              [-7, -0.45, 2.85],
+              [0.5, 0.95, 1.22],
             ]
       } else if (mode === 'top') {
-        minAspect = portrait ? 0.6 : 1.68
-        map.top = [portrait ? [0.5, 0.99, 15] : [0.49, 1, 9.5], [0.5, 1, 0]]
+        // Include both baselines (13.4 m) and doubles sidelines (6.1 m).
+        // Swap the long axis on phones and allow space for the boundary paint.
+        const halfHeight = portrait ? 7.1 : 3.55
+        minAspect = portrait ? 0.5 : 2
+        const z = halfHeight / Math.tan(T.MathUtils.degToRad(this.camera.fov / 2))
+        map.top = [portrait ? [0.5, 0.99, z] : [0.49, 1, z], [0.5, 1, 0]]
       }
     } else if (this.drill) {
       if (mode === 'court') minAspect = 1.39

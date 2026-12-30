@@ -116,12 +116,14 @@ try {
   assert.notEqual(await page.locator('#sports').getAttribute('open'), null)
   for (const path of [
     '/arena',
-    '/arena/basketball',
-    '/arena/badminton',
     '/arena/carry',
     '/arena/reciprocal',
     '/arena/soccer',
     '/arena/dodgeball',
+    '/arena/dodgeball/footwork',
+    '/arena/volleyball',
+    '/arena/penalties',
+    '/arena/table-tennis?mode=lab',
     '/arena/table-tennis',
     '/arena/badminton-return',
     '/arena/humanoid-badminton',

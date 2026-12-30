@@ -2,10 +2,23 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import { Group, type Quaternion, Vector3 } from 'three'
-import { HalfCourt, dt, plays, rim, beyondArc, radius, arc } from '../src/arena/half-court/game'
+import {
+  HalfCourt,
+  Player,
+  dt,
+  plays,
+  rim,
+  ring,
+  point,
+  beyondArc,
+  radius,
+  arc,
+} from '../src/arena/half-court/game'
+import { raisedHand } from '../src/arena/half-court/defense'
 import { gravity, mass, playerMass, palmForce } from '../src/arena/half-court/dynamics'
 import motor from '../src/arena/half-court/finish.json'
 import { Athlete } from '../src/arena/half-court/rig'
+import { CourtPlayback } from '../src/arena/half-court/playback'
 
 const { renderedBodies } = JSON.parse(readFileSync('public/embodiments/g1.json', 'utf8')) as {
   renderedBodies: string[]
@@ -251,25 +264,45 @@ test('a chest pass transfers weight, reaches through the release and meets two o
   assert.fail('opening pass never arrived')
 })
 
-test('feet stay planted and arms turn continuously through two full games at 60 fps', () => {
+function checkFootwork(interpolate: boolean) {
+  const held: number[] = []
   let planted = 0,
-    sliding = 0
+    sliding = 0,
+    runningSteps = 0
   for (const seed of [711, 1945]) {
     const game = new HalfCourt(seed)
     const rigs = game.players.map(() => new Athlete(links))
+    const playback = new CourtPlayback()
     const previous = new Map<Group, { heel: Vector3; toe: Vector3 }>()
     const rotations = new Map<Group, Quaternion>()
     while (game.phase !== 'final' && game.clock < 150) {
       game.step()
+      if (interpolate) playback.remember(game)
       game.step()
-      for (const p of game.players) {
+      // Exercise the rig directly. Samples have distinct Player
+      // objects, which must still share foot contacts and arm history.
+      const shown = interpolate ? playback.sample(game, 0.37) : game
+      for (const p of shown.players) {
         const rig = rigs[p.id]
-        rig.pose(p, game.clock)
-        if (game.phase === 'gather' && p === game.handler && p.reach === 1) {
-          assert.ok(ballSeat(rig, 'right').distanceTo(game.ball.pos) < 0.02, 'ball slipped on the gather')
+        rig.pose(p, shown.clock, shown.ball.pos)
+        if (
+          p === shown.handler &&
+          p.dribble === 1 &&
+          p.reach > 0.999 &&
+          p.hand.distanceTo(shown.ball.pos) < 0.01
+        ) {
+          held.push(
+            Math.min(...['right', 'left'].map((side) => ballSeat(rig, side).distanceTo(shown.ball.pos))),
+          )
+        }
+        if (shown.phase === 'gather' && p === shown.handler && p.reach === 1) {
+          assert.ok(
+            ballSeat(rig, 'right').distanceTo(shown.ball.pos) < 0.02,
+            'ball slipped on the gather',
+          )
         }
         for (const side of ['left', 'right']) {
-          for (const name of ['shoulder_roll', 'elbow', 'wrist_yaw']) {
+          for (const name of ['shoulder_roll', 'elbow', 'wrist_yaw', 'ankle_roll']) {
             const joint = rig.links.get(side + '_' + name + '_link')!
             const world = rig.group.quaternion.clone().multiply(joint.quaternion)
             const last = rotations.get(joint)
@@ -287,6 +320,7 @@ test('feet stay planted and arms turn continuously through two full games at 60 
             toe = sole(0.229)
           const gap = Math.min(heel.z, toe.z)
           assert.ok(gap > -0.001, 'shoe went through the floor')
+          if (!p.jump && p.velocity.length() > 2.5 && gap > 0.06) runningSteps++
           const last = previous.get(ankle)
           if (gap < 0.005 && !p.jump) {
             if (last) {
@@ -303,11 +337,23 @@ test('feet stay planted and arms turn continuously through two full games at 60 
     assert.equal(game.phase, 'final')
   }
   assert.ok(planted > 40000)
-  assert.ok(sliding / planted < 0.08, `${sliding} sliding contacts out of ${planted}`)
-})
+  held.sort((a, b) => a - b)
+  assert.ok(
+    held.length > 1000 && held[Math.floor(held.length * 0.95)] < 0.01,
+    'dribble grip p95 must stay within 10 mm',
+  )
+  assert.ok(runningSteps > 5000, 'players must lift their feet while running')
+  assert.ok(sliding / planted < 0.03, `${sliding} sliding contacts out of ${planted}`)
+}
+
+test('feet stay planted and arms turn continuously through two full games at 60 fps', () =>
+  checkFootwork(false))
+test('interpolated players preserve steps and joint history through two full games at 60 fps', () =>
+  checkFootwork(true))
 
 test('both hands secure a high rebound and carry the ball clear of the visor', () => {
-  const game = new HalfCourt(4413)
+  // A low rebound can now take another bounce. Use a seed with a high defensive catch.
+  const game = new HalfCourt(1945)
   const rig = new Athlete(links)
   while (game.clock < 150 && game.phase !== 'final') {
     game.step()
@@ -334,4 +380,86 @@ test('both hands secure a high rebound and carry the ball clear of the visor', (
     return
   }
   assert.fail('no high defensive rebound')
+})
+
+test('a fast loose ball bounces before a reachable two-hand pickup', () => {
+  const game = new HalfCourt(711)
+  const rig = new Athlete(links)
+  let bounced = false
+  while (game.clock < 13.3) {
+    game.step()
+    if (game.clock < 12.55) continue
+    const p = game.players[2]
+    rig.pose(p, game.clock, game.ball.pos)
+    if (game.phase === 'rebound' && game.ball.pos.z === radius) bounced = true
+    if (game.phase !== 'clear') continue
+    assert.ok(bounced && game.ball.velocity.z > 0)
+    assert.equal(game.handler, p)
+    for (const side of ['left', 'right']) {
+      assert.ok(ballSeat(rig, side).distanceTo(game.ball.pos) < 0.04)
+    }
+    return
+  }
+  assert.fail('no controlled pickup')
+})
+
+test('a higher landing needs more knee travel and a change of direction banks the torso', () => {
+  const absorb = (height: number) => {
+    const p = new Player(0)
+    p.jump = height
+    let peak = 0
+    for (let tick = 0; tick < 110; tick++) {
+      p.rise()
+      peak = Math.max(peak, p.landingBend)
+    }
+    assert.equal(p.landingBend, 0)
+    return peak
+  }
+  assert.ok(absorb(0.8) > 1.9 * absorb(0.2))
+  const p = new Player(3)
+  const rig = new Athlete(links)
+  for (const side of [-1, 1]) {
+    p.acceleration.set(0, side * 9.81, 0)
+    rig.pose(p, 0)
+    const roll = rig.links.get('torso_link')!.rotation.x
+    assert.ok(roll * side < -0.15)
+  }
+})
+
+test('a rotating helper yields around the net with the same hand used for deflections', () => {
+  for (const side of [-1, 1]) {
+    const guard = new Player(4)
+    const rig = new Athlete(links)
+    guard.pos.set(-0.14, -side * 0.16, 0)
+    guard.jump = 0.71
+    guard.guard = guard.contest = 1
+    guard.blockSide = 0
+    rig.pose(guard, 2.5, new Vector3(0, 0, 3.2))
+    const wrist = rig.links.get((side === 1 ? 'left' : 'right') + '_wrist_yaw_link')!
+    const tip = new Vector3(0.171, 0, 0)
+      .applyQuaternion(wrist.quaternion)
+      .add(wrist.position)
+      .applyQuaternion(rig.group.quaternion)
+      .add(guard.pos)
+    assert.ok(tip.distanceTo(point(guard, ...raisedHand(guard, side))) < 0.01)
+    assert.ok(tip.z > rim - 0.25 && Math.hypot(tip.x, tip.y) > ring + 0.06)
+  }
+})
+
+test('a closing guard raises the ball-side hand and keeps the opposite arm wide', () => {
+  const game = new HalfCourt()
+  const p = game.players[3]
+  const rig = new Athlete(links)
+  p.yaw = Math.PI / 2
+  p.closeout = 1
+  let time = 0
+  for (const side of [-1, 1, -1]) {
+    const ball = p.pos.clone().add(new Vector3(-side, 1, 1.3))
+    for (let tick = 0; tick < 30; tick++) rig.pose(p, (time += 2 * dt), ball)
+    const right = rig.links.get('right_wrist_yaw_link')!.position
+    const left = rig.links.get('left_wrist_yaw_link')!.position
+    const [high, wide] = side > 0 ? [left, right] : [right, left]
+    assert.ok(high.z > wide.z + 0.3)
+    assert.ok(Math.abs(wide.y) > Math.abs(high.y) + 0.25)
+  }
 })

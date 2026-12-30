@@ -37,6 +37,13 @@
 }
 
 @media (max-width: 40rem) {
+  .showcase.side-on-badminton-page .gym-player {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .showcase.side-on-badminton-page .gym-score {
+    flex-shrink: 0;
+  }
   .showcase.side-on-badminton-page .gym-actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -62,5 +69,11 @@
   .showcase.side-on-badminton-page .gym-camera button {
     padding-inline: clamp(0.17rem, calc((100vw - 16rem) / 15), 0.48rem);
     font-size: 0.68rem;
+  }
+}
+@media (max-width: 42rem) {
+  .showcase.side-on-badminton-page .gym-stage .gym-camera {
+    width: max-content;
+    max-width: calc(100% - 1rem);
   }
 }

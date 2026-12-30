@@ -1,3 +1,4 @@
+import { CourtMotion, CourtPlayback } from './playback'
 import { loadG1Visual, type G1Visual } from '../humanoid/gym'
 import { HalfCourt, dt, type PlayCall } from './game'
 import { CourtView, type Angle } from './view'
@@ -14,6 +15,9 @@ const replayButton = el<HTMLButtonElement>('match-replay')
 const teams = ['Blue', 'Coral']
 type Control = PlayCall | 'release' | null
 type Replay = { game: HalfCourt; cursor: number; lag: number; end: number }
+
+// Subtracting frame timestamps can leave an exact tick just below dt.
+const tickDue = (seconds: number) => seconds + 1e-10 >= dt
 
 function apply(game: HalfCourt, action: Control) {
   if (action === 'release') game.releaseShot()
@@ -49,6 +53,7 @@ export async function start() {
     const controls: { at: number; action: Control }[] = []
     let seed: number | undefined,
       game = new HalfCourt(seed),
+      motion = new CourtMotion(game, manifest.renderedBodies),
       replay: Replay | undefined,
       shot: { start: number; end: number } | undefined,
       possessionStart = 0,
@@ -57,6 +62,8 @@ export async function start() {
       accumulator = 0,
       wait = true,
       frame = 0
+    const live = new CourtPlayback(),
+      review = new CourtPlayback()
     const view = new CourtView(canvas, visual, manifest, game)
     canvas.dataset.controller = 'trained-3v3'
     canvas.dataset.physicsHz = String(1 / dt)
@@ -68,7 +75,13 @@ export async function start() {
         '--aim',
         (game.timing === null ? game.meter : game.timing + 0.81) * 100 + '%',
       )
-      view.render(shown, input('trace').checked, snap)
+      const pose = replay
+        ? review.sample(shown, replay.lag / dt)
+        : game.phase === 'final'
+          ? game
+          : live.sample(shown, accumulator / dt)
+      canvas.dataset.displayTime = pose.clock.toFixed(6)
+      view.render(pose, input('trace').checked, snap, motion)
       if (replay) {
         canvas.dataset.replayTime = shown.clock.toFixed(3)
         canvas.dataset.replayPhase = shown.phase
@@ -105,8 +118,8 @@ export async function start() {
       replayButton.disabled = !shot
       input('local').disabled = call.disabled = input('slow').disabled = !!replay
     }
-    // Log only player inputs. A second seeded court can reproduce the exact
-    // possession at solver frequency, including a deliberately mistimed release.
+    // A second seeded court reproduces the ball, players and score from
+    // inputs. Replay reuses the live joint poses at the same court times.
     function control(action: Control) {
       if (replay) return
       controls.push({ at: game.clock, action })
@@ -138,20 +151,23 @@ export async function start() {
     }
     function advance(elapsed: number) {
       accumulator += elapsed * (input('slow').checked ? 0.5 : 1)
-      while (accumulator >= dt) {
+      while (tickDue(accumulator)) {
         const prev = game.phase
         const before = game.clock
-        game.step()
+        accumulator = Math.max(0, accumulator - dt)
+        if (!tickDue(accumulator)) live.remember(game)
+        motion.step()
         if (prev === 'check' && game.phase === 'swing') {
           possessionStart = game.clock
           call.value = ''
         }
         if (prev === 'rebound' && game.phase === 'drive') possessionStart = Math.max(0, game.clock - 0.65)
-        if (prev === 'flight' && game.phase !== 'flight')
+        if (prev === 'flight' && game.phase !== 'flight') {
           shot = { start: possessionStart, end: game.clock }
+          motion.discardBefore(shot.start)
+        }
         // Keep the immediate landing and rebound, without following the next possession.
         else if (game.phase === 'rebound' && shot?.end === before && game.time <= 1) shot.end = game.clock
-        accumulator -= dt
         if (prev === 'clear' && game.phase === 'check' && input('local').checked) {
           running = false
           wait = true
@@ -169,10 +185,11 @@ export async function start() {
       last = now
       if (replay) {
         replay.lag += elapsed * 0.5
-        while (replay.lag >= dt) {
+        while (tickDue(replay.lag)) {
           if (replay.game.clock >= replay.end || replay.game.phase === 'final') return toggleReplay()
+          replay.lag = Math.max(0, replay.lag - dt)
+          if (!tickDue(replay.lag)) review.remember(replay.game)
           replayStep(replay)
-          replay.lag -= dt
         }
       } else advance(elapsed)
       paint()
@@ -184,6 +201,7 @@ export async function start() {
       wait = true
       seed = Math.floor(Math.random() * 4294967296)
       game = new HalfCourt(seed)
+      motion = new CourtMotion(game, manifest.renderedBodies)
       controls.length = 0
       replay = shot = undefined
       possessionStart = 0
@@ -211,7 +229,6 @@ export async function start() {
     for (const btn of cameraButtons)
       btn.onclick = () => {
         view.setCamera(btn.textContent as Angle)
-        for (const b of cameraButtons) b.setAttribute('aria-pressed', String(btn === b))
         paint(true)
       }
     document.addEventListener('visibilitychange', () => {

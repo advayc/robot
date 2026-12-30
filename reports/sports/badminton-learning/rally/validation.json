@@ -1,6 +1,7 @@
 {
   "modelSHA256": "5e26cb48bc5958d8f69d151fe63585962e17e7ea495fb3a997104dc4f42ab61b",
   "policySHA256": "b999d3e1aced7acda6d829224a8a390dc5d6bf9929c44aaa21eabfe7a26501a1",
+  "singlesSHA256": "ab59ce68122f991c52e8e0ea71f904377481d1e2569680c82002d3f73fd57a40",
   "serviceSHA256": "bf800c23c2cd65dbb8f3bda220a94eec84f4de1cc0e0bda1e1e986e4da978c02",
   "smashSHA256": "a16f2de83fdf542b81ee89a24bad54935d080f84055c7b8a5386525fc289564e",
   "footworkSHA256": "e996927f0275ac666705f46f8817c46d87f5c51193659525fdc71f8447ed61c2",
@@ -21,33 +22,32 @@
   ],
   "summary": {
     "rally": {
-      "blue": 7,
-      "orange": 5,
+      "blue": 6,
+      "orange": 6,
       "reasons": {
-        "in": 11,
-        "net": 1
+        "in": 12
       },
-      "hits": 108,
+      "hits": 102,
       "hitsPerPoint": [
-        7,
-        14,
-        9,
-        9,
+        6,
+        11,
+        12,
+        8,
         13,
-        10,
-        8,
+        12,
+        7,
         3,
-        10,
-        8,
-        8,
+        6,
+        6,
+        9,
         9
       ],
-      "corkFace": 108,
-      "positiveNetMargins": 107,
-      "minNetMarginMetres": 0.0736,
-      "meanExitSpeedMps": 9.4929,
-      "meanVerticalExitMps": 4.9682,
-      "maxJointSpeedRadPerSec": 22.0234
+      "corkFace": 102,
+      "positiveNetMargins": 102,
+      "minNetMarginMetres": 0.0758,
+      "meanExitSpeedMps": 9.4575,
+      "meanVerticalExitMps": 5.3092,
+      "maxJointSpeedRadPerSec": 22.3918
     },
     "serve": {
       "blue": 12,

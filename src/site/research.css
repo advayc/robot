@@ -264,3 +264,27 @@ details.archive-group > div {
     width: 100%;
   }
 }
+#matches .results {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+}
+#matches .results ul {
+  gap: 0.36rem 0.7rem;
+  font-size: 0.81rem;
+}
+#matches figure {
+  margin-top: 1.4rem;
+}
+@media (min-width: 761px) {
+  #showcase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #showcase a {
+    display: grid;
+    gap: 0.65rem;
+  }
+  #showcase img {
+    width: 100%;
+  }
+}

@@ -194,7 +194,7 @@ function seats() {
   return finish()
 }
 
-function stands(scene: T.Scene, cutaway: T.Plane) {
+export function stands(scene: T.Scene, cutaway: T.Plane, center = -6) {
   const { quad, finish } = surfaces()
   const chairs: T.Matrix4[] = []
   const tints: T.Color[] = []
@@ -206,7 +206,7 @@ function stands(scene: T.Scene, cutaway: T.Plane) {
     const x = Math.cos(angle),
       y = Math.sin(angle)
     const scale = (x ** 4 + y ** 4) ** -0.25
-    return new V(-6 + x * scale * (13 + depth), y * scale * (10.6 + depth), height)
+    return new V(center + x * scale * (13 + depth), y * scale * (10.6 + depth), height)
   }
   function ribbon(
     from: number,

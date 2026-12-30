@@ -1,0 +1,346 @@
+{
+  "method": "Cross-entropy search over six court positioning parameters, symmetric self-play",
+  "initialPolicy": {
+    "receiveDepth": 4.75,
+    "receiveWidth": 1.8,
+    "digDepth": 4,
+    "digWidth": 1.75,
+    "shade": 0.15,
+    "blockRead": 0.7
+  },
+  "training": {
+    "rounds": 20,
+    "population": 12,
+    "eliteCount": 4,
+    "gamesPerCandidate": 4,
+    "matches": 960,
+    "log": [
+      {
+        "round": 1,
+        "startSeed": 10000,
+        "bestReward": 0.712926,
+        "eliteMeanReward": 0.684449,
+        "mean": {
+          "receiveDepth": 4.676996,
+          "receiveWidth": 2.014199,
+          "digDepth": 4.284919,
+          "digWidth": 1.644896,
+          "shade": 0.172945,
+          "blockRead": 0.745802
+        }
+      },
+      {
+        "round": 2,
+        "startSeed": 10004,
+        "bestReward": 0.721202,
+        "eliteMeanReward": 0.710504,
+        "mean": {
+          "receiveDepth": 4.612968,
+          "receiveWidth": 1.850575,
+          "digDepth": 4.358837,
+          "digWidth": 1.75653,
+          "shade": 0.177342,
+          "blockRead": 0.763334
+        }
+      },
+      {
+        "round": 3,
+        "startSeed": 10008,
+        "bestReward": 0.733333,
+        "eliteMeanReward": 0.723914,
+        "mean": {
+          "receiveDepth": 4.568777,
+          "receiveWidth": 1.900931,
+          "digDepth": 4.342847,
+          "digWidth": 1.89195,
+          "shade": 0.172057,
+          "blockRead": 0.793656
+        }
+      },
+      {
+        "round": 4,
+        "startSeed": 10012,
+        "bestReward": 0.735962,
+        "eliteMeanReward": 0.731496,
+        "mean": {
+          "receiveDepth": 4.560589,
+          "receiveWidth": 1.812013,
+          "digDepth": 4.375054,
+          "digWidth": 1.917169,
+          "shade": 0.179821,
+          "blockRead": 0.80511
+        }
+      },
+      {
+        "round": 5,
+        "startSeed": 10016,
+        "bestReward": 0.744483,
+        "eliteMeanReward": 0.735156,
+        "mean": {
+          "receiveDepth": 4.531367,
+          "receiveWidth": 1.84758,
+          "digDepth": 4.380179,
+          "digWidth": 1.877725,
+          "shade": 0.176354,
+          "blockRead": 0.818978
+        }
+      },
+      {
+        "round": 6,
+        "startSeed": 10020,
+        "bestReward": 0.755927,
+        "eliteMeanReward": 0.73632,
+        "mean": {
+          "receiveDepth": 4.50026,
+          "receiveWidth": 1.837234,
+          "digDepth": 4.391239,
+          "digWidth": 1.89962,
+          "shade": 0.176769,
+          "blockRead": 0.803738
+        }
+      },
+      {
+        "round": 7,
+        "startSeed": 10024,
+        "bestReward": 0.733172,
+        "eliteMeanReward": 0.727048,
+        "mean": {
+          "receiveDepth": 4.488521,
+          "receiveWidth": 1.86248,
+          "digDepth": 4.381657,
+          "digWidth": 1.960263,
+          "shade": 0.178058,
+          "blockRead": 0.787062
+        }
+      },
+      {
+        "round": 8,
+        "startSeed": 10028,
+        "bestReward": 0.739356,
+        "eliteMeanReward": 0.721655,
+        "mean": {
+          "receiveDepth": 4.422217,
+          "receiveWidth": 1.858083,
+          "digDepth": 4.406081,
+          "digWidth": 1.961751,
+          "shade": 0.188188,
+          "blockRead": 0.784584
+        }
+      },
+      {
+        "round": 9,
+        "startSeed": 10032,
+        "bestReward": 0.74054,
+        "eliteMeanReward": 0.732443,
+        "mean": {
+          "receiveDepth": 4.402239,
+          "receiveWidth": 1.829272,
+          "digDepth": 4.479334,
+          "digWidth": 1.952902,
+          "shade": 0.178035,
+          "blockRead": 0.764429
+        }
+      },
+      {
+        "round": 10,
+        "startSeed": 10036,
+        "bestReward": 0.735772,
+        "eliteMeanReward": 0.731271,
+        "mean": {
+          "receiveDepth": 4.457474,
+          "receiveWidth": 1.825496,
+          "digDepth": 4.50702,
+          "digWidth": 1.897569,
+          "shade": 0.167314,
+          "blockRead": 0.776826
+        }
+      },
+      {
+        "round": 11,
+        "startSeed": 10040,
+        "bestReward": 0.724903,
+        "eliteMeanReward": 0.721702,
+        "mean": {
+          "receiveDepth": 4.444587,
+          "receiveWidth": 1.827434,
+          "digDepth": 4.467507,
+          "digWidth": 1.869351,
+          "shade": 0.1559,
+          "blockRead": 0.776147
+        }
+      },
+      {
+        "round": 12,
+        "startSeed": 10044,
+        "bestReward": 0.73875,
+        "eliteMeanReward": 0.732395,
+        "mean": {
+          "receiveDepth": 4.428614,
+          "receiveWidth": 1.83779,
+          "digDepth": 4.410467,
+          "digWidth": 1.900648,
+          "shade": 0.158656,
+          "blockRead": 0.788843
+        }
+      },
+      {
+        "round": 13,
+        "startSeed": 10048,
+        "bestReward": 0.737528,
+        "eliteMeanReward": 0.733881,
+        "mean": {
+          "receiveDepth": 4.447254,
+          "receiveWidth": 1.819063,
+          "digDepth": 4.429011,
+          "digWidth": 1.919323,
+          "shade": 0.171306,
+          "blockRead": 0.807362
+        }
+      },
+      {
+        "round": 14,
+        "startSeed": 10052,
+        "bestReward": 0.750245,
+        "eliteMeanReward": 0.742715,
+        "mean": {
+          "receiveDepth": 4.413247,
+          "receiveWidth": 1.782487,
+          "digDepth": 4.430994,
+          "digWidth": 1.904921,
+          "shade": 0.17736,
+          "blockRead": 0.82464
+        }
+      },
+      {
+        "round": 15,
+        "startSeed": 10056,
+        "bestReward": 0.754687,
+        "eliteMeanReward": 0.743783,
+        "mean": {
+          "receiveDepth": 4.392482,
+          "receiveWidth": 1.775355,
+          "digDepth": 4.446421,
+          "digWidth": 1.922883,
+          "shade": 0.182148,
+          "blockRead": 0.822585
+        }
+      },
+      {
+        "round": 16,
+        "startSeed": 10060,
+        "bestReward": 0.752722,
+        "eliteMeanReward": 0.751361,
+        "mean": {
+          "receiveDepth": 4.378592,
+          "receiveWidth": 1.78474,
+          "digDepth": 4.477989,
+          "digWidth": 1.888187,
+          "shade": 0.177532,
+          "blockRead": 0.830345
+        }
+      },
+      {
+        "round": 17,
+        "startSeed": 10064,
+        "bestReward": 0.747708,
+        "eliteMeanReward": 0.737475,
+        "mean": {
+          "receiveDepth": 4.418395,
+          "receiveWidth": 1.78512,
+          "digDepth": 4.456929,
+          "digWidth": 1.938084,
+          "shade": 0.174792,
+          "blockRead": 0.830717
+        }
+      },
+      {
+        "round": 18,
+        "startSeed": 10068,
+        "bestReward": 0.726923,
+        "eliteMeanReward": 0.721564,
+        "mean": {
+          "receiveDepth": 4.386923,
+          "receiveWidth": 1.767646,
+          "digDepth": 4.437087,
+          "digWidth": 1.9618,
+          "shade": 0.177949,
+          "blockRead": 0.814149
+        }
+      },
+      {
+        "round": 19,
+        "startSeed": 10072,
+        "bestReward": 0.736115,
+        "eliteMeanReward": 0.73388,
+        "mean": {
+          "receiveDepth": 4.416294,
+          "receiveWidth": 1.740675,
+          "digDepth": 4.415173,
+          "digWidth": 1.954868,
+          "shade": 0.19812,
+          "blockRead": 0.813469
+        }
+      },
+      {
+        "round": 20,
+        "startSeed": 10076,
+        "bestReward": 0.724337,
+        "eliteMeanReward": 0.722805,
+        "mean": {
+          "receiveDepth": 4.420196,
+          "receiveWidth": 1.735912,
+          "digDepth": 4.406373,
+          "digWidth": 1.976505,
+          "shade": 0.197576,
+          "blockRead": 0.825022
+        }
+      }
+    ]
+  },
+  "heldOut": {
+    "baseline": {
+      "startSeed": 50000,
+      "games": 40,
+      "points": 1126,
+      "serves": 1126,
+      "receives": 1089,
+      "sets": 2362,
+      "spikes": 2362,
+      "blocks": 914,
+      "digs": 1273,
+      "net": 282,
+      "out": 165,
+      "blueWins": 22,
+      "deuce": 12,
+      "longest": 58,
+      "meanSeconds": 309.73125,
+      "contactsPerPoint": 8.104796,
+      "receiveRate": 0.96714,
+      "digsPerSpike": 0.53895,
+      "blocksPerSpike": 0.38696,
+      "reward": 0.684388
+    },
+    "trained": {
+      "startSeed": 50000,
+      "games": 40,
+      "points": 1088,
+      "serves": 1088,
+      "receives": 1085,
+      "sets": 2816,
+      "spikes": 2816,
+      "blocks": 969,
+      "digs": 1731,
+      "net": 296,
+      "out": 174,
+      "blueWins": 18,
+      "deuce": 8,
+      "longest": 66,
+      "meanSeconds": 339.585625,
+      "contactsPerPoint": 9.655331,
+      "receiveRate": 0.997243,
+      "digsPerSpike": 0.614702,
+      "blocksPerSpike": 0.344105,
+      "reward": 0.721717
+    }
+  }
+}

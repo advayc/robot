@@ -1,7 +1,6 @@
 # Stationary basketball benchmark
 
-Open [Stationary shooter](https://robots.advay.ca/arena/basketball) under
-[Experiments](https://robots.advay.ca/research#sports). A motor-driven paddle
+The stationary web page has retired. A motor-driven paddle
 shoots a free ball in the [standalone model](../../public/arena/basketball.xml).
 The [3v3 game at `/arena`](../../docs/arena.md#half-court-game) uses separate
 controllers for shooting, team play and rebounds.

@@ -1,3 +1,7 @@
+import type { CourtMotion, CourtPose } from './playback'
+import { courtDetail } from '../match/detail'
+import { playerShadows } from '../match/shadows'
+import { selectCamera } from '../match/camera'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
@@ -11,41 +15,7 @@ import { board, ease, HalfCourt, radius, rim, ring } from './game'
 import { Athlete } from './rig'
 
 const V = T.Vector3
-export type Angle = 'Court' | 'Follow' | 'Rim' | 'Overhead'
-// Draw the six CAD models only once. The light sees one inexpensive batch
-// of ellipsoids fitted to the dimensions and live transform of each link.
-function playerShadows(scene: T.Scene, parts: Map<string, T.Group>, athletes: Athlete[]) {
-  const links = Array.from(parts, ([name, part]) => {
-    const box = new T.Box3().setFromObject(part)
-    const local = new T.Matrix4()
-      .scale(box.getSize(new V()).multiplyScalar(0.5))
-      .setPosition(box.getCenter(new V()))
-    return { name, local }
-  })
-  const casters = new T.InstancedMesh(
-    new T.SphereGeometry(1, 8, 6),
-    new T.MeshBasicMaterial(),
-    parts.size * athletes.length,
-  )
-  casters.instanceMatrix.setUsage(T.DynamicDrawUsage)
-  casters.castShadow = true
-  casters.frustumCulled = false
-  casters.layers.set(1)
-  scene.add(casters)
-  const matrix = new T.Matrix4()
-  return () => {
-    let i = 0
-    for (const athlete of athletes) {
-      athlete.group.updateMatrixWorld()
-      for (const { name, local } of links) {
-        matrix.multiplyMatrices(athlete.links.get(name)!.matrixWorld, local)
-        casters.setMatrixAt(i++, matrix)
-      }
-    }
-    casters.instanceMatrix.needsUpdate = true
-  }
-}
-
+export type Angle = 'Court' | 'Orbit' | 'Follow' | 'Rim' | 'Overhead'
 function basket(scene: T.Scene) {
   // Bake the rigid steelwork and painted hardware together. Only the glass,
   // pad graphic and deforming net require their own materials.
@@ -160,7 +130,7 @@ export class CourtView {
   private trail = new T.Line(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0xffda98 }))
   private history: T.Vector3[] = []
   private lastTime = -1
-  private lastGame?: HalfCourt
+  private lastGame?: CourtPose
   constructor(
     private canvas: HTMLCanvasElement,
     visual: T.Group,
@@ -227,12 +197,14 @@ export class CourtView {
       this.shadows.push(shadow)
       this.scene.add(shadow)
     }
+    courtDetail(this.scene)
     this.orbit = new OrbitControls(this.camera, canvas)
     this.orbit.minDistance = 1.35
     this.orbit.maxDistance = 48
     this.orbit.maxPolarAngle = Math.PI * 0.49
+    selectCamera(canvas, this.angle)
     this.orbit.addEventListener('start', () => {
-      this.auto = false
+      this.setCamera('Orbit')
     })
     this.orbit.addEventListener('change', () => {
       if (!this.auto) this.draw()
@@ -257,7 +229,8 @@ export class CourtView {
   }
   setCamera(angle: Angle) {
     this.angle = angle
-    this.auto = true
+    this.auto = angle !== 'Orbit'
+    selectCamera(this.canvas, angle)
   }
   draw() {
     if (this.lastGame) this.prepareVenue(this.camera.position, this.lastGame.score)
@@ -265,7 +238,7 @@ export class CourtView {
   }
   // Frame in camera space so a wing near the lens is given more room than
   // a player at the same lateral distance on the far side of the paint.
-  private compose(game: HalfCourt, elapsed: number, snap: boolean) {
+  private compose(game: CourtPose, elapsed: number, snap: boolean) {
     const { players, ball, handler, phase } = game
     const p = ball.pos,
       aspect = this.camera.aspect
@@ -362,7 +335,7 @@ export class CourtView {
     this.camera.position.copy(this.orbit.target).addScaledVector(back, Math.max(required, actual))
     this.orbit.update()
   }
-  render(game: HalfCourt, trace: boolean, snap = false) {
+  render(game: CourtPose, trace: boolean, snap = false, motion?: CourtMotion) {
     const { ball, clock, players } = game
     const elapsed = clock - this.lastTime
     const reset = elapsed < 0 || this.lastTime < 0
@@ -381,9 +354,11 @@ export class CourtView {
       this.spinAxis.set(-v.y, v.x, 0).normalize()
     this.ball.rotateOnWorldAxis(this.spinAxis, ball.spin - this.lastSpin)
     this.lastSpin = ball.spin
+    motion?.apply(game, this.athletes)
     for (const player of players) {
       const a = this.athletes[player.id]
-      a.pose(player, clock)
+      // The offline recorder advances these rigs directly between frames.
+      if (!motion) a.pose(player, clock, ball.pos)
       const shadow = this.shadows[player.id]
       shadow.position.copy(player.pos)
       shadow.position.z = 0.002

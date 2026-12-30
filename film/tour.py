@@ -1,4 +1,4 @@
-"""Cut the six silent simulation masters and emit a relinkable Premiere sequence."""
+"""Cut the ten silent simulation masters and emit a relinkable Premiere sequence."""
 
 from pathlib import Path
 import json
@@ -6,14 +6,16 @@ import subprocess
 import sys
 from xml.etree import ElementTree as ET
 
-# Source in and exclusive out in 60 fps frames. Both passes play in order.
-# Match the full-court rally to the close-up on the lift, then return for the block.
+# Source in and exclusive out in 60 fps frames. Keep the ball in shot through each contact.
+# Match the full-court rally to the close-up on the lift before the jump smash.
 CUTS = [
-    ("basketball", 0, 398),
-    ("basketball", 1014, 1292),
-    ("badminton", 0, 144),
-    ("badminton", 623, 755),
-    ("badminton", 210, 587),
+    ("basketball", 1056, 1332),
+    ("badminton", 0, 150),
+    ("badminton", 609, 795),
+    ("table-tennis", 434, 669),
+    ("volleyball", 406, 637),
+    ("dodgeball", 281, 509),
+    ("penalties", 0, 203),
     ("biped", 18, 252),
     ("quad", 504, 804),
     ("spot", 522, 801),
@@ -60,7 +62,7 @@ def export(folder):
     video = ET.SubElement(ET.SubElement(seq, "media"), "video")
     video_format(ET.SubElement(video, "format"))
     track = ET.SubElement(video, "track")
-    command = ["ffmpeg", "-y", "-v", "error"]
+    command = ["ffmpeg", "-y", "-v", "error", "-filter_complex_threads", "2"]
     filters = []
     sources = {}
     offset = 0
@@ -69,7 +71,7 @@ def export(folder):
         first = name not in sources
         if first:
             sources[name] = (len(sources), frames(src))
-            command.extend(["-i", src])
+            command.extend(["-threads", "2", "-i", src])
         index, duration = sources[name]
         if not 0 <= start < end <= duration:
             raise ValueError(f"Invalid cut for {src}")
@@ -97,16 +99,16 @@ def export(folder):
     movie = folder / "robot-tour.mp4"
     subprocess.run(command + [
         "-filter_complex", ";".join(filters), "-map", "[out]", "-an",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", "-threads", "4",
         "-crf", "18", "-g", "120", "-color_primaries", "bt709",
         "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", movie,
     ], check=True)
     if frames(movie) != length:
         raise RuntimeError("Tour duration does not match the edit")
     ET.indent(xml)
-    ET.ElementTree(xml).write(folder / "Robot-v04.xml", encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(xml).write(folder / "Robot-v06.xml", encoding="utf-8", xml_declaration=True)
     print(f"{movie} · {length} frames · {length / 60:.2f} s")
 
 
 if __name__ == "__main__":
-    export(Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/motion/v04"))
+    export(Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/motion/v06"))

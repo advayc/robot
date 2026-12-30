@@ -42,7 +42,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
     force: await num('force'),
     tilt: await num('tilt'),
   })
-  await page.goto(url + 'arena/dodgeball')
+  await page.goto(url + 'arena/dodgeball/footwork')
   await state('ready')
   assert.equal(await s('canvas').getAttribute('data-visual-triangles'), '393270')
   assert.equal(await s('canvas').getAttribute('data-mapped-bodies'), '30')

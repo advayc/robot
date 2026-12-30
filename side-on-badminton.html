@@ -23,21 +23,7 @@
     <main id="main" class="wrap arena-main humanoid-arena showcase side-on-badminton-page">
       <div class="court-heading">
         <h1 class="visually-hidden">Unitree G1 badminton</h1>
-        <nav class="arena-sports" aria-label="Choose sport">
-          <a href="/arena">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.5" />
-              <path d="M4 7l16 10M7 20 17 4M3 14c5.5 0 9-6 7-11M14 21c-2-5 1.5-11 7-11" /></svg
-            >Basketball
-          </a>
-          <a href="/arena/badminton-return" aria-current="page">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M5 13 9 3l4 1 2 3 3 1 1 3 2 3-10 5zM5 13a4.25 4.25 0 0 0 6 6M7 15l8-8M9 17l10-6M6 11l7 7"
-              /></svg
-            >Badminton
-          </a>
-        </nav>
+        <nav class="arena-sports" aria-label="Choose sport"></nav>
         <span class="court-model">G1 · MuJoCo</span>
       </div>
       <section class="gym-stage" aria-label="G1 badminton in MuJoCo">
@@ -79,12 +65,14 @@
             </div>
             <div class="gym-camera" aria-label="Gym camera">
               <button type="button" disabled id="bd-court" aria-pressed="true">Court</button
+              ><button type="button" disabled id="bd-orbit" aria-pressed="false">Orbit</button
+              ><button type="button" disabled id="bd-follow" aria-pressed="false">Follow</button
+              ><button type="button" disabled id="bd-top" aria-pressed="false">Overhead</button
               ><button type="button" disabled id="bd-player" aria-pressed="false">Blue</button
               ><button type="button" disabled id="bd-orange" aria-pressed="false">Orange</button
               ><button type="button" disabled id="bd-grip-camera" aria-pressed="false">Grip</button
               ><button type="button" disabled id="bd-shuttle" aria-pressed="false">Shuttle</button
-              ><button type="button" disabled id="bd-wide" aria-pressed="false">Wide</button
-              ><button type="button" disabled id="bd-top" aria-pressed="false">Top</button>
+              ><button type="button" disabled id="bd-wide" aria-pressed="false">Wide</button>
             </div>
           </div>
         </div>

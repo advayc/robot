@@ -89,7 +89,7 @@ try {
   }
   await page.click('#nav-research')
   await page.waitForURL(url + 'research')
-  for (const name of ['simulator', 'basketball', 'badminton']) {
+  for (const name of ['simulator', 'basketball', 'badminton', 'matches']) {
     await page.locator('.studies a[href="#' + name + '"]').click()
     const entry = page.locator('#' + name)
     await entry.locator('img').evaluate((img) => img.decode())
@@ -99,11 +99,14 @@ try {
     for (let i = 0; i < count; i++) {
       await picker.selectOption(String(i))
       const rows = entry.locator('.results li')
-      assert.equal(await rows.count(), name === 'simulator' ? 4 : 5)
+      const sport = await picker.locator('option:checked').innerText()
+      const rounds = sport.startsWith('Dodgeball') ? 24 : 20
+      assert.equal(await rows.count(), name === 'simulator' ? 4 : name === 'matches' ? rounds : 5)
       assert.doesNotMatch(await entry.innerText(), /NaN|undefined/)
       if (name !== 'simulator') assert.equal(await entry.locator('.selected').count(), 1)
     }
   }
+  await page.locator('.studies a[href="#badminton"]').click()
   await page.locator('#badminton select').selectOption('1')
   assert.match(await page.locator('#badminton .selected').innerText(), /Round 1/)
   await page.goto(url + 'research#sports')

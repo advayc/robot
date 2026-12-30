@@ -1,0 +1,280 @@
+{
+  "method": "Recursive ridge regression of boot yaw and lift, minimum validation RMSE",
+  "sessions": 20,
+  "trainingSeed": 84301,
+  "strikesPerSession": 512,
+  "fitted": 9344,
+  "targetsPerSplit": 256,
+  "validationSeed": 39841,
+  "selectedSession": 7,
+  "validationRmseM": 0.0006980851938862737,
+  "testSeed": 57913,
+  "baselineTestRmseM": 0.28193736113628176,
+  "testRmseM": 0.0007178286568064401,
+  "rounds": [
+    {
+      "session": 1,
+      "fitted": 468,
+      "validationRmseM": 0.0008392835702187075
+    },
+    {
+      "session": 2,
+      "fitted": 473,
+      "validationRmseM": 0.0007198817252592512
+    },
+    {
+      "session": 3,
+      "fitted": 480,
+      "validationRmseM": 0.0007305150618862515
+    },
+    {
+      "session": 4,
+      "fitted": 468,
+      "validationRmseM": 0.0007399684452042939
+    },
+    {
+      "session": 5,
+      "fitted": 455,
+      "validationRmseM": 0.0007294586350598467
+    },
+    {
+      "session": 6,
+      "fitted": 455,
+      "validationRmseM": 0.0007096363833047211
+    },
+    {
+      "session": 7,
+      "fitted": 471,
+      "validationRmseM": 0.0006980851938862737
+    },
+    {
+      "session": 8,
+      "fitted": 459,
+      "validationRmseM": 0.0007024999744146923
+    },
+    {
+      "session": 9,
+      "fitted": 464,
+      "validationRmseM": 0.0007035830279982851
+    },
+    {
+      "session": 10,
+      "fitted": 463,
+      "validationRmseM": 0.000701674400389509
+    },
+    {
+      "session": 11,
+      "fitted": 469,
+      "validationRmseM": 0.0007073227749345705
+    },
+    {
+      "session": 12,
+      "fitted": 475,
+      "validationRmseM": 0.0007118908909964269
+    },
+    {
+      "session": 13,
+      "fitted": 462,
+      "validationRmseM": 0.0007176434981331098
+    },
+    {
+      "session": 14,
+      "fitted": 468,
+      "validationRmseM": 0.000720161651443732
+    },
+    {
+      "session": 15,
+      "fitted": 467,
+      "validationRmseM": 0.0007211513895867719
+    },
+    {
+      "session": 16,
+      "fitted": 462,
+      "validationRmseM": 0.000721552314746638
+    },
+    {
+      "session": 17,
+      "fitted": 469,
+      "validationRmseM": 0.0007187729611885991
+    },
+    {
+      "session": 18,
+      "fitted": 472,
+      "validationRmseM": 0.0007142656023373688
+    },
+    {
+      "session": 19,
+      "fitted": 474,
+      "validationRmseM": 0.0007127284624078061
+    },
+    {
+      "session": 20,
+      "fitted": 470,
+      "validationRmseM": 0.000712122035145465
+    }
+  ],
+  "motion": {
+    "method": "Seeded search over six gait parameters, lower loss wins",
+    "seed": 12119,
+    "candidates": 16,
+    "swings": [
+      {
+        "speed": 15,
+        "lift": 0.065,
+        "yaw": -0.25
+      },
+      {
+        "speed": 17,
+        "lift": 0.155,
+        "yaw": 0.1
+      },
+      {
+        "speed": 19,
+        "lift": 0.256,
+        "yaw": 0.25
+      },
+      {
+        "speed": 21.7,
+        "lift": 0.39,
+        "yaw": 0
+      }
+    ],
+    "initialLoss": 20.40938927584178,
+    "loss": 0.5603472279608277,
+    "rounds": [
+      {
+        "session": 1,
+        "loss": 8.818302430592919
+      },
+      {
+        "session": 2,
+        "loss": 5.454120575243597
+      },
+      {
+        "session": 3,
+        "loss": 3.718545282290652
+      },
+      {
+        "session": 4,
+        "loss": 3.283046660525261
+      },
+      {
+        "session": 5,
+        "loss": 2.2233571987702563
+      },
+      {
+        "session": 6,
+        "loss": 1.8026761439298506
+      },
+      {
+        "session": 7,
+        "loss": 1.1688154022561588
+      },
+      {
+        "session": 8,
+        "loss": 1.0851635338456818
+      },
+      {
+        "session": 9,
+        "loss": 0.8751099156554418
+      },
+      {
+        "session": 10,
+        "loss": 0.8100830058510597
+      },
+      {
+        "session": 11,
+        "loss": 0.7364282774758567
+      },
+      {
+        "session": 12,
+        "loss": 0.7309273842629509
+      },
+      {
+        "session": 13,
+        "loss": 0.6091100672376114
+      },
+      {
+        "session": 14,
+        "loss": 0.5674567963999329
+      },
+      {
+        "session": 15,
+        "loss": 0.5674567963999329
+      },
+      {
+        "session": 16,
+        "loss": 0.5635152796503241
+      },
+      {
+        "session": 17,
+        "loss": 0.5635152796503241
+      },
+      {
+        "session": 18,
+        "loss": 0.5635152796503241
+      },
+      {
+        "session": 19,
+        "loss": 0.561735724906469
+      },
+      {
+        "session": 20,
+        "loss": 0.5603472279608277
+      }
+    ],
+    "probe": {
+      "speed": 17,
+      "lift": 0.2,
+      "yaw": 0
+    },
+    "before": {
+      "loss": 20.84301519497142,
+      "strike": 127.17309859480993,
+      "support": 130.99620719774106,
+      "folded": 89.68861010948577,
+      "plant": 141.82548854750453,
+      "follow": 104.75875090747215,
+      "peakReach": 0.9164922898131154,
+      "peakHandSpeed": 7.862564274008281,
+      "armRmseM": 0.09241913553686479
+    },
+    "after": {
+      "loss": 0.27088284266825297,
+      "strike": 154.3900106290907,
+      "support": 137.8411871859098,
+      "folded": 88.74791760949869,
+      "plant": 151.39759048859435,
+      "follow": 134.7582997178357,
+      "peakReach": 0.9166347136005669,
+      "peakHandSpeed": 7.82192177935129,
+      "armRmseM": 0.018136006133688834
+    }
+  },
+  "evaluation": {
+    "seeds": "8519 + 17011 * i, i = 0 to 99",
+    "games": 100,
+    "wins": [57, 43],
+    "early": 42,
+    "regulation": 27,
+    "suddenDeath": 31,
+    "shortest": 6,
+    "longest": 28,
+    "fastestS": 20.74,
+    "slowestS": 96.01,
+    "kicks": 1084,
+    "meanKmh": 89.77,
+    "blocks": 288,
+    "deflectedIn": 126,
+    "frame": 99,
+    "frameIn": 33,
+    "outcomes": {
+      "Goal": 835,
+      "Saved": 162,
+      "Wide": 25,
+      "Crossbar": 26,
+      "Post": 17,
+      "Over": 19
+    }
+  }
+}

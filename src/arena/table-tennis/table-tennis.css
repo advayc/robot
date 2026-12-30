@@ -1,32 +1,32 @@
 @import '../humanoid/gym.css';
-.table-tennis-page #tt-canvas {
+.table-tennis-page:not(.showcase) #tt-canvas {
   display: block;
   width: 100%;
   height: 100%;
   touch-action: none;
 }
-.table-tennis-page #tt-status {
+.table-tennis-page:not(.showcase) #tt-status {
   font: 500 0.75rem/1.3 var(--mono);
   color: #eef3f7;
   padding-top: 0.25rem;
 }
-.table-tennis-page #tt-status[data-state='finished'] {
+.table-tennis-page:not(.showcase) #tt-status[data-state='finished'] {
   color: #d3efd9;
 }
-.table-tennis-page #tt-status[data-state='error'] {
+.table-tennis-page:not(.showcase) #tt-status[data-state='error'] {
   color: #ffb9a4;
 }
-.table-tennis-page #tt-speed[data-realtime='false'] {
+.table-tennis-page:not(.showcase) #tt-speed[data-realtime='false'] {
   color: #ffdb9d;
 }
-.table-tennis-page #tt-coach {
+.table-tennis-page:not(.showcase) #tt-coach {
   flex: 1;
   min-width: min(16rem, 100%);
   display: flex;
   gap: 0.4rem;
 }
-.table-tennis-page #tt-command,
-.table-tennis-page .gym-actions select {
+.table-tennis-page:not(.showcase) #tt-command,
+.table-tennis-page:not(.showcase) .gym-actions select {
   border: 1px solid var(--strong-line);
   background: var(--page);
   color: var(--ink);
@@ -35,69 +35,103 @@
   padding: 0.55rem 0.7rem;
   min-height: 2.55rem;
 }
-.table-tennis-page #tt-command {
+.table-tennis-page:not(.showcase) #tt-command {
   flex: 1;
   min-width: 0;
 }
-.table-tennis-page #tt-error:not([hidden]) {
+.table-tennis-page:not(.showcase) #tt-error:not([hidden]) {
   padding: 0.6rem 1rem;
   background: var(--surface);
   color: var(--accent-ink);
 }
-.table-tennis-page .gym-bottom {
+.table-tennis-page:not(.showcase) .gym-bottom {
   gap: 0.65rem;
 }
-.table-tennis-page .gym-readings {
+.table-tennis-page:not(.showcase) .gym-readings {
   max-width: calc(100% - 250px);
 }
-.table-tennis-page .gym-camera button {
+.table-tennis-page:not(.showcase) .gym-camera button {
   padding: 0.52rem 0.62rem;
 }
 @media (max-width: 52rem) {
-  .table-tennis-page .gym-readings {
+  .table-tennis-page:not(.showcase) .gym-readings {
     max-width: 100%;
   }
-  .table-tennis-page .gym-view {
+  .table-tennis-page:not(.showcase) .gym-view {
     height: clamp(420px, 85vw, 620px);
   }
 }
 @media (max-width: 38rem) {
-  .table-tennis-page .gym-overlay,
-  .table-tennis-page .gym-bottom {
+  .table-tennis-page:not(.showcase) .gym-overlay,
+  .table-tennis-page:not(.showcase) .gym-bottom {
     left: 0.55rem;
     right: 0.55rem;
     gap: 0.4rem;
   }
-  .table-tennis-page .gym-player {
+  .table-tennis-page:not(.showcase) .gym-player {
     padding: 0.5rem 0.6rem;
     max-width: 47%;
   }
-  .table-tennis-page .gym-score {
+  .table-tennis-page:not(.showcase) .gym-score {
     gap: 0.35rem;
     padding: 0.5rem;
   }
-  .table-tennis-page .gym-score > div {
+  .table-tennis-page:not(.showcase) .gym-score > div {
     min-width: 2.25rem;
   }
-  .table-tennis-page .gym-score dd {
+  .table-tennis-page:not(.showcase) .gym-score dd {
     font-size: 1.3rem;
   }
-  .table-tennis-page .gym-bottom {
+  .table-tennis-page:not(.showcase) .gym-bottom {
     flex-direction: column;
     align-items: flex-start;
   }
-  .table-tennis-page .gym-camera {
+  .table-tennis-page:not(.showcase) .gym-camera {
     align-self: flex-end;
   }
-  .table-tennis-page .gym-actions {
+  .table-tennis-page:not(.showcase) .gym-actions {
     width: 100%;
   }
-  .table-tennis-page .gym-actions select {
+  .table-tennis-page:not(.showcase) .gym-actions select {
     flex: 1;
     min-width: 0;
   }
-  .table-tennis-page .gym-readings {
+  .table-tennis-page:not(.showcase) .gym-readings {
     gap: 0.45rem;
     font-size: 0.66rem;
+  }
+}
+.table-tennis-page #tt-server {
+  font-size: 0.74rem;
+}
+.table-tennis-page #tt-readout {
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+@media (max-width: 40rem) {
+  .table-tennis-page #tt-readout {
+    font-size: 0.66rem;
+    padding: 0.4rem 0.5rem;
+  }
+  .table-tennis-page #match .gym-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .table-tennis-page #tt-format,
+  .table-tennis-page #match .gym-actions button {
+    min-width: 0;
+    padding-inline: 0.5rem;
+    font-size: 0.76rem;
+  }
+  .table-tennis-page #match .gym-options {
+    display: flex;
+    gap: 0.45rem;
+  }
+  .table-tennis-page #match-replay {
+    padding-inline: 0.45rem;
+    min-width: 0;
+  }
+  .table-tennis-page #match .gym-player {
+    max-width: 46%;
+    overflow-wrap: anywhere;
   }
 }

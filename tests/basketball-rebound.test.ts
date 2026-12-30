@@ -1,9 +1,52 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { Vector3 } from 'three'
-import { HalfCourt, dt, forward } from '../src/arena/half-court/game'
+import { Group, Vector3 } from 'three'
+import { renderedBodies } from '../public/embodiments/g1.json'
+import { Athlete } from '../src/arena/half-court/rig'
+import { Ball, HalfCourt, dt, forward, point, rim, radius } from '../src/arena/half-court/game'
 import { gravity, playerMass } from '../src/arena/half-court/dynamics'
+import { protectedShot, raisedHand } from '../src/arena/half-court/defense'
 import { planRebound, groundForces, plantTicks } from '../src/arena/half-court/rebound'
+
+test('the guard closes during the wing pass, the helper tags and the high guard rotates out', () => {
+  const g = new HalfCourt()
+  g.next = 'Drive & kick'
+  const high = g.players[3]
+  while (g.clock < 2 && g.phase !== 'swing') g.step()
+  const wing = g.players[g.shooter.id + 3]
+  const low = g.players.find((p) => p.team === 1 && p !== wing && p !== high)!
+  const initial = wing.pos.distanceTo(g.shooter.pos)
+  while (g.clock < 2 && g.passes === 0) g.step()
+  assert.equal(g.passes, 1)
+  assert.ok(wing.closeout > 0.9 && wing.pos.distanceTo(g.shooter.pos) < initial - 0.5)
+  while (g.clock < 5 && g.phase !== 'swing') g.step()
+  assert.ok(low.pos.length() < 1.6 && low.pos.distanceTo(g.shooter.pos) > 4)
+  const start = high.pos.distanceTo(g.shooter.pos)
+  while (g.clock < 6 && g.passes === 1) g.step()
+  assert.equal(g.passes, 2)
+  assert.ok(high.closeout > 0.9 && high.pos.distanceTo(g.shooter.pos) < start - 1.2)
+  assert.ok(low.pos.x < -1.8 && low.pos.y * g.shooter.pos.y < 0)
+  while (g.clock < 7 && g.phase !== 'flight') g.step()
+  assert.equal(g.phase, 'flight')
+  assert.ok(high.contest > 0.95 && high.pos.distanceTo(g.shooter.pos) < 1.5)
+  assert.equal(low.contest, 0)
+})
+
+test('a late defender stays grounded instead of jumping from outside contest range', () => {
+  const g = new HalfCourt()
+  g.next = 'Three-pointer'
+  while (g.clock < 5 && g.phase !== 'gather') g.step()
+  assert.equal(g.phase, 'gather')
+  const defender = g.players[g.shooter.id + 3]
+  defender.pos.set(-2, 0, 0)
+  defender.velocity.set(0, 0, 0)
+  while (g.clock < 6 && g.phase === 'gather') {
+    g.step()
+    assert.equal(defender.jump, 0)
+    assert.equal(defender.vertical, 0)
+  }
+  assert.ok(defender.velocity.length() > 1)
+})
 
 test('a kick-out crosses the lane in free flight before the receiver shoots', () => {
   const game = new HalfCourt()
@@ -30,22 +73,53 @@ test('a kick-out crosses the lane in free flight before the receiver shoots', ()
 })
 
 test('the rotating low defender can physically turn away both finishes', () => {
-  for (const play of ['Layup', 'Dunk'] as const) {
-    const game = new HalfCourt(54901)
+  for (const [play, seed] of [
+    ['Layup', 14540],
+    ['Dunk', 54901],
+  ] as const) {
+    const game = new HalfCourt(seed)
+    const rig = new Athlete(new Map(renderedBodies.map((name) => [name, new Group()])))
     game.next = play
     let collision = false
     while (game.clock < 8 && game.phase !== 'rebound') {
       const count = game.ball.contacts
       game.step()
-      if (game.blocked && game.ball.contacts > count) {
+      const helper = game.players.find((p) => p.team !== game.team && p.blockSide === 0)
+      if (helper) rig.pose(helper, game.clock)
+      if (!collision && game.blocked && game.ball.contacts > count) {
         collision = true
-        assert.ok(game.players.some((p) => p.team !== game.team && p.contest >= 0.75 && p.jump > 0.1))
+        assert.ok(helper && helper.jump > 0.1 && helper.contest >= 0.75)
+        const palm = point(helper, ...raisedHand(helper, play === 'Layup' ? -1 : 1))
+        assert.ok(palm.distanceTo(game.ball.pos) < radius + 0.095)
+        const side = play === 'Layup' ? 'right' : 'left'
+        const wrist = rig.links.get(side + '_wrist_yaw_link')!
+        const fingers = new Vector3(0.171, 0, 0)
+          .applyQuaternion(wrist.quaternion)
+          .add(wrist.position)
+          .applyQuaternion(rig.group.quaternion)
+          .add(rig.group.position)
+        assert.ok(fingers.distanceTo(palm) < 0.025, 'rendered hand missed the simulated contact')
       }
     }
     assert.equal(game.phase, 'rebound')
     assert.ok(collision)
     assert.deepEqual(game.score, [0, 0])
   }
+})
+
+test('a guard can challenge the rising ball but must leave a bank or descending shot alone', () => {
+  const ball = new Ball()
+  ball.pos.set(-0.5, 0, rim + 0.12)
+  ball.velocity.z = 1
+  assert.equal(protectedShot(ball), false)
+  ball.velocity.z = -1
+  assert.equal(protectedShot(ball), true)
+  ball.velocity.z = 1
+  ball.pos.x = -0.12
+  assert.equal(protectedShot(ball), true)
+  ball.pos.x = -0.5
+  ball.boardHit = true
+  assert.equal(protectedShot(ball), true)
 })
 
 test('a high offensive rebound requires a reachable ball and a new plant before the next shot', () => {

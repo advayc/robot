@@ -12,7 +12,17 @@ import footwork from '../../reports/sports/badminton-learning/rally/gait-fit.jso
 import racket from '../../reports/sports/badminton-learning/rally/fit.json'
 import smash from '../../reports/sports/badminton-learning/rally/smash-fit.json'
 
+import defense from '../../training/half_court/defense-report.json'
+import singles from '../../reports/sports/badminton-learning/rally/singles-fit.json'
+import matches from '../../reports/sports/table-tennis/matches.json'
+import drives from '../../reports/sports/table-tennis/drive.json'
+import volleyball from '../arena/volleyball/training.json'
+import dodgeball from '../arena/dodgeball/report.json'
+import penalties from '../arena/penalties/report.json'
+
 type Series = {
+  photo?: string
+  finding?: string
   name: string
   note: string
   measurements: number[]
@@ -39,6 +49,75 @@ function language(name: string, report: typeof phrases, note: string): Series {
   }
 }
 const runs: Record<string, Series[]> = {
+  matches: [
+    {
+      name: 'Table tennis · Landing error',
+      measurements: drives.sessions.map((s) => s.meanErrorM * 1000),
+      unit: 'mm',
+      selected: drives.sessions.length,
+      note: 'Mean distance from the landing target over 2,048 test shots. The model estimates how much lift offsets air drag. Lower is better.',
+      photo: 'table-tennis',
+      finding: `Across ${matches.trained.completed} best-of-three matches per controller, rallies averaged ${matches.trained.meanHits.toFixed(2)} contacts with the learned aiming correction and ${matches.baseline.meanHits.toFixed(2)} without it. Both runs include spin.`,
+    },
+    {
+      name: 'Basketball · Defense loss',
+      measurements: defense.history.map((r) => r.validation.loss),
+      unit: '',
+      digits: 3,
+      selected: defense.selected.round,
+      note: 'Each round faces the same 100 opening plays. Points allowed, poor spacing and mistimed contests raise the loss. Lower is better.',
+      photo: 'basketball',
+      finding: `Across ${games.games} games, the nearest defender was an average of ${games.defense.catches.find((c) => c.type === 'kick-out')!.meanGapM.toFixed(2)} m from the receiver when a kick-out pass arrived.`,
+    },
+    {
+      name: 'Badminton · Court depth',
+      measurements: singles.rounds.map((r) => r.winner.depthM),
+      unit: 'm',
+      selected: singles.selectedRound,
+      note: 'Average of the farthest distances each player reached from the net in the winning trial. Each round starts from a different feed.',
+      photo: 'badminton',
+      finding:
+        'In 19 of 32 paired points a player moved more than three metres behind the net. Only five points went that deep before training.',
+    },
+    {
+      name: 'Volleyball · Dig position',
+      measurements: volleyball.training.log.map((r) => r.mean.digDepth),
+      unit: 'm',
+      selected: volleyball.training.rounds,
+      note: 'Distance behind the net where backcourt defenders prepare for the spike. Each round tests 12 sets of positions in full games.',
+      photo: 'volleyball',
+      finding: `In ${volleyball.heldOut.trained.games} held-out games per controller, the trained team positioning led to ${volleyball.heldOut.trained.contactsPerPoint.toFixed(2)} contacts per point, up from ${volleyball.heldOut.baseline.contactsPerPoint.toFixed(2)} with the starting positions.`,
+    },
+    {
+      name: 'Dodgeball · Throwing position',
+      measurements: dodgeball.history.map((r) => r.policy.depth),
+      unit: 'm',
+      selected: dodgeball.sessions,
+      note: 'Target distance from the centre line before releasing the ball. Shorter throws give defenders less time to react.',
+      photo: 'dodgeball',
+      finding: `Overhand throws averaged ${dodgeball.evaluation.selfPlay.motion.overhandMeanMps.toFixed(1)} m/s in self-play. Against a team with the same approach distance, the trained players won ${dodgeball.evaluation.versusPressOnly.trainedWins} of ${dodgeball.evaluation.versusPressOnly.games} matches.`,
+    },
+    {
+      name: 'Penalties · Run-up and strike',
+      measurements: penalties.motion.rounds.map((r) => r.loss),
+      unit: '',
+      selected: penalties.motion.rounds.length,
+      note: 'Each round compares 16 ways to take the kick. A lower score means the knee angles and arm swing are closer to the movement targets.',
+      photo: 'penalties',
+      finding: `The striker takes five steps, plants the left foot and swings through the ball. Launch speed averaged ${penalties.evaluation.meanKmh.toFixed(1)} km/h across ${penalties.evaluation.kicks.toLocaleString('en-US')} kicks.`,
+    },
+    {
+      name: 'Penalties · Placement error',
+      measurements: penalties.rounds.map((r) => r.validationRmseM * 1000),
+      unit: 'mm',
+      selected: penalties.selectedSession,
+      digits: 3,
+      note: 'Root mean square error at the goal line over 256 targets, without a goalkeeper or frame. Lower is better.',
+      photo: 'penalties',
+      finding:
+        'Shots in a match include aiming variation, posts and a diving goalkeeper. Saved shots can still deflect over the line.',
+    },
+  ],
   simulator: [
     language(
       'Conversational commands',
@@ -162,6 +241,11 @@ function results(container: HTMLElement, series: Series[]) {
       }),
     )
     note.textContent = s.note
+    if (s.photo) {
+      document.querySelector<HTMLImageElement>('#match-photo')!.src =
+        '/media/site/arena-' + s.photo + '.webp'
+      document.getElementById('match-finding')!.textContent = s.finding ?? ''
+    }
   }
   container.append(picker, list, note)
   picker.onchange = render

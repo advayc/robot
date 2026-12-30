@@ -1,0 +1,89 @@
+{
+  "seed": 32063,
+  "feedsPerRound": 512,
+  "testSeed": 19007,
+  "heldOut": 2048,
+  "dragFreeErrorM": 0.344458,
+  "sessions": [
+    {
+      "round": 1,
+      "meanErrorM": 0.002636
+    },
+    {
+      "round": 2,
+      "meanErrorM": 0.002181
+    },
+    {
+      "round": 3,
+      "meanErrorM": 0.001943
+    },
+    {
+      "round": 4,
+      "meanErrorM": 0.001825
+    },
+    {
+      "round": 5,
+      "meanErrorM": 0.001808
+    },
+    {
+      "round": 6,
+      "meanErrorM": 0.001775
+    },
+    {
+      "round": 7,
+      "meanErrorM": 0.001737
+    },
+    {
+      "round": 8,
+      "meanErrorM": 0.001733
+    },
+    {
+      "round": 9,
+      "meanErrorM": 0.001725
+    },
+    {
+      "round": 10,
+      "meanErrorM": 0.00171
+    },
+    {
+      "round": 11,
+      "meanErrorM": 0.001702
+    },
+    {
+      "round": 12,
+      "meanErrorM": 0.001692
+    },
+    {
+      "round": 13,
+      "meanErrorM": 0.001683
+    },
+    {
+      "round": 14,
+      "meanErrorM": 0.001689
+    },
+    {
+      "round": 15,
+      "meanErrorM": 0.001686
+    },
+    {
+      "round": 16,
+      "meanErrorM": 0.001685
+    },
+    {
+      "round": 17,
+      "meanErrorM": 0.001684
+    },
+    {
+      "round": 18,
+      "meanErrorM": 0.001684
+    },
+    {
+      "round": 19,
+      "meanErrorM": 0.001683
+    },
+    {
+      "round": 20,
+      "meanErrorM": 0.001683
+    }
+  ]
+}

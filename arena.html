@@ -23,21 +23,7 @@
     <main id="main" class="wrap arena-main humanoid-arena showcase">
       <div class="court-heading">
         <h1 class="visually-hidden">Robot basketball</h1>
-        <nav class="arena-sports" aria-label="Choose sport">
-          <a href="/arena" aria-current="page">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.5" />
-              <path d="M4 7l16 10M7 20 17 4M3 14c5.5 0 9-6 7-11M14 21c-2-5 1.5-11 7-11" /></svg
-            >Basketball
-          </a>
-          <a href="/arena/badminton-return">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M5 13 9 3l4 1 2 3 3 1 1 3 2 3-10 5zM5 13a4.25 4.25 0 0 0 6 6M7 15l8-8M9 17l10-6M6 11l7 7"
-              /></svg
-            >Badminton
-          </a>
-        </nav>
+        <nav class="arena-sports" aria-label="Choose sport"></nav>
         <div class="court-mode" id="lab-modes" hidden>
           <span class="court-model" id="match-title">G1 · MuJoCo</span>
           <nav aria-label="Basketball mode">
@@ -69,6 +55,7 @@
             <span class="gym-readings" id="play-readout">First to 11</span>
             <div aria-label="Game camera" class="gym-camera">
               <button type="button" aria-pressed="true">Court</button>
+              <button type="button" aria-pressed="false">Orbit</button>
               <button type="button" aria-pressed="false">Follow</button>
               <button type="button" aria-pressed="false">Rim</button>
               <button type="button" aria-pressed="false">Overhead</button>

@@ -13,7 +13,17 @@ const feed = el<HTMLSelectElement>('feed'),
   slow = el<HTMLInputElement>('slow'),
   command = el<HTMLInputElement>('command'),
   canvas = el<HTMLCanvasElement>('canvas')
-const cameras: BadmintonCamera[] = ['wide', 'court', 'player', 'orange', 'top', 'shuttle', 'grip-camera']
+const cameras: BadmintonCamera[] = [
+  'wide',
+  'court',
+  'orbit',
+  'follow',
+  'player',
+  'orange',
+  'top',
+  'shuttle',
+  'grip-camera',
+]
 const buttons = ['start', 'pause', 'reset', 'command-run'].map((id) => el<HTMLButtonElement>(id))
 const replay = el<HTMLButtonElement>('replay')
 let view: SideOnBadmintonView | undefined,
@@ -291,7 +301,6 @@ document.addEventListener('visibilitychange', () => {
 for (const camera of cameras)
   el(camera).addEventListener('click', () => {
     view?.setCamera(camera)
-    for (const c of cameras) el(c).setAttribute('aria-pressed', String(camera === c))
   })
 el('coach').addEventListener('submit', (ev) => {
   ev.preventDefault()
@@ -342,7 +351,7 @@ async function onReady(meta: RenderMeta, labels: string[]) {
   setButtons()
   const draw = (now: number) => {
     const pose = running && !paused && playback.sample(now, replaying || slow.checked ? 0.5 : 1)
-    if (pose) view?.update(pose.a, pose.b, pose.fraction)
+    if (pose) view?.update(pose.a, pose.b, pose.fraction, pose.passed)
     view?.render(now)
     requestAnimationFrame(draw)
   }

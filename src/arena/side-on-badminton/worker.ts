@@ -183,7 +183,7 @@ async function command(c: WorkerCommand) {
       rate = c.slow ? 0.5 : 1
       wallStarted = performance.now()
       wallAccumulated = 0
-      if (running) point = rally.run(options, 120)
+      if (running) point = rally.run(options, 120, true)
       emitPoint()
       status(running ? 'running' : 'ready', message())
       return
@@ -204,6 +204,7 @@ async function pump() {
   if (looping) return
   looping = true
   try {
+    let lastYield = performance.now()
     while (pending.length || (running && !paused)) {
       while (pending.length) await command(pending.shift()!)
       if (!running || paused) continue
@@ -230,7 +231,13 @@ async function pump() {
           status('finished', outcome)
         } else {
           emitPoint(step.value)
-          await delay(Math.min(24, (rally.d.time / rate - elapsed()) * 1000))
+          // Send closely spaced contact samples in one burst. One timer
+          // per sample can stall the worker for longer than the collision.
+          const wait = (rally.d.time / rate - elapsed()) * 1000
+          if (wait >= 3 || performance.now() - lastYield >= 12) {
+            await delay(Math.min(24, wait))
+            lastYield = performance.now()
+          }
         }
         continue
       }
