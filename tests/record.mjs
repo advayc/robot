@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import { existsSync } from 'node:fs'
 import { preview } from '../scripts/preview.mjs'
 import { mkdir, readFile } from 'node:fs/promises'
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const channel =
   process.env.CHROME_CHANNEL ?? (existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined)
 const b = await chromium.launch({ channel, args: ['--enable-unsafe-swiftshader'] })
@@ -44,7 +44,5 @@ try {
     await p.click('#inspect .back')
   }
 } finally {
-  await b.close()
-  server.httpServer.closeAllConnections()
-  await new Promise((r) => server.httpServer.close(r))
+  await b.close().finally(server.close)
 }

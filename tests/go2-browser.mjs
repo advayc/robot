@@ -5,7 +5,7 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { preview } from '../scripts/preview.mjs'
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   headless: true,
@@ -108,6 +108,5 @@ try {
     }),
   )
 } finally {
-  await browser.close()
-  await new Promise((resolve) => server.httpServer.close(resolve))
+  await browser.close().finally(server.close)
 }

@@ -47,7 +47,6 @@ def main():
     os.environ.update(SPIKE_MOTION=str(motion),SPIKE_NET_HEIGHT="1.0",WANDB_MODE="disabled")
     import numpy as np
     import torch
-    from torch import nn
     import mujoco
     import onnx
     import onnxruntime as ort

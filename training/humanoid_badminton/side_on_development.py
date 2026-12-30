@@ -1,4 +1,4 @@
-import json,math
+import json
 from pathlib import Path
 from xml.etree import ElementTree as E
 import numpy as np,mujoco as mj

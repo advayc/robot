@@ -2,7 +2,6 @@
 from pathlib import Path
 import argparse,copy,hashlib,json
 import mujoco as mj
-import numpy as np
 from .g1_basketball_pass import PassCourt,POLICY
 from .g1_basketball_regulation_shot import INIT,INIT_SHA
 

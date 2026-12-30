@@ -10,7 +10,6 @@ from __future__ import annotations
 from xml.etree import ElementTree as E
 import math
 import numpy as np
-import mujoco as mj
 from training.humanoid_badminton.grip_probe import build as build_grip,Grip
 TABLE_LENGTH=2.74;TABLE_WIDTH=1.525;TABLE_Z=.76;NET_HEIGHT=.1525;NET_Z=TABLE_Z+NET_HEIGHT;BALL_RADIUS=.02;BALL_MASS=.0027;PADDLE_MASS=.155
 # Drag coefficient 0.47, air density 1.225 kg/m^3, 40mm spherical cross section.

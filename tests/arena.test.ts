@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { Quaternion, Vector3 } from 'three'
+import { setGeomRotation } from '../src/arena/view'
 import {
   BASKETBALL,
   parseCoach,
@@ -11,9 +13,19 @@ import {
   validatePolicy,
 } from '../src/arena/contract'
 
+test('geometry reads a row-major rotation at its own offset', () => {
+  const matrices = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0, 1, 0, 0, 0, 0, 1]
+  const q = setGeomRotation(new Quaternion(), matrices, 9)
+  const rotated = new Vector3(1, 0, 0).applyQuaternion(q)
+  assert.ok(rotated.distanceTo(new Vector3(0, 1, 0)) < 1e-12)
+  assert.equal(setGeomRotation(q, matrices, 0).w, 1)
+})
+
 test('score gate only accepts descending crossings through clear opening after paddle contact', () => {
   const b = [2.5, 0, 2.2] as const
   const a = [2.7, 0, 2.1] as const
+  const crossing = scoreCrossing([2.4, 0.1, 2.2], [3.2, -0.3, 2], 2.6, true)
+  assert.ok(crossing?.made && crossing.offset < 1e-12)
   assert.equal(scoreCrossing(b, a, 2.6, true)?.made, true)
   assert.equal(scoreCrossing(b, a, 2.6, false)?.made, false)
   assert.equal(scoreCrossing(b, a, 2.2, true)?.made, false)

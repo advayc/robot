@@ -44,13 +44,13 @@ def test_yaw_neutral_observation():
 
 
 def test_gae_distinguishes_timeout_and_terminal():
-    r = tensor([[1], [1], [1]], "cpu")
-    v = torch.zeros_like(r)
-    nv = tensor([[3], [99], [100]], "cpu")
-    done = torch.tensor([[True], [True], [False]])
-    terminal = torch.tensor([[False], [True], [False]])
-    a = advantages(r, v, nv, done, terminal, gamma=.5, lam=1)
-    assert torch.allclose(a, tensor([[2.5], [1], [51]], "cpu"))
+    r = tensor([[1], [1], [1], [1]], "cpu")
+    v = tensor([[0.5], [0], [0], [0]], "cpu")
+    nv = tensor([[0], [3], [99], [100]], "cpu")
+    done = torch.tensor([[False], [True], [True], [False]])
+    terminal = torch.tensor([[False], [False], [True], [False]])
+    a = advantages(r, v, nv, done, terminal, gamma=.5, lam=.5)
+    assert torch.allclose(a, tensor([[1.125], [2.5], [1], [51]], "cpu"))
 
 
 def test_ppo_updates_real_mujoco_feedback_and_resume_boundary():

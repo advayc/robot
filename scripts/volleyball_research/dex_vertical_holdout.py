@@ -1,12 +1,9 @@
 from pathlib import Path
 import runpy,json,math
-from xml.etree import ElementTree as ET
-from pathlib import Path
-s=runpy.run_path(str(Path(__file__).with_name('dex_vertical_return.py')));mj=s['mj'];np=s['np'];orig=s['m'];trial=s['trial'];root=trial.__globals__;src=ET.fromstring(Path('reports/volleyball/receive-set/articulated-court.xml').read_text());contacts=src.find('contact')
-for i in range(orig.ngeom):
- hand=orig.geom(i).name
- if '_hand_' in hand or 'articulated_palm' in hand:ET.SubElement(contacts,'pair',geom1=hand,geom2='volleyball',condim='3',solref='-35000 -22',solimp='.95 .99 .001',friction='.7 .7 .015 .001 .001')
-root['m']=mj.MjModel.from_xml_string(ET.tostring(src,encoding='unicode'));rng=np.random.default_rng(39017);nom=np.array([.03,0.,.3,-.3]);contexts=[nom]+[nom+rng.uniform(-1,1,4)*[.012,.012,.015,.06] for _ in range(16)]
+from scripts.volleyball_research.measurements import tap_model
+s=runpy.run_path(str(Path(__file__).with_name('dex_vertical_return.py')));mj=s['mj'];np=s['np'];orig=s['m'];trial=s['trial'];root=trial.__globals__
+root['m'] = tap_model(orig)
+rng=np.random.default_rng(39017);nom=np.array([.03,0.,.3,-.3]);contexts=[nom]+[nom+rng.uniform(-1,1,4)*[.012,.012,.015,.06] for _ in range(16)]
 def gate(r):
  e=r['episodes'][0] if r['episodes'] else None;f=r['flights'][0] if r['flights'] else None
  if not e or not f:return False

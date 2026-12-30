@@ -8,7 +8,7 @@ import { preview } from '../scripts/preview.mjs'
 
 const worker = '/runtime/locomotion-worker.js'
 await access('dist' + worker)
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const origin = new URL(server.resolvedUrls.local[0]).origin
 
 async function probe(gpu) {
@@ -88,7 +88,10 @@ async function probe(gpu) {
       }
     }, worker)
     assert.deepEqual(traffic, [])
+    assert.equal(result.outputs.length, 2)
+    assert.notDeepEqual(result.outputs[0].controls, result.outputs[1].controls)
     for (const { controls } of result.outputs) {
+      assert.equal(controls.length, result.bounds[0].length)
       controls.forEach((value, i) =>
         assert.ok(
           Number.isFinite(value) &&
@@ -112,17 +115,21 @@ try {
       o.controls.map((v, j) => Math.abs(v - cpu.outputs[i].controls[j])),
     ),
   )
-  assert.ok(difference < 0.0001, 'Provider outputs must agree to a small numerical tolerance')
+  assert.ok(
+    Number.isFinite(difference) && difference < 0.0001,
+    'Provider outputs must agree to a small numerical tolerance',
+  )
   console.log(
     JSON.stringify({
       blockedGpuProvider: cpu.loaded,
       adapterAvailable: automatic.adapter,
       selectedProvider: automatic.loaded,
       inferenceProviders: automatic.outputs.map((r) => r.backend),
+      comparedWebGPU: automatic.outputs.some((r) => r.backend === 'webgpu'),
       maximumAbsoluteParityError: difference,
       note: 'An adapter can be software; this test does not establish GPU performance.',
     }),
   )
 } finally {
-  await new Promise((resolve) => server.httpServer.close(resolve))
+  await server.close()
 }

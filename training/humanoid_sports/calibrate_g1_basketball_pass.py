@@ -5,7 +5,7 @@ The final candidate must additionally pass all stricter airborne flight,
 momentum, acceleration, force and independent validation gates in PassCourt.
 Never overwrite the qualified policy automatically.
 """
-import argparse,copy,json
+import argparse,json
 from pathlib import Path
 import numpy as np
 from .g1_basketball_pass import PassCourt

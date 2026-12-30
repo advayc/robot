@@ -1,34 +1,16 @@
 // Real exported route, actual model physics, exact learned policy and offline navigation.
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const context = await browser.newContext({
-    viewport: { width: 1280, height: 960 },
-    colorScheme: 'light',
-    reducedMotion: 'reduce',
-  })
-  await context.route('**/*', (route) => {
-    const r = new URL(route.request().url())
-    if (r.origin === origin || ['data:', 'blob:'].includes(r.protocol)) return route.continue()
-    errors.push(r.href)
-    return route.abort()
-  })
-  const page = await context.newPage()
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
-  })
-  page.setDefaultTimeout(90000)
+import { withOfflinePage } from './offline-page.mjs'
+
+const options = {
+  viewport: { width: 1280, height: 960 },
+  colorScheme: 'light',
+  reducedMotion: 'reduce',
+  chromeExecutable: process.env.CHROME_EXECUTABLE,
+  timeout: 90000,
+}
+
+await withOfflinePage(options, async ({ page, url, origin, errors }) => {
   await page.goto(url + 'arena/basketball')
   await page.locator('.research-breadcrumb a[href="/research#sports"]').click()
   await page.waitForURL(origin + '/research#sports')
@@ -124,7 +106,4 @@ try {
   console.log(
     'Badminton: real no-contact and passive misses, manual active legal return, learned 3/3, repeated WASM resets, mobile, scoring, coach, pause, offline sport navigation passed.',
   )
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

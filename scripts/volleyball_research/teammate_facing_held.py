@@ -1,5 +1,4 @@
 from pathlib import Path
-import os
 import runpy,json,math
 s=runpy.run_path(str(Path(__file__).with_name('teammate_facing_pass.py')));np=s['np'];mj=s['mj'];make_pair=s['make_pair'];prepare=s['prepare'];execute=s['execute'];t=s['t'];p=s['p'];xml,f=make_pair(p,.65,x_offset=1.,yaw_b=math.pi);m=mj.MjModel.from_xml_string(xml);prep=prepare(m,t,f,.2,.2,'right');assert prep[0]['valid'];rng=np.random.default_rng(41117);nom=np.array([.03,0.,.3,-.3]);contexts=[nom]+[nom+rng.uniform(-1,1,4)*[.025,.020,.025,.10] for _ in range(16)]
 def strong(r):

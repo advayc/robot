@@ -1,5 +1,5 @@
 """Generate editable Excalidraw and SVG of the verified G1 pose-only workbench."""
-from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD, MUTED, LINE
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD, MUTED
 
 
 def main():

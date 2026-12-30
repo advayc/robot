@@ -1,7 +1,9 @@
 import type { Engine } from '../../sim/physics'
 import type { MjData, MjModel } from '@mujoco/mujoco'
+import { smoothstep as smooth } from '../humanoid/scoring'
 import {
   PairedCarryPhase,
+  type Contact,
   type PairedCarryPlan,
   type AcquisitionResult,
   type PossessionResult,
@@ -115,14 +117,6 @@ type Phase =
   | 'carry'
   | 'carry-transfer'
   | 'done'
-type Contact = {
-  named: [Set<number>, Set<number>]
-  anatomical: [boolean, boolean]
-  floor: boolean
-  forbidden: boolean
-  force: [number[], number[]]
-  pads: [Set<number>, Set<number>]
-}
 type Diagnostics = {
   height: number[]
   tilt: number[]
@@ -151,11 +145,9 @@ type PassTracker = {
   releasePos: number[] | null
   releaseVel: number[] | null
   arrivalPos: number[] | null
-  arrivalVel: number[] | null
   holdTicks: number
   senderHold: number
   dualHold: number
-  peakDual: number
   floorTicks: number
   forbiddenTicks: number
   senderHands: Set<number>
@@ -212,14 +204,17 @@ const check: (ok: unknown, message: string) => asserts ok = (ok, message) => {
 }
 const finite = (x: unknown, n: number): x is number[] =>
   Array.isArray(x) && x.length === n && x.every((v) => typeof v === 'number' && Number.isFinite(v))
+const validReset = (s: Scenario) =>
+  finite(s.reset?.qpos, 79) &&
+  finite(s.reset.qvel, 76) &&
+  finite(s.reset.ctrl, 58) &&
+  finite(s.senderTimingJitterS, 2) &&
+  s.senderTimingJitterS.every((v) => Math.abs(v) <= 0.015) &&
+  Number.isInteger(s.seed)
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x))
-const smooth = (x: number) => {
-  const t = clamp(x, 0, 1)
-  return t * t * (3 - 2 * t)
-}
 const mix = (a: number[], b: number[], f: number) => a.map((x, i) => x + (b[i] - x) * f)
 const norm = (a: ArrayLike<number>) => Math.hypot(...Array.from(a))
-const vec = (a: ArrayLike<number>, start: number, n: number) => Array.from(a).slice(start, start + n)
+const vec = (a: Float64Array, start: number, n: number) => Array.from(a.subarray(start, start + n))
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-9
 const digest = async (bytes: Uint8Array) =>
   Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes).buffer)), (v) =>
@@ -250,10 +245,14 @@ export async function verifyExchangeAssets(
   carryPlanBytes?: Uint8Array,
   carryBankBytes?: Uint8Array,
 ) {
-  const parse = (v: Uint8Array) => JSON.parse(new TextDecoder().decode(v))
-  const pass = parse(passBytes) as PassContract
-  const reciprocal = parse(reciprocalBytes) as ReciprocalContract
-  const bank = parse(bankBytes) as CaseBank
+  const parse = <T>(v: Uint8Array) => {
+    const value: unknown = JSON.parse(new TextDecoder().decode(v))
+    check(value !== null && typeof value === 'object' && !Array.isArray(value), 'expected a JSON object')
+    return value as T
+  }
+  const pass = parse<PassContract>(passBytes)
+  const reciprocal = parse<ReciprocalContract>(reciprocalBytes)
+  const bank = parse<CaseBank>(bankBytes)
   const [modelSha, passSha, reciprocalSha] = await Promise.all([
     digest(xml),
     digest(passBytes),
@@ -319,21 +318,12 @@ export async function verifyExchangeAssets(
       new Set(bank.scenarios.map((s) => s.id)).size === bank.scenarios.length,
     'fixed independent scenario bank',
   )
-  for (const s of bank.scenarios)
-    check(
-      finite(s.reset.qpos, 79) &&
-        finite(s.reset.qvel, 76) &&
-        finite(s.reset.ctrl, 58) &&
-        finite(s.senderTimingJitterS, 2) &&
-        Math.abs(s.senderTimingJitterS[0]) <= 0.015 &&
-        Math.abs(s.senderTimingJitterS[1]) <= 0.015 &&
-        Number.isInteger(s.seed),
-      'finite seeded initial state',
-    )
+  for (const s of bank.scenarios) check(validReset(s), 'finite seeded initial state')
   check((thirdBytes === undefined) === (thirdBankBytes === undefined), 'paired optional third assets')
-  const third = thirdBytes ? (parse(thirdBytes) as ThirdContract) : undefined
-  const thirdBank = thirdBankBytes ? (parse(thirdBankBytes) as ThirdBank) : undefined
-  if (third && thirdBank && thirdBytes) {
+  let third: ThirdContract | undefined, thirdBank: ThirdBank | undefined
+  if (thirdBytes !== undefined && thirdBankBytes !== undefined) {
+    third = parse<ThirdContract>(thirdBytes)
+    thirdBank = parse<ThirdBank>(thirdBankBytes)
     check(
       third.schemaVersion === 1 &&
         third.reciprocalPolicySha256 === reciprocalSha &&
@@ -356,13 +346,7 @@ export async function verifyExchangeAssets(
     )
     for (const s of thirdBank.scenarios)
       check(
-        finite(s.reset.qpos, 79) &&
-          finite(s.reset.qvel, 76) &&
-          finite(s.reset.ctrl, 58) &&
-          finite(s.senderTimingJitterS, 2) &&
-          s.senderTimingJitterS.every((v) => Math.abs(v) <= 0.015) &&
-          Number.isInteger(s.seed) &&
-          typeof s.expectedTriple === 'boolean',
+        validReset(s) && typeof s.expectedTriple === 'boolean',
         'finite third transfer seeded initial state',
       )
   }
@@ -370,9 +354,10 @@ export async function verifyExchangeAssets(
     (carryPlanBytes === undefined) === (carryBankBytes === undefined),
     'paired optional acquired assets',
   )
-  const carryPlan = carryPlanBytes ? (parse(carryPlanBytes) as PairedCarryPlan) : undefined
-  const carryBank = carryBankBytes ? (parse(carryBankBytes) as CarryBank) : undefined
-  if (carryPlan && carryBank && carryPlanBytes) {
+  let carryPlan: PairedCarryPlan | undefined, carryBank: CarryBank | undefined
+  if (carryPlanBytes !== undefined && carryBankBytes !== undefined) {
+    carryPlan = parse<PairedCarryPlan>(carryPlanBytes)
+    carryBank = parse<CarryBank>(carryBankBytes)
     const l = carryPlan.limits
     check(
       carryPlan.schema === 1 &&
@@ -418,12 +403,7 @@ export async function verifyExchangeAssets(
     )
     for (const s of carryBank.scenarios)
       check(
-        finite(s.reset.qpos, 79) &&
-          finite(s.reset.qvel, 76) &&
-          finite(s.reset.ctrl, 58) &&
-          finite(s.senderTimingJitterS, 2) &&
-          s.senderTimingJitterS.every((v) => Math.abs(v) <= 0.015) &&
-          Number.isInteger(s.seed) &&
+        validReset(s) &&
           s.expectedAcquisition === true &&
           s.expectedCarry === true &&
           s.expectedFirst === true,
@@ -597,9 +577,6 @@ export class ReciprocalWorld {
   get prepFraction() {
     return this.phaseTicks > 0 ? this.prepBoth / this.phaseTicks : 0
   }
-  private q(v: ArrayLike<number>, start: number, n: number) {
-    return vec(v, start, n)
-  }
   private assertTarget(values: number[], offset: number) {
     check(finite(values, 29), 'finite servo target')
     for (let i = 0; i < 29; i++)
@@ -659,9 +636,7 @@ export class ReciprocalWorld {
         () => this.contacts(),
         mode === 'carry-no-step',
       )
-    const c = this.contacts()
-    this.lastContactCounts = c.named.map((s) => s.size)
-    this.lastPads = c.pads.map((s) => s.size)
+    this.contacts()
   }
   private makeTracker(
     sender: 0 | 1,
@@ -713,11 +688,9 @@ export class ReciprocalWorld {
       releasePos: null,
       releaseVel: null,
       arrivalPos: null,
-      arrivalVel: null,
       holdTicks: 0,
       senderHold: 0,
       dualHold: 0,
-      peakDual: 0,
       floorTicks: 0,
       forbiddenTicks: 0,
       senderHands: new Set(),
@@ -796,14 +769,14 @@ export class ReciprocalWorld {
       )
     diag.valid =
       diag.valid &&
-      Array.from(this.d.qpos as Float64Array).every(Number.isFinite) &&
-      Array.from(this.d.qvel as Float64Array).every(Number.isFinite) &&
-      Array.from(this.d.actuator_force as Float64Array).every(Number.isFinite)
+      this.d.qpos.every(Number.isFinite) &&
+      this.d.qvel.every(Number.isFinite) &&
+      this.d.actuator_force.every(Number.isFinite)
   }
   private servoPass(t: number) {
     const p = this.tracker,
       s = smooth((t - 0.6) / p.duration),
-      r = smooth((t - 1.3) / 1),
+      r = smooth(t - 1.3),
       op = smooth((t - p.openStart) / p.openDuration)
     const send = mix(mix(p.baseSender, p.swing, s), p.baseSender, r)
     const noRelease =
@@ -827,8 +800,8 @@ export class ReciprocalWorld {
     this.engine.mj_step(this.m, this.d)
     const c = this.contacts()
     this.updateDiag(p.diag, c)
-    const pos = this.q(this.d.qpos, 72, 3),
-      vel = this.q(this.d.qvel, 70, 3),
+    const pos = vec(this.d.qpos, 72, 3),
+      vel = vec(this.d.qvel, 70, 3),
       s = p.sender,
       r = p.receiver
     p.floorTicks += Number(c.floor)
@@ -841,13 +814,12 @@ export class ReciprocalWorld {
       for (const h of c.named[r]) p.receiverHands.add(h)
       if (c.anatomical[s]) {
         p.lastSender = this.d.time
-        p.releasePos = pos.slice()
-        p.releaseVel = vel.slice()
+        p.releasePos = pos
+        p.releaseVel = vel
       }
       if (c.anatomical[r] && p.firstReceiver === null) {
         p.firstReceiver = this.d.time
-        p.arrivalPos = pos.slice()
-        p.arrivalVel = vel.slice()
+        p.arrivalPos = pos
         p.receiverStamp = t
       }
       const clear =
@@ -864,7 +836,6 @@ export class ReciprocalWorld {
       p.prevClear = clear
       p.dualHold =
         !c.anatomical[s] && c.named[r].size === 2 && p.firstReceiver !== null ? p.dualHold + 1 : 0
-      p.peakDual = Math.max(p.peakDual, p.dualHold)
     }
     p.prevVz = vel[2]
     const spacing = this.pass.controller.parameters[0]
@@ -925,8 +896,8 @@ export class ReciprocalWorld {
       p.releasePos === null || p.arrivalPos === null ? null : sign * (p.arrivalPos[0] - p.releasePos[0])
     const acc = p.freeAccCount ? p.freeAccSum / p.freeAccCount : null,
       hold = p.dualHold * this.dt,
-      speed = norm(this.q(this.d.qvel, 70, 3))
-    const rootSpeeds = [0, 1].map((k) => norm(this.q(this.d.qvel, 35 * k, 6)))
+      speed = norm(vec(this.d.qvel, 70, 3))
+    const rootSpeeds = [0, 1].map((k) => norm(vec(this.d.qvel, 35 * k, 6)))
     const senderFraction = p.senderHold / Math.max(p.holdTicks, 1)
     const success = Boolean(
       diag.valid &&

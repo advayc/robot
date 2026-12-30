@@ -1,32 +1,14 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const ctx = await browser.newContext({
-    viewport: { width: 1280, height: 800 },
-    reducedMotion: 'reduce',
-  })
-  await ctx.route('**/*', (route) => {
-    const u = new URL(route.request().url())
-    if (u.origin === origin || ['blob:', 'data:'].includes(u.protocol)) return route.continue()
-    errors.push(u.href)
-    return route.abort()
-  })
-  const page = await ctx.newPage()
-  page.setDefaultTimeout(180000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`)
-  })
+import { withOfflinePage } from './offline-page.mjs'
+
+const options = {
+  viewport: { width: 1280, height: 800 },
+  reducedMotion: 'reduce',
+  chromeExecutable: process.env.CHROME_EXECUTABLE,
+  timeout: 180000,
+}
+
+await withOfflinePage(options, async ({ page, url, errors }) => {
   await page.goto(url + 'arena/table-tennis')
   await page.waitForFunction(() =>
     ['ready', 'error'].includes(document.querySelector('#tt-status')?.dataset.state),
@@ -67,6 +49,7 @@ try {
   assert.equal(await page.locator('#tt-score').textContent(), '1')
   assert.equal(await canvas.getAttribute('data-scored'), 'false')
   assert.equal(await canvas.getAttribute('data-recovered'), 'true')
+  assert.equal(await canvas.getAttribute('data-actual-contact'), 'true')
   await page.locator('#tt-player').click()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.waitForTimeout(300)
@@ -75,7 +58,4 @@ try {
   console.log(
     'G1 table-tennis browser: actual articulated fingers, active legal return, passive control, authentic miss, energy and recovery, honest live timing, offline assets, mobile layout.',
   )
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

@@ -68,7 +68,7 @@ def run(case,mode='forward',speed=.5,walk_end=2.6,duration=5.):
   if mode!='neutral' and .2<=sec<walk_end and not (mode=='short-pass' and episodes and last_touch<k*4-4) and not passDone:
    cmd[0]=speed
    if mode=='short-pass-feedback' and episodes:
-    dx=float(d.qpos[qball]-d.qpos[0]);dy=float(d.qpos[qball+1]-d.qpos[1])
+    dy=float(d.qpos[qball+1]-d.qpos[1])
     cmd[0]=.32
     cmd[1]=np.clip(1.4*(dy-(.10 if dy>=0 else -.10)),-.12,.12)
    if mode in ('follow','dribble','local-dribble'):

@@ -80,9 +80,17 @@ test('manifest rejects malformed checksums, wrong tensor size, duplicate actuato
     { controlIntervalSteps: 1000 },
     { commandLimits: [0, 0, 0] },
     { robot: 'arms' },
-    { supportedSkills: ['jump'] },
   ])
     assert.throws(() => parseLocomotionManifest({ ...m, ...patch }), /Invalid locomotion manifest/)
+  const qualified = parseLocomotionManifest({
+    ...m,
+    validation: { qualified: true, episodes: 1, summary: 'Forward' },
+    supportedSkills: ['forward'],
+  })
+  assert.throws(
+    () => parseLocomotionManifest({ ...qualified, supportedSkills: ['jump'] }),
+    /supportedSkills/,
+  )
 })
 
 test('observation matches the Python layout including actuator order, local velocity, and phase', () => {
@@ -149,6 +157,7 @@ test('one policy inference per decimation, live feedback read for every update; 
     play: async (frames: Generator<string>) => {
       for (const label of frames) {
         assert.equal(label, 'test fixture')
+        assert.equal(w.ctrl[0], (Math.floor(w.steps / 8) + 1) / 8)
         w.steps++
         w.d.qvel[0] += 0.001
       }
@@ -158,7 +167,7 @@ test('one policy inference per decimation, live feedback read for every update; 
     manifest: m,
     predict: async (obs: Float32Array) => {
       observations.push(obs)
-      return Float32Array.from([0.1, 0, 0, 0])
+      return Float32Array.from([observations.length / 8, 0, 0, 0])
     },
     label: () => 'test fixture',
   }
@@ -178,6 +187,7 @@ test('one policy inference per decimation, live feedback read for every update; 
     }).step([0.2, 0, 0]),
     /Redirected/,
   )
+  assert.equal(observations.length, 4)
   assert.deepEqual(w.ctrl, prior)
   assert.equal(w.steps, 20)
 })

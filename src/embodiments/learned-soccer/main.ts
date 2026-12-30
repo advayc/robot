@@ -1,10 +1,6 @@
 import './soccer.css'
 import '../../site/shell'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
-import * as ort from 'onnxruntime-web/wasm'
-import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
-import { verifyPolicy } from '../learned-g1/world'
+import { createG1Actor, loadG1Court, type G1Actor } from '../learned-g1/browser-policy'
 import { loadOfficialVisual } from '../learned-g1/view'
 import { SoccerWorld, verifySoccer, type SoccerMode } from './world'
 import { SoccerView } from './view'
@@ -178,45 +174,20 @@ function frame(now: number) {
   dirty = false
   requestAnimationFrame(frame)
 }
-async function get(path: string) {
-  const r = await fetch(path)
-  if (!r.ok) throw new Error('Missing ' + path)
-  return new Uint8Array(await r.arrayBuffer())
-}
 async function init() {
+  let actor: G1Actor | undefined
   try {
-    const base = '/policies/unitree-g1/',
-      court = '/arena/g1-soccer-ground'
-    const [engine, raw, xml, onnx, glb, caseRaw, model] = await Promise.all([
-      load({ locateFile: () => binary }),
-      get(base + 'manifest.json'),
-      get(base + 'physics.xml'),
-      get(base + 'velocity.onnx'),
-      get('/embodiments/g1.glb'),
-      get(court + '.json'),
-      get(court + '.xml'),
-    ])
-    const decode = (b: Uint8Array) => new TextDecoder().decode(b)
-    const manifest = await verifyPolicy(JSON.parse(decode(raw)), xml, onnx, glb)
-    const plan = await verifySoccer(JSON.parse(decode(caseRaw)), model, manifest, onnx)
-    ort.env.wasm.numThreads = 1
-    ort.env.wasm.proxy = false
-    ort.env.wasm.wasmPaths = { wasm: new URL(wasm, location.href).href }
-    const session = await ort.InferenceSession.create(onnx, { executionProviders: ['wasm'] })
-    if (session.inputNames.join() !== 'obs' || session.outputNames.join() !== 'actions')
-      throw new Error('ONNX signature mismatch')
-    const infer = async (obs: Float32Array) => {
-      const result = await session.run({ obs: new ort.Tensor('float32', obs, [1, 98]) }),
-        y = result.actions
-      if (y.type !== 'float32' || y.dims.join() !== '1,29')
-        throw new Error('Typed ONNX outputs incompatible')
-      return y.data as Float32Array
-    }
-    world = new SoccerWorld(engine, decode(model), plan, manifest, infer)
+    const { engine, manifest, xml, onnx, glb, plan } = await loadG1Court(
+      '/arena/g1-soccer-ground',
+      verifySoccer,
+    )
+    actor = await createG1Actor(onnx)
+    world = new SoccerWorld(engine, new TextDecoder().decode(xml), plan, manifest, actor.infer)
     view = new SoccerView(el<HTMLCanvasElement>('canvas'), world, await loadOfficialVisual(glb))
     reset()
     requestAnimationFrame(frame)
   } catch (e) {
+    await actor?.release()
     world?.dispose()
     world = undefined
     error(e)

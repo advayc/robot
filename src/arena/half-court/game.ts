@@ -227,9 +227,6 @@ export class HalfCourt {
   private get rotateInside() {
     return this.driving && this.coverage < 0.4
   }
-  private target() {
-    return this.attack
-  }
   private routes() {
     const live = this.phase === 'drive' || this.phase === 'gather' || this.phase === 'flight'
     const pickup = this.phase === 'rebound'
@@ -246,14 +243,13 @@ export class HalfCourt {
         if (p === this.shooter) p.goal.copy(this.outlet)
         else if (p === this.passer) p.goal.copy(p.pos)
         else if (p.team === this.team) p.goal.set(-6.5, -3.87 * this.lane, 0)
-      } else if (this.phase === 'clear' && p === this.handler) p.goal.copy(this.checkSpot)
-      else if (this.phase === 'check' || this.phase === 'swing' || this.phase === 'clear') {
+      } else if (this.phase === 'check' || this.phase === 'swing' || this.phase === 'clear') {
         if (p === this.handler) p.goal.copy(this.checkSpot)
         else if (p.team === this.team) {
           p.goal.set(-5.66 + this.wingSpread, this.wing === p ? 5.48 : -5.48, 0)
         }
       } else if (live && p.team === this.team) {
-        if (p === this.shooter) p.goal.copy(this.target())
+        if (p === this.shooter) p.goal.copy(this.attack)
         else if (p === this.passer) p.goal.set(-6.6, -this.lane * 2.6, 0)
         else if (this.helper && !crashing) p.goal.copy(this.outlet)
         else if (crashing) p.goal.set(-1.51, -this.lane * 0.95, 0)
@@ -317,9 +313,9 @@ export class HalfCourt {
         this.phase === 'drive' &&
         p === this.shooter &&
         this.driving &&
-        p.pos.distanceTo(this.target()) > 1
+        p.pos.distanceTo(this.attack) > 1
       )
-        focus = this.target()
+        focus = this.attack
       p.move(focus, accelerations[p.id])
     }
     for (let i = 1; i < this.players.length; i++)
@@ -874,7 +870,7 @@ export class HalfCourt {
           this.pushTicks === 0 &&
           this.carryTime > 0.12 &&
           this.time > 0.3 &&
-          p.pos.distanceTo(this.target()) < 0.19 &&
+          p.pos.distanceTo(this.attack) < 0.19 &&
           this.ball.pos.z > 0.84
         )
           this.plant()

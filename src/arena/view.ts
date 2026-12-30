@@ -7,6 +7,31 @@ import { BASKETBALL } from './contract'
 export type CameraMode = 'court' | 'side' | 'top'
 const zAxis = new T.Vector3(0, 0, 1)
 
+const geomMatrix = new T.Matrix4()
+
+/** MuJoCo stores consecutive row-major 3×3 rotation matrices in geom_xmat. */
+export function setGeomRotation(rotation: T.Quaternion, r: ArrayLike<number>, i: number) {
+  geomMatrix.set(
+    r[i],
+    r[i + 1],
+    r[i + 2],
+    0,
+    r[i + 3],
+    r[i + 4],
+    r[i + 5],
+    0,
+    r[i + 6],
+    r[i + 7],
+    r[i + 8],
+    0,
+    0,
+    0,
+    0,
+    1,
+  )
+  return rotation.setFromRotationMatrix(geomMatrix)
+}
+
 /** MuJoCo capsule/cylinder frames use Z along the long axis; Three uses Y. */
 export function geometry(type: number, size: number[]) {
   const [x, y, z] = size
@@ -120,7 +145,6 @@ export class ArenaView {
   private trailBuffer = new Float32Array(3 * 400)
   private trailLength = 0
   private lastDistance = BASKETBALL.initialRange as number
-  private matrix = new T.Matrix4()
   private cameraMode: CameraMode = 'court'
   private dirty = true
   private cameraChangedByUser = false
@@ -416,25 +440,7 @@ export class ArenaView {
         j = 3 * i,
         mesh = this.geoms[i]
       mesh.position.set(p[j], p[j + 1], p[j + 2])
-      this.matrix.set(
-        r[k],
-        r[k + 1],
-        r[k + 2],
-        0,
-        r[k + 3],
-        r[k + 4],
-        r[k + 5],
-        0,
-        r[k + 6],
-        r[k + 7],
-        r[k + 8],
-        0,
-        0,
-        0,
-        0,
-        1,
-      )
-      mesh.quaternion.setFromRotationMatrix(this.matrix)
+      setGeomRotation(mesh.quaternion, r, k)
     }
     if (
       record &&

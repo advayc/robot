@@ -12,7 +12,6 @@ from xml.etree import ElementTree as ET
 from pathlib import Path
 import numpy as np
 import mujoco as mj
-from .grip_probe import Grip
 from .env import XML,DRAG,ANG_DRAG,PRESSURE,CLEARANCE_RADIUS,NET_TOP,cubic,z_to
 
 DT=.005

@@ -22,7 +22,7 @@ const channel =
 if (!existsSync('dist/index.html')) throw Error('Build with npm run build before recording.')
 await mkdir(dir, { recursive: true })
 await mkdir('media', { recursive: true })
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const url = server.resolvedUrls.local[0]
 const browser = await chromium.launch({ channel, args: ['--enable-unsafe-swiftshader'] })
 const events = []
@@ -165,7 +165,5 @@ try {
   console.log('Recorded', frame, 'frames at', fps, 'fps')
 } finally {
   if (!ffmpeg.stdin.writableEnded) ffmpeg.stdin.end()
-  await browser.close()
-  server.httpServer.closeAllConnections()
-  await new Promise((r) => server.httpServer.close(r))
+  await browser.close().finally(server.close)
 }

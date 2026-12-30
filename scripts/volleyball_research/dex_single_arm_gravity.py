@@ -16,7 +16,7 @@ def drive(c,d,target,cap,gcomp,feedback,one):
 
 def prepare(sp,roll,el,cap,gcomp,feedback,one):
  d=mj.MjData(m);d.qpos[:]=q0;d.qvel[:]=v0;d.ctrl[:]=u0;mj.mj_forward(m,d);c=SplitActor(m,t,fingers);c.prior=pr0.copy();c.phase=ph0;target=qstart.copy();target[:,0]=sp;target[:,1]=[roll,-roll];target[:,2]=0.;target[:,3]=el;target[:,4]=[.8,-.8];target[:,5]=.5
- stats=dict(minHeightM=2.,peakTiltRad=0.,peakForceFraction=0.);ok=True;support=0
+ stats=dict(minHeightM=2.,peakTiltRad=0.,peakForceFraction=0.);ok=True
  for k in range(250):
   w=np.array([smooth((k+1)/150),smooth((k+1-50)/150)])[:,None];drive(c,d,qstart+(target-qstart)*w,cap,gcomp,feedback,one)
   for _ in range(4):

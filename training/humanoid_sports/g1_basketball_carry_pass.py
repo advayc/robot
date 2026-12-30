@@ -11,14 +11,14 @@ import argparse,hashlib,json,math
 from pathlib import Path
 import mujoco as mj
 import numpy as np
-from .g1_basketball_pass import ROOT,XML,PassCourt,POLICY
+from .g1_basketball_pass import ROOT,XML,POLICY
 from .g1_basketball_reciprocal import ReciprocalCourt
 CARRY=ROOT/"public/arena/g1-basketball-carry.json"
 SINGLE=ROOT/"public/arena/g1-basketball-dribble.xml"
 
 class CarryPassCourt(ReciprocalCourt):
     def __init__(self,spacing_offset=.03696352992941471,settle_seconds=0.):
-        super().__init__();c=self.court;self.plan=json.loads(CARRY.read_text());m=self.m
+        super().__init__();self.plan=json.loads(CARRY.read_text());m=self.m
         if self.plan["modelSha256"]!=hashlib.sha256(SINGLE.read_bytes()).hexdigest() or self.plan["physicsDt"]!=m.opt.timestep or self.plan["ballRadiusM"]!=.12 or self.plan["ballMassKg"]!=.62:raise ValueError("Carry/paired source mismatch")
         self.feet=[m.body(s+"_ankle_roll_link").id for s in ("left","right")]
         self.wrists=[m.body(s+"_wrist_yaw_link").id for s in ("left","right")]

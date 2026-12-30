@@ -1,6 +1,6 @@
 """Physical cross-court feed candidates from measured racket motion. No score
 from this prediction; full MuJoCo reproduction is mandatory."""
-import json,gzip,itertools,numpy as np
+import json,itertools,numpy as np
 from pathlib import Path
 base=Path(__import__('os').environ.get('BADMINTON_SIDE_ON_WORK','/tmp'));rows=json.loads((base/'badminton-side-on-motion.json').read_text());dt=.004;g=np.array([0,0,-9.81]);drag=.2;v0=np.array(list(itertools.product(np.linspace(-7,7,29),np.linspace(-6,-.25,24),np.linspace(-8,2,41))));cands=[]
 for a in rows:

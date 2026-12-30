@@ -1,42 +1,17 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const b = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const ctx = await b.newContext({
-    viewport: { width: 1100, height: 840 },
-    colorScheme: 'dark',
-    reducedMotion: 'reduce',
-  })
-  await ctx.route('**/*', (route) => {
-    const r = new URL(route.request().url())
-    if (r.origin === origin || ['blob:', 'data:'].includes(r.protocol)) return route.continue()
-    errors.push(r.href)
-    return route.abort()
-  })
-  const page = await ctx.newPage()
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
-  })
-  page.setDefaultTimeout(180000)
+import { withOfflinePage, assertArenaReady } from './offline-page.mjs'
+
+const options = {
+  viewport: { width: 1100, height: 840 },
+  colorScheme: 'dark',
+  reducedMotion: 'reduce',
+  chromeExecutable: process.env.CHROME_EXECUTABLE,
+  timeout: 180000,
+}
+
+await withOfflinePage(options, async ({ page, url, origin, errors }) => {
   await page.goto(url + 'arena?mode=shot')
-  await page.waitForFunction(() =>
-    ['ready', 'error'].includes(document.querySelector('#arena-status')?.dataset.state),
-  )
-  assert.equal(
-    await page.locator('#arena-status').getAttribute('data-state'),
-    'ready',
-    await page.locator('#gym-error').textContent(),
-  )
+  await assertArenaReady(page)
   const canvas = page.locator('#gym-canvas')
   assert.ok(await canvas.isVisible())
   assert.ok(await page.locator('#match').isHidden())
@@ -101,6 +76,12 @@ try {
   assert.ok(await page.locator('header a[href="/research"]').isVisible())
   assert.equal(await court.getAttribute('data-mapped-bodies'), '180')
   assert.equal(await court.getAttribute('data-players'), '6')
+  assert.ok(
+    await court.evaluate(
+      (c) =>
+        c.clientWidth === c.parentElement.clientWidth && c.clientHeight === c.parentElement.clientHeight,
+    ),
+  )
   const replay = page.locator('#match-replay')
   assert.ok(await replay.isDisabled())
   await page.locator('#match-help img').evaluate((img) => img.decode())
@@ -165,14 +146,7 @@ try {
   await page.setViewportSize({ width: 1100, height: 840 })
   await page.goto(url + 'arena?mode=contact')
 
-  await page.waitForFunction(() =>
-    ['ready', 'error'].includes(document.querySelector('#arena-status')?.dataset.state),
-  )
-  assert.equal(
-    await page.locator('#arena-status').getAttribute('data-state'),
-    'ready',
-    await page.locator('#gym-error').textContent(),
-  )
+  await assertArenaReady(page)
   assert.equal(await canvas.getAttribute('data-controller'), 'contact')
   assert.equal(await canvas.getAttribute('data-players'), '1')
   assert.equal(await canvas.getAttribute('data-mapped-bodies'), '30')
@@ -236,7 +210,4 @@ try {
   console.log(
     'Trained regulation basket, replay, half-court game, contact lab, pause and recovery, mobile layout and offline sport navigation passed.',
   )
-} finally {
-  await b.close()
-  await server.close()
-}
+})

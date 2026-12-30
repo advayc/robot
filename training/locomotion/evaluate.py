@@ -1,7 +1,6 @@
 """Held-out closed-loop simulation evaluation with predeclared capability gates."""
 from __future__ import annotations
 
-import math
 
 import torch
 

@@ -12,7 +12,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import mujoco as mj
 import numpy as np
-from .model import ROOT,POLICY_DIR,MODEL_SHA,ONNX_SHA,DT,build,txt
+from .model import ROOT,POLICY_DIR,MODEL_SHA,ONNX_SHA,build,txt
 from .teacher import Teacher
 from .baseline import COMMANDS
 

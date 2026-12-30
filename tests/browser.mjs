@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 import { preview } from '../scripts/preview.mjs'
 import { AxeBuilder } from '@axe-core/playwright'
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const url = server.resolvedUrls.local[0]
 const channel =
   process.env.CHROME_CHANNEL ?? (existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined)
@@ -318,7 +318,5 @@ try {
   assert.deepEqual(errors, [])
   console.log('Mobile example, live four-robot demonstration and local-only requests passed')
 } finally {
-  await browser.close()
-  server.httpServer.closeAllConnections()
-  await new Promise((r) => server.httpServer.close(r))
+  await browser.close().finally(server.close)
 }

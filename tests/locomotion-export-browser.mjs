@@ -13,7 +13,7 @@ assert.equal(
   true,
   'this test is for qualified exports, not synthetic trial fixtures',
 )
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   headless: true,
@@ -95,6 +95,5 @@ try {
   }
   assert.deepEqual(errors, [])
 } finally {
-  await browser.close()
-  await new Promise((resolve) => server.httpServer.close(resolve))
+  await browser.close().finally(server.close)
 }

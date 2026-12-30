@@ -211,11 +211,12 @@ el('arena-coach').addEventListener('submit', (ev) => {
     feedback.textContent = e instanceof Error ? e.message : String(e)
   }
 })
-for (const mode of ['court', 'side', 'top'] as const)
+const cameras = ['court', 'side', 'top'] as const
+for (const mode of cameras)
   el('camera-' + mode).addEventListener('click', () => {
-    view?.setCamera(mode)
-    for (const m of ['court', 'side', 'top'])
-      el('camera-' + m).setAttribute('aria-pressed', String(m === mode))
+    if (!view) return
+    view.setCamera(mode)
+    for (const m of cameras) el('camera-' + m).setAttribute('aria-pressed', String(m === mode))
   })
 const finalStatus = (r: ReturnResult) =>
   status(

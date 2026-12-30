@@ -2,31 +2,26 @@ import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { loadG1Visual, type G1Visual } from '../humanoid/gym'
-import { geometry } from '../view'
+import { canvasTexture, setGeomRotation, geometry } from '../view'
 import { type Frame, type GeomMeta, type RenderMeta } from './contract'
 export type TableCamera = 'wide' | 'table' | 'player' | 'top'
 function mat(color: number, roughness = 0.65, metalness = 0) {
   return new T.MeshStandardMaterial({ color, roughness, metalness })
 }
 function maple() {
-  const c = document.createElement('canvas')
-  c.width = 1024
-  c.height = 1024
-  const x = c.getContext('2d')!
-  const colors = ['#d4b68d', '#d7bb96', '#d0ae82', '#cdaa7f', '#dfc39b', '#ceb08a']
-  for (let y = 0; y < 1024; y += 16)
-    for (let i = -160; i < 1024; i += 160) {
-      const o = ((y / 16) % 3) * 54
-      x.fillStyle = colors[(i + 160 + y * 3) % colors.length]
-      x.fillRect(i + o, y, 159.5, 15.8)
-      x.fillStyle = '#94774a28'
-      x.fillRect(i + o + 3, y + 5, 154, 0.7)
-    }
-  const t = new T.CanvasTexture(c)
-  t.colorSpace = T.SRGBColorSpace
+  const t = canvasTexture(1024, 1024, (x) => {
+    const colors = ['#d4b68d', '#d7bb96', '#d0ae82', '#cdaa7f', '#dfc39b', '#ceb08a']
+    for (let y = 0; y < 1024; y += 16)
+      for (let i = -160; i < 1024; i += 160) {
+        const o = ((y / 16) % 3) * 54
+        x.fillStyle = colors[(i + 160 + y * 3) % colors.length]
+        x.fillRect(i + o, y, 159.5, 15.8)
+        x.fillStyle = '#94774a28'
+        x.fillRect(i + o + 3, y + 5, 154, 0.7)
+      }
+  })
   t.wrapS = t.wrapT = T.RepeatWrapping
   t.repeat.set(4, 5)
-  t.anisotropy = 8
   return t
 }
 function physicalGeometry(g: GeomMeta) {
@@ -47,7 +42,6 @@ export class TableTennisView {
   private orbit: OrbitControls
   private bodyGroups = new Map<number, T.Group>()
   private dynamic = new Map<number, T.Mesh>()
-  private matrix = new T.Matrix4()
   private trailGeo = new T.BufferGeometry()
   private trailBuffer = new Float32Array(3 * 240)
   private trail: T.Line
@@ -63,7 +57,6 @@ export class TableTennisView {
     toTarget: T.Vector3
     start: number
   }
-  private tracking = false
   private floorTexture?: T.Texture
   static async create(
     canvas: HTMLCanvasElement,
@@ -218,7 +211,6 @@ export class TableTennisView {
     mesh.position.set(px, py, pz)
     mesh.receiveShadow = true
     this.scene.add(mesh)
-    return mesh
   }
   private room() {
     // Visual-only surroundings outside the physical table/robot; no fake players or props.
@@ -288,25 +280,7 @@ export class TableTennisView {
         p = frame.geomPos,
         R = frame.geomMat
       mesh.position.set(p[a], p[a + 1], p[a + 2])
-      this.matrix.set(
-        R[b],
-        R[b + 1],
-        R[b + 2],
-        0,
-        R[b + 3],
-        R[b + 4],
-        R[b + 5],
-        0,
-        R[b + 6],
-        R[b + 7],
-        R[b + 8],
-        0,
-        0,
-        0,
-        0,
-        1,
-      )
-      mesh.quaternion.setFromRotationMatrix(this.matrix)
+      setGeomRotation(mesh.quaternion, R, b)
     }
     if (frame.time < this.lastTime) {
       this.trailN = 0
@@ -352,7 +326,6 @@ export class TableTennisView {
       toTarget: new T.Vector3(t[0], t[1], t[2]),
       start: performance.now(),
     }
-    this.tracking = true
     this.drawDirty = true
   }
   resize() {
@@ -371,13 +344,10 @@ export class TableTennisView {
         e = f * f * (3 - 2 * f)
       this.camera.position.lerpVectors(this.cameraMove.from, this.cameraMove.to, e)
       this.orbit.target.lerpVectors(this.cameraMove.fromTarget, this.cameraMove.toTarget, e)
-      if (f === 1) {
-        this.cameraMove = undefined
-        this.tracking = false
-      }
+      if (f === 1) this.cameraMove = undefined
       this.drawDirty = true
     }
-    if (this.orbit.update() || this.tracking) this.drawDirty = true
+    if (this.orbit.update()) this.drawDirty = true
     if (this.drawDirty) {
       this.renderer.render(this.scene, this.camera)
       this.drawDirty = false

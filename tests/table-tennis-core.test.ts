@@ -1,6 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { spawnSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import { performance } from 'node:perf_hooks'
 import load from '@mujoco/mujoco'
 import * as ort from 'onnxruntime-web'
@@ -60,7 +64,11 @@ test('actual browser physics core preserves qualified physical return, passive f
       world.reset(cases[index], passive)
       const start = performance.now()
       let samples = 0
-      while (!world.finished) await world.advance(80, () => samples++)
+      while (!world.finished)
+        await world.advance(80, () => {
+          samples++
+          assert.ok(Math.abs(world.d.time - samples / 60) <= 0.5 / meta.physicsHz + 1e-9)
+        })
       const elapsed = (performance.now() - start) / 1000,
         result = world.result()
       assert.equal(world.tick, 12000)
@@ -68,7 +76,12 @@ test('actual browser physics core preserves qualified physical return, passive f
       assert.equal(result.energy, true)
       assert.equal(result.retained, true)
       assert.equal(result.recovered, true)
-      assert.ok(samples >= 178 && samples <= 182, `actual solver timestamp frame count ${samples}`)
+      assert.equal(samples, 180)
+      if (index === 9) {
+        assert.equal(result.active, true)
+        assert.equal(result.strikeEpisodes, 1)
+        assert.equal(result.outgoing, null)
+      }
       if (expected) assert.ok(Math.abs((result.outgoing ?? 0) - 0.13664390081929847) < 0.02)
       rows.push({
         index,
@@ -87,4 +100,36 @@ test('actual browser physics core preserves qualified physical return, passive f
     d.delete()
     m.delete()
   }
+})
+
+test('paired replay reproduces the recorded summary and rejects substituted or incomplete evidence', async (t) => {
+  const source = 'reports/sports/table-tennis/direct-contract'
+  const dir = await mkdtemp(join(tmpdir(), 'table-parity-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const replay = () =>
+    spawnSync(process.execPath, ['scripts/compare_table_return_backends.mjs', dir], { encoding: 'utf8' })
+  const native = 'independent-native-same-actor.json'
+  const wasm = 'independent-wasm.json'
+  const bank = 'independent-cases.json'
+  const summary = 'independent-parity-summary.json'
+  await writeFile(join(dir, bank), await readFile(join(source, bank)))
+  for (const file of [native, wasm]) {
+    await writeFile(join(dir, file), gunzipSync(await readFile(join(source, file + '.gz'))))
+  }
+  const baseline = replay()
+  assert.equal(baseline.status, 0, baseline.stderr)
+  assert.deepEqual(await readFile(join(dir, summary)), await readFile(join(source, summary)))
+
+  const n = JSON.parse(await readFile(join(dir, native), 'utf8'))
+  const w = JSON.parse(await readFile(join(dir, wasm), 'utf8'))
+  await writeFile(join(dir, wasm), JSON.stringify({ ...w, results: n.results }))
+  assert.equal(replay().status, 1)
+  for (const [file, report] of [
+    [native, n],
+    [wasm, w],
+  ] as const) {
+    delete report.results[0].active.legalReturn
+    await writeFile(join(dir, file), JSON.stringify(report))
+  }
+  assert.equal(replay().status, 1)
 })

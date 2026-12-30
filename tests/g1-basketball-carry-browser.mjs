@@ -1,37 +1,16 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { AxeBuilder } from '@axe-core/playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const context = await browser.newContext({
-    viewport: { width: 1100, height: 800 },
-    reducedMotion: 'reduce',
-    colorScheme: 'light',
-  })
-  await context.route('**/*', (r) => {
-    const u = new URL(r.request().url())
-    if (u.origin === origin || ['data:', 'blob:'].includes(u.protocol)) return r.continue()
-    errors.push(u.href)
-    return r.abort()
-  })
-  const page = await context.newPage()
-  page.setDefaultTimeout(240000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.url())
-  })
-  page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text())
-  })
+import { withOfflinePage } from './offline-page.mjs'
+import { assertAccessible, assertMobile } from './g1-browser-checks.mjs'
+
+const options = {
+  viewport: { width: 1100, height: 800 },
+  reducedMotion: 'reduce',
+  colorScheme: 'light',
+  checkConsole: true,
+  timeout: 240000,
+}
+
+await withOfflinePage(options, async ({ page, url, errors }) => {
   const state = (s) =>
     page.waitForFunction((s) => document.querySelector('#arena-status')?.dataset.state === s, s)
   await page.goto(url + 'arena/carry')
@@ -40,11 +19,7 @@ try {
   assert.equal(await page.locator('#carry-pads').textContent(), 'Sole pads · 8/8')
   assert.equal(await page.locator('#carry-time').textContent(), '0.00 s')
   assert.equal(await page.locator('#gym-canvas').getAttribute('data-visual-triangles'), '393270')
-  const axe = (await new AxeBuilder({ page }).analyze()).violations
-  assert.deepEqual(
-    axe.map((v) => [v.id, v.nodes.map((n) => n.target)]),
-    [],
-  )
+  await assertAccessible(page)
   if (process.env.CARRY_READY) await page.screenshot({ path: process.env.CARRY_READY })
   const started = Date.now()
   await page.locator('#carry-start').click()
@@ -76,11 +51,7 @@ try {
   await state('ready')
   assert.ok(await page.locator('#carry-start').isEnabled())
   assert.equal(await page.locator('#carry-time').textContent(), '0.00 s')
-  for (const width of [390, 320]) {
-    await page.setViewportSize({ width, height: 844 })
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    assert.ok(await page.locator('#carry-start').isVisible())
-  }
+  await assertMobile(page, page.locator('#carry-start'))
   assert.deepEqual(errors, [])
   console.log(
     JSON.stringify({
@@ -97,7 +68,4 @@ try {
       errors,
     }),
   )
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

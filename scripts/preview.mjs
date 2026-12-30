@@ -7,12 +7,10 @@ import { once } from 'node:events'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
-export async function preview({ preview: options = {} } = {}) {
-  if (options.host && options.host !== '127.0.0.1') throw new Error('Use a loopback host')
-  const child = spawn('python3', ['scripts/serve.py', '--port', String(options.port ?? 0), '--no-open'], {
+export async function preview() {
+  const child = spawn('python3', ['scripts/serve.py', '--port', '0', '--no-open'], {
     cwd: fileURLToPath(new URL('../', import.meta.url)),
     stdio: ['ignore', 'pipe', 'inherit'],
-    env: { ...process.env, ROBOT_NO_OPEN: '1' },
   })
   const cleanup = () => child.kill()
   process.once('exit', cleanup)
@@ -30,22 +28,11 @@ export async function preview({ preview: options = {} } = {}) {
     await exit
     throw error
   }
-  const close = async () => {
-    cleanup()
-    await exit
-  }
-  // Keep the teardown shape used by existing recordings and browser tests.
   return {
     resolvedUrls: { local: [url] },
-    close,
-    httpServer: {
-      closeAllConnections: cleanup,
-      close(callback) {
-        close().then(
-          () => callback?.(),
-          (error) => callback?.(error),
-        )
-      },
+    async close() {
+      cleanup()
+      await exit
     },
   }
 }

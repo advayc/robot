@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import type { MjData, MjModel } from '@mujoco/mujoco'
 import type { Engine } from '../../sim/physics'
-import { geometry, flatLine } from '../view'
+import { canvasTexture, setGeomRotation, geometry, flatLine } from '../view'
 import { maple, courtWalls } from './court'
 import { BasketNet } from './net'
 import { dressAthlete } from './uniform'
@@ -26,18 +26,8 @@ type Spec = {
   cameraTarget?: [number, number, number]
 }
 
-function texture(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement('canvas')
-  canvas.width = w
-  canvas.height = h
-  draw(canvas.getContext('2d')!)
-  const t = new T.CanvasTexture(canvas)
-  t.colorSpace = T.SRGBColorSpace
-  t.anisotropy = 8
-  return t
-}
 export function ballSkin() {
-  return texture(512, 256, (c) => {
+  return canvasTexture(512, 256, (c) => {
     c.fillStyle = '#d9662b'
     c.fillRect(0, 0, 512, 256)
     for (let y = 4; y < 256; y += 7)
@@ -149,10 +139,7 @@ export class HumanoidGym {
   private followTarget = new T.Vector3()
   private ball?: T.Mesh
   private dynamic = new Map<number, T.Mesh>()
-  private matrix = new T.Matrix4()
-  private net = new T.Group()
   private cords?: BasketNet
-  private floor: T.Mesh
   private trace = new T.BufferGeometry()
   private traceCoords = new Float32Array(3 * 500)
   private ntrace = 0
@@ -237,9 +224,8 @@ export class HumanoidGym {
     canvas.dataset.visualTriangles = String(manifest.visualTriangles * spec.players.length)
     const floorId = engine.mj_name2id(m, 5, 'floor')
     if (floorId < 0) throw new Error('Missing actual gym floor.')
-    const floorSize = Array.from(m.geom_size.slice(floorId * 3, floorId * 3 + 3) as Float64Array)
-    const [x, y] = spec.gymBounds ?? [floorSize[0], floorSize[1]]
-    this.floor = new T.Mesh(
+    const [x, y] = spec.gymBounds ?? [m.geom_size[floorId * 3], m.geom_size[floorId * 3 + 1]]
+    const floor = new T.Mesh(
       new T.PlaneGeometry(x * 2, y * 2),
       new T.MeshStandardMaterial({
         map: this.sport === 'badminton' ? null : maple(2 * x, 2 * y),
@@ -248,8 +234,8 @@ export class HumanoidGym {
         metalness: 0,
       }),
     )
-    this.floor.receiveShadow = true
-    this.scene.add(this.floor)
+    floor.receiveShadow = true
+    this.scene.add(floor)
     this.wideTarget = new T.Vector3(this.sport === 'badminton' ? 0 : -Math.min(x * 0.18, 0.8), 0, 0.55)
     this.wideDistance = Math.max(
       4,
@@ -306,25 +292,25 @@ export class HumanoidGym {
       this.scene.add(mesh)
     }
     // Net cords are an explicit visual-only attachment to the actual rim.
-    const hp =
-      hoop >= 1 ? (world.d.xpos.slice(hoop * 3, hoop * 3 + 3) as Float64Array) : new Float64Array(3)
     const rimId = engine.mj_name2id(m, 5, 'rim_0')
     if (hoop >= 1 && rimId >= 0) {
+      const net = new T.Group()
+      const hp = world.d.xpos.slice(hoop * 3, hoop * 3 + 3) as Float64Array
       const rp = world.d.geom_xpos.slice(rimId * 3, rimId * 3 + 3) as Float64Array
       const radius = Math.hypot(rp[0] - hp[0], rp[1] - hp[1])
       const r = radius || 0.22
       this.cords = new BasketNet(r, spec.trackShot ? 0.08 : 0.052)
-      this.net.add(this.cords.mesh)
+      net.add(this.cords.mesh)
       if (this.singleShot) {
         const bracket = new T.MeshStandardMaterial({ color: 0xd3530f, metalness: 0.33, roughness: 0.47 })
         const support = new T.Mesh(new T.BoxGeometry(0.35 - r, 0.078, 0.021), bracket)
         support.position.set((0.35 + r) / 2, 0, -0.005)
         const plate = new T.Mesh(new T.BoxGeometry(0.016, 0.123, 0.087), bracket)
         plate.position.set(0.334, 0, -0.012)
-        this.net.add(support, plate)
+        net.add(support, plate)
       }
-      this.net.position.set(hp[0], hp[1], hp[2])
-      this.scene.add(this.net)
+      net.position.set(hp[0], hp[1], hp[2])
+      this.scene.add(net)
       this.basketballPaint(hp[0], hp[1], x, y)
     }
     if (this.sport === 'badminton') this.badmintonPaint()
@@ -561,25 +547,7 @@ export class HumanoidGym {
       const k = i * 9,
         j = i * 3
       mesh.position.set(gp[j], gp[j + 1], gp[j + 2])
-      this.matrix.set(
-        r[k],
-        r[k + 1],
-        r[k + 2],
-        0,
-        r[k + 3],
-        r[k + 4],
-        r[k + 5],
-        0,
-        r[k + 6],
-        r[k + 7],
-        r[k + 8],
-        0,
-        0,
-        0,
-        0,
-        1,
-      )
-      mesh.quaternion.setFromRotationMatrix(this.matrix)
+      setGeomRotation(mesh.quaternion, r, k)
     }
     if (this.cameraMode === 'follow' && !this.userCamera) this.followShot()
     if (record && this.ball && this.world.time - this.lastTrace >= 0.01 && this.ntrace < 500) {

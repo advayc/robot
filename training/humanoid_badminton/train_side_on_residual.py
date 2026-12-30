@@ -7,7 +7,7 @@ only from fresh training contexts. Independent seed/context banks are not
 used for candidate selection. Each return is a distinct measured cold feed.
 """
 from __future__ import annotations
-import argparse,json,hashlib,math,time
+import argparse,json,hashlib
 from pathlib import Path
 import numpy as np
 from .grip_probe import Grip

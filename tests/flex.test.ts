@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import load from '@mujoco/mujoco'
-import { FlexWorld, validateSettings } from '../src/flex/world'
+import { FlexWorld, stepsPerTrial, validateSettings } from '../src/flex/world'
 test('flex settings are bounded', () => {
   assert.throws(() => validateSettings('neural', 0.3))
   assert.throws(() => validateSettings('soft', NaN))
@@ -40,5 +40,21 @@ test('actual MuJoCo WASM net deforms, catches ball, remains anchored and disting
     assert.ok(Math.abs(r.peakCenterSag - native.peakCenterSag) < 1e-8)
     assert.equal(r.contactSteps, native.contactSteps)
     assert.ok(Math.abs(r.minimumBallZ - native.minimumBallZ) < 1e-8)
+  }
+})
+
+test('a failed final solver step cannot produce a completed trial', async () => {
+  const engine = await load()
+  const xml = readFileSync('public/flex/net.xml', 'utf8')
+  const world = new FlexWorld(engine, xml)
+  try {
+    for (let step = 1; step < stepsPerTrial; step++) world.step()
+    world.d.time = 0
+    assert.throws(() => world.step(), /Invalid simulation state/)
+    assert.equal(world.result.finished, false)
+    world.reset()
+    assert.equal(world.result.simulatedSeconds, 0)
+  } finally {
+    world.dispose()
   }
 })
