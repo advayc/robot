@@ -111,3 +111,54 @@ test('half-speed replay interpolates solved ticks and leaves live joint history 
     }
   }
 })
+
+test('help defenders run upright and open their hips to clear the ball', () => {
+  const game = new HalfCourt(711)
+  const motion = new CourtMotion(game, renderedBodies)
+  const models = athletes(game)
+  const last = new Map<number, number>()
+  let samples = 0
+  let deep = 0
+  let clearing = 0
+  let backwards = 0
+  while (game.clock < 55) {
+    motion.step()
+    motion.apply(game, models)
+    for (const p of game.players) {
+      const speed = p.velocity.length()
+      if (game.phase === 'clear' && p !== game.handler && speed > 2.8) {
+        const forward = Math.cos(p.yaw) * p.velocity.x + Math.sin(p.yaw) * p.velocity.y
+        clearing++
+        if (forward / speed < Math.cos(2.2)) backwards++
+      }
+      const links = models[p.id].links
+      const height = links.get('pelvis')!.position.z
+      const previous = last.get(p.id)
+      last.delete(p.id)
+      const distance = Math.hypot(p.pos.x - game.ball.pos.x, p.pos.y - game.ball.pos.y)
+      if (
+        p.guard < 0.9 ||
+        distance < 2.4 ||
+        speed < 2.5 ||
+        p.jump ||
+        p.landing ||
+        p.bend ||
+        p.contest ||
+        p.reach ||
+        p.closeout
+      )
+        continue
+      last.set(p.id, height)
+      if (previous !== undefined) assert.ok(Math.abs(height - previous) < 0.025, 'hip popped on a step')
+      const flexion = (side: string) => {
+        const joint = (name: string) => links.get(side + '_' + name + '_link')!.position
+        const knee = joint('knee')
+        return knee.clone().sub(joint('hip_roll')).angleTo(joint('ankle_roll').clone().sub(knee))
+      }
+      samples++
+      if (Math.min(flexion('left'), flexion('right')) > Math.PI / 3) deep++
+    }
+  }
+  assert.ok(samples > 1000 && deep / samples < 0.05, 'held a deep squat away from the ball')
+  assert.ok(clearing > 1000 && backwards / clearing < 0.1, 'sprinted backwards through the clear')
+})

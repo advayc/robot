@@ -1,10 +1,11 @@
 import * as T from 'three'
+import { baseball, field } from '../baseball/field'
 import { canvasTexture } from '../view'
 import { crest, stands } from '../half-court/venue'
 import type { SportGame } from './contract'
 import { goalNet } from '../penalties/net'
 import { halfWidth, height, tube } from '../penalties/physics'
-export type FieldSport = 'volleyball' | 'dodgeball' | 'penalties'
+export type FieldSport = 'volleyball' | 'dodgeball' | 'penalties' | 'baseball'
 const V = T.Vector3
 
 function floor(sport: FieldSport, court: SportGame['court']) {
@@ -96,6 +97,10 @@ function floor(sport: FieldSport, court: SportGame['court']) {
 }
 
 export function buildVenue(scene: T.Scene, sport: FieldSport, court: SportGame['court']) {
+  if (sport === 'baseball') {
+    field(scene)
+    return { prepare: () => {}, goal: null }
+  }
   const soccer = sport === 'penalties'
   const center = soccer ? -6 : 0
   const plane = new T.Plane()
@@ -175,6 +180,7 @@ export function buildVenue(scene: T.Scene, sport: FieldSport, court: SportGame['
 }
 
 export function matchBall(sport: FieldSport, radius: number) {
+  if (sport === 'baseball') return baseball()
   const map = canvasTexture(512, 256, (c) => {
     c.fillStyle = sport === 'penalties' ? '#fffdf2' : sport === 'volleyball' ? '#ffdc28' : '#d9ff3a'
     c.fillRect(0, 0, 512, 256)

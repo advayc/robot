@@ -1,4 +1,4 @@
-"""Cut the ten silent simulation masters and emit a relinkable Premiere sequence."""
+"""Cut the eleven silent simulation masters and emit a relinkable Premiere sequence."""
 
 from pathlib import Path
 import json
@@ -11,11 +11,12 @@ from xml.etree import ElementTree as ET
 CUTS = [
     ("basketball", 1056, 1332),
     ("badminton", 0, 150),
-    ("badminton", 609, 795),
+    ("badminton", 615, 801),
     ("table-tennis", 434, 669),
     ("volleyball", 406, 637),
     ("dodgeball", 281, 509),
     ("penalties", 0, 203),
+    ("baseball", 38, 278),
     ("biped", 18, 252),
     ("quad", 504, 804),
     ("spot", 522, 801),
@@ -106,9 +107,9 @@ def export(folder):
     if frames(movie) != length:
         raise RuntimeError("Tour duration does not match the edit")
     ET.indent(xml)
-    ET.ElementTree(xml).write(folder / "Robot-v06.xml", encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(xml).write(folder / "Robot-v07.xml", encoding="utf-8", xml_declaration=True)
     print(f"{movie} · {length} frames · {length / 60:.2f} s")
 
 
 if __name__ == "__main__":
-    export(Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/motion/v06"))
+    export(Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/motion/v07"))

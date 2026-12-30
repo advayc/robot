@@ -101,7 +101,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
   await page.waitForFunction(() => document.querySelector('.arena-diagram img')?.naturalWidth > 0)
   assert.deepEqual(
     (await page.locator('.arena-sports a').allTextContents()).map((t) => t.trim()),
-    ['Basketball', 'Badminton', 'Table tennis', 'Volleyball', 'Dodgeball', 'Penalties'],
+    ['Basketball', 'Badminton', 'Table tennis', 'Volleyball', 'Dodgeball', 'Penalties', 'Baseball'],
   )
   await page.locator('#bd-shuttle').click()
   assert.equal(await page.locator('#bd-shuttle').getAttribute('aria-pressed'), 'true')

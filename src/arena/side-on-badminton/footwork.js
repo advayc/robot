@@ -6,13 +6,37 @@ export const PLAYER_DOF = 32
 export const LOWER_DOF = 15
 export const SHUTTLE_OFFSET = 2 * PLAYER_DOF
 const loadTime = 0.31
-const timeToApex = 0.245
+const timeToApex = 0.267
+export const LANDING_ADVANCE = 0.051
 export const JUMP_PREP = loadTime + timeToApex
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 function blend(t) {
   t = clamp(t, 0, 1)
   return t * t * t * (10 + t * (6 * t - 15))
+}
+
+// A short push can bring the shoes down while the knees are still extending.
+// At the strike, use the measured height deficit to advance the landing.
+// For ballistic flight, d(duration)/d(height) = 2 / takeoff speed.
+export function timeLanding(leap, hit, height) {
+  const { keys, end } = leap
+  const apex = (keys.length - 1) / 2
+  const shortfall = keys[apex][1][2] - height
+  // Ignore millimetre-scale tracking error and bound the change to 15 ms.
+  const lead = clamp((2 * (shortfall - 0.002)) / (9.81 * timeToApex), 0, 0.015)
+  if (!lead) return
+  leap.land -= lead
+  // Ease the advance in after contact and back out by the recovery step.
+  for (let i = apex + 1; i < keys.length - 1; i++) {
+    const t = keys[i][0]
+    keys[i][0] -= lead * blend((t - hit) / timeToApex) * blend((end - t) / loadTime)
+  }
+  for (let i = apex + 1; i < keys.length - 1; i++) {
+    const before = keys[i - 1]
+    const after = keys[i + 1]
+    keys[i][2] = after[1].map((x, j) => (x - before[1][j]) / (after[0] - before[0]))
+  }
 }
 
 // [pelvis drop, right-foot advance] in metres, relative to the ready stance.
@@ -307,52 +331,63 @@ export function footwork(engine, m, probe, solve) {
     const release = hit - timeToApex
     // Measured extension-to-flight timing for the G1. This schedules knee
     // flexion, while MuJoCo determines the actual takeoff and touchdown.
-    const span = 0.49 + 0.12 * (launch - 3.215)
+    const span = 2 * timeToApex
     const land = release + span
     const start = release - loadTime
     const end = land + loadTime
     const keys = []
     const high = 0.014
-    const low = -0.13
-    const push = (2 * (high - low)) / launch
+    // The fit supplies the original leg extension speed. Increase the
+    // push against the floor before the feet release.
+    const extensionSpeed = launch + 0.071
     // Keep the same number of knots across launch commands. Adding or
     // dropping a knot shifts the acceleration pulse during toe-off.
     const count = 124
     for (let i = 0; i <= count; i++) {
       const t = start + ((end - start) * i) / count
       const u = Math.min(t - release, land - t)
+      // Leave a little more knee and ankle travel in reserve on landing.
+      const low = t > hit ? -0.114 : -0.13
+      const push = (2 * (high - low)) / extensionSpeed
       const flight = clamp((t - release) / (land - release), 0, 1)
-      const swap = blend(flight)
-      const tuck = Math.sin(Math.PI * flight) ** 2
+      // The heels fold back early, then the racket leg sweeps through
+      // as the arm extends. Bring the feet under the hips before landing.
+      const swap = blend((flight - 0.15) / 0.59)
+      const arc = Math.sin(Math.PI * flight)
+      const tuck = Math.sin(Math.PI * (flight + 0.215 * arc)) ** 2
+      const stride = (LANDING_ADVANCE + 0.158 * arc ** 2) * swap
       const rise =
         u < -push
           ? low * blend((u + loadTime) / (loadTime - push))
           : u < 0
             ? low + (high - low) * ((u + push) / push) ** 2
             : high + 4.905 * u * (span - u)
-      // Blend the airborne and planted sole targets over the last 7.4 cm
+      // Blend the airborne and planted sole targets over the last 9 cm
       // of descent. A hard max here snapped both knees into flexion
       // before the feet could take the load. Leave the floor push intact.
       const lift = rise - high
-      const cushion = 0.074
+      const cushion = 0.09
       const glide =
         t > release + span / 2 && t < land + push && Math.abs(lift) < cushion
           ? (lift + cushion) ** 2 / (4 * cushion)
           : Math.max(0, lift)
       // Extend the feet as the racket comes across the body. Waiting for
       // full leg extension leaves too little knee travel to brake.
-      const reach = 0.0245 * Math.max(0, 1 - ((t - land) / push) ** 2) ** 3
+      const reach = 0.03 * Math.max(0, 1 - ((t - land) / push) ** 2) ** 3
       const q = stance.slice()
       q.splice(0, 3, ...at, rise)
       for (let foot = 0; foot < 2; foot++) {
         const sign = 2 * foot - 1
         const sole = [
           at[0] + 0.157 * sign,
-          at[1] + 0.012 + sign * (-0.039 + 0.11 * swap - (foot ? 0.105 : 0.15) * tuck),
-          glide - reach + (foot ? 0.098 : 0.135) * tuck,
+          at[1] + 0.012 + sign * (-0.039 + stride) - (foot ? 0.169 : 0.073) * tuck,
+          // The non-racket foot takes the first load.
+          glide - reach * (1 - sign * 0.19) + (foot ? 0.155 : 0.107) * tuck,
         ]
         leg(q, foot, sole)
-        q[7 + 6 * foot] += 0.335 * tuck
+        q[7 + 6 * foot] += 0.31 * tuck
+        // Roll onto the trailing forefoot as the knees compress.
+        if (t > hit && foot === 0) q[7] += 0.18 * blend((-rise - 0.02) / 0.09)
       }
       keys.push([t, q, new Array(LOWER_DOF).fill(0), 0.5])
     }

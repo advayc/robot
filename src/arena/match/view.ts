@@ -1,3 +1,4 @@
+import { bat } from '../baseball/field'
 import { courtDetail } from './detail'
 import { spot } from '../penalties/physics'
 import * as T from 'three'
@@ -34,7 +35,8 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
   scene.environmentIntensity = 0.46
   const camera = new T.PerspectiveCamera(38, 1, 0.045, 140)
   const soccer = sport === 'penalties'
-  const center = soccer ? -7 : 0
+  const diamond = sport === 'baseball'
+  const center = soccer ? -7 : diamond ? -9 : 0
   const sun = new T.DirectionalLight(0xfffaf4, 2.18)
   sun.position.set(center - 4.2, -5.7, 13)
   sun.target.position.set(center, 0, 0)
@@ -52,6 +54,10 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
   const athletes = game.players.map((p, i) => new MatchAthlete(parts, p.team, i + 1))
   const updateShadows = playerShadows(scene, parts, athletes)
   const ball = matchBall(sport, game.radius)
+  const wood = diamond ? bat() : null
+  if (wood) scene.add(wood)
+  const axis = new V()
+  const up = new V(0, 0, 1)
   const shade = canvasTexture(128, 128, (c) => {
     const g = c.createRadialGradient(64, 64, 0, 64, 64, 64)
     g.addColorStop(0, '#041027e6')
@@ -88,6 +94,7 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
     height: soccer ? 2.9 : sport === 'volleyball' ? 4.6 : 2.6,
     eye: soccer ? new V(-1, -0.47, 0.37) : undefined,
     penaltySpot: soccer ? spot : undefined,
+    diamond,
   })
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas
@@ -120,6 +127,14 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
       shadow.scale.set(1.15, 0.88, 1)
       shadow.material.opacity = 0.36 / (1 + 2 * p.pos.z)
     })
+    if (wood) {
+      // Match the two grip centres on the same interpolated pose as the
+      // batter, including in a paused or half-speed replay.
+      const { leftHand, rightHand } = players[1]
+      axis.copy(rightHand!).sub(leftHand!).normalize()
+      wood.position.copy(leftHand!).addScaledVector(axis, -0.09)
+      wood.quaternion.setFromUnitVectors(up, axis)
+    }
     updateShadows()
     delta.copy(ball.position)
     ball.position.copy(frame.ball)

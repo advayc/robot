@@ -2,7 +2,7 @@ import type { AthletePose, Point, SportGame } from './contract'
 
 export type Frame = Pick<
   SportGame,
-  'ball' | 'ballRotation' | 'netted' | 'players' | 'clock' | 'phase' | 'detail'
+  'ball' | 'contact' | 'ballRotation' | 'netted' | 'players' | 'clock' | 'phase' | 'detail'
 >
 
 const mix = (a: number, b: number, f: number) => a + f * (b - a)
@@ -67,9 +67,15 @@ export function interpolate(a: Frame, b: Frame, fraction: number): Frame {
     a.players.some((p, i) => far(p.pos, b.players[i].pos))
   )
     return a
+  const impact = b.contact
+  const ball = !impact
+    ? between(a.ball, b.ball, fraction)
+    : fraction < impact.fraction
+      ? between(a.ball, impact.position, fraction / impact.fraction)
+      : between(impact.position, b.ball, (fraction - impact.fraction) / (1 - impact.fraction))
   return {
     clock: mix(a.clock, b.clock, fraction),
-    ball: between(a.ball, b.ball, fraction),
+    ball,
     ballRotation:
       a.ballRotation && b.ballRotation
         ? a.ballRotation.clone().slerp(b.ballRotation, fraction)
@@ -95,9 +101,10 @@ export class Playback {
   clear() {
     this.frames.length = this.next = 0
   }
-  record({ ball, ballRotation, netted, clock, players, phase, detail }: Frame) {
+  record({ ball, contact, ballRotation, netted, clock, players, phase, detail }: Frame) {
     this.frames[this.next] = {
       ball: { x: ball.x, y: ball.y, z: ball.z },
+      contact: contact && { fraction: contact.fraction, position: { ...contact.position } },
       ballRotation: ballRotation?.clone(),
       clock,
       phase,

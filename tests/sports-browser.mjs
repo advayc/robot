@@ -9,6 +9,7 @@ const routes = [
   '/arena/volleyball',
   '/arena/dodgeball',
   '/arena/penalties',
+  '/arena/baseball',
 ]
 const server = await preview()
 const browser = await chromium.launch({
@@ -38,6 +39,7 @@ try {
     try {
       await page.goto(server.resolvedUrls.local[0].slice(0, -1) + path)
       const badminton = path.endsWith('badminton-return')
+      const baseball = path.endsWith('baseball')
       const court = page.locator(badminton ? '#bd-canvas' : '#court')
       await page.waitForSelector((badminton ? '#bd-status' : '#match-state') + '[data-state="ready"]')
       const nav = page.locator('nav[aria-label="Choose sport"]')
@@ -46,6 +48,19 @@ try {
         routes,
       )
       assert.equal(await nav.locator('[aria-current]').getAttribute('href'), path)
+      const checkLayout = async () => {
+        assert.ok(
+          await page.locator('.arena-sports a, .pitch-controls select').evaluateAll((controls) =>
+            controls.every((el) => {
+              const box = el.getBoundingClientRect()
+              const bounds = el.parentElement.getBoundingClientRect()
+              return box.width > 0 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1
+            }),
+          ),
+          path + ' clipped sport links or pitch settings at ' + page.viewportSize().width,
+        )
+      }
+      await checkLayout()
       const bar = page.locator('.gym-camera:visible')
       const choose = async (name) => {
         const button = bar.getByRole('button', { name, exact: true })
@@ -61,16 +76,51 @@ try {
           })
       }
       await capture('court')
-      await choose('Orbit')
-      await choose('Overhead')
-      const { x, y, width, height } = await court.boundingBox()
-      await page.mouse.move(x + width / 2, y + height / 2)
-      await page.mouse.down()
-      await page.mouse.move(x + width / 2 + 100, y + height / 2 + 60, { steps: 4 })
-      await page.mouse.up()
-      assert.equal(await court.getAttribute('data-camera'), 'orbit')
+      const pitch = page.getByRole('combobox', { name: 'Pitch type' })
+      const swing = page.getByRole('combobox', { name: 'Swing timing' })
+      const scores = page.locator('#blue-score, #coral-score')
+      assert.equal(await page.locator('#pitch-type, #swing-timing').count(), baseball ? 2 : 0)
+      if (baseball) {
+        assert.equal(await court.getAttribute('data-players'), '2')
+        assert.deepEqual(await scores.allTextContents(), ['0', '0'])
+        assert.match(
+          await page.locator('#pitch-help').innerText(),
+          /Blue pitches.*Coral bats.*next pitch/,
+        )
+        assert.equal(await pitch.inputValue(), 'auto')
+        assert.equal(await swing.inputValue(), 'auto')
+        await pitch.selectOption('changeup')
+        await swing.selectOption('on-time')
+        await page.getByRole('checkbox', { name: 'Ball trail' }).check()
+        assert.match(await page.locator('#play-readout').innerText(), /Pitch 1.*Changeup/)
+        await choose('Pitcher')
+        await choose('Hitter')
+        await choose('Wide')
+      } else {
+        await choose('Orbit')
+        await choose('Overhead')
+        const { x, y, width, height } = await court.boundingBox()
+        await page.mouse.move(x + width / 2, y + height / 2)
+        await page.mouse.down()
+        await page.mouse.move(x + width / 2 + 100, y + height / 2 + 60, { steps: 4 })
+        await page.mouse.up()
+        assert.equal(await court.getAttribute('data-camera'), 'orbit')
+      }
       await choose('Follow')
       await page.locator(badminton ? '#bd-start' : '#play').click()
+      if (baseball) {
+        await page.waitForFunction(() => Number(document.getElementById('court').dataset.time) > 0)
+        await pitch.selectOption('fastball')
+        await swing.selectOption('late')
+        assert.match(await page.locator('#play-readout').innerText(), /Pitch 1.*Changeup/)
+        await page
+          .locator('#play-readout')
+          .filter({ hasText: /Pitch 2.*Fastball/ })
+          .waitFor()
+        const [blue, coral] = await scores.allTextContents()
+        assert.equal(Number(blue) + Number(coral), 1)
+        assert.equal(await swing.inputValue(), 'late')
+      }
       if (badminton)
         await page.waitForFunction(() => parseFloat(document.getElementById('bd-time').textContent) > 0.3)
       else await page.waitForFunction(() => Number(document.getElementById('court').dataset.time) > 1.45)
@@ -81,13 +131,15 @@ try {
       await page.locator(badminton ? '#bd-pause' : '#play').click()
       assert.ok(meshesLoaded, path + ' missed the court mesh index')
       await capture('follow')
-      await choose('Court')
+      await choose(baseball ? 'Wide' : 'Court')
       await capture('action')
       if (await page.locator('#main[data-sport]').count()) {
         const time = await court.getAttribute('data-time')
+        const liveScores = await scores.allTextContents()
         await page.locator('#replay').click()
         await page.waitForFunction(() => Number(document.getElementById('court').dataset.replay) > 0.05)
         assert.equal(await court.getAttribute('data-time'), time)
+        assert.deepEqual(await scores.allTextContents(), liveScores)
         const frames = await court.evaluate(async (canvas) => {
           const times = []
           for (let i = 0; i < 8; i++) {
@@ -104,10 +156,12 @@ try {
         assert.equal(await court.getAttribute('data-replay'), null)
         await page.locator('#new-game').click()
         assert.equal(Number(await court.getAttribute('data-time')), 0)
+        if (baseball) assert.deepEqual(await scores.allTextContents(), ['0', '0'])
       }
       for (const width of [390, 320]) {
         await page.setViewportSize({ width, height: 820 })
-        await choose('Overhead')
+        await choose(baseball ? 'Wide' : 'Overhead')
+        await checkLayout()
         await capture('mobile' + width)
         assert.ok(
           await page.locator('.gym-view:visible').evaluate((view) => {

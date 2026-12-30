@@ -26,6 +26,11 @@ export const sports = {
     '/arena/penalties',
     'M12 8l4.2 3-1.6 5H9.4l-1.6-5Z M12 8V3M16 11l5-1M15 16l3 3M9 16l-3 3M8 11l-5-1',
   ],
+  baseball: [
+    'Baseball',
+    '/arena/baseball',
+    'M6 5q7 7 0 14M18 5q-7 7 0 14M7.5 10l3-1M7.5 14l3 1M16.5 10l-3-1M16.5 14l-3 1',
+  ],
 } as const
 
 export type Sport = keyof typeof sports
@@ -33,7 +38,7 @@ export type Sport = keyof typeof sports
 export function sportLinks(current: Sport) {
   return Object.entries(sports)
     .map(([key, [label, url, path]]) => {
-      const round = ['arena', 'volleyball', 'penalties'].includes(key)
+      const round = ['arena', 'volleyball', 'penalties', 'baseball'].includes(key)
       return `<a href="${url}"${current === key ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${round ? '<circle cx="12" cy="12" r="9.5" />' : ''}<path d="${path}"/></svg>${label}</a>`
     })
     .join('')

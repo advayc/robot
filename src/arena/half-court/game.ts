@@ -67,14 +67,27 @@ export class Player {
   landingSpeed = 0
   // Root translation and the jump share the same physical clock. A player
   // cannot change course in the air or push off again before landing.
-  move(focus: V, a: V) {
+  move(focus: V, a: V, clearing = false) {
+    let facing = 0
+    if (clearing && !this.jump) {
+      facing = Math.atan2(focus.y - this.pos.y, focus.x - this.pos.x)
+      // Open up to run back to the wing, keeping the ball in peripheral
+      // vision. Near a half turn, continue on the side already opened.
+      const speed = this.velocity.length()
+      const heading = Math.atan2(this.velocity.y, this.velocity.x) - facing
+      const gap = Math.abs(Math.atan2(Math.sin(heading), Math.cos(heading)))
+      const open = Math.sin(this.yaw - facing)
+      const side = gap > 2.55 && Math.abs(open) > 0.2 ? open : Math.sin(heading)
+      facing += Math.sign(side) * ease((speed - 0.45) / 2.3) * Math.max(0, gap - 0.84)
+    }
     this.acceleration.multiplyScalar(0.88)
     if (!this.jump) this.acceleration.addScaledVector(a, 0.12)
     if (this.jump === 0) this.velocity.addScaledVector(a, dt)
     this.pos.addScaledVector(this.velocity, dt)
     if (this.jump > 0) return
-    const angle = Math.atan2(focus.y - this.pos.y, focus.x - this.pos.x) - this.yaw
-    this.yaw += Math.max(-dt * 6, Math.min(dt * 6, Math.atan2(Math.sin(angle), Math.cos(angle)) * 0.16))
+    const angle = (clearing ? facing : Math.atan2(focus.y - this.pos.y, focus.x - this.pos.x)) - this.yaw
+    const limit = dt * (clearing ? 4 : 6)
+    this.yaw += Math.max(-limit, Math.min(limit, Math.atan2(Math.sin(angle), Math.cos(angle)) * 0.16))
   }
 
   get landingBend() {
@@ -379,7 +392,7 @@ export class HalfCourt {
         p.pos.distanceTo(this.attack) > 1
       )
         focus = this.attack
-      p.move(focus, accelerations[p.id])
+      p.move(focus, accelerations[p.id], this.phase === 'clear' && p !== this.handler)
     }
     for (let i = 1; i < this.players.length; i++)
       for (let j = 0; j < i; j++) {

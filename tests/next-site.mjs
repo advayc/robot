@@ -6,6 +6,15 @@ import { preview } from '../scripts/preview.mjs'
 const server = await preview()
 const url = server.resolvedUrls.local[0]
 const origin = new URL(url).origin
+const sportPaths = [
+  '/arena',
+  '/arena/badminton-return',
+  '/arena/table-tennis',
+  '/arena/volleyball',
+  '/arena/dodgeball',
+  '/arena/penalties',
+  '/arena/baseball',
+]
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
   headless: true,
@@ -70,6 +79,7 @@ try {
     ['arena/dodgeball', /3v3 dodgeball/],
     ['arena/volleyball', /3v3 volleyball/],
     ['arena/penalties', /Penalty shootout/],
+    ['arena/baseball', /Baseball practice/],
     ['arena/reciprocal', /Reciprocal basketball/],
     ['arena/soccer', /Soccer ground practice/],
     ['arena/table-tennis', /G1 Table Tennis/],
@@ -149,7 +159,16 @@ try {
   await page.locator('#nav-research').click()
   await page.waitForURL(origin + '/research')
   assert.equal(await page.locator('#sports').getAttribute('open'), null)
-  assert.deepEqual(await page.locator('#showcase a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/arena', '/arena/badminton-return', '/arena/table-tennis', '/arena/volleyball', '/arena/dodgeball', '/arena/penalties'])
+  assert.deepEqual(
+    await page.locator('#showcase a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    sportPaths,
+  )
+  const baseball = page.locator('#showcase').getByRole('link', { name: 'Baseball practice' })
+  assert.equal(await baseball.getAttribute('href'), '/arena/baseball')
+  const photo = baseball.locator('img')
+  assert.equal(await photo.getAttribute('src'), '/media/site/arena-baseball.webp')
+  await photo.scrollIntoViewIfNeeded()
+  await photo.evaluate((img) => img.decode())
   await page.locator('#sports summary').click()
   assert.equal(await page.locator('#sports a[href="/arena/carry"]').count(), 1)
   assert.equal(await page.locator('#sports a[href="/humanoid-defense"]').count(), 1)
@@ -172,7 +191,10 @@ try {
   assert.ok(await page.locator('#match').isHidden())
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Humanoid Arena/mobile fit')
   assert.equal(await page.locator('.research-breadcrumb a[href="/research#sports"]').count(), 1)
-  assert.deepEqual(await page.locator('.arena-sports a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['/arena', '/arena/badminton-return', '/arena/table-tennis', '/arena/volleyball', '/arena/dodgeball', '/arena/penalties'])
+  assert.deepEqual(
+    await page.locator('.arena-sports a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    sportPaths,
+  )
   await visit('arena/carry')
   await page.setViewportSize({ width: 390, height: 850 })
   await page.waitForFunction(() => document.querySelector('#arena-status')?.dataset.state === 'ready', null, {timeout:180000})
