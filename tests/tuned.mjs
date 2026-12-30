@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import { preview } from '../scripts/preview.mjs'
 import assert from 'node:assert/strict'
 const file = process.argv.slice(2).find((x) => !x.startsWith('--')) ?? 'artifacts/tuned/policy.onnx'
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const channel =
   process.env.CHROME_CHANNEL ?? (existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined)
 const browser = await chromium.launch({ channel, headless: true, args: ['--enable-unsafe-swiftshader'] })
@@ -70,7 +70,5 @@ try {
     console.log(body, command, output, t)
   }
 } finally {
-  await browser.close()
-  server.httpServer.closeAllConnections()
-  await new Promise((r) => server.httpServer.close(r))
+  await browser.close().finally(server.close)
 }

@@ -15,7 +15,6 @@ let world: HumanoidBadmintonWorld | undefined, gym: HumanoidGym | undefined
 let contract: ReturnContract | undefined
 let running = false,
   paused = false,
-  recorded = false,
   accumulator = 0,
   last = performance.now()
 let makes = 0,
@@ -66,7 +65,7 @@ function error(e: unknown) {
 }
 function reset(clear = false) {
   if (!world || !gym) return
-  running = paused = recorded = false
+  running = paused = false
   accumulator = 0
   el('gym-error').hidden = true
   world.reset(contract!.serveCases[Number(serve().value)])
@@ -85,7 +84,7 @@ function shoot() {
   gym.reset()
   readings()
   running = true
-  paused = recorded = false
+  paused = false
   accumulator = 0
   last = performance.now()
   status('running', 'Physical return in progress')
@@ -158,20 +157,17 @@ function animate(now: number) {
       while (accumulator >= contract.timestep && !world.finished) {
         world.step()
         accumulator -= contract.timestep
-        if (world.finished && !recorded) {
-          recorded = true
-          shots++
-          const r = world.result
-          if (r.score) makes++
-          score()
-          status(r.score ? 'made' : 'miss', r.score ? 'Legal return · +1' : 'Miss · no legal return')
-          if (!r.recovered)
-            el('gym-feedback').textContent =
-              'The shuttle result is measured, but recovery did not pass. Reset to practice again.'
-        }
       }
-      if (!world.finished && world.result.score && !paused)
-        status('made', 'Legal return · recovering stance')
+      if (world.finished) {
+        shots++
+        const r = world.result
+        if (r.score) makes++
+        score()
+        status(r.score ? 'made' : 'miss', r.score ? 'Legal return · +1' : 'Miss · no legal return')
+        if (!r.recovered)
+          el('gym-feedback').textContent =
+            'The shuttle result is measured, but recovery did not pass. Reset to practice again.'
+      } else if (world.result.score) status('made', 'Legal return · recovering stance')
       gym.sync(true)
       readings()
       if (world.finished) {

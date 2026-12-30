@@ -5,7 +5,6 @@ explicit abstention; sealed heldout is not opened by training/selection.
 from pathlib import Path
 import json,hashlib,numpy as np
 from sklearn.neural_network import MLPClassifier
-from sklearn.metrics import log_loss
 ROOT=Path(__file__).resolve().parents[2];CACHE=ROOT/'.cache/visual-grounder';OUT=ROOT/'public/policies/visual-grounder'
 OUT.mkdir(parents=True,exist_ok=True)
 SIZE=64;SPAN=2.1;COLORS=['red','green','blue'];RNG=np.random.default_rng(77213)

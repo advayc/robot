@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from '../scripts/preview.mjs'
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   headless: true,
@@ -96,6 +96,5 @@ try {
   console.log('Real browser completed the keep-clear route:', detoured)
   assert.deepEqual(errors, [])
 } finally {
-  await browser.close()
-  server.httpServer.close()
+  await browser.close().finally(server.close)
 }

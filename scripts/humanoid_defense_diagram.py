@@ -1,5 +1,5 @@
 """Generate matching native-element Excalidraw and accessible SVG for the paired G1 drill."""
-from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD, MUTED, LINE
+from learning_diagrams import Scene, ACCENT, ACCENT_BG, BLUE, BLUE_BG, GREEN, GREEN_BG, CARD, MUTED
 def main():
     s=Scene("Two humanoids, one court","Two complete articulated G1 models retain original position servos and force limits. A fixed hold releases a passive ball, whose actual hand and floor contacts are measured in the shared MuJoCo world.",height=620)
     s.text(40,20,1000,"06 / PAIRED HUMANOID DEFENSE",24,ACCENT)

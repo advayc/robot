@@ -1,5 +1,30 @@
 import * as T from 'three'
 
+const geomMatrix = new T.Matrix4()
+
+/** MuJoCo stores consecutive row-major 3×3 rotation matrices in geom_xmat. */
+export function setGeomRotation(rotation: T.Quaternion, r: ArrayLike<number>, i: number) {
+  geomMatrix.set(
+    r[i],
+    r[i + 1],
+    r[i + 2],
+    0,
+    r[i + 3],
+    r[i + 4],
+    r[i + 5],
+    0,
+    r[i + 6],
+    r[i + 7],
+    r[i + 8],
+    0,
+    0,
+    0,
+    0,
+    1,
+  )
+  return rotation.setFromRotationMatrix(geomMatrix)
+}
+
 /** MuJoCo capsule/cylinder frames use Z along the long axis; Three uses Y. */
 export function geometry(type: number, size: number[]) {
   const [x, y, z] = size

@@ -2,7 +2,7 @@
 underside rebound evidence. Not equipment/field certification; no robot
 control or optimization against people. No actual ball state writes after reset.
 """
-import mujoco as mj,numpy as np,json,math
+import mujoco as mj,numpy as np,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'.cache/soccer';R=.11;M=.43;I=2/3*M*R*R
 DT=.005

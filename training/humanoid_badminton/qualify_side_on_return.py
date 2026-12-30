@@ -9,7 +9,7 @@ landing criteria remain mandatory. No future trajectory playback or policy
 training claim.
 """
 from __future__ import annotations
-import argparse,json,hashlib,math
+import argparse,json,hashlib
 from pathlib import Path
 import numpy as np,mujoco as mj
 from .grip_probe import Grip

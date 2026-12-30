@@ -16,6 +16,8 @@ test('exact free-base G1 WASM cold resets reproduce physical cradle, shot and re
   const raw = JSON.parse(readFileSync('public/arena/g1-basketball.json', 'utf8'))
   const c = await verifyShotContract(raw, xml)
   await assert.rejects(verifyShotContract({ ...raw, modelSha256: '0'.repeat(64) }, xml))
+  for (const timestep of ['0.002', [0.002]])
+    await assert.rejects(verifyShotContract({ ...raw, timestep }, xml), /not compatible/)
   const world = new HumanoidShotWorld(await load(), xml.toString(), c)
   try {
     for (let i = 0; i < 3; i++) {

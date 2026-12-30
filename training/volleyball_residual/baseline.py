@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import mujoco as mj
 import numpy as np
-from .model import build,POLICY_DIR,OUT,MODEL_SHA,ONNX_SHA,HULL_SHA,DT,DECIMATION,RADIUS,MASS,PARK,NET_X,RAIL_TOP
+from .model import build,POLICY_DIR,OUT,MODEL_SHA,ONNX_SHA,HULL_SHA,DT,DECIMATION,RADIUS,MASS,PARK,NET_X
 from .teacher import Teacher,Controller
 
 COMMANDS=((0.,0.,0.),(.5,0.,0.),(1.,0.,0.),(0.,.4,0.),(.3,0.,.8),(-.3,0.,0.))

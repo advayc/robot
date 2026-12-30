@@ -7,10 +7,9 @@ queries use observed incoming state only, no held-out fit or score override.
 """
 from __future__ import annotations
 from dataclasses import asdict
-import math
 import numpy as np
 import mujoco as mj
-from .env import HumanoidBadminton, DT, DRAG, CLEARANCE_RADIUS
+from .env import HumanoidBadminton, DT, DRAG
 from .calibrate import context, ARM, FAST_ARM
 
 OBS_FEATURES=8
@@ -91,7 +90,6 @@ class PhysicalReturnTeacher:
     def candidate_actions(self,position,velocity,rng,budget):
         t,p,v=intercept(position,velocity)
         delay=float(np.clip(t-.195,.16,.75))
-        z=float(p[2]);y=float(p[1])
         # Incoming vector and desired broad direction determine a physically
         # motivated striking normal (not a fabricated outgoing velocity).
         # The actual rebound is entirely determined by the solver.

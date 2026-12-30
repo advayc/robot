@@ -47,7 +47,7 @@ type TrainedContract = Pick<
 const finite = (v: unknown, n: number): v is number[] =>
   Array.isArray(v) && v.length === n && v.every((x) => typeof x === 'number' && Number.isFinite(x))
 const between = (v: number, a: number, b: number) => Number.isFinite(v) && v >= a && v <= b
-const near = (a: number, b: number) => Math.abs(a - b) < 1e-7
+const near = (a: number, b: number) => Number.isFinite(a) && Math.abs(a - b) < 1e-7
 
 /** Exact shipped XML + bounded controller and score contract, not a substitute
  * analytic ball trajectory or pose animation. */
@@ -206,10 +206,8 @@ export class HumanoidShotWorld {
     this.steps = 0
     this.prior = this.ball
     this.left = this.right = this.made = false
-    this.touchingLeft = this.touchingRight = false
     this.lastContact = -Infinity
     this.releaseHeight = null
-    this.finalPads.clear()
     this.holdSteps = this.holdBoth = 0
     this.fell = false
     this.releaseGap = this.crossingTime = null
@@ -282,10 +280,8 @@ export class HumanoidShotWorld {
       this.holdSteps++
       if (left && right) this.holdBoth++
     } else {
-      if (left || right) {
-        this.left ||= left
-        this.right ||= right
-      }
+      this.left ||= left
+      this.right ||= right
       if (this.style === 'trained' ? this.touchingLeft || this.touchingRight : left || right) {
         this.releaseHeight = pos[2]
         this.lastContact = this.time

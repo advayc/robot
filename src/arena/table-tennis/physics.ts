@@ -71,16 +71,10 @@ export class TableTennisPhysics {
   private racket: number
   private ballBody: number
   private handle: number
-  private floor: number
   private ball: number
   private table: number
   private center: number
   private names: string[]
-  private hand: Set<number>
-  private rackets: Set<number>
-  private hits: Set<number>
-  private net: Set<number>
-  private equipment: Set<number>
   private controls: { a: number; lo: number; hi: number }[]
   private forceLimits: number[]
   private geomRoles: Uint8Array
@@ -165,7 +159,7 @@ export class TableTennisPhysics {
     this.racket = id(1, 'sports_racket')
     this.ballBody = id(1, 'sports_ball')
     this.handle = id(5, 'racket_handle')
-    this.floor = id(5, 'floor')
+    const floor = id(5, 'floor')
     this.ball = id(5, 'table_tennis_ball')
     this.table = id(5, 'tabletop')
     this.center = id(6, 'racket_center')
@@ -174,33 +168,28 @@ export class TableTennisPhysics {
       Math.max(Math.abs(forceRange[2 * i]), Math.abs(forceRange[2 * i + 1])),
     )
     this.names = Array.from({ length: m.ngeom }, (_, i) => engine.mj_id2name(m, 5, i) || '')
-    this.hand = new Set(
-      this.names.flatMap((n, i) =>
-        n.startsWith('right_articulated_palm') || n.startsWith('right_hand_') ? [i] : [],
-      ),
-    )
-    this.rackets = new Set(this.names.flatMap((_, i) => (m.geom_bodyid[i] === this.racket ? [i] : [])))
-    this.hits = new Set(['paddle_red', 'paddle_black'].map((n) => id(5, n)))
-    this.net = new Set(['table_net', 'table_net_post_0', 'table_net_post_1'].map((n) => id(5, n)))
-    this.equipment = new Set([
+    const hits = new Set(['paddle_red', 'paddle_black'].map((n) => id(5, n)))
+    const net = new Set(['table_net', 'table_net_post_0', 'table_net_post_1'].map((n) => id(5, n)))
+    const equipment = new Set([
       this.table,
-      ...this.net,
+      ...net,
       ...Array.from({ length: 4 }, (_, i) => id(5, 'table_leg_' + i)),
     ])
     this.geomRoles = new Uint8Array(m.ngeom)
     this.handGroups = new Uint8Array(m.ngeom)
     for (let i = 0; i < m.ngeom; i++) {
+      const n = this.names[i]
+      const hand = n.startsWith('right_articulated_palm') || n.startsWith('right_hand_')
       this.geomRoles[i] =
         (i === this.ball ? 1 : 0) |
         (i === this.table ? 2 : 0) |
-        (this.net.has(i) ? 4 : 0) |
-        (this.equipment.has(i) ? 8 : 0) |
-        (this.rackets.has(i) ? 16 : 0) |
-        (this.hand.has(i) ? 32 : 0) |
-        (i === this.floor ? 64 : 0) |
-        (this.hits.has(i) ? 128 : 0)
-      if (this.hand.has(i)) {
-        const n = this.names[i]
+        (net.has(i) ? 4 : 0) |
+        (equipment.has(i) ? 8 : 0) |
+        (m.geom_bodyid[i] === this.racket ? 16 : 0) |
+        (hand ? 32 : 0) |
+        (i === floor ? 64 : 0) |
+        (hits.has(i) ? 128 : 0)
+      if (hand) {
         this.handGroups[i] = n.includes('palm')
           ? 1
           : n.includes('thumb')
@@ -234,12 +223,13 @@ export class TableTennisPhysics {
       positions = this.d.xpos as Float64Array,
       w = Array.from(matrices.subarray(this.wrist * 9, this.wrist * 9 + 9)),
       r = Array.from(matrices.subarray(this.racket * 9, this.racket * 9 + 9)),
+      offset = mul(r, [0.0285, 0, 0]),
       rp = Array.from(positions.subarray(this.racket * 3, this.racket * 3 + 3)),
       wp = Array.from(positions.subarray(this.wrist * 3, this.wrist * 3 + 3))
     return [
       local(
         w,
-        rp.map((v, i) => v + mul(r, [0.0285, 0, 0])[i] - wp[i]),
+        rp.map((v, i) => v + offset[i] - wp[i]),
       ),
       relative(w, r),
     ]

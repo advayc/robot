@@ -45,7 +45,7 @@ class TableReturn(FreeStrike):
   if not state['gripQualified']:raise ValueError('Measured qualified free paddle grip required')
   m=self.m;d=self.d;mj.mj_resetData(m,d);d.qpos[:57]=state['qpos'];d.qvel[:55]=state['qvel'];d.ctrl[:]=state['ctrl'];d.qpos[self.sq:self.sq+3]=feed['position'];d.qpos[self.sq+3:self.sq+7]=[1,0,0,0];d.qvel[self.sv:self.sv+3]=feed['velocity'];d.qvel[self.sv+3:self.sv+6]=0
   phase=state['phase'];prior=state['prior'].copy();fingers=state['fingerTargets'].copy();mj.mj_forward(m,d);rel0,R0=self._rel();prev=d.qpos[self.sq:self.sq+3].copy();last=d.site_xpos[self.center].copy()
-  incoming=None;outgoing=None;in_bounce=[];out_bounce=[];hit=False;hit_active=False;hit_time=None;hit_pos=None;hit_pair=None;hit_speed=None;hit_episodes=0;prior_paddle=False;prior_table=False;net_hit=False;illegal_ball_contact=False;equipment_touch=False;lost_floor=False;nonhand=False;grip_long=0;grip_cont=0;drift=0.;angle=0.;tilt=0.;force=0.;valid=True;trace=[];max_out=0.;landing=False;table_rebounds=[];bounce_pre=None
+  incoming=None;outgoing=None;in_bounce=[];out_bounce=[];hit=False;hit_active=False;hit_time=None;hit_pos=None;hit_speed=None;hit_episodes=0;prior_paddle=False;prior_table=False;net_hit=False;illegal_ball_contact=False;equipment_touch=False;lost_floor=False;nonhand=False;grip_long=0;grip_cont=0;drift=0.;angle=0.;tilt=0.;force=0.;valid=True;trace=[];max_out=0.;landing=False;table_rebounds=[];bounce_pre=None
   for tick in range(round(seconds/self.dt)):
    t=tick*self.dt
    if tick%self.substeps==0:phase,prior=self._drive(phase,prior,fingers,t,params,orientation_target,arm_pose_target)
@@ -74,7 +74,7 @@ class TableReturn(FreeStrike):
    if paddle_contact and not prior_paddle:
     hit_episodes+=1
     if not hit:
-     hit=True;hit_active=bool(speed>.25 and .1<t<1.);hit_time=float(d.time);hit_pos=p.copy();hit_speed=speed;hit_pair='paddle face'
+     hit=True;hit_active=bool(speed>.25 and .1<t<1.);hit_time=float(d.time);hit_pos=p.copy();hit_speed=speed
    if prior_table and not table_contact and bounce_pre is not None:
     post=float(d.qvel[self.sv+2]);table_rebounds.append({'incidentVz':bounce_pre,'reboundVz':post,'COR':post/bounce_pre if bounce_pre>0 else None});bounce_pre=None
    prior_paddle=paddle_contact;prior_table=table_contact

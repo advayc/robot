@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import mujoco as mj
 import numpy as np
-from training.humanoid_sports.g1_basketball_pass import PassCourt,XML,POLICY
+from training.humanoid_sports.g1_basketball_pass import PassCourt,XML
 
 ROOT=Path(__file__).resolve().parents[1]
 EVIDENCE=ROOT/"docs/evidence/g1-pass"

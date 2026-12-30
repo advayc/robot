@@ -7,7 +7,7 @@ steps, each swing foot >40 mm, total live pelvis/ball advance >=70 mm,
 strict unchanged bilateral grip, no hidden regrip or ball state writes.
 """
 from __future__ import annotations
-import argparse,json,hashlib,math
+import argparse,json,hashlib
 from pathlib import Path
 import mujoco as mj
 import numpy as np

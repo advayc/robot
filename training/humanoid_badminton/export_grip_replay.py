@@ -11,7 +11,6 @@ from pathlib import Path
 import numpy as np
 from .grip_probe import Grip,sha
 from .official_residual_env import DEFAULT_ASSETS,ACTOR_SHA
-from .qualify_moving_grip import main as _unused
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--articulated-model',required=True);p.add_argument('--articulated-report',required=True);p.add_argument('--assets',default=str(DEFAULT_ASSETS));p.add_argument('--moving-report',required=True);p.add_argument('--output-dir',required=True);a=p.parse_args()

@@ -76,13 +76,18 @@
         </button>
       </div>
     </header>
-    <div id="research-body-switcher" class="research-body-switcher" hidden>
-      <span>Research pose tests</span>
+    <section
+      id="research-body-switcher"
+      class="research-body-switcher"
+      aria-labelledby="research-body-title"
+      hidden
+    >
+      <span id="research-body-title">Research pose tests</span>
       <div class="research-body-buttons" role="group" aria-label="Research pose experiments">
         <button id="select-go2" type="button" aria-pressed="false" disabled>Go2</button>
         <button id="select-g1" type="button" aria-pressed="false" disabled>G1</button>
       </div>
-    </div>
+    </section>
     <main>
       <section class="viewer" id="viewer" aria-label="3D simulation">
         <canvas

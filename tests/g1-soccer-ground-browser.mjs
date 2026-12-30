@@ -1,49 +1,26 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { AxeBuilder } from '@axe-core/playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const context = await browser.newContext({
-    viewport: { width: 1050, height: 850 },
-    deviceScaleFactor: 1,
-    reducedMotion: 'reduce',
-    colorScheme: 'light',
-  })
-  await context.route('**/*', (r) => {
-    const u = new URL(r.request().url())
-    if (u.origin === origin || ['blob:', 'data:'].includes(u.protocol)) return r.continue()
-    errors.push(u.href)
-    return r.abort()
-  })
-  const page = await context.newPage()
-  page.setDefaultTimeout(240000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.url())
-  })
-  page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text())
-  })
+import { withOfflinePage } from './offline-page.mjs'
+import {
+  assertAccessible,
+  assertMobile,
+  waitForLearnedState,
+  startAndCheckPause,
+} from './g1-browser-checks.mjs'
+
+const options = {
+  viewport: { width: 1050, height: 850 },
+  deviceScaleFactor: 1,
+  reducedMotion: 'reduce',
+  colorScheme: 'light',
+  checkConsole: true,
+  timeout: 240000,
+}
+
+await withOfflinePage(options, async ({ page, url, errors }) => {
   const s = (id) => page.locator('#learned-' + id),
     tx = (id) => s(id).textContent(),
     num = async (id) => parseFloat(await tx(id))
-  const state = async (expected) => {
-    await page.waitForFunction(
-      (expected) =>
-        [expected, 'error'].includes(document.querySelector('#learned-status')?.dataset.state),
-      expected,
-    )
-    assert.equal(await s('status').getAttribute('data-state'), expected, await tx('error'))
-  }
+  const state = (expected) => waitForLearnedState(page, expected)
   const read = async () => ({
     status: await tx('status'),
     time: await num('time'),
@@ -69,14 +46,7 @@ try {
   assert.equal(await s('canvas').getAttribute('data-mapped-bodies'), '30')
   assert.equal(await s('scenario').inputValue(), '0')
   await snap('SOCCER_READY')
-  await s('start').click()
-  await state('running')
-  await page.waitForFunction(() => parseFloat(document.querySelector('#learned-time').textContent) >= 0.4)
-  await s('pause').click()
-  await state('paused')
-  const before = await num('time')
-  await page.waitForTimeout(250)
-  assert.equal(await num('time'), before)
+  await startAndCheckPause(page)
   await s('pause').click()
   await state('done')
   const shortPass = await read()
@@ -137,16 +107,8 @@ try {
   await s('reset').click()
   await state('ready')
   assert.equal(await num('time'), 0)
-  const axe = (await new AxeBuilder({ page }).analyze()).violations
-  assert.deepEqual(
-    axe.map((v) => [v.id, v.nodes.map((n) => n.target)]),
-    [],
-  )
-  for (const width of [390, 320]) {
-    await page.setViewportSize({ width, height: 844 })
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    assert.ok(await s('start').isVisible())
-  }
+  await assertAccessible(page)
+  await assertMobile(page, s('start'))
   assert.deepEqual(errors, [])
   console.log(
     JSON.stringify(
@@ -165,8 +127,4 @@ try {
       2,
     ),
   )
-  await context.close()
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

@@ -1,7 +1,6 @@
 from pathlib import Path
-import runpy,json,itertools
+import runpy,json
 from xml.etree import ElementTree as ET
-from pathlib import Path
 s=runpy.run_path(str(Path(__file__).with_name('dex_flat_contact.py')));mj=s['mj'];np=s['np'];orig=s['m'];trial=s['trial'];root=trial.__globals__;xml=Path('reports/volleyball/receive-set/articulated-court.xml').read_text();hands=[orig.geom(i).name for i in range(orig.ngeom) if '_hand_' in orig.geom(i).name or 'articulated_palm' in orig.geom(i).name]
 for stiff,damp in ((0.,0.),(20000.,25.),(35000.,22.),(35000.,45.),(35000.,80.)):
  src=ET.fromstring(xml);contacts=src.find('contact')

@@ -1,48 +1,17 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { AxeBuilder } from '@axe-core/playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const context = await browser.newContext({
-    viewport: { width: 1050, height: 850 },
-    reducedMotion: 'reduce',
-    colorScheme: 'light',
-  })
-  await context.route('**/*', (r) => {
-    const u = new URL(r.request().url())
-    if (u.origin === origin || ['blob:', 'data:'].includes(u.protocol)) return r.continue()
-    errors.push(u.href)
-    return r.abort()
-  })
-  const page = await context.newPage()
-  page.setDefaultTimeout(180000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.url())
-  })
-  page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text())
-  })
-  const state = async (s) => {
-    await page.waitForFunction(
-      (s) => [s, 'error'].includes(document.querySelector('#learned-status')?.dataset.state),
-      s,
-    )
-    assert.notEqual(
-      await page.locator('#learned-status').getAttribute('data-state'),
-      'error',
-      await page.locator('#learned-error').textContent(),
-    )
-  }
+import { withOfflinePage } from './offline-page.mjs'
+import { assertAccessible, assertMobile, waitForLearnedState } from './g1-browser-checks.mjs'
+
+const options = {
+  viewport: { width: 1050, height: 850 },
+  reducedMotion: 'reduce',
+  colorScheme: 'light',
+  checkConsole: true,
+  timeout: 180000,
+}
+
+await withOfflinePage(options, async ({ page, url, errors }) => {
+  const state = (expected) => waitForLearnedState(page, expected)
   const time = async () => parseFloat(await page.locator('#learned-time').textContent())
   const distance = async () => parseFloat(await page.locator('#learned-distance').textContent())
   const reach = (t) =>
@@ -185,16 +154,8 @@ try {
     await page.locator('.learned-stage').screenshot({ path: process.env.G1_LANGUAGE_LOST })
   await page.locator('#learned-reset').click()
   await state('ready')
-  const axe = (await new AxeBuilder({ page }).analyze()).violations
-  assert.deepEqual(
-    axe.map((v) => [v.id, v.nodes.map((n) => n.target)]),
-    [],
-  )
-  for (const width of [390, 320]) {
-    await page.setViewportSize({ width, height: 844 })
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    assert.ok(await page.locator('#learned-language-run').isVisible())
-  }
+  await assertAccessible(page)
+  await assertMobile(page, page.locator('#learned-language-run'))
   assert.deepEqual(errors, [])
   console.log(
     JSON.stringify({
@@ -211,7 +172,4 @@ try {
       errors,
     }),
   )
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

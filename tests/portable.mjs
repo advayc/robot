@@ -52,10 +52,22 @@ try {
     executablePath: process.env.CHROME_EXECUTABLE || undefined,
     args: ['--enable-unsafe-swiftshader'],
   })
-  const context = await browser.newContext({
-    viewport: { width: 1240, height: 800 },
-    reducedMotion: 'reduce',
-  })
+  async function offlineContext() {
+    const context = await browser.newContext({
+      viewport: { width: 1240, height: 800 },
+      reducedMotion: 'reduce',
+    })
+    await context.route('**/*', (r) => {
+      const resource = new URL(r.request().url())
+      if (!resource.href.startsWith(url) && !['data:', 'blob:'].includes(resource.protocol)) {
+        errors.push(resource.href)
+        return r.abort()
+      }
+      return r.continue()
+    })
+    return context
+  }
+  let context = await offlineContext()
   async function newPage() {
     const next = await context.newPage()
     next.setDefaultTimeout(180000)
@@ -72,15 +84,7 @@ try {
     await page.goto(url + path)
     console.log('Opened offline', '/' + path)
   }
-  await context.route('**/*', (r) => {
-    const resource = new URL(r.request().url())
-    if (!resource.href.startsWith(url) && !['data:', 'blob:'].includes(resource.protocol)) {
-      errors.push(resource.href)
-      return r.abort()
-    }
-    return r.continue()
-  })
-  if (segment === 'workspace') {
+  if (segment === 'all' || segment === 'workspace') {
     await page.goto(url)
     await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'ready')
     assert.equal(await page.locator('#bar .site-nav a').count(), 3)
@@ -118,6 +122,12 @@ try {
     await page.locator('[data-robot=biped]').click()
     await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'ready')
     assert.equal(await page.locator('#research-body-switcher').isVisible(), false)
+    await context.close()
+    assert.deepEqual(errors, [])
+    if (segment === 'all') {
+      context = await offlineContext()
+      page = await newPage()
+    }
     console.log('Unpacked VLA workspace actual camera query, imported taught controller, archive/deep-linked G1 and return; no off-origin/page errors.')
   }
   if (segment === 'all' || segment === 'core') {
@@ -779,6 +789,7 @@ try {
     console.log('Actual offline conventional medium flex trial, measured export matches source reference, mobile and explicit unexecuted NeDO research boundary passed')
     assert.deepEqual(errors,[])
   }
+  assert.deepEqual(errors, [])
   if (segment === 'all') console.log('Standalone launcher, port reuse, offline tour, adapted arms, actual G1 gym shot, paired G1 defensive contact/recovery, standard-ball volleyball exchange, physical basketball possession, G1 badminton research, penalty shootout, volleyball match, deformables, G1 poses, linked two-step movement, official learned G1 live command changes, actual grounded RGB language, reciprocal physical basketball, matched dodgeball footwork, optional triple and acquired basketball, actual soccer and table tennis practice, recorded Training Lab and evidence ledger evidence passed.')
 } finally {
   await browser?.close()

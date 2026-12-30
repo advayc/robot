@@ -1,6 +1,5 @@
 from pathlib import Path
-import os
-import runpy,json,itertools
+import runpy,json
 s=runpy.run_path(str(Path(__file__).with_name('dex_pose_sequential.py')));np=s['np'];mj=s['mj'];m=s['m'];t=s['t'];SplitActor=s['SplitActor'];fingers=s['fingers'];drive=s['drive'];smooth=s['smooth'];bq=s['bq'];bv=s['bv'];ball=s['ball'];ready,d,c=s['prepare'](-.3,.35,0,.3,cap=2);q=d.qpos.copy();v=d.qvel.copy();u=d.ctrl.copy();pr=c.prior.copy();phase=c.phase;target=np.asarray(ready['target']);origin=np.asarray(ready['tips'][1][1]);print('PREP',json.dumps(ready),flush=True)
 
 def trial(dx,dy,dz,vz,curl,start,dur,sp=0.,el=0.):

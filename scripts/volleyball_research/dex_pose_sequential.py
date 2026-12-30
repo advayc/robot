@@ -2,8 +2,7 @@ from pathlib import Path
 import os
 import json,itertools
 import mujoco as mj,numpy as np
-from pathlib import Path
-from training.volleyball_residual.articulated_hands import make_model,SplitActor,SRC
+from training.volleyball_residual.articulated_hands import make_model,SplitActor
 from training.volleyball_residual.standing_volley import smooth,update_envelope
 from training.volleyball_residual.teacher import Teacher
 p=Path(os.environ.get('ROBOT_G1_POLICY_DIR','public/policies/unitree-g1'));t=Teacher(p);xml,fingers=make_model(p);m=mj.MjModel.from_xml_string(xml);inds=np.array([[t.names.index(side+'_'+n+'_joint') for n in ('shoulder_pitch','shoulder_roll','shoulder_yaw','elbow','wrist_roll','wrist_pitch','wrist_yaw')] for side in ('left','right')]);d=mj.MjData(m);mj.mj_resetDataKeyframe(m,d,0);c=SplitActor(m,t,fingers)

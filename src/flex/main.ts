@@ -54,10 +54,13 @@ function configure() {
     world = fresh
     old?.dispose()
   }
+  view?.draw(world!, true)
+  showReady()
+}
+function showReady() {
   running = paused = false
   accumulator = 0
   show()
-  view?.draw(world!, true)
   buttons()
   el('flex-result').textContent = 'A trial simulates three seconds. Physics advances only when you start.'
   setStatus('ready', 'Ready · no trial running')
@@ -105,8 +108,7 @@ function step(now: number) {
 async function exportTrial() {
   if (!world?.finished) return
   const trial = world.result
-  const model = xml.replace('young="40000"', `young="${trial.youngPa}"`)
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(model))
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(world.modelXml))
   const modelSha256 = Array.from(new Uint8Array(digest), (i) => i.toString(16).padStart(2, '0')).join('')
   const result = {
     schemaVersion: 1,
@@ -177,7 +179,7 @@ async function init() {
   reference(await evidence.json())
   world = new FlexWorld(engine, xml, material.value as Material, height.valueAsNumber)
   view = new FlexView(el<HTMLCanvasElement>('flex-canvas'), world)
-  configure()
+  showReady()
   frame = requestAnimationFrame(step)
 }
 material.addEventListener('change', () => safe(configure))

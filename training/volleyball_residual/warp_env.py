@@ -7,8 +7,6 @@ but not required to call a contact subtask successful.
 from __future__ import annotations
 import hashlib
 import json
-from pathlib import Path
-import math
 import numpy as np
 import mujoco as mj
 from .model import OUT,POLICY_DIR,DT,DECIMATION,NET_X,RAIL_TOP,HALF_WIDTH,RADIUS

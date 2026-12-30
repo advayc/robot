@@ -1,5 +1,4 @@
 from pathlib import Path
-import os
 import runpy,json,itertools
 s=runpy.run_path(str(Path(__file__).with_name('rubber_pose.py')));np=s['np'];mj=s['mj'];m=s['m'];t=s['t'];Controller=s['Controller'];inds=s['inds'];ids=s['handids'];smooth=s['smooth'];ready,d,c=s['prepare'](-1.2,.25,0.,.7);q=d.qpos.copy();v=d.qvel.copy();u=d.ctrl.copy();pr=c.previous.copy();phase=c.phase;target=np.asarray(ready['target']);origin=np.asarray(ready['center']);ball=m.geom('volleyball').id;hands={side+'_'+geom for side in ('left','right') for geom in ('hand_collision','rubber_hand_contact')};qroot=q[:2].copy();zero=np.zeros(3,np.float32)
 print('PREP',json.dumps(ready),flush=True)
@@ -13,7 +12,7 @@ def ctrl(c,d,targets,cap,kp,keep):
   res[side]=np.clip((qaim-t.default[side])/t.scale[side]-base[side],-cap,cap)
  applied=base+res;c.previous=applied.copy();d.ctrl[:]=(t.default+t.scale*applied)[c.trn]
 def trial(dx,dy,dz,vz,gap,zlow,zhigh,trigger,kp,cap,keep):
- d=mj.MjData(m);d.qpos[:]=q;d.qvel[:]=v;d.ctrl[:]=u;d.qpos[36:39]=origin+[dx,dy,dz];d.qpos[39:43]=[1,0,0,0];d.qvel[35:]=[0,0,vz,0,0,0];mj.mj_forward(m,d);c=Controller(t,m);c.previous=pr.copy();c.phase=phase;initial=any(ball in ct.geom and ct.dist<=0 for ct in d.contact);events=[];episodes=[];last=0;maxvz=-9;maxz=-9;stats=dict(minHeightM=2.,peakTiltRad=0.,peakForceFraction=0.);ok=True;record=False;first={};swing=None;swings=[];lowticks=0;support=0
+ d=mj.MjData(m);d.qpos[:]=q;d.qvel[:]=v;d.ctrl[:]=u;d.qpos[36:39]=origin+[dx,dy,dz];d.qpos[39:43]=[1,0,0,0];d.qvel[35:]=[0,0,vz,0,0,0];mj.mj_forward(m,d);c=Controller(t,m);c.previous=pr.copy();c.phase=phase;initial=any(ball in ct.geom and ct.dist<=0 for ct in d.contact);episodes=[];last=0;maxvz=-9;maxz=-9;stats=dict(minHeightM=2.,peakTiltRad=0.,peakForceFraction=0.);ok=True;record=False;first={};swing=None;swings=[];support=0
  for k in range(600):
   time=k*.005;b=d.qpos[36:39].copy();bv=d.qvel[35:38].copy();pred=b+.07*bv;pred[0]=np.clip(pred[0],qroot[0]+.22,qroot[0]+.5);pred[1]=np.clip(pred[1],qroot[1]-.22,qroot[1]+.22)
   if swing is not None and time-swing>.23:swing=None

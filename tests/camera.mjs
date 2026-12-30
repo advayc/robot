@@ -5,6 +5,12 @@ import { createServer } from 'vite'
 import { buildBrowser } from '../scripts/build-browser.mjs'
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
+const seed = Number(process.argv[2] ?? 24680),
+  trials = Number(process.argv[3] ?? 12)
+assert.ok(
+  Number.isSafeInteger(seed) && Number.isSafeInteger(trials) && trials > 0,
+  'Use an integer seed and a positive trial count',
+)
 await buildBrowser()
 const server = await createServer({
   server: { host: '127.0.0.1', port: 0, open: false, hmr: false, watch: null },
@@ -13,8 +19,6 @@ await server.listen()
 const channel =
   process.env.CHROME_CHANNEL ?? (existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined)
 const browser = await chromium.launch({ channel, headless: true, args: ['--enable-unsafe-swiftshader'] })
-const seed = Number(process.argv[2] ?? 24680),
-  trials = Number(process.argv[3] ?? 12)
 const results = [],
   errors = []
 try {
@@ -67,7 +71,8 @@ try {
     JSON.stringify({ seed, results, errors }, null, 2) + '\n',
   )
   assert.deepEqual(errors, [])
-  assert.equal(results.filter((r) => r.ok).length, results.length)
+  assert.equal(results.length, 5 * trials)
+  assert.ok(results.every((r) => r.ok))
 } finally {
   await browser.close()
   server.httpServer.closeAllConnections()

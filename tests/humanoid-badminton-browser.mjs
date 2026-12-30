@@ -1,41 +1,16 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const ctx = await browser.newContext({
-    viewport: { width: 1100, height: 840 },
-    reducedMotion: 'reduce',
-  })
-  await ctx.route('**/*', (route) => {
-    const u = new URL(route.request().url())
-    if (u.origin === origin || ['blob:', 'data:'].includes(u.protocol)) return route.continue()
-    errors.push(u.href)
-    return route.abort()
-  })
-  const page = await ctx.newPage()
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
-  })
-  page.setDefaultTimeout(180000)
+import { withOfflinePage, assertArenaReady } from './offline-page.mjs'
+
+const options = {
+  viewport: { width: 1100, height: 840 },
+  reducedMotion: 'reduce',
+  chromeExecutable: process.env.CHROME_EXECUTABLE,
+  timeout: 180000,
+}
+
+await withOfflinePage(options, async ({ page, url, errors }) => {
   await page.goto(url + 'arena/humanoid-badminton')
-  await page.waitForFunction(() =>
-    ['ready', 'error'].includes(document.querySelector('#arena-status')?.dataset.state),
-  )
-  assert.equal(
-    await page.locator('#arena-status').getAttribute('data-state'),
-    'ready',
-    await page.locator('#gym-error').textContent(),
-  )
+  await assertArenaReady(page)
   const cv = page.locator('#gym-canvas')
   assert.equal(await cv.getAttribute('data-mapped-bodies'), '30')
   assert.equal(await cv.getAttribute('data-visual-triangles'), '393270')
@@ -64,7 +39,4 @@ try {
   console.log(
     'G1 badminton research browser: real selected return, difficult miss, recovery, 1× clock, offline and mobile passed.',
   )
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

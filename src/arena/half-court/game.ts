@@ -265,8 +265,7 @@ export class HalfCourt {
         if (p === this.shooter) p.goal.copy(this.outlet)
         else if (p === this.passer) p.goal.copy(p.pos)
         else if (p.team === this.team) p.goal.set(-6.5, -3.87 * this.lane, 0)
-      } else if (this.phase === 'clear' && p === this.handler) p.goal.copy(this.checkSpot)
-      else if (this.phase === 'check' || this.phase === 'swing' || this.phase === 'clear') {
+      } else if (this.phase === 'check' || this.phase === 'swing' || this.phase === 'clear') {
         if (p === this.handler) p.goal.copy(this.checkSpot)
         else if (p.team === this.team) {
           p.goal.set(-5.66 + this.wingSpread, this.wing === p ? 5.48 : -5.48, 0)

@@ -1,7 +1,7 @@
 """Bounded native G1 movement research. Root/foot IK only creates joint targets.
 The dynamic world is always free-base; after official reset ONLY d.ctrl is written.
 """
-import json,math,sys
+import json
 from pathlib import Path
 import mujoco as mj
 import numpy as np

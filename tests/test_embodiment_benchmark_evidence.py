@@ -28,6 +28,29 @@ class Evidence(unittest.TestCase):
         for x,y in zip(a['cases'],n['cases'],strict=True):
             self.assertTrue(x['sameOriginalDecision']);self.assertEqual(x['qualified'],y['qualified']);self.assertEqual(bool(x['nonFootGround']),y['anyNonFootGroundContact'])
 
+    def test_rejects_one_backend_compared_with_itself(self):
+        for name in ("native.json", "wasm.json"):
+            with self.assertRaises(AssertionError):
+                COMPARE(D/"config.json", D/name, D/name)
+
+    def test_rejects_agreement_on_missing_or_contradictory_measurements(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for patch in (
+                {"trace": []}, {"criteria": {}}, {"physicsTicks": 0}, {"finalRootSpeedMps": 100},
+                {"finalRootSpeedMps": -1}, {"peakTiltRad": -1}, {"initialRootVelocity": []},
+                {"initialRootVelocity": [float("nan")] * 6}, {"warning": True},
+                {"finalSupportFraction": 0}, {"windowSupportFraction": 0}, {"finalYawRateRadps": 1},
+            ):
+                paths = []
+                for name in ("native.json", "wasm.json"):
+                    report = read(name)
+                    report["models"][0]["cases"][0].update(patch)
+                    path = Path(tmp) / name
+                    path.write_text(json.dumps(report))
+                    paths.append(path)
+                with self.subTest(patch=patch), self.assertRaises(AssertionError):
+                    COMPARE(D/"config.json", *paths)
+
     def test_mutated_success_or_mismatched_config_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'mutated.json';r=read('native.json');r['models'][0]['cases'][0]['qualified']=False;p.write_text(json.dumps(r))

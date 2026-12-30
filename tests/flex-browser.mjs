@@ -1,31 +1,14 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview(),
-  url = server.resolvedUrls.local[0],
-  origin = new URL(url).origin
-let browser
-try {
-  browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_PATH || undefined,
-    headless: true,
-    args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-  })
-  const ctx = await browser.newContext({ viewport: { width: 1240, height: 840 }, acceptDownloads: true })
-  const errors = []
-  await ctx.route('**/*', (route) => {
-    const u = new URL(route.request().url())
-    if (u.origin === origin || ['blob:', 'data:'].includes(u.protocol)) return route.continue()
-    errors.push('external ' + u.href)
-    return route.abort()
-  })
-  const page = await ctx.newPage()
-  page.setDefaultTimeout(90000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
-  })
+import { withOfflinePage } from './offline-page.mjs'
+
+const options = {
+  viewport: { width: 1240, height: 840 },
+  acceptDownloads: true,
+  timeout: 90000,
+}
+
+await withOfflinePage(options, async ({ page, url, errors }) => {
   await page.goto(url + 'flex')
   await page.waitForFunction(() => document.querySelector('#flex-status')?.dataset.state === 'ready')
   assert.match(await page.title(), /Deformable physics lab/)
@@ -75,7 +58,4 @@ try {
   console.log(
     'Actual static Next flex route, soft/firm drops, pause/reset, reference and measured export, live contact, camera, dark/mobile, and editable diagram verified.',
   )
-} finally {
-  await browser?.close()
-  await server.close()
-}
+})

@@ -1,7 +1,6 @@
 from pathlib import Path
 import os
 import json,itertools
-from pathlib import Path
 import mujoco as mj
 from training.volleyball_residual.teammate import make_pair,prepare
 from training.volleyball_residual.teacher import Teacher

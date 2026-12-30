@@ -57,7 +57,6 @@ function reset() {
   acc = 0
   world.reset()
   gym.reset()
-  gym.sync()
   readings()
   el('gym-error').hidden = true
   status('ready', 'Ready · true two-hand cradle')

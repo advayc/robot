@@ -20,7 +20,7 @@ const fps = board ? 6 : 60
 const root = 'artifacts/film/phase-demos'
 assert.ok(existsSync('dist/index.html'), 'Build the production app first (npm run build).')
 await mkdir(root, { recursive: true })
-const server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
+const server = await preview()
 const url = server.resolvedUrls.local[0]
 const browser = await chromium.launch({
   channel:
@@ -264,8 +264,6 @@ try {
     console.log('Verified capture', JSON.stringify(results.at(-1)))
   }
 } finally {
-  await browser.close()
-  server.httpServer.closeAllConnections()
-  await new Promise((r) => server.httpServer.close(r))
+  await browser.close().finally(server.close)
 }
 console.log(JSON.stringify({ fps, results }, null, 2))
