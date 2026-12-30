@@ -6,6 +6,7 @@ import { MatchAthlete } from '../src/arena/match/athlete'
 import { createGame, Dodgeball } from '../src/arena/dodgeball/index'
 import {
   advance,
+  airDrag,
   contact,
   deflect,
   dt,
@@ -17,7 +18,7 @@ import {
   Robot,
   robotMass,
 } from '../src/arena/dodgeball/physics'
-import { baseline } from '../src/arena/dodgeball/policy'
+import { aim, baseline } from '../src/arena/dodgeball/policy'
 import trained from '../src/arena/dodgeball/controller.json'
 import report from '../src/arena/dodgeball/report.json'
 
@@ -46,11 +47,14 @@ test('a catch requires both palms, closing motion and a reachable incoming speed
   assert.ok(before.distanceTo(after) < 1e-9)
 })
 
-test('free flight follows gravity and ground and net impacts kill a throw', () => {
+test('free flight follows drag and gravity, and floor or net contact ends a throw', () => {
   const ball = new V(0, 0, 1.6)
   const velocity = new V(12, 1, 1.4)
   for (let i = 0; i < 60; i++) assert.equal(advance(ball, velocity, dt), false)
-  assert.ok(ball.distanceTo(new V(6, 0.5, 2.3 - gravity / 8)) < 1e-10)
+  // Independent fourth-order Runge–Kutta integration at 10 µs resolution
+  // of a = −k |v|v − g, with the stated mass, area and air density.
+  assert.ok(ball.distanceTo(new V(5.38146538, 0.44845545, 1.08471619)) < 0.000015)
+  assert.ok(velocity.distanceTo(new V(9.67493689, 0.80624474, -3.29734781)) < 0.000006)
   ball.set(0, 0, radius + 0.001)
   velocity.set(10, 0, -4)
   assert.equal(advance(ball, velocity, dt), true)
@@ -77,6 +81,34 @@ test('releasing a perturbed throw short of the defence produces a real loose bal
   assert.ok(game.thrower.leftHand.distanceTo(game.ball) < 0.135)
   assert.ok(game.thrower.rightHand.distanceTo(game.ball) < 0.135)
   assert.deepEqual(game.score, [0, 0])
+})
+
+test('drag-aware aim lands low, flat and high throws without steering after release', () => {
+  for (const distance of [4, 7, 10]) {
+    for (const height of [0.25, 1.3, 1.73]) {
+      const target = new Robot(3)
+      target.pos.set(distance / 2, 0.9, 0)
+      const ball = new V(-distance / 2, 0, 1.82)
+      const velocity = new V()
+      aim(
+        { target, speed: 22, height, style: 'Overhand', fake: false, windup: 0.6, offset: 0 },
+        baseline,
+        ball,
+        velocity,
+        0.1,
+      )
+      assert.ok(Math.abs(velocity.length() - 22) < 1e-8)
+      const previous = new V()
+      for (let i = 0; i < 500 && ball.x < target.pos.x; i++) {
+        previous.copy(ball)
+        assert.equal(advance(ball, velocity, dt / 4), false)
+      }
+      assert.ok(ball.x >= target.pos.x)
+      const at = previous.lerp(ball, (target.pos.x - previous.x) / (ball.x - previous.x))
+      assert.ok(at.distanceTo(target.pos.clone().setZ(height)) < 0.003)
+      assert.ok(velocity.length() < 20)
+    }
+  }
 })
 
 test('first to three in complete 3v3 matches, with strikes, evasions, catches and live recoveries', () => {
@@ -109,7 +141,14 @@ test('first to three in complete 3v3 matches, with strikes, evasions, catches an
       if (prev !== 'break') assert.ok(game.ball.distanceTo(old) < 25 * dt, 'ball skipped a contact')
       assert.ok(game.ball.z >= radius - 1e-10)
       if (prev === 'live' && next === 'live') {
-        assert.ok(Math.abs(game.velocity.z - velocity.z + gravity * dt) < 1e-9)
+        const mean = velocity.clone().lerp(game.velocity, 0.5)
+        const dv = mean.clone().multiplyScalar(-airDrag * mean.length() * dt)
+        dv.z -= gravity * dt
+        assert.ok(game.velocity.clone().sub(velocity).distanceTo(dv) < 0.00001)
+        assert.ok(
+          game.velocity.lengthSq() + 2 * gravity * game.ball.z <
+            velocity.lengthSq() + 2 * gravity * old.z,
+        )
         if (game.ball.x * old.x < 0) crossed++
       }
       if (prev === 'held' && next === 'live') {
@@ -218,7 +257,8 @@ test('retrieval, takeoff and elimination preserve motion through changes of stat
     const game = new Dodgeball(seed)
     const before = game.players.map((p) => ({
       active: p.active,
-      out: p.out,
+      parked: p.parked,
+      signalled: false,
       height: p.pos.z,
       feet: [p.rightFoot.z, p.leftFoot.z],
       hands: [p.rightHand.clone(), p.leftHand.clone()],
@@ -230,13 +270,21 @@ test('retrieval, takeoff and elimination preserve motion through changes of stat
       for (const p of game.players) {
         const last = before[p.id]
         if (last.active && !p.active) {
-          assert.equal(p.out, false, 'the contact frame must show both players')
+          last.signalled = false
           if (game.mode === 'break') roundEnds++
         }
-        if (!last.out && p.out) {
+        assert.equal(p.out, false, 'players must remain visible through the walk-off')
+        if (!p.active) {
+          if (p.leftHand.z > p.pelvis.z + 0.85) last.signalled = true
+          for (const q of game.players)
+            if (q.team === p.team && q !== p)
+              assert.ok(q.pos.distanceTo(p.pos) >= 0.8, 'exiting player overlapped a teammate')
+        }
+        if (!last.parked && p.parked) {
           assert.equal(p.velocity.length(), 0)
           assert.deepEqual(last.feet, [0, 0])
-          assert.ok(last.hands[1].z > p.pelvis.z + 0.85, 'exit signalled overhead')
+          assert.ok(last.signalled, 'exit signalled overhead')
+          assert.ok(Math.abs(p.pos.y) > game.court.width / 2 + 1)
           exits++
         }
         for (const i of [0, 1]) {
@@ -257,12 +305,44 @@ test('retrieval, takeoff and elimination preserve motion through changes of stat
         }
         last.height = p.pos.z
         last.active = p.active
-        last.out = p.out
+        last.parked = p.parked
       }
     }
     assert.notEqual(game.winner, null)
   }
   assert.ok(exits > 50 && jumps > 10 && reaches > 10000 && roundEnds > 15)
+})
+
+test('a catch gives with the incoming ball and players finish the winning exchange', () => {
+  let catches = 0
+  for (const seed of [1, 9, 143, 8519, 25530, 42541]) {
+    const game = new Dodgeball(seed)
+    let decided = 0
+    while (game.winner === null && game.clock < 300) {
+      const before = game.mode
+      game.step()
+      if (before === 'live' && game.mode === 'held') {
+        const p = game.thrower
+        const direction = p.catchVelocity.clone().normalize()
+        const hands = [p.leftHand, p.rightHand]
+        const contact = hands.map((h) => h.clone().sub(p.pos))
+        for (let i = 0; i < 9; i++) game.step()
+        for (const [i, hand] of hands.entries()) {
+          const give = hand.clone().sub(p.pos).sub(contact[i]).dot(direction)
+          assert.ok(give > 0.04 && give < 0.18)
+          assert.ok(hand.distanceTo(game.ball) < 0.17)
+        }
+        catches++
+      }
+      if (game.score.includes(3) && !decided) decided = game.clock
+    }
+    assert.ok(game.winner !== null && game.clock - decided >= 1.54)
+    for (const p of game.players) {
+      assert.equal(p.follow, 0)
+      if (p.active) assert.equal(p.velocity.length(), 0)
+    }
+  }
+  assert.ok(catches >= 10)
 })
 
 function createRigs(game: Dodgeball) {
@@ -482,9 +562,14 @@ test('overarm throws load the rear hip, lead with the elbow, then follow across 
     assert.ok(delta.subVectors(p.pelvis, p.pos).dot(forward) > 0.09)
     assert.ok(p.torsoYaw - p.heading > 0.24)
     const release = p.rightHand.clone()
+    const planted = p.leftFoot.clone()
     game.step()
     assert.ok(delta.subVectors(p.rightHand, release).dot(forward) > 0.085)
-    for (let i = 1; i < 23; i++) game.step()
+    for (let i = 1; i < 23; i++) {
+      game.step()
+      assert.ok(p.leftFoot.distanceTo(planted) < 1e-9)
+      if (i === 14) assert.ok(p.rightFoot.z > 0.1)
+    }
     const lateral = new V(-forward.y, forward.x, 0)
     assert.ok(delta.subVectors(p.rightHand, p.pos).dot(lateral) > 0.08)
     assert.ok(p.rightHand.z < p.pelvis.z + 0.05)
@@ -533,10 +618,11 @@ test('a late change of target direction cannot steer the wrist or the free ball'
   for (let i = 0; i < 12; i++) game.step()
   assert.equal(game.mode, 'live')
   assert.ok(game.velocity.distanceTo(expected) < 1e-8)
-  const next = game.ball.clone().addScaledVector(expected, dt)
-  next.z -= (gravity * dt ** 2) / 2
+  const next = game.ball.clone()
+  for (let i = 0; i < 4; i++) advance(next, expected, dt / 4)
   game.step()
   assert.ok(game.ball.distanceTo(next) < 1e-8)
+  assert.ok(game.velocity.distanceTo(expected) < 1e-8)
 })
 
 test('the assigned retriever keeps a close race regardless of player order', () => {

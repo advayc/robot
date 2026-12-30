@@ -74,7 +74,7 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
   const leaving = !p.active
   const sinceHit = exitTime - p.exit
   const recoil = leaving && !p.caughtOut ? 1 - smooth((sinceHit - 0.14) / 0.36) : 0
-  const signal = leaving ? smooth((sinceHit - 0.18) / 0.44) : 0
+  const signal = leaving ? smooth((sinceHit - 0.18) / 0.44) * (1 - smooth((sinceHit - 1.32) / 0.52)) : 0
   if (pickup) p.scoopTarget.copy(pickup)
   p.scoop = clamp(p.scoop + (pickup ? 3.5 : -3.2) * dt, 0, 1)
   p.feet.update(p, remaining)
@@ -88,18 +88,26 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
   const hips = smooth((elapsed + 0.21) / 0.225) * recover
   const chest = smooth((elapsed + 0.162) / 0.201) * recover
   const transfer = smooth((elapsed + 0.235) / 0.29) * recover
+  const cushion =
+    p.catchAge < 0.36
+      ? smooth(p.catchAge / 0.09) *
+        (1 - smooth((p.catchAge - 0.09) / 0.27)) *
+        Math.min(1, p.catchVelocity.length() / 4)
+      : 0
   p.yaw = p.heading - 0.44 * load + 0.55 * hips
   p.torsoYaw = p.heading - 0.975 * load + 1.41 * chest + 0.1 * step * (1 - load)
   p.ready = change(p.ready, prepare, 4)
   p.evade = change(p.evade, slip || duck ? 1 : recoil, 6)
-  const stance = 0.16 + 0.049 * speed + 0.4 * brace + 0.15 * p.ready
+  const stance = 0.16 + 0.049 * speed + 0.4 * brace + 0.15 * p.ready + 0.24 * cushion
   const bend = duck ? 1 : slip ? 0.6 : p.pos.z > 0 ? 0.07 : stance + 0.36 * load - 0.29 * hips
   p.crouch = change(p.crouch, clamp(Math.max(low, bend, recoil), 0, 1), 6.5)
   const forward = p.velocity.y * Math.sin(p.heading) + p.velocity.x * Math.cos(p.heading)
   const lateral = p.velocity.y * Math.cos(p.heading) - p.velocity.x * Math.sin(p.heading)
   p.lean = change(
     p.lean,
-    duck ? 1.11 : 0.13 + low * 1.19 + 0.041 * forward - 0.24 * load + 0.56 * chest - 0.47 * recoil,
+    duck
+      ? 1.11
+      : 0.13 + low * 1.19 + 0.041 * forward - 0.24 * load + 0.56 * chest - 0.47 * recoil - 0.13 * cushion,
     6.8,
   )
   p.roll = change(
@@ -107,7 +115,7 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
     clamp(-lateral * (slip ? 0.11 : 0.052), -0.37, 0.37) + 0.083 * load - 0.16 * chest,
     4.7,
   )
-  const shift = -0.105 * load + 0.247 * transfer
+  const shift = -0.105 * load + 0.247 * transfer - 0.037 * cushion
   p.local(p.pelvis, shift - 0.07 * low, 0.51 * shift, 1.1 - 0.32 * p.crouch - 0.242 * low + p.feet.bob)
   p.feet.support(p)
   p.anticipation = clamp(p.anticipation + (reaching ? 8.25 : -5.4) * dt, 0, 1)
@@ -152,11 +160,11 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
     }
     if (signal) {
       if (side > 0) p.local(rear, 0.12, 0.39 + 0.16 * Math.sin(Math.PI * signal), h + 0.98)
-      else p.local(rear, 0.11, -0.31, h - 0.16)
+      else p.local(rear, 0.11 + 0.16 * step, -0.31, h - 0.16 + 0.13 * step)
       idle.lerp(rear, signal)
     }
-    // Carry wrist momentum through the first frames of an aborted scoop
-    // or dodge. Active reaches and the throwing path keep their exact targets.
+    // Carry wrist momentum through both ends of an interrupted scoop or
+    // dodge. A bouncing ball can bring a retreating wrist back into play.
     const travel = side < 0 ? p.rightTravel : p.leftTravel
     previous.copy(hand)
     if (!hand.lengthSq() || (side < 0 && p.follow)) hand.copy(idle)
@@ -165,7 +173,7 @@ export function pose(p: Robot, pickup: V | null, remaining = Infinity, prepare =
       if (
         p.active &&
         p.defense === 'guard' &&
-        !pickup &&
+        (!pickup || low < 0.65) &&
         !p.follow &&
         remaining === Infinity &&
         (p.scoop > 0 || p.evade > 0.01 || p.anticipation > 0)
@@ -211,6 +219,7 @@ export class Grip {
     const pump =
       shot.fake && remaining < Infinity ? Math.sin(Math.PI * clamp((held - 0.45) / 0.44, 0, 1)) ** 2 : 0
     const gather = smooth(held / (this.right.z < 0.5 ? 0.31 : 0.24))
+    const give = p.catchAge < 0.24 ? p.catchAge * Math.exp(-p.catchAge / 0.07) : 0
     const h = p.pelvis.z - p.pos.z
     const free = Math.max(load, pump)
     const unwind = smooth(1 - remaining / 0.18)
@@ -218,6 +227,7 @@ export class Grip {
       s = Math.sin(p.heading)
     const settle = (v: V, start: V, side: number) => {
       p.local(v, start.x, start.y, start.z)
+      if (give) v.addScaledVector(p.catchVelocity, give)
       v.lerp(
         p.local(idle, 0.355 - pump * 0.17, side * 0.091 - 0.09 - pump * 0.18, h + 0.13 + 0.32 * pump),
         gather,

@@ -141,6 +141,7 @@ export function solveGrip(
   scale: number,
   side: number,
   palm: T.Quaternion,
+  previous?: { twist: number; change: number },
 ) {
   let arm = solveArm(shoulder, pivot, pole, scale, side, straightWrist)
   const reach = pivot.distanceTo(shoulder) / scale
@@ -149,6 +150,14 @@ export function solveGrip(
     // At full stretch there is less room for the wrist to curl.
     const limit = Math.min(1.03, Math.sqrt(Math.max(0, 30 * (0.36878 - reach))))
     wrist.twist = arm.twist * 0.3 + wrist.twist * 0.7
+    // The palm normal can cross the atan2 seam on a backhand. Apply
+    // the travel budget inside the solve so the grip point stays fixed.
+    if (previous)
+      wrist.twist = T.MathUtils.clamp(
+        wrist.twist,
+        previous.twist - previous.change,
+        previous.twist + previous.change,
+      )
     wrist.flex = T.MathUtils.clamp(arm.flex * 0.3 + wrist.flex * 0.7, -limit, limit)
     arm = solveArm(shoulder, pivot, pole, scale, side, wrist)
   }

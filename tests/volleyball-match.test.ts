@@ -17,7 +17,7 @@ import {
   radius,
   won,
 } from '../src/arena/volleyball/flight'
-import { Athlete, atPalm, contactFraction, type Stroke } from '../src/arena/volleyball/motion'
+import { Athlete, atPalm, contactFraction, sweep, type Stroke } from '../src/arena/volleyball/motion'
 import exported from '../src/arena/volleyball/policy.json'
 import report from '../src/arena/volleyball/training.json'
 
@@ -50,6 +50,19 @@ test('swept tests distinguish blocks, clearances, tape, and antenna faults', () 
   const t = contactFraction(point(-0.25, 0, 2.5), point(0.25, 0, 2.5), point(0, 0, 2.5))
   assert.ok(Math.abs(t - 0.194) < 1e-9)
   assert.ok(contactFraction(point(-0.25, 0, 2.5), point(0.25, 0, 2.5), point(0, 0.16, 2.5)) > 1)
+})
+
+test('a moving forearm catches a crossing that misses both palms and both frame endpoints', () => {
+  const a = point(-0.3, 0, 1),
+    b = point(0.3, 0, 1)
+  const hand0 = point(0.1, 0.22, 1),
+    hand1 = point(-0.1, 0.22, 1)
+  const arm0 = point(0.1, -0.06, 1),
+    arm1 = point(-0.1, -0.06, 1)
+  assert.equal(sweep(a, b, hand0, hand1), Infinity)
+  const t = sweep(a, b, hand0, hand1, arm0, arm1)
+  assert.ok(Math.abs(t - (0.4 - radius - 0.048) / 0.8) < 1e-8)
+  assert.equal(sweep(a, b, hand0, hand1, point(0.1, 0.16, 1), point(-0.1, 0.16, 1)), Infinity)
 })
 
 test('lines count in, a touch out loses the rally, and extended games have no cap', () => {
@@ -150,16 +163,36 @@ test('complete games use reachable strokes, legal sequences, rotation, and one p
         const p = g.players[hit.player]
         ++rally
         strokes.add(hit.kind)
-        assert.ok(
-          Math.min(distance(hit.position, p.leftHand), distance(hit.position, p.rightHand)) <=
-            radius + 0.048 + 1e-8,
-          'the ball overlaps a reachable palm at impact',
-        )
-        assert.ok(
-          contactFraction(before, hit.position, p.leftHand) <= 1 + 1e-8 ||
-            contactFraction(before, hit.position, p.rightHand) <= 1 + 1e-8,
-          'actual palm intersection',
-        )
+        if (hit.kind === 'Block' || hit.kind === 'Receive' || hit.kind === 'Dig') {
+          assert.ok(free && hit.fraction >= 0 && hit.fraction <= 1)
+          const f = p.intercept(before, free)
+          assert.ok(Math.abs(hit.fraction - f) < 1e-7)
+          for (const k of ['x', 'y', 'z'] as const)
+            assert.ok(Math.abs(hit.position[k] - before[k] - (free[k] - before[k]) * f) < 1e-7)
+          const palmDistance = (a: Point, b: Point) =>
+            distance(
+              hit.position,
+              point(a.x + f * (b.x - a.x), a.y + f * (b.y - a.y), a.z + f * (b.z - a.z)),
+            )
+          assert.ok(
+            Math.min(
+              palmDistance(p.previousLeft, p.leftHand),
+              palmDistance(p.previousRight, p.rightHand),
+            ) <=
+              radius + 0.048 + 0.28 + 1e-8,
+          )
+        } else {
+          assert.ok(
+            Math.min(distance(hit.position, p.leftHand), distance(hit.position, p.rightHand)) <=
+              radius + 0.048 + 1e-8,
+            'the ball overlaps a reachable palm at impact',
+          )
+          assert.ok(
+            contactFraction(before, hit.position, p.leftHand) <= 1 + 1e-8 ||
+              contactFraction(before, hit.position, p.rightHand) <= 1 + 1e-8,
+            'actual palm intersection',
+          )
+        }
         if (hit.kind === 'Serve') {
           assert.equal(rally, 1)
           assert.equal(p.team, serveTeam)
@@ -181,7 +214,12 @@ test('complete games use reachable strokes, legal sequences, rotation, and one p
           }
         }
         if (['Serve', 'Block', 'Spike'].includes(hit.kind)) assert.ok(p.pos.z > 0.4)
-        if (hit.kind === 'Dig') assert.ok(p.crouch > 0.9)
+        if (hit.kind === 'Dig') {
+          // A blocked shot can meet the forearms at chest height while
+          // the attacker is still absorbing its two-foot landing.
+          assert.equal(p.pos.z, 0)
+          assert.ok(p.crouch > (hit.position.z >= 1 ? 0.7 : 0.9))
+        }
         last = hit
       }
       if (g.score[0] + g.score[1] !== points) {
@@ -194,7 +232,8 @@ test('complete games use reachable strokes, legal sequences, rotation, and one p
           reason === 'Net' || reason === 'Antenna' ? other(team) : landing(g.ball, team).winner
         assert.equal(g.serving, scorer)
         if (scorer !== serveTeam) server[scorer] = scorer * 3 + ((server[scorer] + 1) % 3)
-        assert.equal(g.winner, won(g.score, scorer) ? scorer : null)
+        assert.equal(g.winner, null, 'finish the landing and let the ball settle before freezing')
+        assert.equal(g.phase, 'Point')
         serveTeam = scorer
         longest = Math.max(longest, rally)
         rally = 0
@@ -248,7 +287,7 @@ test('a full replay keeps support soles fixed and both boots clear through every
     landings = 0
   while (game.winner === null) {
     game.step()
-    assert.ok(game.tick <= 34160)
+    assert.ok(game.tick <= 120 * 1200)
     for (const p of game.players) {
       const before = last[p.id],
         next = sample(p)
@@ -282,8 +321,8 @@ test('a full replay keeps support soles fixed and both boots clear through every
     }
   }
   assert.ok(plants > 250000 && takeoffs > 100 && landings === takeoffs)
-  assert.equal(game.tick, 34160)
-  assert.deepEqual(game.score, [13, 15])
+  assert.equal(game.tick, 43915)
+  assert.deepEqual(game.score, [15, 13])
 })
 
 test('jump strokes extend from a loaded stance, drive through contact and absorb touchdown', () => {
@@ -319,8 +358,41 @@ test('jump strokes extend from a loaded stance, drive through contact and absorb
           assert.ok(p.rightFoot.z - p.leftFoot.z > 0.1 && p.rightFootPitch > 0.5)
           if (tick === 120) assert.ok(atPalm(target, p.rightHand))
         }
+        if (kind !== 'Block' && tick === 102) {
+          assert.ok(p.yaw - p.torsoYaw > 0.36, 'the hitting shoulder loads behind the pelvis')
+          assert.ok(
+            f * (p.leftHand.x - p.rightHand.x) > 0.36,
+            'lead arm reaches while the striking arm cocks',
+          )
+        }
       }
       assert.ok(load > 0.7 && absorption > 0.7 && p.crouch < 0.2)
     }
+  }
+})
+
+test('setters yield then extend from the knees, while digs use a quieter joined platform', () => {
+  for (const team of [0, 1] as const) {
+    const speeds: number[] = []
+    for (const kind of ['Dig', 'Receive', 'Set'] as const) {
+      const p = new Athlete(team, 0)
+      const target = point(-4 * facing(team), 0, kind === 'Dig' ? 0.83 : kind === 'Set' ? 1.97 : 1.05)
+      p.prepare(kind, target, 1, 0)
+      Object.assign(p.pos, p.aim)
+      let load = 0
+      for (let tick = 0; tick <= 132; tick++) {
+        const previous = p.rightHand
+        p.move(tick * dt)
+        p.pose(tick * dt, target, false)
+        if (tick === 108) load = p.crouch
+        if (tick === 120) {
+          assert.ok(atPalm(target, p.rightHand) && atPalm(target, p.leftHand))
+          assert.ok(distance(p.leftHand, p.rightHand) < (kind === 'Set' ? 0.18 : 0.13))
+          speeds.push((p.rightHand.z - previous.z) / dt)
+        }
+      }
+      if (kind === 'Set') assert.ok(load - p.crouch > 0.25)
+    }
+    assert.ok(speeds[0] > 0 && speeds[0] < 0.4 && speeds[1] > 0.8 && speeds[2] > 2.3)
   }
 })

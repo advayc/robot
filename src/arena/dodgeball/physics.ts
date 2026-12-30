@@ -7,6 +7,9 @@ export { angle, clamp, dt, smooth }
 export const gravity = 9.81
 export const radius = 0.0889
 export const mass = 0.14
+// D/m = k |v|². A constant effective sphere coefficient approximates this
+// foam ball. Assume still air and an indoor air density of 1.2 kg/m³.
+export const airDrag = (0.5 * 1.2 * 0.37 * Math.PI * radius ** 2) / mass
 export const robotMass = 48
 export const court = { length: 16, width: 9 }
 export const limitX = court.length / 2 - 0.42
@@ -36,6 +39,9 @@ export class Robot implements AthletePose {
   readonly feet = new Footwork()
   readonly releaseHand = new V()
   readonly releaseVelocity = new V()
+  // Velocity transferred to the two arms at the instant of a catch.
+  readonly catchVelocity = new V()
+  catchAge = Infinity
   rightFootPitch = 0
   leftFootPitch = 0
   rightFootYaw = 0
@@ -52,7 +58,9 @@ export class Robot implements AthletePose {
   crouch = 0
   lean = 0
   roll = 0
+  // Eliminated players remain visible on the sideline through the round.
   out = false
+  parked = false
   active = true
   exit = 0
   caughtOut = false
@@ -114,6 +122,7 @@ export class Robot implements AthletePose {
     this.heading += this.turnRate * dt
     this.landing = Math.max(0, this.landing - dt)
     this.follow = Math.max(0, this.follow - dt)
+    this.catchAge += dt
   }
 
   shoulder(v: V, side: number) {
@@ -136,7 +145,7 @@ export class Robot implements AthletePose {
 
   bound() {
     this.pos.x = -this.sign * clamp(-this.sign * this.pos.x, 0.55, limitX)
-    this.pos.y = clamp(this.pos.y, -limitY, limitY)
+    if (this.active) this.pos.y = clamp(this.pos.y, -limitY, limitY)
   }
 }
 
@@ -219,9 +228,14 @@ export function deflect(p: Robot, velocity: V, normal: V) {
 
 // A floor or boundary-net touch makes a throw dead. Bounces and retrieval continue in play.
 export function advance(ball: V, velocity: V, seconds: number) {
-  ball.addScaledVector(velocity, seconds)
-  ball.z -= 0.5 * gravity * seconds ** 2
-  velocity.z -= gravity * seconds
+  // Split gravity symmetrically around the exact quadratic-drag flow.
+  // Integrate distance as well as velocity so a hard throw cannot tunnel
+  // through a palm before its drag has been applied.
+  velocity.z -= 0.5 * gravity * seconds
+  const drag = airDrag * velocity.length() * seconds
+  ball.addScaledVector(velocity, drag ? seconds * (Math.log1p(drag) / drag) : seconds)
+  velocity.divideScalar(1 + drag)
+  velocity.z -= 0.5 * gravity * seconds
   let dead = false
   if (ball.z <= radius) {
     ball.z = radius

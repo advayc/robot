@@ -46,7 +46,17 @@ export function closeoutSpeed(guard: Player, policy: Coverage) {
 
 // Common local palm target for the contact solver and the rendered wrist.
 export function raisedHand(guard: Player, side: number): [number, number, number] {
-  return [0.23, side * 0.26, 1.26 + guard.contest * 1.06 + guard.jump]
+  const z = 1.26 + guard.contest * 1.06 + guard.jump
+  // A rotating helper can travel underneath the hoop after committing to
+  // a jump. Fan the arms out around the net, yielding at the elbows when
+  // the outward reach would otherwise require an overextended shoulder.
+  const c = Math.cos(guard.yaw),
+    s = Math.sin(guard.yaw)
+  const x = guard.pos.x * c + guard.pos.y * s + 0.23
+  const y = (guard.pos.y * c - guard.pos.x * s) * side + 0.26
+  const near = Math.max(0, Math.min(1, (z - (rim - 0.72)) / 0.25))
+  const spread = near * Math.min(0.245, Math.max(0, ring + 0.12 - Math.hypot(x, y)))
+  return [0.23 + 0.52 * spread, side * (0.26 + spread), z - 0.63 * spread]
 }
 
 // Withdraw the hands after a bank, above the cylinder, or on the descent

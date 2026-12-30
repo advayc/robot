@@ -49,12 +49,14 @@ type Swing = {
 class Striker implements AthletePose {
   pos: V
   yaw: number
+  torsoYaw: number
   crouch = 0.83
   lean = 0.36
   roll = 0
   leftHand = new V()
   rightHand = new V()
   wrist = new Quaternion()
+  private palmDirection = new V()
   presenting = 0
   paddle = new V()
   previous = new V()
@@ -84,6 +86,7 @@ class Striker implements AthletePose {
     y: number,
   ) {
     this.yaw = dir === 1 ? 0 : Math.PI
+    this.torsoYaw = this.yaw
     this.base = new V(-dir * 2.12, 0.08 * dir, 0)
     this.pos = this.base.clone()
     this.pos.y = y
@@ -94,7 +97,7 @@ class Striker implements AthletePose {
   private shoulder(side: number) {
     return new V(0.004, side * 0.14061, 0.24493)
       .multiplyScalar(1.48)
-      .applyEuler(new Euler(this.roll, this.lean, this.yaw, 'ZXY'))
+      .applyEuler(new Euler(this.roll, this.lean, this.torsoYaw, 'ZXY'))
       .add(new V(-0.006, 0, 1.155 - 0.32 * this.crouch).applyAxisAngle(z, this.yaw))
       .add(this.pos)
   }
@@ -112,22 +115,43 @@ class Striker implements AthletePose {
       this.velocity.add(dv.clampLength(0, 8.7 * dt))
       pos.addScaledVector(this.velocity, dt)
     }
-    // Stay tall while waiting, then compress into the shot. The ready
-    // position no longer holds both knees in a full squat between balls.
+    // Bend to the ball height. A compact backhand needs less knee and
+    // hip motion than a forehand driven from the outside leg.
     const dip = Math.sin(Math.PI * smooth(time, 0, hold)) ** 2
-    const rise = 0.072 * (1 - weight)
-    this.crouch = 0.82 + 0.14 * wind - 0.19 * follow + 0.105 * dip - rise / 0.32
+    const rise = 0.05 * (1 - weight)
+    const low = s ? 1 - smooth(s.pos.z, 0.85, 1.08) : 0
+    const load = s?.backhand ? 0.065 : 0.12
+    // Leave enough elbow flexion to clear the free hand after the toss.
+    const present = service ? 1 - smooth(time - hold, 0.015, 0.205) : 0
+    const serviceLoad = s?.label === 'Serve' ? weight : 0
+    this.crouch =
+      0.38 +
+      (0.11 + 0.145 * low) * weight +
+      load * wind -
+      0.045 * follow +
+      0.087 * dip +
+      0.16 * present +
+      0.106 * serviceLoad
     this.feet.step(pos, this.velocity, goal, -t, 0.06 - hand * 0.06 * wind)
-    this.lean = 0.33 + 0.075 * weight + 0.055 * wind
-    this.roll = -0.13 * hand * weight + this.velocity.y * dir * 0.038
-    this.yaw = (dir === 1 ? 0 : Math.PI) + hand * (0.31 * wind - 0.36 * follow)
+    this.lean = 0.31 + (0.12 + 0.085 * low) * weight + 0.05 * wind + 0.121 * present + 0.12 * serviceLoad
+    this.roll = -0.135 * hand * weight + this.velocity.y * dir * 0.038
+    // Hips turn back first, unwind ahead of the shoulder line, then
+    // support the follow-through. Do not rotate a planted shoe with them.
+    const turn = (clock: number) =>
+      smooth(clock, -0.38, -0.155) -
+      1.83 * smooth(clock, -0.155, 0.116) +
+      0.83 * smooth(clock, 0.116, 0.36)
+    const square = dir === 1 ? 0 : Math.PI
+    const drive = s?.backhand ? 0.225 : s?.label === 'Serve' ? 0.36 : 0.52
+    this.yaw = square + hand * drive * 0.35 * turn(t + 0.032)
+    this.torsoYaw = square + hand * drive * turn(t)
     // The free arm reaches ahead during preparation and tucks beside
     // the chest as the paddle comes across the body.
     this.leftHand
       .set(
         dir * (0.35 + 0.145 * wind - 0.115 * follow),
         dir * (0.35 - 0.09 * hand * wind + 0.08 * hand * follow),
-        1.03 + 0.15 * wind + 0.075 * follow - 0.04 * dip + rise,
+        1.12 + 0.16 * wind + 0.075 * follow - 0.04 * dip + rise,
       )
       .add(pos)
     if (service) {
@@ -144,7 +168,7 @@ class Striker implements AthletePose {
     }
 
     this.previous.copy(this.paddle)
-    this.paddle.set(0.5 * dir, -0.09 * dir, 1.035 - 0.04 * dip + rise).add(pos)
+    this.paddle.set(0.5 * dir, -0.09 * dir, 1.12 - 0.04 * dip + rise).add(pos)
     if (service)
       this.paddle.lerp(new V(0.33 * dir, -0.38 * dir, 1.04).add(pos), 1 - smooth(time - hold, 0.05, 0.29))
     this.normal.set(dir, 0.6 * dir, 0).normalize()
@@ -152,12 +176,10 @@ class Striker implements AthletePose {
       // Use the measured stroke velocity through the collision window.
       // Outside it, ease into the backswing and brake through the finish.
       const travel =
-        Math.abs(t) <= 0.063
-          ? t
-          : Math.sign(t) * (0.063 + 0.029 * Math.tanh((Math.abs(t) - 0.063) / 0.029))
+        Math.abs(t) <= 0.018 ? t : Math.sign(t) * (0.018 + 0.04 * Math.tanh((Math.abs(t) - 0.018) / 0.04))
       const path = s.pos.clone().addScaledVector(s.velocity, travel)
-      path.y += dir * hand * (wind * 0.14 - follow * 0.21)
-      path.z += follow * 0.13 - wind * 0.035
+      path.y += dir * hand * (wind * (s.backhand ? 0.055 : 0.132) - follow * (s.backhand ? 0.095 : 0.19))
+      path.z += follow * (s.backhand ? 0.095 : 0.158) - wind * 0.028
       const prep =
         smooth(t, Math.max(-0.465, s.ready - s.time - 0.05), -0.067) * (1 - smooth(t, 0.07, 0.36))
       this.paddle.lerp(path, prep)
@@ -177,6 +199,18 @@ class Striker implements AthletePose {
     const shoulder = this.shoulder(-1)
     const delta = this.paddle.clone().addScaledVector(this.axis, -grip).sub(shoulder)
     const reach = delta.clone().addScaledVector(this.axis, -delta.dot(this.axis)).normalize()
+    // Carry the grip around the handle instead of letting a brush past
+    // the shoulder flip the wrist about the paddle's long axis.
+    if (this.palmDirection.lengthSq()) {
+      const previous = this.palmDirection
+      previous.addScaledVector(this.axis, -previous.dot(this.axis)).normalize()
+      const limit = 12.7 * dt
+      if (reach.dot(previous) < Math.cos(limit)) {
+        const sign = Math.sign(previous.clone().cross(reach).dot(this.axis))
+        reach.copy(previous).applyAxisAngle(this.axis, sign * limit)
+      }
+    }
+    this.palmDirection.copy(reach)
     this.wrist.copy(frame(reach, unit(this.axis, reach), this.axis)).multiply(gripRoll)
     // The shared IK API takes a palm target 14 cm along the reach. Place
     // that pivot first, then rotate the articulated hand into its grip.
@@ -218,6 +252,7 @@ export class Rally {
   readonly players: [Striker, Striker]
   readonly ball: V
   readonly v = new V()
+  readonly spin = new V()
   readonly ref: Umpire
   readonly origin: V
   private random: () => number
@@ -255,13 +290,14 @@ export class Rally {
       player.move(this.time, player.team === this.feed.server ? this.origin : undefined)
   }
 
-  private plan(p: Striker, at: V, incoming: V, delay: number, serve: boolean) {
+  private plan(p: Striker, at: V, incoming: V, spin: V, delay: number, serve: boolean) {
     const { dir } = p
     const r = this.random
     const backhand = !serve && (at.y - p.pos.y) * dir > -0.04
     const target = new V(at.x - 0.54 * dir, at.y + dir * (backhand ? -0.13 : 0.39), 0)
     const reach = target.distanceTo(p.pos)
     const attack = !serve && this.ref.hits >= 2 && r() < 0.44 && reach < 0.76
+    const topspin = serve ? -22 : (attack ? 126 : 81) * (backhand ? 0.85 : 1)
     let desired: V
     if (serve) {
       desired = new V(dir * (5.05 + r() * 0.85), (r() - 0.5) * 1.7 - at.y * 2.1, -1.18 - 0.36 * r())
@@ -273,17 +309,17 @@ export class Rally {
       desired = new V(dir * depth - at.x, aim - at.y, 0)
       const distance = desired.length()
       desired.setLength(speed)
-      desired.z = launch(distance, speed, at.z, this.model)
+      desired.z = launch(distance, speed, at.z, this.model, topspin)
     }
-    const { normal, speed } = stroke(incoming, desired)
+    const spinTarget = new V(-desired.y, desired.x, 0).normalize().multiplyScalar(topspin)
+    spinTarget.z = serve ? -42 : backhand ? 10 : -14
+    const { normal, velocity } = stroke(incoming, desired, spin, spinTarget)
     const contact = at.clone().addScaledVector(normal, -face)
     // Off-centre, pressured swings have higher angle dispersion.
     const error = serve ? 0.002 : 0.018 + (attack ? 0.013 : 0) + 0.04 * Math.max(0, reach - 0.48)
     normal.y += error * (r() + r() - 1)
     normal.z += error * (r() + r() - 1)
     normal.normalize()
-    const brush = new V(0, dir * (backhand ? -0.54 : 0.54), serve ? 0.24 : 0.81)
-    const velocity = brush.addScaledVector(normal, speed - brush.dot(normal))
     p.swing = {
       time: this.time + delay,
       ready: this.time + 0.105,
@@ -307,7 +343,7 @@ export class Rally {
       fly(at, v)
       steps++
     } while (at.z > high)
-    this.plan(this.players[this.feed.server], at, v, (steps - 1) * dt, true)
+    this.plan(this.players[this.feed.server], at, v, this.spin, (steps - 1) * dt, true)
   }
 
   private anticipate() {
@@ -316,18 +352,19 @@ export class Rally {
     const p = this.players[this.ref.next]
     const x = 1.45 + this.random() * 0.28
     const at = this.ball.clone(),
-      v = this.v.clone()
+      v = this.v.clone(),
+      spin = this.spin.clone()
     let bounces = 0
     for (let i = 1; i <= 480; i++) {
-      fly(at, v)
+      fly(at, v, spin)
       cross(at, v)
       if (onTable(at, v)) {
-        bounce(at, v)
+        bounce(at, v, spin)
         bounces++
       }
       if (at.z < surface) break
       if (-p.dir * at.x >= x) {
-        if (bounces === (this.ref.hits === 1 ? 2 : 1)) this.plan(p, at, v, i * dt, false)
+        if (bounces === (this.ref.hits === 1 ? 2 : 1)) this.plan(p, at, v, spin, i * dt, false)
         break
       }
     }
@@ -339,14 +376,14 @@ export class Rally {
     if (!s || Math.abs(this.time - s.time) > 0.06) return
     const delta = ball.clone().sub(p.paddle)
     const separation = delta.dot(p.normal)
-    const swingSpeed = p.paddle.clone().sub(p.previous).dot(p.normal) / dt
-    const closing = swingSpeed - v.dot(p.normal)
+    const paddle = p.paddle.clone().sub(p.previous).divideScalar(dt)
+    const closing = paddle.dot(p.normal) - v.dot(p.normal)
     if (closing <= 0 || separation > face + 1e-8 || separation + closing * dt < face - 1e-8) return
     if (delta.lengthSq() - separation * separation > blade * blade) return
     const toss = this.peak - high >= 0.16 && v.z < 0 && ball.z > TABLE.height && -p.dir * ball.x > half
     ref.strike(p.team, toss)
     if (ref.result) return
-    hit(v, p.normal, swingSpeed)
+    hit(v, p.normal, paddle, this.spin)
     this.speed = v.length()
     this.label = s.label
     this.anticipate()
@@ -359,9 +396,9 @@ export class Rally {
     this.ticks++
     this.move()
     const { ball, v } = this
-    fly(ball, v)
+    fly(ball, v, this.spin)
     cross(ball, v)
-    if (onTable(ball, v)) bounce(ball, v)
+    if (onTable(ball, v)) bounce(ball, v, this.spin)
     if (ball.z < TABLE.ballRadius) {
       ball.z = TABLE.ballRadius
       v.x *= 0.92
@@ -378,21 +415,24 @@ export class Rally {
     if (this.time < hold) return this.move()
     if (this.ticks === Math.ceil(hold / dt)) this.prepareServe()
     this.move()
-    fly(ball, v)
-    // Sample the observed flight at 120 Hz, independent of the display rate.
-    if (this.ticks % 4 === 0) {
+    fly(ball, v, this.spin)
+    if (!ref.hits) this.peak = Math.max(this.peak, ball.z)
+    if (cross(ball, v)) ref.net = true
+    const bounced = onTable(ball, v)
+    if (bounced) {
+      ref.bounce(ball.x < 0 ? this.feed.left : opponent(this.feed.left))
+      bounce(ball, v, this.spin)
+    }
+    if (ref.result) return
+    const count = ref.hits
+    if (!ref.hits || ref.legal) this.contact(this.players[ref.hits ? ref.next : ref.server])
+    // Keep exact impacts between the regular 120 Hz trail samples, so
+    // slow motion never cuts a corner at a bounce or paddle reversal.
+    if (this.ticks % 4 === 0 || bounced || count !== ref.hits) {
       this.trace.copyWithin(3, 0, this.trace.length - 3)
       ball.toArray(this.trace, 0)
       this.samples = Math.min(this.samples + 1, 18)
     }
-    if (!ref.hits) this.peak = Math.max(this.peak, ball.z)
-    if (cross(ball, v)) ref.net = true
-    if (onTable(ball, v)) {
-      ref.bounce(ball.x < 0 ? this.feed.left : opponent(this.feed.left))
-      bounce(ball, v)
-    }
-    if (ref.result) return
-    if (!ref.hits || ref.legal) this.contact(this.players[ref.hits ? ref.next : ref.server])
     if (
       (!ref.legal && ball.z < surface) ||
       ball.z < TABLE.ballRadius ||

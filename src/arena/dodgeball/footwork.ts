@@ -16,6 +16,7 @@ export class Footwork {
   private takeoffLift = [0, 0]
   private takeoffPitch = [0, 0]
   private planted = false
+  private recovery = false
   private started = false
   private right = new V()
   private left = new V()
@@ -48,7 +49,15 @@ export class Footwork {
       const ankle = foot.z + 0.04588 * Math.sin(pitch) + 0.05254 * Math.cos(pitch)
       const dx = foot.x + Math.cos(yaw) * reach - p.pelvis.x + s * y
       const dy = foot.y + Math.sin(yaw) * reach - p.pelvis.y - c * y
-      const height = Math.sqrt(Math.max(0.2, 0.918 ** 2 - dx * dx - dy * dy))
+      // If contact forces a player sideways during a step, keep their
+      // weight over the support leg until the other foot catches up.
+      const spread = dx * dx + dy * dy
+      if (spread > 0.76 ** 2) {
+        const shift = 1 - 0.76 / Math.sqrt(spread)
+        p.pelvis.x += dx * shift
+        p.pelvis.y += dy * shift
+      }
+      const height = Math.sqrt(0.918 ** 2 - Math.min(0.76 ** 2, spread))
       p.pelvis.z = Math.min(p.pelvis.z, ankle + height - z)
     }
   }
@@ -97,7 +106,13 @@ export class Footwork {
       p.leftFoot.z = p.rightFoot.z = 0
       p.leftFootPitch = p.rightFootPitch = 0
     }
-    if (aiming && !this.planted) {
+    if (this.planted && hold && p.follow <= 0.49) {
+      // The rear foot comes through after release while the lead shoe
+      // stays fixed. Finish the step even if the opponent catches the ball.
+      this.start(p, -1, 0.214)
+      this.planted = false
+      this.recovery = true
+    } else if (aiming && !this.planted) {
       // Finish any step already under way, then set the rear foot first.
       // The opposite foot lands before the whipping motion of the arm.
       if (this.phase < 1) this.period = Math.min(this.period, 0.12)
@@ -130,6 +145,7 @@ export class Footwork {
       const foot = sign < 0 ? p.rightFoot : p.leftFoot
       const home = sign < 0 ? right : left
       if (this.planted && aiming) p.local(home, sign < 0 ? -0.245 : 0.36, sign * width, 0)
+      if (this.recovery) p.local(home, 0.186, -width, 0)
       const target = p.heading + (aiming && sign < 0 ? -0.49 : sign * 0.09)
       const weight = 1 - smooth((this.phase - 0.3) / 0.65)
       const lead = (1.46 - this.phase) * this.period
@@ -147,10 +163,13 @@ export class Footwork {
       const u = smooth(this.phase)
       const lift = Math.sin(Math.PI * this.phase) ** 2
       const yaw = this.originYaw + angle(this.targetYaw - this.originYaw) * u
-      const pitch = 0.22 * lift * Math.cos(Math.PI * this.phase)
+      const pitch = (this.recovery ? 0.48 : 0.22) * lift * Math.cos(Math.PI * this.phase)
       foot.lerpVectors(this.from, this.to, u)
-      foot.z = (0.064 + 0.019 * speed) * lift
-      if (this.phase === 1) foot.z = 0
+      foot.z = (this.recovery ? 0.157 : 0.064 + 0.019 * speed) * lift
+      if (this.phase === 1) {
+        foot.z = 0
+        this.recovery = false
+      }
       if (sign < 0) {
         p.rightFootYaw = yaw
         p.rightFootPitch = pitch

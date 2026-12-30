@@ -11,6 +11,7 @@ type Pose = Pick<
   | 'leftHand'
   | 'rightHand'
   | 'yaw'
+  | 'torsoYaw'
   | 'lean'
   | 'roll'
   | 'crouch'
@@ -44,6 +45,7 @@ function capture({ ball, time, players, trace, samples, feed, resolved }: Rally)
       leftHand: p.leftHand.clone(),
       rightHand: p.rightHand.clone(),
       yaw: p.yaw,
+      torsoYaw: p.torsoYaw,
       lean: p.lean,
       roll: p.roll,
       crouch: p.crouch,
@@ -90,6 +92,7 @@ export class PointPlayback {
       for (const k of ['lean', 'roll', 'crouch', 'presenting'] as const)
         p[k] = MathUtils.lerp(a[k], p[k], fraction)
       p.yaw = angle(a.yaw, p.yaw, fraction)
+      p.torsoYaw = angle(a.torsoYaw, p.torsoYaw, fraction)
       p.wrist.slerp(a.wrist, 1 - fraction)
       p.normal.lerp(a.normal, 1 - fraction).normalize()
       p.axis.lerp(a.axis, 1 - fraction)

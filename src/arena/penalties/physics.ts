@@ -1,3 +1,4 @@
+import { BallSpin } from '../match/spin'
 import { Vector3 as V } from 'three'
 
 export const dt = 1 / 120
@@ -8,11 +9,14 @@ export const height = 2.44
 export const tube = 0.06
 export const netDepth = 1.8
 const ballMass = 0.43
+const bootMass = 3.2
+const keeperMass = 4.5
 const gravity = 9.81
 const drag = 0.014
 export const toeRadius = 0.042
 
-export type Segment = { a: V; b: V; radius: number }
+export type Segment = { a: V; b: V; radius: number; arm?: -1 | 1 }
+export type Parry = { side: -1 | 0 | 1; recoil: V; elapsed: number }
 export type Crossing = { y: number; z: number; goal: boolean }
 
 // Judge the trailing edge, interpolating between physics samples. Only the first
@@ -45,9 +49,12 @@ function separation(point: V, a: V, b: V) {
 }
 
 export class Ball {
+  readonly spin = new BallSpin(radius)
   readonly pos = new V(spot, 0, radius)
   readonly velocity = new V()
   kicked = false
+  readonly bootRecoil = new V()
+  parry?: Parry
   blocked = false
   frame: 'Post' | 'Crossbar' | null = null
   crossing: Crossing | null = null
@@ -58,7 +65,9 @@ export class Ball {
   private impulse(normal: V, motion: V, mass: number, restitution: number) {
     const closing = motion.dot(normal) - this.velocity.dot(normal)
     if (closing <= 0) return false
-    this.velocity.addScaledVector(normal, ((1 + restitution) * closing) / (1 + ballMass / mass))
+    const impulse = ((1 + restitution) * closing) / (1 + ballMass / mass)
+    this.spin.strike(normal, motion.clone().sub(this.velocity), impulse, 0.32)
+    this.velocity.addScaledVector(normal, impulse)
     return true
   }
 
@@ -77,8 +86,14 @@ export class Ball {
     const distance = along - Math.sqrt(discriminant)
     if (distance < -1e-9 || distance > length + 1e-9) return
     const normal = offset.addScaledVector(direction, -distance).normalize()
-    this.kicked = this.impulse(normal, displacement.divideScalar(dt), 3.2, 0.61)
-    if (this.kicked) this.pos.addScaledVector(this.velocity, dt * Math.max(0, 1 - distance / length))
+    const before = this.velocity.clone()
+    this.kicked = this.impulse(normal, displacement.divideScalar(dt), bootMass, 0.61)
+    if (this.kicked) this.bootRecoil.subVectors(before, this.velocity).multiplyScalar(ballMass / bootMass)
+    if (this.kicked) {
+      const flight = dt * Math.max(0, 1 - distance / length)
+      this.spin.step(flight)
+      this.pos.addScaledVector(this.velocity, flight)
+    }
   }
 
   // A shot grazing the frame can be outside the tube at both ends of a
@@ -111,7 +126,14 @@ export class Ball {
     n.normalize()
     this.pos.addScaledVector(n, depth)
     const motion = now.a.clone().lerp(now.b, t).sub(before.a.clone().lerp(before.b, t)).divideScalar(dt)
-    return this.impulse(n, motion, 4.5, 0.38)
+    const incoming = this.velocity.clone()
+    if (!this.impulse(n, motion, keeperMass, 0.38)) return false
+    if (!this.parry) {
+      // A body contact displaces the trunk. A hand contact also bends the arm.
+      const recoil = incoming.sub(this.velocity).multiplyScalar(ballMass / keeperMass)
+      this.parry = { side: now.arm ?? 0, recoil, elapsed: 0 }
+    }
+    return true
   }
 
   private turf(h: number) {
@@ -130,6 +152,7 @@ export class Ball {
       v.x *= friction
       v.y *= friction
     }
+    this.spin.ground(v, v.z)
   }
 
   // After a legal crossing the net can stretch behind, beside or above
@@ -160,6 +183,7 @@ export class Ball {
     const h = dt / count
     const start = new V()
     for (let i = 1; i <= count; i++) {
+      this.spin.step(h)
       start.copy(p)
       const decay = drag * v.length() * h
       p.addScaledVector(v, h * (1 - decay / 2))

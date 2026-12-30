@@ -1,5 +1,5 @@
 import { Vector3 as V } from 'three'
-import { Ball, arc, dt, gravity, mass, palmForce, playerMass, rim } from './dynamics'
+import { Ball, arc, dt, gravity, mass, maxGripForce, palmForce, playerMass, rim } from './dynamics'
 import { choosePlay, finishSpot, plays, type Play, steer } from './team'
 import motor from './finish.json'
 import defense from './defense.json'
@@ -29,6 +29,9 @@ export class Player {
   pos = new V()
   goal = new V()
   velocity = new V()
+  // Low-pass the ground reaction in court coordinates. A change in facing
+  // alone must never look like a change in momentum.
+  acceleration = new V()
   yaw = 0
   jump = 0
   bend = 0
@@ -47,6 +50,7 @@ export class Player {
   runningGather = 0
   spring: Jump
   dribble = 0
+  dribbleWrist = 0
   passLoad = 0
   passFollow = 0
   receiving = 0
@@ -60,9 +64,12 @@ export class Player {
   }
   vertical = 0
   landing = 0
+  landingSpeed = 0
   // Root translation and the jump share the same physical clock. A player
   // cannot change course in the air or push off again before landing.
   move(focus: V, a: V) {
+    this.acceleration.multiplyScalar(0.88)
+    if (!this.jump) this.acceleration.addScaledVector(a, 0.12)
     if (this.jump === 0) this.velocity.addScaledVector(a, dt)
     this.pos.addScaledVector(this.velocity, dt)
     if (this.jump > 0) return
@@ -71,7 +78,10 @@ export class Player {
   }
 
   get landingBend() {
-    return Math.sin((Math.PI * this.landing) / 0.26) * 0.73
+    // Continue down at touchdown speed, then stop and extend. The first
+    // derivative is zero when the legs return to their normal height.
+    const left = this.landing / 0.26
+    return Math.min(0.91, (this.landingSpeed * 0.26 * (1 - left) * left ** 2) / 0.245)
   }
 
   rise() {
@@ -79,6 +89,7 @@ export class Player {
       this.jump += this.vertical * dt - (gravity * dt * dt) / 2
       this.vertical -= gravity * dt
       if (this.jump < 0) {
+        this.landingSpeed = Math.sqrt(Math.max(0, this.vertical ** 2 + 2 * gravity * this.jump))
         this.jump = this.vertical = 0
         this.landing = 0.26
       }
@@ -477,7 +488,7 @@ export class HalfCourt {
         const elapsed = contact + flight
         this.force.copy(delta).addScaledVector(this.ball.velocity, -elapsed)
         this.force.z += (gravity * elapsed * elapsed) / 2
-        this.force.multiplyScalar(mass / (contact * (flight + contact / 2))).clampLength(0, 110)
+        this.force.multiplyScalar(mass / (contact * (flight + contact / 2))).clampLength(0, maxGripForce)
       }
       this.push(from, this.force)
     } else {
@@ -533,10 +544,15 @@ export class HalfCourt {
     if (this.freeDribble) {
       b.step()
       this.contactBodies(p)
-      p.hand.copy(target)
-      p.hand.z -= 0.23 * clamp(1.11 - b.pos.z)
+      // Follow through below the release and reverse the hand ahead of
+      // the rising ball. No grip force acts during this interval.
+      const follow = ease((1.02 - b.pos.z) / 0.61)
+      target.z = 0.97 - 0.128 * follow
+      p.hand.lerp(target, 0.15)
+      p.dribbleWrist = 0.6 * (1 - ease((0.94 - b.pos.z) / 0.81))
       const close = Math.hypot(b.pos.x - p.pos.x, b.pos.y - p.pos.y)
       if (b.bounces) {
+        p.dribbleWrist = -0.14 * ease((b.pos.z - 0.12) / 0.48)
         const catchAt = b.pos.clone().setZ(Math.max(0.82, b.pos.z))
         p.hand.lerp(catchAt, ease((b.pos.z - 0.27) / 0.53))
       }
@@ -571,9 +587,11 @@ export class HalfCourt {
       this.force.clampLength(0, 100)
     }
     if (this.pushTicks) {
+      p.dribbleWrist = 0.6 * ease((7 - this.pushTicks) / 6)
       this.push(p, this.force)
       if (--this.pushTicks === 0) this.freeDribble = true
     } else {
+      p.dribbleWrist = -0.14 * (1 - ease(this.carryTime / 0.19))
       this.hold(p, this.catchPoint.clone().lerp(target, ease(this.carryTime / 0.17)))
       p.bend = (1 - ease(this.time / 0.22)) * clamp(1.2 - this.catchPoint.z)
     }
@@ -742,10 +760,25 @@ export class HalfCourt {
           continue
       } else {
         if (q.jump > 0 || q.vertical > 0) continue
-        q.reach = clamp((1.25 - gap) * 1.55)
+        // Get both hands out before the catch. A low, fast descending
+        // ball can cross the entire reachable span while a bounded palm
+        // force brakes it. In that case wait for the bounce instead of
+        // dragging the held ball through the shins.
+        q.reach = ease((1.44 - gap) / 0.78)
         q.hand.copy(b.pos)
-        q.bend = q.reach * clamp(1.2 - b.pos.z)
-        if (gap >= 0.66 || b.pos.z > 1.68 || (b.pos.z <= 0.57 && b.bounces <= 1)) continue
+        const stop = Math.min(0, b.velocity.z) ** 2 / (2 * (maxGripForce / mass - gravity))
+        const low = b.bounces > 1 ? 0.13 : 0.71
+        q.hand.z = Math.max(low, Math.min(1.71, b.pos.z))
+        q.bend = q.reach * clamp(1.34 - q.hand.z + stop)
+        const ahead = b.pos.clone().sub(q.pos).dot(forward(q.yaw))
+        if (
+          gap >= 0.66 ||
+          b.pos.z > 1.68 ||
+          (b.bounces <= 1 && b.pos.z - stop < low) ||
+          (gap > 0.21 && ahead < gap * 0.53) ||
+          this.time < 0.125
+        )
+          continue
       }
       if (gap < best) {
         best = gap
@@ -875,7 +908,7 @@ export class HalfCourt {
       p.receiving = Math.max(0, p.receiving - dt * 5)
       p.passLoad = p.passFollow = 0
       p.guard += ((p.team === this.team ? 0 : 1) - p.guard) * 0.09
-      p.reach = p.drive = p.lift = p.follow = p.bend = p.dribble = p.dunk = 0
+      p.reach = p.drive = p.lift = p.follow = p.bend = p.dribble = p.dribbleWrist = p.dunk = 0
       const low = this.rotateInside && p === this.support
       const contest = p.team !== this.team && (low || this.matchup(p) === this.shooter)
       const close =

@@ -10,7 +10,7 @@ The [fit record](../reports/sports/badminton-learning/rally/singles-fit.json) co
 
 ## Results
 
-The [comparison](../reports/sports/badminton-learning/rally/pace.json) pairs 32 complete points against revision `b0d57d3`. Each pair starts with the same seed, server and service court. These are regression cases, including the opening point. The comparison measures the combined changes to the controller and policy.
+The earlier [comparison](../reports/sports/badminton-learning/rally/pace.json) pairs 32 complete points against revision `b0d57d3`. Each pair starts with the same seed, server and service court. These are regression cases, including the opening point. The comparison measures the combined changes to the controller and policy.
 
 | Measure | Previous | Updated |
 | --- | ---: | ---: |
@@ -24,11 +24,15 @@ The [comparison](../reports/sports/badminton-learning/rally/pace.json) pairs 32 
 | Hits per point | 8.75 | 8.09 |
 | Peak vertical support force | 5.37 kN | 4.29 kN |
 
-Some rallies ended sooner during the deeper exchanges. The paired run had 22 smashes, down from 31. A separate [game to 21](../reports/sports/badminton-learning/rally/game.json) ended 21–18 to Orange after 39 points, with no timeouts. Of 295 contacts, 294 were cork-to-string hits. All 26 airborne attacks went downward and drew blocks. The peak support force was 2.85 kN. The [drill evaluation](../reports/sports/badminton-learning/rally/validation.json) recorded 102 clean string contacts on 12 further points. The robots still use fixed grips and horizontal support. These tests measure assisted play.
+Some rallies ended sooner during the deeper exchanges. The paired run had 22 smashes, down from 31. The earlier [drill evaluation](../reports/sports/badminton-learning/rally/validation.json) recorded 102 clean string contacts on 12 further points.
+
+The [movement study](motion-court.md#badminton) then tested two changes. A shorter step under the moving knee helps the player leave a high plant without striking the floor with the toe. When the feet fall short of a planned return, the player reaches across or forward toward the live shuttle and brings the racket back into guard.
+
+In the [new game to 21](../reports/sports/badminton-learning/rally/game.json), Blue won 21–18 over 39 points with no timeouts. Of 303 contacts, 299 were cork-to-string hits. All 26 airborne attacks went downward and drew blocks. The peak support force was 4.13 kN on a backhand approach in point five, up from 2.85 kN in the previous game. Several point winners changed, so later service sides and rallies differ. The robots still use fixed grips and horizontal support. These tests measure assisted play.
 
 ## Following the shuttle
 
-The browser samples poses at 120 Hz. A strike can reverse the shuttle between two samples. The worker now sends the pose at contact and again 0.5, 2 and 4 milliseconds later, while keeping the regular samples. The optional trail follows these actual positions and fades over 1.5 simulated seconds. The short motion blur starts afresh after contact. If the local solver falls behind, the renderer uses its measured pace to space frames without predicting the next pose.
+The browser samples poses at 120 Hz. A strike can reverse the shuttle between two samples. The worker now sends the pose at contact and again 0.5, 2 and 4 milliseconds later, while keeping the regular samples. The optional trail follows these actual positions and fades over 1.5 simulated seconds. The short motion blur starts afresh after contact. If the local solver falls behind, the renderer uses its measured pace to space frames without predicting the next pose. A recent planning pause increases the pose buffer for subsequent draws. The reserve shrinks again during steady play. A playback test repeats a 33 ms interruption every half second at 60, 120 and 144 Hz.
 
 Across 23 racket contacts on seeds 1, 35180 and 70359 with Blue serving from the right, the largest interpolation error near a hit fell from 26.7 mm to 1.5 mm. This compares the rendered cork path with MuJoCo positions every 0.5 ms from 9 ms before each contact to 8.5 ms after. The [playback tests](../tests/badminton-playback.test.ts) check a smash against every solver tick, including the point outcome.
 
@@ -42,7 +46,10 @@ node scripts/train_singles.mjs artifacts/singles/fit.json artifacts/singles/poli
 node --import tsx scripts/validate_match.mjs artifacts/singles/pairs.json pairs 1
 node --import tsx scripts/validate_match.mjs artifacts/singles/game.json 21 1
 node scripts/validate_rally.mjs artifacts/singles/drills.json 12
+node scripts/validate_footwork.mjs artifacts/singles/footwork.json 12
 node --import tsx --test tests/badminton-{match,strokes,training,motion,rally,footwork,playback}.test.ts
 ```
+
+The game report records hashes of the simulation files in `measured`. A second run with the final source reproduced all 39 points and the full summary.
 
 The evaluators load the committed policy. Compare it with the training output before evaluating a refit. In `pairs` mode point index `i` uses seed `1 + 35179 * i`, server `(i >> 1) % 2` and right service on even indices. A scored game instead gives the next serve to the winner from the court corresponding to their score. The simulation records pelvis movement every 0.5 ms and measures shuttle velocity nine milliseconds after impact once the racket has separated.

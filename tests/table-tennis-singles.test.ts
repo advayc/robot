@@ -3,9 +3,11 @@ import test from 'node:test'
 import { Vector3 as V } from 'three'
 import {
   blade,
+  bounce,
   dt,
   edge,
   face,
+  fly,
   half,
   hit,
   onTable,
@@ -151,12 +153,65 @@ test('expedite interrupts only before 18 points and awards the receiver after 13
 test('paddle velocity drives the outgoing ball and stationary rubber loses energy', () => {
   const input = new V(-4.3, 0.9, 0.7)
   const aim = new V(7.9, -2.1, 1.4)
-  const { normal, speed } = stroke(input, aim)
+  const spin = new V()
+  const { normal, velocity } = stroke(input, aim, spin, new V(0, 84, -11))
   const output = input.clone()
-  hit(output, normal, speed)
+  hit(output, normal, velocity, spin)
   assert.ok(output.distanceTo(aim) < 1e-9)
-  hit(output, normal, 0)
+  hit(output, normal.clone().negate(), new V(), spin)
   assert.ok(output.length() < aim.length())
+})
+
+test('upward brushing creates topspin, the flight dips, and a spinning bounce exchanges momentum', () => {
+  const speed = new V(-5, 0, 0),
+    spin = new V()
+  hit(speed, new V(1, 0, 0), new V(2, 0, 4), spin)
+  assert.ok(spin.y > 100 && speed.x > 0 && speed.z > 0)
+  const flat = new V(0, 0, 1),
+    top = flat.clone(),
+    control = speed.clone()
+  for (let i = 0; i < 96; i++) {
+    fly(top, speed, spin)
+    fly(flat, control)
+  }
+  assert.ok(flat.z - top.z > 0.02)
+  for (const rate of [-100, 100, 180]) {
+    const v = new V(2, 0, -2)
+    const omega = new V(0, rate, 0)
+    const energy = () => v.lengthSq() + (2 / 3) * 0.02 ** 2 * omega.lengthSq()
+    const initial = energy()
+    bounce(new V(0, 0, surface), v, omega)
+    assert.ok(energy() < initial && v.z > 0)
+    assert.ok(Math.abs(omega.y - rate + 75 * (v.x - 2)) < 1e-10)
+    if (rate === 100) assert.equal(v.x, 2, 'rolling contact has no slip')
+    else assert.equal(v.x > 2, rate > 100)
+  }
+})
+
+test('drives load the trunk above planted hips and preserve subframe impact samples', () => {
+  const { rally } = new Match('rally', 5)
+  const turns = { Forehand: 0, Backhand: 0 }
+  let offGrid = 0
+  while (!rally.resolved && rally.time < 60) {
+    const hits = rally.ref.hits
+    rally.step()
+    for (const p of rally.players) {
+      const s = p.swing
+      if (!s || s.label === 'Serve') continue
+      const type = s.backhand ? 'Backhand' : 'Forehand'
+      if (Math.abs(s.time - rally.time - 0.15) < dt) {
+        turns[type] = Math.max(turns[type], Math.abs(p.torsoYaw - p.yaw))
+      }
+      assert.ok((p.leftFoot.y - p.rightFoot.y) * p.dir < 0.72)
+      assert.ok(1.1 - 0.32 * p.crouch > 0.85)
+    }
+    if (hits === rally.ref.hits) continue
+    if (Math.round(rally.time / dt) % 4) offGrid++
+    assert.ok(new V().fromArray(rally.trace).distanceTo(rally.ball) < 1e-6)
+    assert.ok(rally.spin.length() > 1)
+  }
+  assert.ok(rally.resolved && offGrid > 1)
+  assert.ok(turns.Backhand > 0.1 && turns.Forehand > 2 * turns.Backhand)
 })
 
 test('both servers toss vertically behind the line and move to sustained physical contacts on both ends', () => {

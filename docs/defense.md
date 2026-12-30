@@ -4,7 +4,7 @@ Call **Drive & kick** in [3v3 basketball](https://robots.advay.ca/arena) and wat
 
 The rotations draw on the [NBA film study of Toronto's baseline help and recovery](https://www.nba.com/news/schuhmann-film-study-raptors-defense). The [Nuggets film study](https://www.nba.com/news/finals-film-study-nuggets-defense-puts-them-one-win-away-from-a-championship) illustrates how a grounded closeout preserves a second defensive effort. Off the ball, defenders turn their shoulders to see both the ball and their assignment, following the [Jr. NBA defensive cues](https://jr.nba.com/faq/defense/).
 
-On a closeout the guard shortens the last steps, raises one hand and spreads the other arm across the passing lane. The guard can contest from the floor if still sprinting or too close to jump safely. A rotating defender at the rim raises both hands. The wrist solver and the ball collision test use the same palm targets. To approximate [NBA Rule 11](https://official.nba.com/rule-no-11-basket-interference-goaltending/), the hand collision test excludes banked shots, balls above the cylinder and descending balls above the rim. There is no whistle or automatic award of points.
+On a closeout the guard shortens the last steps, raises one hand and spreads the other arm across the passing lane. The guard can contest from the floor if still sprinting or too close to jump safely. A rotating defender at the rim raises both hands, spreading them and bending the elbows when a palm would enter the net. Players lean into the new direction on a cut and load their knees under braking. The wrist solver and the ball collision test use the same palm targets. To approximate [NBA Rule 11](https://official.nba.com/rule-no-11-basket-interference-goaltending/), the hand collision test excludes banked shots, balls above the cylinder and descending balls above the rim. There is no whistle or automatic award of points.
 
 ## Training
 
@@ -14,19 +14,19 @@ Each of 20 rounds tests 20 candidates against the same 25 openings, five per cal
 
 ## Full games
 
-The [evaluator](../scripts/evaluate-half-court.ts) uses a third seed range, runs both teams through rebounds and second chances and counts a basket only when the ball crosses the rim. The comparison covers the full change to defense and the faster kick-out pass. Each version completed all 100 games and showed every finish in each game. The two versions start at identical seeds but their possessions diverge after altered plays.
+The [evaluator](../scripts/evaluate-half-court.ts) uses a third seed range, runs both teams through rebounds and second chances and counts a basket only when the ball crosses the rim. The comparison includes the changes to defense, the faster kick-out pass and the later [movement changes](motion-court.md), including the timing of loose-ball pickups. Each version completed all 100 games and showed every finish in each game. The two versions start at identical seeds but their possessions diverge after altered plays.
 
-| Measure | [Previous game](https://github.com/advayc/vla-sim/blob/b0d57d3/training/half_court/games.json) | [New game](../training/half_court/games.json) |
+| Measure | [Previous game](https://github.com/advayc/robot/blob/b0d57d3/training/half_court/games.json) | [New game](../training/half_court/games.json) |
 | --- | ---: | ---: |
-| Mean distance to nearest defender on a wing catch | 2.127 m | 1.249 m |
-| Mean distance to nearest defender on a kick-out catch | 3.961 m | 1.942 m |
-| Made layups | 273/288 | 242/363 |
-| Made dunks | 208/233 | 204/244 |
-| Made kick-out threes | 91/225 | 72/236 |
-| Deflected threes | 95/577 | 38/612 |
-| Loose balls before a shot | 23 | 32 |
+| Mean distance to nearest defender on a wing catch | 2.127 m | 1.247 m |
+| Mean distance to nearest defender on a kick-out catch | 3.961 m | 1.944 m |
+| Made layups | 273/288 | 247/371 |
+| Made dunks | 208/233 | 203/243 |
+| Made kick-out threes | 91/225 | 70/242 |
+| Deflected threes | 95/577 | 42/617 |
+| Loose balls before a shot | 23 | 26 |
 
-The previous distances come from running the new evaluator on the old game. They measure horizontal body-center separation at the catch. A deflected shot can still score. Midrange jumpers remain easy at 156 makes in 204 attempts. Nearly every shot has a raised hand within 1.5 m. These assisted three-on-three games omit screens, fouls and independent joint balance, so the percentages should not be read as NBA estimates.
+The previous distances come from running the new evaluator on the old game. They measure horizontal body-center separation at the catch. A deflected shot can still score. Midrange jumpers remain easy at 162 makes in 204 attempts. Nearly every shot has a raised hand within 1.5 m. These assisted three-on-three games omit screens, fouls and independent joint balance, so the percentages should not be read as NBA estimates.
 
 ## Reproduce
 

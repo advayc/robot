@@ -1,3 +1,5 @@
+import type { Quaternion } from 'three'
+
 // Court coordinates in metres, +Z up. Player index/order stays fixed per game.
 export type Point = { x: number; y: number; z: number }
 export type Side = 0 | 1 // Blue, Coral
@@ -21,6 +23,8 @@ export interface AthletePose {
   rightFoot?: Point
   leftFootPitch?: number // positive toes down, about the sole centre
   rightFootPitch?: number
+  leftFootRoll?: number // independent bank while transferring weight into a dive
+  rightFootRoll?: number
   leftFootYaw?: number // absolute heading of the shoe, in radians
   rightFootYaw?: number
   out?: boolean // hidden when eliminated
@@ -30,6 +34,7 @@ export interface SportGame {
   court: { length: number; width: number; netHeight?: number }
   players: AthletePose[]
   ball: Point
+  ballRotation?: Quaternion // integrated on the simulation clock
   netted?: boolean // only a legal goal can stretch the inside of the net
   radius: number
   score: [number, number]

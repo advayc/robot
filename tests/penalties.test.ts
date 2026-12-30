@@ -208,6 +208,59 @@ test('a diving keeper blocks with the same moving palm used by the pose', () => 
     ball.advance(dive.parts, before.parts)
     assert.ok(ball.blocked && ball.velocity.x < 0)
     assert.equal(ball.crossing, null)
+    assert.equal(ball.parry?.side, sign)
+    const t = 49 * dt
+    const free = keeperPose(1, t, read).pose
+    const impact = keeperPose(1, t, read, undefined, { ...ball.parry!, elapsed: 8 * dt }).pose
+    const glove = sign < 0 ? 'leftHand' : 'rightHand'
+    assert.ok(impact[glove].x - free[glove].x > 0.035)
+  }
+})
+
+test('the support leg stays planted while impact slows the striking boot', () => {
+  for (const lift of [0.065, 0.21, 0.39]) {
+    const swing = { yaw: 0.2, lift, speed: 19.5 }
+    const free = (t: number) => kickerPose(0, t, swing)
+    const ball = new Ball()
+    ball.strike(toe(free(-dt)), toe(free(0)))
+    assert.ok(
+      ball.bootRecoil.clone().multiplyScalar(3.2).addScaledVector(ball.velocity, 0.43).length() < 1e-9,
+    )
+    for (let tick = 1; tick <= 35; tick++) {
+      const t = tick * dt
+      const contact = kickerPose(0, t, swing, gait, undefined, ball.bootRecoil)
+      assert.deepEqual(contact.leftFoot, free(t).leftFoot)
+      assert.ok(leg(contact, 'right').reach < 0.9226)
+      assert.ok(contact.rightFoot.z >= 0)
+      if (tick === 5) assert.ok(contact.rightFoot.x < free(t).rightFoot.x - 0.04)
+      if (tick >= 22) assert.deepEqual(contact.rightFoot, free(t).rightFoot)
+    }
+  }
+})
+
+test('the keeper steps, drives off the far leg, then leaves the ground without steering', () => {
+  for (const side of [-1, 1]) {
+    const near = side === 1 ? 'rightFoot' : 'leftFoot'
+    const far = side === 1 ? 'leftFoot' : 'rightFoot'
+    for (const z of [0.3, 2.2]) {
+      const at = (t: number) => keeperPose(1, t, { y: 3.2 * side, z, reaction: 0 }).pose
+      const set = at(0)
+      const step = at(0.04)
+      const plant = at(0.09)
+      assert.ok(step[near].z > 0.025)
+      assert.deepEqual(plant[far], set[far])
+      assert.equal(plant[near].z, 0)
+      assert.ok(plant[far].distanceTo(plant[near]) > 0.82)
+      assert.ok(at(0.13)[far].z > 0)
+      assert.deepEqual(plant[near], at(0.15)[near])
+      assert.ok(at(0.18)[near].z > 0)
+      for (let t = 0.18; t < 0.39; t += dt) {
+        const acceleration = at(t - dt)
+          .pelvis.add(at(t + dt).pelvis)
+          .addScaledVector(at(t).pelvis, -2)
+        assert.ok(acceleration.divideScalar(dt ** 2).distanceTo(new V(0, 0, -9.81)) < 1e-8)
+      }
+    }
   }
 })
 

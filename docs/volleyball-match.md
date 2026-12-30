@@ -6,7 +6,7 @@ The arena plays one game to 15. A team needs a two-point lead, including after 1
 
 The server tosses from its left hand and strikes with the right at the peak of a jump. Two wings cover the backcourt. The nearest wing predicts when the ball will fall to passing height, then accelerates toward that intercept. The middle normally sets to the other wing. If the middle digs a deflection, a wing takes the second touch. Attackers read the block before choosing a line or cross-court shot. The blocker's hands can redirect the ball into a new dig.
 
-[Flight](../src/arena/volleyball/flight.ts) integrates a 0.105 m radius ball at 120 Hz with 9.81 m/s² gravity and linear drag of 0.16 per second. A shot solver sets the outgoing velocity at impact. The ball flies freely between touches. A timed swing requires overlap with a reachable palm at impact. A block uses the ball's swept path through the step to detect contact with either hand. An unsuccessful reach leaves the incoming trajectory intact.
+[Flight](../src/arena/volleyball/flight.ts) integrates a 0.105 m radius ball at 120 Hz with 9.81 m/s² gravity and linear drag of 0.16 per second. A shot solver sets the outgoing velocity at impact. The ball flies freely between touches. A timed serve, spike or set requires overlap with a reachable palm. On blocks, digs and serve receptions the solver sweeps the ball against both moving palms and the distal 28 cm of each arm. It advances by a conservative estimate of the time needed to close the gap, then starts the return from the first detected contact. The reception and dig windows extend 120 ms either side of the planned time. An unsuccessful reach leaves the incoming trajectory intact.
 
 The game sweeps the flight segment against the net and antennas and interpolates the first floor contact before making a line call. A ball landing on a boundary is in. For this format a net collision stops the attack and ends the rally. There are no tape rollovers. The server receives a fresh ball between points.
 
@@ -16,7 +16,9 @@ The game sweeps the flight segment against the net and antennas and interpolates
 
 [Footwork](../src/arena/volleyball/footwork.ts) advances at the same 120 Hz as the ball. Each support sole holds its court position and heading while the other shoe lifts, turns and plants. The stride shortens on lateral cuts, and a defender can bend deeper to keep the planted ankle within reach. The separation of the boots drives the opposite arm swing.
 
-The last step finishes before takeoff. The knees extend into the ballistic arc and bend again on landing, matching the vertical speed of the pelvis at both transitions. The hitting leg folds farther back on serves and spikes. Blockers keep a more symmetric tuck. The right hand sweeps through the original impact target with a continuous velocity into the follow-through. Outgoing ball velocity still comes from the shot solver.
+The last step finishes before takeoff. The knees extend into the ballistic arc and bend again on landing, matching the vertical speed of the pelvis at both transitions. The hitting leg folds farther back on serves and spikes. The right shoulder loads behind the pelvis while the left arm reaches overhead. The torso then turns into the ball as the left arm tucks. The right hand accelerates over the last 130 ms of a spike or 150 ms of a serve, then brakes across the body. Outgoing ball velocity still comes from the shot solver. Ball rotation is visual and does not change that flight.
+
+The blocker raises both hands before pressing toward the net, then retracts them on descent. The defender brings the hands together for a quiet dig, extending farther on a serve reception. The setter bends into the catch position above the forehead, then extends both legs and arms. The [movement references](motion-net.md#volleyball) describe the human actions behind these distinctions. At match point the score changes immediately and play freezes after the athletes and ball settle.
 
 The [match tests](../tests/volleyball-match.test.ts) check the full seed 7 game for planted sole drift, shoe clearance and takeoff and landing continuity. They also check all three jump strokes from both sides of the net. These measurements describe the kinematic targets, without measuring ground reaction forces or dynamic balance.
 
@@ -41,13 +43,13 @@ The reward weights successful receives per serve at 40%, digs per spike at 43%, 
 | Measure | Initial positioning | Trained positioning |
 | --- | ---: | ---: |
 | Completed games | 40 | 40 |
-| Points | 1,045 | 1,088 |
-| Successful serve receptions | 86.79% | 99.17% |
-| Digs per 100 spikes | 42.52 | 46.05 |
-| Blocks per 100 spikes | 21.99 | 18.50 |
-| Contacts per point | 5.86 | 6.85 |
-| Longest rally in contacts | 28 | 29 |
-| Mean game time in simulated seconds | 240.95 | 277.77 |
-| Weighted reward | 0.5674 | 0.6262 |
+| Points | 1,126 | 1,088 |
+| Successful serve receptions | 96.71% | 99.72% |
+| Digs per 100 spikes | 53.90 | 61.47 |
+| Blocks per 100 spikes | 38.70 | 34.41 |
+| Contacts per point | 8.10 | 9.66 |
+| Longest rally in contacts | 58 | 66 |
+| Mean game time in simulated seconds | 309.73 | 339.59 |
+| Weighted reward | 0.6844 | 0.7217 |
 
-The trained formation returned more serves and dug more attacks per spike. Its block rate fell by 3.49 percentage points. The teams played longer rallies overall. Both sides used the same policy, so these measurements describe rally quality in self-play.
+The trained formation returned more serves and dug more attacks per spike. Its block rate fell by 4.29 percentage points. The teams played longer rallies overall. Both sides used the same policy, so these measurements describe rally quality in self-play.

@@ -10,9 +10,11 @@ The simulation runs at 120 Hz in metres. The spot sits at x = −11 and the goal
 
 As the right heel rises, the left arm opens out and the shoulders turn away from the hips. The planted leg brakes the run. The chest turns back, the right knee extends and the boot sweeps down and forward. The striker lands on the kicking foot and takes two shorter steps to slow down. At normal playback speed, the ball leaves the spot 1.75 seconds into the attempt.
 
-A sphere on the rotating boot transfers an impulse to the 430 g ball. The game requests a forward boot speed of 16.3–20.2 m/s before execution scatter. The resulting launch speed depends on the measured contact velocity, impact angle, effective striking mass and restitution. Missing contact leaves the ball still. Gravity, quadratic drag, turf friction and bounces govern free flight.
+A sphere on the rotating boot transfers an impulse to the 430 g ball. The game requests a forward boot speed of 16.3–20.2 m/s before execution scatter. The resulting launch speed depends on the measured contact velocity, impact angle, effective striking mass and restitution. The opposite impulse slows the 3.2 kg effective striking mass and the boot returns to its trained landing path over 180 ms. An air swing produces no such kickback. Gravity, quadratic drag, turf friction and bounces govern free flight.
 
-The keeper starts in a wide stance, observes the moving ball once after a seeded reaction delay and commits to a predicted interception. The keeper pushes sideways, reaches with both hands and folds the upper leg on landing. The collision capsules use the same shoulder mounts and joint solvers as the displayed G1. Four physics substeps per tick resolve contacts near the goal. A save or frame hit can rebound into the goal. The whole ball must cross the line inside the 7.32 m by 2.44 m opening.
+The keeper shifts weight between feet as the kicker runs up and sets before the strike. After a seeded reaction delay, the keeper observes the moving ball once and commits to an interception. On a dive the near shoe steps out, widening the stance from 69.2 to 83.1 cm. The far foot drives first and leaves the turf after 102 ms. The near foot supplies the remaining push until 157 ms. Vertical impulse varies with shot height. After takeoff the pelvis follows a ballistic arc until landing or contact, and the near hand leads the reach. The upper leg folds on landing.
+
+The collision capsules use the same shoulder mounts and joint solvers as the displayed G1. Four physics substeps per tick resolve contacts near the goal. The first impact bends the keeper’s trunk and, on an arm contact, displaces the struck hand according to the transferred momentum. The damped motion feeds back into the contact geometry, so another touch remains possible. A save or frame hit can rebound into the goal. The whole ball must cross the line inside the 7.32 m by 2.44 m opening.
 
 **Follow** starts behind the striker, moves toward the goal with the shot and holds on the keeper through rebounds. Once the game records the result, the striker pumps an arm after a goal or drops the shoulders after a miss. A diving keeper plants the lower palm on the turf and pushes the chest up. These assisted poses start after the decision so they cannot turn a save into a goal.
 
@@ -24,7 +26,7 @@ After a goal, contact with the rear, side or roof of the net compresses a damped
 - [Shan and colleagues, 2012, Figures 1–2](https://hrcak.srce.hr/file/139188#page=2) show how the non-kicking arm, trunk and kicking leg move together during loading and release. [Kellis and Katis, 2007](https://www.jssm.org/mobile/fulltextmobile.php?id=jssm-06-154.xml) describe the transfer of speed from thigh to lower leg and foot.
 - [Ibrahim and colleagues, 2019](https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2019.00015/full) studied how starting stance affects the keeper's push-off and dive.
 
-These studies informed motion targets and timing. The simulated robot has different proportions from the players. The controller uses scripted footfall times, assisted balance and inverse kinematics. It fits six movement parameters and learns how to aim the boot. Target selection, execution scatter and goalkeeper reactions follow programmed rules. The results measure this simulator only.
+The [movement analysis](motion-throw-kick.md) explains how to translate the observed sequence and stance widths to a G1. The keeper’s timing is compressed to fit a post-strike read. The controller uses scripted footfall times, assisted balance and inverse kinematics. It fits six movement parameters and learns how to aim the boot. Target selection, execution scatter and goalkeeper reactions follow programmed rules. The results measure this simulator only.
 
 ## Reproduce the runs
 
@@ -54,24 +56,24 @@ The knee measurements below use a centred 17 m/s swing with 0.2 radians of lift.
 | Kicking knee at impact     |                84.1° |               154.4° |
 | Support knee at impact     |                91.6° |               137.8° |
 | Clean test placement error |             2.531 mm |             0.718 mm |
-| Mean launch speed          |           85.11 km/h |           89.73 km/h |
-| Goals                      | 888 of 1,158 (76.7%) | 873 of 1,143 (76.4%) |
-| Saves                      |                  182 |                  183 |
+| Mean launch speed          |           85.11 km/h |           89.77 km/h |
+| Goals                      | 888 of 1,158 (76.7%) | 835 of 1,084 (77.0%) |
+| Saves                      |                  182 |                  162 |
 
 ## Full games
 
-All 100 games finished for seeds `8519 + 17011 * i`, with `i` from 0 through 99. Blue won 60 and Coral won 40. Forty-four games finished early, 29 ended on kick ten and 27 went to sudden death. Games lasted 6 to 42 kicks, or 21.34 to 142.04 simulated seconds.
+All 100 games finished for seeds `8519 + 17011 * i`, with `i` from 0 through 99. Blue won 57 and Coral won 43. Forty-two games finished early, 27 ended on kick ten and 31 went to sudden death. Games lasted 6 to 28 kicks, or 20.74 to 96.01 simulated seconds.
 
 | Final outcome | Kicks |
 | ------------- | ----: |
-| Goal          |   873 |
-| Saved         |   183 |
-| Wide          |    27 |
-| Over          |    16 |
-| Post          |    20 |
-| Crossbar      |    24 |
-| Total         | 1,143 |
+| Goal          |   835 |
+| Saved         |   162 |
+| Wide          |    25 |
+| Over          |    19 |
+| Post          |    17 |
+| Crossbar      |    26 |
+| Total         | 1,084 |
 
-The keeper touched 304 attempts, of which 121 still scored. The frame was struck on 92 attempts, including 32 goals. A single attempt can touch both. The table counts each kick once and gives a goal precedence over any earlier contact.
+The keeper touched 288 attempts, of which 126 still scored. The frame was struck on 99 attempts, including 33 goals. A single attempt can touch both. The table counts each kick once and gives a goal precedence over any earlier contact.
 
-A separate stress test used seeds `101 + 130019 * i` for `i` from 0 through 399. All 400 games ended with a winner across 4,549 kicks. The checks covered finite ball coordinates, turf height and fixed team ordering over 1,884,694 ticks. Every sudden-death game ended after a complete pair of kicks.
+A separate stress test used seeds `101 + 130019 * i` for `i` from 0 through 399. All 400 games ended with a winner across 4,462 kicks and 1,853,427 ticks. The checks covered finite ball coordinates, turf height and limb displacement. The largest keeper hand movement between 120 Hz ticks within an attempt was 10.25 cm. For 968 first contacts with an arm, the mean peak of the unbounded recoil term was 4.33 cm before reach and ground limits.

@@ -4,82 +4,82 @@
   "completed": 100,
   "includedAllFinishes": 100,
   "shotsByPlayer": [
-    217,
-    271,
-    272,
-    219,
-    238,
-    206
+    220,
+    281,
+    275,
+    214,
+    224,
+    221
   ],
   "physicsHz": 120,
-  "shortestS": 61.542,
-  "longestS": 169.15,
-  "looseBeforeShot": 32,
-  "offensiveReboundsOnMiss": 340,
-  "airborneReboundsAbove2_3m": 259,
-  "secondChanceShots": 277,
-  "kickOutShots": 236,
-  "kickOutMakes": 72,
+  "shortestS": 63.808,
+  "longestS": 160.275,
+  "looseBeforeShot": 26,
+  "offensiveReboundsOnMiss": 332,
+  "airborneReboundsAbove2_3m": 256,
+  "secondChanceShots": 269,
+  "kickOutShots": 242,
+  "kickOutMakes": 70,
   "defense": {
     "catches": [
       {
         "type": "wing",
-        "count": 1146,
-        "meanGapM": 1.249,
-        "within1_5m": 1145
+        "count": 1167,
+        "meanGapM": 1.247,
+        "within1_5m": 1167
       },
       {
         "type": "kick-out",
-        "count": 236,
-        "meanGapM": 1.942,
+        "count": 242,
+        "meanGapM": 1.944,
         "within1_5m": 0
       }
     ],
-    "shots": 1423,
-    "handUpWithin1_5m": 1416,
-    "airborneContests": 1187,
+    "shots": 1435,
+    "handUpWithin1_5m": 1428,
+    "airborneContests": 1200,
     "airborneFurtherThan2m": 1
   },
   "finishes": [
     {
       "name": "Jump shot",
       "attempts": 204,
-      "scored": 156,
+      "scored": 162,
       "blocked": 0,
-      "banked": 0,
+      "banked": 1,
       "meanReleaseHeightM": 2.624,
       "meanGatherToReleaseS": 0.458,
-      "meanElevationDeg": 53.229
+      "meanElevationDeg": 53.22
     },
     {
       "name": "Three-pointer",
-      "attempts": 612,
-      "scored": 234,
-      "blocked": 38,
+      "attempts": 617,
+      "scored": 236,
+      "blocked": 42,
       "banked": 0,
       "meanReleaseHeightM": 2.644,
       "meanGatherToReleaseS": 0.458,
-      "meanElevationDeg": 48.271
+      "meanElevationDeg": 48.274
     },
     {
       "name": "Layup",
-      "attempts": 363,
-      "scored": 242,
-      "blocked": 125,
-      "banked": 240,
+      "attempts": 371,
+      "scored": 247,
+      "blocked": 126,
+      "banked": 245,
       "meanReleaseHeightM": 2.815,
       "meanGatherToReleaseS": 0.558,
-      "meanElevationDeg": 51.746
+      "meanElevationDeg": 51.711
     },
     {
       "name": "Dunk",
-      "attempts": 244,
-      "scored": 204,
+      "attempts": 243,
+      "scored": 203,
       "blocked": 37,
-      "banked": 1,
-      "meanReleaseHeightM": 3.134,
+      "banked": 0,
+      "meanReleaseHeightM": 3.133,
       "meanGatherToReleaseS": 0.579,
-      "meanElevationDeg": -18.782
+      "meanElevationDeg": -18.595
     }
   ]
 }

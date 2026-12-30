@@ -1,5 +1,5 @@
 import { Vector3 as V } from 'three'
-import { clamp, gravity, limitY, type Robot } from './physics'
+import { airDrag, clamp, gravity, limitY, type Robot } from './physics'
 
 // Bounded parameters of the tactical controller. The same feedback code runs
 // for self-play, evaluation and presentation. No trajectory data is loaded.
@@ -58,51 +58,64 @@ export function chooseAttack(p: Robot, rivals: Robot[], policy: Policy, random: 
   }
 }
 
-// Intercept a moving target under gravity at the chosen *total* speed.
+// Estimate arrival on the initial ray. Under quadratic drag the distance
+// travelled is log(1 + k v t) / k. Integrate gravity against that decay for
+// the sag. This short prediction ignores gravity's effect on airspeed, while
+// the actual free ball updates airspeed at every substep.
+function arrivalAt(distance: number, speed: number) {
+  const x = airDrag * distance
+  const rate = airDrag * speed
+  const time = Math.expm1(x) / rate
+  const drop = (gravity * (Math.expm1(2 * x) - 2 * x)) / (4 * rate ** 2)
+  return { time, drop }
+}
+
+// Intercept a moving target at the chosen *total* speed.
 // Iterate the arrival time because the target lead also changes the range.
 export function aim(shot: Attack, policy: Policy, release: V, velocity: V, drive: number) {
   const { target, speed, height, offset } = shot
   const dx = target.pos.x - release.x
   const dy = target.pos.y - release.y + offset
-  let time = Math.hypot(dx, dy) / speed
-  for (let i = 0; i < 4; i++) {
+  let distance = Math.hypot(dx, dy)
+  for (let i = 0; i < 6; i++) {
+    const { time, drop } = arrivalAt(distance, speed)
     const lead = (time + drive) * policy.lead
     velocity.set(
       dx + clamp(target.velocity.x * lead, -0.72, 0.72),
       dy + clamp(target.velocity.y * lead, -1.1, 1.1),
-      height - release.z + (gravity * time ** 2) / 2,
+      height - release.z + drop,
     )
-    time = velocity.length() / speed
+    distance = velocity.length()
   }
-  velocity.divideScalar(time)
+  velocity.setLength(speed)
 }
 
 export function defend(p: Robot, ball: V, v: V, policy: Policy, random: () => number) {
   if (Math.abs(v.x) < 1) return
-  const time = (p.pos.x - ball.x) / v.x
-  if (time <= 0 || time > 0.56) return
-  const y = ball.y + time * v.y
-  const z = ball.z + time * v.z - 0.5 * gravity * time ** 2
+  const ray = (p.pos.x - ball.x) / v.x
+  if (ray <= 0 || ray > 0.56) return
+  const speed = v.length()
+  const { time, drop } = arrivalAt(ray * speed, speed)
+  if (time > 0.56) return
+  const y = ball.y + ray * v.y
+  const z = ball.z + ray * v.z - drop
   if (Math.abs(y - p.pos.y - p.velocity.y * time * 0.4) > 0.88 || z < 0 || z > 2.12) return
 
   // Aim both palms at the crossing *in front* of the chest. Once committed,
   // the receiver can't instantly switch to a dodge or chase a perturbed ball.
-  const arrival = time - 0.5 / Math.hypot(v.x, v.y)
+  const reach = ray - 0.5 / Math.hypot(v.x, v.y)
+  const arrival = arrivalAt(reach * speed, speed)
   const side = y - p.pos.y - 0.11 * p.velocity.y
   if (
     Math.abs(side) < policy.catchWidth &&
     z >= 0.76 &&
     z < 1.52 &&
-    arrival > 0.119 &&
+    arrival.time > 0.119 &&
     v.distanceTo(p.velocity) < 21.6 &&
     random() < 0.72
   ) {
     p.defense = 'catch'
-    p.pocket.set(
-      ball.x + v.x * arrival,
-      ball.y + v.y * arrival,
-      ball.z + v.z * arrival - (gravity * arrival ** 2) / 2,
-    )
+    p.pocket.set(ball.x + v.x * reach, ball.y + v.y * reach, ball.z + v.z * reach - arrival.drop)
     p.goal.set(p.pos.x, y, 0)
   } else if (z > 1.5 && time > 0.105) {
     p.defense = 'duck'

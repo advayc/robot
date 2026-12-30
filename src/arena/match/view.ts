@@ -106,6 +106,7 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
   canvas.dataset.players = String(athletes.length)
   canvas.dataset.physicsHz = '120'
   let last = -1
+  let phase = ''
   const delta = new V()
   return (frame: Frame, trace: boolean) => {
     const { clock, players } = frame
@@ -130,9 +131,10 @@ export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, g
     ground.material.opacity = 0.94 / (1 + z * 0.72)
     delta.sub(ball.position)
     const shift = delta.length()
-    const jump = elapsed < 0 || elapsed > 0.25 || shift > Math.max(1, elapsed * 42)
-    if (Math.hypot(delta.x, delta.y) > 0.0001 && !jump)
-      ball.rotateOnWorldAxis(delta.set(delta.y, -delta.x, 0).normalize(), (shift * 0.34) / game.radius)
+    const newServe = frame.phase === 'Service' && phase !== frame.phase
+    phase = frame.phase
+    const jump = newServe || elapsed < 0 || elapsed > 0.25 || shift > Math.max(1, elapsed * 42)
+    if (frame.ballRotation) ball.quaternion.copy(frame.ballRotation)
     if (!trace || jump) history.length = 0
     else if (elapsed > 0) {
       history.push(ball.position.clone())

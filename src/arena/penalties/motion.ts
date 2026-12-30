@@ -1,7 +1,7 @@
 import { Quaternion, Vector3 as V } from 'three'
 import type { AthletePose, Side } from '../match/contract'
 import { chain, yaw, pitch, shoulderMount, solveArm } from '../match/ik'
-import { dt, radius, spot, toeRadius, type Segment } from './physics'
+import { dt, radius, spot, toeRadius, type Segment, type Parry } from './physics'
 import gait from './gait.json'
 
 export type Swing = { yaw: number; lift: number; speed: number }
@@ -194,7 +194,14 @@ function rightBoot(t: number, { lift, speed }: Swing, g: Gait): Boot {
   return { sole: new V(x, y, z), heading, pitch: tilt }
 }
 
-export function kickerPose(team: Side, t: number, command: Swing, g: Gait = gait, reaction?: Reaction) {
+export function kickerPose(
+  team: Side,
+  t: number,
+  command: Swing,
+  g: Gait = gait,
+  reaction?: Reaction,
+  bootRecoil?: V,
+) {
   const left = leftBoot(t),
     right = rightBoot(t, command, g)
   const world = (v: V) => v.applyAxisAngle(upAxis, command.yaw).setX(v.x + spot)
@@ -299,6 +306,11 @@ export function kickerPose(team: Side, t: number, command: Swing, g: Gait = gait
   }
   const l = arm(1),
     r = arm(-1)
+  const rightFoot = world(right.sole)
+  // Equal and opposite impulse at contact. A critically damped response
+  // returns the boot to the trained landing path without moving the plant.
+  if (bootRecoil && t > 0 && t < 0.18)
+    rightFoot.addScaledVector(bootRecoil, t * Math.exp(-t / 0.042) * (1 - blend(t, 0.08, 0.18)))
   return {
     team,
     yaw: hips,
@@ -309,7 +321,7 @@ export function kickerPose(team: Side, t: number, command: Swing, g: Gait = gait
     pos: pelvis.clone().setZ(Math.max(0, pelvis.z - 1.13)),
     crouch: clamp((1.1 - pelvis.z) / 0.32),
     leftFoot: world(left.sole),
-    rightFoot: world(right.sole),
+    rightFoot,
     leftFootYaw: command.yaw + left.heading,
     rightFootYaw: command.yaw + right.heading,
     leftFootPitch: left.pitch,
@@ -336,22 +348,39 @@ export function readShot(pos: V, velocity: V, reaction: number, errorY: number, 
   }
 }
 
-export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reaction) {
+// Integral of a smooth velocity rise from zero to one. The two feet add
+// separate impulses, then neither can change the keeper's airborne velocity.
+function push(t: number, start: number, end: number) {
+  const d = end - start
+  const u = clamp((t - start) / d)
+  return d * u ** 3 * (1 - 0.5 * u) + Math.max(0, t - end)
+}
+
+export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reaction, parry?: Parry) {
   const age = read ? Math.max(0, t - read.reaction) : 0
   const y = read?.y ?? 0,
     z = read?.z ?? 1
   const side = Math.abs(y) > 0.7 ? Math.sign(y) : 0
   const reset = blend(reaction?.elapsed ?? 0, 0.18, 0.88)
   const reach = ease((age - 0.025) / 0.245) * (side ? 1 : 1 - reset)
-  // Start with a wide guard and accelerate across the line from the
-  // opposite foot. A continuous velocity ramp avoids jumping at push-off.
-  const guard = 0.248 + 0.027 * Math.sin(11 * t) * (1 - blend(t, -0.34, 0)) + 0.104 * blend(t, -0.36, 0)
-  const crouch = guard + 0.103 * blend(age, 0, 0.078)
+  // Set as the striker plants. Move the weight down before committing to a
+  // side, so a high and a low shot look identical until the read.
+  const guard = 0.248 + 0.027 * Math.sin(11 * t) * (1 - blend(t, -0.34, 0)) + 0.221 * blend(t, -0.36, 0)
+  const crouch = guard + 0.052 * blend(age, 0, 0.055)
   const standing = 1.1 - 0.32 * crouch
-  const launch = age < 0.128 ? (age * age) / 0.256 : age - 0.064
-  const speedZ = clamp(0.93 + (z - 0.95) * 1.26, 0, 2.42)
+  const farOff = 0.102
+  const stepDown = 0.078
+  const takeOff = 0.157
+  // Approximate the 2.7 : 1.2 lateral velocity contributions measured in
+  // elite keepers. The near leg steps out before it applies force.
+  const launch = (9 * push(age, 0, farOff) + 4 * push(age, stepDown, takeOff)) / 13
+  const offset = (9 * farOff + 4 * (stepDown + takeOff)) / 26
+  const flightAge = age - takeOff
+  const speedZ = clamp(0.76 + (z - 0.95) * 1.24, -0.42, 2.16)
+  const takeOffHeight = 0.948 + 0.036 * speedZ
   const landingHeight = 0.32
-  const landing = (speedZ + Math.sqrt(speedZ ** 2 + 19.62 * (standing - landingHeight))) / 9.81
+  const airTime = (speedZ + Math.sqrt(speedZ ** 2 + 19.62 * (takeOffHeight - landingHeight))) / 9.81
+  const landing = takeOff - offset + airTime
   const slide = Math.max(0, launch - landing)
   const travel = Math.min(launch, landing) + 0.115 * (1 - Math.exp(-slide / 0.115))
   const speedY = clamp((Math.abs(y) - 0.82) / 0.305, 1.35, 4.35)
@@ -361,18 +390,30 @@ export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reacti
   // brace the lower palm on the turf before pushing the chest upright.
   const braceDown = reset * blend(slide, 0, 0.19)
   const rise = blend(braceDown, 0.16, 1)
+  // Small alternating weight shifts follow the run-up. Settle between the
+  // feet before impact, with both shoes remaining level on the line.
+  const shuffle = Math.sin(3.6 * Math.PI * t) * (1 - blend(t, -0.38, -0.085))
   const roll =
+    0.037 * shuffle +
     side * (tilt * blend(age, 0.035, 0.375) + (1.51 - tilt) * blend(launch, 0.27, 0.51) - 0.68 * rise)
-  const lean = 0.165 * (1 - reach) + 0.16 * rise
-  const flight = (s: number) => standing + speedZ * s - 4.905 * s * s
-  const absorb = landing - 0.06
+  const give = parry ? parry.elapsed * Math.exp(-parry.elapsed / 0.068) : 0
+  const recoil = parry ? parry.recoil.x * give : 0
+  const lean = 0.165 * (1 - reach) + 0.16 * rise - (parry?.side ? 0.52 : 1.32) * recoil
+  const flight = (s: number) => takeOffHeight + speedZ * s - 4.905 * s * s
+  const absorb = airTime - 0.06
   const height =
-    launch <= absorb
-      ? flight(launch)
-      : track(launch, [absorb, flight(absorb), speedZ - 9.81 * absorb], [landing + 0.06, landingHeight])
+    flightAge < 0
+      ? track(age, [0.055, standing], [takeOff, takeOffHeight, speedZ])
+      : flightAge <= absorb
+        ? flight(flightAge)
+        : track(
+            flightAge,
+            [absorb, flight(absorb), speedZ - 9.81 * absorb],
+            [airTime + 0.06, landingHeight],
+          )
   const pelvis = new V(
-    side ? -0.93 * travel : -0.09 * reach,
-    side ? side * speedY * travel : y * 0.215 * reach,
+    (side ? -0.93 * travel : -0.09 * reach) + 0.22 * recoil,
+    0.046 * shuffle + (side ? side * speedY * travel : y * 0.215 * reach),
     side ? height + 0.135 * rise : standing + (z - 1) * 0.094 * reach,
   )
   const base = yaw(Math.PI).multiply(new Quaternion().setFromAxisAngle(xAxis, roll))
@@ -390,14 +431,18 @@ export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reacti
       radius: 0.12,
     },
   ]
-  const limb = (sign: number) => {
+  const limb = (sign: -1 | 1) => {
     const { shoulder } = shoulderMount(waist, spine, scale, -sign)
-    const hand = shoulder.clone().add(new V(-0.34, sign * 0.156, -0.366))
-    const target = new V(-0.74, y + sign * 0.145, z - sign * side * 0.145)
+    const hand = shoulder.clone().add(new V(-0.34, sign * 0.156, -0.366 + 0.042 * sign * shuffle))
+    const target = new V(-0.64, y + sign * 0.145, z - sign * side * 0.145)
     const rest = sign === side ? new V(-0.215, side * 0.618, 0.094) : new V(-0.427, side * 0.381, -0.138)
     const brace = sign === side ? blend(launch, landing - 0.155, landing + 0.045) : 0
     const extension = target.sub(shoulder).clampLength(0, 0.671).lerp(rest, Math.max(brace, settled))
-    hand.lerp(extension.add(shoulder), reach)
+    // Reach with the near hand first. The second hand tracks behind it.
+    const leading = side === sign ? ease((age - 0.014) / 0.238) : reach
+    hand.lerp(extension.add(shoulder), leading)
+    if (parry?.side === sign)
+      hand.addScaledVector(parry.recoil, give).sub(shoulder).clampLength(0, 0.671).add(shoulder)
     if (braceDown) {
       const support = sign === side
       const anchor = new V(
@@ -432,8 +477,16 @@ export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reacti
       .clone()
       .addScaledVector(right, sign * 0.11645 * scale)
       .addScaledVector(up, -0.13317 * scale)
-    const foot = new V(0, sign * 0.352, 0)
+    const foot = new V(0, sign * 0.346, 0)
+    let footRoll = 0
     if (side) {
+      const near = sign === side
+      if (near) {
+        const step = clamp(age / stepDown)
+        foot.y += side * 0.139 * ease(step)
+        foot.z = 0.034 * Math.sin(Math.PI * step) ** 2
+        if (step === 1) foot.z = 0
+      }
       // Let the upper leg fold as the hip rolls on to the turf.
       const tuck = sign === side ? 0 : blend(launch, 0.13, 0.39)
       const trail = hip
@@ -441,7 +494,7 @@ export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reacti
         .addScaledVector(up, -0.763 + 0.257 * tuck)
         .addScaledVector(right, sign * (0.092 - 0.16 * settled))
       trail.x += 0.147 * sign * side + 0.348 * tuck
-      foot.lerp(trail, sign === side ? blend(age, 0.074, 0.26) : blend(age, 0.041, 0.205))
+      foot.lerp(trail, near ? blend(age, takeOff, 0.314) : blend(age, farOff, 0.234))
       if (braceDown) {
         const floor = pelvis.clone()
         const support = sign === side
@@ -450,9 +503,13 @@ export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reacti
         floor.z = support ? 0.08 : 0.1
         foot.lerp(floor, braceDown)
       }
-      foot.z = Math.max(0.071 * Math.abs(up.y), foot.z)
+      const free = near ? blend(age, takeOff, 0.205) : blend(age, farOff, 0.15)
+      footRoll = roll * free
+      foot.z = Math.max(0.071 * Math.abs(Math.sin(footRoll)), foot.z)
     }
-    const shoe = base.clone().multiply(yaw(-sign * 0.09))
+    const shoe = yaw(Math.PI)
+      .multiply(new Quaternion().setFromAxisAngle(xAxis, footRoll))
+      .multiply(yaw(-sign * 0.09))
     const ankleOffset = new V(-0.031, 0, 0.0355).multiplyScalar(scale).applyQuaternion(shoe)
     const ankle = foot.clone().add(ankleOffset)
     const [knee] = chain(
@@ -463,14 +520,14 @@ export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reacti
       0.31757 * scale,
     )
     parts.push(
-      { a: shoulder, b: elbow, radius: 0.082 },
-      { a: elbow, b: hand, radius: 0.076 },
-      { a: hand, b: hand, radius: 0.115 },
+      { a: shoulder, b: elbow, radius: 0.082, arm: sign },
+      { a: elbow, b: hand, radius: 0.076, arm: sign },
+      { a: hand, b: hand, radius: 0.115, arm: sign },
       { a: hip, b: knee, radius: 0.105 },
       { a: knee, b: ankle, radius: 0.082 },
       { a: ankle, b: ankle.clone().add(new V(0.165, 0, 0).applyQuaternion(shoe)), radius: 0.056 },
     )
-    return { hand, elbow, foot }
+    return { hand, elbow, foot, footRoll }
   }
   const left = limb(-1),
     rightLimb = limb(1)
@@ -488,6 +545,8 @@ export function keeperPose(team: Side, t: number, read?: Read, reaction?: Reacti
     rightHand: rightLimb.hand,
     leftFoot: left.foot,
     rightFoot: rightLimb.foot,
+    leftFootRoll: left.footRoll,
+    rightFootRoll: rightLimb.footRoll,
   } satisfies AthletePose
   return { pose, parts }
 }

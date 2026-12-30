@@ -10,6 +10,7 @@ export const rim = 3.048,
 export const dt = 1 / 120,
   gravity = 9.81
 export const { mass, playerMass } = weights
+export const maxGripForce = 110
 
 // Mirror the observing player's half of the floor into the training frame.
 // The network commands newtons during palm contact. It never writes velocity.
@@ -50,7 +51,7 @@ export class Ball {
       .multiplyScalar(2450)
       .addScaledVector(speed.clone().sub(this.velocity), 78)
     force.z += mass * gravity
-    return force.clampLength(0, 110)
+    return force.clampLength(0, maxGripForce)
   }
 
   // Frictionless normal impulse against a moving body. Both receive momentum.

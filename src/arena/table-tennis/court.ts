@@ -248,10 +248,12 @@ export class Court {
     this.shadow.scale.setScalar(0.021 + 0.029 * (ball.z - this.shadow.position.z))
     this.shadow.material.opacity = over ? 0.42 : 0.18
     if (this.previous !== rally.feed || dt > 0) {
-      this.samples.set(rally.trace)
+      // The interpolated head and the latest measured impact can differ
+      // by several centimetres at 60 Hz. Keep both in the visible line.
+      this.samples.set(rally.trace.subarray(0, -3), 3)
       ball.toArray(this.samples, 0)
       this.trace.attributes.position.needsUpdate = true
-      this.trace.setDrawRange(0, rally.samples)
+      this.trace.setDrawRange(0, rally.samples ? Math.min(rally.samples + 1, this.samples.length / 3) : 0)
     }
     this.line.visible = trace
     this.updateShadows()

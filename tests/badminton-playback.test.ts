@@ -30,6 +30,32 @@ test('a slower worker still supplies evenly spaced display poses without extrapo
   }
 })
 
+test('a recurring 33 ms planning pause leaves enough buffered poses for smooth draws', () => {
+  for (const hz of [60, 120, 144]) {
+    const queue = new RallyPlayback()
+    let newest = 0,
+      previous = 0
+    for (let f = 0; f < 8 * hz; f++) {
+      const wallSeconds = f / hz
+      // A solve holds the last two 60 Hz draws every half second. The
+      // worker then delivers all the missed ticks together.
+      if (f % (hz / 2) < hz / 2 - Math.round(hz / 30)) {
+        while (newest < Math.floor(120 * wallSeconds))
+          queue.push({ time: ++newest / 120, wallSeconds } as Frame)
+      }
+      const pose = queue.sample(1000 + wallSeconds * 1000, 1)
+      if (!pose) continue
+      const { a, b, fraction } = pose
+      const time = a.time + (b ? (b.time - a.time) * fraction : 0)
+      if (wallSeconds >= 2) {
+        assert.ok(Math.abs((time - previous) * hz - 1) < 0.11, 'a stall or jump in playback')
+        assert.ok(time <= newest / 120 && time > newest / 120 - 0.065)
+      }
+      previous = time
+    }
+  }
+})
+
 test('the trail goes through the actual hit and blur follows only the outbound flight', () => {
   const frame = (time: number, y: number, episodes: number) =>
     ({ time, geomPos: new Float64Array([0, y, 0]), result: { ...emptyResult(), episodes } }) as Frame

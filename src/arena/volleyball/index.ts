@@ -1,3 +1,5 @@
+import { Vector3 as V } from 'three'
+import { BallSpin } from '../match/spin'
 import type { Point, Side, SportGame } from '../match/contract'
 import {
   advance,
@@ -16,12 +18,20 @@ import {
   timeAtX,
   won,
 } from './flight'
-import { Athlete, atPalm, contactFraction, type Stroke } from './motion'
+import { mix, ramp } from './footwork'
+import { Athlete, atPalm, type Stroke } from './motion'
 import trained from './policy.json'
 
 export type Policy = typeof trained
 type Attempt = { player: Athlete; kind: Stroke; tick: number }
-type Contact = { kind: Stroke; player: number; tick: number; position: Point; velocity: Point }
+type Contact = {
+  kind: Stroke
+  player: number
+  tick: number
+  fraction: number
+  position: Point
+  velocity: Point
+}
 const teams = ['Blue', 'Coral']
 const seconds = (t: number) => Math.round(t / dt)
 
@@ -30,11 +40,13 @@ export function createGame(seed: number): SportGame {
 }
 
 export class Volleyball implements SportGame {
+  private readonly spin = new BallSpin(radius)
+  readonly ballRotation = this.spin.rotation
   readonly court = court
   readonly radius = radius
   readonly players = Array.from({ length: 6 }, (_, id) => new Athlete(id < 3 ? 0 : 1, id))
   readonly score: [number, number] = [0, 0]
-  readonly ball = point()
+  ball = point()
   velocity = point()
   winner: Side | null = null
   phase = 'Service'
@@ -60,6 +72,8 @@ export class Volleyball implements SportGame {
   private touchesInRally = 0
   private readyAt = 0
   private tossAt = 0
+  private liftFrom = point()
+  private liftTo = point()
   private lastTeam: Side = 0
   private rng: number
 
@@ -108,9 +122,16 @@ export class Volleyball implements SportGame {
   }
 
   private hold() {
+    this.spin.omega.set(0, 0, 0)
+    this.ballRotation.identity()
     const server = this.slot(this.serving, 1)
     const f = facing(this.serving)
-    Object.assign(this.ball, point(server.pos.x + 0.41 * f, server.pos.y + 0.16 * f, 1.34))
+    // Retire the dead ball where it stopped. The replacement arrives on the
+    // open palm and rises with it to the same release point as the first serve.
+    this.liftTo = point(server.pos.x + 0.41 * f, server.pos.y + 0.16 * f, 1.34)
+    const palm = server.leftHand
+    this.liftFrom = this.tick ? point(palm.x, palm.y, palm.z + 0.13) : this.liftTo
+    this.ball = { ...this.liftFrom }
     this.velocity = point()
     this.lastTeam = this.serving
     this.tossAt = this.tick + seconds(0.5)
@@ -253,15 +274,24 @@ export class Volleyball implements SportGame {
     this.receive(other(player.team), 'Dig')
   }
 
-  private hit(player: Athlete, kind: Stroke) {
+  private hit(player: Athlete, kind: Stroke, fraction = 1) {
+    if (fraction < 1) {
+      const before = this.previous,
+        ball = this.ball
+      ball.x = before.x + (ball.x - before.x) * fraction
+      ball.y = before.y + (ball.y - before.y) * fraction
+      ball.z = before.z + (ball.z - before.z) * fraction
+    }
     this.attempt = null
     if (kind !== 'Spike') this.blocker = null
+    const incoming = new V().copy(this.velocity)
     const previous = this.lastContact
     this.lastTeam = player.team
     this.lastContact = {
       kind,
       player: player.id,
       tick: this.tick,
+      fraction,
       position: { ...this.ball },
       velocity: point(),
     }
@@ -289,11 +319,24 @@ export class Volleyball implements SportGame {
         break
     }
     this.lastContact.velocity = { ...this.velocity }
+    // A single hand brushes the ball during the overhead swing. The
+    // two-handed pass and set instead use the centre of the platform.
+    const drive = kind === 'Serve' || kind === 'Spike'
+    const hand = new V().copy(player.rightHand)
+    const before = new V().copy(player.previousRight)
+    if (!drive) {
+      hand.lerp(player.leftHand, 0.5)
+      before.lerp(player.previousLeft, 0.5)
+    }
+    const surface = hand.clone().sub(before).divideScalar(dt)
+    const normal = new V().copy(this.ball).sub(before.lerp(hand, fraction)).normalize()
+    const impulse = incoming.distanceTo(this.velocity)
+    this.spin.strike(normal, surface.sub(incoming), impulse, drive ? 0.32 : 0.12)
   }
 
   private award(team: Side, reason: string) {
     this.score[team]++
-    this.phase = won(this.score, team) ? 'Match won' : 'Point'
+    this.phase = 'Point'
     this.detail = `${teams[team]} · ${reason}`
     this.attempt = null
     this.blocker = null
@@ -301,7 +344,8 @@ export class Volleyball implements SportGame {
     if (this.serving !== team) this.rotation[team] = (this.rotation[team] + 1) % 3
     this.serving = team
     if (won(this.score, team)) {
-      this.winner = team
+      // Brake on the ground, retaining the current jump and follow-through.
+      for (const p of this.players) p.reactAt = Infinity
       return
     }
     this.readyAt = this.tick + seconds(2.42)
@@ -350,21 +394,26 @@ export class Volleyball implements SportGame {
     }
     const b = this.blocker
     if (b && this.lastContact?.kind === 'Spike' && ball.x * facing(b.team) < 0) {
-      const fraction = Math.min(
-        contactFraction(before, ball, b.leftHand),
-        contactFraction(before, ball, b.rightHand),
-      )
+      const fraction = b.intercept(before, ball)
       if (fraction <= 1) {
-        ball.x = before.x + (ball.x - before.x) * fraction
-        ball.y = before.y + (ball.y - before.y) * fraction
-        ball.z = before.z + (ball.z - before.z) * fraction
         if (this.attempt) this.attempt.player.action = null
-        this.hit(b, 'Block')
+        this.hit(b, 'Block', fraction)
         return
       }
-      if (Math.abs(ball.x) > 0.6) this.blocker = null
+      if (Math.abs(ball.x) > 1.05) this.blocker = null
     }
     const pending = this.attempt
+    if (pending && (pending.kind === 'Receive' || pending.kind === 'Dig')) {
+      // Keep the platform live either side of the planned instant. A
+      // moving forearm can meet a fast spike between two 120 Hz samples.
+      const offset = this.tick - pending.tick
+      if (offset > seconds(0.12)) this.attempt = null
+      else if (offset >= -seconds(0.12)) {
+        const t = pending.player.intercept(before, ball)
+        if (t <= 1) this.hit(pending.player, pending.kind, t)
+      }
+      return
+    }
     if (pending && this.tick === pending.tick) {
       const { player, kind } = pending
       const right = atPalm(ball, player.rightHand)
@@ -379,15 +428,41 @@ export class Volleyball implements SportGame {
     this.velocity.z = Math.abs(this.velocity.z) * 0.49
     this.velocity.x *= 0.26
     this.velocity.y *= 0.26
+    // A rebound below 2 mm would otherwise repeat indefinitely at 120 Hz.
+    if (this.velocity.z <= 0.18) this.velocity = point()
+    this.spin.ground(this.velocity, this.velocity.z)
+  }
+
+  private recover() {
+    if (this.ball.z > radius || this.velocity.z !== 0) {
+      advance(this.ball, this.velocity)
+      if (this.ball.z <= radius) this.bounce()
+    }
+    if (!won(this.score, this.serving) || this.ball.z > radius || this.velocity.z !== 0) return
+    if (this.players.some((p) => p.action || p.leftFoot.z || p.rightFoot.z || p.vx || p.vy)) return
+    this.phase = 'Match won'
+    this.winner = this.serving
   }
 
   private animate() {
-    for (const p of this.players)
-      p.pose(this.clock, this.ball, this.tick < this.tossAt && p === this.slot(this.serving, 1))
+    const server = this.tick < this.tossAt ? this.slot(this.serving, 1) : null
+    if (server) {
+      const t = ramp((this.tick - this.readyAt) / seconds(0.3))
+      this.ball.x = mix(this.liftFrom.x, this.liftTo.x, t)
+      this.ball.y = mix(this.liftFrom.y, this.liftTo.y, t)
+      this.ball.z = mix(this.liftFrom.z, this.liftTo.z, t)
+    }
+    for (const p of this.players) p.pose(this.clock, this.ball, p === server)
+    if (server) {
+      // Follow the reachable hand even if a turning shoulder limits the lift.
+      const palm = server.leftHand
+      Object.assign(this.ball, point(palm.x, palm.y, palm.z + 0.13))
+    }
   }
 
   step() {
     if (this.winner !== null) return
+    this.spin.step(dt)
     ++this.tick
     for (const p of this.players) p.move(this.clock)
     for (let i = 0; i < 6; i += 3) {
@@ -398,9 +473,7 @@ export class Volleyball implements SportGame {
     if (this.tick === this.readyAt) this.hold()
     if (this.tick === this.tossAt) this.toss()
     this.animate()
-    if (this.tick < this.readyAt) {
-      advance(this.ball, this.velocity)
-      if (this.ball.z <= radius) this.bounce()
-    } else if (this.tick > this.tossAt) this.liveBall()
+    if (this.phase === 'Point') this.recover()
+    else if (this.tick > this.tossAt) this.liveBall()
   }
 }

@@ -21,8 +21,8 @@ export class Shuffle {
     const yaw = dir > 0 ? 0 : Math.PI
     this.leftFootYaw = yaw + 0.14
     this.rightFootYaw = yaw - 0.18
-    this.leftFoot.set(dir * 0.06, dir * 0.29, 0).add(pos)
-    this.rightFoot.set(-dir * 0.06, -dir * 0.29, 0).add(pos)
+    this.leftFoot.set(dir * 0.06, dir * 0.251, 0).add(pos)
+    this.rightFoot.set(-dir * 0.06, -dir * 0.251, 0).add(pos)
   }
 
   step(pos: V, velocity: V, goal: V, timeToContact: number, stagger: number) {
@@ -35,16 +35,24 @@ export class Shuffle {
         0.137 - 0.014 * velocity.length(),
         timeToContact > 0 ? timeToContact - 0.012 : Infinity,
       )
-      const ahead = this.duration * 1.48
-      const x = pos.x + velocity.x * ahead + MathUtils.clamp(goal.x - pos.x, -0.144, 0.144)
-      const y = pos.y + velocity.y * ahead + MathUtils.clamp(goal.y - pos.y, -0.144, 0.144)
+      // Forecast to the middle of support, allowing the player to brake.
+      // Adding an entire step of velocity to an already-near target made
+      // the outside foot overshoot, then snap back to its original spot.
+      const ahead = this.duration * 1.42
+      const lead = (v: number, gap: number) => {
+        const coast = v * Math.min(ahead, Math.abs(v) / (2 * 8.7))
+        const adjust = MathUtils.clamp(gap - coast, -0.154, 0.154)
+        return coast + adjust
+      }
+      const x = pos.x + lead(velocity.x, goal.x - pos.x)
+      const y = pos.y + lead(velocity.y, goal.y - pos.y)
       const leading = dir * (y - (leftFoot.y + rightFoot.y) * 0.5)
       const width = dir * (leftFoot.y - rightFoot.y)
-      const left = width > 0.63 ? leading < 0 : leading > 0
+      const left = width > 0.565 ? leading < 0 : leading > 0
       const side = left ? dir : -dir
       const swing = left ? leftFoot : rightFoot
       const support = left ? rightFoot : leftFoot
-      const span = MathUtils.clamp((y - support.y) * side + 0.29, 0.385, 0.867)
+      const span = MathUtils.clamp((y - support.y) * side + 0.251, 0.385, 0.719)
       this.to.set(x + side * stagger, support.y + span * side, 0)
       if (swing.distanceTo(this.to) < 0.136) return
       this.to
@@ -57,7 +65,8 @@ export class Shuffle {
     }
     const u = Math.min(1, (this.elapsed += dt) / this.duration)
     this.moving.lerpVectors(this.from, this.to, u * u * (3 - 2 * u))
-    this.moving.z = 0.048 * Math.sin(Math.PI * u) ** 2
+    const length = this.to.distanceTo(this.from)
+    this.moving.z = (0.018 + 0.058 * length) * Math.sin(Math.PI * u) ** 2
     if (u === 1) {
       this.moving.copy(this.to)
       this.moving = undefined

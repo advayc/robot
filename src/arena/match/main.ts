@@ -56,13 +56,12 @@ async function start() {
     ticks = 0,
     lag = 0,
     request = 0
+  // A live view interpolates one tick behind the solver. Replay ends at
+  // this same fractional position, even if its final frame lands between ticks.
+  const presented = () => history.presented(lag, game.winner !== null)
   function paint() {
     const reviewing = cursor >= 0
-    const shown = reviewing
-      ? history.sample(cursor)
-      : game.winner === null
-        ? history.sample(history.length - 2 + lag)
-        : game
+    const shown = history.sample(reviewing ? cursor : presented())
     canvas.dataset.displayTime = shown.clock.toFixed(6)
     render(shown, trace.checked)
     updateAttempts()
@@ -94,7 +93,7 @@ async function start() {
     }
     play.disabled = done && !reviewing
     reset.disabled = false
-    replay.disabled = history.length < 2 || reviewing
+    replay.disabled = presented() <= 0 || reviewing
     const text = reviewing ? 'Exit replay' : running ? 'Pause' : ticks ? 'Resume' : 'Play'
     if (play.textContent !== text) play.textContent = text
   }
@@ -104,7 +103,7 @@ async function start() {
     last = now
     if (reviewing) {
       cursor += dt * 60
-      if (cursor >= history.length - 1) cursor = -1
+      if (cursor >= presented()) cursor = -1
     } else {
       lag += dt * (slow.checked ? 60 : 120)
       while (lag >= 1) {

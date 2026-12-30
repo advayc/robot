@@ -32,7 +32,9 @@ const grips = [-1, 1].map((side) =>
 )
 const contest = [-1, 1].map((side) => handPose(new V(0.085, 0, 1), new V(1, 0, -0.085), side))
 const contestPalm = new V(0.171, 0, 0).applyQuaternion(contest[0])
-const over = handPose(new V(1, 0.16, -0.26), new V(0.1, 0.08, -1))
+const over = [-1, 1].map((side) =>
+  handPose(new V(1, -side * 0.16, -0.26), new V(0.1, -side * 0.08, -1), side),
+)
 const pocket = handPose(new V(0.46, 0.84, 0.2), new V(0.34, -0.05, 1))
 const set = handPose(new V(-0.53, 0.13, 0.87), new V(0.84, 0.11, 0.52))
 const push = handPose(new V(-0.08, 0.04, 1), new V(1, 0.04, 0.08))
@@ -122,9 +124,20 @@ export class Athlete {
       7.2,
     )
     const low = this.dribbleLean
+    // When turning out of traffic, a live bounce can cross the midline.
+    // Let the near hand receive it and follow it back to the other side.
+    const cross = this.handling * ease((hand.y + 0.13) / 0.34)
+    // A bounce can return behind the hip during an accelerating drive.
+    // Take the shoulder back with it, or lean over a long forward bounce.
+    const scoop = this.handling * low * Math.max(-1, Math.min(1, (hand.x - 0.31) / 0.29))
     const pressure = 0.44 * p.passLoad + 0.41 * p.receiving
     const rate = p.vertical > 0 || p.lift ? 14 : 8.2
-    this.flex = fade(this.flex, Math.max(p.bend, p.landingBend, pressure, 0.59 * low), rate)
+    const stretch = this.handling * ease((hand.x - 0.43) / 0.26)
+    this.flex = fade(
+      this.flex,
+      Math.max(p.bend, p.landingBend, pressure, (0.59 + 0.28 * stretch) * low),
+      rate,
+    )
     const wristLimit = dt * 16.5
     const accelerating = p.passLoad > 0 || p.lift > 0 || p.runningGather > 0 || p.board > 0
     const swingLimit = dt * (accelerating ? 26 : 16.5)
@@ -133,17 +146,37 @@ export class Athlete {
     // counter-swing for forward sprints.
     const slide = guard * Math.abs(travel.y)
     const counter = gait * (1 - 0.83 * slide)
+    // During a cut the support force tilts toward the new path. Let the
+    // knees absorb braking while the chest rotates independently to track
+    // the play. Blend out as a planted or jumping hand takes priority.
+    const free = 1 - Math.max(p.lift, p.receiving, p.board, p.contest, p.passLoad, p.drive)
+    const load = p.acceleration
+      .clone()
+      .applyAxisAngle(up, -p.yaw)
+      .multiplyScalar(free / 9.81)
+      .clampLength(0, 1)
+    const brake = Math.max(0, -load.dot(travel))
     const crouch =
       0.05 +
       0.087 * guard +
       0.039 * slide +
       0.245 * this.flex +
       0.079 * moving +
+      0.051 * brake +
       0.039 * this.handling -
       0.04 * p.lift
     const hip = new V(
-      -0.105 * this.flex - 0.032 * guard + 0.055 * p.passFollow + 0.032 * low,
-      -0.026 * gait + 0.012 * sway + 0.055 * this.catchTurn - 0.042 * low,
+      -0.105 * this.flex -
+        0.032 * guard +
+        0.055 * p.passFollow +
+        0.032 * low +
+        0.033 * load.x +
+        0.079 * scoop,
+      -0.026 * gait +
+        0.012 * sway +
+        0.055 * this.catchTurn -
+        0.042 * low * (1 - 2 * cross) +
+        0.044 * load.y,
       1.265 - crouch + p.jump + 0.025 * p.board + 0.005 * sway - 0.035 * moving * (2 * gait * gait - 1),
     )
     const base = yaw(turn + 0.132 * gait + 0.14 * p.drive + 0.18 * this.catchTurn)
@@ -158,7 +191,7 @@ export class Athlete {
     }
     // Let momentum carry the hips through the basket while keeping the
     // visor back from the front iron until the player is below it.
-    const recoil = p.dunk * p.lift * (0.106 + 0.197 * p.follow)
+    const recoil = p.dunk * p.lift * (0.066 + 0.237 * p.follow)
     const overhead = p.board * ease((hand.z - p.jump - 1.57) / 0.43)
     const tuck = ease((p.reach - p.board) / 0.2) * ease(p.board / 0.2)
     const lean = Math.max(-0.25, Math.min(0.25, 0.56 * hand.x)) * overhead * (1 - tuck) - 0.055 * tuck
@@ -172,16 +205,22 @@ export class Athlete {
       .multiply(
         new T.Quaternion().setFromAxisAngle(
           new V(1, 0, 0),
-          -0.11 * moving * travel.y - tilt + 0.14 * low - 0.053 * p.drive,
+          -0.07 * moving * travel.y -
+            0.192 * load.y -
+            tilt +
+            0.14 * low * (1 - 2 * cross) -
+            0.053 * p.drive,
         ),
       )
       .multiply(
         pitch(
           0.082 +
-            0.19 * moving * travel.x +
+            0.135 * moving * travel.x +
+            0.178 * load.x +
             0.19 * guard +
             0.29 * this.flex +
             0.142 * low +
+            0.212 * scoop +
             0.09 * p.passFollow -
             0.094 * p.lift +
             0.016 * sway -
@@ -247,7 +286,9 @@ export class Athlete {
       const block = raised ? ease((p.contest - 0.28) / 0.47) : 0
       if (block) idle.lerp(new V(...raisedHand(p, side)).sub(contestPalm), block)
       const lift = right ? p.lift : 0.52 * p.lift
-      const reach = right ? p.reach : p.reach * (1 - this.handling)
+      const reach =
+        p.reach *
+        (right ? 1 - ease((cross - 0.52) / 0.48) : 1 - this.handling + Math.min(this.handling, 2 * cross))
       const aim = hand.clone()
       // Release the guide hand at the catch point as the ball crosses to
       // the dribbling side. Chasing it pulls the elbow through the jersey.
@@ -264,8 +305,11 @@ export class Athlete {
           .slerp(set, ease((p.lift - 0.24) / 0.44))
           .slerp(push, ease((p.lift - 0.77) / 0.23) * ease((aim.x - 0.35) / 0.12) * (1 - p.drive))
           .slerp(dunk, p.dunk)
-          .slerp(over, this.handling)
-      } else palm.slerp(guide, ease((p.lift - 0.16) / 0.59))
+          .slerp(pitch(p.dribbleWrist).multiply(over[index]), this.handling)
+      } else
+        palm
+          .slerp(guide, ease((p.lift - 0.16) / 0.59))
+          .slerp(pitch(p.dribbleWrist).multiply(over[index]), cross)
       if (overhead) {
         const fingers = aim
           .clone()
@@ -295,7 +339,7 @@ export class Athlete {
       // Avoid a fully folded elbow as a loose rebound passes the shoulder.
       wrist.x = Math.max(
         wrist.x,
-        shoulder.x + 0.099 - 0.46 * overhead - 0.082 * block - 0.23 * low - 0.16 * this.handling,
+        shoulder.x + 0.099 - 0.46 * overhead - 0.082 * block - 0.23 * low - 0.29 * this.handling,
       )
       if (!fresh) {
         // A shot-blocker's arm travels up with the body. Limit the reach

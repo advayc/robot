@@ -14,6 +14,7 @@ import smash from '../../reports/sports/badminton-learning/rally/smash-fit.json'
 
 import defense from '../../training/half_court/defense-report.json'
 import singles from '../../reports/sports/badminton-learning/rally/singles-fit.json'
+import matches from '../../reports/sports/table-tennis/matches.json'
 import drives from '../../reports/sports/table-tennis/drive.json'
 import volleyball from '../arena/volleyball/training.json'
 import dodgeball from '../arena/dodgeball/report.json'
@@ -56,8 +57,7 @@ const runs: Record<string, Series[]> = {
       selected: drives.sessions.length,
       note: 'Mean distance from the landing target over 2,048 test shots. The model estimates how much lift offsets air drag. Lower is better.',
       photo: 'table-tennis',
-      finding:
-        'Over 32 best-of-three matches, the new drives averaged 10.59 hits per rally. The original aiming rule averaged 7.36.',
+      finding: `Across ${matches.trained.completed} best-of-three matches per controller, rallies averaged ${matches.trained.meanHits.toFixed(2)} contacts with the learned aiming correction and ${matches.baseline.meanHits.toFixed(2)} without it. Both runs include spin.`,
     },
     {
       name: 'Basketball · Defense loss',
@@ -67,8 +67,7 @@ const runs: Record<string, Series[]> = {
       selected: defense.selected.round,
       note: 'Each round faces the same 100 opening plays. Points allowed, poor spacing and mistimed contests raise the loss. Lower is better.',
       photo: 'basketball',
-      finding:
-        'The nearest defender closed to 1.94 m on kick-out catches, down from 3.96 m across 100 games.',
+      finding: `Across ${games.games} games, the nearest defender was an average of ${games.defense.catches.find((c) => c.type === 'kick-out')!.meanGapM.toFixed(2)} m from the receiver when a kick-out pass arrived.`,
     },
     {
       name: 'Badminton · Court depth',
@@ -87,8 +86,7 @@ const runs: Record<string, Series[]> = {
       selected: volleyball.training.rounds,
       note: 'Distance behind the net where backcourt defenders prepare for the spike. Each round tests 12 sets of positions in full games.',
       photo: 'volleyball',
-      finding:
-        'The six players learn where to wait for serves, how far to shift with the set and when to cover the line.',
+      finding: `In ${volleyball.heldOut.trained.games} held-out games per controller, the trained team positioning led to ${volleyball.heldOut.trained.contactsPerPoint.toFixed(2)} contacts per point, up from ${volleyball.heldOut.baseline.contactsPerPoint.toFixed(2)} with the starting positions.`,
     },
     {
       name: 'Dodgeball · Throwing position',

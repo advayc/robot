@@ -356,51 +356,51 @@
       "seed": "8519 + 17011 * i",
       "games": 100,
       "wins": [57, 43],
-      "rounds": 411,
-      "shortestS": 67.625,
-      "longestS": 276.925,
-      "meanS": 154.1889,
+      "rounds": 397,
+      "shortestS": 77.5333,
+      "longestS": 298.075,
+      "meanS": 166.2061,
       "totals": {
-        "throws": 3521,
-        "hits": 1519,
-        "catches": 253,
-        "dodges": 1746,
-        "misses": 1749,
-        "recoveries": 2926,
-        "fakes": 1071,
-        "Skimmer": 817,
-        "Sidearm": 558,
-        "Overhand": 2146,
-        "slip": 2438,
-        "jump": 387,
-        "duck": 586,
-        "catch": 361
+        "throws": 3784,
+        "hits": 871,
+        "catches": 770,
+        "dodges": 2139,
+        "misses": 2143,
+        "recoveries": 2822,
+        "fakes": 1119,
+        "Skimmer": 901,
+        "Sidearm": 576,
+        "Overhand": 2307,
+        "slip": 1985,
+        "jump": 444,
+        "duck": 802,
+        "catch": 801
       },
       "motion": {
-        "overhandMeanMps": 22.3696,
-        "overhandMinMps": 21.0359,
-        "overhandMaxMps": 23.6849,
-        "oppositeFootPlants": 3521,
+        "overhandMeanMps": 22.3939,
+        "overhandMinMps": 21.036,
+        "overhandMaxMps": 23.6848,
+        "oppositeFootPlants": 3784,
         "maxHandVelocityErrorMps": 0,
         "maxBallVelocityErrorMps": 0,
-        "meanFirstFollowThroughMps": 12.8325,
-        "groundedFootTicks": 9390342,
+        "meanFirstFollowThroughMps": 12.8245,
+        "groundedFootTicks": 15780005,
         "maxGroundedFootTravelM": 0
       }
     },
     "versusBaseline": {
       "seed": "31000001 + 37003 * floor(i / 2), alternating sides",
       "games": 100,
-      "trainedWins": 93,
-      "trainedRounds": 288,
-      "opponentRounds": 87
+      "trainedWins": 97,
+      "trainedRounds": 296,
+      "opponentRounds": 58
     },
     "versusPressOnly": {
       "seed": "31000001 + 37003 * floor(i / 2), alternating sides",
       "games": 100,
       "trainedWins": 69,
-      "trainedRounds": 249,
-      "opponentRounds": 164
+      "trainedRounds": 240,
+      "opponentRounds": 162
     }
   }
 }

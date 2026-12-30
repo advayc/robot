@@ -28,6 +28,7 @@ export class MatchAthlete {
   readonly group = new Group()
   readonly links = new Map<string, Group>()
   private arms = [new ArmBend(), new ArmBend()]
+  private grip = sides.map(() => ({ time: -1, twist: 0, position: new V() }))
   constructor(parts: Map<string, Group>, team: Side, number: number) {
     for (const [name, part] of parts) {
       const link = part.clone(true)
@@ -71,7 +72,13 @@ export class MatchAthlete {
       const root = offset(0, 0.052, -0.03047, base).add(socket)
       const footYaw = i ? p.leftFootYaw : p.rightFootYaw
       const footPitch = i ? p.leftFootPitch : p.rightFootPitch
-      const shoe = footYaw === undefined ? base.clone().multiply(yaw(s * 0.09)) : yaw(footYaw)
+      const footRoll = i ? p.leftFootRoll : p.rightFootRoll
+      const shoe =
+        footYaw === undefined
+          ? (footRoll === undefined ? base.clone() : heading.clone().multiply(roll(footRoll))).multiply(
+              yaw(s * 0.09),
+            )
+          : yaw(footYaw).multiply(roll(footRoll ?? 0))
       if (footPitch) shoe.multiply(pitch(footPitch))
       // The sport controls footfalls on its physics clock. A pose without
       // boot targets gets a stationary guard, independent of render history.
@@ -105,6 +112,7 @@ export class MatchAthlete {
         : unit(new V(0, 1, 0).applyQuaternion(spine), reach).add(offset(0, 0.29, 0, spine))
       const guide = this.arms[i].guide(shoulder, reach, pole, time, !!hint)
       if (!wrist) {
+        this.grip[i].time = -1
         placeArm(put, mount, solveArm(shoulder, target, guide, scale, s), scale, s)
         continue
       }
@@ -121,7 +129,15 @@ export class MatchAthlete {
         pivot = target.clone().addScaledVector(fingers, -palmLength)
         palm = rotation.slerp(wrist.rotation, wrist.weight ?? 1)
       }
-      placeArm(put, mount, solveGrip(shoulder, pivot, guide, scale, s, palm), scale, s, palm)
+      const last = this.grip[i]
+      const dt = time - last.time
+      const continuous = dt >= 0 && dt <= 0.15 && shoulder.distanceToSquared(last.position) < 0.45 ** 2
+      const limit = continuous ? { twist: last.twist, change: 16 * dt } : undefined
+      const arm = solveGrip(shoulder, pivot, guide, scale, s, palm, limit)
+      last.position.copy(shoulder)
+      last.time = time
+      last.twist = arm.twist
+      placeArm(put, mount, arm, scale, s, palm)
     }
   }
 }

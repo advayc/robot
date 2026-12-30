@@ -1,4 +1,6 @@
 import type { AthletePose, Point, Side } from '../match/contract'
+import { Euler, Vector3 as V } from 'three'
+import { solveArm, unit } from '../match/ik'
 import { clamp, dt, facing, gravity, point, radius } from './flight'
 import { Footwork, mix, ramp } from './footwork'
 
@@ -25,7 +27,14 @@ export class Athlete implements AthletePose {
   pos = point()
   leftHand = point()
   rightHand = point()
+  previousLeft = point()
+  previousRight = point()
+  private previousLeftArm?: Point
+  private previousRightArm?: Point
+  private leftArm?: Point
+  private rightArm?: Point
   yaw: number
+  torsoYaw: number
   crouch = 0.25
   lean = 0
   roll = 0
@@ -58,6 +67,7 @@ export class Athlete implements AthletePose {
     readonly id: number,
   ) {
     this.yaw = team === 0 ? 0 : Math.PI
+    this.torsoYaw = this.yaw
   }
 
   run(x: number, y: number, reactAt = 0) {
@@ -113,8 +123,8 @@ export class Athlete implements AthletePose {
   }
 
   private local(x: number, y: number, z: number) {
-    const c = Math.cos(this.yaw),
-      s = Math.sin(this.yaw)
+    const c = Math.cos(this.torsoYaw),
+      s = Math.sin(this.torsoYaw)
     return point(
       this.pos.x + c * x - s * y,
       this.pos.y + s * x + c * y,
@@ -128,17 +138,117 @@ export class Athlete implements AthletePose {
     const height = 1.48 * (0.24778 - 0.00285)
     const forward = 1.48 * 0.004
     const z = height * Math.cos(this.lean) - forward * Math.sin(this.lean)
-    return this.local(
+    const mount = this.local(
       -0.006 + forward * Math.cos(this.lean) + height * Math.sin(this.lean),
       width * Math.cos(this.roll) - z * Math.sin(this.roll),
       1.155 + z * Math.cos(this.roll) + width * Math.sin(this.roll),
     )
+    // The waist offset follows the pelvis even when the trunk unwinds.
+    mount.x += 0.006 * (Math.cos(this.torsoYaw) - Math.cos(this.yaw))
+    mount.y += 0.006 * (Math.sin(this.torsoYaw) - Math.sin(this.yaw))
+    return mount
   }
 
   private reach(side: number, goal: Point) {
     const origin = this.shoulder(side)
     const length = Math.hypot(origin.x - goal.x, origin.y - goal.y, origin.z - goal.z)
     return length <= arm ? goal : blend(origin, goal, arm / length)
+  }
+
+  // Use the rig's two-link arm and elbow guide. Only the distal 28 cm of
+  // the palm-to-elbow segment forms the active receiving surface.
+  private forearm(side: number, hand: Point) {
+    const p = this.shoulder(side)
+    const origin = new V(p.x, p.y, p.z)
+    const target = new V(hand.x, hand.y, hand.z)
+    const lateral = new V(0, 1, 0).applyEuler(new Euler(this.roll, this.lean, this.torsoYaw, 'ZXY'))
+    const pole = unit(lateral, target.clone().sub(origin)).addScaledVector(lateral, side * 0.29 * 1.48)
+    const { elbow } = solveArm(origin, target, pole, 1.48, side)
+    return target.add(elbow.sub(target).clampLength(0, 0.28))
+  }
+
+  intercept(before: Point, ball: Point) {
+    return Math.min(
+      sweep(before, ball, this.previousLeft, this.leftHand, this.previousLeftArm, this.leftArm),
+      sweep(before, ball, this.previousRight, this.rightHand, this.previousRightArm, this.rightArm),
+    )
+  }
+
+  private attackHand(side: number, guard: Point, a: Action, t: number) {
+    const serve = a.kind === 'Serve'
+    const lift = Math.sqrt((2 * jumpHeight[a.kind]) / gravity)
+    const rise = ramp((t + lift + 0.075) / (lift - 0.075))
+    const load = ramp((t + lift + 0.32) / 0.22)
+    const recover = ramp((0.4 - t) / 0.21)
+    const backswing = this.local(-0.34, 0.325 * side, 1.02)
+    if (side === 1) {
+      // The tossing arm stays up. A spiker swings both arms back to jump.
+      const f = facing(this.team)
+      const release = point(this.pos.x + f * 0.41, this.pos.y + f * 0.16, 1.34 - 0.13)
+      const lead = this.local(0.36, 0.24, 1.98)
+      // Lift in an arc in front of the chest. A straight chord from
+      // backswing to high guard folds the palm through the shoulder.
+      const arc = 4 * rise * (1 - rise)
+      const raised = serve
+        ? blend(release, lead, ramp((t + 0.79) / 0.38))
+        : blend(blend(guard, backswing, load), lead, rise)
+      if (!serve) {
+        raised.x += 0.38 * Math.cos(this.torsoYaw) * arc
+        raised.y += 0.38 * Math.sin(this.torsoYaw) * arc
+        raised.z -= 0.13 * arc
+      }
+      const tuck = this.local(0.22, 0.14, 1.12)
+      return blend(guard, blend(raised, tuck, ramp((t + 0.19) / 0.24)), recover)
+    }
+
+    // The elbow leads a high cock. Accelerate late, cross the hit with
+    // nonzero speed, then brake down and across the body on the descent.
+    const cock = this.local(-0.23, -0.352, 1.91)
+    const strike = point(a.target.x - facing(this.team) * 0.135, a.target.y, a.target.z - 0.01)
+    const finish = this.local(0.37, 0.135, 1.14)
+    const duration = t < 0 ? (serve ? 0.15 : 0.13) : 0.205
+    const u = clamp(t < 0 ? 1 + t / duration : t / duration, 0, 1)
+    const hand = t < 0 ? blend(cock, strike, ramp(u)) : blend(strike, finish, ramp(u))
+    const tangent = duration * (t < 0 ? -u * u * (1 - u) : u * (1 - u) ** 2)
+    hand.x += facing(this.team) * (serve ? 7.6 : 9.1) * tangent
+    hand.z -= (serve ? 1.25 : 2.3) * tangent
+    return blend(guard, blend(blend(guard, backswing, load), hand, rise), recover)
+  }
+
+  private coverHand(side: number, guard: Point, a: Action, t: number, ready: number) {
+    const f = facing(this.team)
+    const p = a.target
+    if (a.kind === 'Block') {
+      // Raise both arms before reaching forward. Pull back from the tape
+      // before lowering the hands to avoid sweeping across the net.
+      const up = ramp((t + 0.44) / 0.28) * ramp((0.38 - t) / 0.19)
+      const press = ramp((t + 0.235) / 0.145) * ramp((0.225 - t) / 0.13)
+      const high = this.local(0.1, side * 0.205, 2.05)
+      const close = point(p.x, p.y + side * f * 0.135, p.z)
+      return blend(guard, blend(high, close, press), up)
+    }
+    // No rescue behind the hips. Position the whole platform in front of
+    // the torso, then constrain each arm independently to its real length.
+    const x = this.pos.x + f * Math.max(0.18, f * (p.x - this.pos.x) - 0.016)
+    if (a.kind === 'Set') {
+      // Receive above the forehead, yield briefly and push up from bent
+      // knees. The fingers separate as both elbows finish extending.
+      const yieldToBall = ramp((t + 0.19) / 0.13)
+      const push = ramp((t + 0.06) / 0.155)
+      const through = push - ramp(0.06 / 0.155)
+      const gap = 0.088 + 0.064 * (1 - yieldToBall) + 0.05 * ramp(t / 0.115)
+      const z = p.z - 0.11 + 0.094 * (1 - yieldToBall) + 0.28 * through
+      return blend(guard, point(x + f * 0.105 * through, p.y + side * f * gap, z), ready)
+    }
+    // A dig absorbs a hard spike with a quiet platform. There is more
+    // time on serve receive to carry the joined forearms up and forward.
+    const dig = a.kind === 'Dig'
+    const reach = ramp((t + 0.185) / 0.185)
+    const extension = ramp(t / 0.19)
+    const arc = (dig ? 0.035 : 0.112) * Math.tanh(t / 0.125)
+    const gap = 0.064 + (1 - reach) * 0.11 + 0.058 * ramp((t - 0.105) / 0.14)
+    const carry = (dig ? -0.03 : 0.075) * extension
+    return blend(guard, point(x + f * carry, p.y + side * f * gap, p.z - 0.13 + arc), ready)
   }
 
   pose(now: number, ball: Point, holding: boolean) {
@@ -148,7 +258,6 @@ export class Athlete implements AthletePose {
     const time = a ? now - a.at : 10
     const passing = a?.kind === 'Dig' || a?.kind === 'Receive'
     const drive = a?.kind === 'Spike' || a?.kind === 'Serve'
-    const block = a?.kind === 'Block'
     const ready = ramp((time + 0.37) / 0.29) * ramp((0.34 - time) / 0.25)
     const half = Math.sqrt((2 * this.jump.height) / gravity)
     const land = Math.abs(now - this.jump.apex) - half
@@ -156,12 +265,24 @@ export class Athlete implements AthletePose {
     const turn = clamp(direction, -1.3, 1.3) * (1 - ready * (passing ? 0.45 : 1))
     this.lastYaw += clamp(turn - this.lastYaw, -8 * dt, 8 * dt)
     this.yaw = (f === 1 ? 0 : Math.PI) + this.lastYaw
+    // Keep the feet under the hips as the right shoulder loads behind
+    // the left and then overtakes it. A serve needs less cross-body turn.
+    const coil = drive ? ramp((time + 0.49) / 0.28) * ramp((0.036 - time) / 0.186) : 0
+    const unwind = drive ? ramp((time + 0.048) / 0.145) * ramp((0.39 - time) / 0.21) : 0
+    this.torsoYaw = this.yaw + (a?.kind === 'Serve' ? 0.78 : 1) * (0.35 * unwind - 0.49 * coil)
     const stance = 0.18 + (0.11 * Math.min(speed, 2)) / 2 + 0.19 * ramp((speed - 3) / 2.5)
     const grounded = mix(stance, passing ? (a?.kind === 'Dig' ? 1 : 0.8) : 0.36, ready)
     // Match pelvis speed on either side of the ballistic arc. The knees
     // finish extending at liftoff and absorb the landing over the next 130 ms.
     const compression = 0.72
     this.crouch = a ? grounded : Math.max(grounded, this.crouch - 0.045)
+    if (a?.kind === 'Set') {
+      // Push through the floor as the ball leaves, keeping the same
+      // height at the solver's contact instant.
+      this.crouch -= 0.19 * Math.tanh(time / 0.085) * ready
+    } else if (passing && time > 0) {
+      this.crouch -= (a?.kind === 'Dig' ? 0.085 : 0.24) * ramp(time / 0.185) * ready
+    }
     if (half && land < 0.34) {
       const bendTime = (2 * compression * 0.32) / (gravity * half)
       const bend = 1 - clamp(land / bendTime, 0, 1)
@@ -172,46 +293,18 @@ export class Athlete implements AthletePose {
     this.lean = mix(0.12 + 0.02 * speed, passing ? 0.49 : drive ? 0.22 * Math.sin(9 * time) : 0.02, ready)
     this.roll =
       passing && a ? -0.32 * ready * clamp(f * (a.target.y - this.pos.y), -1, 1) : -0.024 * f * this.vy
+    this.roll -= 0.125 * unwind
+    this.previousLeft = this.leftHand
+    this.previousRight = this.rightHand
     for (const side of [1, -1]) {
       const swing = side * 0.2 * this.feet.counter
       let hand = this.local(0.36 + swing, 0.27 * side, 1.04 + 0.065 * Math.cos(now * 5 + this.id))
       if (holding && side === 1) {
         hand = point(ball.x, ball.y, ball.z - 0.13)
-      } else if (side === 1 && a?.kind === 'Serve' && time < -0.28) {
-        const release = this.local(0.41, 0.16, 1.34 - 0.13 + 0.32 * 0.18)
-        hand = blend(release, this.local(0.46, 0.27, 1.91), ramp((time + 0.79) / 0.44))
+      } else if (drive && a && time < 0.4) {
+        hand = this.attackHand(side, hand, a, time)
       } else if (a && time >= -0.58 && time < 0.4) {
-        const p = a.target
-        const recover = ramp((0.4 - time) / 0.23)
-        if (drive) {
-          const up = ramp((time + 0.58) / 0.3)
-          if (side === -1) {
-            // Two Hermite segments share an impact tangent. Never pause
-            // at the ball before sweeping across the body on the descent.
-            const cock = this.local(-0.31, -0.44, 1.9)
-            const strike = point(p.x - f * 0.135, p.y, p.z - 0.01)
-            const finish = this.local(0.53, 0.08, 1.32)
-            const u = clamp(time < 0 ? 1 + time / 0.18 : time / 0.23, 0, 1)
-            const wrist = time < 0 ? blend(cock, strike, ramp(u)) : blend(strike, finish, ramp(u))
-            const tangent = time < 0 ? -0.18 * u * u * (1 - u) : 0.23 * u * (1 - u) ** 2
-            wrist.x += f * 6.6 * tangent
-            wrist.z -= 1.8 * tangent
-            hand = blend(hand, wrist, up * recover)
-          } else {
-            const pull = ramp((time + 0.18) / 0.24)
-            hand = blend(hand, this.local(0.46 - 0.25 * pull, 0.27, 1.91 - 0.95 * pull), up * recover)
-          }
-        } else if (block) {
-          hand = blend(hand, point(p.x, p.y + side * f * 0.135, p.z), ready)
-        } else {
-          const spread = passing ? 0.064 : 0.088
-          const lift = passing ? 0.13 : 0.11
-          const follow = 0.24 * clamp(time / 0.16, -1, 1)
-          // The forearm platform stays in front of the torso. A late
-          // defender cannot reach through its own legs to rescue a shot.
-          const x = this.pos.x + f * Math.max(0.18, f * (p.x - this.pos.x) - 0.016)
-          hand = blend(hand, point(x, p.y + side * f * spread, p.z - lift + follow), ready)
-        }
+        hand = this.coverHand(side, hand, a, time, ready)
       }
       // Interrupting a dig or converting a block to coverage must not
       // teleport the arms back to guard. Cap the commanded hand speed.
@@ -223,6 +316,11 @@ export class Athlete implements AthletePose {
       if (side === 1) this.leftHand = this.reach(side, hand)
       else this.rightHand = this.reach(side, hand)
     }
+    this.previousLeftArm = this.leftArm
+    this.previousRightArm = this.rightArm
+    const cover = (passing || a?.kind === 'Block') && Math.abs(time) < 0.16
+    this.leftArm = cover ? this.forearm(1, this.leftHand) : undefined
+    this.rightArm = cover ? this.forearm(-1, this.rightHand) : undefined
     this.posed = true
     if (time > 0.4) this.action = null
   }
@@ -250,4 +348,36 @@ export function contactFraction(before: Point, after: Point, palm: Point) {
   const discriminant = dot * dot - length2 * gap2
   if (discriminant < 0 || dot <= 0) return Infinity
   return (dot - Math.sqrt(discriminant)) / length2
+}
+
+// Continuous sphere versus moving capsule. In the ball's frame the maximum
+// endpoint travel bounds how quickly the gap can close, even as the arm
+// rotates. Advance conservatively to avoid tunnelling between sample times.
+export function sweep(
+  before: Point,
+  after: Point,
+  palm0: Point,
+  palm1: Point,
+  arm0: Point = palm0,
+  arm1: Point = palm1,
+) {
+  const relative = (a: Point, b: Point) => new V(a.x - b.x, a.y - b.y, a.z - b.z)
+  const origin = relative(palm0, before)
+  const tip = relative(arm0, before)
+  const v = relative(palm1, after).sub(origin)
+  const w = relative(arm1, after).sub(tip)
+  const speed = Math.max(v.length(), w.length())
+  const start = new V(),
+    axis = new V()
+  let t = 0
+  for (let i = 0; i < 24 && t <= 1; i++) {
+    start.copy(origin).addScaledVector(v, t)
+    axis.copy(tip).addScaledVector(w, t).sub(start)
+    const u = clamp(-start.dot(axis) / (axis.lengthSq() || 1), 0, 1)
+    const gap = start.addScaledVector(axis, u).length() - (radius + handRadius)
+    if (gap <= 1e-9) return t
+    if (gap > speed * (1 - t)) break
+    t += gap / speed
+  }
+  return Infinity
 }

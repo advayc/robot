@@ -1,3 +1,4 @@
+import { BallSpin } from '../match/spin'
 import { Vector3 as V } from 'three'
 import type { Side, SportGame } from '../match/contract'
 import {
@@ -52,6 +53,8 @@ function counters() {
 
 export class Dodgeball implements SportGame {
   readonly court = court
+  private readonly spin = new BallSpin(radius, 0.4)
+  readonly ballRotation = this.spin.rotation
   readonly radius = radius
   readonly players = Array.from({ length: 6 }, (_, id) => new Robot(id))
   readonly ball = new V()
@@ -125,6 +128,7 @@ export class Dodgeball implements SportGame {
 
   private take(p: Robot) {
     this.mode = 'held'
+    this.spin.omega.set(0, 0, 0)
     this.retriever = undefined
     this.elapsed = 0
     this.thrower = p
@@ -149,6 +153,11 @@ export class Dodgeball implements SportGame {
   private release() {
     const p = this.thrower
     this.mode = 'live'
+    // Only the component of the launch impulse off the palm-to-ball
+    // axis supplies torque. A straight push through the centre adds none.
+    const axis = this.ball.clone().sub(p.rightHand).normalize()
+    const push = this.velocity.clone().sub(p.velocity)
+    this.spin.strike(axis, push, push.length(), 0.24)
     this.elapsed = 0
     p.follow = followTime
     p.velocity.addScaledVector(this.velocity.clone().sub(p.velocity).setZ(0), -mass / robotMass)
@@ -167,7 +176,21 @@ export class Dodgeball implements SportGame {
     victim.active = false
     victim.exit = exitTime
     victim.caughtOut = caught
-    victim.goal.copy(victim.pos)
+    // Walk to the nearest sideline. Reserve a different spot on the apron
+    // if another teammate is already walking to this one.
+    const side = victim.pos.y >= 0 ? 1 : -1
+    const depth = -victim.sign * victim.pos.x
+    const apron = side * (court.width / 2 + 1.26)
+    for (const shift of [0, 1.15, -1.15, 2.3, -2.3, 3.45, -3.45]) {
+      victim.goal.set(-victim.sign * clamp(depth + shift, 0.95, limitX), apron, 0)
+      if (
+        !this.players.some(
+          (other) =>
+            !other.active && other !== victim && other.goal.distanceToSquared(victim.goal) < 1.1 ** 2,
+        )
+      )
+        break
+    }
     victim.defense = 'guard'
     const team = other(victim.team)
     const alive = this.remaining
@@ -175,8 +198,7 @@ export class Dodgeball implements SportGame {
       this.score[team]++
       this.mode = 'break'
       this.elapsed = 0
-      if (this.score[team] === 3) this.winner = team
-      const finish = this.winner !== null ? ' wins the match' : ' wins round ' + this.round
+      const finish = this.score[team] === 3 ? ' wins the match' : ' wins round ' + this.round
       this.announce(caught ? 'Winning catch' : 'Knockout', names[team] + finish, 1.55)
     } else {
       this.announce(caught ? 'Caught' : 'Hit', label(victim) + ' out · ' + alive.join(' v '), 1.06)
@@ -187,17 +209,24 @@ export class Dodgeball implements SportGame {
     const shooter = this.thrower
     if (result === 'catch') {
       this.stats[p.team].catches++
+      p.catchAge = 0
+      // Two effective forearm masses share the initial impulse. The arms
+      // cushion it before the body takes up the full momentum of the ball.
+      p.catchVelocity.subVectors(this.velocity, p.velocity).multiplyScalar(mass / (mass + 0.56))
       p.velocity.addScaledVector(this.velocity.clone().sub(p.velocity).setZ(0), mass / (mass + robotMass))
       this.eliminate(shooter, true)
       if (this.mode !== 'break') this.take(p)
       else {
         this.winningCatch = p
+        this.spin.omega.set(0, 0, 0)
         this.grip.take(p, this.ball)
         this.velocity.set(0, 0, 0)
       }
     } else {
       this.stats[shooter.team].hits++
+      const relative = p.velocity.clone().sub(this.velocity)
       deflect(p, this.velocity, result.normal)
+      this.spin.strike(result.normal, relative, Math.max(0, relative.dot(result.normal)), 0.28)
       this.loose()
       this.eliminate(p, false)
     }
@@ -266,10 +295,22 @@ export class Dodgeball implements SportGame {
 
   private steer(p: Robot) {
     if (!p.active) {
-      p.move(this.ball, 0, 8, true)
       p.exit -= dt
-      if (p.exit <= 0 && p.velocity.lengthSq() === 0 && p.leftFoot.z === 0 && p.rightFoot.z === 0)
-        p.out = true
+      const pause = p.exit > exitTime - 0.31
+      const arrived = p.pos.distanceToSquared(p.goal) < 0.08 ** 2
+      const watch = this.rest.set(0, 0, 0)
+      const direction = Math.atan2(p.goal.y - p.pos.y, p.goal.x - p.pos.x)
+      const walk = 0.49 + 1.73 * smooth(Math.cos(direction - p.heading))
+      p.move(arrived ? watch : p.goal, pause || arrived ? 0 : walk, 8, pause)
+      if (
+        arrived &&
+        p.exit < -1 &&
+        p.velocity.lengthSq() === 0 &&
+        Math.abs(p.turnRate) < 0.01 &&
+        p.leftFoot.z === 0 &&
+        p.rightFoot.z === 0
+      )
+        p.parked = true
       return
     }
     if (this.mode === 'held' && p === this.thrower) {
@@ -356,6 +397,31 @@ export class Dodgeball implements SportGame {
         q.bound()
       }
     }
+    // Players leaving play yield to live players, including the retriever.
+    // They cannot shift a thrower's plant or displace a defender mid-dodge.
+    for (const p of this.players) {
+      if (p.active || p.parked) continue
+      for (const q of this.players) {
+        if (q.team !== p.team || q === p || (!q.active && !q.parked && p.id > q.id)) continue
+        const delta = this.rest.subVectors(p.pos, q.pos).setZ(0)
+        const d = delta.length()
+        if (d >= 0.83) continue
+        if (d < 1e-8) delta.set(0, Math.sign(p.goal.y), 0)
+        delta.normalize()
+        const yieldBoth = !q.active && !q.parked
+        const shift = (0.83 - d) * (yieldBoth ? 0.5 : 1)
+        p.pos.addScaledVector(delta, shift)
+        // Carry the correction into the next footfall. Otherwise the
+        // stepping controller thinks it is stationary while being displaced.
+        p.velocity.addScaledVector(delta, shift / dt).clampLength(0, 4.35)
+        p.bound()
+        if (yieldBoth) {
+          q.pos.addScaledVector(delta, -shift)
+          q.velocity.addScaledVector(delta, -shift / dt).clampLength(0, 4.35)
+          q.bound()
+        }
+      }
+    }
   }
 
   // The round has already been scored. Finish jumps, braking steps and
@@ -363,10 +429,14 @@ export class Dodgeball implements SportGame {
   private settleRound() {
     if (!this.winningCatch) advance(this.ball, this.velocity, dt)
     for (const p of this.players) {
-      if (p.out) continue
+      if (p.parked) continue
       p.defense = 'guard'
       if (p.active) p.move(this.ball, 0, 8, true)
       else this.steer(p)
+    }
+    this.separate()
+    for (const p of this.players) {
+      if (p.parked) continue
       pose(p, null)
       if (p === this.winningCatch)
         this.grip.carry(
@@ -384,27 +454,38 @@ export class Dodgeball implements SportGame {
 
   step() {
     if (this.winner !== null) return
+    if (this.ball.z <= radius && this.mode !== 'held') this.spin.ground(this.velocity, this.velocity.z)
+    this.spin.step(dt)
     this.clock = ++this.ticks * dt
     this.elapsed += dt
     if (this.mode === 'break') {
-      if (this.clock >= this.statusUntil) this.startRound()
-      else this.settleRound()
+      // Let the final ball and the last player reach rest before playback
+      // freezes. Bound the extra time in case an exit lane is obstructed.
+      const walking = this.players.some((p) => !p.active && !p.parked)
+      const moving = !this.winningCatch && this.velocity.lengthSq() > 0.01
+      if (
+        this.clock < this.statusUntil ||
+        (this.score.includes(3) && this.elapsed < 6 && (walking || moving))
+      )
+        this.settleRound()
+      else if (this.score.includes(3)) this.winner = this.score[0] === 3 ? 0 : 1
+      else this.startRound()
       return
     }
     if (this.mode === 'loose') {
       advance(this.ball, this.velocity, dt)
       this.recover()
     }
-    for (const p of this.players) if (!p.out) this.steer(p)
+    for (const p of this.players) if (!p.parked) this.steer(p)
     this.separate()
     const remaining = Math.max(0, Math.round((this.duration - this.elapsed) / dt) * dt)
     for (const p of this.players) {
-      if (p.out) continue
+      if (p.parked) continue
       const scoop =
         p === this.retriever && p.pos.distanceToSquared(this.ball) < 0.86 && this.velocity.length() < 2.5
       const winding = p === this.thrower && this.mode === 'held'
       const prepare =
-        this.mode === 'held' && p.team !== this.thrower.team
+        p.active && this.mode === 'held' && p.team !== this.thrower.team
           ? smooth((this.attack.windup + 0.22 - remaining) / 0.55)
           : 0
       pose(p, scoop ? this.ball : null, winding ? remaining : Infinity, prepare)

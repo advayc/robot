@@ -101,6 +101,10 @@ export class Shootout implements SportGame {
     return this.football.pos
   }
 
+  get ballRotation() {
+    return this.football.spin.rotation
+  }
+
   get netted() {
     return !!this.football.crossing?.goal
   }
@@ -169,12 +173,13 @@ export class Shootout implements SportGame {
           scored: this.netted,
         }
       : undefined
-    this.striker = kickerPose(this.kicker, t, swing, this.gait, reactionState)
+    this.striker = kickerPose(this.kicker, t, swing, this.gait, reactionState, ball.bootRecoil)
     this.players[this.kicker] = this.striker
     if (ball.kicked && !this.read && t >= reaction)
       this.read = readShot(ball.pos, ball.velocity, t, errorY, errorZ)
     const last = this.keeper
-    this.keeper = keeperPose(last.pose.team, t, this.read, reactionState)
+    if (ball.parry) ball.parry.elapsed += dt
+    this.keeper = keeperPose(last.pose.team, t, this.read, reactionState, ball.parry)
     this.players[last.pose.team] = this.keeper.pose
     if (!ball.kicked && !this.hold) {
       ball.strike(toe(previous), toe(this.striker))
@@ -194,7 +199,7 @@ export class Shootout implements SportGame {
           ? 'Rebound'
           : t < 0.09
             ? 'Strike'
-            : this.keeper.pose.roll
+            : this.read && Math.abs(this.read.y) > 0.7
               ? 'Dive'
               : 'Shot'
       this.detail = names[this.kicker] + ' · ' + Math.round(this.launchSpeed * 3.6) + ' km/h'

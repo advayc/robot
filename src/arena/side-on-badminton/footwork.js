@@ -131,9 +131,25 @@ function schedule(from, to, seconds, action, start, finish) {
     const margin = (end - begin) * (0.062 + 0.046 * transfer)
     const a = begin + margin,
       b = end - margin
-    feet[foot].push({ a, b, dest: anchor(foot, Math.min(1, (i + 1) / (n - 1))) })
+    const dest = anchor(foot, Math.min(1, (i + 1) / (n - 1)))
+    // The first step out of an overhead plant starts with a high pelvis
+    // and a trailing racket foot. Put it under the moving knee before
+    // lengthening the stride. Reaching too far straightens the knee midair
+    // and can drive the toe into the court as the ankle unwinds.
+    if (i === 0 && n > 2 && foot === 1 && start[0] > 0) {
+      dest[1] -= 0.047 * blend((dy / (n - 1) - 0.18) / 0.105)
+    }
+    feet[foot].push({ a, b, dest })
     plants.push({ start: begin, end, foot })
   }
+  // Lower into the last braking step when a lunge leaves time for it.
+  // Short or fast approaches leave less room for the knee to reverse.
+  const brake = lunge
+    ? 0.029 *
+      blend((dy - 0.12) / 0.51) *
+      blend((seconds - 0.3) / 0.42) *
+      blend((1.19 - length / seconds) / 0.1)
+    : 0
   return (s) => {
     const t0 = Math.min(s, 1 - s)
     const d = (t0 < ramp ? (t0 * t0) / (2 * ramp) : t0 - ramp / 2) / (1 - ramp)
@@ -178,11 +194,17 @@ function schedule(from, to, seconds, action, start, finish) {
       shift = (1 - 2 * foot) * sway * edge * intensity * Math.sin(Math.PI * t)
       rise = (0.01 - 0.006 * chase) * Math.sin(Math.PI * t) ** 2
     }
+    // Preserve the pose and first two derivatives at both ends.
+    const phase = clamp((1 - s) / 0.54, 0, 1)
+    const absorb = brake * 64 * (phase * (1 - phase)) ** 3
     return {
       root: [
         from[0] + dx * p + shift,
         from[1] + dy * p,
-        start[0] + p * (finish[0] - start[0]) + envelope * (rise - 0.04 - 0.018 * flex + 0.002 * chase),
+        start[0] +
+          p * (finish[0] - start[0]) +
+          envelope * (rise - 0.04 - 0.018 * flex + 0.002 * chase) -
+          absorb,
       ],
       soles,
       load,

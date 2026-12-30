@@ -1,4 +1,4 @@
-import type { CourtPose } from './playback'
+import type { CourtMotion, CourtPose } from './playback'
 import { courtDetail } from '../match/detail'
 import { playerShadows } from '../match/shadows'
 import { selectCamera } from '../match/camera'
@@ -335,7 +335,7 @@ export class CourtView {
     this.camera.position.copy(this.orbit.target).addScaledVector(back, Math.max(required, actual))
     this.orbit.update()
   }
-  render(game: CourtPose, trace: boolean, snap = false) {
+  render(game: CourtPose, trace: boolean, snap = false, motion?: CourtMotion) {
     const { ball, clock, players } = game
     const elapsed = clock - this.lastTime
     const reset = elapsed < 0 || this.lastTime < 0
@@ -354,9 +354,11 @@ export class CourtView {
       this.spinAxis.set(-v.y, v.x, 0).normalize()
     this.ball.rotateOnWorldAxis(this.spinAxis, ball.spin - this.lastSpin)
     this.lastSpin = ball.spin
+    motion?.apply(game, this.athletes)
     for (const player of players) {
       const a = this.athletes[player.id]
-      a.pose(player, clock, ball.pos)
+      // The offline recorder advances these rigs directly between frames.
+      if (!motion) a.pose(player, clock, ball.pos)
       const shadow = this.shadows[player.id]
       shadow.position.copy(player.pos)
       shadow.position.z = 0.002

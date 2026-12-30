@@ -274,8 +274,8 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
   // Lead the racket with the free arm and a shoulder turn. The offset
   // 64[s(1-s)]³ and both derivatives vanish before the contact window,
   // so the contact controller keeps its learned orientation and speed targets.
-  function prepare(start, { leap, keys, stroke }, t) {
-    if (leap || stroke === 'serve' || stroke === 'block') return
+  function prepare(start, { leap, keys, stroke, late }, t) {
+    if (leap || late || stroke === 'serve' || stroke === 'block') return
     const begin = Math.max(keys[0][0], -0.63)
     const end = -0.08
     if (t <= begin || t >= end) return
@@ -556,7 +556,20 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
       finish,
     )
     if (late) {
-      motions[player] = { path, finish, previous, keys: previous?.keys, hit: previous?.hit }
+      // The legs cannot make the planned strike. Still reach out in the
+      // direction of the cork with an open face, then bring the racket back
+      // up as the feet settle. A save has to come from physical contact.
+      const sideReach = clamp(rel[0] + 0.135, -0.33, 0.58)
+      const forwardReach = clamp(rel[1] + 0.96, 0.26, 0.54)
+      const touch = [sideReach - 0.135, forwardReach - 0.96, clamp(rel[2] - 0.15, 0.71, 1.39)]
+      const { q } = plan(touch, [0.05, 0.57, 0], false, forwardReach > 0.43)
+      const startPose = counter ? prior.keys.at(-2)[1] : guard
+      const keys = [
+        [-Math.min(travel, 0.51), startPose, zero],
+        [0.045, q, zero],
+        [0.52, guard, zero],
+      ]
+      motions[player] = { path, finish, previous, keys, hit, late, stroke }
       return false
     }
     if (jumping) {

@@ -106,6 +106,9 @@ test('one free shuttle crosses between independently actuated players until the 
       max = rails.map(() => -Infinity)
     const travel = [0, 0]
     const peak = [0, 0]
+    let reachX = Infinity,
+      lowZ = Infinity,
+      lastZ = 0
     let last: number[] | undefined
     const r = play(sim, 'rally', 1, 2000, () => {
       const p = Array.from(d.qpos.slice(SHUTTLE_OFFSET, SHUTTLE_OFFSET + 3)) as number[]
@@ -118,6 +121,12 @@ test('one free shuttle crosses between independently actuated players until the 
         }
       }
       last = p
+      if (sim.motions[0]?.late) {
+        const face = sim.center(d)
+        reachX = Math.min(reachX, Number(face[0]) - (d.qpos[0] - 0.135))
+        lastZ = Number(face[2])
+        lowZ = Math.min(lowZ, lastZ)
+      }
       for (const [i, offset] of [0, PLAYER_DOF].entries()) {
         const speed = Math.hypot(d.qvel[offset], d.qvel[offset + 1])
         travel[i] += speed * m.opt.timestep
@@ -168,6 +177,8 @@ test('one free shuttle crosses between independently actuated players until the 
     assert.ok(r.clearances.every((margin: number) => margin > 0))
     assert.ok(!r.netHit && r.landing)
     assert.equal(r.reason, 'in')
+    assert.ok(reachX < -0.25 && lowZ < 1.02, 'Blue reaches across and down for the last drop')
+    assert.ok(lastZ > 1.17, 'the racket returns to guard as the missed point ends')
     for (const [i, c] of r.contacts.entries()) {
       assert.equal(c.player, i % 2)
       assert.ok(c.cork && c.face)
@@ -347,17 +358,18 @@ test('deep recovery and backhand preparation stay controlled under load', async 
   }
 })
 
-test('a deep forehand and a cross-court retreat brake without a hard toe strike', async () => {
+test('deep forehand, cross-court and overhead recoveries brake without a hard toe strike', async () => {
   const sim = createRally(await load(), xml)
   try {
-    // At full physics resolution these paths previously peaked at 4.9 and 5.9 kN.
-    for (const [seed, serviceRight] of [
-      [562865, true],
-      [633223, false],
+    // At full physics resolution these paths previously peaked at 4.9, 5.9 and 4.33 kN.
+    for (const [seed, server, serviceRight] of [
+      [562865, 1, true],
+      [633223, 1, false],
+      [2035119901, 0, true],
     ] as const) {
       let loadN = 0
       let hits = 0
-      for (const frame of sim.run({ drill: 'rally', server: 1, serviceRight, seed }, 2000)) {
+      for (const frame of sim.run({ drill: 'rally', server, serviceRight, seed }, 2000)) {
         hits = frame.contacts.length
         for (const b of [0, PLAYER_DOF]) loadN = Math.max(loadN, sim.d.qfrc_constraint[b + 2])
       }

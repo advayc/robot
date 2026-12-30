@@ -1,6 +1,9 @@
 import type { AthletePose, Point, SportGame } from './contract'
 
-export type Frame = Pick<SportGame, 'ball' | 'netted' | 'players' | 'clock' | 'phase' | 'detail'>
+export type Frame = Pick<
+  SportGame,
+  'ball' | 'ballRotation' | 'netted' | 'players' | 'clock' | 'phase' | 'detail'
+>
 
 const mix = (a: number, b: number, f: number) => a + f * (b - a)
 export const angle = (a: number, b: number, f: number) =>
@@ -25,6 +28,8 @@ const rotations = [
   'torsoYaw',
   'leftFootPitch',
   'rightFootPitch',
+  'leftFootRoll',
+  'rightFootRoll',
   'leftFootYaw',
   'rightFootYaw',
 ] as const
@@ -55,11 +60,20 @@ const far = (a: Point, b: Point) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + 
 // A reset must never sweep the ball or athletes across the court in one frame.
 export function interpolate(a: Frame, b: Frame, fraction: number): Frame {
   if (fraction >= 1) return b
-  if (fraction <= 0 || far(a.ball, b.ball) || a.players.some((p, i) => far(p.pos, b.players[i].pos)))
+  if (
+    fraction <= 0 ||
+    (b.phase === 'Service' && a.phase !== b.phase) ||
+    far(a.ball, b.ball) ||
+    a.players.some((p, i) => far(p.pos, b.players[i].pos))
+  )
     return a
   return {
     clock: mix(a.clock, b.clock, fraction),
     ball: between(a.ball, b.ball, fraction),
+    ballRotation:
+      a.ballRotation && b.ballRotation
+        ? a.ballRotation.clone().slerp(b.ballRotation, fraction)
+        : a.ballRotation,
     players: a.players.map((p, i) => pose(p, b.players[i], fraction)),
     netted: a.netted,
     phase: a.phase,
@@ -75,12 +89,16 @@ export class Playback {
   get length() {
     return this.frames.length
   }
+  presented(lag: number, finished: boolean) {
+    return Math.max(0, this.length - (finished ? 1 : 2 - lag))
+  }
   clear() {
     this.frames.length = this.next = 0
   }
-  record({ ball, netted, clock, players, phase, detail }: Frame) {
+  record({ ball, ballRotation, netted, clock, players, phase, detail }: Frame) {
     this.frames[this.next] = {
       ball: { x: ball.x, y: ball.y, z: ball.z },
+      ballRotation: ballRotation?.clone(),
       clock,
       phase,
       netted,
