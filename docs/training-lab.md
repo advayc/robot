@@ -13,8 +13,11 @@ earlier experiments.
 
 ![Training lab pipeline](../public/media/diagrams/training-lab.svg)
 
-[Editable Excalidraw source](../public/media/diagrams/training-lab.excalidraw),
-generated together with the matching SVG by `python scripts/training_lab_diagram.py`.
+Edit the [Excalidraw source](../public/media/diagrams/training-lab.excalidraw),
+then run `python scripts/learning_diagrams.py training-lab` to refresh the SVG.
+The [diagram manifest](../scripts/learning_diagrams.json) holds each preview's
+title, description and canvas size. Run `python scripts/learning_diagrams.py`
+without a name to rebuild all listed previews.
 
 1. Select a robot, one or more of the seven velocity-command skills, and
    choose a CPU physics or Warp CUDA backend. For CPU physics, choose either
@@ -93,7 +96,8 @@ Actual failures are retained alongside verified bounded results: the actual two-
 
 To review provenance offline, use **Verify a local report copy** in the selected entry. The app calculates the file's SHA-256 on the local browser and compares the exact file length and digest to the chosen catalog. A mismatch is reported, not imported. A match verifies bytes, not scientific replication, safety or release eligibility. The exported JSON dossier contains the source revision/tree, observed numeric values, the original report path/hash/bytes, separate source links, gate/limits, and reproduction details; it never contains executable payloads, credentials or checkpoint bytes. The static UI does not fetch third-party sources; source links are optional navigation, and the hash check needs a secure origin or localhost.
 
-Run `node --import tsx --test tests/training-research.test.ts` to check the evidence selectors. The editable diagram regenerates with `python scripts/research_ladder_diagram.py`.
+Run `node --import tsx --test tests/training-research.test.ts` to check the evidence selectors.
+After editing the Excalidraw source, run `python scripts/learning_diagrams.py research-ladder` to refresh the SVG.
 
 ## Cross-embodiment physical benchmark
 
