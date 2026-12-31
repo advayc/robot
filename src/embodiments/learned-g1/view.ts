@@ -1,26 +1,11 @@
 import * as T from 'three'
-import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-import { bindG1Visual, createG1Orbit, createG1Renderer, syncG1Pose } from './visual'
+import { heading } from './controller'
+import { G1View } from './visual'
 import type { OfficialG1World } from './world'
 import { floor } from '../../scene/floor'
 import { MARKER_PALETTE, MARKER_RADIUS, SENSOR_HALF_SPAN, SENSOR_SIZE } from './marker-sensor'
 
-export async function loadOfficialVisual(bytes: Uint8Array) {
-  return (
-    await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(new Uint8Array(bytes).buffer, '')
-  ).scene
-}
-export class OfficialG1View {
-  private renderer: T.WebGLRenderer
-  private scene = new T.Scene()
-  private camera = new T.PerspectiveCamera(33, 1, 0.02, 60)
-  private orbit: OrbitControls
-  private links: Map<number, T.Group>
-  private light = new T.DirectionalLight(0xfff5e6, 2.5)
-  private anchor = new T.Vector3()
-  private dirty = true
+export class OfficialG1View extends G1View {
   // Isolated top-down marker exposure from the same visible marker meshes.
   // They are intentionally virtual paint: no physical geoms or collisions.
   private markerCamera = new T.OrthographicCamera(
@@ -51,15 +36,10 @@ export class OfficialG1View {
     new T.MeshBasicMaterial({ color: 0x939da6, toneMapped: false }),
   )
 
-  private floor: ReturnType<typeof floor>
-  constructor(
-    private canvas: HTMLCanvasElement,
-    private world: OfficialG1World,
-    visual: T.Group,
-  ) {
-    this.renderer = createG1Renderer(canvas, this.scene, this.light, 2.2)
-    this.floor = floor(1.55, 0.25)
-    this.scene.add(this.floor.group)
+  constructor(canvas: HTMLCanvasElement, world: OfficialG1World, visual: T.Group) {
+    super(canvas, world, 33, 2.2)
+    const grid = floor(1.55, 0.25)
+    this.scene.add(grid.group)
     this.markerTarget.texture.colorSpace = T.SRGBColorSpace
     this.markerCamera.layers.set(this.markerLayer)
     const patches = [
@@ -89,17 +69,6 @@ export class OfficialG1View {
     this.decoyPaint.visible = false
     this.scene.add(this.decoyPaint)
 
-    const theme = () => {
-      const dark = document.documentElement.dataset.theme === 'dark'
-      this.scene.background = new T.Color(dark ? 0x1c2530 : 0xe9edf1)
-      this.floor.setDark(dark)
-      this.dirty = true
-    }
-    new MutationObserver(theme).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    })
-    theme()
     // Flat neutral visual cover over the red paint patch. The real marker
     // remains in the scene beneath it; the isolated marker layer's depth
     // test actually hides the RGB pixels. Not an obstacle or physics geom.
@@ -107,14 +76,7 @@ export class OfficialG1View {
     this.redCover.layers.enable(this.markerLayer)
     this.redCover.visible = false
     this.scene.add(this.redCover)
-    this.links = bindG1Visual(canvas, this.scene, visual, world.bodies)
-    this.orbit = createG1Orbit(this.camera, canvas)
-    this.orbit.addEventListener('change', () => {
-      this.dirty = true
-    })
-    this.resetCamera()
-    new ResizeObserver(() => this.resize()).observe(canvas)
-    this.resize()
+    this.mount(visual, { floor: grid, height: 0.68, offset: [2.55, -2.65, 1.7] })
   }
   setMarkerChallenge(challenge: 'plain' | 'dim' | 'clutter') {
     const dim = { red: 0x59242a, green: 0x215a35, blue: 0x263c85 }
@@ -133,7 +95,7 @@ export class OfficialG1View {
    * general obstacle detector. No target coordinates leave the renderer. */
   observeMarkers() {
     const q = this.world.d.qpos as Float64Array
-    const yaw = Math.atan2(2 * (q[3] * q[6] + q[4] * q[5]), 1 - 2 * (q[5] * q[5] + q[6] * q[6]))
+    const yaw = heading(q)
     this.markerCamera.position.set(q[0], q[1], 8)
     this.markerCamera.up.set(Math.cos(yaw), Math.sin(yaw), 0)
     this.markerCamera.lookAt(q[0], q[1], 0)
@@ -159,42 +121,5 @@ export class OfficialG1View {
       this.scene.background = previousBackground
       this.dirty = true
     }
-  }
-  resetCamera() {
-    this.anchor.set(this.world.d.qpos[0], this.world.d.qpos[1], 0)
-    this.light.position.copy(this.anchor).add(new T.Vector3(3, -4, 6))
-    this.light.target.position.copy(this.anchor)
-    this.dirty = true
-    this.orbit.target.copy(this.anchor).add(new T.Vector3(0, 0, 0.68))
-    this.camera.position.copy(this.anchor).add(new T.Vector3(2.55, -2.65, 1.7))
-    this.orbit.update()
-  }
-  resize() {
-    const w = this.canvas.clientWidth,
-      h = this.canvas.clientHeight
-    if (!w || !h) return
-    this.camera.aspect = w / h
-    this.camera.updateProjectionMatrix()
-    this.renderer.setSize(w, h, false)
-    this.draw()
-  }
-  draw(force = true) {
-    const moved = this.orbit.update()
-    if (!force && !this.dirty && !moved) return
-    this.dirty = false
-    const d = this.world.d
-    syncG1Pose(this.links, d)
-    // Follow the actual free-base position. World grid stays static so root
-    // translation remains visible; camera motion never writes solver state.
-    const next = new T.Vector3(d.qpos[0], d.qpos[1], 0),
-      delta = next.clone().sub(this.anchor)
-    this.camera.position.add(delta)
-    this.orbit.target.add(delta)
-    this.light.position.add(delta)
-    this.light.target.position.add(delta)
-    this.anchor.copy(next)
-    this.floor.uniforms.center.value.set(next.x, next.y)
-    this.orbit.update()
-    this.renderer.render(this.scene, this.camera)
   }
 }

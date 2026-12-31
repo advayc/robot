@@ -1,7 +1,10 @@
 import '../../site/shell'
+import { el, btn, showMotion, status } from './controls'
 import { createG1Actor, fetchBytes, loadG1Assets, type G1Actor } from './browser-policy'
 import { OfficialG1World, type VelocityCommand } from './world'
-import { OfficialG1View, loadOfficialVisual } from './view'
+import { OfficialG1View } from './view'
+import { loadOfficialVisual } from './visual'
+import { heading } from './controller'
 import { parseInstruction } from './language'
 import { type LanguageRun, type GroundedPose } from './language-runner'
 import { SENSOR_SIZE, type SceneReading } from './marker-sensor'
@@ -17,9 +20,6 @@ import {
   type MarkerChallenge,
 } from './diagnostic-grounding'
 
-const el = <T extends HTMLElement = HTMLElement>(id: string) =>
-  document.getElementById('learned-' + id) as T
-const btn = (id: string) => el<HTMLButtonElement>(id)
 let world: OfficialG1World | undefined,
   view: OfficialG1View | undefined,
   chosen: VelocityCommand | undefined
@@ -38,11 +38,6 @@ let running = false,
   acc = 0,
   last = performance.now(),
   drawNeeded = true
-function status(state: string, message: string) {
-  const s = el('status')
-  s.dataset.state = state
-  if (s.textContent !== message) s.textContent = message
-}
 function refresh() {
   const ready = !!world
   btn('start').disabled = !ready || faulted || running || world!.time >= 21
@@ -65,13 +60,9 @@ function refresh() {
 function readings() {
   if (!world) return
   const r = world.telemetry
-  el('time').textContent = world.time.toFixed(2) + ' s'
+  showMotion(world.time, r, r.contacts, r.swings)
   el('velocity').textContent = r.velocity[0].toFixed(2) + ' / ' + r.velocity[1].toFixed(2) + ' m/s'
   el('distance').textContent = r.distance.toFixed(2) + ' m'
-  el('contacts').textContent =
-    r.contacts.map((v) => (v ? '●' : '○')).join(' ') + ' · ' + r.swings.join('/') + ' swings'
-  el('tilt').textContent = ((r.peakTilt * 180) / Math.PI).toFixed(1) + '°'
-  el('force').textContent = (100 * r.forceRatio).toFixed(1) + '%'
   el('rate').textContent = running && !paused && acc > 0.2 ? '1× target · device lag' : '1× target'
   el('command').textContent = chosen?.label ?? 'Stand'
   el('plan-progress').textContent = languageRun?.message ?? 'No active language plan.'
@@ -150,12 +141,12 @@ document.addEventListener('visibilitychange', () => {
 })
 function currentPose(): GroundedPose {
   if (!world) throw new Error('The physical model is not ready.')
-  const q = world.d.qpos
+  const { qpos: q, qvel: v } = world.d
   return {
     x: q[0],
     y: q[1],
-    yaw: Math.atan2(2 * (q[3] * q[6] + q[4] * q[5]), 1 - 2 * (q[5] * q[5] + q[6] * q[6])),
-    linearSpeed: Math.hypot(world.d.qvel[0], world.d.qvel[1]),
+    yaw: heading(q),
+    linearSpeed: Math.hypot(v[0], v[1]),
   }
 }
 function observe(): SceneReading {

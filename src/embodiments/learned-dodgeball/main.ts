@@ -1,194 +1,45 @@
 import '../../site/shell'
-import { createG1Actor, loadG1Court, type G1Actor } from '../learned-g1/browser-policy'
-import { loadOfficialVisual } from '../learned-g1/view'
+import { el, showMotion, startCourt } from '../learned-g1/controls'
 import { FoamDefenseWorld, verifyFoamDefense } from './world'
 import { FoamDefenseView } from './view'
 
-const el = <T extends HTMLElement = HTMLElement>(id: string) =>
-  document.getElementById('learned-' + id) as T
-const btn = (id: string) => el<HTMLButtonElement>(id)
-const select = el<HTMLSelectElement>('scenario')
-let selectedLane = Number(select.value)
-let world: FoamDefenseWorld | undefined, view: FoamDefenseView | undefined
-let voluntary = true,
-  running = false,
-  paused = false,
-  pending = false,
-  faulted = false
-let epoch = 0,
-  acc = 0,
-  last = performance.now(),
-  dirty = true
-function status(state: string, message: string) {
-  const s = el('status')
-  s.dataset.state = state
-  if (s.textContent !== message) s.textContent = message
-}
-function refresh() {
-  btn('start').disabled = !world || running || faulted || !!world?.finished
-  btn('pause').disabled = !running
-  btn('pause').textContent = paused ? 'Resume' : 'Pause'
-  btn('reset').disabled = !world
-  select.disabled = !world || running
-  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-defense]')) {
-    b.disabled = !world || running
-    b.setAttribute('aria-pressed', String((b.dataset.defense === 'sidestep') === voluntary))
-  }
-}
-function readings() {
-  if (!world) return
-  const r = world.result
-  el('time').textContent = world.time.toFixed(2) + ' s'
-  el('distance').textContent = r.rootDisplacement[1].toFixed(2) + ' m'
-  el('ball-contact').textContent = String(r.ballRobotContactTicks) + ' ticks'
-  el('ball-floor').textContent = String(r.ballFloorContactTicks) + ' ticks'
-  el('contacts').textContent =
-    r.finalFootContacts.map((v) => (v ? '●' : '○')).join(' ') +
-    ' · ' +
-    r.supportedSwingCounts.join('/') +
-    ' swings'
-  el('tilt').textContent = ((r.peakTilt * 180) / Math.PI).toFixed(1) + '°'
-  el('force').textContent = (r.forceRatio * 100).toFixed(1) + '%'
-  el('rate').textContent = running && !paused && acc > 0.2 ? '1× target · device lag' : '1× target'
-  el('command').textContent = voluntary ? 'Voluntary sidestep' : 'Neutral stand'
-}
-function reset() {
-  if (!world || !view) return
-  epoch++
-  running = paused = faulted = false
-  acc = 0
-  // Keep the explicit lane choice stable during mode switches. Report the
-  // actual initial solver coordinates, not a UI guess or contact inference.
-  select.value = String(selectedLane)
-  world.reset(world.plan.scenarios[selectedLane], voluntary)
-  const launch = world.launchState
-  const canvas = el<HTMLCanvasElement>('canvas')
-  canvas.dataset.launchLane = String(selectedLane)
-  canvas.dataset.launchMode = voluntary ? 'sidestep' : 'neutral'
-  canvas.dataset.launchPosition = JSON.stringify(launch.position)
-  canvas.dataset.launchVelocity = JSON.stringify(launch.velocity)
-  el('launch').textContent =
-    `Lane ${selectedLane + 1} · ${Math.abs(launch.velocity[0]).toFixed(2)} m/s roll`
-  view.resetCamera()
-  view.draw()
-  readings()
-  el('error').hidden = true
-  status('ready', 'Ready · fixed rolling lane')
-  refresh()
-}
-function error(e: unknown) {
-  epoch++
-  running = paused = false
-  faulted = true
-  el('error').hidden = false
-  el('error').textContent = e instanceof Error ? e.message : String(e)
-  status('error', 'Stopped · reset required')
-  refresh()
-}
-function start() {
-  if (!world || running || faulted || world.finished) return
-  running = true
-  paused = false
-  acc = 0
-  last = performance.now()
-  status('running', 'Actual physics · free foam ball')
-  refresh()
-}
-function pause() {
-  if (!running) return
-  paused = !paused
-  if (paused) world?.cancelPendingStep()
-  acc = 0
-  last = performance.now()
-  status(paused ? 'paused' : 'running', paused ? 'Paused' : 'Actual physics · free foam ball')
-  refresh()
-}
-btn('start').addEventListener('click', start)
-btn('pause').addEventListener('click', pause)
-btn('reset').addEventListener('click', reset)
-select.addEventListener('change', () => {
-  const lane = Number(select.value)
-  if (!world || running || !Number.isInteger(lane) || !world.plan.scenarios[lane]) {
-    select.value = String(selectedLane)
-    return
-  }
-  selectedLane = lane
-  reset()
-})
-for (const b of document.querySelectorAll<HTMLButtonElement>('[data-defense]'))
-  b.addEventListener('click', () => {
-    if (running || !world) return
-    voluntary = b.dataset.defense === 'sidestep'
-    reset()
-  })
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && running && !paused) pause()
-})
-async function advance() {
-  if (!world || !view || pending || !running || paused) return
-  pending = true
-  const token = epoch
-  try {
-    let n = 0
-    while (acc >= 0.02 && running && !paused && !world.finished && token === epoch && n++ < 10) {
-      if ((await world.step()) && token === epoch) {
-        acc = Math.max(0, acc - 0.02)
-        dirty = true
-      }
-    }
-    if (token === epoch && world.finished) {
-      running = false
-      dirty = true
+void startCourt(
+  '/arena/g1-foam-dodgeball-defense',
+  verifyFoamDefense,
+  FoamDefenseWorld,
+  FoamDefenseView,
+  {
+    modeKey: 'defense',
+    initialMode: 'sidestep',
+    stepsPerFrame: 10,
+    ready: 'Ready · fixed rolling lane',
+    running: 'Actual physics · free foam ball',
+    scenarios: (world) => world.plan.scenarios.length,
+    reset(world, lane, mode) {
+      world.reset(world.plan.scenarios[lane], mode === 'sidestep')
+      // Report the actual initial solver coordinates for the selected lane.
+      const launch = world.launchState
+      const canvas = el<HTMLCanvasElement>('canvas')
+      canvas.dataset.launchLane = String(lane)
+      canvas.dataset.launchMode = mode
+      canvas.dataset.launchPosition = JSON.stringify(launch.position)
+      canvas.dataset.launchVelocity = JSON.stringify(launch.velocity)
+      el('launch').textContent = `Lane ${lane + 1} · ${Math.abs(launch.velocity[0]).toFixed(2)} m/s roll`
+    },
+    readings(world, mode) {
       const r = world.result
-      status(
-        'done',
-        voluntary
-          ? world.qualified
-            ? 'Lane clear · supported recovery'
-            : 'Incomplete defensive trial'
-          : r.ballRobotContactTicks
-            ? 'Neutral · physical contact'
-            : 'Neutral · ball passed naturally',
-      )
-      readings()
-      refresh()
-    }
-  } catch (e) {
-    if (token === epoch) error(e)
-  } finally {
-    pending = false
-  }
-}
-function frame(now: number) {
-  const dt = Math.max(0, (now - last) / 1000)
-  last = now
-  if (running && !paused) {
-    acc += dt
-    void advance()
-  }
-  view?.draw(dirty)
-  if (dirty || (running && !paused)) readings()
-  dirty = false
-  requestAnimationFrame(frame)
-}
-async function init() {
-  let actor: G1Actor | undefined
-  try {
-    const { engine, manifest, xml, onnx, glb, plan } = await loadG1Court(
-      '/arena/g1-foam-dodgeball-defense',
-      verifyFoamDefense,
-    )
-    actor = await createG1Actor(onnx)
-    world = new FoamDefenseWorld(engine, new TextDecoder().decode(xml), plan, manifest, actor.infer)
-    view = new FoamDefenseView(el<HTMLCanvasElement>('canvas'), world, await loadOfficialVisual(glb))
-    reset()
-    requestAnimationFrame(frame)
-  } catch (e) {
-    await actor?.release()
-    world?.dispose()
-    world = undefined
-    error(e)
-  }
-}
-refresh()
-void init()
+      showMotion(world.time, r, r.finalFootContacts, r.supportedSwingCounts)
+      el('distance').textContent = r.rootDisplacement[1].toFixed(2) + ' m'
+      el('ball-contact').textContent = String(r.ballRobotContactTicks) + ' ticks'
+      el('ball-floor').textContent = String(r.ballFloorContactTicks) + ' ticks'
+      el('command').textContent = mode === 'sidestep' ? 'Voluntary sidestep' : 'Neutral stand'
+    },
+    done(world, mode) {
+      if (mode === 'sidestep')
+        return world.qualified ? 'Lane clear · supported recovery' : 'Incomplete defensive trial'
+      return world.result.ballRobotContactTicks
+        ? 'Neutral · physical contact'
+        : 'Neutral · ball passed naturally'
+    },
+  },
+)

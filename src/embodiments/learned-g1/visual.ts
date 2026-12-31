@@ -1,9 +1,18 @@
-import type { MjData } from '@mujoco/mujoco'
+import type { floor } from '../../scene/floor'
+import type { G1Controller } from './controller'
 import * as T from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
-export function createG1Renderer(
+export async function loadOfficialVisual(bytes: Uint8Array) {
+  return (
+    await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(new Uint8Array(bytes).buffer, '')
+  ).scene
+}
+
+function createG1Renderer(
   canvas: HTMLCanvasElement,
   scene: T.Scene,
   light: T.DirectionalLight,
@@ -43,7 +52,7 @@ export function createG1Renderer(
   return renderer
 }
 
-export function createG1Orbit(camera: T.PerspectiveCamera, canvas: HTMLCanvasElement) {
+function createG1Orbit(camera: T.PerspectiveCamera, canvas: HTMLCanvasElement) {
   camera.up.set(0, 0, 1)
   const orbit = new OrbitControls(camera, canvas)
   orbit.enableDamping = true
@@ -54,7 +63,7 @@ export function createG1Orbit(camera: T.PerspectiveCamera, canvas: HTMLCanvasEle
   return orbit
 }
 
-export function bindG1Visual(
+function bindG1Visual(
   canvas: HTMLCanvasElement,
   scene: T.Scene,
   visual: T.Group,
@@ -93,9 +102,123 @@ export function bindG1Visual(
   return links
 }
 
-export function syncG1Pose(links: ReadonlyMap<number, T.Group>, d: MjData) {
-  for (const [i, link] of links) {
-    link.position.fromArray(d.xpos, 3 * i)
-    link.quaternion.set(d.xquat[i * 4 + 1], d.xquat[i * 4 + 2], d.xquat[i * 4 + 3], d.xquat[i * 4])
+type Stage = {
+  height: number
+  offset: [number, number, number]
+} & ({ floor: ReturnType<typeof floor> } | { anchorX: number; ball: T.Mesh; geom: number })
+
+function orient(object: T.Object3D, quaternions: Float64Array, body: number) {
+  const i = 4 * body
+  object.quaternion.set(quaternions[i + 1], quaternions[i + 2], quaternions[i + 3], quaternions[i])
+}
+
+export abstract class G1View {
+  protected readonly renderer: T.WebGLRenderer
+  protected readonly scene = new T.Scene()
+  protected dirty = true
+  private readonly camera: T.PerspectiveCamera
+  private readonly orbit: OrbitControls
+  private readonly light = new T.DirectionalLight(0xfff5e6, 2.5)
+  private readonly anchor = new T.Vector3()
+  private readonly delta = new T.Vector3()
+  private links!: Map<number, T.Group>
+  private stage!: Stage
+
+  protected constructor(
+    private readonly canvas: HTMLCanvasElement,
+    protected readonly world: G1Controller,
+    fov: number,
+    shadowExtent: number,
+  ) {
+    this.camera = new T.PerspectiveCamera(fov, 1, 0.02, 60)
+    this.renderer = createG1Renderer(canvas, this.scene, this.light, shadowExtent)
+    this.orbit = createG1Orbit(this.camera, canvas)
+    this.orbit.addEventListener('change', () => {
+      this.dirty = true
+    })
+  }
+
+  protected stripe(x: number, y: number, w: number, h: number, color = 0xe9eae1) {
+    const marker = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color }))
+    marker.position.set(x, y, 0.003)
+    this.scene.add(marker)
+  }
+
+  protected mount(visual: T.Group, stage: Stage) {
+    this.stage = stage
+    if ('ball' in stage) {
+      stage.ball.castShadow = stage.ball.receiveShadow = true
+      this.scene.add(stage.ball)
+    }
+    const theme = () => {
+      const dark = document.documentElement.dataset.theme === 'dark'
+      this.scene.background = new T.Color(dark ? 0x1c2530 : 0xe9edf1)
+      if ('floor' in stage) stage.floor.setDark(dark)
+      this.dirty = true
+    }
+    new MutationObserver(theme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+    theme()
+    this.links = bindG1Visual(this.canvas, this.scene, visual, this.world.bodies)
+    this.resetCamera()
+    new ResizeObserver(() => this.resize()).observe(this.canvas)
+    this.resize()
+  }
+
+  resetCamera() {
+    const stage = this.stage
+    if ('anchorX' in stage) this.anchor.set(stage.anchorX, 0, 0)
+    else {
+      const q = this.world.d.qpos
+      this.anchor.set(q[0], q[1], 0)
+    }
+    this.light.position.set(3, -4, 6).add(this.anchor)
+    this.light.target.position.copy(this.anchor)
+    this.orbit.target.set(0, 0, stage.height).add(this.anchor)
+    this.camera.position.set(...stage.offset).add(this.anchor)
+    this.dirty = true
+    this.orbit.update()
+  }
+
+  resize() {
+    const w = this.canvas.clientWidth,
+      h = this.canvas.clientHeight
+    if (!w || !h) return
+    this.camera.aspect = w / h
+    this.camera.updateProjectionMatrix()
+    this.renderer.setSize(w, h, false)
+    this.draw()
+  }
+
+  draw(force = true) {
+    const moved = this.orbit.update()
+    if (!force && !this.dirty && !moved) return
+    this.dirty = false
+    const d = this.world.d,
+      stage = this.stage
+    const { xpos, xquat } = d
+    for (const [i, link] of this.links) {
+      link.position.fromArray(xpos, 3 * i)
+      orient(link, xquat, i)
+    }
+    if ('ball' in stage) {
+      // Court cameras stay fixed so both the free ball and the robot remain visible.
+      stage.ball.position.fromArray(d.geom_xpos, 3 * stage.geom)
+      orient(stage.ball, xquat, this.world.m.geom_bodyid[stage.geom])
+    } else {
+      // Locomotion follows the pelvis over the stationary world grid.
+      const q = d.qpos
+      this.delta.set(q[0], q[1], 0).sub(this.anchor)
+      this.camera.position.add(this.delta)
+      this.orbit.target.add(this.delta)
+      this.light.position.add(this.delta)
+      this.light.target.position.add(this.delta)
+      this.anchor.set(q[0], q[1], 0)
+      stage.floor.uniforms.center.value.set(q[0], q[1])
+    }
+    this.orbit.update()
+    this.renderer.render(this.scene, this.camera)
   }
 }
