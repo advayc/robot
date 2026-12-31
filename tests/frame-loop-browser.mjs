@@ -141,6 +141,16 @@ try {
       'opening the inspector must refresh idle joints',
     )
     await click('#inspect .back')
+    // Read the canvas in the same frame as the preset redraw, before WebGL
+    // discards its drawing buffer. Compare within this browser and GPU only.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const orbitPixels = () =>
+      page.evaluate(async () => {
+        document.querySelector('[data-view=orbit]').click()
+        await new Promise(requestAnimationFrame)
+        return document.querySelector('#scene').toDataURL()
+      })
+    const orbit = await orbitPixels()
     // Overshoot the pitch limit. After settling, a small reverse drag must
     // rotate immediately instead of fighting inertia left over from the first drag.
     const scene = await page.locator('#scene').boundingBox()
@@ -158,6 +168,8 @@ try {
     await tilt(40)
     await settled()
     assert.ok((await page.evaluate(() => window.calls.draws)) > clamped, 'orbit stuck at pitch limit')
+    assert.ok((await orbitPixels()) === orbit, 'residual camera motion shifted the orbit preset')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
 
     const before = await page.evaluate(() => window.calls.frames)
     await click('[data-view=top]')

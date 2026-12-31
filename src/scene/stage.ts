@@ -98,6 +98,7 @@ export class Stage {
   private lastTrail = new T.Vector2()
   private move?: Transition
   private manualCamera = false
+  private settlingControls = false
   private followAngle = 0
   private focus = new T.Vector3()
   private lastRender = 0
@@ -172,8 +173,12 @@ export class Stage {
     this.controls.minPolarAngle = 0.0001
     this.controls.screenSpacePanning = false
     this.controls.addEventListener('change', () => (this.dirty = true))
-    this.controls.addEventListener('end', () => this.requestFrame?.())
+    this.controls.addEventListener('end', () => {
+      this.settlingControls = true
+      this.requestFrame?.()
+    })
     this.controls.addEventListener('start', () => {
+      this.settlingControls = false
       this.move = undefined
       this.manualCamera = true
       this.view = 'orbit'
@@ -655,15 +660,13 @@ export class Stage {
       Math.abs(controls.getAzimuthalAngle() - azimuth) > 1e-6
     ) {
       this.requestFrame?.()
-    } else if (this.manualCamera && controls.enableDamping) {
-      const pitch = controls.getPolarAngle()
-      if (pitch === controls.minPolarAngle || pitch === controls.maxPolarAngle) {
-        // A clamped orbit can still have outward momentum. Drain it before
-        // sleeping so the next drag can immediately move away from the limit.
-        controls.enableDamping = false
-        controls.update()
-        controls.enableDamping = true
-      }
+    } else if (this.settlingControls) {
+      // Consume the remaining inertia once before sleeping. Otherwise even
+      // a tiny pan affects the next preset, and a clamped orbit resists reversal.
+      this.settlingControls = false
+      controls.enableDamping = false
+      controls.update()
+      controls.enableDamping = true
     }
     if (this.dirty) {
       this.renderer.render(this.scene, this.camera)
