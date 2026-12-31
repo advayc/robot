@@ -4,15 +4,14 @@ simulation command script; the separate paint-layer camera follows actual qpos.
 The evaluator runs afterward on recorded RGB, cannot step or actuate the world.
 """
 from pathlib import Path
-import base64,gzip,hashlib,importlib.util,json,sys
+import base64,gzip,hashlib,json,sys
 import numpy as np,mujoco as mj
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'.cache/visual-grounding-shadow';OUT.mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT/'scripts'))
 import validate_g1_official_velocity as g
-spec=importlib.util.spec_from_file_location('native_rgb_v2',ROOT/'scripts/visual-grounder-v2/render_bank.py');vr=importlib.util.module_from_spec(spec);spec.loader.exec_module(vr)
-N=128;SPAN=2.1;DT=.02;TICKS=400;COLORS=['red','green','blue']
+from marker_scenes import COLORS, N, PALETTE, SPAN, capture, marker_camera, visibility
+DT=.02;TICKS=400
 SEEDS=list(range(93101,93109));CHALLENGES=['clean','dim','gradual-partial','full-cover-reappearance','close-duplicate-partial','square-crossing','clipping-turn','metadata-faults']
-PALETTE=np.asarray([[255,51,68],[40,201,112],[51,102,255]],float)/255
 # Predeclared input trajectory, entirely independent from RGB observations.
 def manual_command(episode,t):
  if t<.8 or t>=5.5:return [0.,0.,0.]
@@ -62,18 +61,15 @@ def scene_tick(m,d,renderer,episode,t,pose,target,positions):
   if 2.4<=t<=3.6:m.geom_pos[11]=[*(red+[.02,.07]),.015];m.geom_size[11]=[.1,.19,.002]
  m.vis.headlight.ambient[:]=[.66,.69,.63] if episode!=1 else [.49,.52,.46]
  m.vis.headlight.diffuse[:]=[.27,.25,.31] if episode!=1 else [.18,.19,.22]
- mj.mj_forward(m,d);renderer.disable_segmentation_rendering();renderer.update_scene(d,camera='sensor');rgb=renderer.render().copy()[::-1].copy()
- renderer.enable_segmentation_rendering();renderer.update_scene(d,camera='sensor');seg=renderer.render().copy()[::-1,:,0].copy()
+ rgb,seg=capture(m,d,renderer)
  labels=[]
  for gid,c,xy,r in target:
   px=np.argwhere(seg==gid)
   if not len(px):continue
   expected=np.pi*(r*N/(2*SPAN))**2;ratio=len(px)/expected;edge=bool(np.any((px==0)|(px==N-1)))
   labels.append({'color':COLORS[c],'id':gid,'full':bool(ratio>=.79 and not edge),'visibleFraction':float(ratio),'edge':edge,'trueCenterWorldLocal':(rot.T@(xy-origin)).tolist()})
- truth={}
- for color in COLORS:
-  q=[a for a in labels if a['color']==color];truth[color]='absent' if not q else 'visible' if len(q)==1 and q[0]['full'] else 'uncertain'
- return rgb,labels,truth
+ return rgb,labels,visibility(labels)
+
 
 def fault_meta(episode,k,t):
  # These are fault-injected shadow delivery metadata, never the physical
@@ -89,7 +85,7 @@ def fault_meta(episode,k,t):
 
 def run(episode,seed):
  rng=np.random.default_rng(seed);m,d=g.m,g.d;mj.mj_resetDataKeyframe(m,d,0);last=np.zeros(29,np.float32);phase=0.;start=d.qpos[:3].copy()
- cam,xml=vr.make();cd=mj.MjData(cam);renderer=mj.Renderer(cam,width=N,height=N)
+ cam,xml=marker_camera();cd=mj.MjData(cam);renderer=mj.Renderer(cam,width=N,height=N)
  target,positions=initial_scene(cam,rng,episode);rows=[];qpos=[];qvel=[];controls=[];maxforce=0.;maxTilt=0.;minz=2.;swings=[0,0];prior=[False,False];rgb_hash=hashlib.sha256()
  try:
   for k in range(TICKS):
