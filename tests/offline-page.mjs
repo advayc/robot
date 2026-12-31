@@ -11,7 +11,9 @@ export async function withOfflinePage({ timeout, checkConsole, chromeExecutable,
     browser = await chromium.launch({
       executablePath: process.env.CHROMIUM_PATH || chromeExecutable || undefined,
       headless: true,
-      args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+      args: process.env.ROBOT_NATIVE_WEBGL
+        ? ['--enable-unsafe-swiftshader']
+        : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
     })
     const context = await browser.newContext(options)
     try {
