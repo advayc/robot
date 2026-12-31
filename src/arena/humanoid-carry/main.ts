@@ -1,4 +1,3 @@
-import '../humanoid/gym.css'
 import './carry.css'
 import '../../site/shell'
 import load from '@mujoco/mujoco'

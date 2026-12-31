@@ -263,10 +263,6 @@ export interface PoseSession {
   suspend(): void
 }
 
-export type Go2Session = PoseSession
-export async function mountGo2(): Promise<PoseSession> {
-  return mountPoseLab('go2')
-}
 export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
   const ui = poseUI(kind)
   const { element, button, clearError } = ui

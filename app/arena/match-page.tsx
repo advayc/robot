@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
+import Runtime from '../runtime'
 import { sports } from '../../src/arena/instructions'
 import Court from './court'
 
@@ -31,7 +31,7 @@ export default function MatchPage({ sport }: { sport: Game }) {
   const [name, rules] = descriptions[sport]
   return (
     <>
-      <link rel="stylesheet" href="/runtime/match.css" precedence="high" />
+      <Runtime page="match" />
       <Court sport={sport}>
         <section className="gym-stage" id="match" aria-label={name}>
           <div className="gym-view">
@@ -120,7 +120,6 @@ export default function MatchPage({ sport }: { sport: Game }) {
           </p>
         </details>
       </Court>
-      <Script src="/runtime/match.js" strategy="afterInteractive" type="module" />
     </>
   )
 }

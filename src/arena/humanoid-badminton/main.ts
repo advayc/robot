@@ -1,4 +1,3 @@
-import '../humanoid/gym.css'
 import '../../site/shell'
 import load from '@mujoco/mujoco'
 import binary from '@mujoco/mujoco/mujoco.wasm?url'

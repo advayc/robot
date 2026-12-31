@@ -1,4 +1,3 @@
-import '../humanoid/gym.css'
 import '../../site/shell'
 import { courtFailed, mountCoach } from '../coach'
 import { createView } from './view'

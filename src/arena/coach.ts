@@ -1,7 +1,6 @@
 import { all, button, byId, errorText, field, makeButton, message, mountIcons } from '../ui'
 import { voiceInput } from '../voice'
 import { instruction, sports, type Play, type Sport } from './instructions'
-import './coach.css'
 
 const picker = byId<HTMLSelectElement>('sport')
 // Each route owns its own renderer and workers. A navigation tears them down

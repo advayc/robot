@@ -189,7 +189,7 @@ try {
     desktopAxe.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.target) })),
     [],
   )
-  await page.getByRole('button', { name: 'Toggle color theme' }).click()
+  await page.getByRole('button', { name: /Switch to (dark|light) mode/ }).click()
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
   await page.setViewportSize({ width: 390, height: 844 })
   assert.ok(

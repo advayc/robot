@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Metadata } from 'next'
+import SiteHeader from '../site-header'
+import Runtime from '../runtime'
 import TrainingLab from './training-lab'
 import { loadPinnedResearchEvidence } from './research-evidence'
 import { loadRecoveryEvidence } from './recovery-evidence'
@@ -32,7 +34,8 @@ export default function TrainingPage() {
   const notebook = read('notebooks/Learned_locomotion.ipynb') as Notebook
   return (
     <>
-      <link rel="stylesheet" href="/runtime/about.css" precedence="high" />
+      <Runtime page="about" />
+      <SiteHeader page="training" />
       <TrainingLab
         runs={runs}
         notebook={notebook}

@@ -7,7 +7,7 @@
 import { buildCourtMeshes } from './court-meshes.mjs'
 import { build, context } from 'esbuild'
 import { createRequire } from 'node:module'
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { glob, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 
@@ -17,7 +17,12 @@ const outdir = 'public/runtime'
 const options = {
   entryPoints: {
     index: 'src/main.ts',
-    about: 'src/site/about.ts',
+    about: 'src/site/shell.ts',
+    site: 'src/site/site.css',
+    gym: 'src/arena/humanoid/gym.css',
+    coach: 'src/arena/coach.css',
+    court: 'src/humanoid-defense/court.css',
+    learned: 'src/embodiments/learned-g1/learned.css',
     learn: 'src/site/learn.ts',
     research: 'src/site/research.ts',
     embodiments: 'src/browser/embodiments.ts',
@@ -76,8 +81,14 @@ async function buildDiagrams() {
     ')}text,tspan{font-family:Excalifont,sans-serif;font-weight:400}</style>'
   const dir = outdir + '/diagrams'
   await mkdir(dir, { recursive: true })
-  for (const name of await readdir('public/media/diagrams')) {
-    if (!name.endsWith('.svg')) continue
+  // Only emit font-embedded copies used in the browser. Keep the complete
+  // source library in media for research notes and editable downloads.
+  const diagrams = new Set()
+  for await (const file of glob(['*.html', 'app/**/*.tsx'])) {
+    const template = await readFile(file, 'utf8')
+    for (const [, name] of template.matchAll(/\/runtime\/diagrams\/([\w-]+\.svg)/g)) diagrams.add(name)
+  }
+  for (const name of diagrams) {
     const svg = await readFile('public/media/diagrams/' + name, 'utf8')
     await writeFile(
       dir + '/' + name,

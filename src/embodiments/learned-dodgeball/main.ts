@@ -1,4 +1,3 @@
-import '../learned-g1/learned.css'
 import '../../site/shell'
 import { createG1Actor, loadG1Court, type G1Actor } from '../learned-g1/browser-policy'
 import { loadOfficialVisual } from '../learned-g1/view'

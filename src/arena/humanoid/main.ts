@@ -1,4 +1,3 @@
-import './gym.css'
 import '../../site/shell'
 import { courtFailed } from '../coach'
 

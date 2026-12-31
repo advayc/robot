@@ -1,4 +1,3 @@
-import './learned.css'
 import '../../site/shell'
 import { createG1Actor, fetchBytes, loadG1Assets, type G1Actor } from './browser-policy'
 import { OfficialG1World, type VelocityCommand } from './world'
