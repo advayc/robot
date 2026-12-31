@@ -9,6 +9,24 @@ import numpy as np
 DT = 0.005
 
 
+def reset_drop(model, prepared, origin, context):
+    """Start a fresh trial at the prepared pose with the specified free-ball drop."""
+    data = mj.MjData(model)
+    data.qpos[:] = prepared.qpos
+    data.qvel[:] = prepared.qvel
+    data.ctrl[:] = prepared.ctrl
+    joint = model.joint("volleyball_free")
+    bq, bv = joint.qposadr[0], joint.dofadr[0]
+    ball = model.geom("volleyball").id
+    dx, dy, dz, vz = context
+    data.qpos[bq : bq + 3] = origin + [dx, dy, dz]
+    data.qpos[bq + 3 : bq + 7] = [1, 0, 0, 0]
+    data.qvel[bv:] = [0, 0, vz, 0, 0, 0]
+    mj.mj_forward(model, data)
+    initial = any(ball in ct.geom and ct.dist <= 0 for ct in data.contact)
+    return data, bq, bv, initial
+
+
 def hand_side(name):
     geom = name.removeprefix("B_")
     if "articulated_palm" in geom or "_hand_" in geom:
@@ -46,13 +64,13 @@ class BallTrace:
         self.samples = []
         self.contact_fault = False
 
-    def record(self, step, data, touch, *, paired):
+    def record(self, step, data, touch, *, paired, fit_flights=True):
         for name in touch:
             self.first.setdefault(name, step)
 
         bq, bv = self.bq, self.bv
         if not touch:
-            if self.episodes and "floor" not in self.first:
+            if fit_flights and self.episodes and "floor" not in self.first:
                 self.samples.append([step, float(data.qvel[bv + 2]), float(data.qpos[bq + 2])])
             return None
 
@@ -96,21 +114,24 @@ class TapTrace(BallTrace):
         self.second_release_t = None
         self.max_vz = self.apex = -9.0
 
-    def measure(self, model, data, step, ball, *, release_position=False):
+    def measure(self, model, data, step, ball, *,
+                release_position=False, support_margin=False, fit_flights=True):
         touch = []
         supported = False
         for ct in data.contact:
-            if not ct.dist <= 0:
+            # Curl trials count foot support throughout the margin. Ball contact always needs dist <= 0.
+            touching = ct.dist <= 0
+            if not touching and not support_margin:
                 continue
             a, b = map(int, ct.geom)
             left, right = model.geom(a).name, model.geom(b).name
             if "floor" in (left, right):
                 other = right if left == "floor" else left
                 supported |= other.startswith(("left_foot", "right_foot"))
-            if ball in (a, b):
+            if touching and ball in (a, b):
                 touch.append(right if a == ball else left)
         self.support += int(supported)
-        if self.record(step, data, touch, paired=False) is not None:
+        if self.record(step, data, touch, paired=False, fit_flights=fit_flights) is not None:
             return self.episodes[-1]
 
         # The controller reacts on the first tick without hand contact, even if

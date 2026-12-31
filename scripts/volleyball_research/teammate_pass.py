@@ -1,45 +1,31 @@
-from scripts.volleyball_research.measurements import BallTrace, hand_side
-from pathlib import Path
-import os
 import json
-import mujoco as mj,numpy as np
-from training.volleyball_residual.teammate import make_pair,prepare,envelope,stats0,PairActor
-from training.volleyball_residual.teacher import Teacher
-from training.volleyball_residual.standing_volley import smooth
-p=Path(os.environ.get('ROBOT_G1_POLICY_DIR','public/policies/unitree-g1'));t=Teacher(p)
 
-def execute(m,f,prep,context,second,fade=.45):
- rep,d0,c0,idx,target=prep;d=mj.MjData(m);d.qpos[:]=d0.qpos;d.qvel[:]=d0.qvel;d.ctrl[:]=d0.ctrl;actors=[PairActor(m,t,f,''),PairActor(m,t,f,'B_')]
- for c,old in zip(actors,c0):c.prior=old.prior.copy();c.phase=old.phase
- root0=np.array([d.qpos[c.rq:c.rq+3] for c in actors]);j=m.joint('volleyball_free');bq=j.qposadr[0];bv=j.dofadr[0];ball=m.geom('volleyball').id;origin=d0.geom_xpos[m.geom('right_articulated_palm').id].copy();dx,dy,dz,vz=context;d.qpos[bq:bq+3]=origin+[dx,dy,dz];d.qpos[bq+3:bq+7]=[1,0,0,0];d.qvel[bv:]=[0,0,vz,0,0,0];mj.mj_forward(m,d);initial=any(ball in ct.geom and ct.dist<=0 for ct in d.contact)
- trace = BallTrace(bq, bv)
- first, episodes, flights = trace.first, trace.episodes, trace.flights
- a_rel=None;b_rel=None;stats=stats0();ok=True;motion_b=np.array(second[:4]);delay,duration=second[4:];zero=np.zeros(3,np.float32)
- for k in range(1200):
-  time=k*.005
-  if k%4==0:
-   aimA=target[0].copy();tr=smooth((time-.06)/.12);aimA[[0,3,5,4]]+=np.array([-.4,-.6,-.25,.2])*tr
-   aimB=target[1].copy();gain_b=1.
-   if a_rel is not None:
-    trb=smooth((time-a_rel['step']*.005-delay)/duration);aimB[[0,3,5,4]]+=motion_b*trb
-   fadeA=(a_rel['step']*.005+.08) if a_rel else .35;fadeB=(b_rel['step']*.005) if b_rel else .8
-   for i,(c,aim,gain,fb) in enumerate(zip(actors,[aimA,aimB],[1.,gain_b],[fadeA,fadeB])):
-    cmd=zero.copy()
-    if time>fb+fade+.10:
-     q=d.qpos[c.rq:c.rq+7];mat=np.zeros(9);mj.mju_quat2Mat(mat,q[3:7]);R=mat.reshape(3,3);err=root0[i,:2]-q[:2];world=np.clip(1.2*err-.2*d.qvel[c.rv:c.rv+2],-.25,.25);local=R.T@np.array([*world,0.]);yaw=np.arctan2(R[1,0],R[0,0]);cmd=np.array([local[0],local[1],np.clip(-.7*yaw,-.2,.2)],np.float32)
-     if np.linalg.norm(err)<.04 and abs(yaw)<.08:cmd.fill(0.)
-    c.controls(d,cmd,aim,idx[i],gain*(1-smooth((time-fb)/fade)))
-  mj.mj_step(m,d);step=k+1;ok,touch=envelope(m,d,actors,stats)
-  trace.record(step, d, touch, paired=True)
-  if not touch and episodes and 'floor' not in first:
-   if a_rel is None and episodes[-1]['side']==0:a_rel=dict(step=step,vel=d.qvel[bv:bv+3].tolist(),pos=d.qpos[bq:bq+3].tolist())
-   if b_rel is None and episodes[-1]['side']==1:b_rel=dict(step=step,vel=d.qvel[bv:bv+3].tolist(),pos=d.qpos[bq:bq+3].tolist())
-  if not ok:break
- drift=[float(np.linalg.norm(d.qpos[c.rq:c.rq+2]-root0[i,:2])) for i,c in enumerate(actors)];recovered=bool(ok and max(drift)<.2 and all(d.qpos[c.rq+2]>.73 and np.linalg.norm(d.qvel[c.rv:c.rv+3])<.15 for c in actors));floor=first.get('floor');clean=bool(len(episodes)>=2 and episodes[0]['side']==0 and episodes[1]['side']==1 and len(flights)>=2 and floor and flights[0]['first']==episodes[0]['last']+1 and flights[0]['last']==episodes[1]['first']-1 and flights[0]['last']-flights[0]['first']>=10 and flights[1]['first']==episodes[1]['last']+1 and flights[1]['last']-flights[1]['first']>=10 and flights[0]['vzStart']>.7 and flights[1]['vzStart']>.5 and all(abs(x['accel']+9.81)<.02 for x in flights[:2]) and all(hand_side(n) is not None or n=='floor' or st>floor for n,st in first.items()) and recovered and not initial and not trace.contact_fault)
- return dict(context=list(context),second=list(second),initialOverlap=initial,firstContacts=first,episodes=episodes,flights=flights,releaseA=a_rel,releaseB=b_rel,contactFault=trace.contact_fault,recovered=recovered,rootDrift=drift,cleanTeammatePass=clean,valid=ok,**stats)
-if __name__=='__main__':
- for sep,xoff,r in ((.55,.15,.2),(.6,.15,.2),(.6,.1,.25),(.65,.15,.25)):
-  xml,f=make_pair(p,sep,x_offset=xoff);m=mj.MjModel.from_xml_string(xml);prep=prepare(m,t,f,.2,r);print('PREP',json.dumps(prep[0]),flush=True)
-  if not prep[0]['valid']:continue
-  for second in ((0.,0.,0.,0.,.1,.12),(-.3,-.4,-.25,-.2,.08,.12),(-.4,-.6,-.25,-.2,.12,.12),(-.4,-.6,-.25,-.2,.18,.12),(-.3,-.4,0.,0.,.12,.12)):
-   z=execute(m,f,prep,(.03,0.,.3,-.3),second);z.update(sep=sep,xoff=xoff,rollB=r);print(json.dumps(z),flush=True)
+from scripts.volleyball_research import paired_pass as pair
+
+p, t = pair.load_teacher()
+mj, np = pair.mj, pair.np
+make_pair, prepare, hand_side = pair.make_pair, pair.prepare, pair.hand_side
+
+
+def execute(m, f, prep, context, second, fade=0.45):
+    return pair.run_pass(t, m, f, prep, context, second, fade)
+
+
+if __name__ == "__main__":
+    for sep, xoff, r in ((0.55, 0.15, 0.2), (0.6, 0.15, 0.2), (0.6, 0.1, 0.25), (0.65, 0.15, 0.25)):
+        xml, f = make_pair(p, sep, x_offset=xoff)
+        m = mj.MjModel.from_xml_string(xml)
+        prep = prepare(m, t, f, 0.2, r)
+        print("PREP", json.dumps(prep[0]), flush=True)
+        if not prep[0]["valid"]:
+            continue
+        for second in (
+            (0.0, 0.0, 0.0, 0.0, 0.1, 0.12),
+            (-0.3, -0.4, -0.25, -0.2, 0.08, 0.12),
+            (-0.4, -0.6, -0.25, -0.2, 0.12, 0.12),
+            (-0.4, -0.6, -0.25, -0.2, 0.18, 0.12),
+            (-0.3, -0.4, 0.0, 0.0, 0.12, 0.12),
+        ):
+            z = execute(m, f, prep, (0.03, 0.0, 0.3, -0.3), second)
+            z.update(sep=sep, xoff=xoff, rollB=r)
+            print(json.dumps(z), flush=True)
