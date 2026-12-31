@@ -1,6 +1,10 @@
-# Seven sports in the robot arena
+# Seven sports with Unitree G1
 
-The [simulator](https://robots.advay.ca/) at `/` runs the [vision–language–action policy](research.md). All seven sports have separate controllers and run locally in the browser. For baseball, switch between **Pitcher**, **Hitter**, **Wide** and **Follow**. For other sports, select **Court** for the default framing, **Follow** to track play or **Overhead** for spacing. Drag the court or choose **Orbit** to control the camera yourself. Pause, switch views or use **½× replay** to inspect contact without changing the live score.
+Select **Unitree G1** in the [simulator](https://robots.advay.ca/) and choose a sport. Type one instruction and press **Run**, or select an example. Try “shoot a three”, “serve deep to the left” or “pitch a changeup and swing late” on the corresponding court. On supported browsers you can also tap the microphone. The browser may process speech online.
+
+Each sport recognizes a [set of phrases](../src/arena/instructions.ts) and sends a call to its own controller. The four other robots share a [vision–language–action policy](research.md). In a match, the call applies at the next available opportunity. The simulation determines whether the shot, return or throw succeeds. If a request is unclear, the court shows an example and leaves the play alone.
+
+Use “pause”, “resume”, “slow motion”, “normal speed”, “replay” or “reset” to control playback when available. For baseball, switch between **Pitcher**, **Hitter**, **Wide** and **Follow**. For other sports, select **Court** for the default framing, **Follow** to track play or **Overhead** for spacing. Drag the court or choose **Orbit** to control the camera yourself. Pause, switch views or use **½× replay** to inspect contact without changing the live score.
 
 | Open | What runs | What to measure |
 | --- | --- | --- |
