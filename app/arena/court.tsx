@@ -3,7 +3,11 @@ import SimulatorHeader from '../simulator-header'
 import { sports, type Sport } from '../../src/arena/instructions'
 
 export default function Court({ sport, children }: { sport: Sport; children: ReactNode }) {
-  const [name, url, first, ...examples] = sports[sport]
+  const {
+    name,
+    url,
+    examples: [first, ...examples],
+  } = sports[sport]
   return (
     <>
       <SimulatorHeader unitree />
@@ -19,7 +23,7 @@ export default function Court({ sport, children }: { sport: Sport; children: Rea
               Unitree G1<span className="visually-hidden"> · {name}</span>
             </h1>
             <select id="sport" aria-label="Choose sport" defaultValue={url}>
-              {Object.values(sports).map(([label, path]) => (
+              {Object.values(sports).map(({ name: label, url: path }) => (
                 <option key={path} value={path}>
                   {label}
                 </option>

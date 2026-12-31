@@ -71,6 +71,8 @@ try {
         await page.locator(badminton ? '#bd-status' : '#match-state').getAttribute('data-state'),
         'ready',
       )
+      await prompt.fill(example)
+      assert.ok(await page.locator('#problem').isHidden())
       const checkLayout = async () => {
         assert.ok(
           await page.locator('#sport, .pitch-controls select').evaluateAll((controls) =>
@@ -159,7 +161,8 @@ try {
       if (await page.locator('#replay').count()) {
         const time = await court.getAttribute('data-time')
         const liveScores = await scores.allTextContents()
-        await page.locator('#replay').click()
+        await say('Replay the last play')
+        assert.equal(await page.locator('#answer').innerText(), 'Replaying at half speed.')
         await page.waitForFunction(() => Number(document.getElementById('court').dataset.replay) > 0.05)
         assert.equal(await court.getAttribute('data-time'), time)
         assert.deepEqual(await scores.allTextContents(), liveScores)
@@ -175,7 +178,8 @@ try {
           frames.every((v, i) => i === 0 || v > frames[i - 1]),
           path + ' repeated a replay frame ' + frames,
         )
-        await page.locator('#play').click()
+        await say('pause')
+        assert.equal(await page.locator('#answer').innerText(), 'Replay ended.')
         assert.equal(await court.getAttribute('data-replay'), null)
         await page.locator('#new-game').click()
         assert.equal(Number(await court.getAttribute('data-time')), 0)
@@ -195,6 +199,10 @@ try {
       const status = page.locator(badminton ? '#bd-status' : '#match-state')
       assert.match(await status.getAttribute('data-state'), /^(playing|running|finished)$/)
       await say('Reset')
+      await say('Slow it down')
+      assert.ok(await page.locator(badminton ? '#bd-slow' : '#slow').isChecked())
+      await say('Normal speed')
+      assert.ok(!(await page.locator(badminton ? '#bd-slow' : '#slow').isChecked()))
       await page.locator('#clear').click()
       assert.ok(await page.locator('#run').isDisabled())
       assert.equal(await prompt.inputValue(), '')

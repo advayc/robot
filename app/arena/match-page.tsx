@@ -24,7 +24,7 @@ const descriptions = {
 type Game = keyof typeof descriptions
 export function matchMetadata(sport: Game): Metadata {
   const [name, description] = descriptions[sport]
-  return { title: 'Robot · ' + name, description, alternates: { canonical: sports[sport][1] } }
+  return { title: 'Robot · ' + name, description, alternates: { canonical: sports[sport].url } }
 }
 
 export default function MatchPage({ sport }: { sport: Game }) {

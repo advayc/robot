@@ -6,7 +6,7 @@ const courts = Object.keys(sports) as Sport[]
 
 test('every suggested command calls a play on its own court', () => {
   for (const court of courts) {
-    for (const command of sports[court].slice(2)) {
+    for (const command of sports[court].examples) {
       const result = instruction(court, command)
       assert.ok(result && 'sport' in result && result.sport === court, command)
     }
@@ -31,16 +31,24 @@ test('spoken variants and punctuation preserve the intended shot', () => {
   check('side-on-badminton', 'game to 21', { mode: 'game' })
   check('side-on-badminton', 'practice a backhand', { mode: 'backhand' })
   check('side-on-badminton', 'jumping smash', { mode: 'smash' })
+  check('side-on-badminton', 'Smash it!', { mode: 'smash' })
   check('side-on-badminton', 'passive control', { mode: 'passive' })
   check('table-tennis', 'Hit it down the line', { aim: 'line' })
+  check('table-tennis', 'Play a game', { format: 1 })
   check('table-tennis', 'Play best-of-three', { format: 3 })
   check('volleyball', 'serve it deep to the right', { serve: { depth: 'deep', side: 'right' } })
   check('volleyball', 'hit it down the line', { spike: 'line' })
+  check('volleyball', 'Serve to the back left corner', { serve: { depth: 'deep', side: 'left' } })
+  check('volleyball', 'Spike the ball', { spike: 'cross' })
   check('volleyball', 'smash crosscourt', { spike: 'cross' })
+  check('dodgeball', 'Throw the ball', { style: 'Overhand' })
+  assert.deepEqual(instruction('penalties', 'kick the ball'), { action: 'play' })
   check('dodgeball', 'Throw it at the feet', { style: 'Skimmer' })
   check('penalties', 'Shoot into the upper left corner', { aim: { height: 'high', side: 'left' } })
   check('penalties', 'kick it low and right', { aim: { height: 'low', side: 'right' } })
   check('baseball', 'Take the change-up', { pitch: 'changeup', swing: 'take' })
+  check('baseball', 'swing the bat', { swing: 'on-time' })
+  check('baseball', 'Throw me a fastball', { pitch: 'fastball', swing: undefined })
   check('baseball', 'hit a fastball', { pitch: 'fastball', swing: 'on-time' })
   check('baseball', 'pitch a fastball, then swing early', { pitch: 'fastball', swing: 'early' })
 })
@@ -49,6 +57,7 @@ test('transport commands have the same meaning on every court', () => {
   for (const court of courts) {
     for (const [input, action] of [
       ['start the game', 'play'],
+      ['Please play ' + sports[court].name, 'play'],
       ['Stop!', 'pause'],
       ['resume', 'resume'],
       ['new game', 'reset'],
@@ -82,7 +91,7 @@ test('negatives, conflicting targets and unrelated requests do not start play', 
       'replay and reset',
       'score without missing',
       'where is the ball?',
-      'do not ' + sports[sport][2],
+      'do not ' + sports[sport].examples[0],
     ])
       assert.equal(instruction(sport, text), undefined, sport + ' · ' + text)
   }

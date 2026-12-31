@@ -7,7 +7,7 @@ const picker = byId<HTMLSelectElement>('sport')
 // and keeps direct links, the back button and the offline export working.
 picker.onchange = () => location.assign(picker.value)
 addEventListener('pageshow', () => {
-  picker.value = sports[byId('main').dataset.sport as Sport][1]
+  picker.value = sports[byId('main').dataset.sport as Sport].url
 })
 mountIcons()
 
@@ -46,9 +46,15 @@ export function mountCoach(sport: Sport, { running, reviewing, call, newSession 
   const voice = voiceInput(submit)
   button('speak').disabled = false
 
+  function pausePlayback() {
+    const replaying = reviewing()
+    pause.click()
+    return replaying && !reviewing() ? 'Replay ended.' : 'Paused.'
+  }
+
   function execute(text: string) {
     const command = instruction(sport, text)
-    if (!command) throw Error('Try “' + sports[sport][2] + '” or choose a command below.')
+    if (!command) throw Error('Try “' + sports[sport].examples[0] + '” or choose a command below.')
     if (reset.disabled) throw Error('The court is unavailable. Reload to try again.')
     if ('action' in command) {
       switch (command.action) {
@@ -60,8 +66,7 @@ export function mountCoach(sport: Sport, { running, reviewing, call, newSession 
           return 'Reset.'
         case 'pause':
           if (!running() || pause.disabled) throw Error('Nothing is playing.')
-          pause.click()
-          return 'Paused.'
+          return pausePlayback()
         case 'resume':
         case 'play':
           if (running()) return 'Already playing.'
@@ -122,8 +127,8 @@ export function mountCoach(sport: Sport, { running, reviewing, call, newSession 
     if (event.key !== 'Escape') return
     if (voice.listening) voice.cancel()
     else if (running() && !pause.disabled) {
-      pause.click()
-      message('answer', 'Paused.')
+      message('problem', '')
+      message('answer', pausePlayback())
     }
   })
   for (const example of all<HTMLButtonElement>('.coach-examples button')) {

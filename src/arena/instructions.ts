@@ -8,62 +8,56 @@ import type { Throw } from './dodgeball/policy'
 import type { Placement } from './penalties'
 
 export const sports = {
-  arena: [
-    'Basketball',
-    '/arena',
-    'Drive and kick for a three',
-    'Go for a dunk',
-    'Shoot a jump shot',
-    'Make a layup',
-  ],
-  'side-on-badminton': [
-    'Badminton',
-    '/arena/badminton-return',
-    'Hit a jump smash',
-    'Play a full rally',
-    'Try a drop shot',
-    'Play a game to five',
-  ],
-  'table-tennis': [
-    'Table tennis',
-    '/arena/table-tennis',
-    'Return it cross court',
-    'Play one rally',
-    'Aim down the line',
-    'Play best of five',
-  ],
-  volleyball: [
-    'Volleyball',
-    '/arena/volleyball',
-    'Serve deep to the left',
-    'Spike down the line',
-    'Serve short to the right',
-    'Spike cross court',
-  ],
-  dodgeball: [
-    'Dodgeball',
-    '/arena/dodgeball',
-    'Throw overhand',
-    'Throw a low skimmer',
-    'Use a sidearm throw',
-    'Throw the ball high',
-  ],
-  penalties: [
-    'Penalties',
-    '/arena/penalties',
-    'Aim for the top left corner',
-    'Kick low to the right',
-    'Shoot down the middle',
-    'Aim high to the right',
-  ],
-  baseball: [
-    'Baseball',
-    '/arena/baseball',
-    'Throw a fastball and swing on time',
-    'Take the changeup',
-    'Swing early',
-    'Pitch a changeup and swing late',
-  ],
+  arena: {
+    name: 'Basketball',
+    url: '/arena',
+    examples: ['Drive and kick for a three', 'Go for a dunk', 'Shoot a jump shot', 'Make a layup'],
+  },
+  'side-on-badminton': {
+    name: 'Badminton',
+    url: '/arena/badminton-return',
+    examples: ['Hit a jump smash', 'Play a full rally', 'Try a drop shot', 'Play a game to five'],
+  },
+  'table-tennis': {
+    name: 'Table tennis',
+    url: '/arena/table-tennis',
+    examples: ['Return it cross court', 'Play one rally', 'Aim down the line', 'Play best of five'],
+  },
+  volleyball: {
+    name: 'Volleyball',
+    url: '/arena/volleyball',
+    examples: [
+      'Serve deep to the left',
+      'Spike down the line',
+      'Serve short to the right',
+      'Spike cross court',
+    ],
+  },
+  dodgeball: {
+    name: 'Dodgeball',
+    url: '/arena/dodgeball',
+    examples: ['Throw overhand', 'Throw a low skimmer', 'Use a sidearm throw', 'Throw the ball high'],
+  },
+  penalties: {
+    name: 'Penalties',
+    url: '/arena/penalties',
+    examples: [
+      'Aim for the top left corner',
+      'Kick low to the right',
+      'Shoot down the middle',
+      'Aim high to the right',
+    ],
+  },
+  baseball: {
+    name: 'Baseball',
+    url: '/arena/baseball',
+    examples: [
+      'Throw a fastball and swing on time',
+      'Take the changeup',
+      'Swing early',
+      'Pitch a changeup and swing late',
+    ],
+  },
 } as const
 export type Sport = keyof typeof sports
 
@@ -93,7 +87,11 @@ export function instruction(sport: Sport, input: string): Instruction | undefine
     .replace(/[-‐‑]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-  if (/^(?:start|play|begin)(?: (?:the )?(?:game|match))?$/.test(text)) return { action: 'play' }
+  if (
+    /^(?:start|play|begin)(?: (?:the )?(?:game|match))?$/.test(text) ||
+    text === 'play ' + sports[sport].name.toLowerCase()
+  )
+    return { action: 'play' }
   if (/^(?:pause|stop|freeze|hold)(?: (?:the )?(?:game|match|play))?$/.test(text))
     return { action: 'pause' }
   if (/^(?:resume|continue|keep going|unpause)$/.test(text)) return { action: 'resume' }
@@ -136,6 +134,7 @@ export function instruction(sport: Sport, input: string): Instruction | undefine
       break
     }
     case 'side-on-badminton': {
+      if (/^(?:jump )?smash (?:it|the shuttle)$/.test(phrase)) return { sport, mode: 'smash' }
       if (/^(?:game|singles|(?:game to )?(?:21|twenty one))$/.test(phrase)) return { sport, mode: 'game' }
       if (/^quick(?: game)?$|^(?:game )?to (?:5|five)$/.test(phrase)) return { sport, mode: 'quick' }
       if (/^(?:return(?: the shuttle)?|shuttle|forehand|active return)$/.test(phrase))
@@ -149,7 +148,7 @@ export function instruction(sport: Sport, input: string): Instruction | undefine
     }
     case 'table-tennis': {
       if (/^(?:one |single |1 )?(?:rally|point|serve)$/.test(phrase)) return { sport, format: 'rally' }
-      if (/^(?:game )?to (?:11|eleven)$/.test(phrase)) return { sport, format: 1 }
+      if (/^game$|^(?:game )?to (?:11|eleven)$/.test(phrase)) return { sport, format: 1 }
       if (/^best of (?:3|three|5|five)$/.test(phrase))
         return { sport, format: /3|three/.test(phrase) ? 3 : 5 }
       const target = (text.startsWith('hit ') ? text : phrase).replace(
@@ -166,9 +165,11 @@ export function instruction(sport: Sport, input: string): Instruction | undefine
       break
     }
     case 'volleyball': {
-      const serve = phrase.match(
-        /^(?:jump )?serve(?: it| the ball)?(?: (short|deep|long))?(?: (?:to |down )?(?:the )?(left|right|middle)(?: corner)?)?$/,
-      )
+      const serve = phrase
+        .replace(/\b(?:to )?(?:the )?back (left|right)(?: corner)?$/, 'deep $1')
+        .match(
+          /^(?:jump )?serve(?: it| the ball)?(?: (short|deep|long))?(?: (?:to |down )?(?:the )?(left|right|middle)(?: corner)?)?$/,
+        )
       if (serve)
         return {
           sport,
@@ -178,13 +179,14 @@ export function instruction(sport: Sport, input: string): Instruction | undefine
           },
         }
       const attack = text.startsWith('hit ') ? text : phrase
-      if (/^(?:spike|hit|smash)(?: it| the ball)? down the line$|^line spike$/.test(attack))
-        return { sport, spike: 'line' }
-      if (/^(?:spike|hit|smash)(?: it| the ball)? cross ?court$|^cross ?court spike$/.test(attack))
-        return { sport, spike: 'cross' }
+      if (/^(?:spike|smash)(?: it| the ball)?$/.test(attack)) return { sport, spike: 'cross' }
+      const aim = attack.replace(/^(?:spike|hit|smash)(?: it| the ball)? /, '').replace(/ spike$/, '')
+      if (aim === 'down the line' || aim === 'line') return { sport, spike: 'line' }
+      if (/^cross ?court$/.test(aim)) return { sport, spike: 'cross' }
       break
     }
     case 'dodgeball': {
+      if (/^throw(?: it| the ball)?$/.test(phrase)) return { sport, style: 'Overhand' }
       const style = phrase
         .replace(/^(?:throw|fire|send) (?:it |the ball |an? )?/, '')
         .replace(/ (?:throw|shot)$/, '')
@@ -194,6 +196,7 @@ export function instruction(sport: Sport, input: string): Instruction | undefine
       break
     }
     case 'penalties': {
+      if (/^(?:kick|shoot)(?: it| the ball| (?:a |the )?penalty)?$/.test(text)) return { action: 'play' }
       const target = text
         .replace(/^(?:kick|shoot|aim|place|send)(?: it| the ball| the penalty)? /, '')
         .replace(/\b(?:for|at|in|into|to|down|the|and|corner|side)\b/g, '')
@@ -210,8 +213,9 @@ export function instruction(sport: Sport, input: string): Instruction | undefine
       break
     }
     case 'baseball': {
+      if (/^(?:swing(?: the bat)?|hit (?:it|the ball))$/.test(text)) return { sport, swing: 'on-time' }
       const pitch = text.match(
-        /^(?:(?:throw|pitch|send|take|hit) )?(?:a |the )?(fast ?ball|change ?up)(?:(?:,? (?:and |then )?|, )(swing (?:early|late|on time)|take (?:it|the pitch)))?$/,
+        /^(?:(?:throw(?: me)?|pitch(?: me)?|send|take|hit) )?(?:a |the )?(fast ?ball|change ?up)(?:(?:,? (?:and |then )?|, )(swing (?:early|late|on time)|take (?:it|the pitch)))?$/,
       )
       if (pitch?.[2] && /^(?:take|hit) /.test(text)) return
       const timing = pitch?.[2] ?? text

@@ -29,7 +29,7 @@ export function pageMetadata(page: Page): Metadata {
       : page === 'dodgeball'
         ? '/arena/dodgeball/footwork'
         : page in sports
-          ? sports[page as Sport][1]
+          ? sports[page as Sport].url
           : ['carry', 'reciprocal', 'humanoid-badminton', 'soccer'].includes(page)
             ? '/arena/' + page
             : '/' + page
