@@ -18,7 +18,7 @@ import {
   smooth,
   type Contact,
 } from './physics'
-import { chooseAttack, defend, type Attack, type Policy } from './policy'
+import { chooseAttack, defend, type Attack, type Policy, type Throw } from './policy'
 import { elbows, exitTime, followTime, Grip, pose } from './poses'
 import trained from './controller.json'
 
@@ -69,6 +69,7 @@ export class Dodgeball implements SportGame {
   thrower!: Robot
   attack!: Attack
   private random: () => number
+  private nextThrow?: Throw
   private opener: Side
   private elapsed = 0
   private duration = 0
@@ -126,6 +127,13 @@ export class Dodgeball implements SportGame {
     this.announce('Round ' + this.round, label(holder) + ' opens play', 0.8)
   }
 
+  callThrow(style: Throw) {
+    this.nextThrow = style
+    // Replan the opening possession before the first step. Once an approach
+    // has begun, the current throw keeps its timing and target.
+    if (!this.ticks) this.planAttack(this.thrower)
+  }
+
   private take(p: Robot) {
     this.mode = 'held'
     this.spin.omega.set(0, 0, 0)
@@ -135,9 +143,14 @@ export class Dodgeball implements SportGame {
     this.grip.take(p, this.ball)
     this.gatherTime = p.scoop > 0.5 ? 0.29 : 0.07
     this.velocity.set(0, 0, 0)
+    this.planAttack(p)
+  }
+
+  private planAttack(p: Robot) {
     const policy = this.policies[p.team]
     const foes = this.players.filter((q) => q.team !== p.team && q.active)
-    this.attack = chooseAttack(p, foes, policy, this.random)
+    this.attack = chooseAttack(p, foes, policy, this.random, this.nextThrow)
+    this.nextThrow = undefined
     const { target, fake, windup } = this.attack
     const depth = clamp(policy.depth + this.random() * 1.16 - 0.58, 1.05, 3.9)
     const lateral = p.pos.y * 0.46 + target.pos.y * 0.54 + 1.5 * (this.random() - 0.5)
@@ -535,6 +548,6 @@ export class Dodgeball implements SportGame {
   }
 }
 
-export function createGame(seed: number): SportGame {
+export function createGame(seed: number) {
   return new Dodgeball(seed)
 }

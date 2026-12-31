@@ -1,5 +1,5 @@
 import { dt, random } from './flight'
-import { Rally, type Feed } from './rally'
+import { Rally, type Feed, type ReturnAim } from './rally'
 import { Score, type Player } from './score'
 
 export type Format = 'rally' | 1 | 3 | 5
@@ -7,6 +7,7 @@ export class Match {
   readonly score: Score
   rally: Rally
   last?: Feed
+  private nextAim?: ReturnAim
   private random: () => number
   private rest = 0
   private onePoint: boolean
@@ -26,7 +27,19 @@ export class Match {
 
   private serve() {
     const { server, left, expedited } = this.score
-    return new Rally({ server, left, expedited, seed: Math.floor(this.random() * 2 ** 32) }, this.model)
+    const aim = this.nextAim
+    this.nextAim = undefined
+    return new Rally(
+      { server, left, expedited, aim, seed: Math.floor(this.random() * 2 ** 32) },
+      this.model,
+    )
+  }
+
+  aimReturns(aim: ReturnAim) {
+    // The saved feed must reproduce every stroke on replay. Never change it
+    // halfway through a point, even when the viewer has paused.
+    if (this.rally.time === 0) this.rally.feed.aim = aim
+    else this.nextAim = aim
   }
 
   get winner() {
