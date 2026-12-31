@@ -54,6 +54,17 @@ const names = (a: unknown, length: number): a is string[] =>
 const finite = (a: unknown, length: number): a is number[] =>
   Array.isArray(a) && a.length === length && a.every((x) => typeof x === 'number' && Number.isFinite(x))
 
+export function withinG1ForceLimits(force: ArrayLike<number>, spec: G1Spec, count: 29 | 58) {
+  if (force.length !== count) return false
+  for (let i = 0; i < count; i++) {
+    const f = force[i],
+      j = i % 29
+    if (!Number.isFinite(f) || !(f >= spec.forceMin[j] - 0.001 && f <= spec.forceMax[j] + 0.001))
+      return false
+  }
+  return true
+}
+
 export function validateG1Spec(raw: unknown): G1Spec {
   expects(raw && typeof raw === 'object', 'manifest object')
   const s = raw as G1Spec
@@ -142,6 +153,72 @@ export function validateG1Spec(raw: unknown): G1Spec {
   return s
 }
 
+function verifyServos(engine: Engine, m: MjModel, spec: G1Spec) {
+  const {
+    actuator_trnid,
+    actuator_trntype,
+    jnt_type,
+    actuator_gaintype,
+    actuator_biastype,
+    jnt_qposadr,
+    jnt_dofadr,
+    jnt_limited,
+    actuator_ctrllimited,
+    actuator_forcelimited,
+    jnt_range,
+    actuator_ctrlrange,
+    actuator_forcerange,
+    actuator_gainprm,
+    actuator_biasprm,
+    actuator_gear,
+  } = m
+  for (let i = 0; i < m.nu; i++) {
+    const j = actuator_trnid[i * 2]
+    expects(
+      actuator_trntype[i] === 0 &&
+        jnt_type[j] === 3 &&
+        actuator_gaintype[i] === 0 &&
+        actuator_biastype[i] === 1,
+      'position servo type',
+    )
+    expects(
+      engine.mj_id2name(m, 3, j) === spec.jointNames[i] &&
+        engine.mj_id2name(m, 19, i) === spec.actuatorNames[i],
+      'joint/actuator order',
+    )
+    expects(
+      jnt_qposadr[j] === spec.qposIndices[i] && jnt_dofadr[j] === spec.dofIndices[i],
+      'joint indices',
+    )
+    expects(jnt_limited[j] && actuator_ctrllimited[i] && actuator_forcelimited[i], 'physical limits')
+    expects(
+      near(jnt_range[j * 2], spec.jointMin[i]) && near(jnt_range[j * 2 + 1], spec.jointMax[i]),
+      'joint limits',
+    )
+    expects(
+      near(actuator_ctrlrange[i * 2], spec.controlMin[i]) &&
+        near(actuator_ctrlrange[i * 2 + 1], spec.controlMax[i]),
+      'control limits',
+    )
+    expects(
+      near(actuator_forcerange[i * 2], spec.forceMin[i]) &&
+        near(actuator_forcerange[i * 2 + 1], spec.forceMax[i]),
+      'force limits',
+    )
+    expects(
+      near(actuator_gainprm[i * 10], spec.kp[i]) &&
+        near(actuator_biasprm[i * 10 + 1], -spec.kp[i]) &&
+        near(actuator_biasprm[i * 10 + 2], -spec.kd[i]),
+      'original gains',
+    )
+    expects(
+      near(actuator_gear[i * 6], 1) &&
+        actuator_gear.subarray(i * 6 + 1, i * 6 + 6).every((v: number) => v === 0),
+      'gear mapping',
+    )
+  }
+}
+
 /** Original position servos: no custom torques, joint teleportation, or hardware path. */
 export class G1World {
   readonly m: MjModel
@@ -186,55 +263,7 @@ export class G1World {
           near(this.dt, spec.timestep),
         'actual model dimensions',
       )
-      const jids = m.actuator_trnid
-      for (let i = 0; i < m.nu; i++) {
-        const j = jids[i * 2]
-        expects(
-          m.actuator_trntype[i] === 0 &&
-            m.jnt_type[j] === 3 &&
-            m.actuator_gaintype[i] === 0 &&
-            m.actuator_biastype[i] === 1,
-          'position servo type',
-        )
-        expects(
-          engine.mj_id2name(m, 3, j) === spec.jointNames[i] &&
-            engine.mj_id2name(m, 19, i) === spec.actuatorNames[i],
-          'joint/actuator order',
-        )
-        expects(
-          m.jnt_qposadr[j] === spec.qposIndices[i] && m.jnt_dofadr[j] === spec.dofIndices[i],
-          'joint indices',
-        )
-        expects(
-          m.jnt_limited[j] && m.actuator_ctrllimited[i] && m.actuator_forcelimited[i],
-          'physical limits',
-        )
-        expects(
-          near(m.jnt_range[j * 2], spec.jointMin[i]) && near(m.jnt_range[j * 2 + 1], spec.jointMax[i]),
-          'joint limits',
-        )
-        expects(
-          near(m.actuator_ctrlrange[i * 2], spec.controlMin[i]) &&
-            near(m.actuator_ctrlrange[i * 2 + 1], spec.controlMax[i]),
-          'control limits',
-        )
-        expects(
-          near(m.actuator_forcerange[i * 2], spec.forceMin[i]) &&
-            near(m.actuator_forcerange[i * 2 + 1], spec.forceMax[i]),
-          'force limits',
-        )
-        expects(
-          near(m.actuator_gainprm[i * 10], spec.kp[i]) &&
-            near(m.actuator_biasprm[i * 10 + 1], -spec.kp[i]) &&
-            near(m.actuator_biasprm[i * 10 + 2], -spec.kd[i]),
-          'original gains',
-        )
-        expects(
-          near(m.actuator_gear[i * 6], 1) &&
-            Array.from(m.actuator_gear.slice(i * 6 + 1, i * 6 + 6)).every((v) => v === 0),
-          'gear mapping',
-        )
-      }
+      verifyServos(engine, m, spec)
       for (const name of spec.renderedBodies) {
         const i = engine.mj_name2id(m, 1, name)
         expects(i > 0, 'rendered body ' + name)
@@ -265,8 +294,9 @@ export class G1World {
     const [x, y, z, , a, b] = this.d.qpos as Float64Array
     return { x, y, z, tilt: 2 * Math.asin(Math.min(1, Math.hypot(a, b))) }
   }
-  get joints() {
-    return this.spec.qposIndices.map((i) => this.d.qpos[i] as number)
+  get joints(): number[] {
+    const qpos = this.d.qpos
+    return this.spec.qposIndices.map((i) => qpos[i])
   }
   private get pads() {
     const pads = new Set<number>()
@@ -295,9 +325,8 @@ export class G1World {
     this.stepTelemetry = undefined
     const s = this.spec
     this.engine.mj_resetDataKeyframe(this.m, this.d, 0)
-    s.qposIndices.forEach((q, i) =>
-      expects(near(this.d.qpos[q], s.home[i]) && near(this.d.ctrl[i], s.home[i]), 'home keyframe'),
-    )
+    for (let i = 0, qpos = this.d.qpos, ctrl = this.d.ctrl; i < s.nu; i++)
+      expects(near(qpos[s.qposIndices[i]], s.home[i]) && near(ctrl[i], s.home[i]), 'home keyframe')
     for (let i = 0; i < Math.round(3 / this.dt); i++) this.step(s.home)
     this.ticks = 0
     expects(
@@ -321,20 +350,14 @@ export class G1World {
     this.engine.mj_step(this.m, this.d)
     this.ticks++
     if (
-      !Array.from(this.d.qpos).every(Number.isFinite) ||
-      !Array.from(this.d.qvel).every(Number.isFinite) ||
+      !this.d.qpos.every(Number.isFinite) ||
+      !this.d.qvel.every(Number.isFinite) ||
       !near(this.d.time, before + this.dt)
     )
       throw new Error('G1 physics diverged or reset. Reset the model.')
-    for (let i = 0; i < s.nu; i++) {
-      const force = this.d.actuator_force[i]
-      expects(
-        Number.isFinite(force) && force >= s.forceMin[i] - 0.001 && force <= s.forceMax[i] + 0.001,
-        'applied force outside original bound',
-      )
-    }
-    if (this.pose.z < 0.65 || this.pose.tilt > 0.45)
-      throw new Error('G1 lost upright balance. Reset the model.')
+    expects(withinG1ForceLimits(this.d.actuator_force, s, s.nu), 'applied force outside original bound')
+    const pose = this.pose
+    if (pose.z < 0.65 || pose.tilt > 0.45) throw new Error('G1 lost upright balance. Reset the model.')
   }
   *scriptedStep(raw: G1StepPlan, side: SwingSide) {
     const plan = validateG1StepPlan(raw, this.spec)

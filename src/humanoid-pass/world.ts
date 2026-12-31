@@ -1,7 +1,7 @@
 import type { Engine } from '../sim/physics'
 import type { MjModel, MjData } from '@mujoco/mujoco'
-import { validateG1Spec, type G1Spec } from '../embodiments/g1'
-import { sha } from '../humanoid-defense/world'
+import { validateG1Spec, withinG1ForceLimits, type G1Spec } from '../embodiments/g1'
+import { pairedServosMatch, sha } from '../humanoid-defense/world'
 type Contact = { step: number; position: number[] }
 type Crossing = Contact & { lastSenderStep: number | null; clean: boolean }
 type ExchangeCrossing = Contact & { direction: 'toCoral' | 'toBlue'; clean: boolean }
@@ -106,34 +106,14 @@ export class PairedPassWorld {
         s = this.spec
       if (m.nq !== 79 || m.nv !== 76 || m.nu !== 58 || m.neq !== 0 || !near(m.opt.timestep, 0.002))
         throw Error('Unexpected paired pass model.')
-      for (let i = 0; i < 58; i++) {
-        const j = i % 29,
-          p = i < 29 ? 'a_' : 'b_',
-          joint = m.actuator_trnid[2 * i]
-        if (
-          engine.mj_id2name(m, 3, joint) !== p + s.jointNames[j] ||
-          engine.mj_id2name(m, 19, i) !== p + s.actuatorNames[j] ||
-          m.jnt_qposadr[joint] !== s.qposIndices[j] + (i < 29 ? 0 : 36) ||
-          m.jnt_dofadr[joint] !== s.dofIndices[j] + (i < 29 ? 0 : 35) ||
-          !m.actuator_ctrllimited[i] ||
-          !m.actuator_forcelimited[i] ||
-          m.actuator_trntype[i] !== 0 ||
-          m.jnt_type[joint] !== 3 ||
-          m.actuator_gaintype[i] !== 0 ||
-          m.actuator_biastype[i] !== 1 ||
-          !near(m.actuator_gainprm[i * 10], s.kp[j]) ||
-          !near(m.actuator_biasprm[i * 10 + 1], -s.kp[j]) ||
-          !near(m.actuator_biasprm[i * 10 + 2], -s.kd[j]) ||
-          !near(m.actuator_ctrlrange[2 * i], s.controlMin[j]) ||
-          !near(m.actuator_ctrlrange[2 * i + 1], s.controlMax[j]) ||
-          !near(m.actuator_forcerange[2 * i], s.forceMin[j]) ||
-          !near(m.actuator_forcerange[2 * i + 1], s.forceMax[j]) ||
-          [contract.initial.ctrl, contract.targets.swing, contract.targets.home].some(
-            (q) => q[i] < s.controlMin[j] || q[i] > s.controlMax[j],
-          )
-        )
-          throw Error('Original G1 servo limits mismatch.')
-      }
+      if (
+        !pairedServosMatch(engine, m, s, [
+          contract.initial.ctrl,
+          contract.targets.swing,
+          contract.targets.home,
+        ])
+      )
+        throw Error('Original G1 servo limits mismatch.')
       for (const p of ['a_', 'b_']) {
         for (const n of s.renderedBodies) {
           const id = engine.mj_name2id(m, 1, p + n)
@@ -452,19 +432,15 @@ export class PairedPassWorld {
     this.d.ctrl.set(ctrl)
     this.engine.mj_step(this.m, this.d)
     this.steps++
+    const qpos = this.d.qpos
     if (
-      !this.d.qpos.every(Number.isFinite) ||
+      !qpos.every(Number.isFinite) ||
       !this.d.qvel.every(Number.isFinite) ||
       !near(this.d.time, this.time)
     )
       throw Error('Invalid solver run; reset.')
-    for (let i = 0; i < 58; i++)
-      if (
-        !Number.isFinite(this.d.actuator_force[i]) ||
-        this.d.actuator_force[i] < this.spec.forceMin[i % 29] - 0.001 ||
-        this.d.actuator_force[i] > this.spec.forceMax[i % 29] + 0.001
-      )
-        throw Error('Original force limit exceeded.')
+    if (!withinG1ForceLimits(this.d.actuator_force, this.spec, 58))
+      throw Error('Original force limit exceeded.')
     let ballContact = false
     const pos = this.ball,
       pads = new Set<number>(),
@@ -545,9 +521,9 @@ export class PairedPassWorld {
       this.endPads[j] = groups.reduce((n, g) => n + [...g].filter((id) => pads.has(id)).length, 0)
       this.peakTiltRad[j] = Math.max(
         this.peakTiltRad[j],
-        2 * Math.asin(Math.min(1, Math.hypot(this.d.qpos[q + 4], this.d.qpos[q + 5]))),
+        2 * Math.asin(Math.min(1, Math.hypot(qpos[q + 4], qpos[q + 5]))),
       )
-      this.minPelvisHeightM[j] = Math.min(this.minPelvisHeightM[j], this.d.qpos[q + 2])
+      this.minPelvisHeightM[j] = Math.min(this.minPelvisHeightM[j], qpos[q + 2])
     }
     if (this.finished) {
       const warning = this.d.warning

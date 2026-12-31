@@ -1,8 +1,10 @@
 import type { Engine } from '../sim/physics'
+import { peakForceRatio } from '../sim/actuator-force'
 import type { MjData, MjModel } from '@mujoco/mujoco'
 import { sha } from '../humanoid-defense/world'
 const SOURCE = 'e59468e01970adc080fec220da9e00191425aee23325c02ee5f010e8b512944f'
 const ACTOR = '2a66ca6336eadb3c0b34b557763f3e06d01ff8fcf6260dd4cedbd69d6093fc28'
+const MAX_FORCE_FRACTION = 1.000001
 export type TeacherPolicy = {
   sourceCommit: string
   kind: string
@@ -103,9 +105,10 @@ export class OfficialTeacherCourt {
     try {
       const m = this.m,
         jids = policy.jointNames.map((n) => engine.mj_name2id(m, 3, n))
-      this.q = jids.map((id) => m.jnt_qposadr[id])
-      this.v = jids.map((id) => m.jnt_dofadr[id])
-      this.trn = Array.from({ length: m.nu }, (_, i) => jids.indexOf(m.actuator_trnid[2 * i]))
+      const { jnt_qposadr, jnt_dofadr, actuator_trnid } = m
+      this.q = jids.map((id) => jnt_qposadr[id])
+      this.v = jids.map((id) => jnt_dofadr[id])
+      this.trn = Array.from({ length: m.nu }, (_, i) => jids.indexOf(actuator_trnid[2 * i]))
       this.arm = policy.jointNames.map((n) => (/shoulder|elbow|wrist/.test(n) ? 1 : 0))
       this.ballId = engine.mj_name2id(m, 5, 'volleyball')
       if (
@@ -165,26 +168,30 @@ export class OfficialTeacherCourt {
     this.previous.set(r.previousAction)
     this.engine.mj_forward(this.m, this.d)
   }
-  async step(cmd: number[], residual?: Float32Array, mode: 'arm' | 'whole' = 'arm') {
-    if (!finite(cmd, 3) || (residual && !finite(residual, 29)))
-      throw Error('Invalid teacher/residual input')
-    this.phase = (this.phase + 0.02 / 0.6) % 1
-    const r = rotation(this.d.qpos.slice(3, 7)),
+  private observation(cmd: number[]) {
+    const { qpos, qvel } = this.d
+    const r = rotation(qpos.subarray(3, 7)),
       gp =
         Math.hypot(...cmd) < 0.1
           ? [0, 0]
           : [Math.sin(2 * Math.PI * this.phase), Math.cos(2 * Math.PI * this.phase)]
-    const obs = Float32Array.from([
-      ...this.d.qvel.slice(3, 6),
+    return Float32Array.from([
+      ...qvel.subarray(3, 6),
       -r[6],
       -r[7],
       -r[8],
       ...cmd,
       ...gp,
-      ...this.q.map((idx, i) => this.d.qpos[idx] - this.policy.defaultJointPos[i]),
-      ...this.v.map((idx) => this.d.qvel[idx]),
+      ...this.q.map((idx, i) => qpos[idx] - this.policy.defaultJointPos[i]),
+      ...this.v.map((idx) => qvel[idx]),
       ...this.previous,
     ])
+  }
+  async step(cmd: number[], residual?: Float32Array, mode: 'arm' | 'whole' = 'arm') {
+    if (!finite(cmd, 3) || (residual && !finite(residual, 29)))
+      throw Error('Invalid teacher/residual input')
+    this.phase = (this.phase + 0.02 / 0.6) % 1
+    const obs = this.observation(cmd)
     if (!finite(obs, 98)) throw Error('Nonfinite teacher obs')
     const base = await this.infer(obs)
     if (!finite(base, 29)) throw Error('Actor output mismatch')
@@ -203,21 +210,20 @@ export class OfficialTeacherCourt {
     for (let sub = 0; sub < 4; sub++) {
       this.engine.mj_step(this.m, this.d)
       this.ticks++
+      const qpos = this.d.qpos
       if (
-        !this.d.qpos.every(Number.isFinite) ||
+        !qpos.every(Number.isFinite) ||
         !this.d.qvel.every(Number.isFinite) ||
         Math.abs(this.d.time - this.ticks * 0.005) > 1e-5
       )
         throw Error('Invalid physical rollout')
-      for (let i = 0; i < 29; i++) {
-        const f = this.d.actuator_force[i],
-          limit = Math.max(
-            Math.abs(this.m.actuator_forcerange[2 * i]),
-            Math.abs(this.m.actuator_forcerange[2 * i + 1]),
-          )
-        this.forceFraction = Math.max(this.forceFraction, Math.abs(f) / limit)
-        if (this.forceFraction > 1.000001) throw Error('Original actuator force limit exceeded')
-      }
+      this.forceFraction = peakForceRatio(
+        this.d.actuator_force,
+        this.m.actuator_forcerange,
+        this.forceFraction,
+        MAX_FORCE_FRACTION,
+      )
+      if (this.forceFraction > MAX_FORCE_FRACTION) throw Error('Original actuator force limit exceeded')
       if (this.ballId >= 0) {
         const cs = this.d.contact
         try {
@@ -241,11 +247,8 @@ export class OfficialTeacherCourt {
           cs.delete()
         }
       }
-      this.minHeight = Math.min(this.minHeight, this.d.qpos[2])
-      this.peakTilt = Math.max(
-        this.peakTilt,
-        2 * Math.asin(Math.min(1, Math.hypot(this.d.qpos[4], this.d.qpos[5]))),
-      )
+      this.minHeight = Math.min(this.minHeight, qpos[2])
+      this.peakTilt = Math.max(this.peakTilt, 2 * Math.asin(Math.min(1, Math.hypot(qpos[4], qpos[5]))))
     }
     return { obs, base, applied: out }
   }

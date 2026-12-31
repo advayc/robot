@@ -2,35 +2,33 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import load from '@mujoco/mujoco'
-import { peakForceRatio } from '../src/embodiments/learned-g1/controller'
+import { peakForceExcess, peakForceRatio } from '../src/sim/actuator-force'
+import { validateG1Spec, withinG1ForceLimits } from '../src/embodiments/g1'
 import { OfficialG1World } from '../src/embodiments/learned-g1/world'
 
-test('force peaks use both range endpoints, exact division and fresh views each tick', () => {
-  let forces = 0,
-    ranges = 0
-  const samples = [
-    [-7, 3],
-    [1, -6],
-    [0, 0],
-    [NaN, 0],
-  ]
-  const d = {
-    get actuator_force() {
-      return new Float64Array(samples[forces++])
-    },
-  }
-  const m = {
-    get actuator_forcerange() {
-      return new Float64Array([-10, 1, -2, ranges++ === 0 ? 10 : 8])
-    },
-  }
-  let peak = peakForceRatio(m, d, 0)
+test('force peaks preserve exact division, signed limits and the first teacher violation', () => {
+  const range = [-10, 1, -2, 8]
+  const peak = peakForceRatio([-7, 3], range, 0)
   assert.equal(peak, 7 / 10)
-  peak = peakForceRatio(m, d, peak)
-  assert.equal(peak, 6 / 8)
-  assert.equal(peakForceRatio(m, d, peak), peak)
-  assert.ok(Number.isNaN(peakForceRatio(m, d, peak)))
-  assert.deepEqual([forces, ranges], [4, 4])
+  assert.equal(peakForceRatio([1, -6], range, peak), 6 / 8)
+  assert.equal(peakForceRatio([0, 0], range, peak), peak)
+  assert.equal(peakForceRatio([11, NaN], range, 0, 1.000001), 1.1)
+  assert.ok(Number.isNaN(peakForceRatio([11, NaN], range, 0)))
+  assert.equal(peakForceExcess([4, 0], range, 0), 3)
+  assert.equal(peakForceExcess([1, -6], range, 3), 4)
+  assert.equal(peakForceExcess([0, 0], range, 4), 4)
+})
+
+test('the second G1 enforces its own finite per-joint limits with the original tolerance', async () => {
+  const spec = validateG1Spec(JSON.parse(await readFile('public/embodiments/g1.json', 'utf8')))
+  const force = new Float64Array(58)
+  const lo = spec.forceMin[28] - 0.001,
+    hi = spec.forceMax[28] + 0.001
+  for (const f of [lo, hi, lo - 1e-9, hi + 1e-9, NaN, Infinity]) {
+    force[57] = f
+    assert.equal(withinG1ForceLimits(force, spec, 58), f === lo || f === hi)
+  }
+  assert.equal(withinG1ForceLimits(force.subarray(0, 29), spec, 58), false)
 })
 
 test('only a committed action advances gait and samples all four physics ticks', async () => {
@@ -45,8 +43,16 @@ test('only a committed action advances gait and samples all four physics ticks',
   try {
     const step = () => world.step(policy.commands[1])
     const ctrl = world.d.ctrl.slice()
-    let ticks = 0
-    const limit = world.m.actuator_forcerange[57]
+    let ticks = 0,
+      ranges = 0
+    const range = world.m.actuator_forcerange.slice()
+    const limit = range[57]
+    Object.defineProperty(world.m, 'actuator_forcerange', {
+      get() {
+        ranges++
+        return range.slice()
+      },
+    })
     Object.defineProperty(world.d, 'actuator_force', {
       get() {
         const force = new Float64Array(29)
@@ -61,10 +67,10 @@ test('only a committed action advances gait and samples all four physics ticks',
       assert.equal(world.time, 0)
       assert.deepEqual(world.d.ctrl, ctrl)
     }
-    assert.equal(ticks, 0)
+    assert.deepEqual([ticks, ranges], [0, 0])
     assert.equal(await step(), true)
     assert.equal(world.time, 0.02)
-    assert.equal(ticks, 4)
+    assert.deepEqual([ticks, ranges], [4, 4])
     assert.equal(world.telemetry.forceRatio, 1)
     assert.deepEqual(observations[1], observations[0])
     assert.deepEqual(observations[2], observations[0])

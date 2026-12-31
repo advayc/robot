@@ -1,4 +1,5 @@
 import type { Engine } from '../../sim/physics'
+import { peakForceRatio } from '../../sim/actuator-force'
 import type { MjData, MjModel } from '@mujoco/mujoco'
 
 export type CarryPlan = {
@@ -149,18 +150,26 @@ export class CarryWorld {
           Array.from(m.opt.gravity).join(',') === '0,0,-9.81',
         'ball mass/radius and actual gravity',
       )
+      const targets = [plan.initialCtrl, ...plan.stages.map((s) => s.target)]
+      const {
+        actuator_ctrlrange: range,
+        actuator_ctrllimited,
+        actuator_forcelimited,
+        actuator_gaintype,
+        actuator_biastype,
+      } = m
       for (let i = 0; i < m.nu; i++) {
         check(
           engine.mj_id2name(m, 19, i) === plan.actuatorNames[i] &&
-            m.actuator_ctrllimited[i] &&
-            m.actuator_forcelimited[i] &&
-            m.actuator_gaintype[i] === 0 &&
-            m.actuator_biastype[i] === 1,
+            actuator_ctrllimited[i] &&
+            actuator_forcelimited[i] &&
+            actuator_gaintype[i] === 0 &&
+            actuator_biastype[i] === 1,
           'original bounded position servo mapping',
         )
-        for (const q of [plan.initialCtrl, ...plan.stages.map((s) => s.target)])
+        for (const q of targets)
           check(
-            q[i] >= m.actuator_ctrlrange[i * 2] - 1e-9 && q[i] <= m.actuator_ctrlrange[i * 2 + 1] + 1e-9,
+            q[i] >= range[i * 2] - 1e-9 && q[i] <= range[i * 2 + 1] + 1e-9,
             'servo target within range',
           )
       }
@@ -237,7 +246,8 @@ export class CarryWorld {
     const s = this.plan.stages[this.stage],
       t = ++this.phase / s.ticks,
       b = t * t * t * (10 + t * (-15 + 6 * t))
-    for (let i = 0; i < 29; i++) this.d.ctrl[i] = this.previous[i] + (s.target[i] - this.previous[i]) * b
+    for (let i = 0, ctrl = this.d.ctrl; i < 29; i++)
+      ctrl[i] = this.previous[i] + (s.target[i] - this.previous[i]) * b
     // Only servo setpoints; dynamics own all body and ball state.
     this.engine.mj_step(this.m, this.d)
     this.ticks++
@@ -258,15 +268,11 @@ export class CarryWorld {
     r.maxTilt = Math.max(r.maxTilt, 2 * Math.asin(Math.min(1, Math.hypot(q[4], q[5]))))
     r.finalRootSpeed = Math.hypot(...this.d.qvel.slice(0, 3))
     r.dualContactFraction = this.both / this.ticks
-    for (let i = 0; i < 29; i++)
-      r.peakForceFraction = Math.max(
-        r.peakForceFraction,
-        Math.abs(this.d.actuator_force[i]) /
-          Math.max(
-            Math.abs(this.m.actuator_forcerange[i * 2]),
-            Math.abs(this.m.actuator_forcerange[i * 2 + 1]),
-          ),
-      )
+    r.peakForceFraction = peakForceRatio(
+      this.d.actuator_force,
+      this.m.actuator_forcerange,
+      r.peakForceFraction,
+    )
     check(
       !c.ground &&
         r.maxRelativeDrift < 0.025 &&

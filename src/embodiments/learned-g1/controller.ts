@@ -1,4 +1,5 @@
 import type { MjData, MjModel } from '@mujoco/mujoco'
+import { peakForceRatio } from '../../sim/actuator-force'
 import type { Engine } from '../../sim/physics'
 import type { OfficialPolicy } from './world'
 
@@ -33,21 +34,6 @@ export function heading(q: ArrayLike<number>) {
 }
 export function tilt(q: ArrayLike<number>) {
   return 2 * Math.asin(Math.min(1, Math.hypot(q[4], q[5])))
-}
-
-export function peakForceRatio(
-  m: Pick<MjModel, 'actuator_forcerange'>,
-  d: Pick<MjData, 'actuator_force'>,
-  peak: number,
-) {
-  // Each binding creates a WASM view. Read both anew after every physics tick.
-  const force = d.actuator_force,
-    range = m.actuator_forcerange
-  for (let i = 0; i < force.length; i++) {
-    const limit = Math.max(Math.abs(range[2 * i]), Math.abs(range[2 * i + 1]))
-    peak = Math.max(peak, Math.abs(force[i]) / limit)
-  }
-  return peak
 }
 
 export function countSwings(previous: boolean[], feet: boolean[], swings: number[]) {
@@ -172,7 +158,11 @@ export abstract class G1Controller {
   protected tick(readings: { forceRatio: number }) {
     this.engine.mj_step(this.m, this.d)
     this.ticks++
-    readings.forceRatio = peakForceRatio(this.m, this.d, readings.forceRatio)
+    readings.forceRatio = peakForceRatio(
+      this.d.actuator_force,
+      this.m.actuator_forcerange,
+      readings.forceRatio,
+    )
   }
 
   protected contacts(ballGeom?: number) {
