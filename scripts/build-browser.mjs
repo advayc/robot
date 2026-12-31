@@ -8,6 +8,8 @@ import { buildCourtMeshes } from './court-meshes.mjs'
 import { build, context } from 'esbuild'
 import { createRequire } from 'node:module'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { promisify } from 'node:util'
+import { gzip } from 'node:zlib'
 
 const require = createRequire(import.meta.url)
 const outdir = 'public/runtime'
@@ -48,7 +50,6 @@ const options = {
   chunkNames: 'chunks/[name]-[hash]',
   publicPath: '/runtime',
   minify: true,
-  define: { 'import.meta.env.BASE_URL': '"/"' },
   // Emscripten's conditional Node branch must remain unreachable in browser
   // execution. Do not polyfill or bundle Node APIs into the simulator.
   external: ['node:*', 'module', 'fs', 'path', 'url', 'os', 'worker_threads'],
@@ -89,8 +90,22 @@ export async function buildBrowser({ watch = false } = {}) {
   await rm(outdir, { recursive: true, force: true })
   await mkdir(outdir, { recursive: true })
   await Promise.all([buildDiagrams(), buildCourtMeshes(outdir)])
-  if (!watch) return build(options)
-  const session = await context(options)
+  const define = { 'import.meta.env.BASE_URL': '"/"', 'import.meta.env.PROD': String(!watch) }
+  if (!watch) {
+    const result = await build({ ...options, define })
+    // Keep the originals for other pages, old browsers and failed requests.
+    const dir = outdir + '/assets'
+    const compress = promisify(gzip)
+    await Promise.all(
+      (await readdir(dir)).map(async (name) => {
+        if (!/^(mujoco|ort-wasm-simd-threaded)-[^.]+\.wasm$/.test(name)) return
+        const path = dir + '/' + name
+        await writeFile(path + '.gz', await compress(await readFile(path)))
+      }),
+    )
+    return result
+  }
+  const session = await context({ ...options, define })
   await session.rebuild()
   await session.watch()
   return session

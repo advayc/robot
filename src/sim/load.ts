@@ -1,8 +1,12 @@
 import load from '@mujoco/mujoco'
 import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { withWasm } from '../browser/wasm'
 import { type Robot, World } from './physics'
 
-const engine = load({ locateFile: () => binary })
+const engine = withWasm(binary, async (path) => {
+  const url = await path
+  return load({ locateFile: () => url })
+})
 
 async function read(path: string) {
   const r = await fetch(import.meta.env.BASE_URL + 'robots/' + path)

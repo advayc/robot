@@ -76,10 +76,9 @@ export class Policy {
   private vocab!: Map<string, number>
   private cache = new Map<string, { tokens: Float32Array; mask: Float32Array }>()
 
-  static async load(load: Loader, wasmPath?: string) {
+  static async load(load: Loader, wasmPath?: string | Promise<string>) {
     ort.env.wasm.numThreads = 1
     ort.env.wasm.proxy = false
-    if (wasmPath) ort.env.wasm.wasmPaths = { wasm: wasmPath }
     const [config, vocab, weights, policy] = await Promise.all(
       ['policy.json', 'vocab.txt', 'model_quint8_avx2.onnx', 'policy.onnx'].map(load),
     )
@@ -101,6 +100,7 @@ export class Policy {
         .split(/\r?\n/)
         .map((w, i) => [w, i]),
     )
+    if (wasmPath) ort.env.wasm.wasmPaths = { wasm: await wasmPath }
     model.encoder = await ort.InferenceSession.create(weights, { executionProviders: ['wasm'] })
     model.decoder = await ort.InferenceSession.create(policy, { executionProviders: ['wasm'] })
     return model
