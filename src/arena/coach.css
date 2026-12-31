@@ -1,0 +1,218 @@
+@import '../site/simulator-header.css';
+
+.unitree {
+  --inset: clamp(20px, 2.2vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(332px, 29vw, 440px);
+}
+.unitree .court-content {
+  min-width: 0;
+}
+.unitree .gym-stage {
+  border: 0;
+  border-radius: 0;
+}
+.unitree.showcase:not(.practice-lab) .gym-view {
+  height: clamp(410px, calc(100svh - 10.5rem), 68vw);
+}
+.unitree .gym-toolbar {
+  padding-inline: var(--inset);
+}
+.unitree :is(.practice-notes, #bd-training, .gym-details, .research-breadcrumb, .court-mode) {
+  margin-inline: var(--inset);
+}
+.unitree .coach {
+  padding: var(--inset);
+  border-left: 1px solid var(--line);
+}
+.sport-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sport-picker h1 {
+  font: 750 24px/1.25 var(--display);
+  letter-spacing: -0.037em;
+}
+.unitree #sport {
+  font: 600 15px/1.3 var(--body);
+  min-height: 42px;
+  padding: 8px 11px;
+  background: var(--page);
+  color: var(--ink);
+  border: 1px solid var(--strong-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.unitree #sport:hover {
+  border-color: var(--muted);
+}
+.coach section {
+  margin-top: 32px;
+}
+.coach h2 {
+  font: 730 17px/1.25 var(--display);
+  letter-spacing: -0.024em;
+  margin: 0 0 14px;
+}
+.coach .prompt {
+  border: 1px solid var(--strong-line);
+  border-radius: 13px;
+  padding: 14px;
+}
+.coach .prompt:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+}
+.coach textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--ink);
+  background: none;
+  font: 400 16px/1.5 var(--body);
+  caret-color: var(--accent);
+  resize: none;
+  outline: none;
+}
+.coach textarea::placeholder {
+  color: var(--muted);
+}
+.coach .prompt-bar {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  gap: 10px;
+}
+.coach button:not(.button) {
+  font: 500 14px/1.4 var(--body);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+.coach button:not(.button):disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.coach button:not(.button):hover:enabled,
+.coach #speak[aria-pressed='true'],
+.coach #problem {
+  color: var(--accent-ink);
+}
+.coach svg {
+  width: 17px;
+  height: 17px;
+}
+.coach .button {
+  min-height: 41px;
+  font-size: 14px;
+  padding-block: 0;
+  margin-left: auto;
+  gap: 8px;
+}
+.coach #run svg {
+  fill: currentColor;
+}
+.coach #speak {
+  width: 34px;
+  min-height: 40px;
+}
+.coach #clear {
+  min-height: 40px;
+  padding-inline: 2px;
+}
+.coach .coach-examples button {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  color: var(--ink);
+  gap: 8px;
+}
+.coach-examples button svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.coach p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.unitree.practice-lab {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--width);
+  width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.practice-lab .coach {
+  order: -1;
+  border: 0;
+  padding: 16px 0;
+}
+.practice-lab .coach section {
+  display: none;
+}
+@media (max-width: 1060px) {
+  .unitree .gym-toolbar {
+    gap: 8px;
+    padding: 12px;
+  }
+  .unitree .gym-options {
+    margin-left: 0;
+  }
+  .unitree.showcase .gym-bottom {
+    flex-direction: column;
+  }
+  .unitree.showcase .gym-camera {
+    align-self: center;
+  }
+}
+@media (max-width: 940px) {
+  .unitree:not(.practice-lab) {
+    display: flex;
+    flex-direction: column;
+  }
+  .unitree:not(.practice-lab) :is(.coach, .court-content, .gym-stage, #tt-singles) {
+    display: contents;
+  }
+  .unitree:not(.practice-lab) .sport-picker {
+    order: -3;
+    padding: 10px var(--inset);
+  }
+  .unitree:not(.practice-lab) .sport-picker h1 {
+    font-size: 21px;
+  }
+  .unitree.showcase:not(.practice-lab) .gym-view {
+    order: -2;
+    height: clamp(326px, 46svh, 540px);
+  }
+  .unitree .coaching {
+    order: -1;
+    margin: 16px var(--inset) 0;
+  }
+  .coach h2 {
+    margin-bottom: 10px;
+  }
+  .coach .prompt {
+    padding: 11px 13px;
+  }
+  .coach .prompt-bar {
+    margin-top: 2px;
+  }
+  .unitree .coach-examples {
+    margin: 18px var(--inset);
+  }
+  .unitree:not(.practice-lab) :is(.practice-notes, #bd-training) {
+    order: 1;
+    margin-block: 5px;
+  }
+}

@@ -2,31 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#fdfdfc" />
-    <script>
-      // Set the page and browser chrome before the first paint, even on a cold start.
-      let preference
-      try {
-        preference = localStorage.getItem('robot.theme')
-      } catch {}
-      const dark =
-        preference === 'dark' ||
-        (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      document.querySelector('meta[name="theme-color"]').content = dark ? '#12171d' : '#fdfdfc'
-    </script>
     <meta
       name="description"
-      content="Control four simulated robots with a local vision-language-action model. Give instructions, inspect the scene and teach new routines."
+      content="Direct four simulated robots and a Unitree G1 in seven sports. Give instructions, inspect the scene and teach new routines."
     />
-    <link rel="canonical" href="https://robots.advay.ca/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Robot" />
     <meta property="og:title" content="Robot simulator" />
     <meta
       property="og:description"
-      content="Control four simulated robots with a local vision-language-action model. Give instructions, inspect the scene and teach new routines."
+      content="Direct four simulated robots and a Unitree G1 in seven sports. Give instructions, inspect the scene and teach new routines."
     />
     <meta property="og:url" content="https://robots.advay.ca/" />
     <meta property="og:image" content="https://robots.advay.ca/brand/share.png" />
@@ -38,44 +23,9 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://robots.advay.ca/brand/share.png" />
-    <link rel="icon" href="./brand/mark.svg" type="image/svg+xml" />
-    <link rel="icon" href="./brand/icon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
     <title>Robot simulator</title>
   </head>
   <body>
-    <a class="workspace-skip" href="#commands">Skip to command</a>
-    <header id="bar">
-      <a class="brand" id="nav-simulator" href="/" aria-current="page" aria-label="Robot simulator home"
-        >robot</a
-      >
-      <nav class="body-switcher" aria-label="Choose a VLA robot">
-        <button data-robot="biped" aria-pressed="true">Biped</button>
-        <button data-robot="quad" aria-pressed="false">Quadruped</button>
-        <button data-robot="spot" aria-pressed="false">Spot</button>
-        <button data-robot="arms" aria-pressed="false">Twin arms</button>
-      </nav>
-      <nav class="site-nav" aria-label="Main pages">
-        <a href="/learn">Learn</a>
-        <a href="/arena">Sports</a>
-        <a href="/research" id="nav-research">Experiments</a>
-      </nav>
-      <div class="header-tools">
-        <button
-          type="button"
-          class="icon"
-          id="theme"
-          aria-label="Switch to dark mode"
-          title="Switch to dark mode"
-        >
-          <i data-icon="moon"></i>
-        </button>
-        <button class="icon" data-panel="guide" aria-label="Open the guide" title="Guide">
-          <i data-icon="circleHelp"></i>
-        </button>
-      </div>
-    </header>
     <section
       id="research-body-switcher"
       class="research-body-switcher"
@@ -772,6 +722,5 @@ Walk to the red marker, then wave.</textarea>
       </aside>
     </main>
     <noscript>Robot needs JavaScript and WebGL 2 to run the simulation.</noscript>
-    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,4 +1,5 @@
 import { CourtMotion, CourtPlayback } from './playback'
+import { mountCoach } from '../coach'
 import { loadG1Visual, type G1Visual } from '../humanoid/gym'
 import { HalfCourt, dt, type PlayCall } from './game'
 import { CourtView, type Angle } from './view'
@@ -252,6 +253,17 @@ export async function start() {
       }
     })
     play.disabled = reset.disabled = false
+    mountCoach('arena', {
+      running: () => running,
+      reviewing: () => !!replay,
+      call(command) {
+        if (command.sport !== 'arena') throw Error('Choose a basketball play.')
+        if (game.phase === 'final') fresh()
+        call.value = command.play
+        selectPlay()
+        return command.play + (game.phase === 'check' ? ' called.' : ' on the next possession.')
+      },
+    })
     paint(true)
   } catch (error) {
     status.dataset.state = 'error'

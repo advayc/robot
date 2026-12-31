@@ -1,4 +1,6 @@
-import { sportLinks, sports, type Sport } from './arena/sports'
+import { sports, type Sport } from '../src/arena/instructions'
+import Court from './arena/court'
+import SimulatorHeader from './simulator-header'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Metadata } from 'next'
@@ -30,16 +32,7 @@ function template(page: Page) {
   const html = readFileSync(join(process.cwd(), page + '.html'), 'utf8')
   const body = html.match(/<body>([\s\S]*?)<\/body>/i)?.[1]
   if (!body) throw new Error('Missing body in ' + page + '.html')
-  // Next loads exactly one runtime for each page, after hydration, rather than
-  // executing the old Vite development entry script or booting in SSR.
-  const content =
-    page in sports
-      ? body.replace(
-          /(<nav class="arena-sports" aria-label="Choose sport">)\s*<\/nav>/,
-          (_, start) => start + sportLinks(page as Sport) + '</nav>',
-        )
-      : body
-  return { html, body: content.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '') }
+  return { html, body }
 }
 
 function attribute(tag: string, name: string) {
@@ -99,11 +92,13 @@ export function pageMetadata(page: Page): Metadata {
 /** React server component: Next renders each route to plain portable HTML. */
 export default function TemplatePage({ page }: { page: Page }) {
   const { body } = template(page)
-  // Keep body-level grid/flex layout: display:contents introduces no layout box.
+  const content = <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: body }} />
+  const court = page === 'arena' || page === 'table-tennis' || page === 'side-on-badminton'
   return (
     <>
       <link rel="stylesheet" href={'/runtime/' + page + '.css'} precedence="high" />
-      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: body }} />
+      {page === 'index' && <SimulatorHeader />}
+      {court ? <Court sport={page}>{content}</Court> : content}
       <Script src={'/runtime/' + page + '.js'} strategy="afterInteractive" type="module" />
     </>
   )

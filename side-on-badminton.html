@@ -2,8 +2,6 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fdfdfc" />
     <title>Robot · G1 Badminton</title>
     <meta
       name="description"
@@ -11,141 +9,113 @@
     />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap header">
-      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
-      <nav aria-label="Main pages">
-        <a href="/">Simulator</a><a href="/arena" aria-current="location">Sports</a
-        ><a href="/research">Experiments</a>
-      </nav>
-      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
-    </header>
-    <main id="main" class="wrap arena-main humanoid-arena showcase side-on-badminton-page">
-      <div class="court-heading">
-        <h1 class="visually-hidden">Unitree G1 badminton</h1>
-        <nav class="arena-sports" aria-label="Choose sport"></nav>
-        <span class="court-model">G1 · MuJoCo</span>
+    <section class="gym-stage" aria-label="G1 badminton in MuJoCo">
+      <div class="gym-view">
+        <canvas
+          id="bd-canvas"
+          tabindex="0"
+          aria-label="Physical articulated G1 badminton. Drag to orbit the scene or choose a camera."
+        ></canvas>
+        <div class="gym-overlay">
+          <div class="gym-player">
+            <span id="bd-status" role="status" data-state="loading">Loading court…</span>
+            <span id="bd-stage" hidden></span>
+          </div>
+          <dl class="gym-score" aria-label="Physical scoreboard">
+            <div>
+              <dt id="bd-left">Blue</dt>
+              <dd id="bd-score">0</dd>
+            </div>
+            <div>
+              <dt id="bd-middle">Hits</dt>
+              <dd id="bd-attempts">0</dd>
+            </div>
+            <div>
+              <dt id="bd-right">Orange</dt>
+              <dd id="bd-misses">0</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="gym-bottom">
+          <div class="gym-readings" aria-label="Physics and timing">
+            <span id="bd-contact">Racket · Ready</span><span id="bd-net">Net · —</span
+            ><span id="bd-time">0.00 s</span
+            ><span id="bd-speed" title="Physical simulated seconds divided by active elapsed wall seconds"
+              >Target · 1×</span
+            ><span id="bd-grip">Grip · Ready</span><span id="bd-impact">Impact · —</span>
+          </div>
+          <div class="gym-camera" aria-label="Gym camera">
+            <button type="button" disabled id="bd-court" aria-pressed="true">Court</button
+            ><button type="button" disabled id="bd-orbit" aria-pressed="false">Orbit</button
+            ><button type="button" disabled id="bd-follow" aria-pressed="false">Follow</button
+            ><button type="button" disabled id="bd-top" aria-pressed="false">Overhead</button
+            ><button type="button" disabled id="bd-player" aria-pressed="false">Blue</button
+            ><button type="button" disabled id="bd-orange" aria-pressed="false">Orange</button
+            ><button type="button" disabled id="bd-grip-camera" aria-pressed="false">Grip</button
+            ><button type="button" disabled id="bd-shuttle" aria-pressed="false">Shuttle</button
+            ><button type="button" disabled id="bd-wide" aria-pressed="false">Wide</button>
+          </div>
+        </div>
       </div>
-      <section class="gym-stage" aria-label="G1 badminton in MuJoCo">
-        <div class="gym-view">
-          <canvas
-            id="bd-canvas"
-            tabindex="0"
-            aria-label="Physical articulated G1 badminton. Drag to orbit the scene or choose a camera."
-          ></canvas>
-          <div class="gym-overlay">
-            <div class="gym-player">
-              <span id="bd-status" role="status" data-state="loading">Loading court…</span>
-              <span id="bd-stage" hidden></span>
-            </div>
-            <dl class="gym-score" aria-label="Physical scoreboard">
-              <div>
-                <dt id="bd-left">Blue</dt>
-                <dd id="bd-score">0</dd>
-              </div>
-              <div>
-                <dt id="bd-middle">Hits</dt>
-                <dd id="bd-attempts">0</dd>
-              </div>
-              <div>
-                <dt id="bd-right">Orange</dt>
-                <dd id="bd-misses">0</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="gym-bottom">
-            <div class="gym-readings" aria-label="Physics and timing">
-              <span id="bd-contact">Racket · Ready</span><span id="bd-net">Net · —</span
-              ><span id="bd-time">0.00 s</span
-              ><span
-                id="bd-speed"
-                title="Physical simulated seconds divided by active elapsed wall seconds"
-                >Target · 1×</span
-              ><span id="bd-grip">Grip · Ready</span><span id="bd-impact">Impact · —</span>
-            </div>
-            <div class="gym-camera" aria-label="Gym camera">
-              <button type="button" disabled id="bd-court" aria-pressed="true">Court</button
-              ><button type="button" disabled id="bd-orbit" aria-pressed="false">Orbit</button
-              ><button type="button" disabled id="bd-follow" aria-pressed="false">Follow</button
-              ><button type="button" disabled id="bd-top" aria-pressed="false">Overhead</button
-              ><button type="button" disabled id="bd-player" aria-pressed="false">Blue</button
-              ><button type="button" disabled id="bd-orange" aria-pressed="false">Orange</button
-              ><button type="button" disabled id="bd-grip-camera" aria-pressed="false">Grip</button
-              ><button type="button" disabled id="bd-shuttle" aria-pressed="false">Shuttle</button
-              ><button type="button" disabled id="bd-wide" aria-pressed="false">Wide</button>
-            </div>
-          </div>
+      <div class="gym-toolbar">
+        <div class="gym-actions">
+          <label class="visually-hidden" for="bd-feed">Shuttle feed</label
+          ><select id="bd-feed" disabled hidden></select
+          ><label class="visually-hidden" for="bd-mode">Game or practice</label
+          ><select id="bd-mode" disabled>
+            <optgroup label="Singles">
+              <option value="game">Game to 21</option>
+              <option value="quick">Quick game to 5</option>
+              <option value="rally">Full rally</option>
+            </optgroup>
+            <optgroup label="Practice">
+              <option value="serve">Serve</option>
+              <option value="drive">Drive</option>
+              <option value="lift">Lift</option>
+              <option value="backhand">Backhand</option>
+              <option value="clear">Overhead clear</option>
+              <option value="drop">Drop</option>
+              <option value="smash">Jump smash</option>
+              <option value="net">Net shot</option>
+            </optgroup>
+            <optgroup label="Free-grip lab">
+              <option value="active">Forehand</option>
+              <option value="passive">Hold still</option>
+            </optgroup></select
+          ><button class="button primary" type="button" id="bd-start" disabled>Play</button
+          ><button class="button" type="button" id="bd-pause" disabled>Pause</button
+          ><button class="button" type="button" id="bd-reset" disabled>Reset</button>
         </div>
-        <div class="gym-toolbar">
-          <div class="gym-actions">
-            <label class="visually-hidden" for="bd-feed">Shuttle feed</label
-            ><select id="bd-feed" disabled hidden></select
-            ><label class="visually-hidden" for="bd-mode">Game or practice</label
-            ><select id="bd-mode" disabled>
-              <optgroup label="Singles">
-                <option value="game">Game to 21</option>
-                <option value="quick">Quick game to 5</option>
-                <option value="rally">Full rally</option>
-              </optgroup>
-              <optgroup label="Practice">
-                <option value="serve">Serve</option>
-                <option value="drive">Drive</option>
-                <option value="lift">Lift</option>
-                <option value="backhand">Backhand</option>
-                <option value="clear">Overhead clear</option>
-                <option value="drop">Drop</option>
-                <option value="smash">Jump smash</option>
-                <option value="net">Net shot</option>
-              </optgroup>
-              <optgroup label="Free-grip lab">
-                <option value="active">Forehand</option>
-                <option value="passive">Hold still</option>
-              </optgroup></select
-            ><button class="button primary" type="button" id="bd-start" disabled>Play</button
-            ><button class="button" type="button" id="bd-pause" disabled>Pause</button
-            ><button class="button" type="button" id="bd-reset" disabled>Reset</button>
-          </div>
-          <div class="gym-options">
-            <button type="button" id="bd-replay" class="button slow-replay" disabled>½× replay</button>
-            <label><input id="bd-slow" type="checkbox" /> ½ speed</label>
-            <label><input id="bd-trail" disabled type="checkbox" /> Shuttle trace</label>
-          </div>
+        <div class="gym-options">
+          <button type="button" id="bd-replay" class="button slow-replay" disabled>½× replay</button>
+          <label><input id="bd-slow" type="checkbox" /> ½ speed</label>
+          <label><input id="bd-trail" disabled type="checkbox" /> Shuttle trace</label>
         </div>
-        <p class="gym-feedback" id="bd-feedback" role="status"></p>
-        <p id="bd-error" role="alert" hidden></p>
-      </section>
-      <div id="bd-training"></div>
-      <details class="practice-notes">
-        <summary>How it works</summary>
-        <div>
-          <p>Win by two at 20-all. At 29-all the next point wins. Quick games end at five.</p>
-          <p>
-            Follow Blue or Orange to see the footwork. Both robots use balance supports and fixed grips.
-            MuJoCo simulates each step and hit.
-          </p>
-          <form id="bd-coach" aria-label="Local physical skill command">
-            <label class="visually-hidden" for="bd-command">Coach instruction</label
-            ><input
-              id="bd-command"
-              autocomplete="off"
-              placeholder="Try “game” or “smash”"
-              maxlength="90"
-              disabled
-            /><button class="button" id="bd-command-run" type="submit" disabled>Run</button>
-          </form>
-          <figure class="arena-diagram">
-            <img
-              src="/runtime/diagrams/forehand.svg"
-              width="1000"
-              height="310"
-              alt="The G1 loads the racket, strikes the cork and returns to guard as the shuttle turns nose first."
-            />
-          </figure>
-          <nav class="research-breadcrumb" aria-label="Related research">
-            <a href="/research#sports">Sports archive</a>
-          </nav>
-        </div>
-      </details>
-    </main>
+      </div>
+      <p class="gym-feedback" id="bd-feedback" role="status"></p>
+      <p id="bd-error" role="alert" hidden></p>
+    </section>
+    <div id="bd-training"></div>
+    <details class="practice-notes">
+      <summary>How it works</summary>
+      <div>
+        <p>Win by two at 20-all. At 29-all the next point wins. Quick games end at five.</p>
+        <p>
+          Follow Blue or Orange to see the footwork. Both robots use balance supports and fixed grips.
+          MuJoCo simulates each step and hit.
+        </p>
+        <figure class="arena-diagram">
+          <img
+            src="/runtime/diagrams/forehand.svg"
+            width="1000"
+            height="310"
+            alt="The G1 loads the racket, strikes the cork and returns to guard as the shuttle turns nose first."
+          />
+        </figure>
+        <nav class="research-breadcrumb" aria-label="Related research">
+          <a href="/research#sports">Sports archive</a>
+        </nav>
+      </div>
+    </details>
   </body>
 </html>

@@ -1,4 +1,5 @@
 import './styles.css'
+import { setupTheme } from './site/theme'
 import { voiceInput } from './voice'
 import './embodiments/workbench.css'
 import type { PoseKind, PoseSession } from './embodiments/main'
@@ -608,41 +609,7 @@ class Lab {
   }
 
   private register() {
-    const system = window.matchMedia('(prefers-color-scheme: dark)')
-    const root = document.documentElement
-    const themeKey = 'robot.theme'
-    let explicit = false
-    try {
-      explicit = ['dark', 'light'].includes(localStorage.getItem(themeKey) ?? '')
-    } catch {
-      // Private windows may block storage. Keep the control usable in this tab.
-    }
-    const applyTheme = (dark: boolean) => {
-      root.dataset.theme = dark ? 'dark' : 'light'
-      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark
-        ? '#12171d'
-        : '#fdfdfc'
-      setIcon('theme', dark ? 'sun' : 'moon', dark ? 'Switch to light mode' : 'Switch to dark mode')
-      this.stage.setDark(dark)
-    }
-    applyTheme(root.dataset.theme === 'dark')
-    system.addEventListener('change', (e) => {
-      if (!explicit) applyTheme(e.matches)
-    })
-    window.addEventListener('storage', (e) => {
-      if (e.key !== themeKey && e.key !== null) return
-      explicit = e.newValue === 'dark' || e.newValue === 'light'
-      applyTheme(explicit ? e.newValue === 'dark' : system.matches)
-    })
-    button('theme').onclick = () => {
-      explicit = true
-      applyTheme(root.dataset.theme !== 'dark')
-      try {
-        localStorage.setItem(themeKey, root.dataset.theme!)
-      } catch {
-        // The active choice remains in effect until this tab closes.
-      }
-    }
+    setupTheme((dark) => this.stage.setDark(dark))
     this.stage.onInteract = () => this.view()
     this.stage.onTargetsChanged = () => (this.moved = true)
     robots.forEach(

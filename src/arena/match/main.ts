@@ -1,5 +1,6 @@
 import '../humanoid/gym.css'
 import '../../site/shell'
+import { mountCoach } from '../coach'
 import { createView } from './view'
 import { Playback } from './playback'
 import type { FieldSport } from './venue'
@@ -133,16 +134,15 @@ async function start() {
     paint()
     if (running || cursor >= 0) request = requestAnimationFrame(loop)
   }
-  if (pitch && swing) {
-    pitch.onchange = swing.onchange = () => {
-      configure()
-      if (!ticks) {
-        history.clear()
-        history.record(game)
-        paint()
-      }
+  function updatePitch() {
+    configure()
+    if (!ticks) {
+      history.clear()
+      history.record(game)
+      paint()
     }
   }
+  if (pitch && swing) pitch.onchange = swing.onchange = updatePitch
   play.onclick = () => {
     if (cursor >= 0) cursor = -1
     else running = !running
@@ -164,6 +164,37 @@ async function start() {
     schedule()
   }
   trace.onchange = () => paint()
+  mountCoach(sport, {
+    running: () => running || cursor >= 0,
+    reviewing: () => cursor >= 0,
+    call(command) {
+      if (game.winner !== null) throw Error('Start a new game before calling a play.')
+      if (command.sport === 'volleyball' && 'nextServe' in game) {
+        if ('serve' in command) {
+          game.nextServe = command.serve
+          const target = [command.serve.depth, command.serve.side].filter(Boolean).join(' ')
+          return target ? 'Next serve · ' + target : 'Serve called.'
+        }
+        game.nextSpike = command.spike
+        return command.spike === 'line' ? 'Next spike down the line.' : 'Next spike cross court.'
+      }
+      if (command.sport === 'dodgeball' && 'callThrow' in game) {
+        game.callThrow(command.style)
+        return command.style + (ticks ? ' on the next possession.' : ' throw called.')
+      }
+      if (command.sport === 'penalties' && 'aim' in game) {
+        game.aim(command.aim)
+        return 'Next kick · ' + [command.aim.height, command.aim.side].filter(Boolean).join(' ')
+      }
+      if (command.sport === 'baseball' && 'configure' in game) {
+        if (command.pitch) pitch.value = command.pitch
+        if (command.swing) swing.value = command.swing
+        updatePitch()
+        return 'Next pitch · ' + pitch.selectedOptions[0].text + ' · ' + swing.selectedOptions[0].text
+      }
+      throw Error('Choose a play for this sport.')
+    },
+  })
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && (running || cursor >= 0)) play.click()
   })
@@ -171,7 +202,7 @@ async function start() {
     if (
       e.code !== 'Space' ||
       e.repeat ||
-      (e.target as HTMLElement)?.closest('select,button,input,summary,a')
+      (e.target as HTMLElement)?.closest('select,button,input,textarea,summary,a')
     )
       return
     e.preventDefault()

@@ -100,7 +100,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
   assert.equal(await canvas.getAttribute('data-physics-hz'), '2000')
   await page.waitForFunction(() => document.querySelector('.arena-diagram img')?.naturalWidth > 0)
   assert.deepEqual(
-    (await page.locator('.arena-sports a').allTextContents()).map((t) => t.trim()),
+    (await page.locator('#sport option').allTextContents()).map((t) => t.trim()),
     ['Basketball', 'Badminton', 'Table tennis', 'Volleyball', 'Dodgeball', 'Penalties', 'Baseball'],
   )
   await page.locator('#bd-shuttle').click()
@@ -140,9 +140,8 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
   assert.equal(await canvas.getAttribute('data-scored'), 'false')
   await page.locator('#bd-mode').selectOption('active')
   await page.locator('#bd-feed').selectOption('6')
-  await page.locator('.practice-notes summary').click()
-  await page.locator('#bd-command').fill('return the shuttle')
-  await page.locator('#bd-command-run').click()
+  await page.locator('#prompt').fill('return the shuttle')
+  await page.locator('#run').click()
   await page.waitForFunction(() => document.querySelector('#bd-attempts')?.textContent === '3')
   assert.equal(await page.locator('#bd-score').textContent(), '2')
   assert.equal(await canvas.getAttribute('data-scored'), 'true')

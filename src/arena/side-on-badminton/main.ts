@@ -1,17 +1,17 @@
 import './side-on-badminton.css'
 import '../../site/shell'
+import { mountCoach } from '../coach'
 import { SideOnBadmintonView, type BadmintonCamera } from './renderer'
 import { RallyPlayback } from './playback'
 import { initTraining } from './training'
 import { feedSeed } from './training-loop'
 import { DRILLS } from './rally.js'
 import { SinglesGame, names, type Service } from './match'
-import type { Drill, Policy, Frame, WorkerCommand, WorkerReply, RenderMeta } from './contract'
+import type { Policy, Frame, WorkerCommand, WorkerReply, RenderMeta } from './contract'
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById('bd-' + id) as T
 const feed = el<HTMLSelectElement>('feed'),
   mode = el<HTMLSelectElement>('mode'),
   slow = el<HTMLInputElement>('slow'),
-  command = el<HTMLInputElement>('command'),
   canvas = el<HTMLCanvasElement>('canvas')
 const cameras: BadmintonCamera[] = [
   'wide',
@@ -24,7 +24,7 @@ const cameras: BadmintonCamera[] = [
   'shuttle',
   'grip-camera',
 ]
-const buttons = ['start', 'pause', 'reset', 'command-run'].map((id) => el<HTMLButtonElement>(id))
+const buttons = ['start', 'pause', 'reset'].map((id) => el<HTMLButtonElement>(id))
 const replay = el<HTMLButtonElement>('replay')
 let view: SideOnBadmintonView | undefined,
   worker: Worker | undefined,
@@ -104,7 +104,6 @@ function setButtons() {
   mode.disabled = !ready || (running && !game)
   el<HTMLInputElement>('trail').disabled = !ready
   for (const camera of cameras) el<HTMLButtonElement>(camera).disabled = !ready
-  command.disabled = buttons[3].disabled = !ready
   buttons[0].disabled = !ready || running || (betweenPoints && paused)
   replay.disabled = !ready || running || !recorded
   buttons[1].disabled = !running && !betweenPoints
@@ -302,35 +301,6 @@ for (const camera of cameras)
   el(camera).addEventListener('click', () => {
     view?.setCamera(camera)
   })
-el('coach').addEventListener('submit', (ev) => {
-  ev.preventDefault()
-  safely(() => {
-    const c = command.value
-      .toLowerCase()
-      .trim()
-      .replace(/[.!?]+$/, '')
-      .replace(/\s+/g, ' ')
-    if (DRILLS.includes(c as Drill) || c === 'game' || c === 'quick' || c === 'start') {
-      if (running) throw Error('Finish or reset this point.')
-      if (c !== 'start' && c !== mode.value) selectMode(c)
-      start()
-    } else if (['return', 'return the shuttle', 'hit the shuttle'].includes(c)) {
-      if (running) throw Error('Finish or reset the current return.')
-      selectMode('active')
-      start()
-    } else if (['passive', 'passive control'].includes(c)) {
-      if (running) throw Error('Finish or reset the current return.')
-      selectMode('passive')
-      start()
-    } else if (c === 'pause' || c === 'resume') {
-      if ((c === 'pause' && paused) || (c === 'resume' && !paused))
-        throw Error('Already ' + (paused ? 'paused' : 'running'))
-      pause()
-    } else if (c === 'reset' || c === 'new session') reset(c === 'new session')
-    else throw Error('Try game, rally, a shot name, return, pause, resume or reset.')
-    el('feedback').textContent = ''
-  })
-})
 async function onReady(meta: RenderMeta, labels: string[]) {
   view = await SideOnBadmintonView.create(canvas, meta)
   for (const [i, label] of labels.entries()) {
@@ -347,6 +317,21 @@ async function onReady(meta: RenderMeta, labels: string[]) {
     reset(true, true)
   }
   if (lastFrame) view.update(lastFrame)
+  mountCoach('side-on-badminton', {
+    running: () => (running || betweenPoints) && !paused,
+    reviewing: () => replaying && running,
+    newSession: () => reset(true),
+    call(command) {
+      if (command.sport !== 'side-on-badminton') throw Error('Choose a badminton shot.')
+      if (running || (betweenPoints && paused)) throw Error('Finish or reset this point first.')
+      if (mode.value !== command.mode) {
+        if (betweenPoints) throw Error('Reset the game before changing drills.')
+        selectMode(command.mode)
+      }
+      if (betweenPoints) start()
+      return mode.selectedOptions[0].text + '.'
+    },
+  })
   status('ready', game ? serviceLabel(game.service) : 'Ready to rally')
   setButtons()
   const draw = (now: number) => {

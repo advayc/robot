@@ -18,9 +18,14 @@ searches the selected robot's commands. Try the quadruped with "Follow blue
 from 15 cm away, then bow". Drag blue in the scene or on the overhead map.
 Ask "Which is closer, red or green?" and then "Face the other one".
 
-Learn shows how the neural network sees the scene and chooses a skill. Sports
-opens seven robot games. Experiments includes training notes and older
-trials. The question mark opens the guide.
+Choose Unitree G1 and select a sport. Try "Drive and kick for a three" in
+basketball or "Serve deep to the left" in volleyball. Use "pause", "resume"
+or "replay" to control a game. Typed instructions work offline. Browser
+speech recognition may use an online service.
+
+Learn shows how the neural network sees the scene and chooses a skill.
+Experiments includes training notes and older trials. The question mark
+opens the simulator guide.
 
 Use Teach a routine to save phrases or new joint motions. Export all saves
 them in a portable JSONL file. Export before changing browser, host or port

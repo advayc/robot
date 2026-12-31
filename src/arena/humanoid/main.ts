@@ -1,5 +1,6 @@
 import './gym.css'
 import '../../site/shell'
+import '../coach'
 import load from '@mujoco/mujoco'
 import binary from '@mujoco/mujoco/mujoco.wasm?url'
 import { HumanoidGym, loadG1Visual, type G1Visual, type GymCamera } from './gym'
@@ -265,6 +266,7 @@ if (!lab && mode !== 'shot' && !query.has('range')) {
   void import('../half-court/main').then(({ start }) => start())
 } else {
   el('match').hidden = el('match-help').hidden = true
+  el('main').classList.add('practice-lab')
   el('contact-lab').hidden = el('shot-help').hidden = false
   el('lab-modes').hidden = false
   el('game-link').removeAttribute('aria-current')

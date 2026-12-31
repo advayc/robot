@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { sports, sportLinks } from './sports'
+import { sports } from '../../src/arena/instructions'
+import Court from './court'
 
 const descriptions = {
   volleyball: [
@@ -31,32 +32,7 @@ export default function MatchPage({ sport }: { sport: Game }) {
   return (
     <>
       <link rel="stylesheet" href="/runtime/match.css" precedence="high" />
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <header className="wrap header">
-        <a className="wordmark" href="/" aria-label="Robot simulator home">
-          robot
-        </a>
-        <nav aria-label="Main pages">
-          <a href="/">Simulator</a>
-          <a href="/arena" aria-current="location">
-            Sports
-          </a>
-          <a href="/research">Experiments</a>
-        </nav>
-        <button className="theme" type="button" aria-label="Switch to dark mode" />
-      </header>
-      <main id="main" className="wrap arena-main humanoid-arena showcase" data-sport={sport}>
-        <div className="court-heading">
-          <h1 className="visually-hidden">{name}</h1>
-          <nav
-            className="arena-sports"
-            aria-label="Choose sport"
-            dangerouslySetInnerHTML={{ __html: sportLinks(sport) }}
-          />
-          <span className="court-model">G1 · 120 Hz</span>
-        </div>
+      <Court sport={sport}>
         <section className="gym-stage" id="match" aria-label={name}>
           <div className="gym-view">
             <canvas id="court" tabIndex={0} aria-label={name + '. Drag to orbit or scroll to zoom.'} />
@@ -144,7 +120,7 @@ export default function MatchPage({ sport }: { sport: Game }) {
             balance and simplified contact.
           </p>
         </details>
-      </main>
+      </Court>
       <Script src="/runtime/match.js" strategy="afterInteractive" type="module" />
     </>
   )

@@ -154,7 +154,7 @@ await withOfflinePage(options, async ({ page, url, origin, errors }) => {
   assert.equal(await page.locator('#gym-style').inputValue(), 'set')
   assert.equal(await page.locator('#gym-contact').textContent(), 'Hands · Both')
   assert.deepEqual(
-    (await page.locator('.arena-sports a').allTextContents()).map((t) => t.trim()),
+    (await page.locator('#sport option').allTextContents()).map((t) => t.trim()),
     ['Basketball', 'Badminton', 'Table tennis', 'Volleyball', 'Dodgeball', 'Penalties', 'Baseball'],
   )
   await page.waitForFunction(() => document.querySelector('#lab-help img')?.naturalWidth > 0)
@@ -198,10 +198,10 @@ await withOfflinePage(options, async ({ page, url, origin, errors }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.waitForTimeout(200)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  await page.locator('.arena-sports a[href="/arena/badminton-return"]').click()
+  await page.locator('#sport').selectOption('/arena/badminton-return')
   await page.waitForURL(origin + '/arena/badminton-return')
   await page.waitForFunction(() => document.querySelector('#bd-status')?.dataset.state === 'ready')
-  await page.locator('.arena-sports a[href="/arena"]').click()
+  await page.locator('#sport').selectOption('/arena')
   await page.waitForURL(origin + '/arena')
   await page.waitForFunction(() => document.querySelector('#match-state')?.dataset.state === 'ready')
   assert.equal(await court.getAttribute('data-controller'), 'trained-3v3')

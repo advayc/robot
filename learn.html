@@ -2,22 +2,12 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fdfdfc" />
-    <script>
-      try {
-        const saved = localStorage.getItem('robot.theme')
-        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      } catch {}
-    </script>
     <title>How Robot works</title>
     <meta
       name="description"
       content="How Robot turns an instruction and a camera image into joint commands, with interactive diagrams that run the shipped model and the movement fitter."
     />
     <meta name="author" content="Advay Chandorkar" />
-    <link rel="canonical" href="https://robots.advay.ca/learn" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Robot" />
     <meta property="og:locale" content="en_US" />
@@ -42,11 +32,6 @@
       content="How Robot turns an instruction and a camera image into joint commands, with interactive diagrams that run the shipped model and the movement fitter."
     />
     <meta name="twitter:image" content="https://robots.advay.ca/brand/share.png" />
-    <link rel="icon" href="./brand/mark.svg" type="image/svg+xml" />
-    <link rel="icon" href="./brand/icon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <script type="module" src="/src/site/learn.ts"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

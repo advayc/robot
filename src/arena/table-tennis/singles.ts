@@ -1,4 +1,5 @@
 import { PointPlayback } from './playback'
+import { mountCoach } from '../coach'
 import { Group, Mesh, MeshStandardMaterial } from 'three'
 import { loadG1Visual, playerLinks, type G1Visual } from '../humanoid/gym'
 import { Court } from './court'
@@ -231,5 +232,27 @@ export async function start() {
     }
   })
   play.disabled = reset.disabled = false
+  mountCoach('table-tennis', {
+    running: () => running,
+    reviewing: () => !!review,
+    call(command) {
+      if (command.sport !== 'table-tennis') throw Error('Choose a table tennis play.')
+      if (command.aim) {
+        if (game.winner !== null) restart()
+        if (format.value === 'rally' && started)
+          throw Error('Finish this rally or reset before changing the return.')
+        game.aimReturns(command.aim)
+        const aim = { left: 'left', right: 'right', line: 'down the line', cross: 'cross court' }[
+          command.aim
+        ]
+        return 'Aim ' + aim + (game.rally.time ? ' next rally.' : ' this rally.')
+      }
+      if (started && game.winner === null && format.value !== String(command.format))
+        throw Error('Reset before changing the match format.')
+      format.value = String(command.format)
+      if (!started || game.winner !== null) restart()
+      return format.selectedOptions[0].text + '.'
+    },
+  })
   paint()
 }

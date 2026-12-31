@@ -192,7 +192,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Humanoid Arena/mobile fit')
   assert.equal(await page.locator('.research-breadcrumb a[href="/research#sports"]').count(), 1)
   assert.deepEqual(
-    await page.locator('.arena-sports a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    await page.locator('#sport option').evaluateAll((options) => options.map((o) => o.value)),
     sportPaths,
   )
   await visit('arena/carry')

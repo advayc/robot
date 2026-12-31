@@ -1,11 +1,11 @@
 import './table-tennis.css'
 import '../../site/shell'
+import '../coach'
 
 if (new URLSearchParams(location.search).get('mode') === 'lab') {
   const template = document.querySelector<HTMLTemplateElement>('#tt-lab')!
   document.querySelector('#tt-singles')!.replaceWith(template.content)
-  document.querySelector('.court-heading')!.remove()
-  document.querySelector('#main')!.classList.remove('showcase')
+  document.querySelector('#main')!.classList.replace('showcase', 'practice-lab')
   void import('./lab')
 } else {
   void import('./singles')

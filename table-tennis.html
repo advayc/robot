@@ -2,8 +2,6 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#fdfdfc" />
     <title>Robot · G1 Table Tennis</title>
     <meta
       name="description"
@@ -11,213 +9,194 @@
     />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap header">
-      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
-
-      <nav aria-label="Main pages">
-        <a href="/">Simulator</a><a href="/arena" aria-current="location">Sports</a>
-        <a href="/research">Experiments</a>
+    <div id="tt-singles">
+      <section class="gym-stage" id="match" aria-label="Table tennis singles">
+        <div class="gym-view">
+          <canvas
+            id="court"
+            tabindex="0"
+            aria-label="Blue and Coral playing table tennis. Drag to orbit or scroll to zoom."
+          ></canvas>
+          <div class="gym-overlay">
+            <div class="gym-player">
+              <span role="status" id="match-state" data-state="loading">Loading players…</span>
+              <span id="tt-server"></span>
+            </div>
+            <div class="teams" aria-label="Scoreboard">
+              <span>Blue <strong id="blue-score">0</strong></span>
+              <span>Coral <strong id="coral-score">0</strong></span>
+            </div>
+          </div>
+          <div class="gym-bottom">
+            <span id="tt-readout" class="gym-readings">Table tennis singles</span>
+            <div data-match-camera></div>
+          </div>
+        </div>
+        <div class="gym-toolbar">
+          <div class="gym-actions">
+            <select aria-label="Match format" id="tt-format" disabled>
+              <option value="3">Best of 3</option>
+              <option value="5">Best of 5</option>
+              <option value="1">Game to 11</option>
+              <option value="rally">One rally</option>
+            </select>
+            <button id="play" class="button primary" type="button" disabled>Play</button>
+            <button id="new-game" class="button" type="button" disabled>Reset</button>
+          </div>
+          <div class="gym-options">
+            <button id="match-replay" type="button" class="button slow-replay" disabled>½× replay</button>
+            <label><input type="checkbox" id="slow" />½ speed</label>
+            <label><input type="checkbox" id="trace" checked />Ball trace</label>
+          </div>
+        </div>
+        <p class="gym-feedback" id="tt-games"></p>
+        <p id="gym-error" role="alert" hidden></p>
+      </section>
+      <details class="practice-notes">
+        <summary>How singles works</summary>
+        <div>
+          <p>
+            Games go to 11, win by two. Serve changes every two points and every point from 10–10. Players
+            change ends after each game and at five in the deciding game.
+          </p>
+          <p>
+            Watch the toss. A serve bounces on both sides of the net. A serve that clips the net and lands
+            correctly is a let. During a rally, a return that clips the net and lands on the other side
+            stays in play. Choose ½× replay to review the last point without changing the score.
+          </p>
+          <p>
+            A trained controller aims each return. The simulation tracks the ball, net, table and moving
+            paddles. Both G1s use assisted footwork and fixed grips. Try the
+            <a href="/arena/table-tennis?mode=lab">free-paddle lab</a> to inspect finger contact in
+            MuJoCo.
+          </p>
+        </div>
+      </details>
+    </div>
+    <template id="tt-lab">
+      <nav class="research-breadcrumb" aria-label="Research location">
+        <a href="/research#sports">Sports archive</a>
+        <span aria-hidden="true">/</span>
+        <span>Free-paddle lab</span>
       </nav>
-      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
-    </header>
-    <main id="main" class="wrap arena-main humanoid-arena showcase table-tennis-page">
-      <div class="court-heading">
-        <h1 class="visually-hidden">G1 table tennis</h1>
-        <nav class="arena-sports" aria-label="Choose sport"></nav>
-        <span class="court-model">G1 · 480 Hz</span>
-      </div>
-      <div id="tt-singles">
-        <section class="gym-stage" id="match" aria-label="Table tennis singles">
-          <div class="gym-view">
-            <canvas
-              id="court"
-              tabindex="0"
-              aria-label="Blue and Coral playing table tennis. Drag to orbit or scroll to zoom."
-            ></canvas>
-            <div class="gym-overlay">
-              <div class="gym-player">
-                <span role="status" id="match-state" data-state="loading">Loading players…</span>
-                <span id="tt-server"></span>
+      <p class="practice-notes"><a href="/arena/table-tennis">Back to singles</a> · 4,000 Hz</p>
+      <section class="gym-stage" aria-label="Actual Unitree G1 table-tennis practice">
+        <div class="gym-view">
+          <canvas
+            id="tt-canvas"
+            tabindex="0"
+            aria-label="Physical articulated G1 table tennis. Drag to orbit the scene or choose a camera."
+          ></canvas>
+          <div class="gym-overlay">
+            <div class="gym-player">
+              <strong>G1</strong><span>Table tennis</span
+              ><span id="tt-status" role="status" data-state="loading">Loading actual physics…</span>
+            </div>
+            <dl class="gym-score" aria-label="Physical scoreboard">
+              <div>
+                <dt>Legal</dt>
+                <dd id="tt-score">0</dd>
               </div>
-              <div class="teams" aria-label="Scoreboard">
-                <span>Blue <strong id="blue-score">0</strong></span>
-                <span>Coral <strong id="coral-score">0</strong></span>
+              <div>
+                <dt>Attempts</dt>
+                <dd id="tt-attempts">0</dd>
               </div>
-            </div>
-            <div class="gym-bottom">
-              <span id="tt-readout" class="gym-readings">Table tennis singles</span>
-              <div data-match-camera></div>
-            </div>
-          </div>
-          <div class="gym-toolbar">
-            <div class="gym-actions">
-              <select aria-label="Match format" id="tt-format" disabled>
-                <option value="3">Best of 3</option>
-                <option value="5">Best of 5</option>
-                <option value="1">Game to 11</option>
-                <option value="rally">One rally</option>
-              </select>
-              <button id="play" class="button primary" type="button" disabled>Play</button>
-              <button id="new-game" class="button" type="button" disabled>Reset</button>
-            </div>
-            <div class="gym-options">
-              <button id="match-replay" type="button" class="button slow-replay" disabled>
-                ½× replay
-              </button>
-              <label><input type="checkbox" id="slow" />½ speed</label>
-              <label><input type="checkbox" id="trace" checked />Ball trace</label>
-            </div>
-          </div>
-          <p class="gym-feedback" id="tt-games"></p>
-          <p id="gym-error" role="alert" hidden></p>
-        </section>
-        <details class="practice-notes">
-          <summary>How singles works</summary>
-          <div>
-            <p>
-              Games go to 11, win by two. Serve changes every two points and every point from 10–10.
-              Players change ends after each game and at five in the deciding game.
-            </p>
-            <p>
-              Watch the toss. A serve bounces on both sides of the net. A serve that clips the net and
-              lands correctly is a let. During a rally, a return that clips the net and lands on the other
-              side stays in play. Choose ½× replay to review the last point without changing the score.
-            </p>
-            <p>
-              A trained controller aims each return. The simulation tracks the ball, net, table and moving
-              paddles. Both G1s use assisted footwork and fixed grips. Try the
-              <a href="/arena/table-tennis?mode=lab">free-paddle lab</a> to inspect finger contact in
-              MuJoCo.
-            </p>
-          </div>
-        </details>
-      </div>
-      <template id="tt-lab">
-        <nav class="research-breadcrumb" aria-label="Research location">
-          <a href="/research#sports">Sports archive</a>
-          <span aria-hidden="true">/</span>
-          <span>Free-paddle lab</span>
-        </nav>
-        <p class="practice-notes"><a href="/arena/table-tennis">Back to singles</a> · 4,000 Hz</p>
-        <section class="gym-stage" aria-label="Actual Unitree G1 table-tennis practice">
-          <div class="gym-view">
-            <canvas
-              id="tt-canvas"
-              tabindex="0"
-              aria-label="Physical articulated G1 table tennis. Drag to orbit the scene or choose a camera."
-            ></canvas>
-            <div class="gym-overlay">
-              <div class="gym-player">
-                <strong>G1</strong><span>Table tennis</span
-                ><span id="tt-status" role="status" data-state="loading">Loading actual physics…</span>
+              <div>
+                <dt>Misses</dt>
+                <dd id="tt-misses">0</dd>
               </div>
-              <dl class="gym-score" aria-label="Physical scoreboard">
-                <div>
-                  <dt>Legal</dt>
-                  <dd id="tt-score">0</dd>
-                </div>
-                <div>
-                  <dt>Attempts</dt>
-                  <dd id="tt-attempts">0</dd>
-                </div>
-                <div>
-                  <dt>Misses</dt>
-                  <dd id="tt-misses">0</dd>
-                </div>
-              </dl>
+            </dl>
+          </div>
+          <div class="gym-bottom">
+            <div class="gym-readings" aria-label="Actual physical and timing measurements">
+              <span id="tt-contact">Paddle · Ready</span><span id="tt-net">Net · —</span
+              ><span id="tt-time">0.00 s</span
+              ><span
+                id="tt-speed"
+                title="Physical simulated seconds divided by active elapsed wall seconds"
+                >Target · 1×</span
+              ><span id="tt-grip">Grip · cold state</span>
             </div>
-            <div class="gym-bottom">
-              <div class="gym-readings" aria-label="Actual physical and timing measurements">
-                <span id="tt-contact">Paddle · Ready</span><span id="tt-net">Net · —</span
-                ><span id="tt-time">0.00 s</span
-                ><span
-                  id="tt-speed"
-                  title="Physical simulated seconds divided by active elapsed wall seconds"
-                  >Target · 1×</span
-                ><span id="tt-grip">Grip · cold state</span>
-              </div>
-              <div class="gym-camera" aria-label="Gym camera">
-                <button type="button" id="tt-wide" aria-pressed="false">Wide</button
-                ><button type="button" id="tt-table" aria-pressed="true">Table</button
-                ><button type="button" id="tt-player" aria-pressed="false">Player</button
-                ><button type="button" id="tt-top" aria-pressed="false">Top</button>
-              </div>
+            <div class="gym-camera" aria-label="Gym camera">
+              <button type="button" id="tt-wide" aria-pressed="false">Wide</button
+              ><button type="button" id="tt-table" aria-pressed="true">Table</button
+              ><button type="button" id="tt-player" aria-pressed="false">Player</button
+              ><button type="button" id="tt-top" aria-pressed="false">Top</button>
             </div>
           </div>
-          <div class="gym-toolbar">
-            <div class="gym-actions">
-              <label class="visually-hidden" for="tt-feed">Measured feed context</label
-              ><select id="tt-feed" disabled></select
-              ><label class="visually-hidden" for="tt-mode">Actuation mode</label
-              ><select id="tt-mode" disabled>
-                <option value="active">Active return</option>
-                <option value="passive">Passive control</option></select
-              ><button class="button primary" type="button" id="tt-start" disabled>Return</button
-              ><button class="button" type="button" id="tt-pause" disabled>Pause</button
-              ><button class="button" type="button" id="tt-reset" disabled>Reset</button>
-            </div>
-            <form id="tt-coach" aria-label="Local physical skill command">
-              <label class="visually-hidden" for="tt-command">Coach instruction</label
-              ><input
-                id="tt-command"
-                autocomplete="off"
-                placeholder="Return the ball"
-                maxlength="90"
-                disabled
-              /><button class="button" id="tt-command-run" type="submit" disabled>Run</button>
-            </form>
-            <div class="gym-options">
-              <label><input id="tt-trail" type="checkbox" /> Ball trace</label>
-            </div>
+        </div>
+        <div class="gym-toolbar">
+          <div class="gym-actions">
+            <label class="visually-hidden" for="tt-feed">Measured feed context</label
+            ><select id="tt-feed" disabled></select
+            ><label class="visually-hidden" for="tt-mode">Actuation mode</label
+            ><select id="tt-mode" disabled>
+              <option value="active">Active return</option>
+              <option value="passive">Passive control</option></select
+            ><button class="button primary" type="button" id="tt-start" disabled>Return</button
+            ><button class="button" type="button" id="tt-pause" disabled>Pause</button
+            ><button class="button" type="button" id="tt-reset" disabled>Reset</button>
           </div>
-          <p class="gym-feedback" id="tt-feedback" role="status"></p>
-          <p id="tt-error" role="alert" hidden></p>
-        </section>
-        <section class="gym-details">
-          <div>
-            <p class="eyebrow">Qualification</p>
-            <h2>Physics before play.</h2>
+          <form id="tt-coach" aria-label="Local physical skill command">
+            <label class="visually-hidden" for="tt-command">Coach instruction</label
+            ><input
+              id="tt-command"
+              autocomplete="off"
+              placeholder="Return the ball"
+              maxlength="90"
+              disabled
+            /><button class="button" id="tt-command-run" type="submit" disabled>Run</button>
+          </form>
+          <div class="gym-options">
+            <label><input id="tt-trail" type="checkbox" /> Ball trace</label>
           </div>
-          <div>
-            <p>
-              Actual 29-actuator Unitree G1 with 14 independently actuated source finger joints and two
-              physical palms. The 155 g paddle is free, never welded; each episode starts from a measured
-              moving-grip cold state. The 40 mm, 2.7 g ball, regulation table, net, true Earth gravity and
-              independently qualified passive materials are handled by MuJoCo. Ball and finger poses are
-              real solver states.
-            </p>
-            <p>
-              <strong>Independent physical evaluation:</strong> 11 of 12 active legal returns and 0 of 12
-              matched passive returns in both native and WebAssembly, with 24/24 legal decision agreement.
-              All 24 retain the paddle, recover upright, and pass actual table energy conservation.
-              Maximum matching clearance difference 2.592 mm. One genuine active miss remains in the
-              selectable case bank.
-            </p>
-            <p>
-              <strong>Timing:</strong> the worker attempts 1× wall-time simulation without skipping any
-              0.25 ms physics steps. If the device cannot keep up, the measured speed indicator reports
-              the actual rate. The cold setup is a short staged physical return, not autonomous pickup, a
-              legal service demonstration, a learned whole game or continuous rally.
-            </p>
-            <figure class="arena-diagram">
-              <img
-                src="/runtime/diagrams/g1-table-tennis-research.svg"
-                width="1080"
-                height="670"
-                alt="Actual free-paddle grip and moving cold state, table bounce, live physical contact, net and opposite table landing, independent validation."
-              />
-            </figure>
-            <p>
-              <a
-                href="https://github.com/advayc/vla-sim/blob/1324525638ba06b89714809145b643cf68c7f12e/docs/g1-table-tennis-research.md"
-                >Research source and physical evidence</a
-              >
-              · <a href="/training">Training lab</a>
-            </p>
-          </div>
-        </section>
-      </template>
-    </main>
+        </div>
+        <p class="gym-feedback" id="tt-feedback" role="status"></p>
+        <p id="tt-error" role="alert" hidden></p>
+      </section>
+      <section class="gym-details">
+        <div>
+          <p class="eyebrow">Qualification</p>
+          <h2>Physics before play.</h2>
+        </div>
+        <div>
+          <p>
+            Actual 29-actuator Unitree G1 with 14 independently actuated source finger joints and two
+            physical palms. The 155 g paddle is free, never welded; each episode starts from a measured
+            moving-grip cold state. The 40 mm, 2.7 g ball, regulation table, net, true Earth gravity and
+            independently qualified passive materials are handled by MuJoCo. Ball and finger poses are
+            real solver states.
+          </p>
+          <p>
+            <strong>Independent physical evaluation:</strong> 11 of 12 active legal returns and 0 of 12
+            matched passive returns in both native and WebAssembly, with 24/24 legal decision agreement.
+            All 24 retain the paddle, recover upright, and pass actual table energy conservation. Maximum
+            matching clearance difference 2.592 mm. One genuine active miss remains in the selectable case
+            bank.
+          </p>
+          <p>
+            <strong>Timing:</strong> the worker attempts 1× wall-time simulation without skipping any 0.25
+            ms physics steps. If the device cannot keep up, the measured speed indicator reports the
+            actual rate. The cold setup is a short staged physical return, not autonomous pickup, a legal
+            service demonstration, a learned whole game or continuous rally.
+          </p>
+          <figure class="arena-diagram">
+            <img
+              src="/runtime/diagrams/g1-table-tennis-research.svg"
+              width="1080"
+              height="670"
+              alt="Actual free-paddle grip and moving cold state, table bounce, live physical contact, net and opposite table landing, independent validation."
+            />
+          </figure>
+          <p>
+            <a
+              href="https://github.com/advayc/vla-sim/blob/1324525638ba06b89714809145b643cf68c7f12e/docs/g1-table-tennis-research.md"
+              >Research source and physical evidence</a
+            >
+            · <a href="/training">Training lab</a>
+          </p>
+        </div>
+      </section>
+    </template>
   </body>
 </html>

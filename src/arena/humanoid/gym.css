@@ -165,19 +165,16 @@
   min-height: 2.55rem;
   font-size: 0.85rem;
 }
-#gym-coach,
-#bd-coach {
+#gym-coach {
   flex: 1;
   min-width: min(16rem, 100%);
   display: flex;
   gap: 0.4rem;
 }
-#gym-command,
-#bd-command {
+#gym-command {
   flex: 1;
 }
 #gym-command,
-#bd-command,
 .showcase select {
   min-width: 0;
   border: 1px solid var(--strong-line);
@@ -301,49 +298,17 @@ body:has(.humanoid-arena) .skip:not(:focus) {
 .showcase [hidden] {
   display: none !important;
 }
-.court-heading,
-.showcase .arena-sports,
-.showcase .arena-sports a,
+.court-model {
+  font: 550 0.85rem var(--mono);
+  color: var(--muted);
+}
 .court-mode,
 .court-mode nav {
   display: flex;
   align-items: center;
 }
-.court-heading {
-  justify-content: space-between;
-  margin: 1.15rem 0;
-}
-.showcase .arena-sports {
-  gap: 1.5rem;
-}
-.showcase .arena-sports a {
-  text-decoration: none;
-  gap: 0.5rem;
-  color: var(--muted);
-  font: 700 1.1rem/1.2 var(--display);
-  letter-spacing: -0.025em;
-  min-height: 2.5rem;
-}
-.showcase .arena-sports svg {
-  width: 1.4rem;
-  height: 1.4rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.65;
-  stroke-linejoin: round;
-}
-.showcase .arena-sports a[aria-current],
-.showcase .arena-sports a:hover {
-  color: var(--ink);
-}
-.showcase .arena-sports a[aria-current] svg {
-  color: var(--accent);
-}
-.court-model {
-  font: 550 0.85rem var(--mono);
-  color: var(--muted);
-}
 .court-mode {
+  margin: 1rem 0;
   gap: 1.2rem;
 }
 .court-mode nav {
@@ -420,10 +385,6 @@ body:has(.humanoid-arena) .skip:not(:focus) {
 .showcase .slow-replay {
   margin-right: 0.35rem;
   white-space: nowrap;
-}
-.showcase #bd-coach .button {
-  min-height: 2.5rem;
-  font-size: 0.85rem;
 }
 .showcase .gym-options input {
   margin: 0;
@@ -516,16 +477,6 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   }
 }
 @media (max-width: 40rem) {
-  .court-heading {
-    margin: 0.5rem 0;
-  }
-  .showcase .arena-sports {
-    gap: 1.2rem;
-  }
-  .showcase .arena-sports a {
-    font-size: 1rem;
-    gap: 0.38rem;
-  }
   .court-mode a[aria-current],
   .court-mode #shot-link span,
   .court-mode nav:not(:has([aria-current])) #game-link {
@@ -621,16 +572,6 @@ body:has(.humanoid-arena) .skip:not(:focus) {
 @media (max-width: 23rem) {
   .showcase #gym-range {
     flex-basis: 100%;
-  }
-  .showcase .arena-sports {
-    gap: 0.58rem;
-  }
-  .showcase .arena-sports a {
-    font-size: 0.92rem;
-  }
-  .showcase .arena-sports svg {
-    width: 1.15rem;
-    height: 1.15rem;
   }
   .court-mode a {
     padding-inline: 0.42rem;
@@ -782,21 +723,6 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   background: white;
 }
 
-/* Keep every sport reachable without dragging a carousel over the court. */
-.showcase .court-heading {
-  flex-wrap: wrap;
-}
-.showcase .court-heading .arena-sports {
-  gap: clamp(0.75rem, 2vw, 1.5rem);
-  flex-wrap: wrap;
-}
-.showcase .court-heading .arena-sports a {
-  font-size: 1rem;
-  white-space: nowrap;
-}
-.showcase .court-heading .arena-sports svg {
-  stroke-linecap: round;
-}
 .showcase .gym-camera {
   max-width: 100%;
   flex-wrap: wrap;
@@ -807,36 +733,12 @@ body:has(.humanoid-arena) .skip:not(:focus) {
   .showcase .court-model {
     display: none;
   }
-  .showcase .court-heading .arena-sports {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    width: 100%;
-    gap: 0;
-  }
-  .showcase .court-heading .arena-sports a {
-    grid-column: span 2;
-    justify-content: center;
-    font-size: clamp(0.75rem, 3.6vw, 1rem);
-    gap: 0.32rem;
-  }
-  /* Center the three links below the first four. */
-  .showcase .court-heading .arena-sports a:nth-child(5) {
-    grid-column: 2 / span 2;
-  }
-}
-@media (max-width: 35rem) {
-  .showcase .court-heading .arena-sports svg {
-    display: none;
-  }
-  .showcase .court-heading .arena-sports a[aria-current] {
-    color: var(--accent-ink);
-  }
 }
 @media (max-width: 40rem) {
-  .showcase[data-sport] #match .gym-actions {
+  .showcase:has(#replay) #match .gym-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .showcase[data-sport] #play-readout {
+  .showcase:has(#replay) #play-readout {
     display: block;
     font: 550 0.74rem/1.35 var(--body);
     text-align: center;
