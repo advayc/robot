@@ -3,7 +3,7 @@ import { courtDetail } from './detail'
 import { spot } from '../penalties/physics'
 import * as T from 'three'
 import { arenaLight } from '../half-court/venue'
-import { loadG1Visual, playerLinks, type G1Visual } from '../humanoid/gym'
+import { loadLinks, playerLinks } from '../humanoid/gym'
 import { canvasTexture } from '../view'
 import { MatchAthlete } from './athlete'
 import { MatchCamera } from './camera'
@@ -14,11 +14,8 @@ import { buildVenue, matchBall, type FieldSport } from './venue'
 
 const V = T.Vector3
 export async function createView(canvas: HTMLCanvasElement, sport: FieldSport, game: SportGame) {
-  const [bytes, manifest] = await Promise.all([
-    fetch('/embodiments/g1.glb').then((r) => r.arrayBuffer()),
-    fetch('/embodiments/g1.json').then((r) => r.json() as Promise<G1Visual>),
-  ])
-  const parts = playerLinks(await loadG1Visual(new Uint8Array(bytes), manifest), manifest)
+  const { visual, manifest } = await loadLinks()
+  const parts = playerLinks(visual, manifest)
   for (const part of parts.values())
     part.traverse((child) => {
       child.castShadow = false

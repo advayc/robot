@@ -1,7 +1,7 @@
 import { PointPlayback } from './playback'
 import { mountCoach } from '../coach'
 import { Group, Mesh, MeshStandardMaterial } from 'three'
-import { loadG1Visual, playerLinks, type G1Visual } from '../humanoid/gym'
+import { loadLinks, playerLinks } from '../humanoid/gym'
 import { Court } from './court'
 import { dt } from './flight'
 import { Match, type Format } from './match'
@@ -58,15 +58,6 @@ export function closeGrip(parts: Map<string, Group>, hands: Group) {
   parts.set('right_wrist_yaw_link', palm)
 }
 
-async function asset(part: 'g1' | 'g1-hands') {
-  const [source, manifest] = await Promise.all([
-    fetch('/embodiments/' + part + '.glb').then((r) => r.arrayBuffer()),
-    fetch('/embodiments/' + part + '.json').then((r) => r.json() as Promise<G1Visual>),
-  ])
-  const visual = await loadG1Visual(new Uint8Array(source), manifest, part)
-  return { visual, manifest }
-}
-
 export async function start() {
   const canvas = el<HTMLCanvasElement>('court')
   const format = el<HTMLSelectElement>('tt-format')
@@ -76,7 +67,7 @@ export async function start() {
   const trace = el<HTMLInputElement>('trace')
   const slow = el<HTMLInputElement>('slow')
   const status = el('match-state')
-  const [body, hands] = await Promise.all([asset('g1'), asset('g1-hands')])
+  const [body, hands] = await Promise.all([loadLinks(), loadLinks('g1-hands')])
   const parts = playerLinks(body.visual, body.manifest)
   closeGrip(parts, hands.visual)
   const view = new Court(canvas, parts)

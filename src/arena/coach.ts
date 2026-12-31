@@ -1,4 +1,4 @@
-import { all, button, byId, errorText, field, message, mountIcons } from '../ui'
+import { all, button, byId, errorText, field, makeButton, message, mountIcons } from '../ui'
 import { voiceInput } from '../voice'
 import { instruction, sports, type Play, type Sport } from './instructions'
 import './coach.css'
@@ -11,6 +11,21 @@ addEventListener('pageshow', () => {
   picker.value = sports[byId('main').dataset.sport as Sport][1]
 })
 mountIcons()
+
+export function courtFailed(error: unknown) {
+  const status = document.querySelector<HTMLElement>('#match-state:not([hidden]), #bd-status, #tt-status')
+  if (status) {
+    status.dataset.state = 'error'
+    status.textContent = 'Court unavailable'
+  }
+  const notice = document.querySelector<HTMLElement>('[data-load-error]')!
+  notice.hidden = false
+  notice.replaceChildren(
+    error instanceof TypeError ? 'The court could not load. Check your connection.' : errorText(error),
+    makeButton('Reload sport', 'button', () => location.reload()),
+  )
+  for (const control of all<HTMLButtonElement>('.coach section button')) control.disabled = true
+}
 
 type Controls = {
   running: () => boolean

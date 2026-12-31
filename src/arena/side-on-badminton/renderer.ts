@@ -4,7 +4,7 @@ import { selectCamera } from '../match/camera'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { addVisor, loadG1Visual, type G1Visual } from '../humanoid/gym'
+import { addVisor, loadLinks } from '../humanoid/gym'
 import { dressAthlete } from '../humanoid/uniform'
 import { setGeomRotation, geometry } from '../view'
 import { competitionNet, matchFloor } from './court'
@@ -16,16 +16,6 @@ export type BadmintonCamera =
 function mat(color: number, roughness = 0.65, metalness = 0) {
   return new T.MeshStandardMaterial({ color, roughness, metalness })
 }
-async function loadLinks(part: 'g1' | 'g1-hands') {
-  const [json, glb] = await Promise.all(
-    ['json', 'glb'].map((ext) => fetch('/embodiments/' + part + '.' + ext)),
-  )
-  if (!json.ok || !glb.ok) throw Error('Missing G1 visual for ' + part)
-  const manifest: G1Visual = await json.json()
-  const visual = await loadG1Visual(new Uint8Array(await glb.arrayBuffer()), manifest, part)
-  return { part, visual, manifest }
-}
-
 function wrapHandle(handle: T.Mesh, [radius, half]: number[]) {
   // The handle capsule points toward its butt in local +Z.
   const spiral: T.Vector3[] = []

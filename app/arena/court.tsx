@@ -26,6 +26,12 @@ export default function Court({ sport, children }: { sport: Sport; children: Rea
               ))}
             </select>
           </div>
+          <p
+            id={sport === 'side-on-badminton' ? 'bd-error' : 'gym-error'}
+            role="alert"
+            data-load-error
+            hidden
+          />
           <section className="coaching">
             <h2>
               <label htmlFor="prompt">Instruction</label>

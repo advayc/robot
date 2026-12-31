@@ -37,7 +37,17 @@ try {
     })
     page.setDefaultTimeout(45000)
     try {
+      if (path === '/arena') {
+        await page.route('**/embodiments/g1.glb', (route) => route.abort('connectionreset'), { times: 1 })
+      }
       await page.goto(server.resolvedUrls.local[0].slice(0, -1) + path)
+      if (path === '/arena') {
+        const retry = page.getByRole('button', { name: 'Reload sport' })
+        await retry.waitFor()
+        assert.ok(await page.locator('#run').isDisabled())
+        assert.ok(await page.locator('#sport').isEnabled())
+        await retry.click()
+      }
       const badminton = path.endsWith('badminton-return')
       const baseball = path.endsWith('baseball')
       const court = page.locator(badminton ? '#bd-canvas' : '#court')

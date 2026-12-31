@@ -48,6 +48,14 @@
 .unitree #sport:hover {
   border-color: var(--muted);
 }
+.coach [data-load-error]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  order: -1;
+  overflow-wrap: anywhere;
+}
 .coach section {
   margin-top: 32px;
 }

@@ -1,6 +1,6 @@
 import './side-on-badminton.css'
 import '../../site/shell'
-import { mountCoach } from '../coach'
+import { courtFailed, mountCoach } from '../coach'
 import { SideOnBadmintonView, type BadmintonCamera } from './renderer'
 import { RallyPlayback } from './playback'
 import { initTraining } from './training'
@@ -117,9 +117,7 @@ function cancelNext() {
 function error(err: unknown) {
   cancelNext()
   running = paused = ready = false
-  status('error', 'Physics stopped')
-  el('error').hidden = false
-  el('error').textContent = err instanceof Error ? err.message : String(err)
+  courtFailed(err)
   setButtons()
 }
 function post(message: WorkerCommand) {

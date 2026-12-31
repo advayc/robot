@@ -1,6 +1,6 @@
 import '../humanoid/gym.css'
 import '../../site/shell'
-import { mountCoach } from '../coach'
+import { courtFailed, mountCoach } from '../coach'
 import { createView } from './view'
 import { Playback } from './playback'
 import type { FieldSport } from './venue'
@@ -210,9 +210,4 @@ async function start() {
   })
   paint()
 }
-start().catch((error) => {
-  state.dataset.state = 'error'
-  state.textContent = 'Court unavailable'
-  el('gym-error').hidden = false
-  el('gym-error').textContent = String(error) + '. Reload the page to try again.'
-})
+start().catch(courtFailed)

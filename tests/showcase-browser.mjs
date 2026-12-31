@@ -116,6 +116,11 @@ try {
     timeout: 90000,
   })
   assert.ok(await page.locator('#bd-feed').isVisible())
+  await speak.click()
+  await page.evaluate(() => window.transcript('Please hit a jump smash'))
+  assert.equal(await page.locator('#bd-mode').inputValue(), 'smash')
+  assert.equal(await prompt.inputValue(), 'Please hit a jump smash')
+  assert.match(await page.locator('#answer').innerText(), /Jump smash/)
   await page.addInitScript(() => {
     window.SpeechRecognition = window.webkitSpeechRecognition = undefined
   })

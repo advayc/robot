@@ -106,7 +106,6 @@ export default function MatchPage({ sport }: { sport: Game }) {
           {sport === 'penalties' && (
             <div id="attempts" role="group" aria-label="Last five kicks per side" />
           )}
-          <p role="alert" id="gym-error" hidden />
         </section>
         <details className="practice-notes">
           <summary>How to watch {name.toLowerCase()}</summary>
