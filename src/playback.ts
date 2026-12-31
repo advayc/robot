@@ -10,11 +10,27 @@ export class Playback {
   private remainder = 0
   private last = 0
   private betweenFrames = false
-  paused = false
+  private suspended = false
   speed = 1
   label = ''
   onStep?: (phase: string) => void
-  constructor(private world: World) {}
+  constructor(
+    private world: World,
+    private requestFrame?: () => void,
+  ) {}
+
+  get paused() {
+    return this.suspended
+  }
+  set paused(value: boolean) {
+    if (this.suspended === value) return
+    this.suspended = value
+    if (!value && this.pending) {
+      // Paused playback can go without ticks. Keep only the sub-step remainder.
+      this.last = performance.now()
+      this.requestFrame?.()
+    }
+  }
 
   play(frames: Frames) {
     return this.queue(frames, false)
@@ -34,6 +50,7 @@ export class Playback {
         const advanced = this.consume()
         this.betweenFrames ||= advanced
       }
+      if (!this.paused) this.requestFrame?.()
     })
   }
   cancel() {
@@ -51,7 +68,9 @@ export class Playback {
     this.last = now
     if (this.paused) return between
     this.remainder += elapsed * this.speed
-    return this.consume() || between
+    const advanced = this.consume()
+    if (this.pending) this.requestFrame?.()
+    return advanced || between
   }
   private consume() {
     const p = this.pending

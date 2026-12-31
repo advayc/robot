@@ -84,7 +84,8 @@ class Lab {
   private touring = false
   private motion = ''
   private phase = ''
-  private moved = false
+  private captureRequested = false
+  private pendingFrame?: number
   private tourStep = 0
   private controller = new ControllerPanel(
     () => this.world,
@@ -98,7 +99,7 @@ class Lab {
   async start() {
     this.register()
     this.state('loading')
-    requestAnimationFrame(this.frame)
+    this.requestFrame()
     const pose = new URLSearchParams(location.search).get('robot')
     const first = pose === 'quad' || pose === 'spot' || pose === 'arms' ? pose : 'biped'
     await Promise.all([this.change(first), this.lessons.initialize()])
@@ -256,7 +257,7 @@ class Lab {
     await this.stage.mount(w)
     this.world?.dispose()
     this.world = w
-    this.playback = new Playback(w)
+    this.playback = new Playback(w, this.requestFrame)
     this.playback.speed = Number(speed.value)
     this.driver = new Director(w, this.lessons.teacher)
     this.inspector.bind(w)
@@ -354,6 +355,7 @@ class Lab {
     })
     byId('rail').scrollTop = 0
     this.inspector.inspect(panel === 'inspect')
+    if (panel === 'inspect') this.requestFrame()
     this.lessons.teach(panel === 'teach')
     if (panel === 'commands') {
       this.input(prompt.value)
@@ -383,6 +385,11 @@ class Lab {
   private pause() {
     if (!this.running) return
     this.playback.paused = !this.playback.paused
+    if (this.playback.paused) {
+      // Flush the last pose even if the inspector was throttled on that tick.
+      this.captureRequested = true
+      this.requestFrame()
+    }
     this.state(this.playback.paused ? 'paused' : 'running')
   }
   private cancel() {
@@ -583,14 +590,17 @@ class Lab {
     this.state(byId('problem').hidden ? 'done' : 'error')
   }
 
+  private requestFrame = () => {
+    if (this.pendingFrame === undefined && !this.activePose && !document.hidden)
+      this.pendingFrame = requestAnimationFrame(this.frame)
+  }
+
   private frame = (now: number) => {
-    if (this.activePose) {
-      requestAnimationFrame(this.frame)
-      return
-    }
+    this.pendingFrame = undefined
+    if (this.activePose || document.hidden) return
     if (this.world && !this.isLoading) {
-      if (this.moved) {
-        this.moved = false
+      if (this.captureRequested) {
+        this.captureRequested = false
         this.inspector.capture()
         this.inspector.update(now, true)
       }
@@ -602,17 +612,18 @@ class Lab {
           this.phase || (this.playback.label === this.motion ? '' : this.playback.label),
         )
       }
-      if (changed || this.stage.dirty || this.running) this.inspector.update(now)
+      if (changed || this.stage.dirty || this.running || this.panel === 'inspect')
+        this.inspector.update(now)
     }
     this.lessons.tick(now)
     this.stage.render(now)
-    requestAnimationFrame(this.frame)
   }
 
   private register() {
+    this.stage.requestFrame = this.requestFrame
     setupTheme((dark) => this.stage.setDark(dark))
     this.stage.onInteract = () => this.view()
-    this.stage.onTargetsChanged = () => (this.moved = true)
+    this.stage.onTargetsChanged = () => (this.captureRequested = true)
     robots.forEach(
       (el) =>
         (el.onclick = () => {
@@ -655,7 +666,10 @@ class Lab {
     button('map').onclick = () => this.view(this.stage.view === 'top' ? 'orbit' : 'top')
     button('pause').onclick = () => this.pause()
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && this.running && !this.playback.paused) this.pause()
+      if (!document.hidden) return this.requestFrame()
+      if (this.running && !this.playback.paused) this.pause()
+      if (this.pendingFrame !== undefined) cancelAnimationFrame(this.pendingFrame)
+      this.pendingFrame = undefined
     })
     speed.onchange = () => {
       if (this.playback) this.playback.speed = Number(speed.value)

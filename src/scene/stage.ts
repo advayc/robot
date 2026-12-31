@@ -101,6 +101,7 @@ export class Stage {
   private followAngle = 0
   private focus = new T.Vector3()
   private lastRender = 0
+  private previousEye = new T.Vector3()
   private lastPosition = new T.Vector3()
   private world?: World
   private hovered = -1
@@ -108,12 +109,21 @@ export class Stage {
   private gridOn = true
   private dark = false
   private traceOn = true
+  private needsRender = true
   view: View = 'orbit'
-  dirty = true
   lastFrame = new Uint8Array(SIZE * SIZE * 4)
   private detailFrame = new Uint8Array(SIZE * SIZE * 4)
   onInteract?: () => void
   onTargetsChanged?: () => void
+  requestFrame?: () => void
+
+  get dirty() {
+    return this.needsRender
+  }
+  set dirty(value: boolean) {
+    this.needsRender = value
+    if (value) this.requestFrame?.()
+  }
 
   constructor(canvas: HTMLCanvasElement) {
     const renderer = new T.WebGLRenderer({
@@ -162,6 +172,7 @@ export class Stage {
     this.controls.minPolarAngle = 0.0001
     this.controls.screenSpacePanning = false
     this.controls.addEventListener('change', () => (this.dirty = true))
+    this.controls.addEventListener('end', () => this.requestFrame?.())
     this.controls.addEventListener('start', () => {
       this.move = undefined
       this.manualCamera = true
@@ -608,6 +619,7 @@ export class Stage {
   render(now: number) {
     const dt = clamp((now - this.lastRender) / 1000, 0, 0.1)
     this.lastRender = now
+    this.previousEye.copy(this.camera.position)
     if (this.move) {
       const m = this.move
       const t = ease(clamp((now - m.start) / m.duration, 0, 1))
@@ -633,7 +645,26 @@ export class Stage {
         this.camera.position.copy(target).add(eye.applyAxisAngle(zAxis, turn * (1 - Math.exp(-4.5 * dt))))
       }
     }
-    this.controls.update()
+    const controls = this.controls
+    const azimuth = controls.getAzimuthalAngle()
+    controls.update()
+    // Small damping steps can accumulate without a change event. Near the
+    // pole the camera can also turn in place, barely moving the eye.
+    if (
+      this.previousEye.distanceToSquared(this.camera.position) > 1e-12 ||
+      Math.abs(controls.getAzimuthalAngle() - azimuth) > 1e-6
+    ) {
+      this.requestFrame?.()
+    } else if (this.manualCamera && controls.enableDamping) {
+      const pitch = controls.getPolarAngle()
+      if (pitch === controls.minPolarAngle || pitch === controls.maxPolarAngle) {
+        // A clamped orbit can still have outward momentum. Drain it before
+        // sleeping so the next drag can immediately move away from the limit.
+        controls.enableDamping = false
+        controls.update()
+        controls.enableDamping = true
+      }
+    }
     if (this.dirty) {
       this.renderer.render(this.scene, this.camera)
       if (this.detail && this.world)
