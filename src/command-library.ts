@@ -1,11 +1,13 @@
-import { commandGroups, suggestions } from './catalog'
+import { commandGroups, moveCommands, suggestions } from './catalog'
 import { names } from './model/types'
 import type { Director } from './sim/director'
 import type { Robot } from './sim/physics'
-import { byId, icon, makeButton } from './ui'
+import { button, byId, icon, makeButton } from './ui'
 
 const search = byId<HTMLInputElement>('command-search')
 const results = byId('command-results')
+const moves = byId('moves')
+const toggle = button('moves-toggle')
 
 /** Commands are scoped to the loaded scene. Keep recent instructions in memory
  * only. The library and the three quick actions share the normal run path. */
@@ -17,6 +19,13 @@ export class CommandLibrary {
 
   constructor(run: (command: string) => void) {
     this.run = run
+    toggle.onclick = () => {
+      const open = moves.hidden
+      toggle.setAttribute('aria-expanded', String(open))
+      toggle.textContent = open ? 'Examples' : 'Move'
+      moves.hidden = byId('moves-title').hidden = !open
+      byId('suggestions').hidden = byId('suggestion-title').hidden = open
+    }
     search.oninput = () => this.render()
     search.onkeydown = (event) => {
       if (event.key !== 'Enter' || event.isComposing) return
@@ -32,7 +41,36 @@ export class CommandLibrary {
     search.value = ''
     results.replaceChildren()
     this.suggest()
+    byId('moves-title').textContent = robot === 'arms' ? 'Pick and place' : 'Move'
+    moves.replaceChildren(
+      ...moveCommands(robot).map(([key, label, command, requires]) => {
+        const move = makeButton(label, '', () => this.run(command))
+        move.title = command
+        if (requires) move.dataset.requires = requires
+        move.setAttribute('aria-keyshortcuts', key)
+        const shortcut = document.createElement('kbd')
+        shortcut.textContent = key
+        move.prepend(shortcut)
+        return move
+      }),
+    )
     if (!byId('library').hidden) this.render()
+  }
+
+  updateMoves(available: boolean, holding: boolean) {
+    toggle.disabled = !available
+    const grip = holding ? 'holding' : 'empty'
+    moves.querySelectorAll('button').forEach((move) => {
+      const { requires } = move.dataset
+      move.disabled = !available || (requires !== undefined && requires !== grip)
+    })
+  }
+
+  moveKey(event: KeyboardEvent) {
+    if (moves.hidden || event.isComposing || event.shiftKey || !/^[qweasd]$/i.test(event.key)) return
+    if ((event.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]')) return
+    const key = event.key.toUpperCase()
+    moves.querySelector<HTMLButtonElement>('[aria-keyshortcuts="' + key + '"]')?.click()
   }
 
   open() {

@@ -12,6 +12,32 @@ export const startCommands = {
   spot: 'Trot to green, then give me a paw.',
   arms: 'Place blue on yellow, then stack red on blue.',
 }
+
+type Move = [key: string, label: string, command: string, requires?: 'holding' | 'empty']
+
+// The movement pad uses ordinary instructions so it shares playback,
+// recordings and the same physical limits as the text box.
+export function moveCommands(robot: keyof typeof descriptions): Move[] {
+  const step = robot === 'spot' ? '30 cm' : '10 cm'
+  return robot === 'arms'
+    ? [
+        ['Q', 'Pick red', 'Pick up the red cube', 'empty'],
+        ['W', 'Pick green', 'Pick up the green cube', 'empty'],
+        ['E', 'Pick blue', 'Pick up the blue cube', 'empty'],
+        ['A', 'To yellow', 'Place it on the yellow pad', 'holding'],
+        ['S', 'To purple', 'Place it on the purple pad', 'holding'],
+        ['D', 'To orange', 'Place it on the orange pad', 'holding'],
+      ]
+    : [
+        ['Q', 'Turn left', 'Turn left 45 degrees'],
+        ['W', 'Forward', 'Walk forward ' + step],
+        ['E', 'Turn right', 'Turn right 45 degrees'],
+        ['A', 'Step left', 'Sidestep left ' + step],
+        ['S', 'Back', 'Back up ' + step],
+        ['D', 'Step right', 'Sidestep right ' + step],
+      ]
+}
+
 type Group = { title: string; commands: string[] }
 const group = (title: string, ...commands: string[]): Group => ({ title, commands })
 

@@ -171,8 +171,6 @@ button {
   line-height: 1.25;
   cursor: pointer;
   transition:
-    background-color 0.17s,
-    color 0.17s,
     box-shadow 0.17s,
     transform 0.17s var(--ease);
 }
@@ -758,6 +756,42 @@ input::placeholder {
 .examples,
 .observe {
   margin-top: clamp(22px, 3.3vh, 45px);
+}
+#moves-toggle {
+  margin-left: auto;
+}
+#moves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#moves button {
+  flex-direction: column;
+  padding: 9px 2px;
+  gap: 3px;
+  border: 1px solid var(--button-edge);
+  border-radius: 8px;
+  font-size: 13px;
+}
+#moves button:hover:enabled {
+  background: var(--cloud);
+  border-color: var(--slate);
+}
+#moves kbd {
+  font: 600 13px/1.4 var(--mono);
+  color: var(--slate);
+}
+#moves button:disabled {
+  background: var(--disabled-fill);
+  color: var(--disabled-ink);
+}
+@media (pointer: coarse) {
+  #moves kbd {
+    display: none;
+  }
+  #moves button {
+    min-height: 46px;
+  }
 }
 .example,
 .saved-run {

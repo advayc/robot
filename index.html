@@ -160,10 +160,21 @@ Walk to the red marker, then wave.</textarea>
           <section id="examples" class="examples" aria-label="Example instructions">
             <div class="row-title">
               <h3 id="suggestion-title">Try a command</h3>
+              <h3 id="moves-title" hidden>Move</h3>
+              <button
+                id="moves-toggle"
+                class="text"
+                type="button"
+                aria-expanded="false"
+                aria-controls="moves"
+              >
+                Move
+              </button>
               <button id="more" class="text" data-panel="library" aria-controls="library">
                 Browse all<i data-icon="arrowRight"></i>
               </button>
             </div>
+            <div id="moves" role="group" aria-labelledby="moves-title" hidden></div>
             <div id="suggestions" class="command-list"></div>
           </section>
           <section class="observe">
@@ -388,6 +399,17 @@ Walk to the red marker, then wave.</textarea>
           <p class="explain">
             Pick a robot and press Run. Use “then” to chain actions and “twice” to repeat one. Browse all
             shows commands for the current robot.
+          </p>
+          <h3>Move one step at a time</h3>
+          <p class="explain">
+            Select Move beside the examples. Click a direction or press its key. W and S move forward and
+            back, A and D step sideways, and Q and E turn. With the arms, pick a cube, then choose a pad.
+            Each move runs through the same controller as a typed instruction.
+          </p>
+          <h3>Play a sport</h3>
+          <p class="explain">
+            Choose <a href="/arena">Unitree G1</a> and select a sport. Try “shoot a three” in basketball
+            or “serve deep to the left” in volleyball. You can also ask for a pause or a replay.
           </p>
           <h3>Ask, then act</h3>
           <p class="explain">

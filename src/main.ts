@@ -115,7 +115,8 @@ class Lab {
     statusEl.dataset.state = status
     statusEl.textContent = statusText[status]
     const active = this.running || this.touring
-    byId('examples').hidden = active
+    byId('examples').hidden = active && (byId('moves').hidden || this.touring || this.controllerTrial)
+    this.library.updateMoves(this.available, !!this.driver?.arms.held)
     byId('workspace-actions').hidden = active
     this.instructionControls()
     button('speak').disabled =
@@ -710,6 +711,7 @@ class Lab {
         }
         return
       }
+      if (this.panel === 'commands') this.library.moveKey(e)
       if (e.key === 'Escape') {
         if (this.voice.listening) return this.voice.cancel()
         if (document.body.classList.contains('expanded')) this.full()
