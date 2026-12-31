@@ -1,6 +1,6 @@
 import type { Color, Decision, ObjectPoint } from './types'
 import { distance, direction, wrap, type World } from '../sim/physics'
-import { cube } from './types'
+import { cube, cubeColors } from './types'
 import { comparison, predicate, selected, spatial } from './spatial'
 
 const questions =
@@ -8,11 +8,25 @@ const questions =
 export const isQuestion = (text: string) => questions.test(text)
 const list = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' })
 
-export function contextualize(text: string, object?: Color, destination?: Color, other?: Color) {
+export function contextualize(
+  text: string,
+  object?: Color,
+  destination?: Color,
+  other?: Color,
+  held?: Color,
+) {
   const refer = (color?: Color) => {
     if (!color) throw new Error('Which target do you mean? Name a color first.')
     return color
   }
+  // A shift or midpoint placement ends with empty jaws. A subsequent
+  // placement can still retrieve that cube from its newly observed position.
+  if (held && !isQuestion(text)) object = held
+  else if (object && cubeColors.includes(object))
+    text = text.replace(
+      /^(?:place|put) it (?:on|onto) (?=(?:the )?(?:red|blue|green|yellow|purple|orange)\b)/,
+      'move it to ',
+    )
   return text
     .replace(/^show me (.+) by pointing (?:at|to) it$/, 'point at $1')
     .replace(/\b(?:the )?other (?:one|1|marker|target|cube|block|dot)\b/g, () => {
@@ -110,17 +124,20 @@ export function info(command: string, w: World, held?: Color) {
     switch (w.kind) {
       case 'quad':
         return (
-          'I can follow a marker, trace shapes, stretch and tap each paw.' +
-          (w.m.nu === 6 ? ' I can wag my tail too.' : ' Switch to six servos to try a tail wag.') +
+          'I can follow a marker, zigzag, trace a figure eight and balance on three legs.' +
+          (w.m.nu === 6
+            ? ' I can wag my tail while walking too.'
+            : ' Switch to six servos to try a tail wag.') +
           general
         )
       case 'spot':
-        return 'I can trot, watch a moving marker, inspect a target, crouch and offer a paw.' + general
+        return 'I can trot diagonally, trace a circle, inspect a target and hold a paw up.' + general
       case 'biped':
-        return 'I can walk and wave together, give a high five, salute and visit the markers.' + general
+        return 'I can walk and wave together, zigzag, shadowbox and visit the markers.' + general
       case 'arms':
         return (
-          'I can lift, swap, stack and unstack cubes, or arrange them in a row or triangle.' + general
+          'I can lift two outer cubes together, shift a cube by a measured distance or place it between two targets.' +
+          general
         )
     }
   }

@@ -1,4 +1,4 @@
-import { clamp, distance, ease, wrap, type World, type Gait } from './physics'
+import { clamp, distance, ease, wrap, type World, type Gait, type Point } from './physics'
 import { spotPose, trot } from './spot'
 import { kitPaw, performTrick } from './tricks'
 import { checkTrick, trickDuration, type Trick } from '../model/tricks'
@@ -12,6 +12,15 @@ const directionStep = {
   quad: [0.5047, 0.1235, 0.0433],
   spot: [0.45, 0.15, 0.05],
   arms: [0, 0, 0],
+}
+
+type Waypoint = Point & { yaw: number }
+function localError(from: Waypoint, to: Waypoint, yaw = from.yaw) {
+  const dx = to.x - from.x,
+    dy = to.y - from.y
+  const c = Math.cos(yaw),
+    s = Math.sin(yaw)
+  return { forward: dx * c + dy * s, left: dy * c - dx * s, turn: wrap(to.yaw - from.yaw) }
 }
 
 export function* hold(w: World, seconds: number, label = 'Wait'): Frames {
@@ -78,7 +87,7 @@ export class Locomotion {
     }
   }
 
-  *chunk(name: Gait, side = 1, back = false): Frames {
+  *chunk(name: Gait, side = 1, back = false, wag = false): Frames {
     const w = this.w
     const label = back
       ? 'Reverse'
@@ -108,8 +117,9 @@ export class Locomotion {
       return
     }
     if (!w.library) throw new Error('The stride library is unavailable.')
-    for (const row of w.library[name].ctrl) {
-      let q = row
+    const gait = w.library[name].ctrl
+    for (let tick = 0; tick < gait.length; tick++) {
+      let q = gait[tick]
       if (side < 0) {
         // Reflection across the sagittal plane exchanges the feet and negates axial rotations.
         q =
@@ -123,6 +133,7 @@ export class Locomotion {
             ? [-q[0], q[1], -q[2], q[3], -q[4], -q[5], -q[6]]
             : [-q[1], -q[0], -q[3], -q[2], -q[5], -q[4]]
       w.ctrl.set(q.length === w.m.nu ? q : q.slice(0, w.m.nu))
+      if (wag) w.ctrl[5] += side * 0.35 * Math.sin((2 * Math.PI * (tick + 1)) / gait.length)
       yield label
     }
   }
@@ -150,7 +161,7 @@ export class Locomotion {
     yield* this.settle()
   }
 
-  *travel(length: number, back = false, lateral = 0): Frames {
+  *travel(length: number, back = false, lateral = 0, wag = false): Frames {
     yield* this.ready()
     const w = this.w,
       from = w.pose,
@@ -179,9 +190,58 @@ export class Locomotion {
       if (Math.abs(yaw) > 0.082) {
         yield* this.chunk('adjust', -Math.sign(yaw))
       } else if (lateral) yield* this.chunk('sidestep', lateral)
-      else yield* this.chunk(d > (regular + small) / 2 ? 'walk' : 'creep', 1, back)
+      // The six-servo tail is a loaded crossbar. Mirror the whole stride
+      // to cancel heading drift from swinging it during a walk.
+      else
+        yield* this.chunk(
+          d > (regular + small) / 2 ? 'walk' : 'creep',
+          wag && yaw > 0 ? -1 : 1,
+          back,
+          wag,
+        )
     }
     yield* this.settle()
+  }
+
+  // The kits can only play whole strides. Interleave short forward/reverse
+  // and lateral steps, correcting whichever component is farther behind.
+  *diagonal(goal: Waypoint): Frames {
+    const w = this.w
+    const initial = localError(w.pose, goal)
+    const side = Math.sign(initial.left),
+      back = initial.forward < 0
+    const threshold = stepSize[w.kind] * 0.54
+    for (let i = 0; i < 70; i++) {
+      const { forward, left, turn } = localError(w.pose, goal, goal.yaw)
+      const x = back ? -forward : forward,
+        y = side * left
+      if (x < threshold && y < 0.011) return
+      if (Math.abs(turn) > 0.05) yield* this.chunk('trim', Math.sign(turn))
+      else if (y >= 0.011 && (y > x || x < threshold)) yield* this.chunk('sidestep', side)
+      else yield* this.chunk('creep', 1, back)
+    }
+    throw Error('I lost the diagonal path. Try a shorter distance.')
+  }
+
+  // Spot can steer continuously in all three axes. Follow one sample per
+  // trot cycle, allowing for the remaining velocity during the final coast.
+  *steer(goal: Waypoint, finish: boolean): Frames {
+    for (let i = 0; i < (finish ? 6 : 1); i++) {
+      const { forward, left, turn } = localError(this.w.pose, goal)
+      const [vx, vy, omega] = this.velocity
+      const x = forward - vx * 0.086,
+        y = left - vy * 0.09,
+        a = turn - omega * 0.08
+      if (finish && Math.hypot(x, y) < 0.035 && Math.abs(a) < 0.043) break
+      yield* this.spotCycle(
+        clamp(x * 3.7, -0.58, 0.68),
+        clamp(y * 3.4, -0.44, 0.44),
+        clamp(a * 3.3, -1.35, 1.35),
+        1,
+        'Trot',
+      )
+    }
+    if (finish) yield* this.settle()
   }
 
   // Keep the fitted foot trajectories and add upper-body commands on the

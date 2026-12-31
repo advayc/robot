@@ -58,6 +58,13 @@ export function spotTap(q: Float64Array, side: number, fore: number, shift: numb
   }
 }
 
+export function spotLean(q: Float64Array, side: number, amount: number) {
+  for (let i = 0; i < 4; i++) {
+    const left = i % 2 === 0 ? 1 : -1
+    leg(q, i, homeX, left * 0.1108 - side * amount * 0.03, homeDown - left * side * amount * 0.018)
+  }
+}
+
 export function spotStretch(q: Float64Array, front: number, rear: number) {
   for (let i = 0; i < 4; i++) {
     const lean = i < 2 ? front : rear

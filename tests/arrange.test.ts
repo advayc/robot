@@ -217,3 +217,141 @@ test('raising both arms holds the tools overhead and parks them together', async
     w.dispose()
   }
 })
+
+test('the arms measure table offsets, re-grasp the subject and honor a reference distance', async () => {
+  const w = await makeWorld('arms')
+  try {
+    const d = new Director(w, network)
+    const start = w.body('green')
+    const red = w.body('red'),
+      blue = w.body('blue')
+    const result = await roll(
+      w,
+      d,
+      'Pick up green and move it forward 12 cm, then shift it 4 inches to the right',
+    )
+    assert.equal(result.run, 3)
+    assert.equal(d.arms.held, undefined)
+    assert.equal(d.focus.subject, 'green')
+    assert.ok(distance(w.body('green'), { x: start.x + 0.12, y: start.y + 0.1016 }) < 0.012)
+    assert.ok(distance(w.body('red'), red) < 0.003 && distance(w.body('blue'), blue) < 0.003)
+    await roll(w, d, 'Place it on purple')
+    assert.ok(distance(w.body('green'), layout('arms')[1]) < 0.012)
+    await roll(w, d, 'Place red 12 cm to the left of blue')
+    assert.ok(distance(w.body('red'), { x: blue.x, y: blue.y - 0.12 }) < 0.012)
+  } finally {
+    w.dispose()
+  }
+})
+
+test('a held cube goes to the observed midpoint of a pad and a cube', async () => {
+  const w = await makeWorld('arms')
+  try {
+    const d = new Director(w, network)
+    const pads = layout('arms')
+    pads[1].x += 0.046
+    pads[1].y -= 0.024
+    const blue = w.body('blue')
+    await roll(w, d, 'Pick up green and put it halfway between blue and the purple pad', pads)
+    assert.equal(d.arms.held, undefined)
+    assert.ok(
+      distance(w.body('green'), { x: (blue.x + pads[1].x) / 2, y: (blue.y + pads[1].y) / 2 }) < 0.012,
+    )
+    assert.ok(distance(w.body('blue'), blue) < 0.003)
+  } finally {
+    w.dispose()
+  }
+})
+
+test('a diagonal uses the requested order and evenly spaced centers', async () => {
+  const w = await makeWorld('arms')
+  try {
+    await roll(w, new Director(w, network), 'Arrange red, blue and green in a diagonal line')
+    const left = w.body('red'),
+      middle = w.body('blue'),
+      right = w.body('green')
+    assert.ok(right.x > left.x + 0.19 && right.y > left.y + 0.26)
+    assert.ok(distance(middle, { x: (left.x + right.x) / 2, y: (left.y + right.y) / 2 }) < 0.012)
+    for (const p of [left, middle, right]) assert.ok(Math.abs(p.z - 0.0225) < 0.003)
+  } finally {
+    w.dispose()
+  }
+})
+
+test('both outer cubes stay in opposite grippers for the requested time and return to the table', async () => {
+  assert.deepEqual(
+    parse('Lift the red cube and the blue cube')[0].routine,
+    parse('Lift red and blue together')[0].routine,
+  )
+  const w = await makeWorld('arms')
+  try {
+    const d = new Director(w, network)
+    const [red, green, blue] = cubeColors.map((c) => w.body(c))
+    w.reset([green, blue, red])
+    const start = cubeColors.map((c) => w.body(c))
+    let together = 0
+    await roll(w, d, 'Lift the two outer cubes together for two seconds', undefined, (label) => {
+      if (label !== 'Hold both cubes') return
+      for (const [color, side] of [
+        ['green', 'left'],
+        ['blue', 'right'],
+      ] as const) {
+        const body = w.body(color)
+        assert.ok(body.z > 0.13 && distance(body, tcp(w, side)) < 0.012)
+      }
+      assert.ok(w.body('red').z < 0.025)
+      together += w.dt
+    })
+    assert.ok(together >= 2 - w.dt)
+    cubeColors.forEach((c, i) => assert.ok(distance(w.body(c), start[i]) < 0.01 && w.body(c).z < 0.025))
+    assert.equal(d.arms.held, undefined)
+  } finally {
+    w.dispose()
+  }
+})
+
+test('invalid units, ambiguous targets and unsafe gripper clearances fail before motion', async () => {
+  assert.equal(parse('Put it back')[0].routine, undefined)
+  for (const phrase of ['move it .1 m to the right', 'move it ahead 10 cm']) {
+    const plan = parse('Pick up red and ' + phrase)
+    assert.equal(plan[1].routine?.kind, 'arrange')
+  }
+  for (const text of [
+    'Move red 1 mm left',
+    'Shift red back',
+    'Shift red 35 cm back',
+    'Move green forward 3 seconds',
+    'Move red 3 steps left',
+    'Shift yellow 5 cm forward',
+    'Move red 5 bananas right',
+    'Move red # left',
+    'Shift the red pad 10 cm forward',
+    'Move green halfway between red and red',
+    'Place red between red and blue',
+    'Place green between the orange cube and blue',
+    'Lift red and red together',
+    'Lift blue and yellow together',
+    'Lift green and blue together for 30 seconds',
+    'Raise the outer cubes together for 10 cm',
+  ])
+    assert.throws(() => parse(text), text)
+  const w = await makeWorld('arms')
+  try {
+    const d = new Director(w, network)
+    for (const text of [
+      'Move green 10 cm to the right',
+      'Shift red 20 cm right',
+      'Put blue between green and red',
+      'Lift blue and green together',
+      'Lean left',
+      'Walk a semicircle',
+    ]) {
+      await assert.rejects(roll(w, d, text), text)
+      assert.equal(w.steps, 0)
+    }
+    await assert.rejects(roll(w, d, 'Put red between blue and purple', []), /visible/)
+    assert.equal(w.steps, 0)
+  } finally {
+    w.dispose()
+  }
+})

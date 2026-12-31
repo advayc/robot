@@ -30,8 +30,21 @@ const walkingRoutes = group(
   'Watch the nearest marker for 10 seconds',
   'Face yellow',
 )
+const paths = (spot = false) =>
+  group(
+    'Diagonals and curves',
+    spot ? 'Trot diagonally left 1 m' : 'Walk diagonally left 15 cm',
+    spot ? 'Trot diagonally backward to the right 60 cm' : 'Step diagonally back to the right 12 cm',
+    spot ? 'Zigzag right for 1.5 m' : 'Zigzag right for 30 cm',
+    spot ? 'Trot a circle clockwise with a 50 cm radius' : 'Walk a circle clockwise with a 10 cm radius',
+    'Walk a semicircle to the left',
+    'Trace a figure eight starting right',
+  )
 const paws = group(
   'Paws and posture',
+  'Lean to your left, then to your right',
+  'Hold your front left paw up for two seconds',
+  'Balance on three legs with your rear right paw raised',
   'Tap all four paws',
   'Tap your front left paw twice',
   'Tap your rear left paw, then the other one',
@@ -55,6 +68,8 @@ const groups = {
       'Cheer',
       'Shake your head',
       'Punch with your left hand, then your right',
+      'Shadowbox starting with your left hand',
+      'Lean right for two seconds, then salute',
       'Do a little dance',
       'Face red, then tap your foot twice',
       'Look around, then wave',
@@ -79,6 +94,7 @@ const groups = {
       'Salute at each marker',
       'Stand 10 cm from blue',
     ),
+    paths(),
     walkingRoutes,
     walkingQuestions,
   ],
@@ -97,6 +113,7 @@ const groups = {
       'Walk to blue avoiding red',
       'Go home',
     ),
+    paths(),
     paws,
     group(
       'Steps and turns',
@@ -134,6 +151,7 @@ const groups = {
       'Wave at every marker',
       'If you see blue, sit, otherwise bow',
     ),
+    paths(true),
     paws,
     group(
       'Steps and turns',
@@ -151,6 +169,7 @@ const groups = {
       'Arrange cubes',
       'Swap the red and blue cubes, then park both arms',
       'Line up green, blue and red',
+      'Arrange red, blue and green in a diagonal line',
       'Make a triangle with the cubes',
       'Move green next to red',
       'Place red to the left of blue',
@@ -160,6 +179,14 @@ const groups = {
       'Stack blue on red',
       'Stack green on blue',
       'Make a tower of blocks',
+    ),
+    group(
+      'Measured moves and two-hand lifts',
+      'Lift the two outer cubes together for two seconds',
+      'Move green forward 12 cm, then shift it 10 cm to the right',
+      'Place red 12 cm to the left of blue',
+      'Put green halfway between blue and the purple pad',
+      'Pick up red and place it between orange and yellow',
     ),
     group(
       'Pick and place',
@@ -197,7 +224,13 @@ const groups = {
 export function commandGroups(robot: keyof typeof groups, servos: 4 | 6 = 4) {
   if (robot === 'quad' && servos === 6)
     return [
-      group('Head and tail', 'Wag your tail', 'Shake your head', 'Take a bow, then wag your tail'),
+      group(
+        'Head and tail',
+        'Wag your tail',
+        'Shake your head',
+        'Take a bow, then wag your tail',
+        'Walk forward 25 cm while wagging your tail',
+      ),
       ...groups.quad,
     ]
   return groups[robot]

@@ -1,11 +1,11 @@
-import { together, type Frames } from './motion'
+import { hold, together, type Frames } from './motion'
 import { cube, cubeColors, pads, type ObjectPoint, type Decision, type Color } from '../model/types'
 import type { Arrangement } from '../model/arrange'
 import { trickDuration } from '../model/tricks'
 import { cubeOver } from '../model/queries'
 import { clamp, distance, ease, type Point, type World } from './physics'
 import type { Output } from './director'
-import { nextPlacement, relativePosition } from './arrange'
+import { clear, nextPlacement, relativePosition } from './arrange'
 export type XYZ = Point & { z: number }
 export type Side = 'left' | 'right'
 type Motion = Generator<string, void, void>
@@ -259,6 +259,32 @@ export class Arms {
     this.support.delete(source.color)
   }
 
+  private *park(p: Profile, duration = 1): Frames {
+    yield* together(...sides.map((arm) => reach(this.world, arm, homeTCP(arm), p.open, duration, 'Park')))
+  }
+
+  private *liftPair(d: Decision, { pair, seconds }: Extract<Arrangement, { shape: 'pair' }>): Frames {
+    const w = this.world,
+      p = new Profile(d.hand)
+    const cubes = d.objects.filter(cube).sort((a, b) => a.y - b.y)
+    if (this.top || cubes.length !== 3) throw Error('I need a clear view of three separate cubes.')
+    // The Panda hands overlap in adjacent lanes, even when the cubes do not.
+    const outside = [cubes[0], cubes[2]]
+    if (
+      outside[0].y > -0.1 ||
+      outside[1].y < 0.1 ||
+      outside.some((c) => (pair && !pair.includes(c.color)) || !clear(c, cubes, c.color))
+    )
+      throw Error('Choose two separated outer cubes, one on each side of the table.')
+    const jobs = outside.map((from, i) => ({ from, arm: chooseArm(from, undefined, sides[i]) }))
+    if (sides.some((side) => tcp(w, side).z < 0.46)) yield* this.park(p)
+    yield* together(...jobs.map(({ arm, from }) => grasp(w, arm, from, p)))
+    yield* hold(w, seconds, 'Hold both cubes')
+    if (outside.some((c) => w.body(c.color).z < 0.1)) throw Error('A cube slipped out of the gripper.')
+    yield* together(...jobs.map(({ arm, from }) => release(w, arm, from, p)))
+    for (const c of outside) placed(w, c, c)
+  }
+
   /** Preserve the faster two-arm sort when its lanes are unobstructed. */
   needsRearrangement(d: Decision) {
     return (
@@ -278,22 +304,21 @@ export class Arms {
     io: Pick<Output, 'play' | 'answer' | 'check'>,
     predict: (text: string) => Promise<Decision>,
   ) {
-    if (layout.shape === 'relative') {
+    if ('source' in layout) {
       const held = this.held?.object
       const [source, ref] = initial.targets
       if (!source || !cube(source) || (layout.source !== 'it' && source.color !== layout.source))
         throw Error('Name the cube to move or pick it up first.')
-      if (!ref || ref.color !== layout.reference || source.color === ref.color)
+      if (layout.shape === 'relative' && ref?.color !== layout.reference)
         throw Error('Name a different visible cube or pad.')
       if (held && source.color !== held.color) throw Error('Place the held cube first.')
       if (this.top) throw Error('Unstack the cubes before placing them side by side.')
-      const cubes = initial.objects.filter(cube)
-      if (cubes.length !== 3) throw Error('I need a clear view of all three cubes to check for space.')
-      const to = relativePosition(layout, ref, cubes, source.color)
+      const to = relativePosition(layout, source, initial.objects)
       await io.play(this.putAt(initial, source, to))
       return
     }
     if (this.held) throw Error('Place the held cube before rearranging the table.')
+    if (layout.shape === 'pair') return io.play(this.liftPair(initial, layout))
     let scene = initial
     // Two removals, three placements and a temporary move can resolve any
     // three-block permutation. Bound retries if a detection keeps drifting.
@@ -389,7 +414,7 @@ export class Arms {
         'I’m holding the ' + this.held.object.color + ' cube. Tell me where to place it first.',
       )
     if (d.skill === 'home' || d.skill === 'stand') {
-      yield* together(...sides.map((arm) => reach(w, arm, homeTCP(arm), p.open, 1, 'Park')))
+      yield* this.park(p)
       return
     }
     if (d.skill === 'sort') {
@@ -436,7 +461,7 @@ export class Arms {
           ),
         ),
       )
-      yield* together(...sides.map((arm) => reach(w, arm, homeTCP(arm), p.open, 0.85, 'Park')))
+      yield* this.park(p, 0.85)
       return
     }
     if (d.skill === 'salute') {

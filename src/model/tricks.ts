@@ -11,9 +11,13 @@ const moves = {
   alternate: ['Alternate front paws', 'tap', 'tap your foot'],
   alternateRear: ['Alternate rear paws', 'tap', 'tap your foot'],
   fourPaws: ['Tap all four paws', 'tap', 'tap your foot'],
+  holdFront: ['Hold front paw up', 'shake', 'offer your paw'],
+  holdRear: ['Hold rear paw up', 'tap', 'tap your foot'],
+  lean: ['Lean sideways', 'dance', 'dance'],
   headShake: ['Shake head', 'look', 'look around'],
   armsUp: ['Raise both arms', 'wave', 'raise your arms'],
   punch: ['Punch', 'wave', 'wave'],
+  shadowbox: ['Shadowbox', 'dance', 'dance'],
   cheer: ['Cheer', 'dance', 'dance'],
 } as const
 
@@ -22,14 +26,25 @@ export type TrickRoutine = { kind: 'trick'; trick: Trick; prompt: string; skill:
 export const trickLabel = (trick: Trick) => moves[trick][0]
 export const pawCount = { frontTap: 1, rearTap: 1, alternate: 2, alternateRear: 2, fourPaws: 4 }
 const isTap = (name: Trick): name is keyof typeof pawCount => name in pawCount
-const durations = { stretch: 3.2, crouch: 0.65, headShake: 1.6, punch: 1.05, armsUp: 1, cheer: 2.3 }
+const durations = {
+  stretch: 3.2,
+  crouch: 0.65,
+  headShake: 1.6,
+  punch: 1.05,
+  armsUp: 1,
+  cheer: 2.3,
+  holdFront: 2,
+  holdRear: 2,
+  lean: 1,
+  shadowbox: 3.2,
+}
 
 // The parser checks shared limits. Spot requires more time per paw to move its
 // weight safely between three-foot stances, so check again with the body known.
 export function trickDuration(name: Trick, requested?: number, robot?: Robot) {
   const minimum = isTap(name)
     ? pawCount[name] * (robot === 'spot' ? 1 : 0.65)
-    : name === 'stretch'
+    : name === 'stretch' || name === 'shadowbox'
       ? 2
       : 0.65
   if (requested === undefined)
@@ -46,14 +61,40 @@ export function checkTrick(trick: Trick, robot: Robot, servos?: number) {
   } else if (trick === 'armsUp') {
     if (robot !== 'biped' && robot !== 'arms')
       throw Error('Choose the biped or twin arms to raise both arms.')
-  } else if (trick === 'punch' || trick === 'cheer') {
+  } else if (trick === 'punch' || trick === 'cheer' || trick === 'shadowbox') {
     if (robot !== 'biped') throw Error('Choose the biped for this gesture.')
+  } else if (trick === 'lean') {
+    if (robot === 'arms') throw Error('Choose a walking robot to lean sideways.')
   } else if (robot !== 'quad' && robot !== 'spot') {
     throw Error('Choose Quadruped or Spot for this gesture.')
   }
 }
 
 function recognize(text: string): Trick | undefined {
+  if (/^lean(?: your body)? (?:to (?:your |the )?)?(?:left|right)$/.test(text)) return 'lean'
+  if (
+    /^(?:shadow[ -]?box|do (?:some )?shadow[ -]?boxing)(?: starting with (?:your )?(?:left|right)(?: hand| arm)?)?$/.test(
+      text,
+    )
+  )
+    return 'shadowbox'
+  if (/^(?:balance|stand) on 3 (?:legs|feet|paws)$/.test(text)) return 'holdFront'
+  const balance = text
+    .replace(/^(?:balance|stand) on 3 (?:legs|feet|paws) with /, 'hold ')
+    .replace(/^hold up (.+)$/, 'hold $1 up')
+    .replace(/\b(left|right) (front|rear|back|hind)\b/, '$2 $1')
+  if (
+    /^hold (?:your |the )?(?:(?:front|rear|back|hind) )?(?:left |right )?(?:paw|leg|foot) (?:up|raised|off the (?:ground|floor))$/.test(
+      balance,
+    )
+  )
+    return /\b(?:rear|back|hind)\b/.test(balance) ? 'holdRear' : 'holdFront'
+  if (
+    /^(?:lean (?!down|forward)|shadow[ -]?box|balance on\b|stand on \d+ (?:legs|feet|paws)|hold .*\b(?:paws?|feet|foot|legs?)\b)/.test(
+      text,
+    )
+  )
+    throw Error('Try “lean left” or “hold your rear right paw up for two seconds”.')
   // “Stretch your legs” is the existing trainable cue in examples/editor.jsonl.
   if (/^(?:stretch(?: out)?|(?:do|take|have) a (?:big |long )?stretch)$/.test(text)) return 'stretch'
   if (

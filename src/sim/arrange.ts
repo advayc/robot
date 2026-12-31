@@ -1,56 +1,68 @@
-import type { Arrangement } from '../model/arrange'
-import { cubeColors, halfSpan, pads, type Color, type ObjectPoint } from '../model/types'
+import type { Layout, Placement } from '../model/arrange'
+import { cube, cubeColors, halfSpan, pads, type Color, type ObjectPoint } from '../model/types'
 import { distance, type Point } from './physics'
 
 // A cube is 45 mm wide. Leave room for the open gripper on both sides.
-const clear = (p: Point, cubes: ObjectPoint[], except?: Color) =>
+export const clear = (p: Point, cubes: ObjectPoint[], except?: Color) =>
   cubes.every((c) => c.color === except || distance(p, c) >= 0.09)
 const inView = (p: Point) => Math.max(Math.abs(p.x), Math.abs(p.y)) < halfSpan.arms - 0.04
 
-export function relativePosition(
-  task: Extract<Arrangement, { shape: 'relative' }>,
-  reference: Point,
-  cubes: ObjectPoint[],
-  source: Color,
-) {
+function offsets(task: Exclude<Placement, { shape: 'midpoint' }>, reference: Point) {
   // The same table frame as leftmost/rightmost in spatial.ts. Positive X
   // points towards the viewer in the default camera, positive Y to the right.
   const { x, y } = reference
-  const offset = 0.1
+  const { offset } = task
   const points = {
     left: { x, y: y - offset },
     right: { x, y: y + offset },
     front: { x: x + offset, y },
     behind: { x: x - offset, y },
   }
-  const choices = task.relation === 'beside' ? Object.values(points) : [points[task.relation]]
-  const goal = choices.find((p) => inView(p) && clear(p, cubes, source))
+  return task.relation === 'beside' ? Object.values(points) : [points[task.relation]]
+}
+
+function midpoint(a: Point, b: Point) {
+  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+}
+
+export function relativePosition(task: Placement, source: ObjectPoint, objects: ObjectPoint[]) {
+  const find = (color: Color) => {
+    const point = objects.find((p) => p.color === color)
+    if (!point || source.color === color) throw Error('Name a different visible cube or pad.')
+    return point
+  }
+  const cubes = objects.filter(cube)
+  if (cubes.length !== 3) throw Error('I need a clear view of all three cubes to check for space.')
+  const choices =
+    task.shape === 'midpoint'
+      ? [midpoint(find(task.a), find(task.b))]
+      : offsets(task, task.shape === 'shift' ? source : find(task.reference))
+  const goal = choices.find((p) => inView(p) && clear(p, cubes, source.color))
   if (!goal) throw Error('That spot is blocked or outside the camera view. Try the other side.')
   return goal
 }
 
 /** Request just one carry. Re-observe the board before choosing the next one,
  * including the newly visible cube underneath a dismantled stack. */
-export function nextPlacement(
-  task: Exclude<Arrangement, { shape: 'relative' }>,
-  cubes: ObjectPoint[],
-  objects: ObjectPoint[],
-  top?: Color,
-) {
+export function nextPlacement(task: Layout, cubes: ObjectPoint[], objects: ObjectPoint[], top?: Color) {
   const slots = pads.map((color) => {
     const p = objects.find((o) => o.color === color)
     if (!p) throw Error('I need a clear view of all three pads.')
     return { x: p.x, y: p.y }
   })
-  if (task.shape === 'row' || task.shape === 'triangle') {
+  if ('order' in task) {
     slots.sort((a, b) => a.y - b.y)
+    const [a, , b] = slots
     if (task.shape === 'triangle') {
-      const [a, , b] = slots
       // Equilateral triangle on the two observed outer pads.
       slots[1] = {
         x: (a.x + b.x - Math.sqrt(3) * (b.y - a.y)) / 2,
         y: (a.y + b.y + Math.sqrt(3) * (b.x - a.x)) / 2,
       }
+    } else if (task.shape === 'diagonal') {
+      // Span the two outer lanes and move the left end behind the pad row.
+      a.x -= 0.75 * (b.y - a.y)
+      slots[1] = midpoint(a, b)
     }
   }
   if (slots.some((p, i) => slots.slice(i + 1).some((q) => distance(p, q) < 0.11)))
