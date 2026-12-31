@@ -1,21 +1,13 @@
 import { checkSeparation } from './contact'
 import load from '@mujoco/mujoco'
 import { readFile } from 'node:fs/promises'
-import { World, type Robot, type Point } from '../src/sim/physics'
+import { World, type Robot } from '../src/sim/physics'
 import { Director } from '../src/sim/director'
 import { Policy } from '../src/model/policy'
-import {
-  SIZE,
-  halfSpan,
-  palette,
-  layout,
-  cubeColors,
-  type Color,
-  type Decision,
-  type Crop,
-} from '../src/model/types'
+import { rasterizeMarkers, type Marker } from '../src/model/flat-camera'
+import { SIZE, layout, cubeColors, type Decision, type Crop } from '../src/model/types'
 
-export type Marker = Point & { color: Color }
+export type { Marker }
 export const engine = load()
 export const policy = () => Policy.load((n) => readFile('public/model/' + n))
 export async function makeWorld(kind: Robot, quadServos: 4 | 6 = 4) {
@@ -30,32 +22,12 @@ export async function makeWorld(kind: Robot, quadServos: 4 | 6 = 4) {
   )
 }
 
-// Flat top-down RGB fixtures for repeatable non-WebGL tests. The site uses a separate Three.js camera.
-export function image(w: World, markers: Marker[], crop?: Crop) {
-  const frame = new Uint8Array(SIZE * SIZE * 4).fill(218)
-  for (const p of [
-    ...markers,
-    ...(w.kind === 'arms'
-      ? cubeColors.map((color) => ({ ...w.body(color), color })).sort((a, b) => a.z - b.z)
-      : []),
-  ]) {
-    const S = halfSpan[w.kind],
-      span = S * (crop?.scale ?? 1),
-      r = w.kind === 'arms' ? (cubeColors.includes(p.color) ? 0.0225 : 0.052) : 0.09 * S
-    const col = Buffer.from(palette[p.color].slice(1), 'hex')
-    for (let y = 0; y < SIZE; y++)
-      for (let x = 0; x < SIZE; x++) {
-        const dx = ((x + 0.5) / 48 - 1) * span + (crop?.x ?? 0) - p.x,
-          dy = ((y + 0.5) / 48 - 1) * span + (crop?.y ?? 0) - p.y
-        if (
-          (w.kind === 'arms' && cubeColors.includes(p.color)
-            ? Math.max(Math.abs(dx), Math.abs(dy))
-            : Math.hypot(dx, dy)) < r
-        )
-          frame.set(col, 4 * (y * SIZE + x))
-      }
+export function image(w: Pick<World, 'kind' | 'body'>, markers: readonly Marker[], crop?: Crop) {
+  if (w.kind === 'arms') {
+    const cubes = cubeColors.map((color) => ({ ...w.body(color), color })).sort((a, b) => a.z - b.z)
+    markers = [...markers, ...cubes]
   }
-  return frame
+  return rasterizeMarkers(new Uint8Array(SIZE * SIZE * 4), w.kind, markers, crop)
 }
 
 export async function roll(
