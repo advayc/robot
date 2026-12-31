@@ -31,7 +31,12 @@ export default function Runtime({ page }: { page: keyof typeof styles }) {
       {styles[page].map((sheet) => (
         <link key={sheet} rel="stylesheet" href={'/runtime/' + sheet + '.css'} precedence="high" />
       ))}
-      <Script src={'/runtime/' + page + '.js'} strategy="afterInteractive" type="module" />
+      <Script
+        src={'/runtime/' + page + '.js'}
+        strategy="afterInteractive"
+        type="module"
+        crossOrigin="anonymous"
+      />
     </>
   )
 }
