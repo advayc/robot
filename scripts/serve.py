@@ -3,12 +3,13 @@
 import argparse
 import errno
 import functools
+import gzip
 import http.client
 import os
-from urllib.parse import urlsplit, urlunsplit
 import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
 HOST = "127.0.0.1"
@@ -38,6 +39,10 @@ class Simulator(SimpleHTTPRequestHandler):
 
     def send_head(self):
         request = urlsplit(self.path)
+        if request.path.endswith(".wasm"):
+            raw = self.translate_path(self.path)
+            if not os.path.isfile(raw) and os.path.isfile(raw + ".gz"):
+                return self.send_packed_wasm(raw + ".gz")
         if request.path != "/" and request.path.endswith("/") and self.translate_path(self.path).endswith(".html"):
             # Keep relative links rooted consistently on all clean URLs.
             location = urlunsplit(("", "", request.path.rstrip("/"), request.query, ""))
@@ -47,6 +52,39 @@ class Simulator(SimpleHTTPRequestHandler):
             self.end_headers()
             return None
         return super().send_head()
+
+    def send_packed_wasm(self, path):
+        # Only the portable ZIP omits the raw file. Direct .gz requests still
+        # go through the normal static handler as application/gzip.
+        quality = {}
+        for item in self.headers.get("Accept-Encoding", "").lower().split(","):
+            coding, _, weight = item.partition(";")
+            try:
+                quality[coding.strip()] = float(weight.strip().removeprefix("q=")) if weight else 1
+            except ValueError:
+                continue
+        gzip_q = quality.get("gzip", quality.get("*", 0))
+        identity_q = quality.get("identity", 0 if quality.get("*") == 0 else 1)
+        if gzip_q <= 0 and identity_q <= 0:
+            self.send_error(406)
+            return None
+        encoded = gzip_q >= identity_q
+        if encoded:
+            size = os.path.getsize(path)
+        else:
+            # build-browser writes a single gzip member under 4 GiB. Its last
+            # four bytes give the decoded length, including for HEAD requests.
+            with open(path, "rb") as packed:
+                packed.seek(-4, os.SEEK_END)
+                size = int.from_bytes(packed.read(4), "little")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/wasm")
+        self.send_header("Vary", "Accept-Encoding")
+        self.send_header("Content-Length", str(size))
+        if encoded:
+            self.send_header("Content-Encoding", "gzip")
+        self.end_headers()
+        return open(path, "rb") if encoded else gzip.open(path, "rb")
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")

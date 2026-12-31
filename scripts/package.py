@@ -1,6 +1,7 @@
 """Build portable simulator and training archives from explicit allowlists."""
 
 import argparse
+import gzip
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -17,6 +18,9 @@ Press Run for the first walk, or Live demo to see all four robots. Browse all
 searches the selected robot's commands. Try the quadruped with "Follow blue
 from 15 cm away, then bow". Drag blue in the scene or on the overhead map.
 Ask "Which is closer, red or green?" and then "Face the other one".
+
+Select Move beside the examples. Tap a direction or press its key to take
+one step. With the arms, pick a cube and then a pad.
 
 Choose Unitree G1 and select a sport. Try "Drive and kick for a three" in
 basketball or "Serve deep to the left" in volleyball. Use "pause", "resume"
@@ -61,6 +65,21 @@ def pack(name, patterns, message=None):
         if not found:
             raise FileNotFoundError(pattern)
         files.update(found)
+    if name == "Robot-local":
+        # Only the film notes link to the launch edit. About uses the tour.
+        files.discard(ROOT / "dist/media/robot-launch.mp4")
+        files.discard(ROOT / "dist/media/launch-poster.jpg")
+        # The launcher can serve both URLs from each verified gzip file.
+        for packed in (ROOT / "dist/runtime/assets").glob("*.wasm.gz"):
+            raw = packed.with_suffix("")
+            if packed not in files or raw not in files:
+                continue
+            data = packed.read_bytes()
+            # serve.py uses the gzip trailer for the uncompressed Content-Length.
+            size = int.from_bytes(data[-4:], "little")
+            if size != raw.stat().st_size or gzip.decompress(data) != raw.read_bytes():
+                raise ValueError(f"{packed.name} does not match {raw.name}")
+            files.remove(raw)
     if any(f.suffix in (".log", ".pyc") or f.name.startswith(".") for f in files):
         raise ValueError("Unexpected hidden file or cache in output.")
     dest = OUT / f"{name}.zip"
