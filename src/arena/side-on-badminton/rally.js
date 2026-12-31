@@ -191,7 +191,9 @@ export function createRally(engine, xml, presets = calibration.settings, tactics
   const axis = (data, i = 0) => [0, 3, 6].map((j) => data.geom_xmat[9 * faces[i] + j])
   function kinematics(q) {
     probe.qpos.set(q, LOWER_DOF)
-    engine.mj_forward(m, probe)
+    // Finite differences only read the racket geometry. Leave contact and
+    // force solves to the live court instead of repeating them for each joint.
+    engine.mj_fwdKinematics(m, probe)
     return [...center(probe), ...axis(probe)]
   }
   function jacobian(q, x, start) {
