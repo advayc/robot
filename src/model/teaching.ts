@@ -11,7 +11,11 @@ type Target =
   | { motion: Demonstration; skill?: never; plan?: never }
 export type Lesson = { robot: Robot; phrase: string } & Target
 type KernelRow = { feature: Float32Array; weights: Float64Array; lesson: Lesson }
-type Memory = { rows: KernelRow[]; labels: Target[]; movements: Map<Demonstration, Movement> }
+type Memory = {
+  rows: KernelRow[]
+  labels: (Target & { movement?: Movement })[]
+  movements: Map<string, Movement>
+}
 const LIMIT = 96
 
 function kernel(a: Float32Array, b: Float32Array) {
@@ -21,7 +25,7 @@ function kernel(a: Float32Array, b: Float32Array) {
 }
 
 /** Kernel ridge regression in the frozen sentence encoder's feature space. */
-function fit(rows: KernelRow[], labels: Target[]): Memory {
+function fitWeights({ rows, labels }: Memory) {
   const n = rows.length
   const matrix = rows.map(({ feature }, i) => {
     const x = new Float64Array(n + labels.length)
@@ -35,9 +39,6 @@ function fit(rows: KernelRow[], labels: Target[]): Memory {
   })
   solve(matrix)
   rows.forEach((row, i) => (row.weights = matrix[i].slice(n)))
-  const movements = new Map<Demonstration, Movement>()
-  for (const target of labels) if (target.motion) movements.set(target.motion, fitMovement(target.motion))
-  return { rows, labels, movements }
 }
 
 export function validateLesson(row: Lesson): Lesson {
@@ -136,13 +137,19 @@ export class Teacher implements Inference {
         ).features
       vectors.set(key, feature)
       if (!models.has(robot)) models.set(robot, { rows: [], labels: [], movements: new Map() })
-      const { rows, labels } = models.get(robot)!
+      const { rows, labels, movements } = models.get(robot)!
       rows.push({ feature, lesson, weights: new Float64Array(0) })
-      if (motion) labels.push({ motion })
-      else if (!labels.some((t) => t.plan === plan && t.skill === skill))
+      if (motion) {
+        // Validation copies each pose. Match the full validated lesson so edits under
+        // the same cue refit, and keep only fits in the new library.
+        const source = JSON.stringify(lesson)
+        const movement = this.models.get(robot)?.movements.get(source) ?? fitMovement(motion)
+        movements.set(source, movement)
+        labels.push({ motion, movement })
+      } else if (!labels.some((t) => t.plan === plan && t.skill === skill))
         labels.push(plan !== undefined ? { plan } : { skill: skill! })
     }
-    models.forEach((model, robot) => models.set(robot, fit(model.rows, model.labels)))
+    models.forEach(fitWeights)
     this.models = models
     this.vectors = vectors
     this.samples = [...checked.values()]
@@ -166,7 +173,7 @@ export class Teacher implements Inference {
       ...d,
       skill: target.skill ?? 'unknown',
       program: target.plan,
-      movement: target.motion ? memory.movements.get(target.motion) : undefined,
+      movement: target.movement,
       personal: true,
       confidence: Math.min(1, top ** (1 / 6)),
     }
