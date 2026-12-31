@@ -220,19 +220,40 @@ class Lab {
     await this.change(kind)
   }
 
-  private async change(kind: Robot, tour = false) {
+  private async change(kind: Robot, tour = false, variant = this.variant) {
     if (!tour) this.cancel()
     this.isLoading = true
+    this.state('loading')
+    byId('loading').hidden = false
+    message('problem', '')
+    byId('progress').hidden = true
+
+    // Keep the previous scene, controls and URL together until the new body is mounted.
+    let w: World
+    try {
+      w = await loadWorld(kind, variant, (world) => this.stage.mount(world))
+    } catch (e) {
+      if (!this.loaded) throw e
+      if (tour) this.cancel()
+      this.isLoading = false
+      byId('loading').hidden = true
+      robots.forEach((el) => pressed(el, el.dataset.robot === this.robot))
+      if (document.body.classList.contains('expanded')) this.full()
+      this.show('commands', false)
+      this.state('ready')
+      const target = kind === 'quad' ? 'Quadruped with ' + variant + ' servos' : names[kind]
+      message('problem', 'Could not load ' + target + '. Check your connection and try again.', true)
+      return
+    }
     this.recording = undefined
     this.robot = kind
+    this.variant = variant
     const url = new URL(location.href)
     if (!tour && (this.loaded || url.searchParams.has('robot'))) {
       url.searchParams.set('robot', kind)
       if (this.loaded) url.searchParams.delete('command')
       history.replaceState(history.state, '', url)
     }
-    this.state('loading')
-    byId('loading').hidden = false
     byId('name').textContent = names[kind]
     byId('description').textContent = descriptions[kind]
     button('variant').hidden = kind !== 'quad'
@@ -250,11 +271,7 @@ class Lab {
     button('map').toggleAttribute('data-draggable', kind !== 'arms')
     button('map').title = kind === 'arms' ? 'Switch cameras' : 'Drag a marker or click to switch cameras'
     this.input(startCommands[kind])
-    message('problem', '')
     message('answer', '')
-    byId('progress').hidden = true
-    const w = await loadWorld(kind, this.variant)
-    await this.stage.mount(w)
     this.world?.dispose()
     this.world = w
     this.playback = new Playback(w, this.requestFrame)
@@ -648,8 +665,9 @@ class Lab {
     )
     cameras.forEach((el) => (el.onclick = () => this.view(el.dataset.view as View)))
     button('variant').onclick = () => {
-      this.variant = this.variant === 4 ? 6 : 4
-      void this.change('quad').catch((e) => reportStartup(errorText(e)))
+      void this.change('quad', false, this.variant === 4 ? 6 : 4).catch((e) =>
+        reportStartup(errorText(e)),
+      )
     }
     button('save-run').onclick = () => {
       if (!this.recording?.completed) return
