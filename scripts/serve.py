@@ -58,6 +58,13 @@ class Simulator(SimpleHTTPRequestHandler):
         self.send_error(404)
         return None
 
+    def copyfile(self, source, outputfile):
+        # A failed model request cancels the worker's other asset downloads.
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            self.close_connection = True
+
     def log_message(self, format, *args):
         if args and str(args[0]).startswith(("GET ", "HEAD ")) and str(args[1]) in ("200", "304"):
             return
