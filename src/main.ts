@@ -77,6 +77,7 @@ class Lab {
   private robot: Robot = 'biped'
   private activePose?: PoseKind
   private poseStarting = false
+  private poseWorkbench?: typeof import('./embodiments/workbench')
   private poseSessions: Partial<Record<PoseKind, PoseSession>> = {}
   private variant: 4 | 6 = 4
   private loaded = false
@@ -162,34 +163,51 @@ class Lab {
   }
 
   private async openPose(kind: PoseKind) {
-    if (this.isLoading || this.poseStarting || this.activePose === kind) return
+    if (this.isLoading || this.poseStarting || (this.activePose === kind && this.poseSessions[kind]))
+      return
     this.cancel()
     this.show('commands', false)
     const previous = this.activePose
-    if (previous) {
-      this.poseSessions[previous]?.suspend()
-      byId(previous + '-stage').hidden = true
-      byId(previous + '-rail').hidden = true
-    }
     this.activePose = kind
     this.poseStarting = true
     this.selectPoseInUrl(kind)
-    byId('viewer').hidden = true
-    byId('rail').hidden = true
-    byId(kind + '-stage').hidden = false
-    byId(kind + '-rail').hidden = false
-    robots.forEach((el) => pressed(el, false))
-    for (const pose of ['go2', 'g1']) pressed(button('select-' + pose), pose === kind)
-    this.state('ready')
+    byId('loading').hidden = false
+    this.state('loading')
     try {
-      if (!this.poseSessions[kind]) {
-        byId(kind + '-loading').hidden = false
-        const { mountPoseLab } = await import('./embodiments/main')
-        this.poseSessions[kind] = await mountPoseLab(kind)
+      // Keep switches between mounted sessions synchronous.
+      this.poseWorkbench ??= await import('./embodiments/workbench')
+      if (!byId(kind + '-stage')) {
+        byId('rail').insertAdjacentHTML('afterend', this.poseWorkbench.poseMarkup(kind))
+        mountIcons()
       }
-      this.poseSessions[kind]!.activate()
+      if (previous) {
+        this.poseSessions[previous]?.suspend()
+        byId(previous + '-stage').hidden = true
+        byId(previous + '-rail').hidden = true
+      }
+      byId('viewer').hidden = true
+      byId('rail').hidden = true
+      byId(kind + '-stage').hidden = false
+      byId(kind + '-rail').hidden = false
+      robots.forEach((el) => pressed(el, false))
+      for (const pose of ['go2', 'g1']) pressed(button('select-' + pose), pose === kind)
+      byId(kind + '-loading').hidden = false
+      this.poseSessions[kind] ??= await this.poseWorkbench.mountPoseLab(kind)
+      this.poseSessions[kind].activate()
     } catch (e) {
       const notice = byId(kind + '-error')
+      if (!notice) {
+        // A failed module import can be cached until the next navigation.
+        const retry = document.createElement('a')
+        retry.href = location.href
+        retry.textContent = 'Try again'
+        this.activePose = previous
+        this.selectPoseInUrl(previous)
+        const id = previous ? previous + '-error' : 'problem'
+        message(id, 'Could not load pose controls. ', true)
+        byId(id).append(retry)
+        return
+      }
       notice.textContent = errorText(e)
       notice.hidden = false
       const status = byId(kind === 'go2' ? 'model-state' : 'g1-state')
@@ -198,7 +216,9 @@ class Lab {
       for (const control of ['stand', 'crouch', 'pause', 'reset'])
         button(kind + '-' + control).disabled = true
     } finally {
-      byId(kind + '-loading').hidden = true
+      byId('loading').hidden = true
+      const loading = byId(kind + '-loading')
+      if (loading) loading.hidden = true
       this.poseStarting = false
       this.state('ready')
       if (matchMedia('(max-width:800px)').matches) window.scrollTo(0, 0)
@@ -732,6 +752,7 @@ class Lab {
     window.addEventListener('keydown', (e) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return
       if (this.activePose) {
+        if (this.poseStarting) return
         if (e.target instanceof HTMLElement && e.target.matches('input,select,textarea,button,a')) return
         if (e.key === ' ') {
           if (!button(this.activePose + '-pause').disabled) {

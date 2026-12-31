@@ -65,6 +65,7 @@ try {
   await page.goto(url)
   await state('#status', 'ready')
   await choose()
+  assert.equal(await page.locator('#go2-stage, #go2-rail').count(), 0)
   const initial = await sample()
   assert.ok(Math.abs(initial.height - 0.792) < 0.002 && initial.feet === 2 && initial.pads === 8)
   if (process.env.G1_SCREENSHOT) await page.screenshot({ path: process.env.G1_SCREENSHOT })

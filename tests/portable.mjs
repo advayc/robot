@@ -139,7 +139,7 @@ try {
     await visit('research#sports')
     await page.waitForFunction(() => document.querySelector('#sports').open)
     await page.locator('main a[href="/?robot=g1"]').click()
-    await page.waitForFunction(() => document.querySelector('#g1-state').dataset.state === 'ready')
+    await page.waitForFunction(() => document.querySelector('#g1-state')?.dataset.state === 'ready')
     assert.equal(await page.locator('#g1-canvas').getAttribute('data-mapped-bodies'), '30')
     await page.locator('[data-robot=biped]').click()
     await page.waitForFunction(() => document.querySelector('#status').dataset.state === 'ready')
