@@ -5,9 +5,13 @@ async function unpack(url: string, signal: AbortSignal) {
   try {
     const response = await fetch(url + '.gz', { signal })
     if (response.ok && response.body) {
-      const bytes = response.body.pipeThrough(new DecompressionStream('gzip'))
-      const file = await new Response(bytes, { headers: { 'Content-Type': 'application/wasm' } }).blob()
-      return URL.createObjectURL(file)
+      // Fetch already decodes HTTP content encodings, even for a .gz URL.
+      const bytes =
+        response.headers.get('Content-Encoding')?.toLowerCase() === 'gzip'
+          ? await response.arrayBuffer()
+          : await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+      if (WebAssembly.validate(bytes))
+        return URL.createObjectURL(new Blob([bytes], { type: 'application/wasm' }))
     }
   } catch {
     // The runtime can still fetch the original file.

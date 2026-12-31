@@ -2,7 +2,7 @@
 // dedicated worker. All responses, even the recovery paths, must stay local.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { gunzipSync } from 'node:zlib'
+import { gunzipSync, gzipSync } from 'node:zlib'
 import { withOfflinePage } from './offline-page.mjs'
 
 await withOfflinePage({ timeout: 120000, reducedMotion: 'reduce' }, async ({ page, url, errors }) => {
@@ -19,6 +19,16 @@ await withOfflinePage({ timeout: 120000, reducedMotion: 'reduce' }, async ({ pag
     assert.match(await page.textContent('#answer'), /red marker is nearer/)
   }
 
+  // Playwright delivers the supplied bytes directly to fetch. Simulate HTTP
+  // decoding on one response, leaving the other as a plain compressed file.
+  await page.route(
+    '**/mujoco*.wasm.gz',
+    (route) => {
+      const path = 'dist' + new URL(route.request().url()).pathname.slice(0, -3)
+      return route.fulfill({ path, headers: { 'Content-Encoding': 'gzip' } })
+    },
+    { times: 1 },
+  )
   await page.goto(url)
   await query()
   const packed = binaries.splice(0).sort()
@@ -33,10 +43,11 @@ await withOfflinePage({ timeout: 120000, reducedMotion: 'reduce' }, async ({ pag
     assert.ok(gunzipSync(compressed).equals(original), name)
   }
 
-  // Network failure and invalid compressed data must both use the original
-  // WASM binaries, without changing the policy's answer.
+  // Network failure and gzip containing non-Wasm data must both use the
+  // original binaries, without changing the policy's answer.
   await page.route('**/mujoco*.gz', (route) => route.abort())
-  await page.route('**/ort-wasm*.gz', (route) => route.fulfill({ body: 'truncated' }))
+  const wrong = gzipSync('not a Wasm module')
+  await page.route('**/ort-wasm*.gz', (route) => route.fulfill({ body: wrong }), { times: 1 })
   await page.reload()
   await query()
   assert.deepEqual(binaries.sort(), [...packed, ...packed.map((file) => file.slice(0, -3))].sort())
@@ -45,6 +56,7 @@ await withOfflinePage({ timeout: 120000, reducedMotion: 'reduce' }, async ({ pag
   await page.goto(url + 'learn')
   await page.waitForSelector('#tokenizer .tokens')
   await page.selectOption('#camera-robot', 'arms')
+  await page.route('**/ort-wasm*.gz', (route) => route.fulfill({ body: wrong.subarray(0, -4) }))
   await page.route('**/ort-wasm*.wasm', (route) => route.abort())
   await page.click('#load')
   await page.getByRole('button', { name: 'Try loading again' }).waitFor()
