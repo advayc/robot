@@ -87,6 +87,7 @@ export class SideOnBadmintonView {
   private observer: ResizeObserver
   private lastTime = -1
   private drawDirty = true
+  onInvalidate?: () => void
   private cameraMove?: {
     from: T.Vector3
     to: T.Vector3
@@ -326,12 +327,14 @@ export class SideOnBadmintonView {
       selectCamera(canvas, 'Orbit')
       this.orbit.minDistance = 0.09
     })
-    this.orbit.addEventListener('change', () => {
-      this.drawDirty = true
-    })
+    this.orbit.addEventListener('change', () => this.invalidate())
     this.observer = new ResizeObserver(() => this.resize())
     this.observer.observe(canvas.parentElement!)
     this.resize()
+  }
+  private invalidate() {
+    this.drawDirty = true
+    this.onInvalidate?.()
   }
   private pose(
     bodies: Map<number, T.Group>,
@@ -404,7 +407,7 @@ export class SideOnBadmintonView {
     this.trailGeo.attributes.color.needsUpdate = true
     this.trailGeo.setDrawRange(0, n)
     this.lastTime = time
-    this.drawDirty = true
+    this.invalidate()
   }
   private exposeShuttle() {
     this.blur.visible = false
@@ -421,7 +424,7 @@ export class SideOnBadmintonView {
   }
   setTrail(on: boolean) {
     this.trail.visible = on
-    this.drawDirty = true
+    this.invalidate()
   }
   // Track the played shuttle from the sideline, smoothing the high-frequency
   // reversals at the racket. Keep room below the cork for footwork and landings.
@@ -437,7 +440,7 @@ export class SideOnBadmintonView {
       .multiplyScalar(Math.max(1, 1.07 / this.camera.aspect))
       .add(target)
     this.orbit.update()
-    this.drawDirty = true
+    this.invalidate()
   }
   private followEquipment() {
     const center =
@@ -485,7 +488,7 @@ export class SideOnBadmintonView {
         .copy(this.orbit.target)
         .addScaledVector(offset, Math.max(1, 0.92 / this.camera.aspect))
       this.orbit.update()
-      this.drawDirty = true
+      this.invalidate()
       return
     }
     const map: Record<
@@ -560,7 +563,7 @@ export class SideOnBadmintonView {
       this.camera.position.copy(eye)
       this.orbit.target.copy(target)
       this.orbit.update()
-      this.drawDirty = true
+      this.invalidate()
       return
     }
     this.cameraMove = {
@@ -570,7 +573,7 @@ export class SideOnBadmintonView {
       toTarget: target,
       start: performance.now(),
     }
-    this.drawDirty = true
+    this.invalidate()
   }
   resize() {
     const w = this.canvas.clientWidth,
@@ -581,7 +584,7 @@ export class SideOnBadmintonView {
     this.camera.aspect = w / h
     this.camera.updateProjectionMatrix()
     if (this.mode) this.setCamera(this.mode, false)
-    this.drawDirty = true
+    this.invalidate()
   }
   render(now: number) {
     if (this.cameraMove) {
@@ -594,8 +597,8 @@ export class SideOnBadmintonView {
       }
       this.drawDirty = true
     }
-    if (this.orbit.update()) this.drawDirty = true
-    if (this.drawDirty) {
+    const orbitMoving = this.orbit.update()
+    if (this.drawDirty || orbitMoving) {
       const near = this.orbit.getDistance() < 1.35 ? 0.015 : 0.09
       if (near !== this.camera.near) {
         this.camera.near = near
@@ -606,6 +609,7 @@ export class SideOnBadmintonView {
       this.renderer.render(this.scene, this.camera)
       this.drawDirty = false
     }
+    return !!this.cameraMove || orbitMoving
   }
   dispose() {
     this.observer.disconnect()

@@ -48,6 +48,18 @@ let view: SideOnBadmintonView | undefined,
   orange = 0,
   round = 0
 const playback = new RallyPlayback()
+let drawRequest: number | undefined
+function requestDraw() {
+  if (drawRequest === undefined) drawRequest = requestAnimationFrame(draw)
+}
+function draw(now: number) {
+  const pose = running && !paused && playback.sample(now, replaying || slow.checked ? 0.5 : 1)
+  if (pose) view?.update(pose.a, pose.b, pose.fraction, pose.passed)
+  const cameraMoving = view?.render(now)
+  // Coalesce invalidations from the pose and camera into this draw.
+  drawRequest = undefined
+  if (pose || cameraMoving) requestDraw()
+}
 const chosen = () => (game ? 'rally' : DRILLS.find((name) => name === mode.value))
 function selectMode(value: string) {
   mode.value = value
@@ -208,7 +220,10 @@ function read(frame: Frame) {
   if (frame.time === 0 || frame.finished || !running) {
     playback.clear()
     view?.update(frame)
-  } else playback.push(frame)
+  } else {
+    playback.push(frame)
+    requestDraw()
+  }
   const r = frame.result
   el('time').textContent = frame.time.toFixed(2) + ' s'
   if (frame.wallSeconds > 0.15) {
@@ -301,6 +316,7 @@ for (const camera of cameras)
   })
 async function onReady(meta: RenderMeta, labels: string[]) {
   view = await SideOnBadmintonView.create(canvas, meta)
+  view.onInvalidate = requestDraw
   for (const [i, label] of labels.entries()) {
     const option = document.createElement('option')
     option.value = String(i)
@@ -332,13 +348,7 @@ async function onReady(meta: RenderMeta, labels: string[]) {
   })
   status('ready', game ? serviceLabel(game.service) : 'Ready to rally')
   setButtons()
-  const draw = (now: number) => {
-    const pose = running && !paused && playback.sample(now, replaying || slow.checked ? 0.5 : 1)
-    if (pose) view?.update(pose.a, pose.b, pose.fraction, pose.passed)
-    view?.render(now)
-    requestAnimationFrame(draw)
-  }
-  requestAnimationFrame(draw)
+  requestDraw()
 }
 try {
   worker = new Worker('/runtime/side-on-badminton-worker.js', {
@@ -389,6 +399,7 @@ try {
 window.addEventListener('pagehide', (event) => {
   if (event.persisted) return
   cancelNext()
+  if (drawRequest !== undefined) cancelAnimationFrame(drawRequest)
   worker?.terminate()
   view?.dispose()
 })
