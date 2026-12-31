@@ -68,7 +68,7 @@ function run(row) {
     }
     assert.ok(position.every(Number.isFinite))
     assert.ok(Math.abs(data.time - i * spec.timestep) < 1e-5)
-    if (position[2] <= spec.shuttleRadius + .0005 && data.qvel[4] < 0) {
+    if (position[2] <= spec.shuttleRadius + 0.0005 && data.qvel[4] < 0) {
       landingX = position[0]
       landingY = position[1]
       break
@@ -112,7 +112,10 @@ try {
     assert.equal(score, expected.scored)
     assert.ok(maxLandingError < 1e-6)
     result.suites[name] = {
-      scored: score, trials: expected.trials, scoreAgreement: agreement, maxLandingErrorMeters: maxLandingError,
+      scored: score,
+      trials: expected.trials,
+      scoreAgreement: agreement,
+      maxLandingErrorMeters: maxLandingError,
     }
   }
   console.log(JSON.stringify(result, null, 2))

@@ -146,7 +146,9 @@ try {
   await research.getByText('No recorded entries match these filters.').waitFor()
   await research.getByLabel('Filter research by task').selectOption('all')
   await research.getByLabel('Filter research by runtime').selectOption('all')
-  await research.locator('img[src="/runtime/diagrams/research-ladder.svg"]').evaluate((img) => img.decode())
+  await research
+    .locator('img[src="/runtime/diagrams/research-ladder.svg"]')
+    .evaluate((img) => img.decode())
   const researchDiagram = await (await fetch(url + 'media/diagrams/research-ladder.excalidraw')).json()
   assert.equal(researchDiagram.type, 'excalidraw')
   assert.ok(researchDiagram.elements.some((e) => e.type === 'arrow'))

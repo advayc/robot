@@ -194,12 +194,17 @@ test('editable Excalidraw and matching vector diagram contain actual editable el
   assert.match(svg, /Evidence before promotion/)
 })
 
-
 test('PR7 frozen summary remains byte-exact and current PR8 evidence stays separate', () => {
   const logical = 'reports/sports/badminton-learning/learning-summary.json'
-  assert.equal(frozenResearchReportPath(logical), 'reports/sports/badminton-learning/learning-summary-pr7-snapshot.json')
+  assert.equal(
+    frozenResearchReportPath(logical),
+    'reports/sports/badminton-learning/learning-summary-pr7-snapshot.json',
+  )
   assert.equal(read(logical).byteLength, 10497)
   assert.equal(digest(read(logical)), 'e83359f26ca0b93642f70ea75a053bcad0dd862a378f5085e645bad5430ba427')
   assert.notEqual(digest(readFileSync(logical)), digest(read(logical)))
-  assert.equal(frozenResearchReportPath('reports/g1-official-velocity-native.json'), 'reports/g1-official-velocity-native.json')
+  assert.equal(
+    frozenResearchReportPath('reports/g1-official-velocity-native.json'),
+    'reports/g1-official-velocity-native.json',
+  )
 })

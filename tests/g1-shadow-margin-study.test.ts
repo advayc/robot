@@ -65,26 +65,46 @@ test('archived independent margin freeze and sealed result preserve both zero-un
   assert.equal(summary.coverage, 584 / 651)
   assert.equal(summary.feasibility, true)
   assert.equal(summary.observedUnsafeReduction, false)
-  const fault=summary.episodes[7]
-  assert.equal(fault.firstFaultTick,101)
-  assert.equal(fault.margin.eligibleImmediatelyBeforeFirstFault,true)
-  assert.equal(fault.margin.firstHoldTick,101)
-  const sums=readFileSync(new URL('SHA256SUMS',base),'utf8')
-  for(const file of ['frozen-margin.json','heldout-summary.json']) {
-    const sha=createHash('sha256').update(readFileSync(new URL(file,base))).digest('hex')
-    assert.ok(sums.includes(sha+'  '+file))
+  const fault = summary.episodes[7]
+  assert.equal(fault.firstFaultTick, 101)
+  assert.equal(fault.margin.eligibleImmediatelyBeforeFirstFault, true)
+  assert.equal(fault.margin.firstHoldTick, 101)
+  const sums = readFileSync(new URL('SHA256SUMS', base), 'utf8')
+  for (const file of ['frozen-margin.json', 'heldout-summary.json']) {
+    const sha = createHash('sha256')
+      .update(readFileSync(new URL(file, base)))
+      .digest('hex')
+    assert.ok(sums.includes(sha + '  ' + file))
   }
 })
-test('optional original raw margin archive: exact checksum and real active-to-fault chronology', {skip:!process.env.ROBOT_MARGIN_RAW_DIR}, async()=>{
-  const {readFileSync}=await import('node:fs'),{createHash}=await import('node:crypto'),{gunzipSync}=await import('node:zlib'),{join}=await import('node:path')
-  const dir=process.env.ROBOT_MARGIN_RAW_DIR!
-  const base=new URL('../reports/visual-shadow-margin/',import.meta.url)
-  const sums=readFileSync(new URL('SHA256SUMS',base),'utf8').trim().split('\n')
-  for(const line of sums){const [sha,file]=line.split(/  +/);assert.equal(createHash('sha256').update(readFileSync(join(dir,file))).digest('hex'),sha,file)}
-  const full=JSON.parse(gunzipSync(readFileSync(join(dir,'heldout-full-report.json.gz'))).toString())
-  const fault=full.episodes[7]
-  assert.equal(fault.firstFaultTick,101);assert.equal(fault.margin.eligibleImmediatelyBeforeFirstFault,true)
-  assert.equal(fault.traces[99].margin.eligible,true);assert.equal(fault.traces[100].margin.eligible,false)
-  assert.equal(fault.traces[100].margin.reason,'latched-hold')
-  assert.ok(fault.traces.slice(100).every((x:{margin:{eligible:boolean}})=>!x.margin.eligible))
-})
+test(
+  'optional original raw margin archive: exact checksum and real active-to-fault chronology',
+  { skip: !process.env.ROBOT_MARGIN_RAW_DIR },
+  async () => {
+    const { readFileSync } = await import('node:fs'),
+      { createHash } = await import('node:crypto'),
+      { gunzipSync } = await import('node:zlib'),
+      { join } = await import('node:path')
+    const dir = process.env.ROBOT_MARGIN_RAW_DIR!
+    const base = new URL('../reports/visual-shadow-margin/', import.meta.url)
+    const sums = readFileSync(new URL('SHA256SUMS', base), 'utf8').trim().split('\n')
+    for (const line of sums) {
+      const [sha, file] = line.split(/  +/)
+      assert.equal(
+        createHash('sha256')
+          .update(readFileSync(join(dir, file)))
+          .digest('hex'),
+        sha,
+        file,
+      )
+    }
+    const full = JSON.parse(gunzipSync(readFileSync(join(dir, 'heldout-full-report.json.gz'))).toString())
+    const fault = full.episodes[7]
+    assert.equal(fault.firstFaultTick, 101)
+    assert.equal(fault.margin.eligibleImmediatelyBeforeFirstFault, true)
+    assert.equal(fault.traces[99].margin.eligible, true)
+    assert.equal(fault.traces[100].margin.eligible, false)
+    assert.equal(fault.traces[100].margin.reason, 'latched-hold')
+    assert.ok(fault.traces.slice(100).every((x: { margin: { eligible: boolean } }) => !x.margin.eligible))
+  },
+)

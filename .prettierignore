@@ -1,0 +1,9 @@
+# Generated model weights. Research reports record the bytes of the trained files.
+src/arena/half-court/finish.json
+src/arena/half-court/rebound.json
+src/arena/half-court/team.json
+src/arena/side-on-badminton/impact.json
+src/arena/side-on-badminton/smash.json
+
+# Frozen research ledger from the recorded source revision.
+src/training-lab/research-catalog.json
