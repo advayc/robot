@@ -111,6 +111,7 @@ try {
   assert.match(await page.locator('#badminton .selected').innerText(), /Round 1/)
   await page.goto(url + 'research#sports')
   await page.waitForFunction(() => document.querySelector('#sports')?.open)
+  assert.equal(new URL(page.url()).hash, '#sports')
   await page.locator('#sports a[href*="?drill=forehand"]').click()
   await page.waitForFunction(() => document.querySelector('#bd-mode')?.value === 'active', null, {
     timeout: 90000,
