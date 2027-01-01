@@ -86,6 +86,8 @@ npm run build:cloudflare
 npm run test:cloudflare
 # With Chromium installed locally:
 npm run test:cloudflare:browser
+# Mobile viewport with the WebGPU adapter disabled:
+CLOUDFLARE_MOBILE_SMOKE=1 npm run test:cloudflare:browser
 ```
 
 Upload the contents of `dist/` to a new Pages project. The build keeps the original silent 46-second, 1080p60 tour in the repository, but makes a smaller copy for Pages. It also packages the larger WebGPU WASM binary losslessly; the browser restores the same bytes and retains its WASM fallback. The preflight rejects assets over 25 MiB and more than 20,000 files (dashboard ZIP uploads allow up to 1,000; use Wrangler for bigger exports). Pages serves the same clean URLs and same-origin assets without server functions. The generated headers enable cross-origin isolation and cache only fingerprinted assets for a year.

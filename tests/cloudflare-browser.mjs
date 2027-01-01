@@ -10,8 +10,13 @@ const origin = new URL(server.resolvedUrls.local[0]).origin
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+  args: [
+    '--enable-unsafe-swiftshader',
+    '--use-angle=swiftshader',
+    ...(process.env.CLOUDFLARE_MOBILE_SMOKE === '1' ? ['--disable-webgpu'] : []),
+  ],
 })
+const mobile = process.env.CLOUDFLARE_MOBILE_SMOKE === '1'
 const paths = [
   '/arena',
   '/arena/badminton-return',
@@ -25,7 +30,8 @@ const errors = []
 try {
   const context = await browser.newContext({
     reducedMotion: 'reduce',
-    viewport: { width: 1250, height: 820 },
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1250, height: 820 },
+    ...(mobile ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}),
   })
   await context.route('**/*', (route) => {
     const url = new URL(route.request().url())
@@ -33,7 +39,7 @@ try {
     errors.push('Cross-origin request: ' + url.href)
     return route.abort()
   })
-  for (const path of ['/', ...paths, '/about']) {
+  for (const path of mobile ? ['/arena/badminton-return'] : ['/', ...paths, '/about']) {
     const page = await context.newPage()
     page.setDefaultTimeout(90000)
     page.on('pageerror', (error) => errors.push(path + ': ' + error.message))
@@ -47,6 +53,10 @@ try {
     })
     await page.goto(origin + path)
     assert.equal(await page.evaluate(() => crossOriginIsolated), true, path)
+    if (mobile) {
+      const adapter = await page.evaluate(async () => !!(await navigator.gpu?.requestAdapter()))
+      assert.equal(adapter, false, 'The mobile test must use WASM without a WebGPU adapter')
+    }
     if (path === '/') {
       await page.waitForSelector('#status[data-state="ready"]')
     } else if (path === '/about') {
