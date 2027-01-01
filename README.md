@@ -80,3 +80,5 @@ npm run test:commands
 npm run test:workspace
 npm run test:sports
 ```
+
+Run `npm run benchmark:lessons` to time replacing one ten-pose movement in a full 96-lesson library. Append `-- --slow-cpu` to repeat with 4× CPU throttling in Chromium. The benchmark uses an isolated browser profile and checks the saved lessons offline.

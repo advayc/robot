@@ -11,6 +11,7 @@
     "verify": "npm run build && npm test",
     "test:browser": "npm run build && node tests/browser.mjs",
     "benchmark": "tsx scripts/benchmark.ts",
+    "benchmark:lessons": "node tests/lesson-edit-browser.mjs",
     "start": "python3 scripts/serve.py",
     "test:camera": "node tests/camera.mjs",
     "test:tuned": "node tests/tuned.mjs",
