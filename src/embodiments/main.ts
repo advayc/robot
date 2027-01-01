@@ -3,8 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../browser/mujoco'
 import { floor, contact } from '../scene/floor'
 import { Go2World, assetFingerprint, validateGo2Spec, type PoseTarget } from './go2'
 import { G1World, validateG1Spec } from './g1'
@@ -293,9 +292,8 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
   const canvas = element<HTMLCanvasElement>('canvas')
   status('loading', 'Loading model…')
   clearError()
-  const engine = load({ locateFile: () => binary })
   const [mj, meta, xml, glb] = await Promise.all([
-    engine,
+    loadMujoco(),
     bytes(root + '.json'),
     bytes(root + '.xml'),
     bytes(root + '.glb'),

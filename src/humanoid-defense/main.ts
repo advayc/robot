@@ -1,6 +1,5 @@
 import '../site/shell'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../browser/mujoco'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { validateG1Spec } from '../embodiments/g1'
@@ -181,7 +180,7 @@ async function bytes(path: string) {
 async function init() {
   const base = import.meta.env.BASE_URL
   const [engine, xml, report, meta, glb, hulls, source] = await Promise.all([
-    load({ locateFile: () => binary }),
+    loadMujoco(),
     bytes(base + 'humanoid-defense/court.xml'),
     bytes(base + 'humanoid-defense/report.json'),
     bytes(base + 'embodiments/g1.json'),

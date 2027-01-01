@@ -1,12 +1,5 @@
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
-import { withWasm } from '../browser/wasm'
+import { loadMujoco } from '../browser/mujoco'
 import { type Gait, type Library, type Robot, World } from './physics'
-
-const engine = withWasm(binary, async (source) => {
-  const wasm = await source
-  return load(typeof wasm === 'string' ? { locateFile: () => wasm } : { wasmBinary: wasm })
-})
 
 // Only the five built-in definitions live for the tab. Never cache a World or its WASM handles.
 type RobotFile = Robot | 'quad4'
@@ -46,7 +39,10 @@ async function readDefinition(file: RobotFile) {
 
 export async function loadWorld(kind: Robot, quadServos: 4 | 6 = 4, mount?: (w: World) => Promise<void>) {
   const file = kind === 'quad' && quadServos === 4 ? 'quad4' : kind
-  const [mj, definition] = await Promise.all([engine, definitions.get(file) ?? readDefinition(file)])
+  const [mj, definition] = await Promise.all([
+    loadMujoco(),
+    definitions.get(file) ?? readDefinition(file),
+  ])
   const w = new World(mj, kind, definition.xml, definition.library)
   try {
     if (w.m.nu !== actuators[file]) throw new Error('Unexpected actuator count in ' + file + '.xml')

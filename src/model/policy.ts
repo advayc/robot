@@ -1,3 +1,4 @@
+import { startSession } from './session'
 import type { Movement } from './movement'
 import * as ort from 'onnxruntime-web/wasm'
 import {
@@ -77,8 +78,6 @@ export class Policy {
   private cache = new Map<string, { tokens: Float32Array; mask: Float32Array }>()
 
   static async load(load: Loader, wasm?: Promise<string | ArrayBuffer>) {
-    ort.env.wasm.numThreads = 1
-    ort.env.wasm.proxy = false
     const [config, vocab, weights, policy] = await Promise.all(
       ['policy.json', 'vocab.txt', 'model_quint8_avx2.onnx', 'policy.onnx'].map(load),
     )
@@ -100,14 +99,7 @@ export class Policy {
         .split(/\r?\n/)
         .map((w, i) => [w, i]),
     )
-    const source = await wasm
-    if (typeof source === 'string') ort.env.wasm.wasmPaths = { wasm: source }
-    else if (source) ort.env.wasm.wasmBinary = source
-    try {
-      model.encoder = await ort.InferenceSession.create(weights, { executionProviders: ['wasm'] })
-    } finally {
-      if (source instanceof ArrayBuffer) delete ort.env.wasm.wasmBinary
-    }
+    model.encoder = await startSession(weights, await wasm)
     model.decoder = await ort.InferenceSession.create(policy, { executionProviders: ['wasm'] })
     return model
   }

@@ -1,6 +1,7 @@
 import '../../site/shell'
 import { el, btn, showMotion, status } from './controls'
-import { createG1Actor, fetchBytes, loadG1Assets, type G1Actor } from './browser-policy'
+import { fetchBytes, loadG1Assets } from './browser-policy'
+import { createG1Actor, type G1Actor } from '../../browser/g1-actor'
 import { OfficialG1World, type VelocityCommand } from './world'
 import { OfficialG1View } from './view'
 import { loadOfficialVisual } from './visual'

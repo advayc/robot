@@ -1,6 +1,5 @@
 import '../site/shell'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../browser/mujoco'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { validateG1Spec } from '../embodiments/g1'
@@ -156,7 +155,7 @@ const parse = (p: Uint8Array) => JSON.parse(new TextDecoder().decode(p))
 async function init() {
   const [engine, xml, rawContract, rawReport, rawExchange, rawSpec, glb, hull, source] =
     await Promise.all([
-      load({ locateFile: () => binary }),
+      loadMujoco(),
       bytes('humanoid-pass/court.xml'),
       bytes('humanoid-pass/contract.json'),
       bytes('humanoid-pass/report.json'),

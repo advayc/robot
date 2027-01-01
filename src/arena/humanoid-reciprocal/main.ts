@@ -1,7 +1,6 @@
 import './reciprocal.css'
 import '../../site/shell'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../../browser/mujoco'
 import { HumanoidGym, loadG1Visual, type G1Visual, type GymCamera } from '../humanoid/gym'
 import {
   ReciprocalWorld,
@@ -355,7 +354,7 @@ async function init() {
       glb,
       manifestBytes,
     ] = await Promise.all([
-      load({ locateFile: () => binary }),
+      loadMujoco(),
       bytes('/arena/g1-basketball-pass.xml'),
       bytes('/arena/g1-basketball-pass.json'),
       bytes('/arena/g1-basketball-reciprocal.json'),

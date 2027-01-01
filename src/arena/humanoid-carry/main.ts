@@ -1,7 +1,6 @@
 import './carry.css'
 import '../../site/shell'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../../browser/mujoco'
 import { HumanoidGym, loadG1Visual, type G1Visual, type GymCamera } from '../humanoid/gym'
 import { CarryWorld, verifyCarryPlan } from './world'
 
@@ -139,7 +138,7 @@ async function bytes(path: string) {
 async function init() {
   try {
     const [engine, xml, raw, glb, manifestBytes] = await Promise.all([
-      load({ locateFile: () => binary }),
+      loadMujoco(),
       bytes('/arena/g1-basketball-dribble.xml'),
       bytes('/arena/g1-basketball-carry.json'),
       bytes('/embodiments/g1.glb'),

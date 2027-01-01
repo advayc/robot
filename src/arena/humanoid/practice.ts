@@ -1,5 +1,4 @@
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../../browser/mujoco'
 import { HumanoidGym, loadLinks, type GymCamera } from './gym'
 import { HumanoidShotWorld, verifyShotContract, type ShotStyle } from './world'
 import { makeTrainedWorld } from './trained'
@@ -227,7 +226,7 @@ async function bytes(path: string) {
 async function init() {
   try {
     const [engine, xml, raw, { visual, manifest }] = await Promise.all([
-      load({ locateFile: () => binary }),
+      loadMujoco(),
       bytes(lab ? '/arena/g1-basketball.xml' : '/arena/g1-basketball-dribble.xml'),
       lab ? bytes('/arena/g1-basketball.json') : null,
       loadLinks(),

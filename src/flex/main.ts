@@ -1,7 +1,6 @@
 import './flex.css'
 import '../site/shell'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../browser/mujoco'
 import { FlexWorld, dt, materials, validateSettings } from './world'
 import type { Material, Trial } from './world'
 import { FlexView } from './view'
@@ -165,7 +164,7 @@ function reference(raw: unknown) {
 async function init() {
   const base = import.meta.env.BASE_URL
   const [loaded, source, evidence] = await Promise.all([
-    load({ locateFile: () => binary }),
+    loadMujoco(),
     fetch(base + 'flex/net.xml'),
     fetch(base + 'flex/baseline-report.json'),
   ])

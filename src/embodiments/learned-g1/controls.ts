@@ -1,6 +1,7 @@
 import type { Group } from 'three'
 import type { Engine } from '../../sim/physics'
-import { createG1Actor, loadG1Court, type G1Actor } from './browser-policy'
+import { loadG1Court } from './browser-policy'
+import { createG1Actor, type G1Actor } from '../../browser/g1-actor'
 import type { G1Controller, Infer } from './controller'
 import { loadOfficialVisual, type G1View } from './visual'
 import type { OfficialPolicy } from './world'

@@ -1,7 +1,6 @@
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../../browser/mujoco'
 import * as ort from 'onnxruntime-web/wasm'
-import ortBinary from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
+import { loadG1Session } from '../../browser/g1-actor'
 import {
   ASSETS,
   loadExact,
@@ -21,11 +20,7 @@ import type { Service } from './match'
 const ctx = self as unknown as {
   postMessage: (value: WorkerReply, transfer?: Transferable[]) => void
   onmessage: (ev: MessageEvent<WorkerCommand>) => void
-  location: Location
 }
-ort.env.wasm.numThreads = 1
-ort.env.wasm.proxy = false
-ort.env.wasm.wasmPaths = { wasm: new URL(ortBinary, ctx.location.href).href }
 const send = (value: WorkerReply) => ctx.postMessage(value),
   delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, ms)))
 let physics: ReturnType<typeof createSideOnPhysics> | undefined,
@@ -125,13 +120,11 @@ async function init(service?: Service) {
     loadExact('/arena/side-on-badminton/g1-side-on-badminton.xml', ASSETS.xml),
     loadExact('/arena/side-on-badminton/g1-side-on-badminton.json', ASSETS.contract),
     loadExact('/policies/unitree-g1/velocity.onnx', ASSETS.actor),
-    load({ locateFile: (p: string) => (p.endsWith('.wasm') ? binary : p) }),
+    loadMujoco(),
   ])
   const contract = JSON.parse(new TextDecoder().decode(contractBytes)) as Contract
   cases = validateContract(contract)
-  const actor = await ort.InferenceSession.create(actorBytes, { executionProviders: ['wasm'] })
-  if (actor.inputNames.join() !== 'obs' || actor.outputNames.join() !== 'actions')
-    throw Error('Pinned source actor tensor ABI mismatch')
+  const actor = await loadG1Session(actorBytes)
   const m = engine.MjModel.from_xml_string(new TextDecoder().decode(xml)),
     d = new engine.MjData(m)
   physics = createSideOnPhysics(engine, m, d, contract, actor, ort)
