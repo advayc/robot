@@ -117,8 +117,11 @@ class Lab {
     statusEl.dataset.state = status
     statusEl.textContent = statusText[status]
     const active = this.running || this.touring
-    byId('examples').hidden = active && (byId('moves').hidden || this.touring || this.controllerTrial)
-    this.library.updateMoves(this.available, !!this.driver?.arms.held)
+    const recover = this.available && !!this.driver.arms.recovery
+    button('release-grips').hidden = !recover
+    byId('examples').hidden =
+      recover || (active && (byId('moves').hidden || this.touring || this.controllerTrial))
+    this.library.updateMoves(this.available && !recover, !!this.driver?.arms.held)
     byId('workspace-actions').hidden = active
     this.instructionControls()
     button('speak').disabled =
@@ -441,7 +444,7 @@ class Lab {
     this.touring = false
     byId('film-status').hidden = true
     if (interrupted) {
-      message('answer', '')
+      message('answer', this.driver?.arms.recovery ?? '')
       this.state('stopped')
       this.progress('Stopped', '')
     }
@@ -727,6 +730,7 @@ class Lab {
       }
     }
     button('full').onclick = () => this.full()
+    button('release-grips').onclick = () => this.quickRun('Open both grippers')
     button('clear').onclick = () => {
       this.edit('')
       prompt.focus()

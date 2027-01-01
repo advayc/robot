@@ -148,6 +148,18 @@ try {
   await page.click('[data-robot=arms]')
   await status('ready')
   assert.equal(new URL(page.url()).searchParams.get('robot'), 'arms')
+  await run('Lift the two outer cubes together for two seconds', 'running')
+  await page.waitForFunction(
+    () =>
+      document.querySelector('#activity')?.textContent.includes('Hold both cubes') ||
+      document.querySelector('#phase')?.textContent.includes('Hold both cubes'),
+  )
+  await page.click('#stop')
+  await status('stopped')
+  assert.match(await page.innerText('#answer'), /blue and red cubes/)
+  await page.click('#release-grips')
+  await status('done')
+  assert.ok(await page.isHidden('#release-grips'))
   await run('Lift the two outer cubes together for two seconds')
   await moves.click()
   assert.ok(await move('A').isDisabled())

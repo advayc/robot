@@ -24,6 +24,8 @@ For one move at a time, open **Move**. Tap a button or use its key while the tex
 | **Q W E** | Turn left, walk forward, turn right | Pick up red, green or blue |
 | **A S D** | Step left, back up, step right | Place the held cube on yellow, purple or orange |
 
+Stop during a carry and you can still place the cube. If both grippers are full or a grip stopped partway, select **Open both grippers** to put the cubes down.
+
 Drag a marker while the robot follows it. Ask “Which is closer, red or blue?” and then say “go there”. Use **Redirect** to change course at the next movement boundary. **Space** pauses or resumes, **Esc** stops and **R** resets.
 
 ## Play as Unitree G1

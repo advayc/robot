@@ -274,6 +274,39 @@ test('held cubes, empty pads and placements stay distinct during follow-up quest
   }
 })
 
+test('stopping a carry keeps the real grip, including between release and parking', async () => {
+  const w = await makeWorld('arms')
+  try {
+    const { ask, director } = session(w)
+    const interrupt = async (cue: string, phase: string) => {
+      let n = 0
+      const stop = Error('Stop')
+      await assert.rejects(
+        roll(w, director, cue, undefined, (label) => {
+          if (label === phase && ++n === 80) throw stop
+        }),
+        stop,
+      )
+    }
+    await interrupt('Put the blue cube on the orange pad', 'Transfer')
+    assert.ok(w.body('blue').z > 0.1)
+    assert.match(await ask('What are you holding?'), /blue cube/)
+    await assert.rejects(ask('Pick up green'), /holding/)
+    await interrupt('Place it on the yellow pad', 'Retract')
+    assert.match(await ask('What are you holding?'), /empty/)
+    assert.match(await ask('Which cube is on the yellow pad?'), /blue cube/)
+    await interrupt('Pick up green', 'Grip')
+    await assert.rejects(ask('Pick up red'), /Open both grippers/)
+    await ask('Open both grippers')
+    assert.equal(director.arms.recovery, undefined)
+    await interrupt('Pick up red', 'Lift')
+    await ask('Place it on the purple pad')
+    assert.match(await ask('Which cube is on the purple pad?'), /red cube/)
+  } finally {
+    w.dispose()
+  }
+})
+
 test('a gesture route physically visits the markers in requested distance order', async () => {
   const world = await makeWorld('quad')
   try {

@@ -114,7 +114,7 @@ export function describe(w: World, d: Decision, text: string) {
 }
 
 /** These answers come from the active controller. They need no camera inference. */
-export function info(command: string, w: World, held?: Color) {
+export function info(command: string, w: World, held?: Color, recovery?: string) {
   if (
     /^(?:help|what can you do|what can i (?:ask|say)|what (?:commands|tricks|skills) do you know)$/.test(
       command,
@@ -147,6 +147,7 @@ export function info(command: string, w: World, held?: Color) {
     )
   ) {
     if (w.kind !== 'arms') return 'I don’t have a gripper. The twin arms can pick up cubes.'
+    if (recovery) return recovery
     return held ? 'I’m holding the ' + held + ' cube.' : 'Both grippers are empty.'
   }
   if (

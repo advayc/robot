@@ -1,4 +1,4 @@
-import { followUp, isStop } from '../model/phrasing'
+import { followUp, isStop, request } from '../model/phrasing'
 import { orderStops } from '../model/route'
 import { perform } from '../model/movement'
 import { detour, segmentClearance } from '../model/detour'
@@ -165,6 +165,20 @@ export class Director {
   async run(input: string, io: Output, basic = false): Promise<number> {
     if (isStop(input)) return 0
     const command = basic ? input : followUp(input, this.previous)
+    const recovery = this.arms.recovery
+    if (recovery) {
+      const text = request(command).replace(/[.?!]+$/, '')
+      if (text === 'open both grippers') {
+        await io.play(this.arms.openBoth())
+        return 1
+      }
+      const answer = info(text, this.w, undefined, recovery)
+      if (answer) {
+        io.answer?.(answer)
+        return 1
+      }
+      throw Error(recovery)
+    }
     const actions = await this.execute(command, io, basic)
     if (!basic) this.previous = actions ? command.toLowerCase().trim() : undefined
     return actions

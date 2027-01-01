@@ -132,46 +132,14 @@ function* clearPath(w: World, working: Side, ...points: Point[]): Motion {
   yield* reach(w, other, target, w.ctrl[offset(other) + 7], 0.85, 'Make room', 0.18)
 }
 
-export function* grasp(w: World, arm: Side, from: Point, p: Profile, level = 0): Motion {
-  const start = { x: from.x, y: from.y, z: 0.023 + 0.045 * level }
-  yield* reach(w, arm, { ...start, z: p.high }, p.open, 0.9, 'Reach')
-  yield* reach(w, arm, start, p.open, 0.66, 'Align', 0.29, p.ramp(0.073, 0.3, 1))
-  yield* reach(w, arm, start, p.closed, 0.25, 'Grip', 0.14, p.ramp(0.27, 0.33, 0))
-  yield* reach(w, arm, { ...start, z: p.high }, p.closed, 0.67, 'Lift', 0.18, p.ramp(0.3, 0.48, 1))
-  if (w.d.qpos[offset(arm) + 7] < 0.009)
-    throw new Error('The gripper came up empty. Reset the cubes and try again.')
-}
-
-export function* release(w: World, arm: Side, to: Point, p: Profile, level = 0): Motion {
-  const start = tcp(w, arm)
-  const end = { x: to.x, y: to.y, z: 0.027 + level * 0.045 }
-  yield* reach(
-    w,
-    arm,
-    { ...end, z: p.high },
-    p.closed,
-    0.69 + distance(start, to) * 1.4,
-    'Transfer',
-    0.2,
-    p.ramp(0.413, 0.67, 2),
-  )
-  yield* reach(w, arm, end, p.closed, 0.63, 'Lower', 0.24, p.ramp(0.58, 0.788, 1))
-  yield* reach(w, arm, end, p.open, 0.22, 'Release', 0.15, p.ramp(0.79, 0.85, 0))
-  yield* reach(w, arm, { ...end, z: 0.196 }, p.open, 0.61, 'Retract', 0.14, p.ramp(0.84, 1, 1))
-  yield* reach(w, arm, homeTCP(arm), p.open, 0.94, 'Park')
-}
-
-export function* carry(
-  w: World,
-  arm: Side,
-  from: Point,
-  to: Point,
-  profile: Profile,
-  level = 0,
-  fromLevel = 0,
-): Motion {
-  yield* grasp(w, arm, from, profile, fromLevel)
-  yield* release(w, arm, to, profile, level)
+type Destination = Point & { color?: Color }
+type Grip = {
+  arm: Side
+  object: ObjectPoint
+  profile: Profile
+  // While closing or opening, the hand must finish opening at the table
+  // before it can leave. A stopped generator never reaches its final line.
+  atTable?: { target: Destination; level: number }
 }
 
 const sides: Side[] = ['left', 'right']
@@ -185,7 +153,40 @@ function placed(w: World, obj: ObjectPoint, target: Point, level = 0) {
 }
 
 export class Arms {
-  held?: { arm: Side; object: ObjectPoint }
+  private grips = new Map<Side, Grip>()
+
+  get held() {
+    if (this.grips.size !== 1) return
+    const grip = this.grips.get('left') ?? this.grips.get('right')
+    return grip?.atTable ? undefined : grip
+  }
+
+  get recovery() {
+    if (!this.grips.size) return
+    const left = this.grips.get('left')
+    const right = this.grips.get('right')
+    if (left?.atTable || right?.atTable)
+      return 'A gripper stopped partway. Use “Open both grippers” to release it.'
+    if (left && right)
+      return (
+        'I’m holding the ' +
+        left.object.color +
+        ' and ' +
+        right.object.color +
+        ' cubes. Use “Open both grippers” to put them down.'
+      )
+  }
+
+  openBoth() {
+    return together(
+      ...Array.from(this.grips.values(), (grip) =>
+        grip.atTable
+          ? this.openAtTable(grip, grip.atTable.target, grip.atTable.level)
+          : this.release(grip.arm, grip.object, grip.profile, this.level(grip.object.color)),
+      ),
+    )
+  }
+
   // An overhead image cannot show the bottom of a completed tower. Only
   // successful releases add a relation. Reset creates a fresh arm controller.
   private support = new Map<Color, Color>()
@@ -202,15 +203,71 @@ export class Arms {
     const covered = new Set(this.support.values())
     return Array.from(this.support.keys()).find((c) => !covered.has(c))
   }
-  private verify(source: ObjectPoint, dest: ObjectPoint, level: number) {
-    placed(this.world, source, dest, level)
-    if (dest.color === source.color) return
-    if (cube(dest)) this.support.set(source.color, dest.color)
-    else this.support.delete(source.color)
+  constructor(readonly world: World) {}
+
+  private *grasp(arm: Side, from: ObjectPoint, p: Profile, level = 0): Motion {
+    const w = this.world
+    const start = { x: from.x, y: from.y, z: 0.023 + 0.045 * level }
+    yield* reach(w, arm, { ...start, z: p.high }, p.open, 0.9, 'Reach')
+    yield* reach(w, arm, start, p.open, 0.66, 'Align', 0.29, p.ramp(0.073, 0.3, 1))
+    const grip: Grip = { arm, object: from, profile: p, atTable: { target: from, level } }
+    this.grips.set(arm, grip)
+    yield* reach(w, arm, start, p.closed, 0.25, 'Grip', 0.14, p.ramp(0.27, 0.33, 0))
+    grip.atTable = undefined
+    yield* reach(w, arm, { ...start, z: p.high }, p.closed, 0.67, 'Lift', 0.18, p.ramp(0.3, 0.48, 1))
+    if (w.d.qpos[offset(arm) + 7] < 0.009) {
+      this.grips.delete(arm)
+      throw new Error('The gripper came up empty. Reset the cubes and try again.')
+    }
   }
-  world: World
-  constructor(world: World) {
-    this.world = world
+
+  private *release(arm: Side, to: Destination, p: Profile, level = 0): Motion {
+    const w = this.world
+    const start = tcp(w, arm)
+    const end = { x: to.x, y: to.y, z: 0.027 + level * 0.045 }
+    // Stop may have interrupted a lift or a descent. Clear the other cubes
+    // vertically before accepting a new horizontal destination.
+    if (start.z < p.high - 0.012)
+      yield* reach(w, arm, { ...start, z: p.high }, p.closed, 0.67, 'Lift', 0.18)
+    yield* reach(
+      w,
+      arm,
+      { ...end, z: p.high },
+      p.closed,
+      0.69 + distance(start, to) * 1.4,
+      'Transfer',
+      0.2,
+      p.ramp(0.413, 0.67, 2),
+    )
+    yield* reach(w, arm, end, p.closed, 0.63, 'Lower', 0.24, p.ramp(0.58, 0.788, 1))
+    yield* this.openAtTable(this.grips.get(arm)!, to, level, p)
+  }
+
+  private *openAtTable(grip: Grip, target: Destination, level: number, p = grip.profile): Motion {
+    const { arm, object } = grip
+    const w = this.world
+    const end = { x: target.x, y: target.y, z: 0.027 + level * 0.045 }
+    grip.atTable = { target, level }
+    yield* reach(w, arm, end, p.open, 0.22, 'Release', 0.15, p.ramp(0.79, 0.85, 0))
+    this.grips.delete(arm)
+    placed(w, object, target, level)
+    // In a swap, a target can be another cube's former location at table height.
+    if (!level) this.support.delete(object.color)
+    else if (target.color && target.color !== object.color) this.support.set(object.color, target.color)
+    yield* reach(w, arm, { ...end, z: 0.196 }, p.open, 0.61, 'Retract', 0.14, p.ramp(0.84, 1, 1))
+    yield* reach(w, arm, homeTCP(arm), p.open, 0.94, 'Park')
+  }
+
+  private *carry(
+    arm: Side,
+    from: ObjectPoint,
+    to: Point,
+    profile: Profile,
+    level = 0,
+    fromLevel = 0,
+  ): Motion {
+    yield* this.grasp(arm, from, profile, fromLevel)
+    yield* this.release(arm, to, profile, level)
   }
 
   /** Choose the nearest visible free pad that the carrying arm can reach. */
@@ -249,14 +306,9 @@ export class Arms {
     const level = this.level(source.color)
     const arm = chooseArm(source, target, this.held?.arm)
     yield* clearPath(w, arm, source, target)
-    if (!this.held) {
-      yield* grasp(w, arm, source, profile, level)
-      this.held = { arm, object: source }
-    }
-    yield* release(w, arm, target, profile)
-    this.held = undefined
+    if (!this.held) yield* this.grasp(arm, source, profile, level)
+    yield* this.release(arm, target, profile)
     placed(w, source, target)
-    this.support.delete(source.color)
   }
 
   private *park(p: Profile, duration = 1): Frames {
@@ -278,10 +330,10 @@ export class Arms {
       throw Error('Choose two separated outer cubes, one on each side of the table.')
     const jobs = outside.map((from, i) => ({ from, arm: chooseArm(from, undefined, sides[i]) }))
     if (sides.some((side) => tcp(w, side).z < 0.46)) yield* this.park(p)
-    yield* together(...jobs.map(({ arm, from }) => grasp(w, arm, from, p)))
+    yield* together(...jobs.map(({ arm, from }) => this.grasp(arm, from, p)))
     yield* hold(w, seconds, 'Hold both cubes')
     if (outside.some((c) => w.body(c.color).z < 0.1)) throw Error('A cube slipped out of the gripper.')
-    yield* together(...jobs.map(({ arm, from }) => release(w, arm, from, p)))
+    yield* together(...jobs.map(({ arm, from }) => this.release(arm, from, p)))
     for (const c of outside) placed(w, c, c)
   }
 
@@ -361,8 +413,7 @@ export class Arms {
     if (d.skill === 'open' || d.skill === 'close') {
       if (this.held && d.skill === 'open' && active.includes(this.held.arm)) {
         const { arm, object } = this.held
-        yield* release(w, arm, object, p, this.level(object.color))
-        this.held = undefined
+        yield* this.release(arm, object, p, this.level(object.color))
         return
       }
       yield* together(
@@ -404,9 +455,8 @@ export class Arms {
         throw new Error('That pad is occupied.')
       chooseArm(object, target, arm)
       yield* clearPath(w, arm, target)
-      yield* release(w, arm, target, p, level)
-      this.held = undefined
-      this.verify(object, target, level)
+      yield* this.release(arm, target, p, level)
+      placed(w, object, target, level)
       return
     }
     if (this.held)
@@ -433,7 +483,7 @@ export class Arms {
       const hi = work.find((j) => j.from.y > 0.1 && j.to.y > 0.1 && chooseArm(j.from, j.to) === 'right')
       const lo = work.find((j) => j.from.y < -0.1 && j.to.y < -0.1 && chooseArm(j.from, j.to) === 'left')
       if (hi && lo) {
-        yield* together(carry(w, 'left', lo.from, lo.to, p), carry(w, 'right', hi.from, hi.to, p))
+        yield* together(this.carry('left', lo.from, lo.to, p), this.carry('right', hi.from, hi.to, p))
         placed(w, lo.from, lo.to)
         placed(w, hi.from, hi.to)
       }
@@ -441,7 +491,7 @@ export class Arms {
         if (hi && lo && (j === hi || j === lo)) continue
         const arm = chooseArm(j.from, j.to)
         yield* clearPath(w, arm, j.from, j.to)
-        yield* carry(w, arm, j.from, j.to, p)
+        yield* this.carry(arm, j.from, j.to, p)
         placed(w, j.from, j.to)
       }
       return
@@ -507,8 +557,7 @@ export class Arms {
     if (Array.from(this.support.values()).includes(a.color)) throw new Error('Move the top cube first.')
     if (d.skill === 'pick') {
       yield* clearPath(w, arm, a)
-      yield* grasp(w, arm, a, p, this.level(a.color))
-      this.held = { arm, object: a }
+      yield* this.grasp(arm, a, p, this.level(a.color))
       return
     }
     if (!b || b.color === a.color)
@@ -519,7 +568,7 @@ export class Arms {
     if (!stack && d.objects.some((o) => cube(o) && distance(o, b) < 0.062))
       throw new Error('That pad is already occupied.')
     yield* clearPath(w, arm, a, b)
-    yield* carry(w, arm, a, b, p, level, this.level(a.color))
-    this.verify(a, b, level)
+    yield* this.carry(arm, a, b, p, level, this.level(a.color))
+    placed(w, a, b, level)
   }
 }
