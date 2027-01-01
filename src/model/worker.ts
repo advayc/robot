@@ -11,12 +11,12 @@ ctx.onmessage = async (
   const { id, input, base, weights } = event.data
   try {
     if (base) {
-      model = await withWasm(wasm, (path, signal) =>
+      model = await withWasm(wasm, (source, signal) =>
         Policy.load(async (file) => {
           const r = await fetch(new URL('model/' + file, base), { signal })
           if (!r.ok) throw new Error('Could not load ' + file)
           return new Uint8Array(await r.arrayBuffer())
-        }, path),
+        }, source),
       )
     }
     if (weights) await model.replace(weights)

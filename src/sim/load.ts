@@ -3,9 +3,9 @@ import binary from '@mujoco/mujoco/mujoco.wasm?url'
 import { withWasm } from '../browser/wasm'
 import { type Gait, type Library, type Robot, World } from './physics'
 
-const engine = withWasm(binary, async (path) => {
-  const url = await path
-  return load({ locateFile: () => url })
+const engine = withWasm(binary, async (source) => {
+  const wasm = await source
+  return load(typeof wasm === 'string' ? { locateFile: () => wasm } : { wasmBinary: wasm })
 })
 
 // Only the five built-in definitions live for the tab. Never cache a World or its WASM handles.

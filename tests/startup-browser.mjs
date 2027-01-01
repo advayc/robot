@@ -12,11 +12,31 @@ await withOfflinePage({ timeout: 120000, reducedMotion: 'reduce' }, async ({ pag
     if (/\.(wasm|gz)$/.test(path)) binaries.push(path.split('/').at(-1))
   })
   async function query() {
-    await page.waitForSelector('#status[data-state="ready"]')
+    await page.waitForFunction(() => {
+      const status = document.querySelector('#status')
+      return status?.dataset.state === 'ready' || status?.textContent === 'Unavailable'
+    })
+    assert.equal(
+      await page.getAttribute('#status', 'data-state'),
+      'ready',
+      await page.textContent('#problem'),
+    )
     await page.fill('#prompt', 'Which is closer, red or blue?')
     await page.press('#prompt', 'Enter')
     await page.waitForSelector('#status[data-state="done"]')
     assert.match(await page.textContent('#answer'), /red marker is nearer/)
+  }
+
+  // A strict host can disallow fetch(blob:...) independently on the page and
+  // its dedicated worker. Both must use their local packed files successfully.
+  for (const path of [url, url + 'runtime/policy-worker.js']) {
+    await page.route(path, async (route) => {
+      const response = await route.fetch()
+      await route.fulfill({
+        response,
+        headers: { ...response.headers(), 'Content-Security-Policy': "connect-src 'self'" },
+      })
+    })
   }
 
   // Playwright delivers the supplied bytes directly to fetch. Simulate HTTP
