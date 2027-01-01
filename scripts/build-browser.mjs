@@ -11,6 +11,7 @@ import { glob, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { promisify } from 'node:util'
 import { gzip } from 'node:zlib'
 
+const compress = promisify(gzip)
 const require = createRequire(import.meta.url)
 const outdir = 'public/runtime'
 
@@ -63,8 +64,19 @@ const options = {
     {
       name: 'browser-binary-url',
       setup(builder) {
-        builder.onResolve({ filter: /\?url$/ }, ({ path }) => ({
-          path: require.resolve(path.slice(0, -4)),
+        builder.onResolve({ filter: /\?url$/ }, ({ path }) => {
+          const resolved = require.resolve(path.slice(0, -4))
+          // This WebGPU-capable ORT binary exceeds Cloudflare's 25 MiB asset
+          // limit. Compress its exact bytes at build time, not its model or
+          // controller. The original WASM provider remains available.
+          return path.endsWith('ort-wasm-simd-threaded.asyncify.wasm?url')
+            ? { path: resolved + '.gz', namespace: 'compressed-wasm' }
+            : { path: resolved }
+        })
+        builder.onLoad({ filter: /.*/, namespace: 'compressed-wasm' }, async ({ path }) => ({
+          contents: await compress(await readFile(path.slice(0, -3)), { level: 9 }),
+          loader: 'file',
+          watchFiles: [path.slice(0, -3)],
         }))
       },
     },
@@ -106,7 +118,6 @@ export async function buildBrowser({ watch = false } = {}) {
     const result = await build({ ...options, define })
     // Keep the originals for other pages, old browsers and failed requests.
     const dir = outdir + '/assets'
-    const compress = promisify(gzip)
     await Promise.all(
       (await readdir(dir)).map(async (name) => {
         if (!/^(mujoco|ort-wasm-simd-threaded)-[^.]+\.wasm$/.test(name)) return
