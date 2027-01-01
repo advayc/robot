@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { withOfflinePage } from './offline-page.mjs'
+import { assertArenaReady, withOfflinePage } from './offline-page.mjs'
 
 const options = {
   viewport: { width: 1280, height: 800 },
@@ -11,14 +11,7 @@ const options = {
 await withOfflinePage(options, async ({ page, url, errors }) => {
   await page.goto(url + 'arena/table-tennis?seed=3&drill=rally')
   const court = page.locator('#court')
-  await page.waitForFunction(() =>
-    ['ready', 'error'].includes(document.querySelector('#match-state')?.dataset.state),
-  )
-  assert.equal(
-    await page.locator('#match-state').getAttribute('data-state'),
-    'ready',
-    await page.locator('#gym-error').textContent(),
-  )
+  await assertArenaReady(page, '#match-state', '#gym-error')
   assert.equal(await court.getAttribute('data-players'), '2')
   assert.equal(await court.getAttribute('data-physics-hz'), '480')
   assert.equal(await page.locator('#tt-format').inputValue(), 'rally')
@@ -51,14 +44,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
     'Table tennis singles, scoring, replay, match formats, camera modes and mobile width verified',
   )
   await page.goto(url + 'arena/table-tennis?mode=lab')
-  await page.waitForFunction(() =>
-    ['ready', 'error'].includes(document.querySelector('#tt-status')?.dataset.state),
-  )
-  assert.equal(
-    await page.locator('#tt-status').getAttribute('data-state'),
-    'ready',
-    await page.locator('#tt-error').textContent(),
-  )
+  await assertArenaReady(page, '#tt-status', '#tt-error')
   const canvas = page.locator('#tt-canvas')
   assert.equal(await canvas.getAttribute('data-actual-finger-bodies'), '14')
   assert.equal(await canvas.getAttribute('data-actual-palms'), '2')

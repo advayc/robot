@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { preview } from '../scripts/preview.mjs'
 
-export async function withOfflinePage({ timeout, checkConsole, chromeExecutable, ...options }, run) {
+// Default to reproducible software rendering on CI. Opt into the device renderer for timing runs.
+export const webglArgs =
+  process.env.ROBOT_NATIVE_WEBGL === '1'
+    ? ['--enable-unsafe-swiftshader']
+    : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']
+
+export async function withOfflinePage(
+  { timeout, checkConsole, chromeExecutable, extraArgs = [], ...options },
+  run,
+) {
   const server = await preview()
   let browser
   try {
@@ -11,9 +21,7 @@ export async function withOfflinePage({ timeout, checkConsole, chromeExecutable,
     browser = await chromium.launch({
       executablePath: process.env.CHROMIUM_PATH || chromeExecutable || undefined,
       headless: true,
-      args: process.env.ROBOT_NATIVE_WEBGL
-        ? ['--enable-unsafe-swiftshader']
-        : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+      args: [...webglArgs, ...extraArgs],
     })
     const context = await browser.newContext(options)
     try {
@@ -26,7 +34,7 @@ export async function withOfflinePage({ timeout, checkConsole, chromeExecutable,
         return route.abort()
       })
       const page = await context.newPage()
-      page.setDefaultTimeout(timeout)
+      if (timeout !== undefined) page.setDefaultTimeout(timeout)
       page.on('pageerror', (e) => errors.push(e.message))
       page.on('response', (r) => {
         if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
@@ -35,7 +43,7 @@ export async function withOfflinePage({ timeout, checkConsole, chromeExecutable,
         page.on('console', (m) => {
           if (m.type() === 'error') errors.push(m.text())
         })
-      await run({ page, url, origin, errors })
+      return await run({ page, url, origin, errors, browser })
     } finally {
       await context.close()
     }
@@ -48,13 +56,19 @@ export async function withOfflinePage({ timeout, checkConsole, chromeExecutable,
   }
 }
 
-export async function assertArenaReady(page) {
-  await page.waitForFunction(() =>
-    ['ready', 'error'].includes(document.querySelector('#arena-status')?.dataset.state),
+export async function downloadJson(page, control) {
+  const [download] = await Promise.all([page.waitForEvent('download'), control.click()])
+  return JSON.parse(await readFile(await download.path(), 'utf8'))
+}
+
+export async function assertArenaReady(page, status = '#arena-status', error = '#gym-error') {
+  await page.waitForFunction(
+    (id) => ['ready', 'error'].includes(document.querySelector(id)?.dataset.state),
+    status,
   )
   assert.equal(
-    await page.locator('#arena-status').getAttribute('data-state'),
+    await page.locator(status).getAttribute('data-state'),
     'ready',
-    await page.locator('#gym-error').textContent(),
+    await page.locator(error).textContent(),
   )
 }

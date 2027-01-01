@@ -1,6 +1,7 @@
 // Verify the actual static Next.js routes and client boot without external network.
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
+import { webglArgs } from './offline-page.mjs'
 import { preview } from '../scripts/preview.mjs'
 
 const server = await preview()
@@ -18,7 +19,7 @@ const sportPaths = [
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
   headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+  args: webglArgs,
 })
 const errors = []
 try {

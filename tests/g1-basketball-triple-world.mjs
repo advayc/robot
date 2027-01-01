@@ -1,19 +1,8 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
-import load from '@mujoco/mujoco'
-import { ReciprocalWorld, verifyExchangeAssets } from '../src/arena/humanoid-reciprocal/world.ts'
+import { verifyExchangeAssets } from '../src/arena/humanoid-reciprocal/world.ts'
+import { readExchangeAssets, withReciprocalWorld } from './reciprocal-world.mjs'
 
-const file = (name) => readFile(new URL('../public/arena/' + name, import.meta.url))
-const [xml, pass, pair, bank, third, tripleBank] = await Promise.all(
-  [
-    'g1-basketball-pass.xml',
-    'g1-basketball-pass.json',
-    'g1-basketball-reciprocal.json',
-    'g1-basketball-reciprocal-cases.json',
-    'g1-basketball-triple.json',
-    'g1-basketball-triple-cases.json',
-  ].map(file),
-)
+const [xml, pass, pair, bank, third, tripleBank] = await readExchangeAssets()
 const a = await verifyExchangeAssets(xml, pass, pair, bank, third, tripleBank)
 assert.equal(a.bank.scenarios.length, 41)
 assert.equal(a.thirdBank.scenarios.length, 41)
@@ -22,17 +11,8 @@ assert.equal(a.thirdBank.scenarios.filter((s) => s.stress && s.expectedTriple).l
 const old = await verifyExchangeAssets(xml, pass, pair, bank)
 assert.equal(old.third, undefined)
 await assert.rejects(verifyExchangeAssets(xml, pass, pair, bank, third))
-const engine = await load()
-const world = new ReciprocalWorld(engine, a.xml, a.pass, a.reciprocal, a.bank, a.third, a.thirdBank)
-function run(scenario, mode) {
-  world.reset(scenario, mode)
-  for (let i = 0; i < 9000 && !world.finished; i++) world.step()
-  assert.ok(world.finished)
-  assert.equal(world.result.ballRespawns, 0)
-  assert.equal(world.result.valid, true)
-  return world.result
-}
-try {
+
+await withReciprocalWorld(a, 9000, (run) => {
   const nominal = a.bank.scenarios[0],
     triple = a.thirdBank.scenarios[0]
   const two = run(nominal, 'exchange')
@@ -79,6 +59,4 @@ try {
       stress,
     }),
   )
-} finally {
-  world.dispose()
-}
+})

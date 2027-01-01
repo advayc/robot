@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
-import { withOfflinePage } from './offline-page.mjs'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { downloadJson, withOfflinePage } from './offline-page.mjs'
 
 const options = {
   viewport: { width: 1100, height: 800 },
@@ -31,6 +31,7 @@ export async function withReciprocalPage(run) {
     assert.match(await page.locator('main').innerText(), /not a complete basketball match/)
     console.log('Actual reciprocal route ready: two G1 CAD bodies, 60 real bindings, 41 reset cases')
 
+    await mkdir('.cache', { recursive: true })
     const freeze = async () => {
       await page.locator('#exchange-render-pause').click()
       assert.equal(await canvas.getAttribute('data-rendering-paused'), 'true')
@@ -50,14 +51,70 @@ export async function withReciprocalPage(run) {
       const start = Date.now()
       if (progress) await waitForTrial(page, start, progress)
       else await state('done')
-      const download = page.waitForEvent('download')
-      await page.locator('#exchange-export').click()
-      const result = JSON.parse(await readFile(await (await download).path(), 'utf8'))
+      const result = await downloadJson(page, page.locator('#exchange-export'))
       assert.equal(result.ballRespawns, 0)
       assert.equal(result.valid, true)
       return { result, start }
     }
-    await run({ page, canvas, errors, trial, freeze, unfreeze })
+    async function exchange(scenario, button, transfers, evidence) {
+      const progress = (time, elapsed) => {
+        if (elapsed > 8000) console.log('live physical progress', scenario, button, time)
+      }
+      // Evidence runs use the longer wall-clock budget and sample physical progress.
+      const { result, start } = await trial(scenario, button, evidence && progress)
+      const { first, second, third, success, elapsedSeconds } = result
+      assert.equal(success, transfers.every(Boolean))
+      assert.equal(first.success, transfers[0])
+      assert.equal(second?.success, transfers[1])
+      assert.equal(third?.success, transfers[2])
+      if (success) {
+        assert.ok(first.freeFlightS >= 0.02 && second.freeFlightS >= 0.02)
+        assert.ok(first.exclusiveReceiverDualHoldS >= 0.5 && second.exclusiveReceiverDualHoldS >= 0.5)
+        assert.equal(first.floorContactTicks + second.floorContactTicks, 0)
+        assert.equal(first.forbiddenContactTicks + second.forbiddenContactTicks, 0)
+        assert.ok(Math.abs(elapsedSeconds - (transfers[2] ? 16.0 : 10.4)) < 1e-6)
+        assert.deepEqual(second.finalPads, [8, 8])
+      }
+      console.log(
+        'Actual route',
+        scenario,
+        button,
+        'success',
+        success,
+        'physical elapsed',
+        elapsedSeconds,
+      )
+      evidence?.push({
+        scenario,
+        button,
+        physicalElapsedSeconds: elapsedSeconds,
+        wallMilliseconds: Date.now() - start,
+        result,
+      })
+      return result
+    }
+    async function finish(path, details) {
+      await page.setViewportSize({ width: 390, height: 844 })
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+        'mobile horizontal overflow',
+      )
+      assert.deepEqual(errors, [])
+      if (!path) return
+      const report = {
+        passed: true,
+        ...details,
+        renderingPausedDuringPhysics: true,
+        highQualityDefaultObserved: true,
+        mappedBodies: 60,
+        triangles: 786540,
+        scenariosPerMode: 41,
+        mobileNoOverflow: true,
+        errors,
+      }
+      await writeFile(path, JSON.stringify(report, null, 2) + '\n')
+    }
+    await run({ page, canvas, errors, trial, exchange, freeze, unfreeze, finish })
   })
 }
 
@@ -75,4 +132,16 @@ async function waitForTrial(page, start, progress) {
     progress(snapshot.time, elapsed)
     await new Promise((resolve) => setTimeout(resolve, 8000))
   }
+}
+
+export async function enablePerformanceView(page) {
+  assert.match(await page.locator('main').innerText(), /\b15\/20 calibrated\s+and 5\/20 wider-stress/)
+  assert.equal(await page.locator('#exchange-length').inputValue(), 'two')
+  const performance = page.locator('#exchange-performance')
+  const pause = page.locator('#exchange-render-pause')
+  assert.equal(await performance.getAttribute('aria-pressed'), 'false')
+  assert.equal(await pause.getAttribute('aria-pressed'), 'false')
+  await performance.click()
+  assert.equal(await performance.getAttribute('aria-pressed'), 'true')
+  assert.equal(await pause.getAttribute('aria-pressed'), 'false')
 }

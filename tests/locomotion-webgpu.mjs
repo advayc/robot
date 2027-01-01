@@ -3,39 +3,22 @@
 // This is an inference-provider check, not a hardware benchmark.
 import assert from 'node:assert/strict'
 import { access } from 'node:fs/promises'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
+import { withOfflinePage } from './offline-page.mjs'
 
 const worker = '/runtime/locomotion-worker.js'
 await access('dist' + worker)
-const server = await preview()
-const origin = new URL(server.resolvedUrls.local[0]).origin
 
-async function probe(gpu) {
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_PATH || undefined,
-    headless: true,
-    args: [
-      '--enable-unsafe-swiftshader',
-      '--use-angle=swiftshader',
-      gpu ? '--enable-unsafe-webgpu' : '--disable-webgpu',
-    ],
-  })
-  try {
-    const page = await browser.newPage()
-    const traffic = []
-    await page.route('**/*', (r) => {
-      const url = new URL(r.request().url())
-      if (url.href === origin + '/locomotion-probe')
-        return r.fulfill({
-          contentType: 'text/html',
-          body: '<!doctype html><title>Local ONNX provider check</title>',
-        })
-      if (url.origin === origin || ['blob:', 'data:'].includes(url.protocol)) return r.continue()
-      traffic.push(url.href)
-      return r.abort()
-    })
-    await page.goto(origin + '/locomotion-probe')
+function probe(gpu) {
+  const extraArgs = [gpu ? '--enable-unsafe-webgpu' : '--disable-webgpu']
+  return withOfflinePage({ extraArgs }, async ({ page, origin, errors }) => {
+    const probeUrl = origin + '/locomotion-probe'
+    await page.route(probeUrl, (route) =>
+      route.fulfill({
+        contentType: 'text/html',
+        body: '<!doctype html><title>Local ONNX provider check</title>',
+      }),
+    )
+    await page.goto(probeUrl)
     const result = await page.evaluate(async (worker) => {
       const root = '/policies/locomotion/quad-ppo'
       const [manifest, weights] = await Promise.all([
@@ -87,7 +70,7 @@ async function probe(gpu) {
         engine.terminate()
       }
     }, worker)
-    assert.deepEqual(traffic, [])
+    assert.deepEqual(errors, [])
     assert.equal(result.outputs.length, 2)
     assert.notDeepEqual(result.outputs[0].controls, result.outputs[1].controls)
     for (const { controls } of result.outputs) {
@@ -101,35 +84,30 @@ async function probe(gpu) {
       )
     }
     return result
-  } finally {
-    await browser.close()
-  }
+  })
 }
-try {
-  const cpu = await probe(false)
-  assert.equal(cpu.loaded, 'wasm')
-  assert.ok(cpu.outputs.every((o) => o.backend === 'wasm'))
-  const automatic = await probe(true)
-  const difference = Math.max(
-    ...automatic.outputs.flatMap((o, i) =>
-      o.controls.map((v, j) => Math.abs(v - cpu.outputs[i].controls[j])),
-    ),
-  )
-  assert.ok(
-    Number.isFinite(difference) && difference < 0.0001,
-    'Provider outputs must agree to a small numerical tolerance',
-  )
-  console.log(
-    JSON.stringify({
-      blockedGpuProvider: cpu.loaded,
-      adapterAvailable: automatic.adapter,
-      selectedProvider: automatic.loaded,
-      inferenceProviders: automatic.outputs.map((r) => r.backend),
-      comparedWebGPU: automatic.outputs.some((r) => r.backend === 'webgpu'),
-      maximumAbsoluteParityError: difference,
-      note: 'An adapter can be software; this test does not establish GPU performance.',
-    }),
-  )
-} finally {
-  await server.close()
-}
+
+const cpu = await probe(false)
+assert.equal(cpu.loaded, 'wasm')
+assert.ok(cpu.outputs.every((o) => o.backend === 'wasm'))
+const automatic = await probe(true)
+const difference = Math.max(
+  ...automatic.outputs.flatMap((o, i) =>
+    o.controls.map((v, j) => Math.abs(v - cpu.outputs[i].controls[j])),
+  ),
+)
+assert.ok(
+  Number.isFinite(difference) && difference < 0.0001,
+  'Provider outputs must agree to a small numerical tolerance',
+)
+console.log(
+  JSON.stringify({
+    blockedGpuProvider: cpu.loaded,
+    adapterAvailable: automatic.adapter,
+    selectedProvider: automatic.loaded,
+    inferenceProviders: automatic.outputs.map((r) => r.backend),
+    comparedWebGPU: automatic.outputs.some((r) => r.backend === 'webgpu'),
+    maximumAbsoluteParityError: difference,
+    note: 'An adapter can be software; this test does not establish GPU performance.',
+  }),
+)

@@ -3,8 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
+import { withLocomotionPage } from './locomotion-page.mjs'
 
 const fixture = process.env.ROBOT_LOCOMOTION_FIXTURE
 const qualified = process.env.ROBOT_LOCOMOTION_QUALIFIED_FIXTURE
@@ -12,40 +11,10 @@ if (!fixture || !qualified)
   throw new Error(
     'Generate synthetic fixtures with tests/locomotion-fixture.py and set both fixture paths.',
   )
-const server = await preview()
-const origin = new URL(server.resolvedUrls.local[0]).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--disable-webgpu'],
-})
-const errors = []
-try {
-  const context = await browser.newContext({
-    viewport: { width: 1240, height: 800 },
-    reducedMotion: 'reduce',
-  })
-  await context.route('**/*', (r) => {
-    const url = new URL(r.request().url())
-    if (url.origin === origin || ['blob:', 'data:'].includes(url.protocol)) return r.continue()
-    errors.push('Unexpected network request: ' + url.href)
-    return r.abort()
-  })
-  const page = await context.newPage()
-  page.setDefaultTimeout(90000)
-  page.on('pageerror', (error) => errors.push(error.message))
-  const state = (expected) =>
-    page.waitForFunction((s) => document.querySelector('#status').dataset.state === s, expected)
+
+await withLocomotionPage(async ({ page, state, load, errors }) => {
   const showTeach = () => page.locator('[data-panel=teach]').first().click()
   const back = () => page.locator('#teach .back').click()
-  const load = async (dir) => {
-    await page
-      .locator('#locomotion-files')
-      .setInputFiles([join(dir, 'fixture.json'), join(dir, 'fixture.onnx')])
-    await page.waitForFunction(() => !document.querySelector('#locomotion-import').disabled)
-  }
-  await page.goto(origin)
-  await state('ready')
   await showTeach()
   const raw = JSON.parse(await readFile(join(fixture, 'fixture.json'), 'utf8'))
   raw.onnxSha256 = '0'.repeat(64)
@@ -61,7 +30,7 @@ try {
     document.querySelector('#locomotion-result').textContent.includes('checksum'),
   )
   assert.ok(await page.locator('#locomotion-trial').isDisabled())
-  await load(fixture)
+  await load(join(fixture, 'fixture'))
   const result = await page.locator('#locomotion-result').textContent()
   assert.match(result, /Compatible experimental checkpoint/, result)
   assert.match(await page.locator('#locomotion-model').textContent(), /WASM.*trial only/)
@@ -84,7 +53,7 @@ try {
   await page.locator('#reset').click()
   await state('ready')
   await showTeach()
-  await load(qualified)
+  await load(join(qualified, 'fixture'))
   assert.match(await page.locator('#locomotion-model').textContent(), /qualified: stand/)
   assert.ok(!(await page.locator('#locomotion-enable').isDisabled()))
   await page.locator('#locomotion-enable').check()
@@ -112,6 +81,4 @@ try {
   console.log(
     'Browser checks: hash rejection, real WASM trial, eligibility gating, language dispatch, robot mismatch, original gait.',
   )
-} finally {
-  await browser.close().finally(server.close)
-}
+})

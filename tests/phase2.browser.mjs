@@ -1,19 +1,9 @@
 // Focused user-entry-point test for Phase 2: built app, real model worker and WebGL camera.
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
+import { withOfflinePage } from './offline-page.mjs'
 
-const server = await preview()
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-try {
-  const page = await browser.newPage({ viewport: { width: 1240, height: 800 }, reducedMotion: 'reduce' })
-  page.on('pageerror', (error) => errors.push(error.message))
-  page.setDefaultTimeout(45000)
+const options = { viewport: { width: 1240, height: 800 }, reducedMotion: 'reduce', timeout: 45000 }
+await withOfflinePage(options, async ({ page, url, errors }) => {
   const state = async (st) => {
     await page.waitForFunction(
       (st) => {
@@ -31,7 +21,7 @@ try {
   }
   const coord = async () =>
     Promise.all(['coord-a', 'coord-b'].map(async (id) => parseFloat(await page.textContent('#' + id))))
-  await page.goto(server.resolvedUrls.local[0])
+  await page.goto(url)
   await state('ready')
   // Skip optional ambient occlusion on headless software GPU; the policy's camera remains active.
   await page.click('[data-panel=guide]')
@@ -95,6 +85,4 @@ try {
   )
   console.log('Real browser completed the keep-clear route:', detoured)
   assert.deepEqual(errors, [])
-} finally {
-  await browser.close().finally(server.close)
-}
+})
