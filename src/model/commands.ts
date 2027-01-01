@@ -139,7 +139,7 @@ export interface Clause {
 // Spoken lists often omit the verb after the first destination or limb.
 function continuation(text: string, previous?: Clause) {
   if (!previous) return text
-  const direction = /\b(?:lean|zigzag|diagonally)\b/.test(previous.text)
+  const direction = /\b(?:lean|zig[ -]?zag|diagonally)\b/.test(previous.text)
   if (direction) text = text.replace(/^to (?:your |the )?(?=(?:left|right)$)/, '')
   if (
     /^(?:to )?(?:the )?(?:red|blue|green|yellow|orange|purple)(?: marker| target| dot| cube| pad)?$/.test(
@@ -182,12 +182,11 @@ function repeatCount(text: string) {
 }
 
 /** Handle sequence, repetition and physical units separately from neural task selection. */
-export function parse(input: string): Clause[] {
+export function parse(input: string, savedCue?: (text: string) => boolean): Clause[] {
   if (!input.trim()) throw new Error('Type an instruction first.')
   if (input.length > 600) throw new Error('Keep the plan under 600 characters.')
   const spoken = request(input)
     .replace(/\bfigure-(8|eight)\b/g, 'figure $1')
-    .replace(/\bzig[ -]zag\b/g, 'zigzag')
     .replace(/^(?:after|once) (?:you )?([^,]+),\s*/, (_, first) => imperative(first) + ' then ')
     .replace(
       /^before (?:you )?([^,]+),\s*(.+?)[.?!]*$/,
@@ -328,7 +327,9 @@ export function parse(input: string): Clause[] {
       } else if (/\b(?:avoid|avoiding|clear of)\b/.test(text))
         throw new Error('Name one keep-clear marker, e.g. “walk to red avoiding blue”.')
       const [amount, extra] = measurements(text)
-      const task = routine(text, amount)
+      // A name chosen before a built-in movement existed still belongs to the
+      // user's lesson. Sequences, repetitions and stop requests keep their rules.
+      const task = savedCue?.(text) ? undefined : routine(text, amount)
       if (extra && task?.kind !== 'track')
         throw new Error('Use one measurement per action. Separate actions with “then”.')
       if (

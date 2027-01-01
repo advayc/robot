@@ -41,7 +41,7 @@ function fitWeights({ rows, labels }: Memory) {
   rows.forEach((row, i) => (row.weights = matrix[i].slice(n)))
 }
 
-export function validateLesson(row: Lesson): Lesson {
+export function validateLesson(row: Lesson, saved = false): Lesson {
   if (
     !row ||
     typeof row.robot !== 'string' ||
@@ -52,7 +52,7 @@ export function validateLesson(row: Lesson): Lesson {
     throw new Error('Each example needs a robot and a short phrase.')
   if (conditional(row.phrase))
     throw new Error('Use an ordinary cue and put any condition in the routine.')
-  const parsed = parse(row.phrase)
+  const parsed = parse(row.phrase, saved ? () => true : undefined)
   if (parsed.length !== 1 || parsed[0].repeat !== 1 || parsed[0].avoid || parsed[0].routine)
     throw new Error('Use a single cue for the new phrase. Put steps and repetitions in the routine.')
   const phrase = parsed[0].text
@@ -90,7 +90,7 @@ export function readLessons(file: string): Lesson[] {
   if (lines.length > LIMIT) throw new Error('Import up to ' + LIMIT + ' local examples.')
   return lines.map((line, i) => {
     try {
-      return validateLesson(JSON.parse(line))
+      return validateLesson(JSON.parse(line), true)
     } catch (e) {
       throw new Error('Check example ' + (i + 1) + '. ' + (e as Error).message)
     }
@@ -111,10 +111,14 @@ export class Teacher implements Inference {
     return this.samples
   }
 
+  hasCue(robot: Robot, text: string) {
+    return this.vectors.has(robot + '/' + text)
+  }
+
   async train(examples: readonly Lesson[]) {
     const checked = new Map<string, Lesson>()
     for (const row of examples) {
-      const entry = validateLesson(row)
+      const entry = validateLesson(row, true)
       checked.set(entry.robot + '/' + entry.phrase, entry)
     }
     if (checked.size > LIMIT)
@@ -158,7 +162,12 @@ export class Teacher implements Inference {
   async predict(input: Observation): Promise<Decision> {
     const d = await this.base.predict(input)
     const memory = this.models.get(input.robot)
-    if (!memory || d.skill === 'stop' || input.basic) return d
+    if (!memory || input.basic) return d
+    // Some old cue names (e.g. "zigzag") score as stop on the original model.
+    // Only a literal match to a named routine may disambiguate that prediction.
+    // Stop phrases themselves are reserved at validation and before inference.
+    if (d.skill === 'stop' && !(this.hasCue(input.robot, input.text) && parse(input.text)[0].routine))
+      return d
     const scores = new Float64Array(memory.labels.length)
     for (const row of memory.rows) {
       const sim = kernel(d.features, row.feature)

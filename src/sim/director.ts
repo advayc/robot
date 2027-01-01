@@ -210,7 +210,7 @@ export class Director {
       if (!follow) return 1
       return this.execute(follow, io, basic)
     }
-    const steps = parse(input)
+    const steps = parse(input, (text) => !basic && !!this.policy.hasCue?.(this.w.kind, text))
     const paths = steps.map((step) => {
       const { routine, measure } = step
       if (routine) checkRoutine(routine, this.w.kind, this.w.m.nu)

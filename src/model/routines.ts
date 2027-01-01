@@ -180,7 +180,7 @@ export function routine(text: string, measurement?: Measurement): Routine | unde
   }
   const scan = form.match(inspect)
   if (scan) return { kind: 'inspect', prompt: destination(scan[1]), skill: 'go' }
-  const shape = path(form)
+  const shape = path(form.replace(/\bzig[ -]zag\b/g, 'zigzag'))
   if (shape) {
     if (measurement && /^(?:°|deg(?:ree)?s?|s|seconds?|secs?)$/.test(measurement.unit))
       throw Error('Use a distance for a path.')

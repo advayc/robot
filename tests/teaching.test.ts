@@ -7,12 +7,12 @@ import { SIZE, type Observation } from '../src/model/types'
 
 const examples = readFileSync('examples/poses.jsonl', 'utf8')
 
-function fixture() {
+function fixture(skill: 'unknown' | 'stop' = 'unknown') {
   const [lesson] = readLessons(examples)
   const teacher = new Teacher({
     async predict({ text }) {
       return {
-        skill: 'unknown',
+        skill,
         confidence: 0,
         order: 'none',
         references: [],
@@ -86,4 +86,17 @@ test('pose fits survive rejected training and are discarded when the cue is remo
   const restored = (await teacher.predict(input)).movement
   assert.ok(restored !== fitted)
   assert.deepEqual(restored, fitted)
+})
+
+test('a stored cue can predate a named movement without overriding stop requests', async () => {
+  const { teacher, input } = fixture('stop')
+  const rows = [{ robot: 'biped', phrase: 'zigzag', skill: 'wave' }] as const
+  await teacher.train(readLessons(printLessons(rows)))
+  assert.equal((await teacher.predict({ ...input, text: 'zigzag' })).skill, 'wave')
+  for (const text of ['stop', 'freeze', 'never mind', 'please stop', 'a different request'])
+    assert.equal((await teacher.predict({ ...input, text })).skill, 'stop')
+  assert.equal((await teacher.predict({ ...input, text: 'zigzag', basic: true })).skill, 'stop')
+  assert.throws(() => readLessons('{"robot":"biped","phrase":"stop","skill":"dance"}'), /stop commands/)
+  await teacher.train([])
+  assert.equal(teacher.hasCue('biped', 'zigzag'), false)
 })
