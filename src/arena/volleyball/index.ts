@@ -49,6 +49,9 @@ export class Volleyball implements SportGame {
   ball = point()
   velocity = point()
   winner: Side | null = null
+  get decided() {
+    return won(this.score, this.serving)
+  }
   phase = 'Service'
   detail = ''
   tick = 0
@@ -351,7 +354,7 @@ export class Volleyball implements SportGame {
     this.touchesInRally = 0
     if (this.serving !== team) this.rotation[team] = (this.rotation[team] + 1) % 3
     this.serving = team
-    if (won(this.score, team)) {
+    if (this.decided) {
       // Brake on the ground, retaining the current jump and follow-through.
       for (const p of this.players) p.reactAt = Infinity
       return
@@ -446,7 +449,7 @@ export class Volleyball implements SportGame {
       advance(this.ball, this.velocity)
       if (this.ball.z <= radius) this.bounce()
     }
-    if (!won(this.score, this.serving) || this.ball.z > radius || this.velocity.z !== 0) return
+    if (!this.decided || this.ball.z > radius || this.velocity.z !== 0) return
     if (this.players.some((p) => p.action || p.leftFoot.z || p.rightFoot.z || p.vx || p.vy)) return
     this.phase = 'Match won'
     this.winner = this.serving

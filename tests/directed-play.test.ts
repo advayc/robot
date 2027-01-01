@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { Practice } from '../src/arena/baseball'
 import { Shootout } from '../src/arena/penalties'
 import { Volleyball } from '../src/arena/volleyball'
 import { descent, facing, predict, radius } from '../src/arena/volleyball/flight'
@@ -7,10 +8,22 @@ import { Dodgeball } from '../src/arena/dodgeball'
 import { Match } from '../src/arena/table-tennis/match'
 import { Rally } from '../src/arena/table-tennis/rally'
 
-function advance(game: { step(): void }, done: () => boolean) {
-  for (let i = 0; i < 12000 && !done(); i++) game.step()
+function advance(game: { step(): void }, done: () => boolean, limit = 12000) {
+  for (let i = 0; i < limit && !done(); i++) game.step()
   assert.ok(done(), 'Expected the simulator to reach the requested contact')
 }
+
+test('the deciding point closes calls while the last play finishes', () => {
+  for (const game of [new Practice(1), new Volleyball(20), new Dodgeball(1), new Shootout(1)]) {
+    assert.equal(game.decided, false)
+    advance(game, () => game.decided, 48000)
+    assert.equal(game.winner, null)
+    const score = [...game.score]
+    advance(game, () => game.winner !== null)
+    assert.equal(game.decided, true)
+    assert.deepEqual(game.score, score)
+  }
+})
 
 test('corner kicks change the launch off the boot and still allow saves', () => {
   for (const side of ['left', 'right'] as const) {

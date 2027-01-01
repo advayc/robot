@@ -81,6 +81,9 @@ export class Shootout implements SportGame {
   readonly history: Attempt[] = []
   readonly score: Score = [0, 0]
   winner: Side | null = null
+  get decided() {
+    return winnerAfter(this.score, this.history.length) !== null
+  }
   clock = 0
   phase = 'Set'
   detail = ''

@@ -198,6 +198,16 @@ try {
       }
       const status = page.locator(badminton ? '#bd-status' : '#match-state')
       assert.match(await status.getAttribute('data-state'), /^(playing|running|finished)$/)
+      if (baseball) {
+        await scores.filter({ hasText: /^3$/ }).waitFor()
+        await page.locator('#play').click()
+        assert.equal(await status.getAttribute('data-state'), 'paused')
+        await say('Swing early')
+        assert.match(await page.locator('#problem').innerText(), /Start a new game/)
+        assert.equal(await swing.inputValue(), 'on-time')
+        await say('Resume')
+        await page.locator('#match-state[data-state="finished"]').waitFor()
+      }
       await say('Reset')
       await say('Slow it down')
       assert.ok(await page.locator(badminton ? '#bd-slow' : '#slow').isChecked())

@@ -167,7 +167,7 @@ async function start() {
     running: () => running || cursor >= 0,
     reviewing: () => cursor >= 0,
     call(command) {
-      if (game.winner !== null) throw Error('Start a new game before calling a play.')
+      if (game.decided) throw Error('Start a new game before calling a play.')
       if (command.sport === 'volleyball' && 'nextServe' in game) {
         if ('serve' in command) {
           game.nextServe = command.serve

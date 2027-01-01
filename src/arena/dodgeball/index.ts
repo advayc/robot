@@ -62,6 +62,9 @@ export class Dodgeball implements SportGame {
   readonly score: [number, number] = [0, 0]
   readonly stats = [counters(), counters()]
   winner: Side | null = null
+  get decided() {
+    return this.score.includes(3)
+  }
   phase = ''
   detail = ''
   clock = 0
@@ -476,12 +479,9 @@ export class Dodgeball implements SportGame {
       // freezes. Bound the extra time in case an exit lane is obstructed.
       const walking = this.players.some((p) => !p.active && !p.parked)
       const moving = !this.winningCatch && this.velocity.lengthSq() > 0.01
-      if (
-        this.clock < this.statusUntil ||
-        (this.score.includes(3) && this.elapsed < 6 && (walking || moving))
-      )
+      if (this.clock < this.statusUntil || (this.decided && this.elapsed < 6 && (walking || moving)))
         this.settleRound()
-      else if (this.score.includes(3)) this.winner = this.score[0] === 3 ? 0 : 1
+      else if (this.decided) this.winner = this.score[0] === 3 ? 0 : 1
       else this.startRound()
       return
     }

@@ -146,6 +146,9 @@ export class HalfCourt {
   play: Play = 'Jump shot'
   next: PlayCall | null = null
   timing: number | null = null
+  get decided() {
+    return this.score[this.team] >= 11
+  }
   get playName() {
     // The opening drive uses layup footwork until the weak-side defender helps.
     if (
@@ -711,7 +714,7 @@ export class HalfCourt {
     const lead = Math.max(0.06, Math.min(0.52, forecast?.time ?? 0.12))
     this.chase.copy(b.pos).addScaledVector(b.velocity, lead).setZ(0)
     this.chase.x = Math.min(1.3, this.chase.x)
-    if (this.points || this.time > 1.1 || this.score[this.team] >= 11) return
+    if (this.points || this.time > 1.1 || this.decided) return
     // Take the ball high when both players arrive in time. Lower the
     // meeting point if the rebound lacks height or the approach is late.
     for (const rise of [0.59, 0.45, 0.29]) {
@@ -800,7 +803,7 @@ export class HalfCourt {
     }
     if (!winner) return
     this.rebounder = winner
-    if (this.score[this.team] >= 11) {
+    if (this.decided) {
       this.enter('final')
       return
     }

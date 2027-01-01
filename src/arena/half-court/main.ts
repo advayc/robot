@@ -112,7 +112,8 @@ export async function start() {
     const buttonLabel = replay ? 'Exit replay' : '½× replay'
     if (replayButton.textContent !== buttonLabel) replayButton.textContent = buttonLabel
     replayButton.disabled = !shot
-    input('local').disabled = call.disabled = input('slow').disabled = !!replay
+    input('local').disabled = input('slow').disabled = !!replay
+    call.disabled = !!replay || (game.decided && !final)
   }
   // A second seeded court reproduces the ball, players and score from
   // inputs. Replay reuses the live joint poses at the same court times.
@@ -254,6 +255,7 @@ export async function start() {
     call(command) {
       if (command.sport !== 'arena') throw Error('Choose a basketball play.')
       if (game.phase === 'final') fresh()
+      else if (game.decided) throw Error('Start a new game before calling a play.')
       call.value = command.play
       selectPlay()
       return command.play + (game.phase === 'check' ? ' called.' : ' on the next possession.')
