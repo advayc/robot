@@ -10,6 +10,12 @@ const options = {
 
 await withOfflinePage(options, async ({ page, url, errors }) => {
   await page.addInitScript(() => {
+    const draw = WebGL2RenderingContext.prototype.drawElements
+    window.draws = 0
+    WebGL2RenderingContext.prototype.drawElements = function (...args) {
+      if (this.canvas.id === 'bd-canvas') window.draws++
+      return draw.apply(this, args)
+    }
     const frame = window.requestAnimationFrame.bind(window)
     let callbacks = 0
     window.requestAnimationFrame = (fn) =>
@@ -61,6 +67,28 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
     { polling: 50 },
   )
   await page.locator('#bd-reset').evaluate((button) => button.click())
+  await idle('ready')
+  // Drag beyond the orbit limit, then reverse just a little. Inertia left
+  // over from the first drag used to swallow the entire second gesture.
+  await page.setViewportSize({ width: 1240, height: 800 })
+  const box = await page.locator('#bd-canvas').boundingBox()
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  async function drag(dy) {
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x, y + dy)
+    await page.mouse.up()
+    const settled = await page.evaluate(async () => {
+      for (let i = 0; i < 40; i++) if ((await window.countCallbacks()) === 0) return true
+      return false
+    })
+    assert.ok(settled, 'camera should go back to sleep')
+  }
+  await drag(-230)
+  const before = await page.evaluate(() => window.draws)
+  await drag(35)
+  assert.ok((await page.evaluate(() => window.draws)) > before, 'reverse drag must move the camera')
   await idle('ready')
   assert.deepEqual(errors, [])
 })

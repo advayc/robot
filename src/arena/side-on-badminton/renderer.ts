@@ -1,3 +1,4 @@
+import { dampedOrbit } from '../../scene/orbit'
 import { ShuttlePath } from './shuttle-path'
 import { courtDetail } from '../match/detail'
 import { selectCamera } from '../match/camera'
@@ -66,6 +67,7 @@ export class SideOnBadmintonView {
   private updateVenue: ReturnType<typeof addVenue>
   private camera = new T.PerspectiveCamera(40, 1, 0.015, 100)
   private orbit: OrbitControls
+  private updateOrbit: ReturnType<typeof dampedOrbit>
   private bodyGroups = new Map<number, T.Group>()
   private pelvis: T.Group
   private awayPelvis: T.Group
@@ -316,8 +318,7 @@ export class SideOnBadmintonView {
     courtDetail(this.scene)
     this.orbit = new OrbitControls(this.camera, canvas)
     this.orbit.target.set(0, 0.8, 0.91)
-    this.orbit.enableDamping = true
-    this.orbit.dampingFactor = 0.12
+    this.updateOrbit = dampedOrbit(this.orbit, () => this.onInvalidate?.())
     this.orbit.minDistance = 1.35
     this.orbit.maxDistance = 21
     this.orbit.maxPolarAngle = Math.PI / 2 - 0.025
@@ -597,8 +598,8 @@ export class SideOnBadmintonView {
       }
       this.drawDirty = true
     }
-    const orbitMoving = this.orbit.update()
-    if (this.drawDirty || orbitMoving) {
+    const orbitMoving = this.updateOrbit()
+    if (this.drawDirty) {
       const near = this.orbit.getDistance() < 1.35 ? 0.015 : 0.09
       if (near !== this.camera.near) {
         this.camera.near = near

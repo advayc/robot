@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { dampedOrbit } from './orbit'
 import { Occlusion, solidLayer } from './occlusion'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -98,7 +99,7 @@ export class Stage {
   private lastTrail = new T.Vector2()
   private move?: Transition
   private manualCamera = false
-  private settlingControls = false
+  private updateOrbit: ReturnType<typeof dampedOrbit>
   private followAngle = 0
   private focus = new T.Vector3()
   private lastRender = 0
@@ -165,20 +166,14 @@ export class Stage {
     this.camera.position.set(1, -1, 0.6)
     this.bindTargets(canvas)
     this.controls = new OrbitControls(this.camera, canvas)
-    this.controls.enableDamping = true
-    this.controls.dampingFactor = 0.12
+    this.updateOrbit = dampedOrbit(this.controls, () => this.requestFrame?.())
     this.controls.rotateSpeed = 0.72
     this.controls.zoomSpeed = 0.85
     this.controls.maxPolarAngle = Math.PI / 2 - 0.04
     this.controls.minPolarAngle = 0.0001
     this.controls.screenSpacePanning = false
     this.controls.addEventListener('change', () => (this.dirty = true))
-    this.controls.addEventListener('end', () => {
-      this.settlingControls = true
-      this.requestFrame?.()
-    })
     this.controls.addEventListener('start', () => {
-      this.settlingControls = false
       this.move = undefined
       this.manualCamera = true
       this.view = 'orbit'
@@ -650,24 +645,7 @@ export class Stage {
         this.camera.position.copy(target).add(eye.applyAxisAngle(zAxis, turn * (1 - Math.exp(-4.5 * dt))))
       }
     }
-    const controls = this.controls
-    const azimuth = controls.getAzimuthalAngle()
-    controls.update()
-    // Small damping steps can accumulate without a change event. Near the
-    // pole the camera can also turn in place, barely moving the eye.
-    if (
-      this.previousEye.distanceToSquared(this.camera.position) > 1e-12 ||
-      Math.abs(controls.getAzimuthalAngle() - azimuth) > 1e-6
-    ) {
-      this.requestFrame?.()
-    } else if (this.settlingControls) {
-      // Consume the remaining inertia once before sleeping. Otherwise even
-      // a tiny pan affects the next preset, and a clamped orbit resists reversal.
-      this.settlingControls = false
-      controls.enableDamping = false
-      controls.update()
-      controls.enableDamping = true
-    }
+    if (this.updateOrbit(this.previousEye)) this.requestFrame?.()
     if (this.dirty) {
       this.renderer.render(this.scene, this.camera)
       if (this.detail && this.world)
