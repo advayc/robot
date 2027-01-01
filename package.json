@@ -50,7 +50,10 @@
     "test:foam-receive": "node tests/g1-foam-aligned-catch-wasm.mjs",
     "test:table-tennis": "node tests/table-tennis-browser.mjs",
     "test:side-on-badminton": "node tests/side-on-badminton-browser.mjs",
-    "test:g1-rgb-diagnostic": "node --import tsx tests/g1-learned-visual-browser.mjs"
+    "test:g1-rgb-diagnostic": "node --import tsx tests/g1-learned-visual-browser.mjs",
+    "build:cloudflare": "npm run build && node scripts/prepare-cloudflare.mjs",
+    "test:cloudflare": "node scripts/check-cloudflare.mjs",
+    "test:cloudflare:browser": "node tests/cloudflare-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
@@ -62,7 +65,8 @@
     "three": "^0.188.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "fflate": "0.8.4"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

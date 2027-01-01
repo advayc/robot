@@ -76,6 +76,22 @@ Choose **Teach a routine** to save a cue, fit a sequence of joint poses or impor
 - [Enable a compatible walking controller](docs/continuous-browser.md) or [train one](docs/locomotion.md). The standard gaits remain active until you enable a matching policy.
 - [Configure a training run](docs/training-lab.md) and inspect its exported evaluation. The [training lab](https://robots.advay.ca/training) runs separately from the command panel.
 
+## Static hosting on Cloudflare Pages
+
+The simulator is a static Next.js export; the worker, models and physics do not require server functions. For a Pages **Direct Upload** deployment, use Node.js 24 and FFmpeg/FFprobe on the build machine:
+
+```sh
+npm ci
+npm run build:cloudflare
+npm run test:cloudflare
+# With Chromium installed locally:
+npm run test:cloudflare:browser
+```
+
+Upload the contents of `dist/` to a new Pages project. The build keeps the original silent 46-second, 1080p60 tour in the repository, but makes a smaller copy for Pages. It also packages the larger WebGPU WASM binary losslessly; the browser restores the same bytes and retains its WASM fallback. The preflight rejects assets over 25 MiB and more than 20,000 files (dashboard ZIP uploads allow up to 1,000; use Wrangler for bigger exports). Pages serves the same clean URLs and same-origin assets without server functions. The generated headers enable cross-origin isolation and cache only fingerprinted assets for a year.
+
+Keep the existing host and DNS intact while testing the temporary `pages.dev` URL. Verify the workbench, every sport, and video playback before associating `robots.advay.ca` with the Pages project and changing only that subdomain's CNAME to the Pages target. Do not change the apex nameservers. See [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/). The regular `npm run build` remains available for Vercel and the portable launcher; it does not require FFmpeg.
+
 ## Run locally
 
 Use Node 24, npm, Python 3.9+ and a browser with WebGL 2 and WebAssembly SIMD.

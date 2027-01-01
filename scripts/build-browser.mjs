@@ -7,6 +7,7 @@
 import { buildCourtMeshes } from './court-meshes.mjs'
 import { build, context } from 'esbuild'
 import { createRequire } from 'node:module'
+import { gzipSync } from 'node:zlib'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 
 const require = createRequire(import.meta.url)
@@ -57,8 +58,19 @@ const options = {
     {
       name: 'browser-binary-url',
       setup(builder) {
-        builder.onResolve({ filter: /\?url$/ }, ({ path }) => ({
-          path: require.resolve(path.slice(0, -4)),
+        builder.onResolve({ filter: /\?url$/ }, ({ path }) => {
+          const resolved = require.resolve(path.slice(0, -4))
+          // This WebGPU-capable ORT binary exceeds Cloudflare's 25 MiB asset
+          // limit. Compress its exact bytes at build time, not its model or
+          // controller. The original WASM provider remains available.
+          return path.endsWith('ort-wasm-simd-threaded.asyncify.wasm?url')
+            ? { path: resolved + '.gz', namespace: 'compressed-wasm' }
+            : { path: resolved }
+        })
+        builder.onLoad({ filter: /.*/, namespace: 'compressed-wasm' }, async ({ path }) => ({
+          contents: gzipSync(await readFile(path.slice(0, -3)), { level: 9 }),
+          loader: 'file',
+          watchFiles: [path.slice(0, -3)],
         }))
       },
     },

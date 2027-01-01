@@ -1,5 +1,6 @@
 import * as ort from 'onnxruntime-web/webgpu'
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url'
+import { decodeWasm } from './wasm-binary'
 import { parseLocomotionManifest, validateControls, type LocomotionManifest } from './locomotion-contract'
 
 type Request = {
@@ -18,7 +19,19 @@ type Loaded = {
 
 ort.env.wasm.numThreads = 1
 ort.env.wasm.proxy = false
-ort.env.wasm.wasmPaths = { wasm: new URL(wasm, self.location.href).href }
+// Keep the same-origin, exact asyncify binary for both execution providers.
+let wasmReady: Promise<void> | undefined
+function loadWasm() {
+  wasmReady ??= (async () => {
+    const response = await fetch(new URL(wasm, self.location.href))
+    if (!response.ok) throw new Error('Could not load the locomotion runtime.')
+    ort.env.wasm.wasmBinary = decodeWasm(new Uint8Array(await response.arrayBuffer()))
+  })().catch((error) => {
+    wasmReady = undefined
+    throw error
+  })
+  return wasmReady
+}
 let loaded: Loaded | undefined
 
 async function supportsGPU() {
@@ -47,6 +60,7 @@ async function run(session: ort.InferenceSession, manifest: LocomotionManifest, 
 }
 
 async function make(weights: Uint8Array, manifest: LocomotionManifest, backend: Backend) {
+  await loadWasm()
   // ORT can place unsupported WebGPU operations on its WASM execution provider.
   const session = await ort.InferenceSession.create(weights, {
     executionProviders: backend === 'webgpu' ? ['webgpu', 'wasm'] : ['wasm'],

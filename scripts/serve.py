@@ -52,6 +52,10 @@ class Simulator(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Robot-Lab", "local")
+        # Optional hosted-mode verification; portable defaults stay unchanged.
+        if os.getenv("ROBOT_ISOLATED_HEADERS") == "1":
+            self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+            self.send_header("Cross-Origin-Embedder-Policy", "require-corp")
         super().end_headers()
 
     def list_directory(self, path):
