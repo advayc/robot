@@ -28,8 +28,11 @@ const buttons = ['start', 'pause', 'reset'].map((id) => el<HTMLButtonElement>(id
 const replay = el<HTMLButtonElement>('replay')
 let view: SideOnBadmintonView | undefined,
   worker: Worker | undefined,
+  replacement: Worker | undefined,
   lastFrame: Frame | undefined,
   ready = false,
+  restartForForehand = false,
+  startWhenReady = false,
   running = false,
   paused = false,
   recorded = false,
@@ -116,17 +119,32 @@ function setButtons() {
   mode.disabled = !ready || (running && !game)
   el<HTMLInputElement>('trail').disabled = !ready
   for (const camera of cameras) el<HTMLButtonElement>(camera).disabled = !ready
-  buttons[0].disabled = !ready || running || (betweenPoints && paused)
+  const unavailable = displayStatus === 'error'
+  buttons[0].disabled =
+    !ready || displayStatus === 'loading' || unavailable || running || (betweenPoints && paused)
   replay.disabled = !ready || running || !recorded
   buttons[1].disabled = !running && !betweenPoints
   buttons[1].textContent = paused ? 'Resume' : 'Pause'
   buttons[2].disabled = !ready
+  buttons[2].textContent = unavailable ? 'Retry' : 'Reset'
 }
 function cancelNext() {
   window.clearTimeout(nextPoint)
   betweenPoints = false
 }
+function forehandError(err: unknown) {
+  startWhenReady = running = paused = false
+  status('error', 'Forehand unavailable')
+  el('feedback').textContent = 'Choose another drill or retry the forehand.'
+  console.warn(err)
+  setButtons()
+}
 function error(err: unknown) {
+  if (replacement) {
+    replacement.terminate()
+    replacement = undefined
+    return forehandError(err)
+  }
   cancelNext()
   running = paused = ready = false
   courtFailed(err)
@@ -134,6 +152,18 @@ function error(err: unknown) {
 }
 function post(message: WorkerCommand) {
   if (!worker) throw Error('Actual solver not loaded')
+  // ORT remembers a failed WASM initialization for the worker's lifetime.
+  // Keep the working court until the replacement can run, even offline.
+  if (restartForForehand && 'attempt' in message) {
+    if (!message.drill) {
+      worker.postMessage({ type: 'pause' })
+      replacement ??= createWorker()
+      replacement.postMessage(message)
+      return
+    }
+    replacement?.terminate()
+    replacement = undefined
+  }
   worker.postMessage(message)
 }
 function start(isReplay = false) {
@@ -171,7 +201,7 @@ function reset(clear = false, modeChanged = false) {
   if (!ready) throw Error('Physical solver is loading')
   cancelNext()
   playback.clear()
-  running = paused = recorded = replaying = false
+  running = paused = recorded = replaying = startWhenReady = false
   if (game || modeChanged) selectMode(mode.value)
   if (clear) {
     score = attempts = blue = orange = round = 0
@@ -179,9 +209,11 @@ function reset(clear = false, modeChanged = false) {
   }
   el('feedback').textContent = ''
   seed = feedSeed(1, round)
+  const drill = chosen()
+  status('loading', drill ? 'Preparing court…' : 'Preparing forehand…')
   post({
     type: 'reset',
-    drill: chosen(),
+    drill,
     service,
     seed,
     attempt: ++attempt,
@@ -338,29 +370,42 @@ async function onReady(meta: RenderMeta, labels: string[]) {
     call(command) {
       if (command.sport !== 'side-on-badminton') throw Error('Choose a badminton shot.')
       if (running || (betweenPoints && paused)) throw Error('Finish or reset this point first.')
-      if (mode.value !== command.mode) {
+      const changed = mode.value !== command.mode
+      if (changed) {
         if (betweenPoints) throw Error('Reset the game before changing drills.')
         selectMode(command.mode)
       }
-      if (betweenPoints) start()
+      if (!chosen() && (changed || displayStatus === 'loading' || displayStatus === 'error')) {
+        reset()
+        startWhenReady = true
+      } else start()
       return mode.selectedOptions[0].text + '.'
     },
   })
-  status('ready', game ? serviceLabel(game.service) : 'Ready to rally')
+  if (game) status('ready', serviceLabel(game.service))
   setButtons()
   requestDraw()
 }
-try {
-  worker = new Worker('/runtime/side-on-badminton-worker.js', {
+function createWorker() {
+  const solver = new Worker('/runtime/side-on-badminton-worker.js', {
     type: 'module',
     name: 'g1-side-on-badminton-physical-solver',
   })
-  worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
+  solver.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
+    if (solver !== worker && solver !== replacement) return
+    if (data.type === 'forehand-error' && data.restart) restartForForehand = true
     // A previous feed can still be preparing when the next return starts.
     if ('attempt' in data && data.attempt !== attempt) return
     if (data.type === 'error') error(data.message)
-    else if (data.type === 'ready') void onReady(data.meta, data.labels).catch(error)
-    else if (data.type === 'frame') read(data.frame)
+    else if (data.type === 'forehand-error') forehandError(data.message)
+    else if (data.type === 'ready') {
+      if (solver === replacement) {
+        worker?.terminate()
+        worker = solver
+        replacement = undefined
+        restartForForehand = false
+      } else void onReady(data.meta, data.labels).catch(error)
+    } else if (data.type === 'frame') read(data.frame)
     else if (data.type === 'status') {
       if (data.state === 'running') {
         running = true
@@ -376,7 +421,15 @@ try {
           if (document.hidden) paused = true
           else nextPoint = window.setTimeout(() => safely(start), 2000)
         }
-      } else if (data.state === 'ready' && ready) running = paused = false
+      } else if (data.state === 'ready' && ready) {
+        running = paused = false
+        if (startWhenReady) {
+          startWhenReady = false
+          start()
+          if (document.hidden) pause()
+          return
+        }
+      }
       if (ready || displayStatus !== 'loading') {
         if (replaying && data.state === 'running') status(data.state, 'Slow replay')
         else if (replaying && data.state === 'finished') status(data.state, 'Replay complete')
@@ -390,8 +443,14 @@ try {
       setButtons()
     }
   }
-  worker.onerror = (ev) => error(ev.message || 'Physical worker failed')
-  post({ type: 'init', service })
+  solver.onerror = (ev) => {
+    if (solver === worker || solver === replacement) error(ev.message || 'Physical worker failed')
+  }
+  solver.postMessage({ type: 'init', service } satisfies WorkerCommand)
+  return solver
+}
+try {
+  worker = createWorker()
   setButtons()
 } catch (e) {
   error(e)
@@ -401,5 +460,6 @@ window.addEventListener('pagehide', (event) => {
   cancelNext()
   if (drawRequest !== undefined) cancelAnimationFrame(drawRequest)
   worker?.terminate()
+  replacement?.terminate()
   view?.dispose()
 })
