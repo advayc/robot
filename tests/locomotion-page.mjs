@@ -1,10 +1,10 @@
-import { withOfflinePage } from './offline-page.mjs'
+import { noWebGPU, withOfflinePage } from './offline-page.mjs'
 
 // Both import workflows exercise the WASM fallback in a fresh browser.
 const options = {
   viewport: { width: 1240, height: 800 },
   reducedMotion: 'reduce',
-  extraArgs: ['--disable-webgpu'],
+  extraArgs: noWebGPU,
   timeout: 90000,
 }
 

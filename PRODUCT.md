@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite and TypeScript bundle a Three.js viewer with MuJoCo WebAssembly and ONNX Runtime Web. Training uses Python. The production build runs locally as a static site.
+Next.js exports a static site. esbuild bundles the TypeScript simulator and its workers. Three.js renders the scene, MuJoCo runs the physics in WebAssembly and ONNX Runtime Web runs the models. Training uses Python.
 
 ## Users
 

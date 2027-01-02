@@ -49,7 +49,7 @@ For local training, extract the archive. Start in docs/training.md with Python
 The notebook also accepts this entire ZIP in an optional Google Colab session.
 Only use Colab if you want to upload the training materials to Google.
 
-The training kit is an offline subset of https://github.com/advayc/robot.
+The training kit is an offline subset of https://github.com/advayc/vla-sim.
 Links to simulator source, media and browser tests refer to the full checkout.
 The kit includes the frozen encoder, policy, starter examples, public replay
 data and licenses. It does not include any private browser history or lessons.

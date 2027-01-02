@@ -26,16 +26,25 @@ export async function checkCloudflare(directory = 'dist') {
     '404.html',
     'arena.html',
     'arena/table-tennis.html',
+    'arena/badminton.html',
     'arena/badminton-return.html',
+    'arena/side-on-badminton/rally.xml',
+    'arena/side-on-badminton/g1-side-on-badminton.xml',
+    'arena/side-on-badminton/g1-side-on-badminton.json',
+    'embodiments/g1.glb',
+    'embodiments/g1-hands.glb',
+    'policies/unitree-g1/velocity.onnx',
     'arena/volleyball.html',
     'arena/dodgeball.html',
     'arena/penalties.html',
     'arena/baseball.html',
+    'runtime/side-on-badminton.js',
+    'runtime/side-on-badminton-worker.js',
     'runtime/locomotion-worker.js',
     '_headers',
   ]) {
     assert.ok(
-      files.some((file) => file.path === join(directory, path)),
+      files.some((file) => file.path === join(directory, path) && file.bytes > 0),
       'Missing export: ' + path,
     )
   }
@@ -46,6 +55,13 @@ export async function checkCloudflare(directory = 'dist') {
     0,
     'Pages asset(s) too large:\n' + oversized.map((f) => f.path + ' ' + f.bytes + ' B').join('\n'),
   )
+  for (const name of ['mujoco', 'ort-wasm-simd-threaded']) {
+    const pattern = new RegExp(`[/\\\\]${name}-[^.]+\\.wasm$`)
+    const originals = files.filter((file) => pattern.test(file.path))
+    assert.equal(originals.length, 1, 'Missing or ambiguous WASM export for ' + name)
+    const { path } = originals[0]
+    assert.ok(gunzipSync(await readFile(path + '.gz')).equals(await readFile(path)), path)
+  }
   const compressed = files.filter((f) => /[/\\]ort-wasm-simd-threaded\.asyncify.*\.gz$/.test(f.path))
   assert.equal(compressed.length, 1, 'Expected one compressed asyncify WASM asset')
   const original = await readFile(require.resolve('onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm'))

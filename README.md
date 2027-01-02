@@ -52,24 +52,6 @@ Open **Teach a routine** to give a sequence a name or record up to ten joint pos
 
 To try a different policy, use **Import file** with [the sample ONNX model](examples/tuned.onnx). Ask the biped to “take the oath”. **Restore original** returns to the built-in policy. For training your own model, see the [fine-tuning guide](docs/training.md), [notebook](notebooks/Fine_tune.ipynb) and [training lab](docs/training-lab.md).
 
-## Static hosting on Cloudflare Pages
-
-The simulator is a static Next.js export; the worker, models and physics do not require server functions. For a Pages **Direct Upload** deployment, use Node.js 24 and FFmpeg/FFprobe on the build machine:
-
-```sh
-npm ci
-npm run build:cloudflare
-npm run test:cloudflare
-# With Chromium installed locally:
-npm run test:cloudflare:browser
-# Mobile viewport with the WebGPU adapter disabled:
-CLOUDFLARE_MOBILE_SMOKE=1 npm run test:cloudflare:browser
-```
-
-Upload the contents of `dist/` to a new Pages project. The build keeps the original silent 46-second, 1080p60 tour in the repository, but makes a smaller copy for Pages. It also packages the larger WebGPU WASM binary losslessly; the browser restores the same bytes and retains its WASM fallback. The preflight rejects assets over 25 MiB and more than 20,000 files (dashboard ZIP uploads allow up to 1,000; use Wrangler for bigger exports). Pages serves the same clean URLs and same-origin assets without server functions. The generated headers enable cross-origin isolation and cache only fingerprinted assets for a year.
-
-Keep the existing host and DNS intact while testing the temporary `pages.dev` URL. Verify the workbench, every sport, and video playback before associating `robots.advay.ca` with the Pages project and changing only that subdomain's CNAME to the Pages target. Do not change the apex nameservers. See [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/). The regular `npm run build` remains available for Vercel and the portable launcher; it does not require FFmpeg.
-
 ## Run locally
 
 Use Node.js 24, npm, Python 3.9+ and a browser with WebGL 2 and WebAssembly SIMD.
@@ -83,6 +65,24 @@ npm start
 The launcher opens [127.0.0.1:5193](http://127.0.0.1:5193/) or prints another free port. Keep the terminal open. For development, `npm run dev` watches the browser bundles and runs Next.js.
 
 `npm run bundle` creates `artifacts/Robot-local.zip` and `artifacts/Robot-training.zip`. Extract the local edition and run `python3 scripts/serve.py` or double-click `Robot.command` on macOS. It includes the models, meshes and fonts for offline use.
+
+## Hosting
+
+[robots.advay.ca](https://robots.advay.ca/) serves the static export. Vercel runs `npm run build` and publishes `dist/` using [vercel.json](vercel.json). Keep the route scripts, workers, models and courts on the same origin. Only fingerprinted files under `_next/static/`, `runtime/assets/` and `runtime/chunks/` get a one-year cache lifetime.
+
+For [Cloudflare Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/), install FFmpeg and FFprobe alongside the local tools. Run these commands from a clean checkout with Chromium installed.
+
+```sh
+npm ci
+npm run build:cloudflare
+npm run test:cloudflare
+npm run test:cloudflare:browser
+CLOUDFLARE_MOBILE_SMOKE=1 npm run test:cloudflare:browser
+```
+
+Upload the **contents** of `dist/`, including `_headers`. The Pages build checks [asset size and file count](https://developers.cloudflare.com/pages/platform/limits/) and makes a smaller 1080p60 copy of the tour. The master stays intact. The browser decompresses the large WebAssembly modules locally.
+
+Set `CLOUDFLARE_TEST_ORIGIN` to the deployed `https://…pages.dev` URL and repeat both browser checks before switching a custom domain. The desktop check plays every sport and the tour. The mobile check opens badminton from the picker, runs a five-point game and starts the [forehand drill](https://robots.advay.ca/arena/badminton-return?drill=forehand) with WebGPU unavailable.
 
 ## Work on the simulator
 

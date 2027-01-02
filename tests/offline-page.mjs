@@ -8,6 +8,8 @@ export const webglArgs =
   process.env.ROBOT_NATIVE_WEBGL === '1'
     ? ['--enable-unsafe-swiftshader']
     : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']
+// Chrome on macOS can still return a Metal adapter with --disable-webgpu alone.
+export const noWebGPU = ['--disable-webgpu', '--disable-gpu']
 
 export async function withOfflinePage(
   { timeout, checkConsole, chromeExecutable, extraArgs = [], ...options },

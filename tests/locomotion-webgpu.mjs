@@ -3,13 +3,13 @@
 // This is an inference-provider check, not a hardware benchmark.
 import assert from 'node:assert/strict'
 import { access } from 'node:fs/promises'
-import { withOfflinePage } from './offline-page.mjs'
+import { noWebGPU, withOfflinePage } from './offline-page.mjs'
 
 const worker = '/runtime/locomotion-worker.js'
 await access('dist' + worker)
 
 function probe(gpu) {
-  const extraArgs = [gpu ? '--enable-unsafe-webgpu' : '--disable-webgpu']
+  const extraArgs = gpu ? ['--enable-unsafe-webgpu'] : noWebGPU
   return withOfflinePage({ extraArgs }, async ({ page, origin, errors }) => {
     const probeUrl = origin + '/locomotion-probe'
     await page.route(probeUrl, (route) =>
@@ -88,6 +88,7 @@ function probe(gpu) {
 }
 
 const cpu = await probe(false)
+assert.equal(cpu.adapter, false)
 assert.equal(cpu.loaded, 'wasm')
 assert.ok(cpu.outputs.every((o) => o.backend === 'wasm'))
 const automatic = await probe(true)
