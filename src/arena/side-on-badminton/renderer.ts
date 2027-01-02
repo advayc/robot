@@ -1,10 +1,11 @@
+import { dampedOrbit } from '../../scene/orbit'
 import { ShuttlePath } from './shuttle-path'
 import { courtDetail } from '../match/detail'
 import { selectCamera } from '../match/camera'
 import * as T from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { addVisor, loadG1Visual, type G1Visual } from '../humanoid/gym'
+import { addVisor, loadLinks } from '../humanoid/gym'
 import { dressAthlete } from '../humanoid/uniform'
 import { setGeomRotation, geometry } from '../view'
 import { competitionNet, matchFloor } from './court'
@@ -16,16 +17,6 @@ export type BadmintonCamera =
 function mat(color: number, roughness = 0.65, metalness = 0) {
   return new T.MeshStandardMaterial({ color, roughness, metalness })
 }
-async function loadLinks(part: 'g1' | 'g1-hands') {
-  const [json, glb] = await Promise.all(
-    ['json', 'glb'].map((ext) => fetch('/embodiments/' + part + '.' + ext)),
-  )
-  if (!json.ok || !glb.ok) throw Error('Missing G1 visual for ' + part)
-  const manifest: G1Visual = await json.json()
-  const visual = await loadG1Visual(new Uint8Array(await glb.arrayBuffer()), manifest, part)
-  return { part, visual, manifest }
-}
-
 function wrapHandle(handle: T.Mesh, [radius, half]: number[]) {
   // The handle capsule points toward its butt in local +Z.
   const spiral: T.Vector3[] = []
@@ -76,6 +67,7 @@ export class SideOnBadmintonView {
   private updateVenue: ReturnType<typeof addVenue>
   private camera = new T.PerspectiveCamera(40, 1, 0.015, 100)
   private orbit: OrbitControls
+  private updateOrbit: ReturnType<typeof dampedOrbit>
   private bodyGroups = new Map<number, T.Group>()
   private pelvis: T.Group
   private awayPelvis: T.Group
@@ -97,6 +89,7 @@ export class SideOnBadmintonView {
   private observer: ResizeObserver
   private lastTime = -1
   private drawDirty = true
+  onInvalidate?: () => void
   private cameraMove?: {
     from: T.Vector3
     to: T.Vector3
@@ -325,8 +318,7 @@ export class SideOnBadmintonView {
     courtDetail(this.scene)
     this.orbit = new OrbitControls(this.camera, canvas)
     this.orbit.target.set(0, 0.8, 0.91)
-    this.orbit.enableDamping = true
-    this.orbit.dampingFactor = 0.12
+    this.updateOrbit = dampedOrbit(this.orbit, () => this.onInvalidate?.())
     this.orbit.minDistance = 1.35
     this.orbit.maxDistance = 21
     this.orbit.maxPolarAngle = Math.PI / 2 - 0.025
@@ -336,12 +328,14 @@ export class SideOnBadmintonView {
       selectCamera(canvas, 'Orbit')
       this.orbit.minDistance = 0.09
     })
-    this.orbit.addEventListener('change', () => {
-      this.drawDirty = true
-    })
+    this.orbit.addEventListener('change', () => this.invalidate())
     this.observer = new ResizeObserver(() => this.resize())
     this.observer.observe(canvas.parentElement!)
     this.resize()
+  }
+  private invalidate() {
+    this.drawDirty = true
+    this.onInvalidate?.()
   }
   private pose(
     bodies: Map<number, T.Group>,
@@ -414,7 +408,7 @@ export class SideOnBadmintonView {
     this.trailGeo.attributes.color.needsUpdate = true
     this.trailGeo.setDrawRange(0, n)
     this.lastTime = time
-    this.drawDirty = true
+    this.invalidate()
   }
   private exposeShuttle() {
     this.blur.visible = false
@@ -431,7 +425,7 @@ export class SideOnBadmintonView {
   }
   setTrail(on: boolean) {
     this.trail.visible = on
-    this.drawDirty = true
+    this.invalidate()
   }
   // Track the played shuttle from the sideline, smoothing the high-frequency
   // reversals at the racket. Keep room below the cork for footwork and landings.
@@ -447,7 +441,7 @@ export class SideOnBadmintonView {
       .multiplyScalar(Math.max(1, 1.07 / this.camera.aspect))
       .add(target)
     this.orbit.update()
-    this.drawDirty = true
+    this.invalidate()
   }
   private followEquipment() {
     const center =
@@ -495,7 +489,7 @@ export class SideOnBadmintonView {
         .copy(this.orbit.target)
         .addScaledVector(offset, Math.max(1, 0.92 / this.camera.aspect))
       this.orbit.update()
-      this.drawDirty = true
+      this.invalidate()
       return
     }
     const map: Record<
@@ -570,7 +564,7 @@ export class SideOnBadmintonView {
       this.camera.position.copy(eye)
       this.orbit.target.copy(target)
       this.orbit.update()
-      this.drawDirty = true
+      this.invalidate()
       return
     }
     this.cameraMove = {
@@ -580,7 +574,7 @@ export class SideOnBadmintonView {
       toTarget: target,
       start: performance.now(),
     }
-    this.drawDirty = true
+    this.invalidate()
   }
   resize() {
     const w = this.canvas.clientWidth,
@@ -591,7 +585,7 @@ export class SideOnBadmintonView {
     this.camera.aspect = w / h
     this.camera.updateProjectionMatrix()
     if (this.mode) this.setCamera(this.mode, false)
-    this.drawDirty = true
+    this.invalidate()
   }
   render(now: number) {
     if (this.cameraMove) {
@@ -604,7 +598,7 @@ export class SideOnBadmintonView {
       }
       this.drawDirty = true
     }
-    if (this.orbit.update()) this.drawDirty = true
+    const orbitMoving = this.updateOrbit()
     if (this.drawDirty) {
       const near = this.orbit.getDistance() < 1.35 ? 0.015 : 0.09
       if (near !== this.camera.near) {
@@ -616,6 +610,7 @@ export class SideOnBadmintonView {
       this.renderer.render(this.scene, this.camera)
       this.drawDirty = false
     }
+    return !!this.cameraMove || orbitMoving
   }
   dispose() {
     this.observer.disconnect()

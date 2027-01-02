@@ -54,6 +54,34 @@ for (const [kind, servos] of [
 ] as const) {
   const name = kind === 'quad' ? 'Quadruped ' + servos : 'Spot'
 
+  test(name + ' holds a named paw off the floor while the other three stay planted', async () => {
+    const w = await makeWorld(kind, servos)
+    try {
+      const read = feet(w)
+      const d = new Director(w, network)
+      const start = w.pose
+      const times = [0, 0, 0, 0]
+      const result = await roll(
+        w,
+        d,
+        'Hold up your left rear paw for one second, then the other one, then balance on three legs with your front left paw raised for two seconds',
+        undefined,
+        () => {
+          const heights = read()
+          assert.ok(heights.filter((h) => h > 0.003).length <= 1)
+          heights.forEach((h, i) => {
+            if (h > (kind === 'spot' ? 0.07 : 0.015)) times[i] += w.dt
+          })
+        },
+      )
+      assert.ok(times[0] >= 2 && times[1] === 0 && times[2] >= 1 && times[3] >= 1)
+      assert.ok(result.peak < 0.1 && distance(start, w.pose) < 0.015)
+      assert.deepEqual(w.ctrl, w.neutral)
+    } finally {
+      w.dispose()
+    }
+  })
+
   test(name + ' performs a distinct wave on a single raised paw', async () => {
     const w = await makeWorld(kind, servos)
     try {
@@ -179,6 +207,96 @@ for (const [kind, servos] of [
     }
   })
 }
+
+test('all walkers lean to the requested side and come back to level', async () => {
+  for (const [kind, n] of [
+    ['biped', 4],
+    ['quad', 4],
+    ['quad', 6],
+    ['spot', 4],
+  ] as const) {
+    const w = await makeWorld(kind, n)
+    try {
+      let left = 0,
+        right = 0
+      const start = w.pose
+      const result = await roll(
+        w,
+        new Director(w, network),
+        'Lean to your left for a second, then to your right',
+        undefined,
+        () => {
+          const [, , , r, x, y, z] = w.d.qpos
+          const rollAngle = Math.atan2(2 * (r * x + y * z), 1 - 2 * (x * x + y * y))
+          if (rollAngle < -0.1 && w.pose.y > start.y) left += w.dt
+          if (rollAngle > 0.1 && w.pose.y < start.y) right += w.dt
+        },
+      )
+      assert.ok(left >= 1 && right >= 1 && result.peak < 0.2, kind)
+      assert.ok(w.pose.tilt < 0.02 && distance(start, w.pose) < 0.01, kind)
+    } finally {
+      w.dispose()
+    }
+  }
+})
+
+test('a six-servo tail swings during travel and the four-servo kit rejects the entire plan', async () => {
+  for (const servos of [4, 6] as const) {
+    const w = await makeWorld('quad', servos)
+    try {
+      const d = new Director(w, network)
+      const command = 'Walk forward 25 cm while wagging your tail'
+      if (servos === 4) {
+        await assert.rejects(roll(w, d, 'Bow then ' + command), /six-servo/)
+        assert.equal(w.steps, 0)
+        continue
+      }
+      await assert.rejects(roll(w, d, 'Bow then walk 1 mm while wagging your tail'), /at least/)
+      assert.equal(w.steps, 0)
+      let low = 0,
+        high = 0
+      const result = await roll(w, d, command, undefined, () => {
+        if (w.pose.x < 0.05) return
+        const angle = w.d.qpos[w.m.jnt_qposadr[w.m.actuator_trnid[10]]]
+        low = Math.min(low, angle)
+        high = Math.max(high, angle)
+      })
+      assert.ok(low < -0.35 && high > 0.35)
+      assert.ok(distance(w.pose, { x: 0.25, y: 0 }) < 0.025 && result.peak < 0.12)
+    } finally {
+      w.dispose()
+    }
+  }
+})
+
+test('shadowboxing alternates four jabs starting on the requested side', async () => {
+  const w = await makeWorld('biped')
+  try {
+    const d = new Director(w, network)
+    for (const command of [
+      'Shadowbox for one second',
+      'Lean left for 7 cm',
+      'Lean left or right',
+      'Hold your front right paw up',
+      'Shadowbox with both legs',
+    ]) {
+      await assert.rejects(roll(w, d, command), command)
+      assert.equal(w.steps, 0)
+    }
+    const punches: number[] = []
+    const result = await roll(w, d, 'Shadowbox starting with your left hand', undefined, () => {
+      for (const j of [4, 5]) {
+        const q = w.d.qpos[w.m.jnt_qposadr[w.m.actuator_trnid[j * 2]]]
+        if (q < -1.5 && punches.at(-1) !== j) punches.push(j)
+      }
+    })
+    assert.deepEqual(punches, [4, 5, 4, 5])
+    assert.ok(result.peak < 0.1)
+    assert.deepEqual(w.ctrl, w.neutral)
+  } finally {
+    w.dispose()
+  }
+})
 
 test('biped lifts both arms, punches with only the left, cheers and shakes its head', async () => {
   const w = await makeWorld('biped')

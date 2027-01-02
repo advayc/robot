@@ -66,6 +66,7 @@ try {
   await ready()
   assert.equal(await page.locator('#bar .site-nav a').count(), 3)
   assert.equal(await page.locator('.body-switcher button').count(), 4)
+  assert.ok(await page.getByRole('link', { name: 'Unitree G1 sports' }).isVisible())
   assert.equal(await page.locator('#research-body-switcher').isVisible(), false)
   await page.screenshot({ path: '/tmp/vla-workspace-light.png' })
   await page.locator('#theme').click()

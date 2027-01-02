@@ -1,36 +1,12 @@
 // Real built Go2 embodiment page with compressed licensed meshes, MuJoCo WASM
 // physics, and visible user controls. No network is allowed outside localhost.
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
-import { AxeBuilder } from '@axe-core/playwright'
-import { preview } from '../scripts/preview.mjs'
+import { withOfflinePage } from './offline-page.mjs'
+import { assertAccessible } from './g1-browser-checks.mjs'
+import { crouchAndPause } from './workbench.mjs'
 
-const server = await preview()
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const url = server.resolvedUrls.local[0]
-const origin = new URL(url).origin
-const errors = []
-try {
-  const context = await browser.newContext({
-    viewport: { width: 1320, height: 900 },
-    reducedMotion: 'reduce',
-  })
-  await context.route('**/*', (r) => {
-    const target = new URL(r.request().url())
-    if (target.origin === origin || ['blob:', 'data:'].includes(target.protocol)) return r.continue()
-    errors.push('Unexpected network: ' + target.href)
-    return r.abort()
-  })
-  const page = await context.newPage()
-  page.setDefaultTimeout(90000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push([r.status(), r.url()])
-  })
+const options = { viewport: { width: 1320, height: 900 }, reducedMotion: 'reduce', timeout: 90000 }
+await withOfflinePage(options, async ({ page, url, errors }) => {
   const state = (expected) =>
     page.waitForFunction((s) => document.querySelector('#model-state').dataset.state === s, expected)
   const number = async (selector) => parseFloat(await page.locator(selector).textContent())
@@ -58,24 +34,9 @@ try {
     assert.ok(png.byteLength > 25000)
   }
   console.log('Rendered all 13 model bodies; auditing accessibility')
-  assert.deepEqual(
-    (await new AxeBuilder({ page }).analyze()).violations.map((v) => [
-      v.id,
-      v.nodes.map((n) => n.target),
-    ]),
-    [],
-  )
+  await assertAccessible(page)
   console.log('Accessibility passed; crouch and pause')
-  await page.locator('#go2-crouch').click()
-  await state('running')
-  await page.waitForFunction(() => parseFloat(document.querySelector('#go2-time').textContent) > 0.2)
-  await page.locator('#go2-pause').click()
-  await state('paused')
-  const at = await number('#go2-time')
-  await new Promise((r) => setTimeout(r, 350))
-  assert.equal(await number('#go2-time'), at)
-  await page.locator('#go2-pause').click()
-  await state('done')
+  await crouchAndPause(page, 'go2', state, 350)
   const crouched = await sample()
   console.log('Crouch:', JSON.stringify(crouched))
   assert.equal(crouched.feet, 4)
@@ -107,6 +68,4 @@ try {
       networkErrors: 0,
     }),
   )
-} finally {
-  await browser.close().finally(server.close)
-}
+})

@@ -41,6 +41,7 @@ export interface SportGame {
   netted?: boolean // only a legal goal can stretch the inside of the net
   radius: number
   score: [number, number]
+  readonly decided: boolean // The score is final, even if the last play is still in motion.
   winner: Side | null
   phase: string // short live label, e.g. "Jump serve"
   detail: string // short play-by-play or current point/round information

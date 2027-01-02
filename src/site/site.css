@@ -179,10 +179,7 @@ pre {
   color: var(--ink);
   background: none;
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    color 0.15s;
+  transition: border-color 0.15s;
 }
 .button:hover {
   border-color: var(--accent);
@@ -682,9 +679,6 @@ pre.commands {
   }
 }
 @media (max-width: 40rem) {
-  .header nav .hide-small {
-    display: none;
-  }
   .sliders {
     grid-template-columns: 1fr;
   }

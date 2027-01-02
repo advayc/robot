@@ -1,8 +1,11 @@
 import type { Robot } from '../sim/physics'
 import type { Color, Skill } from './types'
 import { imperative, request } from './phrasing'
+import { measurements, meters } from './units'
 import { protectArrangementLists } from './arrange'
 import { expandLists, labels, routine, type Routine } from './routines'
+
+export { meters } from './units'
 
 const numbers: Record<string, number> = {
   zero: 0,
@@ -121,7 +124,7 @@ export function conditional(input: string) {
 }
 
 const verbs =
-  'go|walk|look|turn|head|run|reach|step|move|back|stand|stay|trot|advance|return|wave|say|bow|spin|dance|do|give|raise|tap|sit|lie|shake|salute|face|circle|march|rotate|slide|pause|wait|stop|pick|take|grab|lift|drop|place|put|stack|open|close|sort|visit|sidestep|patrol|jump|fly|build|inspect|check|examine|scan|wag|switch|swap|trade|exchange|park|trace|draw|come|point|offer|hold|follow|track|watch|keep|stretch|alternate|punch|cheer|celebrate|arrange|unstack|dismantle|line|set|form|approach|orbit|pivot|shuffle|reverse|transfer|carry|release|lower|grasp|tiptoe|crouch|rise|show|describe|tell|count'
+  'go|walk|look|turn|head|run|reach|step|move|back|stand|stay|trot|advance|return|wave|say|bow|spin|dance|do|give|raise|tap|sit|lie|shake|salute|face|circle|march|rotate|slide|pause|wait|stop|pick|take|grab|lift|drop|place|put|stack|open|close|sort|visit|sidestep|patrol|jump|fly|build|inspect|check|examine|scan|wag|switch|swap|trade|exchange|park|trace|draw|come|point|offer|hold|follow|track|watch|keep|stretch|alternate|punch|cheer|celebrate|arrange|unstack|dismantle|line|set|form|approach|orbit|pivot|shuffle|reverse|transfer|carry|release|lower|grasp|tiptoe|crouch|rise|show|describe|tell|count|zigzag|lean|shadowbox|balance|shift'
 export interface Clause {
   text: string
   repeat: number
@@ -136,6 +139,8 @@ export interface Clause {
 // Spoken lists often omit the verb after the first destination or limb.
 function continuation(text: string, previous?: Clause) {
   if (!previous) return text
+  const direction = /\b(?:lean|zig[ -]?zag|diagonally)\b/.test(previous.text)
+  if (direction) text = text.replace(/^to (?:your |the )?(?=(?:left|right)$)/, '')
   if (
     /^(?:to )?(?:the )?(?:red|blue|green|yellow|orange|purple)(?: marker| target| dot| cube| pad)?$/.test(
       text,
@@ -155,13 +160,13 @@ function continuation(text: string, previous?: Clause) {
   )
     return verb[1] + ' ' + text
   const other = text.match(
-    /^(?:(?:do )?(?:the )?same (?:with |on )?)?(?:(?:the|your) )?(left|right|other)(?: (?:one|1|paw|hand|arm|foot|leg|side))?$/,
+    /^(?:(?:do )?(?:the )?same (?:with |on )?)?(?:(?:the|your) )?(left|right|other)(?: (?:one|1|paw|hand|arm|foot|leg|side|way|direction))?$/,
   )
   if (
     other &&
-    /^(?:tap|give|offer|wave|salute|raise|shake|punch|throw|lift)\b.*\b(?:left|right)\b/.test(
-      previous.text,
-    )
+    (direction ||
+      /^(?:tap|give|offer|wave|salute|raise|shake|punch|throw|lift|hold)\b/.test(previous.text)) &&
+    /\b(?:left|right)\b/.test(previous.text)
   )
     return previous.text.replace(/\b(left|right)\b/, (_, side) =>
       other[1] === 'other' ? (side === 'left' ? 'right' : 'left') : other[1],
@@ -177,10 +182,11 @@ function repeatCount(text: string) {
 }
 
 /** Handle sequence, repetition and physical units separately from neural task selection. */
-export function parse(input: string): Clause[] {
+export function parse(input: string, savedCue?: (text: string) => boolean): Clause[] {
   if (!input.trim()) throw new Error('Type an instruction first.')
   if (input.length > 600) throw new Error('Keep the plan under 600 characters.')
   const spoken = request(input)
+    .replace(/\bfigure-(8|eight)\b/g, 'figure $1')
     .replace(/^(?:after|once) (?:you )?([^,]+),\s*/, (_, first) => imperative(first) + ' then ')
     .replace(
       /^before (?:you )?([^,]+),\s*(.+?)[.?!]*$/,
@@ -276,7 +282,7 @@ export function parse(input: string): Clause[] {
     .replace(/\band\s+(?=(?:stay|steer) clear of\b)/g, ' & ')
     .replace(/,?\s+and\s+stop\s+(?=\d*\.?\d)/g, ' & stop ')
     .replace(
-      /,?\s+and\s+(?=(?:\w+\s+)?(?:place|drop|put|move) it\b(?!.*?\b(?:left of|right of|next to|beside|in front of|behind|alongside|(?:empty|free|open|available) pad)\b))/g,
+      /,?\s+and\s+(?=(?:\w+\s+)?(?:place|drop|put|move) it\b(?!.*?\b(?:left of|right of|next to|beside|in front of|behind|alongside|between|forwards?|ahead|back(?:wards?)?|(?:empty|free|open|available) pad)\b)(?!\s+(?:\.?\d|(?:to (?:the )?)?(?:left|right)\b)))/g,
       ' & ',
     )
     .replace(new RegExp('\\s+and\\s+(?=(?:' + verbs + ')\\b)', 'g'), ' then ')
@@ -300,6 +306,7 @@ export function parse(input: string): Clause[] {
       let text = continuation(
         imperative(command)
           .replace(/\b(twice|thrice|once|\d+\s+times?)\b/, '')
+          .replace(/ +/g, ' ')
           .trim(),
         result.at(-1),
       )
@@ -319,15 +326,10 @@ export function parse(input: string): Clause[] {
           throw new Error('Name a different destination and keep-clear marker.')
       } else if (/\b(?:avoid|avoiding|clear of)\b/.test(text))
         throw new Error('Name one keep-clear marker, e.g. “walk to red avoiding blue”.')
-      const [amount, extra] = text.matchAll(
-        /(\d*\.?\d+)\s*(mm|millimet(?:er|re)s?|cm|centimet(?:er|re)s?|m|met(?:er|re)s?|feet|ft|foot|inches|inch|steps?|deg(?:ree)?s?|seconds?|secs?|s)\b|(\d+(?:\.\d+)?)\s*(°)/g,
-      )
-      if (/\d\s*(?:yards?|kilo(?:metres?|meters?)|km|miles?|mi|minutes?|mins?|hours?)\b/.test(text))
-        throw new Error('Use millimeters, centimeters, meters, inches, feet, steps, seconds or degrees.')
-      if (amount && !(Number(amount[1] ?? amount[3]) > 0)) throw new Error('Use a positive amount.')
-      if (amount?.[2]?.startsWith('step') && !Number.isInteger(Number(amount[1])))
-        throw new Error('Use a whole number of steps.')
-      const task = routine(text, amount?.[0])
+      const [amount, extra] = measurements(text)
+      // A name chosen before a built-in movement existed still belongs to the
+      // user's lesson. Sequences, repetitions and stop requests keep their rules.
+      const task = savedCue?.(text) ? undefined : routine(text, amount)
       if (extra && task?.kind !== 'track')
         throw new Error('Use one measurement per action. Separate actions with “then”.')
       if (
@@ -340,8 +342,8 @@ export function parse(input: string): Clause[] {
         result.push({
           text,
           repeat: n,
-          measure: amount ? Number(amount[1] ?? amount[3]) : undefined,
-          unit: amount?.[2] ?? amount?.[4],
+          measure: amount?.measure,
+          unit: amount?.unit,
           ...(task ? { routine: task, label: 'label' in task ? task.label : labels[task.kind] } : {}),
           ...(avoid ? { avoid: avoid[1] as Color } : {}),
         })
@@ -351,15 +353,6 @@ export function parse(input: string): Clause[] {
   if (result.length > 12 || rounds * result.reduce((a, b) => a + b.repeat, 0) > 24)
     throw new Error('Use at most 12 steps or 24 total actions.')
   return rounds === 1 ? result : Array.from({ length: rounds }, () => result).flat()
-}
-
-export function meters(n: number, unit: string) {
-  if (unit === 'mm' || unit.startsWith('milli')) return n / 1000
-  if (unit.startsWith('c')) return n / 100
-  if (unit.startsWith('f')) return n * 0.3048
-  if (unit.startsWith('inch')) return n * 0.0254
-  if (unit === 'm' || unit.startsWith('met')) return n
-  throw Error('Use a distance in meters, centimeters, millimeters, feet or inches.')
 }
 
 export function lengthOf({ measure: n, unit }: Clause, step: number, robot: Robot, lateral: boolean) {

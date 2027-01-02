@@ -7,7 +7,9 @@ export type Demonstration = { joints: string[]; neutral: number[]; poses: Snapsh
 export type Movement = { seconds: number; channels: number; trajectory: Float32Array }
 
 const samples = 129,
-  centers = 48
+  centers = 48,
+  fitSteps = 2 * (samples - 1),
+  minWeight = 1e-12
 export const maxPoses = 10
 const configurations: Record<string, { joints: string[]; neutral: number[]; limits: number[][] }> =
   jointSpecs
@@ -59,12 +61,33 @@ export function solve(rows: Float64Array[]) {
 }
 
 function basis(phase: number) {
-  const x = Float64Array.from({ length: centers }, (_, i) =>
-    Math.exp(-0.5 * ((phase * (centers - 1) - i) / 0.88) ** 2),
-  )
-  const total = x.reduce((a, b) => a + b, 0)
-  return x.map((v) => v / total)
+  const x = new Float64Array(centers)
+  let total = 0
+  for (let i = 0; i < centers; i++) {
+    x[i] = Math.exp(-0.5 * ((phase * (centers - 1) - i) / 0.88) ** 2)
+    total += x[i]
+  }
+  for (let i = 0; i < centers; i++) x[i] /= total
+  return x
 }
+
+// All demonstrations share the same phase grid. Every second row is an output sample.
+function prepareFit() {
+  const features = Array.from({ length: fitSteps + 1 }, (_, k) => basis(k / fitSteps))
+  const gram = Array.from({ length: centers }, (_, i) => {
+    const row = new Float64Array(centers)
+    row[i] = 0.0005
+    return row
+  })
+  for (const x of features) {
+    for (let r = 0; r < centers; r++) {
+      if (x[r] < minWeight) continue
+      for (let c = 0; c < centers; c++) gram[r][c] += x[r] * x[c]
+    }
+  }
+  return { features, gram }
+}
+let fitCache: ReturnType<typeof prepareFit> | undefined
 
 /** Fit a joint-space movement primitive to a small demonstration via ridge
  * regression. Shared normalized radial basis functions keep all joints in phase.
@@ -73,13 +96,16 @@ export function fitMovement(d: Demonstration): Movement {
   const channels = d.neutral.length
   const poses = [...d.poses, { targets: d.neutral, seconds: 0.85 }]
   const seconds = poses.reduce((v, p) => v + p.seconds, 0)
-  const gram = Array.from({ length: centers }, (_, i) => {
+  const { features, gram } = (fitCache ??= prepareFit())
+  // solve overwrites both halves of the augmented matrix. Keep the cached rows intact.
+  const rows = gram.map((prefix) => {
     const row = new Float64Array(centers + channels)
-    row[i] = 0.0005
+    row.set(prefix)
     return row
   })
-  for (let k = 0; k < 257; k++) {
-    const f = k / 256
+  const target = new Float64Array(channels)
+  for (let k = 0; k < features.length; k++) {
+    const f = k / fitSteps
     let time = f * seconds,
       from = d.neutral,
       i = 0
@@ -87,23 +113,27 @@ export function fitMovement(d: Demonstration): Movement {
       time -= poses[i].seconds
       from = poses[i++].targets
     }
-    const x = basis(f),
+    const x = features[k],
+      to = poses[i].targets,
       t = ease(clamp(time / (poses[i].seconds * 0.82), 0, 1))
-    const target = poses[i].targets.map((v, j) => from[j] + (v - from[j]) * t - d.neutral[j])
+    for (let j = 0; j < channels; j++) target[j] = from[j] + (to[j] - from[j]) * t - d.neutral[j]
     for (let r = 0; r < centers; r++) {
-      if (x[r] < 1e-12) continue
-      for (let c = 0; c < centers; c++) gram[r][c] += x[r] * x[c]
-      for (let c = 0; c < channels; c++) gram[r][centers + c] += x[r] * target[c]
+      if (x[r] < minWeight) continue
+      const row = rows[r]
+      for (let c = 0; c < channels; c++) row[centers + c] += x[r] * target[c]
     }
   }
-  solve(gram)
+  solve(rows)
   const trajectory = new Float32Array(samples * channels)
-  for (let k = 0; k < samples; k++) {
-    const x = basis(k / (samples - 1))
-    for (let j = 0; j < channels; j++) {
-      const y = x.reduce((v, z, i) => v + z * gram[i][centers + j], d.neutral[j])
-      const values = poses.map((p) => p.targets[j])
-      trajectory[k * channels + j] = clamp(y, Math.min(...values), Math.max(...values))
+  for (let j = 0; j < channels; j++) {
+    const values = poses.map((p) => p.targets[j])
+    const low = Math.min(...values),
+      high = Math.max(...values)
+    for (let k = 0; k < samples; k++) {
+      const x = features[2 * k]
+      let y = d.neutral[j]
+      for (let i = 0; i < centers; i++) y += x[i] * rows[i][centers + j]
+      trajectory[k * channels + j] = clamp(y, low, high)
     }
   }
   return { trajectory, seconds, channels }

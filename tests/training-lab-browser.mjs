@@ -1,28 +1,17 @@
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { chromium } from 'playwright'
-import { AxeBuilder } from '@axe-core/playwright'
-import { preview } from '../scripts/preview.mjs'
-const server = await preview()
-const url = server.resolvedUrls.local[0]
-const origin = new URL(url).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-const errors = []
-const computeRequests = []
-try {
-  const ctx = await browser.newContext({ viewport: { width: 1230, height: 900 }, acceptDownloads: true })
-  await ctx.route('**/*', (route) => {
-    const u = new URL(route.request().url())
-    if (u.origin === origin || ['blob:', 'data:'].includes(u.protocol)) return route.continue()
-    errors.push('external request ' + u.href)
-    return route.abort()
-  })
-  const page = await ctx.newPage()
+import { downloadJson, withOfflinePage } from './offline-page.mjs'
+import { assertAccessible } from './g1-browser-checks.mjs'
+import { checkDiagram } from './measured-run.mjs'
+
+const options = {
+  viewport: { width: 1230, height: 900 },
+  acceptDownloads: true,
+  chromeExecutable: process.env.CHROME_EXECUTABLE,
+}
+await withOfflinePage(options, async ({ page, url, errors, browser }) => {
+  const computeRequests = []
   await page.addInitScript(() => {
     window.__labGpuProbe = { supported: Boolean(navigator.gpu?.requestAdapter), calls: 0, wrapped: false }
     if (navigator.gpu?.requestAdapter) {
@@ -43,10 +32,6 @@ try {
     if (/\.(onnx|wasm)(?:$|\?)/i.test(r.url()) || /runtime\/.*worker|\/api\/(train|gpu)/i.test(r.url()))
       computeRequests.push(r.url())
   })
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('response', (r) => {
-    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
-  })
   await page.goto(url + 'training')
   await page.getByRole('heading', { name: 'Train. Measure. Repeat.' }).waitFor()
   assert.match(await page.title(), /Training lab/i)
@@ -63,9 +48,7 @@ try {
   await page.getByLabel('Parallel worlds').fill('65')
   assert.equal(await page.getByRole('button', { name: 'Download Colab notebook' }).isDisabled(), true)
   await page.getByLabel('Parallel worlds').fill('4')
-  const download = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Download Colab notebook' }).click()
-  const nb = JSON.parse(await readFile(await (await download).path(), 'utf8'))
+  const nb = await downloadJson(page, page.getByRole('button', { name: 'Download Colab notebook' }))
   assert.ok(nb.cells.some((c) => c.source.join('').includes('"--worlds","4"')))
   await page.getByLabel('Load config').setInputFiles({
     name: 'bad.json',
@@ -92,11 +75,9 @@ try {
     buffer: Buffer.from('checkpoint bytes'),
   })
   await page.getByRole('status').filter({ hasText: 'Checkpoint fingerprinted only' }).waitFor()
-  await page.locator('img[src="/runtime/diagrams/training-lab.svg"]').evaluate((img) => img.decode())
-  const diagram = await (await fetch(url + 'media/diagrams/training-lab.excalidraw')).json()
-  assert.equal(diagram.type, 'excalidraw')
-  assert.ok(diagram.elements.some((e) => e.type === 'arrow'))
-  assert.ok(diagram.elements.some((e) => e.type === 'text'))
+  const diagram = (scope, name, types) =>
+    checkDiagram(scope.locator('img[src="/runtime/diagrams/' + name + '.svg"]'), url, name, types)
+  await diagram(page, 'training-lab')
   // The evidence ladder is read-only and includes actual failed GPU outcomes.
   const research = page.getByRole('region', { name: 'Evidence before promotion' })
   await research.getByLabel('Filter research by task').selectOption({ label: 'Volleyball' })
@@ -109,9 +90,10 @@ try {
   assert.match(values, /0\/32/)
   assert.match(values, /32\/32/)
   assert.match(values, /61,440/)
-  const evidenceDownload = page.waitForEvent('download')
-  await research.getByRole('button', { name: 'Export evidence dossier' }).click()
-  const evidenceDossier = JSON.parse(await readFile(await (await evidenceDownload).path(), 'utf8'))
+  const evidenceDossier = await downloadJson(
+    page,
+    research.getByRole('button', { name: 'Export evidence dossier' }),
+  )
   assert.equal(evidenceDossier.entry.id, 'volley-ppo')
   assert.equal(evidenceDossier.releaseEligible, false)
   assert.equal(evidenceDossier.sourceCommit, '8943bbeeb29bd18e0be733cba9704318a1c75f54')
@@ -146,10 +128,7 @@ try {
   await research.getByText('No recorded entries match these filters.').waitFor()
   await research.getByLabel('Filter research by task').selectOption('all')
   await research.getByLabel('Filter research by runtime').selectOption('all')
-  await research.locator('img[src="/runtime/diagrams/research-ladder.svg"]').evaluate((img) => img.decode())
-  const researchDiagram = await (await fetch(url + 'media/diagrams/research-ladder.excalidraw')).json()
-  assert.equal(researchDiagram.type, 'excalidraw')
-  assert.ok(researchDiagram.elements.some((e) => e.type === 'arrow'))
+  await diagram(research, 'research-ladder', ['arrow'])
   const recovery = page.getByRole('region', { name: 'Same reset task, different bodies' })
   assert.match(await recovery.locator('.recovery-overview').innerText(), /52\/52/)
   assert.match(await recovery.locator('.recovery-table').innerText(), /6\/13/)
@@ -159,9 +138,10 @@ try {
   assert.match(await recovery.locator('.research-meta').innerText(), /WASM fails strict gate/)
   assert.match(await recovery.locator('.research-meta').innerText(), /Parity passes/)
   assert.match(await recovery.locator('.recovery-case').innerText(), /native ground; WASM ground/)
-  const recoveryDownload = page.waitForEvent('download')
-  await recovery.getByRole('button', { name: 'Export selected recovery evidence' }).click()
-  const selectedRecovery = JSON.parse(await readFile(await (await recoveryDownload).path(), 'utf8'))
+  const selectedRecovery = await downloadJson(
+    page,
+    recovery.getByRole('button', { name: 'Export selected recovery evidence' }),
+  )
   assert.equal(selectedRecovery.model.id, 'spot-ppo')
   assert.equal(selectedRecovery.selected.id, 'axis-back')
   assert.equal(selectedRecovery.selected.native.qualified, false)
@@ -177,19 +157,9 @@ try {
   assert.equal(selectedRecovery.reports.length, 5)
   await recovery.getByLabel('Recovery benchmark body').selectOption('g1-official')
   assert.match(await recovery.locator('.research-meta').innerText(), /Native passes strict gate/)
-  await recovery
-    .locator('img[src="/runtime/diagrams/embodiment-recovery-benchmark.svg"]')
-    .evaluate((img) => img.decode())
-  const recoveryDiagram = await (
-    await fetch(url + 'media/diagrams/embodiment-recovery-benchmark.excalidraw')
-  ).json()
-  assert.equal(recoveryDiagram.type, 'excalidraw')
-  const desktopAxe = (await new AxeBuilder({ page }).analyze()).violations
-  assert.deepEqual(
-    desktopAxe.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.target) })),
-    [],
-  )
-  await page.getByRole('button', { name: 'Toggle color theme' }).click()
+  await diagram(recovery, 'embodiment-recovery-benchmark', [])
+  const desktopAxe = await assertAccessible(page)
+  await page.getByRole('button', { name: /Switch to (dark|light) mode/ }).click()
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
   await page.setViewportSize({ width: 390, height: 844 })
   assert.ok(
@@ -203,11 +173,7 @@ try {
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     'Narrow mobile research width',
   )
-  const mobileAxe = (await new AxeBuilder({ page }).analyze()).violations
-  assert.deepEqual(
-    mobileAxe.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.target) })),
-    [],
-  )
+  const mobileAxe = await assertAccessible(page)
   const gpuProbe = await page.evaluate(() => window.__labGpuProbe)
   assert.equal(gpuProbe.calls, 0)
   assert.deepEqual(computeRequests, [])
@@ -269,7 +235,4 @@ try {
   console.log(
     'Training lab static Next route, true evidence, export, invalid import, matching pair, checkpoint hash, diagram, research filters, frozen provenance, dossier and hash, cross-body benchmark, actual failed case, selected-case export, desktop/mobile Axe and width verified.',
   )
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

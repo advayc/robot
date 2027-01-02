@@ -4,7 +4,7 @@ The [qualified close physical transfer](g1-basketball-pass.md) is extended into 
 
 After the first measured catch, the actual B player holds the ball while both robots reposition their arm servos for 0.8 physical seconds. The role-swapped sender then physically releases the same ball to A. The receiver-only pose/timing calibration used 32 nominal physical CEM rollouts through the entire first and return sequence; 23 of those met the preliminary two-way transfer gate. The original first transfer is unchanged. A preliminary same-parameter return had real capture but touched the wrist-pitch linkage for 118 ticks, so it was rejected rather than enlarging the permitted contact geometry. The selected catch parameters avoid these contacts, with original force-limited servos and strict physical gates.
 
-[Editable Excalidraw control diagram](diagrams/g1-basketball-reciprocal.excalidraw) · [Return controller](../public/arena/g1-basketball-reciprocal.json)
+[Editable Excalidraw control diagram](../public/media/diagrams/g1-basketball-reciprocal.excalidraw) · [Return controller](../public/arena/g1-basketball-reciprocal.json)
 
 ## Native and actual WASM independent results
 

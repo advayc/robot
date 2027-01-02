@@ -42,7 +42,7 @@ test('official learned G1 voluntarily clears passive foam dodgeball lane with re
       for (const move of [false, true]) {
         world.reset(c, move)
         const launch = world.launchState
-        assert.deepEqual(launch.position, [c.startX, c.laneY, .0889])
+        assert.deepEqual(launch.position, [c.startX, c.laneY, 0.0889])
         assert.deepEqual(launch.velocity, [-c.rollSpeed, 0, 0])
         for (let tick = 0; tick < 250; tick++) {
           assert.equal(await world.step(), true)

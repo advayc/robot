@@ -1,7 +1,5 @@
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
-import * as ort from 'onnxruntime-web/wasm'
-import ortBinary from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
+import { loadMujoco } from '../../browser/mujoco'
+import type * as ort from 'onnxruntime-web/wasm'
 import {
   ASSETS,
   loadExact,
@@ -18,17 +16,18 @@ import {
 import { createRally } from './rally.js'
 import { createSideOnPhysics } from './physics.js'
 import type { Service } from './match'
+type Attempt = Extract<WorkerCommand, { attempt: number }>
 const ctx = self as unknown as {
   postMessage: (value: WorkerReply, transfer?: Transferable[]) => void
   onmessage: (ev: MessageEvent<WorkerCommand>) => void
-  location: Location
 }
-ort.env.wasm.numThreads = 1
-ort.env.wasm.proxy = false
-ort.env.wasm.wasmPaths = { wasm: new URL(ortBinary, ctx.location.href).href }
 const send = (value: WorkerReply) => ctx.postMessage(value),
   delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, ms)))
+// Both courts need the equipment geometry. Only a free grip needs inference.
+const actor: { run?: ort.InferenceSession['run'] } = {}
+const runtime: { Tensor?: typeof ort.Tensor } = {}
 let physics: ReturnType<typeof createSideOnPhysics> | undefined,
+  waiting: Attempt | undefined,
   rally: ReturnType<typeof createRally>,
   snapshot: ReturnType<ReturnType<typeof createRally>['snapshot']>,
   point: ReturnType<ReturnType<typeof createRally>['run']> | undefined,
@@ -120,21 +119,17 @@ function message() {
 }
 async function init(service?: Service) {
   if (initialized) return
-  const [court, xml, contractBytes, actorBytes, engine] = await Promise.all([
+  const [court, xml, contractBytes, engine] = await Promise.all([
     loadExact('/arena/side-on-badminton/rally.xml', ASSETS.rally),
     loadExact('/arena/side-on-badminton/g1-side-on-badminton.xml', ASSETS.xml),
     loadExact('/arena/side-on-badminton/g1-side-on-badminton.json', ASSETS.contract),
-    loadExact('/policies/unitree-g1/velocity.onnx', ASSETS.actor),
-    load({ locateFile: (p: string) => (p.endsWith('.wasm') ? binary : p) }),
+    loadMujoco(),
   ])
   const contract = JSON.parse(new TextDecoder().decode(contractBytes)) as Contract
   cases = validateContract(contract)
-  const actor = await ort.InferenceSession.create(actorBytes, { executionProviders: ['wasm'] })
-  if (actor.inputNames.join() !== 'obs' || actor.outputNames.join() !== 'actions')
-    throw Error('Pinned source actor tensor ABI mismatch')
   const m = engine.MjModel.from_xml_string(new TextDecoder().decode(xml)),
     d = new engine.MjData(m)
-  physics = createSideOnPhysics(engine, m, d, contract, actor, ort)
+  physics = createSideOnPhysics(engine, m, d, contract, actor, runtime)
   initialized = true
   const meta = physics.renderMeta()
   rally = createRally(engine, new TextDecoder().decode(court))
@@ -150,6 +145,36 @@ async function init(service?: Service) {
   })
   emitPoint()
   status('ready', message())
+}
+// Keep the command pump free for rallies during the download. Only the latest
+// forehand can resume, and only if no other drill has replaced it.
+async function loadActor(c: Attempt) {
+  if (waiting) {
+    waiting = c
+    return
+  }
+  waiting = c
+  let bytes
+  try {
+    bytes = await loadExact('/policies/unitree-g1/velocity.onnx', ASSETS.actor)
+    const [{ loadG1Session }, { Tensor }] = await Promise.all([
+      import('../../browser/g1-actor'),
+      import('onnxruntime-web/wasm'),
+    ])
+    const session = await loadG1Session(bytes)
+    runtime.Tensor = Tensor
+    actor.run = session.run.bind(session)
+  } catch (e) {
+    send({
+      type: 'forehand-error',
+      attempt: waiting.attempt,
+      restart: !!bytes,
+      message: e instanceof Error ? e.message : String(e),
+    })
+  }
+  const latest = waiting
+  waiting = undefined
+  if (actor.run && latest.attempt === attempt) enqueue(latest)
 }
 async function command(c: WorkerCommand) {
   if (c.type === 'init') {
@@ -186,6 +211,11 @@ async function command(c: WorkerCommand) {
       if (running) point = rally.run(options, 120, true)
       emitPoint()
       status(running ? 'running' : 'ready', message())
+      return
+    }
+    if (!actor.run) {
+      running = false
+      void loadActor(c)
       return
     }
     const feed = (prepared[c.index] ??= await physics.prepare(cases[c.index]))
@@ -292,7 +322,8 @@ async function pump() {
     looping = false
   }
 }
-ctx.onmessage = ({ data }) => {
+function enqueue(data: WorkerCommand) {
   pending.push(data)
   void pump()
 }
+ctx.onmessage = ({ data }) => enqueue(data)

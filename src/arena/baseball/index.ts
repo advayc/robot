@@ -17,6 +17,9 @@ export class Practice implements SportGame {
   readonly players: AthletePose[] = []
   readonly score: [number, number] = [0, 0]
   winner: Side | null = null
+  get decided() {
+    return this.score.includes(3)
+  }
   clock = 0
   phase = ''
   detail = ''
@@ -130,7 +133,7 @@ export class Practice implements SportGame {
           this.detail = mph(this.speed) + ' pitch · ' + result
         }
       } else if (this.turn - this.result >= (this.flight.impact ? 180 : 126)) {
-        if (this.score.includes(3)) this.winner = this.score[0] === 3 ? 0 : 1
+        if (this.decided) this.winner = this.score[0] === 3 ? 0 : 1
         else {
           this.turn = 0
           this.prepare()

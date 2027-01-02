@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import type { MjData, MjModel } from '@mujoco/mujoco'
 import type { Engine } from '../../sim/physics'
+import { courtDownload } from '../download'
 import { canvasTexture, setGeomRotation, geometry, flatLine } from '../view'
 import { maple, courtWalls } from './court'
 import { BasketNet } from './net'
@@ -61,7 +62,9 @@ export function ballSkin() {
   })
 }
 export async function loadG1Visual(bytes: Uint8Array, spec: G1Visual, part: 'g1' | 'g1-hands' = 'g1') {
-  const hash = await crypto.subtle.digest('SHA-256', new Uint8Array(bytes).buffer)
+  // Parse the same snapshot that passed verification, including for sliced views.
+  const glb = new Uint8Array(bytes).buffer
+  const hash = await crypto.subtle.digest('SHA-256', glb)
   const digest = Array.from(new Uint8Array(hash), (x) => x.toString(16).padStart(2, '0')).join('')
   const [links, triangles] = part === 'g1' ? [30, 393270] : [16, 338868]
   if (
@@ -71,8 +74,25 @@ export async function loadG1Visual(bytes: Uint8Array, spec: G1Visual, part: 'g1'
   )
     throw new Error('G1 visual asset is incompatible.')
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-  return (await loader.parseAsync(new Uint8Array(bytes).buffer, '')).scene
+  return (await loader.parseAsync(glb, '')).scene
 }
+export function loadLinks(part: 'g1' | 'g1-hands' = 'g1') {
+  const path = '/embodiments/' + part
+  return courtDownload(async (options) => {
+    const [json, mesh] = await Promise.all([
+      fetch(path + '.json', options),
+      fetch(path + '.glb', options),
+    ])
+    if (!json.ok || !mesh.ok) throw Error('Could not load the Unitree G1 model.')
+    const [manifest, bytes]: [G1Visual, ArrayBuffer] = await Promise.all([
+      json.json(),
+      mesh.arrayBuffer(),
+    ])
+    const visual = await loadG1Visual(new Uint8Array(bytes), manifest, part)
+    return { part, visual, manifest }
+  })
+}
+
 // The visual export has an open bezel where the sensor module sits.
 // Fit a smoked lens and two recessed cameras in the torso's local frame.
 export function addVisor(torso: T.Group) {

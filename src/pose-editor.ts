@@ -110,7 +110,7 @@ export class PoseEditor {
     }
     if (this.draft || !this.world) return
     this.draft = this.world.sandbox()
-    this.playback = new Playback(this.draft)
+    this.playback = new Playback(this.draft, this.stage.requestFrame)
     this.move()
   }
   private close() {

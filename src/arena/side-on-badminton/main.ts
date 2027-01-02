@@ -1,17 +1,17 @@
 import './side-on-badminton.css'
 import '../../site/shell'
+import { courtFailed, mountCoach } from '../coach'
 import { SideOnBadmintonView, type BadmintonCamera } from './renderer'
 import { RallyPlayback } from './playback'
 import { initTraining } from './training'
 import { feedSeed } from './training-loop'
 import { DRILLS } from './rally.js'
 import { SinglesGame, names, type Service } from './match'
-import type { Drill, Policy, Frame, WorkerCommand, WorkerReply, RenderMeta } from './contract'
+import type { Policy, Frame, WorkerCommand, WorkerReply, RenderMeta } from './contract'
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById('bd-' + id) as T
 const feed = el<HTMLSelectElement>('feed'),
   mode = el<HTMLSelectElement>('mode'),
   slow = el<HTMLInputElement>('slow'),
-  command = el<HTMLInputElement>('command'),
   canvas = el<HTMLCanvasElement>('canvas')
 const cameras: BadmintonCamera[] = [
   'wide',
@@ -24,12 +24,15 @@ const cameras: BadmintonCamera[] = [
   'shuttle',
   'grip-camera',
 ]
-const buttons = ['start', 'pause', 'reset', 'command-run'].map((id) => el<HTMLButtonElement>(id))
+const buttons = ['start', 'pause', 'reset'].map((id) => el<HTMLButtonElement>(id))
 const replay = el<HTMLButtonElement>('replay')
 let view: SideOnBadmintonView | undefined,
   worker: Worker | undefined,
+  replacement: Worker | undefined,
   lastFrame: Frame | undefined,
   ready = false,
+  restartForForehand = false,
+  startWhenReady = false,
   running = false,
   paused = false,
   recorded = false,
@@ -48,6 +51,18 @@ let view: SideOnBadmintonView | undefined,
   orange = 0,
   round = 0
 const playback = new RallyPlayback()
+let drawRequest: number | undefined
+function requestDraw() {
+  if (drawRequest === undefined) drawRequest = requestAnimationFrame(draw)
+}
+function draw(now: number) {
+  const pose = running && !paused && playback.sample(now, replaying || slow.checked ? 0.5 : 1)
+  if (pose) view?.update(pose.a, pose.b, pose.fraction, pose.passed)
+  const cameraMoving = view?.render(now)
+  // Coalesce invalidations from the pose and camera into this draw.
+  drawRequest = undefined
+  if (pose || cameraMoving) requestDraw()
+}
 const chosen = () => (game ? 'rally' : DRILLS.find((name) => name === mode.value))
 function selectMode(value: string) {
   mode.value = value
@@ -104,27 +119,51 @@ function setButtons() {
   mode.disabled = !ready || (running && !game)
   el<HTMLInputElement>('trail').disabled = !ready
   for (const camera of cameras) el<HTMLButtonElement>(camera).disabled = !ready
-  command.disabled = buttons[3].disabled = !ready
-  buttons[0].disabled = !ready || running || (betweenPoints && paused)
+  const unavailable = displayStatus === 'error'
+  buttons[0].disabled =
+    !ready || displayStatus === 'loading' || unavailable || running || (betweenPoints && paused)
   replay.disabled = !ready || running || !recorded
   buttons[1].disabled = !running && !betweenPoints
   buttons[1].textContent = paused ? 'Resume' : 'Pause'
   buttons[2].disabled = !ready
+  buttons[2].textContent = unavailable ? 'Retry' : 'Reset'
 }
 function cancelNext() {
   window.clearTimeout(nextPoint)
   betweenPoints = false
 }
+function forehandError(err: unknown) {
+  startWhenReady = running = paused = false
+  status('error', 'Forehand unavailable')
+  el('feedback').textContent = 'Choose another drill or retry the forehand.'
+  console.warn(err)
+  setButtons()
+}
 function error(err: unknown) {
+  if (replacement) {
+    replacement.terminate()
+    replacement = undefined
+    return forehandError(err)
+  }
   cancelNext()
   running = paused = ready = false
-  status('error', 'Physics stopped')
-  el('error').hidden = false
-  el('error').textContent = err instanceof Error ? err.message : String(err)
+  courtFailed(err)
   setButtons()
 }
 function post(message: WorkerCommand) {
   if (!worker) throw Error('Actual solver not loaded')
+  // ORT remembers a failed WASM initialization for the worker's lifetime.
+  // Keep the working court until the replacement can run, even offline.
+  if (restartForForehand && 'attempt' in message) {
+    if (!message.drill) {
+      worker.postMessage({ type: 'pause' })
+      replacement ??= createWorker()
+      replacement.postMessage(message)
+      return
+    }
+    replacement?.terminate()
+    replacement = undefined
+  }
   worker.postMessage(message)
 }
 function start(isReplay = false) {
@@ -162,7 +201,7 @@ function reset(clear = false, modeChanged = false) {
   if (!ready) throw Error('Physical solver is loading')
   cancelNext()
   playback.clear()
-  running = paused = recorded = replaying = false
+  running = paused = recorded = replaying = startWhenReady = false
   if (game || modeChanged) selectMode(mode.value)
   if (clear) {
     score = attempts = blue = orange = round = 0
@@ -170,9 +209,11 @@ function reset(clear = false, modeChanged = false) {
   }
   el('feedback').textContent = ''
   seed = feedSeed(1, round)
+  const drill = chosen()
+  status('loading', drill ? 'Preparing court…' : 'Preparing forehand…')
   post({
     type: 'reset',
-    drill: chosen(),
+    drill,
     service,
     seed,
     attempt: ++attempt,
@@ -211,7 +252,10 @@ function read(frame: Frame) {
   if (frame.time === 0 || frame.finished || !running) {
     playback.clear()
     view?.update(frame)
-  } else playback.push(frame)
+  } else {
+    playback.push(frame)
+    requestDraw()
+  }
   const r = frame.result
   el('time').textContent = frame.time.toFixed(2) + ' s'
   if (frame.wallSeconds > 0.15) {
@@ -302,37 +346,9 @@ for (const camera of cameras)
   el(camera).addEventListener('click', () => {
     view?.setCamera(camera)
   })
-el('coach').addEventListener('submit', (ev) => {
-  ev.preventDefault()
-  safely(() => {
-    const c = command.value
-      .toLowerCase()
-      .trim()
-      .replace(/[.!?]+$/, '')
-      .replace(/\s+/g, ' ')
-    if (DRILLS.includes(c as Drill) || c === 'game' || c === 'quick' || c === 'start') {
-      if (running) throw Error('Finish or reset this point.')
-      if (c !== 'start' && c !== mode.value) selectMode(c)
-      start()
-    } else if (['return', 'return the shuttle', 'hit the shuttle'].includes(c)) {
-      if (running) throw Error('Finish or reset the current return.')
-      selectMode('active')
-      start()
-    } else if (['passive', 'passive control'].includes(c)) {
-      if (running) throw Error('Finish or reset the current return.')
-      selectMode('passive')
-      start()
-    } else if (c === 'pause' || c === 'resume') {
-      if ((c === 'pause' && paused) || (c === 'resume' && !paused))
-        throw Error('Already ' + (paused ? 'paused' : 'running'))
-      pause()
-    } else if (c === 'reset' || c === 'new session') reset(c === 'new session')
-    else throw Error('Try game, rally, a shot name, return, pause, resume or reset.')
-    el('feedback').textContent = ''
-  })
-})
 async function onReady(meta: RenderMeta, labels: string[]) {
   view = await SideOnBadmintonView.create(canvas, meta)
+  view.onInvalidate = requestDraw
   for (const [i, label] of labels.entries()) {
     const option = document.createElement('option')
     option.value = String(i)
@@ -347,27 +363,49 @@ async function onReady(meta: RenderMeta, labels: string[]) {
     reset(true, true)
   }
   if (lastFrame) view.update(lastFrame)
-  status('ready', game ? serviceLabel(game.service) : 'Ready to rally')
+  mountCoach('side-on-badminton', {
+    running: () => (running || betweenPoints) && !paused,
+    reviewing: () => replaying && running,
+    newSession: () => reset(true),
+    call(command) {
+      if (command.sport !== 'side-on-badminton') throw Error('Choose a badminton shot.')
+      if (running || (betweenPoints && paused)) throw Error('Finish or reset this point first.')
+      const changed = mode.value !== command.mode
+      if (changed) {
+        if (betweenPoints) throw Error('Reset the game before changing drills.')
+        selectMode(command.mode)
+      }
+      if (!chosen() && (changed || displayStatus === 'loading' || displayStatus === 'error')) {
+        reset()
+        startWhenReady = true
+      } else start()
+      return mode.selectedOptions[0].text + '.'
+    },
+  })
+  if (game) status('ready', serviceLabel(game.service))
   setButtons()
-  const draw = (now: number) => {
-    const pose = running && !paused && playback.sample(now, replaying || slow.checked ? 0.5 : 1)
-    if (pose) view?.update(pose.a, pose.b, pose.fraction, pose.passed)
-    view?.render(now)
-    requestAnimationFrame(draw)
-  }
-  requestAnimationFrame(draw)
+  requestDraw()
 }
-try {
-  worker = new Worker('/runtime/side-on-badminton-worker.js', {
+function createWorker() {
+  const solver = new Worker('/runtime/side-on-badminton-worker.js', {
     type: 'module',
     name: 'g1-side-on-badminton-physical-solver',
   })
-  worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
+  solver.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
+    if (solver !== worker && solver !== replacement) return
+    if (data.type === 'forehand-error' && data.restart) restartForForehand = true
     // A previous feed can still be preparing when the next return starts.
     if ('attempt' in data && data.attempt !== attempt) return
     if (data.type === 'error') error(data.message)
-    else if (data.type === 'ready') void onReady(data.meta, data.labels).catch(error)
-    else if (data.type === 'frame') read(data.frame)
+    else if (data.type === 'forehand-error') forehandError(data.message)
+    else if (data.type === 'ready') {
+      if (solver === replacement) {
+        worker?.terminate()
+        worker = solver
+        replacement = undefined
+        restartForForehand = false
+      } else void onReady(data.meta, data.labels).catch(error)
+    } else if (data.type === 'frame') read(data.frame)
     else if (data.type === 'status') {
       if (data.state === 'running') {
         running = true
@@ -383,7 +421,15 @@ try {
           if (document.hidden) paused = true
           else nextPoint = window.setTimeout(() => safely(start), 2000)
         }
-      } else if (data.state === 'ready' && ready) running = paused = false
+      } else if (data.state === 'ready' && ready) {
+        running = paused = false
+        if (startWhenReady) {
+          startWhenReady = false
+          start()
+          if (document.hidden) pause()
+          return
+        }
+      }
       if (ready || displayStatus !== 'loading') {
         if (replaying && data.state === 'running') status(data.state, 'Slow replay')
         else if (replaying && data.state === 'finished') status(data.state, 'Replay complete')
@@ -397,8 +443,14 @@ try {
       setButtons()
     }
   }
-  worker.onerror = (ev) => error(ev.message || 'Physical worker failed')
-  post({ type: 'init', service })
+  solver.onerror = (ev) => {
+    if (solver === worker || solver === replacement) error(ev.message || 'Physical worker failed')
+  }
+  solver.postMessage({ type: 'init', service } satisfies WorkerCommand)
+  return solver
+}
+try {
+  worker = createWorker()
   setButtons()
 } catch (e) {
   error(e)
@@ -406,6 +458,8 @@ try {
 window.addEventListener('pagehide', (event) => {
   if (event.persisted) return
   cancelNext()
+  if (drawRequest !== undefined) cancelAnimationFrame(drawRequest)
   worker?.terminate()
+  replacement?.terminate()
   view?.dispose()
 })

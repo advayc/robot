@@ -3,8 +3,10 @@
  * attachments or state writes after an explicit reset. Ball-relative command
  * control uses privileged simulation state, not a trained soccer policy. */
 import type { Engine } from '../../sim/physics'
-import type { MjData, MjModel } from '@mujoco/mujoco'
-import { rotation, type OfficialPolicy } from '../learned-g1/world'
+import { sha256 } from '../../model/locomotion-contract'
+import type { OfficialPolicy } from '../learned-g1/world'
+import { G1Controller, countSwings, local, rotation, tilt, type Infer } from '../learned-g1/controller'
+
 export type SoccerMode = 'neutral' | 'short-pass' | 'close-dribble'
 export type SoccerCase = { x: number; y: number; yaw?: number; knee?: number }
 export type SoccerPlan = {
@@ -25,16 +27,7 @@ export type SoccerPlan = {
 const expect: (v: unknown, message: string) => asserts v = (v, message) => {
   if (!v) throw new Error('Soccer: ' + message)
 }
-const digest = async (b: Uint8Array) =>
-  Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(b).buffer)), (v) =>
-    v.toString(16).padStart(2, '0'),
-  ).join('')
 const clip = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x))
-const local = (r: number[], v: number[]) => [
-  r[0] * v[0] + r[3] * v[1] + r[6] * v[2],
-  r[1] * v[0] + r[4] * v[1] + r[7] * v[2],
-  r[2] * v[0] + r[5] * v[1] + r[8] * v[2],
-]
 export async function verifySoccer(
   raw: unknown,
   xml: Uint8Array,
@@ -48,13 +41,13 @@ export async function verifySoccer(
   )
   expect(
     p.physicsSha256 === '520feb0e20fe2fd276a825a7e810575eabea8200f25977d99e5fc2f0d90bd8b9' &&
-      (await digest(xml)) === p.physicsSha256,
+      (await sha256(xml)) === p.physicsSha256,
     'exact independently calibrated soccer model',
   )
   expect(
     p.sourcePhysicsSha256 === official.modelSha256 &&
       p.actorSha256 === official.onnxSha256 &&
-      (await digest(onnx)) === official.onnxSha256,
+      (await sha256(onnx)) === official.onnxSha256,
     'exact attributed Unitree actor and original training model',
   )
   expect(
@@ -113,23 +106,10 @@ export type SoccerReadings = {
   ballAhead: number
   ballLateral: number
 }
-export class SoccerWorld {
-  readonly m: MjModel
-  readonly d: MjData
-  readonly bodies = new Map<string, number>()
+export class SoccerWorld extends G1Controller {
   readonly ballGeom: number
-  private floor: number
-  private feet: number[][]
-  private q: number
-  private v: number
-  private qadr: number[]
-  private vadr: number[]
-  private order: number[]
-  private ticks = 0
-  private epoch = 0
-  private phase = 0
-  private last = new Float32Array(29)
-  private prior = [false, false]
+  private readonly qBall: number
+  private readonly vBall: number
   private lastTouch = -999
   private firstRoot: number[] = []
   private firstBall: number[] = []
@@ -137,43 +117,29 @@ export class SoccerWorld {
   private other = new Set<string>()
   mode: SoccerMode = 'short-pass'
   constructor(
-    private engine: Engine,
+    engine: Engine,
     xml: string,
     readonly plan: SoccerPlan,
     readonly official: OfficialPolicy,
-    private infer: (obs: Float32Array) => Promise<Float32Array>,
+    infer: Infer,
   ) {
-    this.m = engine.MjModel.from_xml_string(xml)
-    this.d = new engine.MjData(this.m)
+    super(engine, xml, official, infer, expect)
     const m = this.m
-    const id = (kind: number, name: string) => {
-      const j = engine.mj_name2id(m, kind, name)
-      expect(j >= 0, name)
-      return j
-    }
-    this.ballGeom = id(5, 'soccer_ball')
-    this.floor = id(5, 'floor')
-    const ballJoint = id(3, 'soccer_ball_free')
-    this.q = m.jnt_qposadr[ballJoint]
-    this.v = m.jnt_dofadr[ballJoint]
-    this.feet = ['left', 'right'].map((s) =>
-      Array.from({ length: 7 }, (_, i) => id(5, s + '_foot' + (i + 1) + '_collision')),
-    )
-    const jids = official.jointNames.map((n) => id(3, n))
-    this.qadr = jids.map((i) => m.jnt_qposadr[i])
-    this.vadr = jids.map((i) => m.jnt_dofadr[i])
-    this.order = Array.from({ length: 29 }, (_, i) => jids.indexOf(m.actuator_trnid[2 * i]))
     try {
+      this.ballGeom = engine.mj_name2id(m, 5, 'soccer_ball')
+      const joint = engine.mj_name2id(m, 3, 'soccer_ball_free')
+      this.qBall = m.jnt_qposadr[joint]
+      this.vBall = m.jnt_dofadr[joint]
       expect(
         m.nq === 43 &&
           m.nv === 41 &&
-          m.nu === 29 &&
           m.neq === 0 &&
-          m.opt.timestep === 0.005 &&
-          this.q === 36 &&
-          this.v === 35,
+          m.opt.timestep === this.modelStep &&
+          this.qBall === 36 &&
+          this.vBall === 35,
         'free robot and ball with no attachments',
       )
+      expect(this.ballGeom >= 0, 'soccer_ball')
       const b = m.geom_bodyid[this.ballGeom]
       expect(
         m.geom_size[this.ballGeom * 3] === plan.radiusM &&
@@ -184,27 +150,17 @@ export class SoccerWorld {
           Array.from(m.opt.gravity).join() === '0,0,-9.81',
         'actual gravity and mass/inertia',
       )
-      expect(
-        new Set(this.order).size === 29 &&
-          this.order.every((i) => i >= 0) &&
-          Array.from(m.actuator_forcelimited).every(Boolean),
-        'original named force-limited servo mapping',
-      )
-      for (const name of official.visualBodies) this.bodies.set(name, id(1, name))
       this.reset(plan.cases[0], 'short-pass')
     } catch (e) {
       this.dispose()
       throw e
     }
   }
-  get time() {
-    return this.ticks * 0.005
-  }
   get duration() {
     return this.mode === 'close-dribble' ? 7 : 5
   }
   get finished() {
-    return this.ticks === Math.round(this.duration / 0.005)
+    return this.ticks === Math.round(this.duration / this.modelStep)
   }
   get result() {
     return { ...this.r, otherContacts: [...this.other].sort() }
@@ -213,49 +169,41 @@ export class SoccerWorld {
     if (!this.finished || this.mode === 'neutral') return false
     const r = this.result,
       b = r.ballDisplacement,
-      dur = this.duration
-    const safe =
+      totalTicks = this.duration / this.modelStep
+    const validTouch =
       r.minHeight > 0.72 &&
       r.peakTilt < 0.18 &&
       r.forceRatio <= 1.000001 &&
       r.finalFeet.every(Boolean) &&
       r.rootSpeed < 0.05 &&
-      r.otherContacts.length === 0
+      r.otherContacts.length === 0 &&
+      r.ballFootTicks > 0 &&
+      r.ballGroundTicks >= totalTicks * 0.2
     if (this.mode === 'short-pass')
       return (
-        safe &&
-        r.ballFootTicks > 0 &&
+        validTouch &&
         b[0] >= 0.25 &&
         b[0] <= 1.5 &&
         Math.abs(b[1]) <= 0.35 &&
         r.ballPeakHeight < 0.17 &&
-        r.ballNearGroundTicks >= (dur / 0.005) * 0.93 &&
-        r.ballGroundTicks >= (dur / 0.005) * 0.2 &&
+        r.ballNearGroundTicks >= totalTicks * 0.93 &&
         r.ballFinalSpeed < 0.08
       )
-    const lane =
-      safe &&
-      r.ballFootTicks > 0 &&
-      b[0] > 0.5 &&
+    return (
+      validTouch &&
+      b[0] > 0.65 &&
       b[0] < 3 &&
       Math.abs(b[1]) < 0.45 &&
       r.ballPeakHeight < 0.145 &&
-      r.ballNearGroundTicks >= (dur / 0.005) * 0.97 &&
-      r.ballGroundTicks >= (dur / 0.005) * 0.2 &&
-      r.ballFinalSpeed < 0.5
-    return (
-      lane &&
+      r.ballNearGroundTicks >= totalTicks * 0.97 &&
+      r.ballFinalSpeed < 0.5 &&
       r.episodes.length >= 3 &&
       r.rootDisplacement[0] > 0.65 &&
-      b[0] > 0.65 &&
       r.postTouchMaxBallDistance < 0.95 &&
       r.ballAhead > 0.03 &&
       r.ballAhead < 0.65 &&
       Math.abs(r.ballLateral) < 0.28
     )
-  }
-  cancelPendingStep() {
-    this.epoch++
   }
   reset(c: SoccerCase, mode: SoccerMode) {
     expect(
@@ -263,24 +211,17 @@ export class SoccerWorld {
         this.plan.modes.includes(mode),
       'only fixed validated practice scenarios',
     )
-    this.epoch++
-    this.ticks = 0
-    this.phase = 0
-    this.last.fill(0)
-    this.prior = [false, false]
+    this.resetController(c.yaw, c.knee)
     this.lastTouch = -999
     this.other.clear()
     this.mode = mode
-    this.engine.mj_resetDataKeyframe(this.m, this.d, 0)
-    this.d.qpos.set([c.x, c.y, 0.11], this.q)
-    this.d.qvel.fill(0, this.v, this.v + 6)
-    if (c.yaw) this.d.qpos.set([Math.cos(c.yaw / 2), 0, 0, Math.sin(c.yaw / 2)], 3)
-    if (c.knee) this.d.qpos[this.qadr[this.official.jointNames.indexOf('left_knee_joint')]] += c.knee
+    this.d.qpos.set([c.x, c.y, 0.11], this.qBall)
+    this.d.qvel.fill(0, this.vBall, this.vBall + 6)
     this.engine.mj_forward(this.m, this.d)
-    const ct = this.contacts()
-    expect(ct.touch.size === 0 && ct.other.size === 0, 'initial ball free of robot contact')
-    this.firstRoot = Array.from(this.d.qpos.slice(0, 3))
-    this.firstBall = Array.from(this.d.qpos.slice(this.q, this.q + 3))
+    expect(this.contacts(this.ballGeom).hits.length === 0, 'initial ball free of robot contact')
+    const q = this.d.qpos
+    this.firstRoot = Array.from(q.subarray(0, 3))
+    this.firstBall = Array.from(q.subarray(this.qBall, this.qBall + 3))
     this.r = {
       time: 0,
       rootDisplacement: [0, 0, 0],
@@ -304,155 +245,101 @@ export class SoccerWorld {
       ballLateral: c.y,
     }
   }
-  private contacts() {
-    const f = [false, false],
-      touch = new Set<string>(),
-      other = new Set<string>()
-    let ground = false
-    const list = this.d.contact
-    try {
-      for (let i = 0; i < this.d.ncon; i++) {
-        const ct = list.get(i)!,
-          a = ct.geom1,
-          b = ct.geom2,
-          g = a === this.floor ? b : b === this.floor ? a : -1
-        for (let j = 0; j < 2; j++) if (this.feet[j].includes(g)) f[j] = true
-        if (a === this.ballGeom || b === this.ballGeom) {
-          const o = a === this.ballGeom ? b : a
-          if (o === this.floor) ground = true
-          else if (this.feet[0].includes(o)) touch.add('left')
-          else if (this.feet[1].includes(o)) touch.add('right')
-          else other.add(this.engine.mj_id2name(this.m, 5, o) || 'geom' + o)
-        }
-        ct.delete()
-      }
-    } finally {
-      list.delete()
+  private command() {
+    const seconds = this.time
+    const cmd = new Float32Array(3)
+    const end = this.mode === 'close-dribble' ? 5.2 : 2.6
+    if (
+      this.mode === 'neutral' ||
+      seconds < 0.2 ||
+      seconds >= end ||
+      (this.mode === 'short-pass' && this.r.episodes.length && this.lastTouch < this.ticks - 4)
+    )
+      return cmd
+    if (this.mode === 'short-pass') {
+      cmd[0] = 0.5
+      return cmd
     }
-    return { f, touch, other, ground }
+    // Exact slow body-local composition, measured simulation state only.
+    const q = this.d.qpos,
+      R = rotation(q, 3)
+    const dx = q[this.qBall] - q[0],
+      dy = q[this.qBall + 1] - q[1],
+      ld = local(R, [dx, dy, 0])
+    const yaw = Math.atan2(R[3], R[0]),
+      target = 0.11 - clip(0.5 * (q[this.qBall + 1] - this.firstBall[1]), -0.04, 0.04)
+    cmd[0] = ld[0] > 0.08 ? clip(0.3 + 1.6 * (ld[0] - 0.32), 0.08, 0.6) : 0
+    cmd[1] = clip(2 * (ld[1] - target), -0.2, 0.2)
+    cmd[2] = clip(-1.2 * yaw, -0.25, 0.25)
+    return cmd
   }
   async step() {
     expect(!this.finished, 'reset before repeating a completed drill')
-    const epoch = this.epoch,
-      r = this.r,
-      seconds = (this.ticks / 4) * 0.02,
-      q = this.d.qpos,
-      R = rotation(Array.from(q.slice(3, 7))),
-      cmd = new Float32Array(3)
-    const end = this.mode === 'close-dribble' ? 5.2 : 2.6
-    if (
-      this.mode !== 'neutral' &&
-      seconds >= 0.2 &&
-      seconds < end &&
-      !(this.mode === 'short-pass' && r.episodes.length && this.lastTouch < this.ticks - 4)
-    ) {
-      cmd[0] = this.mode === 'short-pass' ? 0.5 : 0.3
-      if (this.mode === 'close-dribble') {
-        // Exact slow body-local composition, measured simulation state only.
-        const dx = q[this.q] - q[0],
-          dy = q[this.q + 1] - q[1],
-          ld = local(R, [dx, dy, 0])
-        const yaw = Math.atan2(R[3], R[0]),
-          target = 0.11 - clip(0.5 * (q[this.q + 1] - this.firstBall[1]), -0.04, 0.04)
-        cmd[0] = ld[0] > 0.08 ? clip(0.3 + 1.6 * (ld[0] - 0.32), 0.08, 0.6) : 0
-        cmd[1] = clip(2 * (ld[1] - target), -0.2, 0.2)
-        cmd[2] = clip(-1.2 * yaw, -0.25, 0.25)
-      }
-    }
-    const phase = (this.phase + 0.02 / 0.6) % 1,
-      gp =
-        Math.hypot(...cmd) < 0.1 ? [0, 0] : [Math.sin(2 * Math.PI * phase), Math.cos(2 * Math.PI * phase)]
-    const obs = new Float32Array([
-      ...this.d.qvel.slice(3, 6),
-      ...local(R, [0, 0, -1]),
-      ...cmd,
-      ...gp,
-      ...this.qadr.map((j, i) => q[j] - Math.fround(this.official.defaultJointPos[i])),
-      ...this.vadr.map((j) => this.d.qvel[j]),
-      ...this.last,
-    ])
-    const output = await this.infer(obs)
-    if (epoch !== this.epoch) return false
-    expect(output.length === 29 && output.every(Number.isFinite), 'typed finite official action')
-    this.last = Float32Array.from(output)
-    this.phase = phase
-    for (let i = 0; i < 29; i++) {
-      const j = this.order[i]
-      this.d.ctrl[i] = Math.fround(
-        Math.fround(this.official.defaultJointPos[j]) +
-          Math.fround(Math.fround(this.official.actionScale[j]) * this.last[j]),
-      )
-    }
-    let feet = [false, false]
+    const sample = this.observe(this.command())
+    const action = await this.infer(sample.obs)
+    if (!this.apply(sample, action, 'typed finite official action')) return false
+    const r = this.r
+    let feet = r.finalFeet
     for (let j = 0; j < 4; j++) {
-      this.engine.mj_step(this.m, this.d)
-      this.ticks++
-      const ct = this.contacts()
-      feet = ct.f
+      this.tick(r)
+      const ct = this.contacts(this.ballGeom)
+      feet = ct.feet
+      const q = this.d.qpos as Float64Array
       r.ballGroundTicks += Number(ct.ground)
-      r.ballNearGroundTicks += Number(q[this.q + 2] <= 0.135)
-      for (const n of ct.other) this.other.add(n)
-      for (let i = 0; i < 29; i++)
-        r.forceRatio = Math.max(
-          r.forceRatio,
-          Math.abs(this.d.actuator_force[i]) /
-            Math.max(
-              Math.abs(this.m.actuator_forcerange[i * 2]),
-              Math.abs(this.m.actuator_forcerange[i * 2 + 1]),
-            ),
-        )
-      if (ct.touch.size) {
-        r.ballFootTicks++
-        if (this.ticks - this.lastTouch >= 16 || r.episodes.length === 0)
-          r.episodes.push({
-            firstTick: this.ticks,
-            lastTick: this.ticks,
-            feet: [...ct.touch].sort(),
-            ballStart: Array.from(q.slice(this.q, this.q + 3)),
-            ballEnd: Array.from(q.slice(this.q, this.q + 3)),
-          })
-        else {
-          const e = r.episodes.at(-1)!
-          e.lastTick = this.ticks
-          e.feet = [...new Set([...e.feet, ...ct.touch])].sort()
-          e.ballEnd = Array.from(q.slice(this.q, this.q + 3))
-        }
-        this.lastTouch = this.ticks
-      }
+      r.ballNearGroundTicks += Number(q[this.qBall + 2] <= 0.135)
+      if (ct.hits.length) this.recordTouch(ct.hits, q)
       if (r.episodes.length)
         r.postTouchMaxBallDistance = Math.max(
           r.postTouchMaxBallDistance,
-          Math.hypot(q[this.q] - q[0], q[this.q + 1] - q[1]),
+          Math.hypot(q[this.qBall] - q[0], q[this.qBall + 1] - q[1]),
         )
-      r.ballPeakHeight = Math.max(r.ballPeakHeight, q[this.q + 2])
-      r.ballPeakSpeed = Math.max(r.ballPeakSpeed, Math.hypot(...this.d.qvel.slice(this.v, this.v + 3)))
+      r.ballPeakHeight = Math.max(r.ballPeakHeight, q[this.qBall + 2])
+      const v = this.d.qvel
+      r.ballFinalSpeed = Math.hypot(v[this.vBall], v[this.vBall + 1], v[this.vBall + 2])
+      r.ballPeakSpeed = Math.max(r.ballPeakSpeed, r.ballFinalSpeed)
     }
-    for (let i = 0; i < 2; i++) if (this.prior[i] && !feet[i] && feet[1 - i]) r.swings[i]++
-    this.prior = feet
+    countSwings(r.finalFeet, feet, r.swings)
+    const { qpos: q, qvel: v } = this.d
     r.finalFeet = feet
-    r.peakTilt = Math.max(r.peakTilt, 2 * Math.asin(Math.min(1, Math.hypot(q[4], q[5]))))
+    r.peakTilt = Math.max(r.peakTilt, tilt(q))
     r.minHeight = Math.min(r.minHeight, q[2])
-    r.rootDisplacement = Array.from((q as Float64Array).slice(0, 3)).map((v, i) => v - this.firstRoot[i])
-    r.ballDisplacement = Array.from((q as Float64Array).slice(this.q, this.q + 3)).map(
-      (v, i) => v - this.firstBall[i],
-    )
-    r.ballAhead = q[this.q] - q[0]
-    r.ballLateral = q[this.q + 1] - q[1]
-    r.rootSpeed = Math.hypot(this.d.qvel[0], this.d.qvel[1])
-    r.ballFinalSpeed = Math.hypot(...this.d.qvel.slice(this.v, this.v + 3))
+    r.rootDisplacement = this.firstRoot.map((x, i) => q[i] - x)
+    r.ballDisplacement = this.firstBall.map((x, i) => q[this.qBall + i] - x)
+    r.ballAhead = q[this.qBall] - q[0]
+    r.ballLateral = q[this.qBall + 1] - q[1]
+    r.rootSpeed = Math.hypot(v[0], v[1])
     r.time = this.time
     expect(
-      r.minHeight > 0.65 &&
-        r.peakTilt < 0.22 &&
-        r.forceRatio <= 1.000001 &&
-        Array.from(q).every(Number.isFinite),
+      r.minHeight > 0.65 && r.peakTilt < 0.22 && r.forceRatio <= 1.000001 && q.every(Number.isFinite),
       'left tested physical envelope; reset required',
     )
     return true
   }
-  dispose() {
-    this.epoch++
-    this.d.delete()
-    this.m.delete()
+  private recordTouch(hits: number[], q: Float64Array) {
+    const touch = new Set<string>()
+    for (const geom of hits) {
+      if (this.feet[0].includes(geom)) touch.add('left')
+      else if (this.feet[1].includes(geom)) touch.add('right')
+      else this.other.add(this.engine.mj_id2name(this.m, 5, geom) || 'geom' + geom)
+    }
+    if (!touch.size) return
+    const r = this.r,
+      ball = Array.from(q.subarray(this.qBall, this.qBall + 3))
+    r.ballFootTicks++
+    const episode = r.episodes.at(-1)
+    if (!episode || this.ticks - this.lastTouch >= 16) {
+      r.episodes.push({
+        firstTick: this.ticks,
+        lastTick: this.ticks,
+        feet: [...touch].sort(),
+        ballStart: ball,
+        ballEnd: [...ball],
+      })
+    } else {
+      episode.lastTick = this.ticks
+      episode.feet = [...new Set([...episode.feet, ...touch])].sort()
+      episode.ballEnd = ball
+    }
+    this.lastTouch = this.ticks
   }
 }

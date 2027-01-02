@@ -258,6 +258,9 @@ export function footwork(engine, m, probe, solve) {
     0,
     1,
   ])
+  // The synchronous solve consumes just the six columns of the active leg.
+  // Reuse those rows across knots without holding views into Wasm memory.
+  const J = Array.from({ length: 6 }, () => new Array(6).fill(0))
   function leg(q, foot, offset) {
     const b = ankles[foot],
       start = 3 + 6 * foot,
@@ -266,7 +269,6 @@ export function footwork(engine, m, probe, solve) {
     for (let k = 0; k < 6; k++) {
       probe.qpos.set(q)
       engine.mj_kinematics(m, probe)
-      engine.mj_comPos(m, probe)
       const X = probe.xpos,
         M = probe.xmat
       const err = pos.map((x, i) => x - X[3 * b + i])
@@ -279,15 +281,22 @@ export function footwork(engine, m, probe, solve) {
         err.push(0.5 * w)
       }
       if (Math.hypot(...err) < 1e-5) break
+      engine.mj_comPos(m, probe)
       engine.mj_jacBody(m, probe, jp, jr, b)
-      const J = err.map((_, j) => {
-        const a = (j % 3) * m.nv + start
-        return Array.from((j < 3 ? jp : jr).GetView().subarray(a, a + 6))
-      })
+      const linear = jp.GetView(),
+        angular = jr.GetView()
+      for (let row = 0; row < 3; row++) {
+        const a = row * m.nv + start
+        for (let j = 0; j < 6; j++) {
+          J[row][j] = linear[a + j]
+          J[row + 3][j] = angular[a + j]
+        }
+      }
       const dq = solve(J, err, 0.00003)
+      const range = m.jnt_range
       for (let a = 0; a < 6; a++) {
         const j = start + a
-        q[j] = clamp(q[j] + dq[a], m.jnt_range[2 * j], m.jnt_range[2 * j + 1])
+        q[j] = clamp(q[j] + dq[a], range[2 * j], range[2 * j + 1])
       }
     }
   }

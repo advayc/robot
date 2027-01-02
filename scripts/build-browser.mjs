@@ -7,8 +7,11 @@
 import { buildCourtMeshes } from './court-meshes.mjs'
 import { build, context } from 'esbuild'
 import { createRequire } from 'node:module'
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { glob, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { promisify } from 'node:util'
+import { gzip } from 'node:zlib'
 
+const compress = promisify(gzip)
 const require = createRequire(import.meta.url)
 const outdir = 'public/runtime'
 
@@ -16,6 +19,11 @@ const options = {
   entryPoints: {
     index: 'src/main.ts',
     about: 'src/site/about.ts',
+    site: 'src/site/site.css',
+    gym: 'src/arena/humanoid/gym.css',
+    coach: 'src/arena/coach.css',
+    court: 'src/humanoid-defense/court.css',
+    learned: 'src/embodiments/learned-g1/learned.css',
     learn: 'src/site/learn.ts',
     research: 'src/site/research.ts',
     embodiments: 'src/browser/embodiments.ts',
@@ -48,7 +56,6 @@ const options = {
   chunkNames: 'chunks/[name]-[hash]',
   publicPath: '/runtime',
   minify: true,
-  define: { 'import.meta.env.BASE_URL': '"/"' },
   // Emscripten's conditional Node branch must remain unreachable in browser
   // execution. Do not polyfill or bundle Node APIs into the simulator.
   external: ['node:*', 'module', 'fs', 'path', 'url', 'os', 'worker_threads'],
@@ -57,8 +64,19 @@ const options = {
     {
       name: 'browser-binary-url',
       setup(builder) {
-        builder.onResolve({ filter: /\?url$/ }, ({ path }) => ({
-          path: require.resolve(path.slice(0, -4)),
+        builder.onResolve({ filter: /\?url$/ }, ({ path }) => {
+          const resolved = require.resolve(path.slice(0, -4))
+          // This WebGPU-capable ORT binary exceeds Cloudflare's 25 MiB asset
+          // limit. Compress its exact bytes at build time, not its model or
+          // controller. The original WASM provider remains available.
+          return path.endsWith('ort-wasm-simd-threaded.asyncify.wasm?url')
+            ? { path: resolved + '.gz', namespace: 'compressed-wasm' }
+            : { path: resolved }
+        })
+        builder.onLoad({ filter: /.*/, namespace: 'compressed-wasm' }, async ({ path }) => ({
+          contents: await compress(await readFile(path.slice(0, -3)), { level: 9 }),
+          loader: 'file',
+          watchFiles: [path.slice(0, -3)],
         }))
       },
     },
@@ -75,8 +93,14 @@ async function buildDiagrams() {
     ')}text,tspan{font-family:Excalifont,sans-serif;font-weight:400}</style>'
   const dir = outdir + '/diagrams'
   await mkdir(dir, { recursive: true })
-  for (const name of await readdir('public/media/diagrams')) {
-    if (!name.endsWith('.svg')) continue
+  // Only emit font-embedded copies used in the browser. Keep the complete
+  // source library in media for research notes and editable downloads.
+  const diagrams = new Set()
+  for await (const file of glob(['*.html', 'app/**/*.tsx'])) {
+    const template = await readFile(file, 'utf8')
+    for (const [, name] of template.matchAll(/\/runtime\/diagrams\/([\w-]+\.svg)/g)) diagrams.add(name)
+  }
+  for (const name of diagrams) {
     const svg = await readFile('public/media/diagrams/' + name, 'utf8')
     await writeFile(
       dir + '/' + name,
@@ -89,8 +113,21 @@ export async function buildBrowser({ watch = false } = {}) {
   await rm(outdir, { recursive: true, force: true })
   await mkdir(outdir, { recursive: true })
   await Promise.all([buildDiagrams(), buildCourtMeshes(outdir)])
-  if (!watch) return build(options)
-  const session = await context(options)
+  const define = { 'import.meta.env.BASE_URL': '"/"', 'import.meta.env.PROD': String(!watch) }
+  if (!watch) {
+    const result = await build({ ...options, define })
+    // Keep the originals for other pages, old browsers and failed requests.
+    const dir = outdir + '/assets'
+    await Promise.all(
+      (await readdir(dir)).map(async (name) => {
+        if (!/^(mujoco|ort-wasm-simd-threaded)-[^.]+\.wasm$/.test(name)) return
+        const path = dir + '/' + name
+        await writeFile(path + '.gz', await compress(await readFile(path)))
+      }),
+    )
+    return result
+  }
+  const session = await context({ ...options, define })
   await session.rebuild()
   await session.watch()
   return session

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { dampedOrbit } from './orbit'
 import { Occlusion, solidLayer } from './occlusion'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -98,9 +99,11 @@ export class Stage {
   private lastTrail = new T.Vector2()
   private move?: Transition
   private manualCamera = false
+  private updateOrbit: ReturnType<typeof dampedOrbit>
   private followAngle = 0
   private focus = new T.Vector3()
   private lastRender = 0
+  private previousEye = new T.Vector3()
   private lastPosition = new T.Vector3()
   private world?: World
   private hovered = -1
@@ -108,12 +111,21 @@ export class Stage {
   private gridOn = true
   private dark = false
   private traceOn = true
+  private needsRender = true
   view: View = 'orbit'
-  dirty = true
   lastFrame = new Uint8Array(SIZE * SIZE * 4)
   private detailFrame = new Uint8Array(SIZE * SIZE * 4)
   onInteract?: () => void
   onTargetsChanged?: () => void
+  requestFrame?: () => void
+
+  get dirty() {
+    return this.needsRender
+  }
+  set dirty(value: boolean) {
+    this.needsRender = value
+    if (value) this.requestFrame?.()
+  }
 
   constructor(canvas: HTMLCanvasElement) {
     const renderer = new T.WebGLRenderer({
@@ -154,8 +166,7 @@ export class Stage {
     this.camera.position.set(1, -1, 0.6)
     this.bindTargets(canvas)
     this.controls = new OrbitControls(this.camera, canvas)
-    this.controls.enableDamping = true
-    this.controls.dampingFactor = 0.12
+    this.updateOrbit = dampedOrbit(this.controls, () => this.requestFrame?.())
     this.controls.rotateSpeed = 0.72
     this.controls.zoomSpeed = 0.85
     this.controls.maxPolarAngle = Math.PI / 2 - 0.04
@@ -608,6 +619,7 @@ export class Stage {
   render(now: number) {
     const dt = clamp((now - this.lastRender) / 1000, 0, 0.1)
     this.lastRender = now
+    this.previousEye.copy(this.camera.position)
     if (this.move) {
       const m = this.move
       const t = ease(clamp((now - m.start) / m.duration, 0, 1))
@@ -633,7 +645,7 @@ export class Stage {
         this.camera.position.copy(target).add(eye.applyAxisAngle(zAxis, turn * (1 - Math.exp(-4.5 * dt))))
       }
     }
-    this.controls.update()
+    if (this.updateOrbit(this.previousEye)) this.requestFrame?.()
     if (this.dirty) {
       this.renderer.render(this.scene, this.camera)
       if (this.detail && this.world)

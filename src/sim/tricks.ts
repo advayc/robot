@@ -1,6 +1,6 @@
 import { pawCount, trickLabel, type Trick } from '../model/tricks'
 import { clamp, ease, type World } from './physics'
-import { spotStretch, spotTap } from './spot'
+import { spotLean, spotStretch, spotTap } from './spot'
 import type { Frames } from './motion'
 
 const pulse = (f: number) => Math.sin(Math.PI * clamp(f, 0, 1)) ** 2
@@ -19,17 +19,50 @@ export function* performTrick(
   side: number,
   duration: number,
 ): Frames {
-  // A request to hold both arms up times the high pose, excluding the
-  // approach and release, just as on Twin arms.
-  const approach = name === 'armsUp' ? 0.5 : 0
+  // Time a held pose separately from its approach and release.
+  const shift = w.kind === 'spot' ? 0.85 : 0.45
+  const ramps: Partial<Record<Trick, number>> = {
+    armsUp: 0.5,
+    lean: 0.9,
+    holdFront: shift + 0.45,
+    holdRear: shift + 0.45,
+  }
+  const approach = ramps[name] ?? 0
   const q = w.ctrl,
     ticks = Math.round((duration + 2 * approach) / w.dt),
     label = trickLabel(name)
   for (let i = 1; i <= ticks; i++) {
     const f = i / ticks,
-      hold = envelope(f)
+      hold = envelope(f),
+      elapsed = Math.min(i, ticks - i) * w.dt
     q.fill(0)
     switch (name) {
+      case 'lean': {
+        const t = ease(Math.min(1, elapsed / approach))
+        if (w.kind === 'spot') spotLean(q, side, t)
+        else if (w.kind === 'biped') {
+          q[side > 0 ? 1 : 3] = side * 0.75 * t
+          q[side > 0 ? 5 : 4] = -1.3 * t
+          q[6] = side * 0.45 * t
+        } else {
+          const leg = side > 0 ? 2 : 0
+          q[leg] = -0.76 * t
+          q[leg + 1] = -q[leg]
+        }
+        break
+      }
+      case 'holdFront':
+      case 'holdRear': {
+        const paw = w.kind === 'spot' ? spotTap : kitPaw
+        paw(
+          q,
+          side,
+          name === 'holdFront' ? 1 : -1,
+          ease(Math.min(1, elapsed / shift)),
+          ease(clamp((elapsed - shift) / 0.45, 0, 1)),
+        )
+        break
+      }
       case 'stretch': {
         // Mirror the weight transfer to stretch both ends with minimal drift.
         const front = pulse(f * 2)
@@ -63,12 +96,22 @@ export function* performTrick(
         break
       }
       case 'armsUp':
-        q[4] = q[5] = -2.48 * ease(clamp((Math.min(i, ticks - i) * w.dt) / approach, 0, 1))
+        q[4] = q[5] = -2.48 * ease(Math.min(1, elapsed / approach))
         break
       case 'punch':
         q[side > 0 ? 4 : 5] = 0.38 * pulse(f / 0.33) - 1.64 * pulse((f - 0.33) / 0.67)
         q[6] = side * 0.25 * hold
         break
+      case 'shadowbox': {
+        const phase = f * 4
+        const active = Math.floor(phase) % 2 ? -side : side
+        const jab = pulse(phase % 1)
+        q[4] = q[5] = -0.65 * hold
+        q[active > 0 ? 4 : 5] -= 1.2 * jab
+        q[active > 0 ? 1 : 3] = active * 0.38 * jab
+        q[6] = active * 0.27 * jab
+        break
+      }
       case 'cheer': {
         const beat = Math.sin(6 * Math.PI * f) * hold
         q[4] = -1.99 * hold + 0.5 * beat

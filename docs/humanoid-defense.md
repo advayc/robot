@@ -10,8 +10,8 @@ match, learned locomotion, interception, targeting, or real robot actuation.
 
 ![Paired articulated humanoid defense](../public/media/diagrams/humanoid-defense.svg)
 
-[Editable Excalidraw source](../public/media/diagrams/humanoid-defense.excalidraw)
-and matching accessible SVG generated using `python scripts/humanoid_defense_diagram.py`.
+Edit the [Excalidraw source](../public/media/diagrams/humanoid-defense.excalidraw),
+then run `python scripts/learning_diagrams.py humanoid-defense` to refresh the accessible SVG.
 
 ## Physics and evidence
 

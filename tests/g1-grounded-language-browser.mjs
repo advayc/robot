@@ -1,31 +1,8 @@
 import assert from 'node:assert/strict'
-import { withOfflinePage } from './offline-page.mjs'
-import { assertAccessible, assertMobile, waitForLearnedState } from './g1-browser-checks.mjs'
+import { assertAccessible, assertMobile, withLanguagePage } from './g1-browser-checks.mjs'
 
-const options = {
-  viewport: { width: 1050, height: 850 },
-  reducedMotion: 'reduce',
-  colorScheme: 'light',
-  checkConsole: true,
-  timeout: 180000,
-}
-
-await withOfflinePage(options, async ({ page, url, errors }) => {
-  const state = (expected) => waitForLearnedState(page, expected)
-  const time = async () => parseFloat(await page.locator('#learned-time').textContent())
-  const distance = async () => parseFloat(await page.locator('#learned-distance').textContent())
-  const reach = (t) =>
-    page.waitForFunction((t) => parseFloat(document.querySelector('#learned-time').textContent) >= t, t)
-  const feedback = () => page.locator('#learned-language-feedback').textContent()
-  const sensor = () => page.locator('#learned-scene-reading').textContent()
-  const submit = async (text) => {
-    await page.locator('#learned-language-input').fill(text)
-    await page.locator('#learned-language-run').click()
-  }
-  await page.goto(url + 'g1-locomotion')
-  await state('ready')
-  assert.equal(await page.locator('#learned-canvas').getAttribute('data-visual-triangles'), '393270')
-  assert.equal(await page.locator('#learned-canvas').getAttribute('data-mapped-bodies'), '30')
+await withLanguagePage(async (session) => {
+  const { page, errors, state, snap, time, distance, feedback, sensor, submit } = session
   // Actual rendered sensor preview must contain strong red, green, blue pixels,
   // not merely a text label from known positions. No model internals accessed.
   const colorPixels = () =>
@@ -76,8 +53,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
   assert.equal(await time(), 0)
   await page.locator('#learned-cover-red').uncheck()
   assert.ok((await colorPixels()).red > 15)
-  if (process.env.G1_LANGUAGE_READY)
-    await page.locator('.learned-language').screenshot({ path: process.env.G1_LANGUAGE_READY })
+  await snap(process.env.G1_LANGUAGE_READY, '.learned-language')
   await submit('if red is visible, walk toward red marker, otherwise stand')
   await state('running')
   await state('done')
@@ -101,8 +77,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
     await page.locator('#learned-scene-time').textContent(),
     'Last RGB frame · ' + next.time.toFixed(2) + ' s',
   )
-  if (process.env.G1_LANGUAGE_GOAL)
-    await page.locator('.learned-stage').screenshot({ path: process.env.G1_LANGUAGE_GOAL })
+  await snap(process.env.G1_LANGUAGE_GOAL)
   await page.locator('#learned-reset').click()
   await state('ready')
   assert.equal(await time(), 0)
@@ -150,8 +125,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
   }
   assert.match(lost.feedback, /Stopped:.*left the planar camera/)
   assert.ok(lost.time < goal.time - 1 && lost.distance < goal.distance - 0.25, JSON.stringify(lost))
-  if (process.env.G1_LANGUAGE_LOST)
-    await page.locator('.learned-stage').screenshot({ path: process.env.G1_LANGUAGE_LOST })
+  await snap(process.env.G1_LANGUAGE_LOST)
   await page.locator('#learned-reset').click()
   await state('ready')
   await assertAccessible(page)

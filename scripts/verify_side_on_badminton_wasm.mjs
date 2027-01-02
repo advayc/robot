@@ -1,49 +1,372 @@
 /** Actual free-held badminton, independent measured cold states, live exact
  * ONNX actor, full physical contact, drag, net and impact passivity gates. */
-import assert from 'node:assert/strict'
-import {readFile,writeFile} from 'node:fs/promises'
-import {createHash} from 'node:crypto'
-import load from '@mujoco/mujoco'
-import * as ort from 'onnxruntime-web'
-const [dir,actorPath,mode='all']=process.argv.slice(2);if(!dir||!actorPath)throw Error('Usage: node scripts/verify_side_on_badminton_wasm.mjs <contract-dir> <exact actor.onnx> [nominal|all]')
-const xml=await readFile(dir+'/g1-side-on-badminton.xml'),p=JSON.parse(await readFile(dir+'/g1-side-on-badminton.json','utf8')),onnx=await readFile(actorPath);const sha=b=>createHash('sha256').update(b).digest('hex');assert.equal(sha(xml),p.modelSha256);assert.equal(sha(onnx),p.actorSha256)
-ort.env.wasm.numThreads=1;const [engine,actor]=await Promise.all([load(),ort.InferenceSession.create(new Uint8Array(onnx),{executionProviders:['wasm']})]);const m=engine.MjModel.from_xml_string(xml.toString()),d=new engine.MjData(m),probe=new engine.MjData(m),velBuffer=new Float64Array(6),jacp=new engine.DoubleBuffer(3*61),jacr=new engine.DoubleBuffer(3*61)
-assert.equal(m.nq,64);assert.equal(m.nv,61);assert.equal(m.nu,43);assert.equal(m.neq,0);assert.equal(m.opt.timestep,.0005);assert.ok(Array.from(m.actuator_forcelimited).every(Boolean))
-const id=(kind,n)=>{const i=engine.mj_name2id(m,kind,n);assert.ok(i>=0,n);return i},qadr=p.actorJointNames.map(n=>m.jnt_qposadr[id(3,n)]),vadr=p.actorJointNames.map(n=>m.jnt_dofadr[id(3,n)]),acts=p.actorJointNames.map(n=>id(19,n));const names=Array.from({length:m.ngeom},(_,i)=>engine.mj_id2name(m,5,i)||'');const wrist=id(1,'right_wrist_yaw_link'),racket=id(1,'sports_racket'),shuttle=id(1,'sports_shuttle'),handle=id(5,'racket_handle'),floor=id(5,'floor'),center=id(6,'racket_center'),cork=id(5,'shuttle_cork'),face=id(5,'racket_face');const hand=new Set(names.flatMap((n,i)=>n.startsWith('right_articulated_palm')||n.startsWith('right_hand_')?[i]:[])),racketGeoms=new Set(names.flatMap((_,i)=>m.geom_bodyid[i]===racket?[i]:[])),hits=new Set([face,...Array.from({length:24},(_,i)=>id(5,'racket_rim_'+i))]),shuttleGeoms=new Set([cork,id(5,'shuttle_skirt')]),net=new Set(['net','net_post_left','net_post_right'].map(n=>id(5,n)))
-const fingers=Object.fromEntries(Object.keys(p.nominal.initialMeasuredMovingGripState.fingerTargets).map(n=>[n,id(19,n)]));assert.equal(Object.keys(fingers).length,14);const roles=['right_wrist_yaw_joint','right_wrist_roll_joint','right_wrist_pitch_joint','right_elbow_joint','right_shoulder_pitch_joint','left_shoulder_pitch_joint','waist_pitch_joint','left_hip_pitch_joint','right_hip_pitch_joint','right_shoulder_roll_joint','right_shoulder_yaw_joint'].map(n=>{const a=id(19,n),j=id(3,n);return {a,lo:m.jnt_range[2*j],hi:m.jnt_range[2*j+1]}});const fr=m.actuator_forcerange,limits=Array.from({length:m.nu},(_,i)=>Math.max(Math.abs(fr[2*i]),Math.abs(fr[2*i+1])))
-const rot=([w,x,y,z])=>[1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y),2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x),2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)],mul=(R,v)=>[R[0]*v[0]+R[1]*v[1]+R[2]*v[2],R[3]*v[0]+R[4]*v[1]+R[5]*v[2],R[6]*v[0]+R[7]*v[1]+R[8]*v[2]],local=(R,v)=>[R[0]*v[0]+R[3]*v[1]+R[6]*v[2],R[1]*v[0]+R[4]*v[1]+R[7]*v[2],R[2]*v[0]+R[5]*v[1]+R[8]*v[2]],sub=(x,y)=>x.map((v,i)=>v-y[i]),add=(x,y)=>x.map((v,i)=>v+y[i]),dot=(x,y)=>x.reduce((a,v,i)=>a+v*y[i],0),norm=x=>Math.hypot(...x),clamp=(x,l,h)=>Math.min(h,Math.max(l,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)},relative=(A,B)=>Array.from({length:9},(_,k)=>{const i=Math.floor(k/3),j=k%3;return A[i]*B[j]+A[3+i]*B[3+j]+A[6+i]*B[6+j]}),angle=(A,B)=>Math.acos(clamp((dot(A,B)-1)/2,-1,1))
-const frame=(data,b)=>Array.from(data.xmat.slice(b*9,b*9+9)),pos=(data,b)=>Array.from(data.xpos.slice(b*3,b*3+3));function pose(){const w=frame(d,wrist),r=frame(d,racket),rp=pos(d,racket),wp=pos(d,wrist);return [local(w,sub(add(rp,mul(r,[.0285,0,0])),wp)),relative(w,r)]}
-function pointVelocity(data,body,point){jacp.GetView().fill(0);jacr.GetView().fill(0);engine.mj_jac(m,data,jacp,jacr,point,body);const qv=data.qvel,J=jacp.GetView();return [0,1,2].map(j=>{let x=0;for(let i=0;i<61;i++)x+=J[j*61+i]*qv[i];return x})}
-async function control(t,state,params,prior){const R=rot(Array.from(d.qpos.slice(3,7))),obs=new Float32Array([...d.qvel.slice(3,6),...local(R,[0,0,-1]),0,0,0,0,0,...qadr.map((q,i)=>d.qpos[q]-Math.fround(p.defaultJointPos[i])),...vadr.map(q=>d.qvel[q]),...prior]);const raw=Float32Array.from((await actor.run({obs:new ort.Tensor('float32',obs,[1,98])})).actions.data);for(let i=0;i<29;i++)d.ctrl[acts[i]]=Math.fround(Math.fround(p.defaultJointPos[i])+Math.fround(Math.fround(p.actionScale[i])*raw[i]));for(const [name,i]of Object.entries(fingers))d.ctrl[i]=state.fingerTargets[name];const [yaw,roll,pitch,elbow,should,delay,duration,left=0,waist=0,hip=0,sroll=0,syaw=0]=params,wind=smooth(t/.25),swing=smooth((t-delay)/duration),rec=1-smooth((t-.95)/.75),values=[yaw*wind,roll*swing,pitch*swing,elbow*swing,should*swing,left*swing,waist*swing,hip*swing,hip*swing,sroll*swing,syaw*swing];for(let i=0;i<roles.length;i++){const r=roles[i];if(values[i]!==0)d.ctrl[r.a]=clamp(d.ctrl[r.a]+values[i]*rec,r.lo,r.hi)}return raw}
-function drag(){const v=Array.from(d.qvel.slice(55,58)),speed=norm(v),f=v.map(x=>-.001*speed*x);engine.mj_objectVelocity(m,d,1,shuttle,velBuffer,0);const off=mul(frame(d,shuttle),[0,0,.045]),torque=[off[1]*f[2]-off[2]*f[1],off[2]*f[0]-off[0]*f[2],off[0]*f[1]-off[1]*f[0]];const a=d.xfrc_applied;for(let i=0;i<3;i++){a[shuttle*6+i]=f[i];a[shuttle*6+3+i]=torque[i]-.000002*velBuffer[i]}}
-const dt=.0005,netY=1,netTop=1.524,clearRadius=.075,courtX=.5
-async function run(c,label){const state=c.initialMeasuredMovingGripState,params=c[label+'Params'];engine.mj_resetData(m,d);d.qpos.set(state.qpos);d.qvel.set(state.qvel);d.ctrl.set(state.ctrl);d.qpos.set(c.coldShuttleQpos,57);d.qvel.set(c.coldShuttleQvel,55);engine.mj_forward(m,d);let prior=Float32Array.from(state.prior),prev=Array.from(d.qpos.slice(57,60)),last=Array.from(d.site_xpos.slice(center*3,center*3+3));const [rel0,R0]=pose();let hit=false,active=false,hitPos=null,firstPair=null,hitTime=null,hitSpeed=null,incoming=null,outgoing=null,landing=null,inNet=false,outNet=false,robotNet=false,racketNet=false,otherBefore=false,otherAfter=false,floorContact=false,nonhand=false,gripLong=0,gripCont=0,drift=0,gripAngle=0,tilt=0,force=0,valid=true,preState=null,impact=null,episodes=0,priorImpact=false,passiveImpact=false,ratio=null;const trace=[]
- for(let tick=0;tick<6000;tick++){
-  const t=tick*dt;if(tick%40===0)prior=await control(t,state,params,prior)
-  if(!hit&&norm(sub(Array.from(d.qpos.slice(57,60)),Array.from(d.site_xpos.slice(center*3,center*3+3))))<.35)preState={qpos:Array.from(d.qpos),qvel:Array.from(d.qvel),ctrl:Array.from(d.ctrl)}
-  drag();engine.mj_step(m,d);const ball=Array.from(d.qpos.slice(57,60)),r=Array.from(d.site_xpos.slice(center*3,center*3+3)),rv=sub(r,last).map(x=>x/dt),speed=norm(rv);last=r;const groups=new Set();let impactTouch=false;const contacts=d.contact
-  try{for(let i=0;i<d.ncon;i++){const ct=contacts.get(i);if(!ct)throw Error('Missing solver contact');const a=ct.geom1,b=ct.geom2,dist=ct.dist;if(dist>0){ct.delete();continue}const has=x=>a===x||b===x,any=s=>s.has(a)||s.has(b)
-   if(any(net)&&!any(shuttleGeoms)){if(any(racketGeoms))racketNet=true;else robotNet=true}
-   if(any(racketGeoms)){if(has(floor))floorContact=true;if(has(handle)&&any(hand)){const n=names[hand.has(a)?a:b];groups.add(n.includes('palm')?'palm':n.includes('thumb')?'thumb':n.includes('index')?'index':'middle')}else if(!any(hand)&&!any(shuttleGeoms))nonhand=true}
-   if(any(shuttleGeoms)){
-    if(any(net)){if(hit)outNet=true;else inNet=true}
-    if(!any(racketGeoms)&&!any(net)&&!has(floor)){if(hit)otherAfter=true;else otherBefore=true}
-    if(any(hits)){
-     impactTouch=true
-     if(!hit&&preState){probe.qpos.set(preState.qpos);probe.qvel.set(preState.qvel);probe.ctrl.set(preState.ctrl);engine.mj_forward(m,probe);const point=Array.from(ct.pos),n=Array.from(ct.frame.slice(0,3)).map(x=>x*(hits.has(a)?1:-1)),wr=frame(probe,racket),ws=frame(probe,shuttle),rel=sub(pointVelocity(probe,shuttle,point),pointVelocity(probe,racket,point));impact={normalLocal:local(wr,n),racketLocalPoint:local(wr,sub(point,pos(probe,racket))),shuttleLocalPoint:local(ws,sub(point,pos(probe,shuttle))),incomingRelativeNormalMps:-dot(rel,n),incomingShuttleSpeedMps:norm(Array.from(probe.qvel.slice(55,58)))}}
-     if(!hit){hit=true;active=speed>.25&&.1<t&&t<1;hitPos=ball.slice();hitTime=d.time;hitSpeed=speed;firstPair=[names[a],names[b]]}
-    }
-    if(has(floor)&&landing===null)landing=ball.slice(0,2)
-   }ct.delete()
-  }}finally{contacts.delete()}
-  if(impactTouch&&!priorImpact)episodes++
-  if(priorImpact&&!impactTouch&&impact!==null&&ratio===null){probe.qpos.set(d.qpos);probe.qvel.set(d.qvel);probe.ctrl.set(d.ctrl);engine.mj_forward(m,probe);const wr=frame(probe,racket),ws=frame(probe,shuttle),n=mul(wr,impact.normalLocal),pr=add(pos(probe,racket),mul(wr,impact.racketLocalPoint)),ps=add(pos(probe,shuttle),mul(ws,impact.shuttleLocalPoint)),outRel=sub(pointVelocity(probe,shuttle,ps),pointVelocity(probe,racket,pr)),out=dot(outRel,n),inc=impact.incomingRelativeNormalMps;ratio=inc>0?out/inc:null;impact.outgoingRelativeNormalMps=out;impact.normalCOR=ratio;passiveImpact=ratio!==null&&ratio>=0&&ratio<=1.000001&&impact.incomingShuttleSpeedMps<=11.3}priorImpact=impactTouch
-  const [rel,R]=pose(),dr=norm(sub(rel,rel0)),ag=angle(R0,R);drift=Math.max(drift,dr);gripAngle=Math.max(gripAngle,ag);if(groups.size>=2&&(groups.has('thumb')||groups.has('palm'))&&!floorContact&&!nonhand&&dr<.04&&ag<.4){gripCont++;gripLong=Math.max(gripLong,gripCont)}else gripCont=0
-  if(!hit&&incoming===null&&prev[1]>netY&&ball[1]<=netY){const f=(netY-prev[1])/(ball[1]-prev[1]);incoming=prev[2]+f*(ball[2]-prev[2])-netTop-clearRadius}
-  if(hit&&landing===null&&outgoing===null&&prev[1]<netY&&ball[1]>=netY){const f=(netY-prev[1])/(ball[1]-prev[1]);outgoing=prev[2]+f*(ball[2]-prev[2])-netTop-clearRadius}prev=ball
-  const q=d.qpos;tilt=Math.max(tilt,2*Math.asin(Math.min(1,Math.hypot(q[4],q[5]))));const forces=d.actuator_force;for(let i=0;i<limits.length;i++)force=Math.max(force,Math.abs(forces[i])/limits[i]);if(tick%100===0)trace.push({t:d.time,shuttle:ball,racket:r});if(q[2]<.45||!q.every(Number.isFinite)){valid=false;break}
- }
- const warnings=d.warning;for(let i=0;i<warnings.size();i++)if((warnings.get(i)?.number??0)>0)valid=false;const recovered=valid&&d.qpos[2]>.72&&norm(Array.from(d.qvel.slice(0,3)))<.2&&tilt<.25&&force<=1.000001,retained=!floorContact&&!nonhand&&gripLong*dt>=1.5&&gripCont*dt>=.5&&drift<.045&&gripAngle<.4,corkFace=firstPair?.includes('shuttle_cork')&&firstPair?.includes('racket_face'),legal=!!(passiveImpact&&episodes===1&&corkFace&&active&&retained&&recovered&&hitPos&&hitPos[1]<netY-.015&&incoming>0&&!inNet&&!otherBefore&&!otherAfter&&!robotNet&&!racketNet&&!outNet&&outgoing>0&&landing&&landing[1]>=netY+.02&&landing[1]<=netY+6.625&&Math.abs(landing[0]-courtX)<=2.515)
- return {legalReturn:legal,activePhysicalRacketContact:active,firstContactPair:firstPair,contactTime:hitTime,contactPosition:hitPos,racketSpeedAtContact:hitSpeed,actualImpactPassivity:passiveImpact,impactEpisodes:episodes,impactRelativeNormal:impact,incomingClearanceM:incoming,clearanceM:outgoing,landing,retainedGrip:retained,recovered,robotNetContact:robotNet,racketNetContact:racketNet,incomingNetHit:inNet,outgoingNetHit:outNet,otherShuttleContactBeforeStrike:otherBefore,otherShuttleContactAfterStrike:otherAfter,longestGripSeconds:gripLong*dt,maxGripDriftM:drift,maxGripAngleRad:gripAngle,peakRootTiltRad:tilt,peakActuatorForceFraction:force,trace}
+import { writeFile } from 'node:fs/promises'
+import {
+  loadRacket,
+  swingController,
+  sub,
+  angle,
+  norm,
+  frame,
+  pos,
+  mul,
+  add,
+  dot,
+  local,
+} from './g1-racket.mjs'
+const [dir, actorPath, mode = 'all'] = process.argv.slice(2)
+if (!dir || !actorPath)
+  throw Error(
+    'Usage: node scripts/verify_side_on_badminton_wasm.mjs <contract-dir> <exact actor.onnx> [nominal|all]',
+  )
+const replay = await loadRacket(dir, 'g1-side-on-badminton', actorPath, {
+  nq: 64,
+  nv: 61,
+  timestep: 0.0005,
+})
+const { p, m, d, engine, id, names, hand, racket, racketGeoms, handle, floor, pose, peakForce, close } =
+  replay
+const probe = new engine.MjData(m),
+  velBuffer = new Float64Array(6),
+  jacp = new engine.DoubleBuffer(3 * 61),
+  jacr = new engine.DoubleBuffer(3 * 61)
+const shuttle = id(1, 'sports_shuttle'),
+  center = id(6, 'racket_center'),
+  cork = id(5, 'shuttle_cork'),
+  face = id(5, 'racket_face')
+const hits = new Set([face, ...Array.from({ length: 24 }, (_, i) => id(5, 'racket_rim_' + i))]),
+  shuttleGeoms = new Set([cork, id(5, 'shuttle_skirt')]),
+  net = new Set(['net', 'net_post_left', 'net_post_right'].map((n) => id(5, n)))
+const control = swingController(replay, p.nominal.initialMeasuredMovingGripState)
+function pointVelocity(data, body, point) {
+  jacp.GetView().fill(0)
+  jacr.GetView().fill(0)
+  engine.mj_jac(m, data, jacp, jacr, point, body)
+  const qv = data.qvel,
+    J = jacp.GetView()
+  return [0, 1, 2].map((j) => {
+    let x = 0
+    for (let i = 0; i < 61; i++) x += J[j * 61 + i] * qv[i]
+    return x
+  })
 }
-try{const cases=mode==='nominal'?[p.nominal]:p.cases,results=[];for(const c of cases){const row={index:c.index,movingGripQualified:c.movingGripQualified};if(c.movingGripQualified){row.active=await run(c,'active');row.passive=await run(c,'passive');console.log(c.index,row.active.legalReturn,row.active.actualImpactPassivity,row.active.clearanceM,row.passive.legalReturn,row.active.impactRelativeNormal?.normalCOR)}results.push(row);await writeFile(dir+(mode==='nominal'?'/nominal-wasm.json':'/independent-wasm.json'),JSON.stringify({backend:'Actual MuJoCo WASM with pinned live ONNX actor',modelSha256:p.modelSha256,caseSeed:p.seed,results},null,2)+'\n')}}finally{await actor.release();jacp.delete();jacr.delete();probe.delete();d.delete();m.delete()}
+function drag() {
+  const v = Array.from(d.qvel.slice(55, 58)),
+    speed = norm(v),
+    f = v.map((x) => -0.001 * speed * x)
+  engine.mj_objectVelocity(m, d, 1, shuttle, velBuffer, 0)
+  const off = mul(frame(d, shuttle), [0, 0, 0.045]),
+    torque = [off[1] * f[2] - off[2] * f[1], off[2] * f[0] - off[0] * f[2], off[0] * f[1] - off[1] * f[0]]
+  const a = d.xfrc_applied
+  for (let i = 0; i < 3; i++) {
+    a[shuttle * 6 + i] = f[i]
+    a[shuttle * 6 + 3 + i] = torque[i] - 0.000002 * velBuffer[i]
+  }
+}
+const dt = 0.0005,
+  netY = 1,
+  netTop = 1.524,
+  clearRadius = 0.075,
+  courtX = 0.5
+async function run(c, label) {
+  const state = c.initialMeasuredMovingGripState,
+    params = c[label + 'Params']
+  engine.mj_resetData(m, d)
+  d.qpos.set(state.qpos)
+  d.qvel.set(state.qvel)
+  d.ctrl.set(state.ctrl)
+  d.qpos.set(c.coldShuttleQpos, 57)
+  d.qvel.set(c.coldShuttleQvel, 55)
+  engine.mj_forward(m, d)
+  let prior = Float32Array.from(state.prior),
+    prev = Array.from(d.qpos.slice(57, 60)),
+    last = Array.from(d.site_xpos.slice(center * 3, center * 3 + 3))
+  const [rel0, R0] = pose()
+  let hit = false,
+    active = false,
+    hitPos = null,
+    firstPair = null,
+    hitTime = null,
+    hitSpeed = null,
+    incoming = null,
+    outgoing = null,
+    landing = null,
+    inNet = false,
+    outNet = false,
+    robotNet = false,
+    racketNet = false,
+    otherBefore = false,
+    otherAfter = false,
+    floorContact = false,
+    nonhand = false,
+    gripLong = 0,
+    gripCont = 0,
+    drift = 0,
+    gripAngle = 0,
+    tilt = 0,
+    force = 0,
+    valid = true,
+    preState = null,
+    impact = null,
+    episodes = 0,
+    priorImpact = false,
+    passiveImpact = false,
+    ratio = null
+  const trace = []
+  for (let tick = 0; tick < 6000; tick++) {
+    const t = tick * dt
+    if (tick % 40 === 0) prior = await control(t, state, params, prior)
+    if (
+      !hit &&
+      norm(
+        sub(Array.from(d.qpos.slice(57, 60)), Array.from(d.site_xpos.slice(center * 3, center * 3 + 3))),
+      ) < 0.35
+    )
+      preState = { qpos: Array.from(d.qpos), qvel: Array.from(d.qvel), ctrl: Array.from(d.ctrl) }
+    drag()
+    engine.mj_step(m, d)
+    const ball = Array.from(d.qpos.slice(57, 60)),
+      r = Array.from(d.site_xpos.slice(center * 3, center * 3 + 3)),
+      rv = sub(r, last).map((x) => x / dt),
+      speed = norm(rv)
+    last = r
+    const groups = new Set()
+    let impactTouch = false
+    const contacts = d.contact
+    try {
+      for (let i = 0; i < d.ncon; i++) {
+        const ct = contacts.get(i)
+        if (!ct) throw Error('Missing solver contact')
+        const a = ct.geom1,
+          b = ct.geom2,
+          dist = ct.dist
+        if (dist > 0) {
+          ct.delete()
+          continue
+        }
+        const has = (x) => a === x || b === x,
+          any = (s) => s.has(a) || s.has(b)
+        if (any(net) && !any(shuttleGeoms)) {
+          if (any(racketGeoms)) racketNet = true
+          else robotNet = true
+        }
+        if (any(racketGeoms)) {
+          if (has(floor)) floorContact = true
+          if (has(handle) && any(hand)) {
+            const n = names[hand.has(a) ? a : b]
+            groups.add(
+              n.includes('palm')
+                ? 'palm'
+                : n.includes('thumb')
+                  ? 'thumb'
+                  : n.includes('index')
+                    ? 'index'
+                    : 'middle',
+            )
+          } else if (!any(hand) && !any(shuttleGeoms)) nonhand = true
+        }
+        if (any(shuttleGeoms)) {
+          if (any(net)) {
+            if (hit) outNet = true
+            else inNet = true
+          }
+          if (!any(racketGeoms) && !any(net) && !has(floor)) {
+            if (hit) otherAfter = true
+            else otherBefore = true
+          }
+          if (any(hits)) {
+            impactTouch = true
+            if (!hit && preState) {
+              probe.qpos.set(preState.qpos)
+              probe.qvel.set(preState.qvel)
+              probe.ctrl.set(preState.ctrl)
+              engine.mj_forward(m, probe)
+              const point = Array.from(ct.pos),
+                n = Array.from(ct.frame.slice(0, 3)).map((x) => x * (hits.has(a) ? 1 : -1)),
+                wr = frame(probe, racket),
+                ws = frame(probe, shuttle),
+                rel = sub(pointVelocity(probe, shuttle, point), pointVelocity(probe, racket, point))
+              impact = {
+                normalLocal: local(wr, n),
+                racketLocalPoint: local(wr, sub(point, pos(probe, racket))),
+                shuttleLocalPoint: local(ws, sub(point, pos(probe, shuttle))),
+                incomingRelativeNormalMps: -dot(rel, n),
+                incomingShuttleSpeedMps: norm(Array.from(probe.qvel.slice(55, 58))),
+              }
+            }
+            if (!hit) {
+              hit = true
+              active = speed > 0.25 && 0.1 < t && t < 1
+              hitPos = ball.slice()
+              hitTime = d.time
+              hitSpeed = speed
+              firstPair = [names[a], names[b]]
+            }
+          }
+          if (has(floor) && landing === null) landing = ball.slice(0, 2)
+        }
+        ct.delete()
+      }
+    } finally {
+      contacts.delete()
+    }
+    if (impactTouch && !priorImpact) episodes++
+    if (priorImpact && !impactTouch && impact !== null && ratio === null) {
+      probe.qpos.set(d.qpos)
+      probe.qvel.set(d.qvel)
+      probe.ctrl.set(d.ctrl)
+      engine.mj_forward(m, probe)
+      const wr = frame(probe, racket),
+        ws = frame(probe, shuttle),
+        n = mul(wr, impact.normalLocal),
+        pr = add(pos(probe, racket), mul(wr, impact.racketLocalPoint)),
+        ps = add(pos(probe, shuttle), mul(ws, impact.shuttleLocalPoint)),
+        outRel = sub(pointVelocity(probe, shuttle, ps), pointVelocity(probe, racket, pr)),
+        out = dot(outRel, n),
+        inc = impact.incomingRelativeNormalMps
+      ratio = inc > 0 ? out / inc : null
+      impact.outgoingRelativeNormalMps = out
+      impact.normalCOR = ratio
+      passiveImpact =
+        ratio !== null && ratio >= 0 && ratio <= 1.000001 && impact.incomingShuttleSpeedMps <= 11.3
+    }
+    priorImpact = impactTouch
+    const [rel, R] = pose(),
+      dr = norm(sub(rel, rel0)),
+      ag = angle(R0, R)
+    drift = Math.max(drift, dr)
+    gripAngle = Math.max(gripAngle, ag)
+    if (
+      groups.size >= 2 &&
+      (groups.has('thumb') || groups.has('palm')) &&
+      !floorContact &&
+      !nonhand &&
+      dr < 0.04 &&
+      ag < 0.4
+    ) {
+      gripCont++
+      gripLong = Math.max(gripLong, gripCont)
+    } else gripCont = 0
+    if (!hit && incoming === null && prev[1] > netY && ball[1] <= netY) {
+      const f = (netY - prev[1]) / (ball[1] - prev[1])
+      incoming = prev[2] + f * (ball[2] - prev[2]) - netTop - clearRadius
+    }
+    if (hit && landing === null && outgoing === null && prev[1] < netY && ball[1] >= netY) {
+      const f = (netY - prev[1]) / (ball[1] - prev[1])
+      outgoing = prev[2] + f * (ball[2] - prev[2]) - netTop - clearRadius
+    }
+    prev = ball
+    const q = d.qpos
+    tilt = Math.max(tilt, 2 * Math.asin(Math.min(1, Math.hypot(q[4], q[5]))))
+    force = peakForce(force)
+    if (tick % 100 === 0) trace.push({ t: d.time, shuttle: ball, racket: r })
+    if (q[2] < 0.45 || !q.every(Number.isFinite)) {
+      valid = false
+      break
+    }
+  }
+  const warnings = d.warning
+  for (let i = 0; i < warnings.size(); i++) if ((warnings.get(i)?.number ?? 0) > 0) valid = false
+  const recovered =
+      valid &&
+      d.qpos[2] > 0.72 &&
+      norm(Array.from(d.qvel.slice(0, 3))) < 0.2 &&
+      tilt < 0.25 &&
+      force <= 1.000001,
+    retained =
+      !floorContact &&
+      !nonhand &&
+      gripLong * dt >= 1.5 &&
+      gripCont * dt >= 0.5 &&
+      drift < 0.045 &&
+      gripAngle < 0.4,
+    corkFace = firstPair?.includes('shuttle_cork') && firstPair?.includes('racket_face'),
+    legal = !!(
+      passiveImpact &&
+      episodes === 1 &&
+      corkFace &&
+      active &&
+      retained &&
+      recovered &&
+      hitPos &&
+      hitPos[1] < netY - 0.015 &&
+      incoming > 0 &&
+      !inNet &&
+      !otherBefore &&
+      !otherAfter &&
+      !robotNet &&
+      !racketNet &&
+      !outNet &&
+      outgoing > 0 &&
+      landing &&
+      landing[1] >= netY + 0.02 &&
+      landing[1] <= netY + 6.625 &&
+      Math.abs(landing[0] - courtX) <= 2.515
+    )
+  return {
+    legalReturn: legal,
+    activePhysicalRacketContact: active,
+    firstContactPair: firstPair,
+    contactTime: hitTime,
+    contactPosition: hitPos,
+    racketSpeedAtContact: hitSpeed,
+    actualImpactPassivity: passiveImpact,
+    impactEpisodes: episodes,
+    impactRelativeNormal: impact,
+    incomingClearanceM: incoming,
+    clearanceM: outgoing,
+    landing,
+    retainedGrip: retained,
+    recovered,
+    robotNetContact: robotNet,
+    racketNetContact: racketNet,
+    incomingNetHit: inNet,
+    outgoingNetHit: outNet,
+    otherShuttleContactBeforeStrike: otherBefore,
+    otherShuttleContactAfterStrike: otherAfter,
+    longestGripSeconds: gripLong * dt,
+    maxGripDriftM: drift,
+    maxGripAngleRad: gripAngle,
+    peakRootTiltRad: tilt,
+    peakActuatorForceFraction: force,
+    trace,
+  }
+}
+try {
+  const cases = mode === 'nominal' ? [p.nominal] : p.cases,
+    results = []
+  for (const c of cases) {
+    const row = { index: c.index, movingGripQualified: c.movingGripQualified }
+    if (c.movingGripQualified) {
+      row.active = await run(c, 'active')
+      row.passive = await run(c, 'passive')
+      console.log(
+        c.index,
+        row.active.legalReturn,
+        row.active.actualImpactPassivity,
+        row.active.clearanceM,
+        row.passive.legalReturn,
+        row.active.impactRelativeNormal?.normalCOR,
+      )
+    }
+    results.push(row)
+    await writeFile(
+      dir + (mode === 'nominal' ? '/nominal-wasm.json' : '/independent-wasm.json'),
+      JSON.stringify(
+        {
+          backend: 'Actual MuJoCo WASM with pinned live ONNX actor',
+          modelSha256: p.modelSha256,
+          caseSeed: p.seed,
+          results,
+        },
+        null,
+        2,
+      ) + '\n',
+    )
+  }
+} finally {
+  jacp.delete()
+  jacr.delete()
+  probe.delete()
+  await close()
+}

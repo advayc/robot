@@ -90,6 +90,7 @@ export interface Observation {
   pixels: Uint8Array
 }
 export interface Inference {
+  hasCue?(robot: Robot, text: string): boolean
   predict(input: Observation): Promise<Decision>
 }
 export const SIZE = 96

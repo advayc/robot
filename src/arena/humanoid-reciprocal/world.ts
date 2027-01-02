@@ -1,4 +1,5 @@
 import type { Engine } from '../../sim/physics'
+import { peakForceExcess } from '../../sim/actuator-force'
 import type { MjData, MjModel } from '@mujoco/mujoco'
 import { smoothstep as smooth } from '../humanoid/scoring'
 import {
@@ -506,6 +507,14 @@ export class ReciprocalWorld {
           Array.from(m.opt.gravity).join(',') === '0,0,-9.81',
         'actual ball and gravity',
       )
+      const {
+        actuator_ctrlrange: ctrl,
+        actuator_forcerange: force,
+        actuator_ctrllimited,
+        actuator_forcelimited,
+        actuator_gaintype,
+        actuator_biastype,
+      } = m
       for (let i = 0; i < 29; i++) {
         check(
           engine.mj_id2name(m, 19, i + 29) === 'receiver_' + engine.mj_id2name(m, 19, i),
@@ -513,17 +522,17 @@ export class ReciprocalWorld {
         )
         for (const j of [i, i + 29])
           check(
-            m.actuator_ctrllimited[j] &&
-              m.actuator_forcelimited[j] &&
-              m.actuator_gaintype[j] === 0 &&
-              m.actuator_biastype[j] === 1,
+            actuator_ctrllimited[j] &&
+              actuator_forcelimited[j] &&
+              actuator_gaintype[j] === 0 &&
+              actuator_biastype[j] === 1,
             'original force-limited position servo',
           )
         check(
-          near(m.actuator_ctrlrange[2 * i], m.actuator_ctrlrange[2 * (i + 29)]) &&
-            near(m.actuator_ctrlrange[2 * i + 1], m.actuator_ctrlrange[2 * (i + 29) + 1]) &&
-            near(m.actuator_forcerange[2 * i], m.actuator_forcerange[2 * (i + 29)]) &&
-            near(m.actuator_forcerange[2 * i + 1], m.actuator_forcerange[2 * (i + 29) + 1]),
+          near(ctrl[2 * i], ctrl[2 * (i + 29)]) &&
+            near(ctrl[2 * i + 1], ctrl[2 * (i + 29) + 1]) &&
+            near(force[2 * i], force[2 * (i + 29)]) &&
+            near(force[2 * i + 1], force[2 * (i + 29) + 1]),
           'identical original robot limits',
         )
       }
@@ -579,10 +588,10 @@ export class ReciprocalWorld {
   }
   private assertTarget(values: number[], offset: number) {
     check(finite(values, 29), 'finite servo target')
+    const range = this.m.actuator_ctrlrange
     for (let i = 0; i < 29; i++)
       check(
-        values[i] >= this.m.actuator_ctrlrange[2 * (i + offset)] - 1e-9 &&
-          values[i] <= this.m.actuator_ctrlrange[2 * (i + offset) + 1] + 1e-9,
+        values[i] >= range[2 * (i + offset)] - 1e-9 && values[i] <= range[2 * (i + offset) + 1] + 1e-9,
         'position target inside original bounds',
       )
   }
@@ -750,28 +759,24 @@ export class ReciprocalWorld {
     return { named, anatomical, floor, forbidden, force, pads }
   }
   private updateDiag(diag: Diagnostics, c: Contact) {
+    const { qpos, actuator_force: force } = this.d
     for (let k = 0; k < 2; k++) {
       for (let h = 0; h < 2; h++) diag.peak[k][h] = Math.max(diag.peak[k][h], c.force[k][h])
       const o = 36 * k
-      diag.height[k] = Math.min(diag.height[k], this.d.qpos[o + 2])
+      diag.height[k] = Math.min(diag.height[k], qpos[o + 2])
       diag.tilt[k] = Math.max(
         diag.tilt[k],
-        Math.acos(clamp(1 - 2 * (this.d.qpos[o + 4] ** 2 + this.d.qpos[o + 5] ** 2), -1, 1)),
+        Math.acos(clamp(1 - 2 * (qpos[o + 4] ** 2 + qpos[o + 5] ** 2), -1, 1)),
       )
     }
     diag.finalForce = c.force
     diag.pads = c.pads.map((s) => s.size)
-    for (let j = 0; j < 58; j++)
-      diag.maxExcess = Math.max(
-        diag.maxExcess,
-        this.d.actuator_force[j] - this.m.actuator_forcerange[2 * j + 1],
-        this.m.actuator_forcerange[2 * j] - this.d.actuator_force[j],
-      )
+    diag.maxExcess = peakForceExcess(force, this.m.actuator_forcerange, diag.maxExcess)
     diag.valid =
       diag.valid &&
-      this.d.qpos.every(Number.isFinite) &&
+      qpos.every(Number.isFinite) &&
       this.d.qvel.every(Number.isFinite) &&
-      this.d.actuator_force.every(Number.isFinite)
+      force.every(Number.isFinite)
   }
   private servoPass(t: number) {
     const p = this.tracker,

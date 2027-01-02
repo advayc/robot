@@ -37,20 +37,66 @@ try {
     })
     page.setDefaultTimeout(45000)
     try {
-      await page.goto(server.resolvedUrls.local[0].slice(0, -1) + path)
       const badminton = path.endsWith('badminton-return')
+      if (path === '/arena') {
+        // Interrupt the first read and its single automatic retry.
+        await page.route('**/embodiments/g1.glb', (route) => route.abort('connectionreset'), { times: 2 })
+      }
+      if (badminton) {
+        // Select badminton even when basketball's module never arrives.
+        await page.route('**/runtime/arena.js', (r) => r.abort(), { times: 1 })
+        await page.route('**/runtime/side-on-badminton.js', (r) => r.abort(), { times: 1 })
+        await page.route('**/rally.xml', (r) => r.fulfill({ body: '<html>stale copy</html>' }), {
+          times: 1,
+        })
+        await page.route('**/g1-hands.glb', (r) => r.abort('connectionreset'), { times: 1 })
+      }
+      const origin = new URL(server.resolvedUrls.local[0]).origin
+      await page.goto(origin + (badminton ? '/arena' : path))
+      if (badminton) {
+        await page.selectOption('#sport', path)
+        await page.waitForURL(origin + path)
+        // The delayed link is in the export and survives a missing JS module.
+        const wait = page.locator('.court-wait')
+        assert.ok(await wait.isHidden())
+        await wait.evaluate((el) => el.getAnimations().forEach((animation) => animation.finish()))
+        await page.getByRole('link', { name: 'Reload sport' }).click()
+      }
+      if (path === '/arena') {
+        const retry = page.getByRole('button', { name: 'Reload sport' })
+        await retry.waitFor()
+        assert.ok(await page.locator('#run').isDisabled())
+        assert.ok(await page.locator('#sport').isEnabled())
+        await retry.click()
+      }
       const baseball = path.endsWith('baseball')
       const court = page.locator(badminton ? '#bd-canvas' : '#court')
       await page.waitForSelector((badminton ? '#bd-status' : '#match-state') + '[data-state="ready"]')
-      const nav = page.locator('nav[aria-label="Choose sport"]')
+      assert.ok(await page.locator('.court-wait').isHidden())
+      const nav = page.getByRole('combobox', { name: 'Choose sport' })
       assert.deepEqual(
-        await nav.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+        await nav.locator('option').evaluateAll((options) => options.map((o) => o.value)),
         routes,
       )
-      assert.equal(await nav.locator('[aria-current]').getAttribute('href'), path)
+      assert.equal(await nav.inputValue(), path)
+      assert.ok(await page.locator('.body-switcher a[aria-current="location"]').isVisible())
+      const prompt = page.locator('#prompt')
+      const say = async (instruction) => {
+        await prompt.fill(instruction)
+        await prompt.press('Enter')
+      }
+      const example = await prompt.inputValue()
+      await say('Do not ' + example)
+      assert.ok(await page.locator('#problem').isVisible())
+      assert.equal(
+        await page.locator(badminton ? '#bd-status' : '#match-state').getAttribute('data-state'),
+        'ready',
+      )
+      await prompt.fill(example)
+      assert.ok(await page.locator('#problem').isHidden())
       const checkLayout = async () => {
         assert.ok(
-          await page.locator('.arena-sports a, .pitch-controls select').evaluateAll((controls) =>
+          await page.locator('#sport, .pitch-controls select').evaluateAll((controls) =>
             controls.every((el) => {
               const box = el.getBoundingClientRect()
               const bounds = el.parentElement.getBoundingClientRect()
@@ -133,10 +179,11 @@ try {
       await capture('follow')
       await choose(baseball ? 'Wide' : 'Court')
       await capture('action')
-      if (await page.locator('#main[data-sport]').count()) {
+      if (await page.locator('#replay').count()) {
         const time = await court.getAttribute('data-time')
         const liveScores = await scores.allTextContents()
-        await page.locator('#replay').click()
+        await say('Replay the last play')
+        assert.equal(await page.locator('#answer').innerText(), 'Replaying at half speed.')
         await page.waitForFunction(() => Number(document.getElementById('court').dataset.replay) > 0.05)
         assert.equal(await court.getAttribute('data-time'), time)
         assert.deepEqual(await scores.allTextContents(), liveScores)
@@ -152,12 +199,44 @@ try {
           frames.every((v, i) => i === 0 || v > frames[i - 1]),
           path + ' repeated a replay frame ' + frames,
         )
-        await page.locator('#play').click()
+        await say('pause')
+        assert.equal(await page.locator('#answer').innerText(), 'Replay ended.')
         assert.equal(await court.getAttribute('data-replay'), null)
         await page.locator('#new-game').click()
         assert.equal(Number(await court.getAttribute('data-time')), 0)
         if (baseball) assert.deepEqual(await scores.allTextContents(), ['0', '0'])
       }
+      await say('Reset')
+      assert.equal(await page.locator('#answer').innerText(), 'Reset.')
+      await say(example)
+      assert.ok(await page.locator('#problem').isHidden(), await page.locator('#problem').textContent())
+      assert.ok(await page.locator('#answer').isVisible())
+      if (path === '/arena') assert.equal(await page.locator('#play-call').inputValue(), 'Drive & kick')
+      if (badminton) assert.equal(await page.locator('#bd-mode').inputValue(), 'smash')
+      if (baseball) {
+        assert.equal(await pitch.inputValue(), 'fastball')
+        assert.equal(await swing.inputValue(), 'on-time')
+      }
+      const status = page.locator(badminton ? '#bd-status' : '#match-state')
+      assert.match(await status.getAttribute('data-state'), /^(playing|running|finished)$/)
+      if (baseball) {
+        await scores.filter({ hasText: /^3$/ }).waitFor()
+        await page.locator('#play').click()
+        assert.equal(await status.getAttribute('data-state'), 'paused')
+        await say('Swing early')
+        assert.match(await page.locator('#problem').innerText(), /Start a new game/)
+        assert.equal(await swing.inputValue(), 'on-time')
+        await say('Resume')
+        await page.locator('#match-state[data-state="finished"]').waitFor()
+      }
+      await say('Reset')
+      await say('Slow it down')
+      assert.ok(await page.locator(badminton ? '#bd-slow' : '#slow').isChecked())
+      await say('Normal speed')
+      assert.ok(!(await page.locator(badminton ? '#bd-slow' : '#slow').isChecked()))
+      await page.locator('#clear').click()
+      assert.ok(await page.locator('#run').isDisabled())
+      assert.equal(await prompt.inputValue(), '')
       for (const width of [390, 320]) {
         await page.setViewportSize({ width, height: 820 })
         await choose(baseball ? 'Wide' : 'Overhead')

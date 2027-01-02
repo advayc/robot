@@ -41,22 +41,43 @@ test('shadow-only guard requires five fresh frames, latches on stale/fault/loss,
 test('compact exact native shadow summary retains the real unsafe boundary and no actuation', () => {
   const bytes = readFileSync(new URL('../reports/visual-grounding-shadow/summary.json', import.meta.url))
   const expected = JSON.parse(bytes.toString())
-  const manifest = readFileSync(new URL('../reports/visual-grounding-shadow/SHA256SUMS', import.meta.url), 'utf8')
+  const manifest = readFileSync(
+    new URL('../reports/visual-grounding-shadow/SHA256SUMS', import.meta.url),
+    'utf8',
+  )
   assert.ok(manifest.includes(createHash('sha256').update(bytes).digest('hex') + '  summary.json'))
-  assert.equal(expected.frames,3200);assert.equal(expected.colorDecisions,9600);assert.equal(expected.visionActuatorCalls,0)
-  assert.equal(expected.totals['visibility-v2'].falseVisible,0);assert.equal(expected.totals['visibility-v2'].falseAbsent,0)
-  assert.equal(expected.shadowTotals['visibility-v2'].unsafeRecommendations,1)
-  assert.equal(expected.shadowTotals['visibility-v2'].faultRecommendations,0)
-  const e=expected.episodes[6].shadow['visibility-v2'];assert.equal(e.unsafe[0].tick,114);assert.equal(e.firstHoldTickAfterEligible,115)
+  assert.equal(expected.frames, 3200)
+  assert.equal(expected.colorDecisions, 9600)
+  assert.equal(expected.visionActuatorCalls, 0)
+  assert.equal(expected.totals['visibility-v2'].falseVisible, 0)
+  assert.equal(expected.totals['visibility-v2'].falseAbsent, 0)
+  assert.equal(expected.shadowTotals['visibility-v2'].unsafeRecommendations, 1)
+  assert.equal(expected.shadowTotals['visibility-v2'].faultRecommendations, 0)
+  const e = expected.episodes[6].shadow['visibility-v2']
+  assert.equal(e.unsafe[0].tick, 114)
+  assert.equal(e.firstHoldTickAfterEligible, 115)
 })
-test('optional exact full raw-bank shadow replay (raw archive separately retained)', {skip: !process.env.ROBOT_SHADOW_RAW_DIR}, async () => {
-  const dir=process.env.ROBOT_SHADOW_RAW_DIR!
-  const expected=JSON.parse(gunzipSync(readFileSync(join(dir,'full-report.json.gz'))).toString())
-  const manifest=readFileSync(new URL('../reports/visual-grounding-shadow/SHA256SUMS',import.meta.url),'utf8')
-  for (const line of manifest.trim().split('\n')) {
-    const [sha,name]=line.split('  ')
-    assert.equal(createHash('sha256').update(readFileSync(join(dir,name))).digest('hex'),sha,name)
-  }
-  const actual=await evaluatePilot(dir)
-  assert.deepEqual(actual,expected)
-})
+test(
+  'optional exact full raw-bank shadow replay (raw archive separately retained)',
+  { skip: !process.env.ROBOT_SHADOW_RAW_DIR },
+  async () => {
+    const dir = process.env.ROBOT_SHADOW_RAW_DIR!
+    const expected = JSON.parse(gunzipSync(readFileSync(join(dir, 'full-report.json.gz'))).toString())
+    const manifest = readFileSync(
+      new URL('../reports/visual-grounding-shadow/SHA256SUMS', import.meta.url),
+      'utf8',
+    )
+    for (const line of manifest.trim().split('\n')) {
+      const [sha, name] = line.split('  ')
+      assert.equal(
+        createHash('sha256')
+          .update(readFileSync(join(dir, name)))
+          .digest('hex'),
+        sha,
+        name,
+      )
+    }
+    const actual = await evaluatePilot(dir)
+    assert.deepEqual(actual, expected)
+  },
+)

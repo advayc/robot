@@ -2,32 +2,13 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fdfdfc" />
-    <script>
-      try {
-        const saved = localStorage.getItem('robot.theme')
-        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      } catch {}
-    </script>
     <title>Robot · Embodiment lab</title>
     <meta
       name="description"
       content="Explore the actual Unitree Go2 MuJoCo model and measured, torque-limited pose control before training a locomotion policy."
     />
-    <link rel="icon" href="./brand/mark.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap header">
-      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
-      <nav aria-label="Main pages">
-        <a href="/">Simulator</a><a href="/learn">Learn</a
-        ><a href="/research" aria-current="location">Research</a>
-      </nav>
-      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
-    </header>
     <main id="main" class="wrap embodiment-main">
       <div class="lab-intro">
         <p class="eyebrow">Embodiment lab · 01</p>
@@ -135,6 +116,5 @@
       </section>
       <a class="button" href="./?robot=go2">Open Go2 in the main simulator</a>
     </main>
-    <script type="module" src="/src/browser/embodiments.ts"></script>
   </body>
 </html>

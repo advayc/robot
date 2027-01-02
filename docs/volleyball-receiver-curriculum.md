@@ -21,7 +21,7 @@ Six profiles were evaluated on the first 12 calibration releases; profile 4 was 
 ```bash
 ROBOT_G1_POLICY_DIR=public/policies/unitree-g1 PYTHONPATH=. python scripts/volleyball_research/teammate_receiver_capture_bank.py --out reports/volleyball/receiver-curriculum/actual-a-release-states.json
 python -m training.volleyball_residual.receiver_curriculum --policy-dir public/policies/unitree-g1
-python scripts/volleyball_receiver_diagram.py
+python scripts/learning_diagrams.py volleyball-receiver-curriculum
 ```
 
 The exact raw source and evaluation checksums are retained in the report; the model and captured source-pair checksum are checked before evaluation. No physical hardware actuation.

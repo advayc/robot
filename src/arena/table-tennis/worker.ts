@@ -1,7 +1,5 @@
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
-import * as ort from 'onnxruntime-web/wasm'
-import ortBinary from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
+import { loadMujoco } from '../../browser/mujoco'
+import { createG1Actor } from '../../browser/g1-actor'
 import {
   TABLE_ASSETS,
   loadExact,
@@ -17,11 +15,7 @@ import { TableTennisPhysics } from './physics'
 const ctx = self as unknown as {
   postMessage: (value: WorkerReply, transfer?: Transferable[]) => void
   onmessage: (ev: MessageEvent<WorkerCommand>) => void
-  location: Location
 }
-ort.env.wasm.numThreads = 1
-ort.env.wasm.proxy = false
-ort.env.wasm.wasmPaths = { wasm: new URL(ortBinary, ctx.location.href).href }
 const send = (value: WorkerReply) => ctx.postMessage(value),
   delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, ms)))
 let physics: TableTennisPhysics | undefined,
@@ -53,22 +47,15 @@ async function init() {
     loadExact('/arena/table-tennis/g1-table-tennis.json', TABLE_ASSETS.nominal),
     loadExact('/arena/table-tennis/independent-cases.json', TABLE_ASSETS.independent),
     loadExact('/policies/unitree-g1/velocity.onnx', TABLE_ASSETS.actor),
-    load({ locateFile: (path: string) => (path.endsWith('.wasm') ? binary : path) }),
+    loadMujoco(),
   ])
   const contract = JSON.parse(new TextDecoder().decode(contractBytes)) as ColdContract,
     bank = JSON.parse(new TextDecoder().decode(bankBytes)) as Bank
   cases = validateTableContract(contract, bank)
-  const session = await ort.InferenceSession.create(actorBytes, { executionProviders: ['wasm'] })
-  if (session.inputNames.join() !== 'obs' || session.outputNames.join() !== 'actions')
-    throw Error('Pinned source actor tensor ABI mismatch')
+  const actor = await createG1Actor(actorBytes)
   const m = engine.MjModel.from_xml_string(new TextDecoder().decode(xml)),
     d = new engine.MjData(m)
-  physics = new TableTennisPhysics(engine, m, d, contract, async (obs) => {
-    const output = (await session.run({ obs: new ort.Tensor('float32', obs, [1, 98]) })).actions
-    if (output.type !== 'float32' || output.dims.join() !== '1,29')
-      throw Error('Actor output ABI mismatch')
-    return Float32Array.from(output.data as Float32Array)
-  })
+  physics = new TableTennisPhysics(engine, m, d, contract, actor.infer)
   initialized = true
   physics.reset(cases[0], false)
   send({ type: 'ready', meta: physics.renderMeta(), labels: cases.map((c) => c.label) })

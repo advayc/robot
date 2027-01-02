@@ -246,7 +246,8 @@ function cross(p: V, v: V) {
   return true
 }
 
-export type Feed = { server: Player; left: Player; seed: number; expedited: boolean }
+export type ReturnAim = 'line' | 'cross' | 'left' | 'right'
+export type Feed = { server: Player; left: Player; seed: number; expedited: boolean; aim?: ReturnAim }
 
 export class Rally {
   readonly players: [Striker, Striker]
@@ -303,7 +304,13 @@ export class Rally {
       desired = new V(dir * (5.05 + r() * 0.85), (r() - 0.5) * 1.7 - at.y * 2.1, -1.18 - 0.36 * r())
     } else {
       const depth = 0.79 + r() * 0.5
-      const corner = r() < 0.5 ? -1 : 1
+      const called = this.feed.aim
+      const lane = at.y < 0 ? -1 : 1
+      const corner = called
+        ? { line: lane, cross: -lane, left: dir, right: -dir }[called]
+        : r() < 0.5
+          ? -1
+          : 1
       const aim = corner * (attack ? 0.49 + r() * 0.27 : 0.11 + r() * 0.49)
       const speed = attack ? 8.05 + r() * 1.72 : 5.9 + r() * 1.81
       desired = new V(dir * depth - at.x, aim - at.y, 0)

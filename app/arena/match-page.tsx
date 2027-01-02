@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
-import { sports, sportLinks } from './sports'
+import Runtime from '../runtime'
+import { sports } from '../../src/arena/instructions'
+import Court from './court'
 
 const descriptions = {
   volleyball: [
@@ -23,40 +24,15 @@ const descriptions = {
 type Game = keyof typeof descriptions
 export function matchMetadata(sport: Game): Metadata {
   const [name, description] = descriptions[sport]
-  return { title: 'Robot · ' + name, description, alternates: { canonical: sports[sport][1] } }
+  return { title: 'Robot · ' + name, description, alternates: { canonical: sports[sport].url } }
 }
 
 export default function MatchPage({ sport }: { sport: Game }) {
   const [name, rules] = descriptions[sport]
   return (
     <>
-      <link rel="stylesheet" href="/runtime/match.css" precedence="high" />
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <header className="wrap header">
-        <a className="wordmark" href="/" aria-label="Robot simulator home">
-          robot
-        </a>
-        <nav aria-label="Main pages">
-          <a href="/">Simulator</a>
-          <a href="/arena" aria-current="location">
-            Sports
-          </a>
-          <a href="/research">Experiments</a>
-        </nav>
-        <button className="theme" type="button" aria-label="Switch to dark mode" />
-      </header>
-      <main id="main" className="wrap arena-main humanoid-arena showcase" data-sport={sport}>
-        <div className="court-heading">
-          <h1 className="visually-hidden">{name}</h1>
-          <nav
-            className="arena-sports"
-            aria-label="Choose sport"
-            dangerouslySetInnerHTML={{ __html: sportLinks(sport) }}
-          />
-          <span className="court-model">G1 · 120 Hz</span>
-        </div>
+      <Runtime page="match" />
+      <Court sport={sport}>
         <section className="gym-stage" id="match" aria-label={name}>
           <div className="gym-view">
             <canvas id="court" tabIndex={0} aria-label={name + '. Drag to orbit or scroll to zoom.'} />
@@ -130,7 +106,6 @@ export default function MatchPage({ sport }: { sport: Game }) {
           {sport === 'penalties' && (
             <div id="attempts" role="group" aria-label="Last five kicks per side" />
           )}
-          <p role="alert" id="gym-error" hidden />
         </section>
         <details className="practice-notes">
           <summary>How to watch {name.toLowerCase()}</summary>
@@ -144,8 +119,7 @@ export default function MatchPage({ sport }: { sport: Game }) {
             balance and simplified contact.
           </p>
         </details>
-      </main>
-      <Script src="/runtime/match.js" strategy="afterInteractive" type="module" />
+      </Court>
     </>
   )
 }

@@ -53,7 +53,7 @@ python scripts/benchmarks/compare_embodiment_recovery.py --native /tmp/embodimen
 python tests/test_embodiment_benchmark_evidence.py
 # Optional exact Spot geometry audit, leaves the frozen original result unchanged.
 OPENBLAS_NUM_THREADS=1 python scripts/benchmarks/audit_spot_floor_contact.py --out /tmp/spot-floor-audit.json
-python scripts/embodiment_recovery_diagram.py
+python scripts/learning_diagrams.py embodiment-recovery-benchmark
 ```
 
 This evidence is explicitly `releaseEligible: false` for new promotion. Include in a future version-locked training-lab snapshot only after its exact public revision is published; do not overwrite the existing PR7 catalog's provenance. No physical hardware actuation.

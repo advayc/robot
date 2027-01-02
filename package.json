@@ -11,6 +11,7 @@
     "verify": "npm run build && npm test",
     "test:browser": "npm run build && node tests/browser.mjs",
     "benchmark": "tsx scripts/benchmark.ts",
+    "benchmark:lessons": "node tests/lesson-edit-browser.mjs",
     "start": "python3 scripts/serve.py",
     "test:camera": "node tests/camera.mjs",
     "test:tuned": "node tests/tuned.mjs",
@@ -21,6 +22,8 @@
     "record": "node tests/record.mjs",
     "test:commands": "node tests/commands-browser.mjs",
     "test:language": "node tests/language-browser.mjs",
+    "test:startup": "node tests/startup-browser.mjs",
+    "test:runtime": "node --test --test-concurrency=1 tests/robot-switch-browser.mjs tests/pose-startup-browser.mjs tests/frame-loop-browser.mjs tests/pose-idle-browser.mjs tests/badminton-idle-browser.mjs",
     "test:catalog": "tsx tests/catalog.ts",
     "test:portable": "node tests/portable.mjs",
     "test:site": "node tests/next-site.mjs",
@@ -50,7 +53,10 @@
     "test:foam-receive": "node tests/g1-foam-aligned-catch-wasm.mjs",
     "test:table-tennis": "node tests/table-tennis-browser.mjs",
     "test:side-on-badminton": "node tests/side-on-badminton-browser.mjs",
-    "test:g1-rgb-diagnostic": "node --import tsx tests/g1-learned-visual-browser.mjs"
+    "test:g1-rgb-diagnostic": "node --import tsx tests/g1-learned-visual-browser.mjs",
+    "build:cloudflare": "npm run build && node scripts/prepare-cloudflare.mjs",
+    "test:cloudflare": "node scripts/check-cloudflare.mjs",
+    "test:cloudflare:browser": "node tests/cloudflare-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
@@ -62,7 +68,8 @@
     "three": "^0.188.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "fflate": "0.8.4"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

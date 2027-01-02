@@ -1,27 +1,17 @@
 import assert from 'node:assert/strict'
-import { withOfflinePage } from './offline-page.mjs'
-import { assertAccessible, assertMobile, waitForLearnedState } from './g1-browser-checks.mjs'
+import { assertAccessible, assertMobile, withLearnedPage } from './g1-browser-checks.mjs'
 
 const options = {
   viewport: { width: 960, height: 760 },
-  reducedMotion: 'reduce',
-  colorScheme: 'light',
-  checkConsole: true,
   timeout: 300000,
 }
 
-await withOfflinePage(options, async ({ page, url, errors }) => {
-  const state = (expected) => waitForLearnedState(page, expected)
-  const time = async () => parseFloat(await page.locator('#learned-time').textContent())
+await withLearnedPage(options, async ({ page, errors, state, number, snap }) => {
+  const time = () => number('time')
   const reach = (t) =>
     page.waitForFunction((t) => parseFloat(document.querySelector('#learned-time').textContent) >= t, t)
-  await page.goto(url + 'g1-locomotion')
-  await state('ready')
-  assert.equal(await page.locator('#learned-canvas').getAttribute('data-visual-triangles'), '393270')
-  assert.equal(await page.locator('#learned-canvas').getAttribute('data-mapped-bodies'), '30')
   await assertAccessible(page)
-  if (process.env.LEARNED_READY)
-    await page.locator('.learned-stage').screenshot({ path: process.env.LEARNED_READY })
+  await snap(process.env.LEARNED_READY)
   await page.locator('[data-velocity=stand]').click()
   const start = Date.now()
   await page.locator('#learned-start').click()
@@ -52,8 +42,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
     assert.ok(after >= before)
     steps.push({ id, before, after })
     console.log('live command', id, before, after)
-    if (id === 'fast' && process.env.LEARNED_WALK)
-      await page.locator('.learned-stage').screenshot({ path: process.env.LEARNED_WALK })
+    if (id === 'fast') await snap(process.env.LEARNED_WALK)
   }
   await state('done')
   await page.waitForFunction(() => document.querySelector('#learned-time')?.textContent === '21.00 s')
@@ -63,8 +52,7 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
   assert.match(await page.locator('#learned-contacts').textContent(), /swings/)
   const wall = (Date.now() - start - pauseWall) / 1000
   assert.ok(wall >= 20.7)
-  if (process.env.LEARNED_END)
-    await page.locator('.learned-stage').screenshot({ path: process.env.LEARNED_END })
+  await snap(process.env.LEARNED_END)
   await page.locator('#learned-reset').click()
   await state('ready')
   assert.equal(await time(), 0)

@@ -18,7 +18,7 @@ Each of 20 rounds tests 20 candidates against the same 25 openings, five per cal
 
 The [evaluator](../scripts/evaluate-half-court.ts) uses a third seed range, runs both teams through rebounds and second chances and counts a basket only when the ball crosses the rim. The comparison includes the changes to defense, the faster kick-out pass and the revised [timing of loose-ball pickups](motion-court.md#earlier-dribble-and-pickup-changes). Each version completed all 100 games and showed every finish in each game. The two versions start at identical seeds but their possessions diverge after altered plays. The subsequent stance and weight transfer changes affect the rendered poses. Rerunning the same 100 seeds produced a byte-for-byte match with the new game report below.
 
-| Measure | [Previous game](https://github.com/advayc/robot/blob/b0d57d3/training/half_court/games.json) | [New game](../training/half_court/games.json) |
+| Measure | [Previous game](https://github.com/advayc/vla-sim/blob/b0d57d3/training/half_court/games.json) | [New game](../training/half_court/games.json) |
 | --- | ---: | ---: |
 | Mean distance to nearest defender on a wing catch | 2.127 m | 1.247 m |
 | Mean distance to nearest defender on a kick-out catch | 3.961 m | 1.944 m |

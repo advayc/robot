@@ -1,25 +1,14 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
+import { assertArenaReady, downloadJson, withOfflinePage } from './offline-page.mjs'
 
-const server = await preview()
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || process.env.CHROME_EXECUTABLE || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
-})
-
-try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
-  const errors = []
-  page.setDefaultTimeout(120000)
-  page.on('pageerror', (error) => errors.push(error.message))
-  await page.goto(server.resolvedUrls.local[0] + 'arena/badminton-return?drill=smash')
-  await page.waitForFunction(() =>
-    ['ready', 'error'].includes(document.querySelector('#bd-status')?.dataset.state),
-  )
-  assert.equal(await page.locator('#bd-status').getAttribute('data-state'), 'ready')
+const options = {
+  viewport: { width: 1280, height: 800 },
+  chromeExecutable: process.env.CHROME_EXECUTABLE,
+  timeout: 120000,
+}
+await withOfflinePage(options, async ({ page, url, errors }) => {
+  await page.goto(url + 'arena/badminton-return?drill=smash')
+  await assertArenaReady(page, '#bd-status', '#bd-error')
   assert.equal(await page.locator('#bd-mode').inputValue(), 'smash')
   await page.locator('#bd-start').click()
   await page.waitForFunction(() => document.querySelector('#bd-status')?.dataset.state === 'finished')
@@ -31,11 +20,7 @@ try {
     await run.click()
     await run.waitFor({ state: 'visible' })
     assert.ok(await rows.count(), await page.locator('#bd-summary').textContent())
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      page.locator('#bd-export').click(),
-    ])
-    return JSON.parse(await readFile(await download.path(), 'utf8'))
+    return downloadJson(page, page.locator('#bd-export'))
   }
   await page.locator('#bd-count').fill('9')
   const shots = await batch()
@@ -68,7 +53,4 @@ try {
   assert.equal(await page.locator('#bd-saved').textContent(), '')
   assert.deepEqual(errors, [])
   console.log('Physical shot batches, replay, paired training, export, stop and reset passed.')
-} finally {
-  await browser.close()
-  await server.close()
-}
+})

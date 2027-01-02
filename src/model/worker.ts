@@ -1,4 +1,5 @@
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
+import { withWasm } from '../browser/wasm'
 import { Policy } from './policy'
 import type { Observation } from './types'
 
@@ -10,11 +11,13 @@ ctx.onmessage = async (
   const { id, input, base, weights } = event.data
   try {
     if (base) {
-      model = await Policy.load(async (file) => {
-        const r = await fetch(new URL('model/' + file, base))
-        if (!r.ok) throw new Error('Could not load ' + file)
-        return new Uint8Array(await r.arrayBuffer())
-      }, new URL(wasm, self.location.href).href)
+      model = await withWasm(wasm, (source, signal) =>
+        Policy.load(async (file) => {
+          const r = await fetch(new URL('model/' + file, base), { signal })
+          if (!r.ok) throw new Error('Could not load ' + file)
+          return new Uint8Array(await r.arrayBuffer())
+        }, source),
+      )
     }
     if (weights) await model.replace(weights)
     const result = input ? await model.predict(input) : null

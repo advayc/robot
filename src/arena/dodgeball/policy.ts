@@ -25,7 +25,13 @@ export interface Attack {
   fake: boolean
 }
 
-export function chooseAttack(p: Robot, rivals: Robot[], policy: Policy, random: () => number): Attack {
+export function chooseAttack(
+  p: Robot,
+  rivals: Robot[],
+  policy: Policy,
+  random: () => number,
+  requested?: Throw,
+): Attack {
   let target = rivals[0],
     best = -Infinity
   for (const rival of rivals) {
@@ -40,7 +46,8 @@ export function chooseAttack(p: Robot, rivals: Robot[], policy: Policy, random: 
     }
   }
   const r = random()
-  const style = r < policy.lowRate ? 'Skimmer' : r < policy.lowRate + 0.16 ? 'Sidearm' : 'Overhand'
+  const style =
+    requested ?? (r < policy.lowRate ? 'Skimmer' : r < policy.lowRate + 0.16 ? 'Sidearm' : 'Overhand')
   const height =
     style === 'Skimmer'
       ? 0.2 + random() * 0.29

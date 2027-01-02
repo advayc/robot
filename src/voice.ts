@@ -11,14 +11,14 @@ interface Recognizer {
   abort(): void
 }
 type Recognition = new () => Recognizer
-const speech = window as Window & {
-  SpeechRecognition?: Recognition
-  webkitSpeechRecognition?: Recognition
-}
 
 // A session belongs to one robot and one draft. Discard late callbacks when
 // the user starts typing, switches bodies or leaves the command panel.
 export function voiceInput(submit: (instruction: string) => void) {
+  const speech = window as Window & {
+    SpeechRecognition?: Recognition
+    webkitSpeechRecognition?: Recognition
+  }
   const mic = button('speak')
   const API = speech.SpeechRecognition ?? speech.webkitSpeechRecognition
   let current: Recognizer | undefined

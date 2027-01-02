@@ -111,11 +111,17 @@ try {
   assert.match(await page.locator('#badminton .selected').innerText(), /Round 1/)
   await page.goto(url + 'research#sports')
   await page.waitForFunction(() => document.querySelector('#sports')?.open)
+  assert.equal(new URL(page.url()).hash, '#sports')
   await page.locator('#sports a[href*="?drill=forehand"]').click()
   await page.waitForFunction(() => document.querySelector('#bd-mode')?.value === 'active', null, {
     timeout: 90000,
   })
   assert.ok(await page.locator('#bd-feed').isVisible())
+  await speak.click()
+  await page.evaluate(() => window.transcript('Please hit a jump smash'))
+  assert.equal(await page.locator('#bd-mode').inputValue(), 'smash')
+  assert.equal(await prompt.inputValue(), 'Please hit a jump smash')
+  assert.match(await page.locator('#answer').innerText(), /Jump smash/)
   await page.addInitScript(() => {
     window.SpeechRecognition = window.webkitSpeechRecognition = undefined
   })

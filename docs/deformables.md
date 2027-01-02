@@ -8,8 +8,8 @@ It is not a neural solver, trained manipulation policy, or calibrated fabric.
 
 ![Deformable elastic-net architecture](../public/media/diagrams/flex-baseline.svg)
 
-[Editable Excalidraw source](../public/media/diagrams/flex-baseline.excalidraw)
-is generated with the matching SVG by `python scripts/flex_diagram.py`.
+Edit the [Excalidraw source](../public/media/diagrams/flex-baseline.excalidraw),
+then run `python scripts/learning_diagrams.py flex-baseline` to refresh the SVG.
 
 The original [MJCF](../public/flex/net.xml) describes real geometry, gravity,
 finite-element elasticity, contacts, and a fixed 0.002 s timestep.

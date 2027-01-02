@@ -1,7 +1,8 @@
 import './shell'
 import { parse, conditional } from '../model/commands'
 import { fitMovement } from '../model/movement'
-import { SIZE, halfSpan, layout, cubeColors, palette, type Decision } from '../model/types'
+import { rasterizeMarkers } from '../model/flat-camera'
+import { SIZE, halfSpan, layout, cubeColors, type Decision } from '../model/types'
 import type { Robot } from '../sim/physics'
 import type { Client } from '../model/client'
 
@@ -87,6 +88,7 @@ const frame = new Uint8Array(SIZE * SIZE * 4)
 const raster = document.createElement('canvas')
 raster.width = raster.height = SIZE
 const rasterCtx = raster.getContext('2d')!
+const image = rasterCtx.createImageData(SIZE, SIZE)
 let heading = 0
 let decision: Decision | undefined
 let client: Client | undefined
@@ -122,29 +124,17 @@ $('#vision .motors').innerHTML = actions
   .map((a) => `<span data-action="${a}">${actionNames[a]}</span>`)
   .join('')
 
-function paint() {
-  frame.fill(218)
-  for (const p of markers) {
-    const block = robot === 'arms' && cubeColors.includes(p.color)
-    const rgb = [1, 3, 5].map((i) => parseInt(palette[p.color].slice(i, i + 2), 16))
-    for (let y = 0; y < SIZE; y++)
-      for (let x = 0; x < SIZE; x++) {
-        const dx = ((x + 0.5) / 48 - 1) * S - p.x,
-          dy = ((y + 0.5) / 48 - 1) * S - p.y
-        const hit =
-          robot !== 'arms'
-            ? Math.hypot(dx, dy) < 0.09 * S
-            : block
-              ? Math.max(Math.abs(dx), Math.abs(dy)) < 0.0225
-              : Math.hypot(dx, dy) < 0.052
-        if (hit) frame.set(rgb, 4 * (y * SIZE + x))
-      }
-  }
+function updateScene() {
+  rasterizeMarkers(frame, robot, markers)
   // The policy frame stores the bottom row first. Flip it for display.
-  const image = rasterCtx.createImageData(SIZE, SIZE)
   for (let y = 0; y < SIZE; y++)
     image.data.set(frame.subarray((SIZE - 1 - y) * SIZE * 4, (SIZE - y) * SIZE * 4), y * SIZE * 4)
   rasterCtx.putImageData(image, 0, 0)
+  paint()
+  if (client) void predict()
+}
+
+function paint() {
   view.imageSmoothingEnabled = false
   view.clearRect(0, 0, canvas.width, canvas.height)
   view.drawImage(raster, 0, 0, canvas.width, canvas.height)
@@ -294,8 +284,7 @@ chooser.addEventListener('change', () => {
   $<HTMLInputElement>('#heading').value = '0'
   if (robot === 'arms' && command.value === 'go to blue') command.value = 'stack red on green'
   else if (robot !== 'arms' && command.value === 'stack red on green') command.value = 'go to blue'
-  paint()
-  void predict()
+  updateScene()
 })
 const world = (ev: PointerEvent) => {
   const r = canvas.getBoundingClientRect()
@@ -315,12 +304,11 @@ canvas.addEventListener('pointermove', (ev) => {
   const lim = 0.88 * S
   dragging.x = Math.max(-lim, Math.min(lim, p.x))
   dragging.y = Math.max(-lim, Math.min(lim, p.y))
-  paint()
-  predict()
+  updateScene()
 })
 canvas.addEventListener('pointerup', () => (dragging = undefined))
 canvas.addEventListener('pointercancel', () => (dragging = undefined))
-paint()
+updateScene()
 
 /* Movement fitting: the simulator's fitMovement with the biped's seven joints. */
 const neutral = [0, 0, 0, 0, 0, 0, 0]

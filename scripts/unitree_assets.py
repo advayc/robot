@@ -4,76 +4,33 @@ Uses the same pinned Menagerie revision and local mesh conversion as Spot/Panda.
 The original torque-actuated joints are retained. The browser's simple PD pose
 controller is a test stand, not an RL policy or manufacturer controller.
 """
-import hashlib
+
 import json
 import shutil
-import subprocess
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 import mujoco as mj
 import numpy as np
-import trimesh
+from menagerie import BASE, REV, checkout_models, compact, export_visuals, sha, visual_triangles
+from menagerie import UNITREE_DEST as DEST
+from menagerie import UNITREE_REPO as REPO
 
-from menagerie import REV, compact, smooth, transform
-
-BASE = Path(__file__).resolve().parents[1]
-REPO = BASE / ".cache/sources/unitree-menagerie"
-DEST = BASE / "public/embodiments"
 FOLDER = "unitree_go2"
 
 
 def source():
-    if not REPO.exists():
-        REPO.mkdir(parents=True)
-        for args in (
-            ["init", "-q"],
-            ["remote", "add", "origin", "https://github.com/google-deepmind/mujoco_menagerie.git"],
-            ["sparse-checkout", "set", FOLDER],
-            ["fetch", "--depth=1", "--filter=blob:none", "origin", REV],
-            ["checkout", "--detach", "FETCH_HEAD"],
-        ):
-            subprocess.run(["git", *args], cwd=REPO, check=True)
-    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip() != REV:
-        raise RuntimeError("Unexpected Menagerie revision")
+    checkout_models(REPO, {FOLDER: "go2"})
 
 
 def visuals(model, path):
-    """Export exact compiled visual meshes fused into local body coordinates."""
     palette = {
         "metal": "dce3e9",
         "gray": "aab5c2",
         "black": "24292f",
         "white": "f4f5f5",
     }
-    groups = {}
-    for g in np.flatnonzero(model.geom_group == 2):
-        assert model.geom_type[g] == mj.mjtGeom.mjGEOM_MESH
-        mi = model.geom_dataid[g]
-        start = model.mesh_faceadr[mi]
-        sl = slice(start, start + model.mesh_facenum[mi])
-        faces = model.mesh_face[sl] + model.mesh_vertadr[mi]
-        normals = model.mesh_facenormal[sl] + model.mesh_normaladr[mi]
-        vs = transform(model, g, model.mesh_vert[faces.flatten()])
-        ns = transform(model, g, model.mesh_normal[normals.flatten()], True)
-        body = model.body(model.geom_bodyid[g]).name
-        mat = model.material(model.geom_matid[g]).name
-        groups.setdefault((body, mat), []).append(np.c_[vs, ns])
-    scene = trimesh.Scene()
-    for (body, mat), parts in groups.items():
-        verts, inv = np.unique(smooth(np.concatenate(parts)).round(7), axis=0, return_inverse=True)
-        mesh = trimesh.Trimesh(vertices=verts[:, :3], vertex_normals=verts[:, 3:], faces=inv.reshape(-1, 3), process=False)
-        mesh.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
-            name=mat, baseColorFactor=np.array([*bytes.fromhex(palette[mat]), 255], dtype=np.uint8),
-            metallicFactor=0.18, roughnessFactor=0.42,
-        ))
-        scene.add_geometry(mesh, geom_name=body + "__" + mat, node_name=body + "__" + mat)
-    path.write_bytes(trimesh.exchange.gltf.export_glb(scene, include_normals=True))
-    return sorted({body for body, _ in groups})
-
-
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    materials = {mat: (color, 0.18, 0.42) for mat, color in palette.items()}
+    return export_visuals(model, path, materials)
 
 
 def main():
@@ -116,7 +73,7 @@ def main():
     spec = {
         "schema": 1, "id": "go2", "name": "Unitree Go2", "sourceRevision": REV,
         "sourcePath": FOLDER, "license": "BSD-3-Clause", "xmlSha256": sha(xml), "glbSha256": sha(glb),
-        "visualTriangles": int(sum(source_model.mesh_facenum[source_model.geom_dataid[g]] for g in np.flatnonzero(source_model.geom_group == 2))),
+        "visualTriangles": visual_triangles(source_model),
         "nq": model.nq, "nv": model.nv, "nu": model.nu, "timestep": model.opt.timestep,
         "jointNames": names, "actuatorNames": aids, "qposIndices": qpos_indices.tolist(), "dofIndices": dof_indices.tolist(),
         "jointMin": model.jnt_range[jids, 0].tolist(), "jointMax": model.jnt_range[jids, 1].tolist(),

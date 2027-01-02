@@ -8,6 +8,31 @@ import { groundedStroke } from '../src/arena/side-on-badminton/strokes.js'
 
 const xml = readFileSync('public/arena/side-on-badminton/rally.xml', 'utf8')
 
+test('the swing planner gets the full forward racket pose without solving probe dynamics', async (t) => {
+  const engine = await load()
+  const sim = createRally(engine, xml)
+  const reference = new engine.MjData(sim.m)
+  try {
+    sim.feed([0, -4, 4], [0, -1, -1])
+    const live = sim.d.qpos.slice()
+    reference.qpos.set(live)
+    const forward = t.mock.method(engine, 'mj_forward')
+    const smash = sim.plan([0.155, -0.74, 1.702], [0.02, 0.015, 9], true)
+    const clear = sim.plan([0.205, -0.8, 1.465], [0.1, 0.51, 4.8])
+    assert.equal(forward.mock.callCount(), 0)
+    forward.mock.restore()
+    for (const q of [smash.q, clear.q, smash.q]) {
+      reference.qpos.set(q, LOWER_DOF)
+      engine.mj_forward(sim.m, reference)
+      assert.deepEqual(sim.kinematics(q), [...sim.center(reference), ...sim.axis(reference)])
+    }
+    assert.deepEqual(sim.d.qpos, live)
+  } finally {
+    reference.delete()
+    sim.close()
+  }
+})
+
 test('grounded preparation preserves the solved trajectory throughout string contact', async () => {
   const sim = createRally(await load(), xml)
   try {

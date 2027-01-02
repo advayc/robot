@@ -1,3 +1,5 @@
+import { courtDownload } from '../download.ts'
+
 /** Exact measured physical cold setup and immutable research case bank. */
 export const TABLE = {
   length: 2.74,
@@ -131,12 +133,14 @@ export async function hashBytes(bytes: Uint8Array) {
   const hash = await crypto.subtle.digest('SHA-256', new Uint8Array(bytes).buffer)
   return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('')
 }
-export async function loadExact(path: string, sha: string) {
-  const response = await fetch(path)
-  if (!response.ok) throw new Error(`Missing exact physical asset ${path}`)
-  const bytes = new Uint8Array(await response.arrayBuffer())
-  if ((await hashBytes(bytes)) !== sha) throw new Error(`Physical asset hash mismatch: ${path}`)
-  return bytes
+export function loadExact(path: string, sha: string) {
+  return courtDownload(async (options) => {
+    const response = await fetch(path, options)
+    if (!response.ok) throw new Error(`Missing exact physical asset ${path}`)
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    if ((await hashBytes(bytes)) !== sha) throw new Error(`Physical asset hash mismatch: ${path}`)
+    return bytes
+  })
 }
 export function validateTableContract(n: ColdContract, bank: Bank): Case[] {
   if (

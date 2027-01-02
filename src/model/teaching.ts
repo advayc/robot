@@ -11,7 +11,11 @@ type Target =
   | { motion: Demonstration; skill?: never; plan?: never }
 export type Lesson = { robot: Robot; phrase: string } & Target
 type KernelRow = { feature: Float32Array; weights: Float64Array; lesson: Lesson }
-type Memory = { rows: KernelRow[]; labels: Target[]; movements: Map<Demonstration, Movement> }
+type Memory = {
+  rows: KernelRow[]
+  labels: (Target & { movement?: Movement })[]
+  movements: Map<string, Movement>
+}
 const LIMIT = 96
 
 function kernel(a: Float32Array, b: Float32Array) {
@@ -21,7 +25,7 @@ function kernel(a: Float32Array, b: Float32Array) {
 }
 
 /** Kernel ridge regression in the frozen sentence encoder's feature space. */
-function fit(rows: KernelRow[], labels: Target[]): Memory {
+function fitWeights({ rows, labels }: Memory) {
   const n = rows.length
   const matrix = rows.map(({ feature }, i) => {
     const x = new Float64Array(n + labels.length)
@@ -35,12 +39,9 @@ function fit(rows: KernelRow[], labels: Target[]): Memory {
   })
   solve(matrix)
   rows.forEach((row, i) => (row.weights = matrix[i].slice(n)))
-  const movements = new Map<Demonstration, Movement>()
-  for (const target of labels) if (target.motion) movements.set(target.motion, fitMovement(target.motion))
-  return { rows, labels, movements }
 }
 
-export function validateLesson(row: Lesson): Lesson {
+export function validateLesson(row: Lesson, saved = false): Lesson {
   if (
     !row ||
     typeof row.robot !== 'string' ||
@@ -51,7 +52,7 @@ export function validateLesson(row: Lesson): Lesson {
     throw new Error('Each example needs a robot and a short phrase.')
   if (conditional(row.phrase))
     throw new Error('Use an ordinary cue and put any condition in the routine.')
-  const parsed = parse(row.phrase)
+  const parsed = parse(row.phrase, saved ? () => true : undefined)
   if (parsed.length !== 1 || parsed[0].repeat !== 1 || parsed[0].avoid || parsed[0].routine)
     throw new Error('Use a single cue for the new phrase. Put steps and repetitions in the routine.')
   const phrase = parsed[0].text
@@ -89,7 +90,7 @@ export function readLessons(file: string): Lesson[] {
   if (lines.length > LIMIT) throw new Error('Import up to ' + LIMIT + ' local examples.')
   return lines.map((line, i) => {
     try {
-      return validateLesson(JSON.parse(line))
+      return validateLesson(JSON.parse(line), true)
     } catch (e) {
       throw new Error('Check example ' + (i + 1) + '. ' + (e as Error).message)
     }
@@ -110,10 +111,14 @@ export class Teacher implements Inference {
     return this.samples
   }
 
+  hasCue(robot: Robot, text: string) {
+    return this.vectors.has(robot + '/' + text)
+  }
+
   async train(examples: readonly Lesson[]) {
     const checked = new Map<string, Lesson>()
     for (const row of examples) {
-      const entry = validateLesson(row)
+      const entry = validateLesson(row, true)
       checked.set(entry.robot + '/' + entry.phrase, entry)
     }
     if (checked.size > LIMIT)
@@ -136,13 +141,19 @@ export class Teacher implements Inference {
         ).features
       vectors.set(key, feature)
       if (!models.has(robot)) models.set(robot, { rows: [], labels: [], movements: new Map() })
-      const { rows, labels } = models.get(robot)!
+      const { rows, labels, movements } = models.get(robot)!
       rows.push({ feature, lesson, weights: new Float64Array(0) })
-      if (motion) labels.push({ motion })
-      else if (!labels.some((t) => t.plan === plan && t.skill === skill))
+      if (motion) {
+        // Validation copies each pose. Match the full validated lesson so edits under
+        // the same cue refit, and keep only fits in the new library.
+        const source = JSON.stringify(lesson)
+        const movement = this.models.get(robot)?.movements.get(source) ?? fitMovement(motion)
+        movements.set(source, movement)
+        labels.push({ motion, movement })
+      } else if (!labels.some((t) => t.plan === plan && t.skill === skill))
         labels.push(plan !== undefined ? { plan } : { skill: skill! })
     }
-    models.forEach((model, robot) => models.set(robot, fit(model.rows, model.labels)))
+    models.forEach(fitWeights)
     this.models = models
     this.vectors = vectors
     this.samples = [...checked.values()]
@@ -151,7 +162,12 @@ export class Teacher implements Inference {
   async predict(input: Observation): Promise<Decision> {
     const d = await this.base.predict(input)
     const memory = this.models.get(input.robot)
-    if (!memory || d.skill === 'stop' || input.basic) return d
+    if (!memory || input.basic) return d
+    // Some old cue names (e.g. "zigzag") score as stop on the original model.
+    // Only a literal match to a named routine may disambiguate that prediction.
+    // Stop phrases themselves are reserved at validation and before inference.
+    if (d.skill === 'stop' && !(this.hasCue(input.robot, input.text) && parse(input.text)[0].routine))
+      return d
     const scores = new Float64Array(memory.labels.length)
     for (const row of memory.rows) {
       const sim = kernel(d.features, row.feature)
@@ -166,7 +182,7 @@ export class Teacher implements Inference {
       ...d,
       skill: target.skill ?? 'unknown',
       program: target.plan,
-      movement: target.motion ? memory.movements.get(target.motion) : undefined,
+      movement: target.movement,
       personal: true,
       confidence: Math.min(1, top ** (1 / 6)),
     }

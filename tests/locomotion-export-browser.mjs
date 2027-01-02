@@ -1,8 +1,7 @@
 // Browser replay of a real exported policy. Run with ROBOT_LOCOMOTION_EXPORT pointing to the two-file pair stem.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { chromium } from 'playwright'
-import { preview } from '../scripts/preview.mjs'
+import { withLocomotionPage } from './locomotion-page.mjs'
 
 const stem = process.env.ROBOT_LOCOMOTION_EXPORT
 if (!stem)
@@ -13,24 +12,8 @@ assert.equal(
   true,
   'this test is for qualified exports, not synthetic trial fixtures',
 )
-const server = await preview()
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  headless: true,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--disable-webgpu'],
-})
-const errors = []
-try {
-  const page = await browser.newPage({ viewport: { width: 1240, height: 800 }, reducedMotion: 'reduce' })
-  page.setDefaultTimeout(90000)
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('console', (e) => {
-    if (e.type() === 'error') console.error(e.text())
-  })
-  const state = (expected) =>
-    page.waitForFunction((s) => document.querySelector('#status').dataset.state === s, expected)
-  await page.goto(server.resolvedUrls.local[0])
-  await state('ready')
+
+await withLocomotionPage(async ({ page, state, load, errors }) => {
   if (manifest.robot !== 'biped') {
     await page
       .locator('[data-robot="' + (manifest.robot.startsWith('quad') ? 'quad' : manifest.robot) + '"]')
@@ -43,8 +26,7 @@ try {
     }
   }
   await page.locator('[data-panel=teach]').first().click()
-  await page.locator('#locomotion-files').setInputFiles([stem + '.json', stem + '.onnx'])
-  await page.waitForFunction(() => !document.querySelector('#locomotion-import').disabled)
+  await load(stem)
   console.log(
     await page.locator('#locomotion-result').textContent(),
     await page.locator('#locomotion-model').textContent(),
@@ -94,6 +76,4 @@ try {
     assert.ok(Math.abs(actual.y) < 0.07, 'lateral deviation')
   }
   assert.deepEqual(errors, [])
-} finally {
-  await browser.close().finally(server.close)
-}
+})

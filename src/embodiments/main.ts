@@ -3,9 +3,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../browser/mujoco'
 import { floor, contact } from '../scene/floor'
+import { dampedOrbit } from '../scene/orbit'
 import { Go2World, assetFingerprint, validateGo2Spec, type PoseTarget } from './go2'
 import { G1World, validateG1Spec } from './g1'
 import {
@@ -59,6 +59,9 @@ class View {
   private scene = new T.Scene()
   private camera = new T.PerspectiveCamera(31, 1, 0.02, 30)
   private orbit: OrbitControls
+  private updateOrbit: ReturnType<typeof dampedOrbit>
+  private eye = new T.Vector3()
+  private size = new T.Vector2()
   private links = new Map<number, T.Group>()
   private dirty = true
   private floor: ReturnType<typeof floor>
@@ -72,6 +75,7 @@ class View {
     private w: PoseWorld,
     model: T.Group,
     private canvas: HTMLCanvasElement,
+    private requestFrame: () => void,
   ) {
     this.humanoid = w instanceof G1World
     this.defaultDistance = this.humanoid ? 2.85 : 1.28
@@ -173,13 +177,17 @@ class View {
     this.orbit = new OrbitControls(this.camera, canvas)
     if (this.humanoid) this.orbit.target.set(0, 0, 0.66)
     else this.orbit.target.set(0.018, 0, 0.145)
-    this.orbit.enableDamping = true
-    this.orbit.dampingFactor = 0.12
+    this.updateOrbit = dampedOrbit(this.orbit, () => {
+      // A second drag can start before the next frame clears the first one's tilt.
+      if (this.orbit.getPolarAngle() === this.orbit.maxPolarAngle) this.updateOrbit()
+      requestFrame()
+    })
     this.orbit.minDistance = this.humanoid ? 1.15 : 0.55
     this.orbit.maxDistance = this.humanoid ? 5.1 : 3.4
     this.orbit.maxPolarAngle = Math.PI / 2 - 0.04
     this.orbit.enablePan = true
     this.orbit.addEventListener('start', () => (this.framing = false))
+    this.orbit.addEventListener('change', () => this.invalidate())
     this.orbit.rotateSpeed = 0.75
     this.orbit.update()
     new ResizeObserver(() => this.resize()).observe(canvas)
@@ -189,14 +197,17 @@ class View {
       this.floor.setDark(dark)
       this.baseShadow.material.uniforms.dark.value = +dark
       for (const foot of this.footShadows) foot.mesh.material.uniforms.dark.value = +dark
-      this.dirty = true
+      this.invalidate()
     }
     new MutationObserver(matchTheme).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
     })
     matchTheme()
-    this.resize()
+  }
+  invalidate() {
+    this.dirty = true
+    this.requestFrame()
   }
   resetCamera() {
     this.framing = true
@@ -211,27 +222,35 @@ class View {
       .normalize()
       .multiplyScalar(distance)
       .add(this.orbit.target)
-    this.orbit.update()
-    this.dirty = true
+    // Reset also clears any pending pan and rotation from the previous view.
+    this.orbit.saveState()
+    this.orbit.reset()
   }
   setGrid(visible: boolean) {
     this.floor.uniforms.grid.value = +visible
-    this.dirty = true
+    this.invalidate()
   }
   resize() {
     const width = this.canvas.clientWidth,
       height = this.canvas.clientHeight
-    if (!width || !height) return
+    if (!width || !height || (width === this.size.x && height === this.size.y)) return
+    this.size.set(width, height)
     const previous = this.camera.aspect
     this.camera.aspect = width / height
     if (this.framing && Math.abs(previous - this.camera.aspect) > 0.02) this.resetCamera()
     this.camera.updateProjectionMatrix()
     this.renderer.setSize(width, height, false)
-    this.dirty = true
+    this.invalidate()
   }
-  draw(force = false) {
-    const cameraMoved = this.orbit.update()
-    if (!force && !this.dirty && !cameraMoved) return
+  draw(advanced: boolean) {
+    // At a zoom limit OrbitControls can report a change on every update
+    // from rounding alone. Only real camera movement needs another frame.
+    this.eye.copy(this.camera.position)
+    const moving = this.updateOrbit(this.eye) && this.eye.distanceToSquared(this.camera.position) > 1e-24
+    if (advanced || this.dirty) this.render()
+    return moving
+  }
+  private render() {
     this.dirty = false
     const p = this.w.d.xpos,
       q = this.w.d.xquat
@@ -263,10 +282,6 @@ export interface PoseSession {
   suspend(): void
 }
 
-export type Go2Session = PoseSession
-export async function mountGo2(): Promise<PoseSession> {
-  return mountPoseLab('go2')
-}
 export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
   const ui = poseUI(kind)
   const { element, button, clearError } = ui
@@ -297,9 +312,8 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
   const canvas = element<HTMLCanvasElement>('canvas')
   status('loading', 'Loading model…')
   clearError()
-  const engine = load({ locateFile: () => binary })
   const [mj, meta, xml, glb] = await Promise.all([
-    engine,
+    loadMujoco(),
     bytes(root + '.json'),
     bytes(root + '.xml'),
     bytes(root + '.glb'),
@@ -343,9 +357,18 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
       chainPlan = undefined
     }
   }
+  let active = false
+  let animation: number | undefined
+  function requestFrame() {
+    if (active && !document.hidden && animation === undefined) animation = requestAnimationFrame(frame)
+  }
+  function cancelFrame() {
+    if (animation !== undefined) cancelAnimationFrame(animation)
+    animation = undefined
+  }
   let view: View
   try {
-    view = new View(world, model.scene, canvas)
+    view = new View(world, model.scene, canvas, requestFrame)
   } catch (e) {
     world.dispose()
     throw e
@@ -411,10 +434,8 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
   let movement: Generator<void, void, unknown> | undefined
   let action: PoseTarget | 'scripted-step' | 'scripted-two-step' = 'stand'
   let paused = false
-  let last = performance.now()
+  let last = 0
   let remainder = 0
-  let active = false
-  let animation = 0
   function motionLabel() {
     return action === 'scripted-two-step'
       ? 'Stepping twice…'
@@ -426,16 +447,20 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
             ? 'Squatting…'
             : 'Crouching…'
   }
+  function resume() {
+    paused = false
+    last = performance.now()
+    status('running', motionLabel())
+    requestFrame()
+  }
   function start(target: PoseTarget) {
     if (movement || !active || stepUsed) return
     stepHome = false
     action = target
     clearError()
     movement = world.move(target)
-    paused = false
     remainder = 0
-    last = performance.now()
-    status('running', motionLabel())
+    resume()
   }
   button('stand').onclick = () => start('stand')
   button('crouch').onclick = () => start('crouch')
@@ -451,23 +476,25 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
         count === 2
           ? world.scriptedTwoSteps(stepPlan, chainPlan!, side)
           : world.scriptedStep(stepPlan, side)
-      paused = false
       remainder = 0
-      last = performance.now()
-      status('running', motionLabel())
+      resume()
     }
     button('step').onclick = () => startScripted(1)
     button('step-twice').onclick = () => startScripted(2)
   }
   function togglePause() {
     if (!movement) return
-    paused = !paused
-    last = performance.now()
-    status(paused ? 'paused' : 'running', paused ? 'Paused' : motionLabel())
+    if (paused) return resume()
+    paused = true
+    measure()
+    status('paused', 'Paused')
   }
   button('pause').onclick = togglePause
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && active && movement && !paused) togglePause()
+    if (!active) return
+    if (!document.hidden) return view.invalidate()
+    if (movement && !paused) togglePause()
+    cancelFrame()
   })
   function reset() {
     movement = undefined
@@ -478,7 +505,7 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
       stepUsed = false
       stepHome = !!stepPlan
       measure()
-      view.draw(true)
+      view.invalidate()
       clearError()
       status('ready', 'Ready · standing')
     } catch (e) {
@@ -531,16 +558,18 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
     return advanced
   }
   function frame(now: number) {
-    if (!active) return
+    if (!active || document.hidden) return cancelFrame()
     const elapsed = Math.min(0.12, Math.max(0, (now - last) / 1000))
     last = now
     const advanced = advance(elapsed)
-    if (advanced && now - measuredAt > 75) {
+    if (advanced && movement && now - measuredAt > 75) {
       measure()
       measuredAt = now
     }
-    view.draw(advanced)
-    animation = requestAnimationFrame(frame)
+    // The current frame handles synchronous orbit changes raised during draw.
+    const moving = view.draw(advanced)
+    animation = undefined
+    if (moving || (movement && !paused)) requestFrame()
   }
   return {
     activate() {
@@ -548,13 +577,10 @@ export async function mountPoseLab(kind: PoseKind): Promise<PoseSession> {
       active = true
       view.resize()
       view.resetCamera()
-      view.draw(true)
-      last = performance.now()
-      animation = requestAnimationFrame(frame)
     },
     suspend() {
       active = false
-      cancelAnimationFrame(animation)
+      cancelFrame()
       // Return to a verified upright home state when leaving this embodiment.
       // No detached motion continues in the hidden simulator.
       movement = undefined

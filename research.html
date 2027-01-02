@@ -2,26 +2,13 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fdfdfc" />
     <title>Experiments and training · Robot</title>
     <meta
       name="description"
       content="Follow the training runs behind four robots, try seven sports and explore the earlier physics and motion experiments."
     />
-    <link rel="canonical" href="https://robots.advay.ca/research" />
-    <script type="module" src="/src/site/research.ts"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap header">
-      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
-      <nav aria-label="Main pages">
-        <a href="/">Simulator</a><a href="/learn">Learn</a
-        ><a href="/research" aria-current="page">Experiments</a>
-      </nav>
-      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
-    </header>
     <main class="wrap research-page" id="main">
       <div class="research-intro">
         <h1>Training notes</h1>
@@ -60,7 +47,7 @@
           <img
             width="700"
             height="480"
-            src="/runtime/diagrams/train-walkers.svg"
+            src="/media/diagrams/train-walkers.svg"
             alt="Text examples, simulated camera views and eight arm demonstrations train one policy for four robots."
           />
           <figcaption>The four robots share the policy. Each has its own actuators.</figcaption>
@@ -93,7 +80,7 @@
           <img
             width="700"
             height="480"
-            src="/runtime/diagrams/train-3v3.svg"
+            src="/media/diagrams/train-3v3.svg"
             alt="Team play, shot forces and rebound timing train separately for five rounds, then run together in 100 games."
             loading="lazy"
           />
@@ -130,7 +117,7 @@
           <img
             width="700"
             height="480"
-            src="/runtime/diagrams/train-rally.svg"
+            src="/media/diagrams/train-rally.svg"
             alt="The rally combines models fitted to 22,831 impacts, 900 movement examples and 5,774 jump smashes."
             loading="lazy"
           />

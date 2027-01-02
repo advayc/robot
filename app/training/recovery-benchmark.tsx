@@ -291,9 +291,7 @@ export default function RecoveryBenchmarkPanel({ benchmark }: { benchmark: Recov
           src="/runtime/diagrams/embodiment-recovery-benchmark.svg"
           alt="Four distinct source models share a frozen velocity-reset bank and common physical recovery gate, independently native and WASM evaluated, timing separate"
         />
-        <figcaption>
-          Same measured task, distinct bodies and limits.
-        </figcaption>
+        <figcaption>Same measured task, distinct bodies and limits.</figcaption>
       </figure>
     </section>
   )

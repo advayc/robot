@@ -1,6 +1,7 @@
-"""Rebuild browser assets for Spot and the dual Franka station from Menagerie."""
+"""Convert pinned Menagerie models for the browser and rebuild Spot and dual Franka."""
 
 import copy
+import hashlib
 import shutil
 import subprocess
 import xml.etree.ElementTree as ET
@@ -14,24 +15,38 @@ from scipy.spatial.transform import Rotation
 
 BASE = Path(__file__).resolve().parents[1]
 REPO = BASE / ".cache/sources/menagerie"
+UNITREE_REPO = BASE / ".cache/sources/unitree-menagerie"
+UNITREE_DEST = BASE / "public/embodiments"
 REV = "0b8773ab17a2472e819ac366cd9f73d4df352435"
 DEST = BASE / "public/robots"
 ROBS = {"boston_dynamics_spot": "spot", "franka_emika_panda": "panda"}
 
 
-def source():
-    if not REPO.exists():
-        REPO.mkdir(parents=True)
+def checkout_models(repo, models):
+    """Ensure each folder's named XML is available without dropping other cached models."""
+    if not repo.exists():
+        repo.mkdir(parents=True)
         for args in (
             ["init", "-q"],
             ["remote", "add", "origin", "https://github.com/google-deepmind/mujoco_menagerie.git"],
-            ["sparse-checkout", "set", *ROBS],
+            ["sparse-checkout", "set", *models],
             ["fetch", "--depth=1", "--filter=blob:none", "origin", REV],
             ["checkout", "--detach", REV],
         ):
-            subprocess.run(["git", *args], cwd=REPO, check=True)
-    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip() != REV:
+            subprocess.run(["git", *args], cwd=repo, check=True)
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip() != REV:
         raise RuntimeError("Unexpected Menagerie revision in local cache")
+    missing = [folder for folder, name in models.items() if not (repo / folder / f"{name}.xml").is_file()]
+    if missing:
+        subprocess.run(["git", "sparse-checkout", "add", *missing], cwd=repo, check=True)
+
+
+def source():
+    checkout_models(REPO, ROBS)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def transform(model, geom, field, rotate_only=False):
@@ -62,7 +77,6 @@ def smooth(features):
 
 
 def visuals(model, name):
-    """Separate visual detail from contact shapes. Vertices stay in local link coordinates."""
     palette = {
         "white": "f0f2f4",
         "off_white": "dce1e4",
@@ -72,9 +86,22 @@ def visuals(model, name):
         "BlackAbs": "202329",
         "wrap": "ffc20c",
     }
+    materials = {mat: (color, 0.075, 0.40) for mat, color in palette.items()}
+    export_visuals(model, DEST / f"{name}.glb", materials)
+
+
+def visual_triangles(model):
+    """Count every instance of a visual mesh, including meshes shared by several links."""
+    mesh_ids = model.geom_dataid[model.geom_group == 2]
+    return int(model.mesh_facenum[mesh_ids].sum())
+
+
+def export_visuals(model, path, materials):
+    """Fuse visual meshes by body and material in local link coordinates."""
     scene = trimesh.Scene()
     groups = {}
     for g in np.flatnonzero(model.geom_group == 2):
+        assert model.geom_type[g] == mj.mjtGeom.mjGEOM_MESH
         mi = model.geom_dataid[g]
         start = model.mesh_faceadr[mi]
         sl = slice(start, start + model.mesh_facenum[mi])
@@ -89,14 +116,16 @@ def visuals(model, name):
         mesh = trimesh.Trimesh(
             vertices=verts[:, :3], vertex_normals=verts[:, 3:], faces=inv.reshape(-1, 3), process=False
         )
-        tint = np.array([*bytes.fromhex(palette[mat]), 255], dtype=np.uint8)
+        color, metallic, roughness = materials[mat]
+        tint = np.array([*bytes.fromhex(color), 255], dtype=np.uint8)
         mesh.visual = trimesh.visual.TextureVisuals(
             material=trimesh.visual.material.PBRMaterial(
-                name=mat, baseColorFactor=tint, metallicFactor=0.075, roughnessFactor=0.40
+                name=mat, baseColorFactor=tint, metallicFactor=metallic, roughnessFactor=roughness
             )
         )
         scene.add_geometry(mesh, geom_name=body + "__" + mat, node_name=body + "__" + mat)
-    (DEST / f"{name}.glb").write_bytes(trimesh.exchange.gltf.export_glb(scene, include_normals=True))
+    path.write_bytes(trimesh.exchange.gltf.export_glb(scene, include_normals=True))
+    return sorted({body for body, _ in groups})
 
 
 def numbers(a):

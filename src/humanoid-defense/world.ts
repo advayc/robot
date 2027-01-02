@@ -1,6 +1,6 @@
 import type { Engine } from '../sim/physics'
 import type { MjModel, MjData } from '@mujoco/mujoco'
-import { validateG1Spec, type G1Spec } from '../embodiments/g1'
+import { validateG1Spec, withinG1ForceLimits, type G1Spec } from '../embodiments/g1'
 const DT = 0.002
 type Phase = 'guard' | 'release' | 'recover'
 export type State = 'standing' | 'guard' | 'ready' | 'release' | 'contacted' | 'recover' | 'done'
@@ -35,6 +35,53 @@ export async function sha(bytes: Uint8Array) {
     new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes).buffer)),
     (b) => b.toString(16).padStart(2, '0'),
   ).join('')
+}
+
+export function pairedServosMatch(engine: Engine, m: MjModel, spec: G1Spec, targets: number[][]) {
+  const {
+    actuator_trnid,
+    jnt_qposadr,
+    jnt_dofadr,
+    actuator_trntype,
+    jnt_type,
+    actuator_gaintype,
+    actuator_biastype,
+    actuator_ctrllimited,
+    actuator_forcelimited,
+    actuator_ctrlrange,
+    actuator_forcerange,
+    actuator_gainprm,
+    actuator_biasprm,
+  } = m
+  for (let i = 0; i < 58; i++) {
+    const n = i % 29,
+      p = i < 29 ? 'a_' : 'b_',
+      j = actuator_trnid[i * 2],
+      qoff = i < 29 ? 0 : 36,
+      voff = i < 29 ? 0 : 35
+    if (
+      engine.mj_id2name(m, 3, j) !== p + spec.jointNames[n] ||
+      engine.mj_id2name(m, 19, i) !== p + spec.actuatorNames[n] ||
+      jnt_qposadr[j] !== qoff + spec.qposIndices[n] ||
+      jnt_dofadr[j] !== voff + spec.dofIndices[n] ||
+      actuator_trntype[i] !== 0 ||
+      jnt_type[j] !== 3 ||
+      actuator_gaintype[i] !== 0 ||
+      actuator_biastype[i] !== 1 ||
+      !actuator_ctrllimited[i] ||
+      !actuator_forcelimited[i] ||
+      !near(actuator_ctrlrange[i * 2], spec.controlMin[n]) ||
+      !near(actuator_ctrlrange[i * 2 + 1], spec.controlMax[n]) ||
+      !near(actuator_forcerange[i * 2], spec.forceMin[n]) ||
+      !near(actuator_forcerange[i * 2 + 1], spec.forceMax[n]) ||
+      !near(actuator_gainprm[i * 10], spec.kp[n]) ||
+      !near(actuator_biasprm[i * 10 + 1], -spec.kp[n]) ||
+      !near(actuator_biasprm[i * 10 + 2], -spec.kd[n]) ||
+      targets.some((q) => q[i] < spec.controlMin[n] || q[i] > spec.controlMax[n])
+    )
+      return false
+  }
+  return true
 }
 
 export class PairedDefenseWorld {
@@ -82,35 +129,8 @@ export class PairedDefenseWorld {
         !near(m.opt.timestep, DT)
       )
         throw Error('Unexpected paired G1 state dimensions.')
-      for (let i = 0; i < 58; i++) {
-        const n = i % 29,
-          p = i < 29 ? 'a_' : 'b_',
-          j = m.actuator_trnid[i * 2],
-          qoff = i < 29 ? 0 : 36,
-          voff = i < 29 ? 0 : 35
-        if (
-          engine.mj_id2name(m, 3, j) !== p + spec.jointNames[n] ||
-          engine.mj_id2name(m, 19, i) !== p + spec.actuatorNames[n] ||
-          m.jnt_qposadr[j] !== qoff + spec.qposIndices[n] ||
-          m.jnt_dofadr[j] !== voff + spec.dofIndices[n] ||
-          m.actuator_trntype[i] !== 0 ||
-          m.jnt_type[j] !== 3 ||
-          m.actuator_gaintype[i] !== 0 ||
-          m.actuator_biastype[i] !== 1 ||
-          !m.actuator_ctrllimited[i] ||
-          !m.actuator_forcelimited[i] ||
-          !near(m.actuator_ctrlrange[i * 2], spec.controlMin[n]) ||
-          !near(m.actuator_ctrlrange[i * 2 + 1], spec.controlMax[n]) ||
-          !near(m.actuator_forcerange[i * 2], spec.forceMin[n]) ||
-          !near(m.actuator_forcerange[i * 2 + 1], spec.forceMax[n]) ||
-          !near(m.actuator_gainprm[i * 10], spec.kp[n]) ||
-          !near(m.actuator_biasprm[i * 10 + 1], -spec.kp[n]) ||
-          !near(m.actuator_biasprm[i * 10 + 2], -spec.kd[n]) ||
-          this.guard[i] < spec.controlMin[n] ||
-          this.guard[i] > spec.controlMax[n]
-        )
-          throw Error('Original G1 position-servo contract mismatch.')
-      }
+      if (!pairedServosMatch(engine, m, spec, [this.guard]))
+        throw Error('Original G1 position-servo contract mismatch.')
       for (const prefix of ['a_', 'b_']) {
         for (const n of spec.renderedBodies) {
           const id = engine.mj_name2id(m, 1, prefix + n)
@@ -194,10 +214,9 @@ export class PairedDefenseWorld {
     } finally {
       contacts.delete()
     }
-    const heights = [this.d.qpos[2], this.d.qpos[38]]
-    const tilts = [0, 36].map(
-      (q) => 2 * Math.asin(Math.min(1, Math.hypot(this.d.qpos[q + 4], this.d.qpos[q + 5]))),
-    )
+    const qpos = this.d.qpos
+    const heights = [qpos[2], qpos[38]]
+    const tilts = [0, 36].map((q) => 2 * Math.asin(Math.min(1, Math.hypot(qpos[q + 4], qpos[q + 5]))))
     const padContacts = [0, 2].map((i) =>
       this.padGroups.slice(i, i + 2).reduce((n, g) => n + [...g].filter((id) => pads.has(id)).length, 0),
     )
@@ -217,12 +236,8 @@ export class PairedDefenseWorld {
       !near(this.d.time, this.steps * DT)
     )
       throw Error('Humanoid solver invalid; reset the trial.')
-    for (let i = 0; i < 58; i++) {
-      const f = this.d.actuator_force[i],
-        j = i % 29
-      if (!Number.isFinite(f) || f < this.spec.forceMin[j] - 0.001 || f > this.spec.forceMax[j] + 0.001)
-        throw Error('Original actuator force bound exceeded.')
-    }
+    if (!withinG1ForceLimits(this.d.actuator_force, this.spec, 58))
+      throw Error('Original actuator force bound exceeded.')
     this.latest = this.collect(recordBall)
     for (let j = 0; j < 2; j++) {
       this.peakTilt[j] = Math.max(this.peakTilt[j], this.latest.tilts[j])

@@ -35,7 +35,7 @@ type Contact = {
 const teams = ['Blue', 'Coral']
 const seconds = (t: number) => Math.round(t / dt)
 
-export function createGame(seed: number): SportGame {
+export function createGame(seed: number) {
   return new Volleyball(seed)
 }
 
@@ -49,6 +49,9 @@ export class Volleyball implements SportGame {
   ball = point()
   velocity = point()
   winner: Side | null = null
+  get decided() {
+    return won(this.score, this.serving)
+  }
   phase = 'Service'
   detail = ''
   tick = 0
@@ -76,6 +79,9 @@ export class Volleyball implements SportGame {
   private liftTo = point()
   private lastTeam: Side = 0
   private rng: number
+  // One call per contact. Keep the trained policy in charge of every other touch.
+  nextServe?: { depth?: 'short' | 'deep'; side?: 'left' | 'right' | 'middle' }
+  nextSpike?: 'line' | 'cross'
 
   constructor(
     seed: number,
@@ -189,7 +195,11 @@ export class Volleyball implements SportGame {
 
   private serve(player: Athlete) {
     const f = facing(player.team)
-    const destination = point(f * this.between(3.45, 7.22), this.between(-3.93, 3.93), radius)
+    const { depth, side } = this.nextServe ?? {}
+    this.nextServe = undefined
+    const distance = depth === 'deep' ? 6.5 : depth === 'short' ? 3.5 : this.between(3.45, 7.22)
+    const lane = side ? f * { left: 3, middle: 0, right: -3 }[side] : this.between(-3.93, 3.93)
+    const destination = point(f * distance, lane, radius)
     let time = this.between(0.99, 1.19)
     // A short serve needs a little more loft to clear the tape.
     this.velocity = launch(this.ball, destination, time)
@@ -255,7 +265,8 @@ export class Volleyball implements SportGame {
     // Show line, then cut cross-court if the block closed the sideline.
     const wall = this.blocker!
     const sealed = Math.abs(wall.pos.y - this.ball.y) < 0.34
-    const line = this.random() < (sealed ? 0.17 : 0.48)
+    const line = this.nextSpike ? this.nextSpike === 'line' : this.random() < (sealed ? 0.17 : 0.48)
+    this.nextSpike = undefined
     const angle = Math.sign(this.ball.y) * (line ? 1 : -1)
     const destination = point(f * this.between(3.8, 7.28), angle * this.between(0.26, 4.16), radius)
     const distance = Math.hypot(destination.x - this.ball.x, destination.y - this.ball.y)
@@ -343,7 +354,7 @@ export class Volleyball implements SportGame {
     this.touchesInRally = 0
     if (this.serving !== team) this.rotation[team] = (this.rotation[team] + 1) % 3
     this.serving = team
-    if (won(this.score, team)) {
+    if (this.decided) {
       // Brake on the ground, retaining the current jump and follow-through.
       for (const p of this.players) p.reactAt = Infinity
       return
@@ -438,7 +449,7 @@ export class Volleyball implements SportGame {
       advance(this.ball, this.velocity)
       if (this.ball.z <= radius) this.bounce()
     }
-    if (!won(this.score, this.serving) || this.ball.z > radius || this.velocity.z !== 0) return
+    if (!this.decided || this.ball.z > radius || this.velocity.z !== 0) return
     if (this.players.some((p) => p.action || p.leftFoot.z || p.rightFoot.z || p.vx || p.vy)) return
     this.phase = 'Match won'
     this.winner = this.serving

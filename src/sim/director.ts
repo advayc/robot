@@ -1,4 +1,4 @@
-import { followUp, isStop } from '../model/phrasing'
+import { followUp, isStop, request } from '../model/phrasing'
 import { orderStops } from '../model/route'
 import { perform } from '../model/movement'
 import { detour, segmentClearance } from '../model/detour'
@@ -22,6 +22,7 @@ import {
 } from '../model/types'
 import { comparison, ground, predicate, selected, spatial } from '../model/spatial'
 import { Arms } from './arms'
+import { planPath, toPoint, trace } from './paths'
 import { track } from './tracking'
 import { distance, direction, wrap, type Point, type World } from './physics'
 import { Locomotion, hold, stepSize, stride, type Frames } from './motion'
@@ -164,6 +165,20 @@ export class Director {
   async run(input: string, io: Output, basic = false): Promise<number> {
     if (isStop(input)) return 0
     const command = basic ? input : followUp(input, this.previous)
+    const recovery = this.arms.recovery
+    if (recovery) {
+      const text = request(command).replace(/[.?!]+$/, '')
+      if (text === 'open both grippers') {
+        await io.play(this.arms.openBoth())
+        return 1
+      }
+      const answer = info(text, this.w, undefined, recovery)
+      if (answer) {
+        io.answer?.(answer)
+        return 1
+      }
+      throw Error(recovery)
+    }
     const actions = await this.execute(command, io, basic)
     if (!basic) this.previous = actions ? command.toLowerCase().trim() : undefined
     return actions
@@ -209,21 +224,25 @@ export class Director {
       if (!follow) return 1
       return this.execute(follow, io, basic)
     }
-    const steps = parse(input)
-    for (const { routine, measure } of steps) {
+    const steps = parse(input, (text) => !basic && !!this.policy.hasCue?.(this.w.kind, text))
+    const paths = steps.map((step) => {
+      const { routine, measure } = step
       if (routine) checkRoutine(routine, this.w.kind, this.w.m.nu)
       if (routine?.kind === 'trick') trickDuration(routine.trick, measure, this.w.kind)
-    }
+      return planPath(step, this.w.kind)
+    })
     let executed = 0
     for (const [index, original] of steps.entries()) {
+      const path = paths[index]
       io.check?.()
       for (let repeat = 0; repeat < original.repeat; repeat++) {
         const phrase = original.routine?.prompt ?? original.text
         const resolved = contextualize(
           phrase,
-          isQuestion(phrase) ? this.subject : (this.arms.held?.object.color ?? this.subject),
+          this.subject,
           this.destination,
           this.other,
+          this.arms.held?.object.color,
         )
         // Resolve “it” at the start of this step so a preceding question or
         // manipulation in the same instruction can supply its subject.
@@ -323,6 +342,8 @@ export class Director {
           await this.swap(d, io, predict)
         } else if (clause.routine?.kind === 'arrange') {
           await this.arms.arrange(clause.routine.layout, d, io, predict)
+        } else if (path) {
+          await trace(this.leg, path, io)
         } else if (skill === 'wait') {
           if (clause.unit && !/^(?:s|seconds?|secs?)$/.test(clause.unit))
             throw new Error('Use seconds for waits.')
@@ -443,17 +464,6 @@ export class Director {
       await io.play(m.lowerArms())
       return
     }
-    if (task === 'square' || task === 'triangle') {
-      if (clause.unit && /^(?:s|seconds?|secs?)$/.test(clause.unit))
-        throw Error('Use a distance for each side of the path.')
-      const scale = /\b(?:small|little)\b/.test(text) ? 0.16 : /\b(?:large|big)\b/.test(text) ? 0.4 : 0.24
-      const length =
-        clause.measure === undefined
-          ? halfSpan[kind] * scale
-          : lengthOf(clause, stride[kind], kind, false)
-      await this.polygon(task === 'square' ? 4 : 3, length, handedness(text, 1), io)
-      return
-    }
     if (task === 'inspect') {
       if (clause.unit && /^(?:s|seconds?|secs?)$/.test(clause.unit))
         throw Error('Name a marker to inspect, optionally with a distance.')
@@ -563,24 +573,6 @@ export class Director {
     await this.navigate(first, io, observe)
     this.subject = this.destination = color
     this.other = undefined
-  }
-
-  private async polygon(sides: number, length: number, sign: number, io: Output) {
-    const { w, leg } = this
-    if (length < stepSize[w.kind] * 1.5 || length > halfSpan[w.kind])
-      throw Error('Choose a path side at least two short steps long and within the work area.')
-    const start = w.pose
-    let x = start.x,
-      y = start.y
-    for (let i = 0; i < sides; i++) {
-      const angle = start.yaw + (sign * i * 2 * Math.PI) / sides
-      x += length * Math.cos(angle)
-      y += length * Math.sin(angle)
-      const corner = { x, y }
-      await io.play(leg.turn(wrap(direction(w.pose, corner) - w.pose.yaw)))
-      await io.play(leg.travel(distance(w.pose, corner)))
-    }
-    await io.play(leg.turn(wrap(start.yaw - w.pose.yaw)))
   }
 
   /** Re-render and replan after each action chunk. No scene coordinates enter the network. */
@@ -751,8 +743,7 @@ export class Director {
       const a = start + (i * sign * 2 * Math.PI) / segments
       const goal = { x: c.x + radius * Math.cos(a), y: c.y + radius * Math.sin(a) }
       if (distance(w.pose, goal) < stepSize[w.kind] * 0.7) continue
-      await io.play(m.turn(wrap(direction(w.pose, goal) - w.pose.yaw)))
-      await io.play(m.travel(distance(w.pose, goal)))
+      await toPoint(m, goal, io)
     }
   }
 }

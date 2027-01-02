@@ -2,80 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#fdfdfc" />
-    <script>
-      // Set the page and browser chrome before the first paint, even on a cold start.
-      let preference
-      try {
-        preference = localStorage.getItem('robot.theme')
-      } catch {}
-      const dark =
-        preference === 'dark' ||
-        (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-      document.querySelector('meta[name="theme-color"]').content = dark ? '#12171d' : '#fdfdfc'
-    </script>
     <meta
       name="description"
-      content="Control four simulated robots with a local vision-language-action model. Give instructions, inspect the scene and teach new routines."
+      content="Direct four simulated robots and a Unitree G1 in seven sports. Give instructions, inspect the scene and teach new routines."
     />
-    <link rel="canonical" href="https://robots.advay.ca/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Robot" />
-    <meta property="og:title" content="Robot simulator" />
-    <meta
-      property="og:description"
-      content="Control four simulated robots with a local vision-language-action model. Give instructions, inspect the scene and teach new routines."
-    />
-    <meta property="og:url" content="https://robots.advay.ca/" />
-    <meta property="og:image" content="https://robots.advay.ca/brand/share.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="The Robot simulator with the Arduino biped beside the headline Robot control in plain language"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://robots.advay.ca/brand/share.png" />
-    <link rel="icon" href="./brand/mark.svg" type="image/svg+xml" />
-    <link rel="icon" href="./brand/icon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
     <title>Robot simulator</title>
   </head>
   <body>
-    <a class="workspace-skip" href="#commands">Skip to command</a>
-    <header id="bar">
-      <a class="brand" id="nav-simulator" href="/" aria-current="page" aria-label="Robot simulator home"
-        >robot</a
-      >
-      <nav class="body-switcher" aria-label="Choose a VLA robot">
-        <button data-robot="biped" aria-pressed="true">Biped</button>
-        <button data-robot="quad" aria-pressed="false">Quadruped</button>
-        <button data-robot="spot" aria-pressed="false">Spot</button>
-        <button data-robot="arms" aria-pressed="false">Twin arms</button>
-      </nav>
-      <nav class="site-nav" aria-label="Main pages">
-        <a href="/learn">Learn</a>
-        <a href="/arena">Sports</a>
-        <a href="/research" id="nav-research">Experiments</a>
-      </nav>
-      <div class="header-tools">
-        <button
-          type="button"
-          class="icon"
-          id="theme"
-          aria-label="Switch to dark mode"
-          title="Switch to dark mode"
-        >
-          <i data-icon="moon"></i>
-        </button>
-        <button class="icon" data-panel="guide" aria-label="Open the guide" title="Guide">
-          <i data-icon="circleHelp"></i>
-        </button>
-      </div>
-    </header>
     <section
       id="research-body-switcher"
       class="research-body-switcher"
@@ -223,14 +156,26 @@ Walk to the red marker, then wave.</textarea>
           </div>
           <p id="answer" role="status" hidden></p>
           <p id="problem" role="alert" hidden></p>
+          <button id="release-grips" type="button" class="secondary" hidden>Open both grippers</button>
           <p id="locomotion-active" class="explain" role="status" hidden></p>
           <section id="examples" class="examples" aria-label="Example instructions">
             <div class="row-title">
               <h3 id="suggestion-title">Try a command</h3>
+              <h3 id="moves-title" hidden>Move</h3>
+              <button
+                id="moves-toggle"
+                class="text"
+                type="button"
+                aria-expanded="false"
+                aria-controls="moves"
+              >
+                Move
+              </button>
               <button id="more" class="text" data-panel="library" aria-controls="library">
                 Browse all<i data-icon="arrowRight"></i>
               </button>
             </div>
+            <div id="moves" role="group" aria-labelledby="moves-title" hidden></div>
             <div id="suggestions" class="command-list"></div>
           </section>
           <section class="observe">
@@ -456,6 +401,17 @@ Walk to the red marker, then wave.</textarea>
             Pick a robot and press Run. Use “then” to chain actions and “twice” to repeat one. Browse all
             shows commands for the current robot.
           </p>
+          <h3>Move one step at a time</h3>
+          <p class="explain">
+            Select Move beside the examples. Click a direction or press its key. W and S move forward and
+            back, A and D step sideways, and Q and E turn. With the arms, pick a cube, then choose a pad.
+            Each move runs through the same controller as a typed instruction.
+          </p>
+          <h3>Play a sport</h3>
+          <p class="explain">
+            Choose <a href="/arena">Unitree G1</a> and select a sport. Try “shoot a three” in basketball
+            or “serve deep to the left” in volleyball. You can also ask for a pause or a replay.
+          </p>
           <h3>Ask, then act</h3>
           <p class="explain">
             Ask “Which is closer, red or blue?” Then try “go there” or “face the other one”. You can also
@@ -531,247 +487,7 @@ Walk to the red marker, then wave.</textarea>
           ></a>
         </section>
       </aside>
-      <section class="viewer go2-stage" id="go2-stage" aria-label="Unitree Go2 3D simulation" hidden>
-        <canvas
-          id="go2-canvas"
-          tabindex="0"
-          aria-label="Orbit or zoom the Unitree Go2 physical model."
-        ></canvas>
-        <div class="caption">
-          <h1>Go2</h1>
-          <p>Unitree Robotics &middot; 12 torque actuators</p>
-        </div>
-        <div class="view-options toolbar" role="group" aria-label="Go2 viewer">
-          <button
-            class="icon switch"
-            id="go2-grid"
-            type="button"
-            aria-pressed="true"
-            aria-label="Show Go2 grid"
-            title="Toggle grid"
-          >
-            <i data-icon="grid2X2"></i>
-          </button>
-          <button
-            class="icon"
-            id="go2-camera"
-            type="button"
-            aria-label="Reset Go2 camera"
-            title="Reset camera"
-          >
-            <i data-icon="orbit"></i>
-          </button>
-        </div>
-        <div class="go2-stage-note" id="go2-loading" role="status">
-          <span class="loader"></span>Loading Go2 model
-        </div>
-        <div class="go2-transport" aria-label="Simulation time">
-          <span>Simulated time</span><strong id="go2-time">0.00 s</strong>
-        </div>
-      </section>
-      <aside id="go2-rail" aria-label="Go2 pose workbench" hidden>
-        <section class="go2-pane">
-          <div class="pane-title">
-            <h2>Pose control</h2>
-            <span class="status" id="model-state" role="status" data-state="loading">Loading model…</span>
-          </div>
-          <p class="go2-tag">PHYSICS TEST · PD CONTROLLER</p>
-          <p class="explain">
-            Run a torque-driven pose on the official Unitree Go2 model. Pose tests only: language and
-            learned locomotion are not enabled for this body.
-          </p>
-          <div class="go2-actions">
-            <button type="button" id="go2-stand" class="go2-primary" disabled>Stand</button>
-            <button type="button" id="go2-crouch" disabled>Crouch</button>
-            <button type="button" id="go2-pause" disabled>Pause</button>
-            <button type="button" id="go2-reset" disabled>Reset</button>
-          </div>
-          <p id="go2-error" role="alert" hidden></p>
-          <div class="go2-divider"></div>
-          <h3>Live measurements</h3>
-          <dl class="go2-readings">
-            <div>
-              <dt>Body height</dt>
-              <dd id="go2-height">—</dd>
-            </div>
-            <div>
-              <dt>Body tilt</dt>
-              <dd id="go2-tilt">—</dd>
-            </div>
-            <div>
-              <dt>Foot contacts</dt>
-              <dd id="go2-feet">—</dd>
-            </div>
-            <div>
-              <dt>Peak motor torque</dt>
-              <dd id="go2-torque">—</dd>
-            </div>
-          </dl>
-          <h3 class="go2-table-title">Joint feedback</h3>
-          <div
-            class="go2-joint-scroll"
-            role="region"
-            aria-label="Scrollable Go2 joint feedback"
-            tabindex="0"
-          >
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Motor</th>
-                  <th scope="col">Actual (rad)</th>
-                  <th scope="col">Target (rad)</th>
-                  <th scope="col">N·m</th>
-                </tr>
-              </thead>
-              <tbody id="go2-joints"></tbody>
-            </table>
-          </div>
-          <div class="go2-controller-note">
-            <h3>Pose-only embodiment</h3>
-            <p>
-              Go2 is a separate pose experiment, not a VLA body. Choose one of the four VLA robots above
-              to return to language control.
-            </p>
-            <a href="./embodiments">Model details and license <i data-icon="arrowUpRight"></i></a>
-          </div>
-        </section>
-      </aside>
-      <section class="viewer go2-stage" id="g1-stage" aria-label="Unitree G1 3D simulation" hidden>
-        <canvas
-          id="g1-canvas"
-          tabindex="0"
-          aria-label="Orbit or zoom the Unitree G1 physical model."
-        ></canvas>
-        <div class="caption">
-          <h1>G1</h1>
-          <p>Unitree Robotics &middot; 29 position servos</p>
-        </div>
-        <div class="view-options toolbar" role="group" aria-label="G1 viewer">
-          <button
-            class="icon switch"
-            id="g1-grid"
-            type="button"
-            aria-pressed="true"
-            aria-label="Show G1 grid"
-            title="Toggle grid"
-          >
-            <i data-icon="grid2X2"></i>
-          </button>
-          <button
-            class="icon"
-            id="g1-camera"
-            type="button"
-            aria-label="Reset G1 camera"
-            title="Reset camera"
-          >
-            <i data-icon="orbit"></i>
-          </button>
-        </div>
-        <div class="go2-stage-note" id="g1-loading" role="status">
-          <span class="loader"></span>Loading G1 model
-        </div>
-        <div class="go2-transport" aria-label="Simulation time">
-          <span>Simulated time</span><strong id="g1-time">0.00 s</strong>
-        </div>
-      </section>
-      <aside id="g1-rail" aria-label="G1 pose workbench" hidden>
-        <section class="go2-pane">
-          <div class="pane-title">
-            <h2>Pose control</h2>
-            <span class="status" id="g1-state" role="status" data-state="loading">Loading model…</span>
-          </div>
-          <p class="go2-tag">PHYSICS TEST · POSITION SERVOS</p>
-          <p class="explain">
-            Try a bounded standing pose on the original 29-joint G1. Pose tests only: language and learned
-            locomotion are not enabled for this body.
-          </p>
-          <div class="go2-actions">
-            <button type="button" id="g1-stand" class="go2-primary" disabled>Stand</button>
-            <button type="button" id="g1-crouch" disabled>Squat</button>
-            <button type="button" id="g1-pause" disabled>Pause</button>
-            <button type="button" id="g1-reset" disabled>Reset</button>
-          </div>
-          <p id="g1-error" role="alert" hidden></p>
-          <section class="g1-scripted-control" aria-label="Scripted supported steps">
-            <h3>Supported scripted steps</h3>
-            <p>
-              <a href="/g1-locomotion">Try official learned G1 walking →</a> (separate training-compatible
-              physics).
-            </p>
-            <p class="explain">
-              Test a real weight shift, foot lift, plant and recovery. One or two steps from reset; not a
-              learned walking policy.
-            </p>
-            <div class="g1-step-actions">
-              <label for="g1-step-side" class="visually-hidden">First swing foot</label>
-              <select id="g1-step-side" aria-label="First swing foot" disabled>
-                <option value="right">Right foot</option>
-                <option value="left">Left foot</option>
-              </select>
-              <button id="g1-step" type="button" disabled>Step forward (scripted)</button>
-              <button id="g1-step-twice" class="g1-two-step-button" type="button" disabled>
-                Two steps forward (scripted)
-              </button>
-            </div>
-            <p id="g1-step-info">Loading step plan…</p>
-          </section>
-          <div class="go2-divider"></div>
-          <h3>Live measurements</h3>
-          <dl class="go2-readings">
-            <div>
-              <dt>Pelvis height</dt>
-              <dd id="g1-height">—</dd>
-            </div>
-            <div>
-              <dt>Body tilt</dt>
-              <dd id="g1-tilt">—</dd>
-            </div>
-            <div>
-              <dt>Foot contacts</dt>
-              <dd id="g1-feet">—</dd>
-            </div>
-            <div>
-              <dt>Sole pad contacts</dt>
-              <dd id="g1-pads">—</dd>
-            </div>
-            <div>
-              <dt>Peak applied torque</dt>
-              <dd id="g1-torque">—</dd>
-            </div>
-          </dl>
-          <h3 class="go2-table-title">Joint feedback</h3>
-          <div
-            class="go2-joint-scroll"
-            role="region"
-            aria-label="Scrollable G1 joint feedback"
-            tabindex="0"
-          >
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Motor</th>
-                  <th scope="col">Actual (rad)</th>
-                  <th scope="col">Target (rad)</th>
-                  <th scope="col">N·m</th>
-                </tr>
-              </thead>
-              <tbody id="g1-joints"></tbody>
-            </table>
-          </div>
-          <div class="go2-controller-note">
-            <h3>Pose-only embodiment</h3>
-            <p>
-              G1 uses its original force-limited position servos and measured floor contact. Select
-              another robot to use language commands, teaching and learned policies.
-            </p>
-            <a href="./licenses/unitree-g1.txt"
-              >Official G1 model license <i data-icon="arrowUpRight"></i
-            ></a>
-          </div>
-        </section>
-      </aside>
     </main>
     <noscript>Robot needs JavaScript and WebGL 2 to run the simulation.</noscript>
-    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

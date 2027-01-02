@@ -1,0 +1,224 @@
+{
+  "arena-shot": {
+    "title": "Robot Arena shot and score state machine",
+    "desc": "Manual or learned power drives a physical MuJoCo paddle. The first downward hoop-plane crossing or floor landing terminates scoring. The simulation coasts after recording a make or a miss.",
+    "width": 1080,
+    "height": 570
+  },
+  "articulated-teammate": {
+    "title": "Two independent articulated teammates",
+    "desc": "Two physical G1 bodies and independent source locomotion actors share one actual passive volleyball. Contact-triggered source-actor recovery retains all inter-robot collision geometry.",
+    "width": 1080,
+    "height": 625
+  },
+  "articulated-volley": {
+    "title": "Articulated G1 hand curriculum",
+    "desc": "Source-derived real finger joints add mass and contact geometry. The licensed locomotion actor keeps its original 98→29 observation/action ABI; separate finger actuators are physically simulated. The contact probe succeeds but upward sets remain unqualified.",
+    "width": 1080,
+    "height": 625
+  },
+  "badminton-return": {
+    "title": "Badminton: learning a simulated return",
+    "desc": "A planar incoming serve conditions a two-action polynomial controller. A physical racket stroke contacts a free shuttle under simplified quadratic aerodynamic drag. A legal return requires active contact, net clearance and an in-bounds landing. Cross-entropy reward updates coefficients; independent holdout selects evidence.",
+    "width": 1080,
+    "height": 640
+  },
+  "control-loop": {
+    "title": "Control loop: language to motion",
+    "desc": "An instruction and RGB image feed the VLA and guarded planner, then select the default gait or opt-in ONNX PPO controller. Both provide joint targets to MuJoCo WebAssembly physics; observations and live joint feedback close the loop.",
+    "width": 1080,
+    "height": 640
+  },
+  "embodiment-recovery-benchmark": {
+    "title": "Matched stationary recovery benchmark",
+    "desc": "Four distinct exact simulation models share the same kinematic reset-velocity bank, source controllers, physical gate and simulation-time duration. Independently execute native CPU and WASM CPU. Count failures, compare per-case decisions and sampled root trajectories. Keep timing separately; do not rank different masses or capabilities.",
+    "width": 1080,
+    "height": 670
+  },
+  "flex-baseline": {
+    "title": "Elastic sheet baseline",
+    "desc": "Original pinned finite-element net and a free rigid ball produce MuJoCo contacts, actual vertex positions and measurements. NeDO is a separate future runtime, not connected to the current browser solver.",
+    "width": 1080,
+    "height": 555
+  },
+  "flex-qualification": {
+    "title": "Measured conventional flex and future NeDO qualification",
+    "desc": "Actual same-model native and WASM trajectories match. Separate pinned upstream source and rights/device gates, no executed NeDO.",
+    "width": 1080,
+    "height": 710
+  },
+  "g1-badminton-learning": {
+    "title": "G1 badminton learning gates",
+    "desc": "Two physically distinct model paths. The 2ms return teacher is not the official 5ms locomotion actor. Each learned deployment needs independent native and browser tests.",
+    "width": 1080,
+    "height": 610
+  },
+  "g1-badminton-return": {
+    "title": "G1 badminton research",
+    "desc": "Actual free-base robot and wrist-mounted racket, physical 5 g shuttle plus Earth gravity and drag. Calibrated controller is separate from future PPO.",
+    "width": 1080,
+    "height": 570
+  },
+  "g1-badminton-side-on-return": {
+    "title": "Physical side-on badminton return",
+    "desc": "Five physical stages and independent native/WASM acceptance. Cold episode boundary is explicit.",
+    "width": 1080,
+    "height": 640
+  },
+  "g1-basketball-possession": {
+    "title": "Basketball possession with articulated G1",
+    "desc": "Explicit scenario start, actual original force-limited servos, physical two-hand contact and regulation ball, supported swing, measured recovery, strict failure retained.",
+    "width": 1080,
+    "height": 570
+  },
+  "g1-foam-dodgeball": {
+    "title": "Physical foam-ball defensive footwork",
+    "desc": "A fixed recreational rolling lane and voluntary learned lateral motion, compared against neutral standing with the same free foam ball.",
+    "width": 1080,
+    "height": 600
+  },
+  "g1-foam-receive": {
+    "title": "Passive foam receiving research",
+    "desc": "Distinct source-derived standing controller and a tiny measured palm alignment; no throw, catch UI or learned policy.",
+    "width": 1080,
+    "height": 600
+  },
+  "g1-free-racket-grip": {
+    "title": "Articulated free racket grip",
+    "desc": "Actual source fingers, free racket and actual solver contacts; initialize near palm, close, seat, let original locomotion actor move and settle. No constraint, weld or support force.",
+    "width": 1080,
+    "height": 600
+  },
+  "g1-free-racket-strike": {
+    "title": "G1 / independent free-racket strike",
+    "desc": "Actual movement and grip; staged cold shuttle episode, source motor limits, physical restitution and net legality.",
+    "width": 1080,
+    "height": 660
+  },
+  "g1-grounded-language": {
+    "title": "Grounded language to actual learned G1 locomotion",
+    "desc": "Strict parser and bounded planning use actual rendered RGB marker exposure and measured free-base displacement. The unchanged official 98→29 policy drives original physics. No G1 multimodal training claim.",
+    "width": 1080,
+    "height": 620
+  },
+  "g1-learned-rgb": {
+    "title": "Trained planar RGB locator: experimental diagnostics",
+    "desc": "Actual native RGB render and pixel training labels are used offline. Frozen spatial and fragment MLPs read only camera pixels. One heldout false confirmation blocks learned motion.",
+    "width": 1080,
+    "height": 648
+  },
+  "g1-official-velocity": {
+    "title": "Official Unitree learned G1 velocity control",
+    "desc": "Live velocity command and actual body observations feed the official 98→29 pre-trained actor; training-compatible position servos drive a free-base model and actual foot contact. Policy state continuous across command changes.",
+    "width": 1080,
+    "height": 600
+  },
+  "g1-pose": {
+    "title": "G1 pose workbench",
+    "desc": "Licensed official model and visual mesh bind to the browser controller. An explicit bounded stand or squat pose supplies joint targets to the original position servos; MuJoCo advances the real constraints and ground contacts. Link transforms, actuator feedback and contact/height metrics are read from the simulated state. This is pose validation, not a learned gait.",
+    "width": 1080,
+    "height": 550
+  },
+  "g1-soccer-ground": {
+    "title": "Calibrated physical soccer ground skills",
+    "desc": "A real free football, original attributed G1 actor, short pass and experimental close dribble control. Actual floor and foot contacts, no trajectory replay.",
+    "width": 1080,
+    "height": 600
+  },
+  "g1-step-controller": {
+    "title": "G1 supported single step",
+    "desc": "Four bounded stages produce original position-servo targets. MuJoCo free-base physics computes a true stance-supported swing and recovery; measured balance, contact and force gates must pass.",
+    "width": 1080,
+    "height": 560
+  },
+  "g1-table-tennis-research": {
+    "title": "G1 / tabletop physical return research",
+    "desc": "Regulation-size table, physical moving free paddle, actual incoming bounce and legal score gate.",
+    "width": 1080,
+    "height": 670
+  },
+  "g1-two-step-controller": {
+    "title": "G1 supported two-step sequence",
+    "desc": "One physical reset, first supported step, measured recovery-state gate, second supported step without resetting the dynamic body, and final contact-confirmed recovery.",
+    "width": 1080,
+    "height": 560
+  },
+  "g1-visibility-v2": {
+    "title": "Visibility veto: independent V2 research",
+    "desc": "Frozen learned visibility gate tested on a new camera bank. No runtime use or action authorization.",
+    "width": 1080,
+    "height": 630
+  },
+  "g1-visibility-v2-diagnostic": {
+    "title": "V2 learned visibility gate: read-only RGB diagnostics",
+    "desc": "Frozen V1 RGB proposal and baseline disagreement veto feed a learned visibility score. V2 may only change an existing proposal to uncertain; never produces a new target or action.",
+    "width": 1080,
+    "height": 650
+  },
+  "humanoid-arena-shot": {
+    "title": "Humanoid basketball practice",
+    "desc": "Reset a measured G1 and ball state, apply bounded joint position targets, advance the real free-base robot and ball through MuJoCo, then measure the two-hand contact, rim crossing and stance. The render reads physical body transforms.",
+    "width": 1080,
+    "height": 570
+  },
+  "humanoid-defense": {
+    "title": "Two humanoids, one court",
+    "desc": "Two complete articulated G1 models retain original position servos and force limits. A fixed hold releases a passive ball, whose actual hand and floor contacts are measured in the shared MuJoCo world.",
+    "width": 1080,
+    "height": 620
+  },
+  "humanoid-exchange": {
+    "title": "Two real transfers, one shared solver",
+    "desc": "Blue's two-hand swing transfers a 270 g volleyball above a scaled rail. Coral actively returns it. Separate no-contact flight intervals and continuous supported recovery are measured, not scripted ball poses.",
+    "width": 1080,
+    "height": 620
+  },
+  "humanoid-pass": {
+    "title": "Physical transfer in a paired humanoid court",
+    "desc": "Blue's real position servos contact a free ball; the center clears the rail before a separate receiver touch. Solver gates compare active and fixed-arm control.",
+    "width": 1080,
+    "height": 630
+  },
+  "research-ladder": {
+    "title": "Evidence before promotion",
+    "desc": "An actual recorded experiment becomes a frozen source file with a SHA-256. Derive the measured value and its real denominator. Compare only matched controls and independent gates. Distinguish native, WASM, browser and real CUDA evidence; all failures remain research and no policy is automatically promoted.",
+    "width": 1080,
+    "height": 635
+  },
+  "standing-volley": {
+    "title": "Scaled standing volley",
+    "desc": "Licensed G1 locomotion actor keeps the original balance model. A separate physically prepared arm target is tested against a fixed-arm control on the same passive incoming ball.",
+    "width": 1080,
+    "height": 610
+  },
+  "training-lab": {
+    "title": "Configure, train and inspect",
+    "desc": "The browser prepares bounded experiment settings. The generated notebook explicitly runs on CPU or CUDA, records actual PPO rewards, selects a checkpoint, and exports ONNX. Independent native CPU holdouts produce qualification evidence, then hashes and contracts are checked before importing into the browser simulator.",
+    "width": 1080,
+    "height": 650
+  },
+  "training-pipeline": {
+    "title": "Colab training and local deployment",
+    "desc": "Public robot XML defines simulation. PyTorch PPO trains on explicitly selected CUDA or CPU, with CPU MuJoCo or optional GPU-batched Warp physics. Checkpoint and export, validate the exact ONNX on held-out simulation, then import the matching manifest into the browser worker for WebGPU with WASM fallback. Browser MuJoCo physics remains WASM.",
+    "width": 1080,
+    "height": 640
+  },
+  "volley-two-taps": {
+    "title": "Two real upward taps",
+    "desc": "An articulated G1 physically taps the same ball twice in a low standing practice exercise. The separate uncalibrated palm material and actual post-release walking recovery are not regulation volleyball.",
+    "width": 1080,
+    "height": 620
+  },
+  "volley-upward-tap": {
+    "title": "Exploratory upward tap",
+    "desc": "The source-derived articulated G1 physically prepares one hand. A separate, uncalibrated contact-compliance variant shortens actual palm contact and permits a small upward release; a second touch does not qualify.",
+    "width": 1080,
+    "height": 605
+  },
+  "volleyball-receiver-curriculum": {
+    "title": "Isolated receive curriculum",
+    "desc": "Measure the actual release from A in a full pair; reset a physical B-only curriculum with the exact captured B state, ball spin and source actor history. Assess independent contexts; do not confuse isolated skill with two-player performance.",
+    "width": 1080,
+    "height": 625
+  }
+}

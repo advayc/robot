@@ -27,7 +27,9 @@ export function winnerAfter(score: Score, kicks: number): Side | null {
   return null
 }
 
-function plan(random: () => number) {
+export type Placement = { side: 'left' | 'right' | 'middle'; height?: 'high' | 'low' }
+
+function plan(random: () => number, aim?: Placement) {
   // Aim selection and execution scatter are separate. Small motor errors on
   // corner attempts can hit the frame, clear the bar or stray outside a post.
   const jitter = () => (random() + random() + random() + random() - 2) * Math.sqrt(3)
@@ -36,6 +38,12 @@ function plan(random: () => number) {
     y: (random() < 0.5 ? -1 : 1) * (wide ? 1.8 + random() * 1.6 : random() * 1.8),
     z: random() < 0.34 ? 1.65 + random() * 0.57 : 0.31 + random() * 1.17,
     speed: 16.3 + random() * 3.9,
+  }
+  if (aim) {
+    // From the striker's perspective, +Y is left. Keep motor error and the
+    // keeper's reaction, so asking for a corner never guarantees a goal.
+    target.y = { left: 2.8, middle: 0, right: -2.8 }[aim.side]
+    if (aim.height) target.z = aim.height === 'high' ? 1.95 : 0.5
   }
   const swing = control(target, motor)
   swing.yaw += 0.038 * jitter()
@@ -73,6 +81,9 @@ export class Shootout implements SportGame {
   readonly history: Attempt[] = []
   readonly score: Score = [0, 0]
   winner: Side | null = null
+  get decided() {
+    return winnerAfter(this.score, this.history.length) !== null
+  }
   clock = 0
   phase = 'Set'
   detail = ''
@@ -80,6 +91,7 @@ export class Shootout implements SportGame {
   football = new Ball()
   private random: () => number
   private command: ReturnType<typeof plan>
+  private nextAim?: Placement
   private tick = -approachTicks
   private hold = 0
   private launchSpeed = 0
@@ -109,6 +121,16 @@ export class Shootout implements SportGame {
     return !!this.football.crossing?.goal
   }
 
+  aim(placement: Placement) {
+    if (this.tick !== -approachTicks) {
+      this.nextAim = placement
+      return
+    }
+    this.command = plan(this.random, placement)
+    this.striker = kickerPose(this.kicker, this.tick * dt, this.command.swing, this.gait)
+    this.place()
+  }
+
   private place() {
     this.players[this.kicker] = this.striker
     this.players[1 - this.kicker] = this.keeper.pose
@@ -129,7 +151,8 @@ export class Shootout implements SportGame {
     this.tick = -approachTicks
     this.football = new Ball()
     this.phase = 'Set'
-    this.command = plan(this.random)
+    this.command = plan(this.random, this.nextAim)
+    this.nextAim = undefined
     this.launchSpeed = 0
     this.read = undefined
     this.striker = kickerPose(this.kicker, this.tick * dt, this.command.swing, this.gait)
@@ -207,6 +230,6 @@ export class Shootout implements SportGame {
   }
 }
 
-export function createGame(seed: number): SportGame {
+export function createGame(seed: number) {
   return new Shootout(seed)
 }

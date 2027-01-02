@@ -1,5 +1,4 @@
-import load from '@mujoco/mujoco'
-import binary from '@mujoco/mujoco/mujoco.wasm?url'
+import { loadMujoco } from '../../browser/mujoco'
 import { ASSETS, loadExact } from './contract'
 import { createRally } from './rally.js'
 import { runSession, type Session, type Update } from './training-loop'
@@ -9,7 +8,7 @@ self.onmessage = async ({ data }: MessageEvent<Session>) => {
   let simulation: ReturnType<typeof createRally> | undefined
   try {
     const [engine, xml] = await Promise.all([
-      load({ locateFile: () => new URL(binary, self.location.href).href }),
+      loadMujoco(),
       loadExact('/arena/side-on-badminton/rally.xml', ASSETS.rally),
     ])
     const court = createRally(engine, new TextDecoder().decode(xml))

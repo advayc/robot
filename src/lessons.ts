@@ -57,6 +57,7 @@ export class Lessons {
   private plan = field('routine')
   private adapting = false
   private available = false
+  private lastSaved?: string | null
   private demo: (text: string) => void
   private camera: () => Uint8Array
   constructor(stage: Stage, model: Client, run: (text: string) => void, camera: () => Uint8Array) {
@@ -71,7 +72,7 @@ export class Lessons {
     }
     this.action.onchange = () => this.showFields()
     button('copy').onclick = () => (this.plan.value = field('prompt').value)
-    button('export').onclick = () => this.download()
+    button('export').onclick = () => this.download(printLessons(this.teacher.lessons))
     button('revert').onclick = () =>
       void this.handle(async () => {
         const response = await fetch(import.meta.env.BASE_URL + 'model/policy.onnx')
@@ -90,10 +91,22 @@ export class Lessons {
   }
   async initialize() {
     await this.base.ready
+    let local: string | null = null
     try {
-      const local = localStorage.getItem(KEY)
-      if (local?.trim()) await this.teacher.train(readLessons(local))
+      local = localStorage.getItem(KEY)
+      if (local?.trim()) {
+        const lessons = readLessons(local)
+        await this.teacher.train(lessons)
+        if (lessons.length !== this.teacher.lessons.length)
+          throw Error('Two saved examples now have the same cue. Download the original to rename one.')
+      }
+      this.lastSaved = local
     } catch (e) {
+      const original = local
+      if (original)
+        byId('saved').before(
+          makeButton('Download original lessons', 'text', () => this.download(original)),
+        )
       message('file-result', 'Could not restore local training. ' + errorText(e), true)
     }
     this.refresh()
@@ -155,12 +168,21 @@ export class Lessons {
   private async store(data: readonly Lesson[]) {
     await this.teacher.train(data)
     this.refresh()
+    // Never overwrite a failed restore or another tab's newer lessons.
+    const next = data.length ? printLessons(this.teacher.lessons) : null
     try {
-      if (data.length) localStorage.setItem(KEY, printLessons(this.teacher.lessons))
-      else localStorage.removeItem(KEY)
+      if (this.lastSaved === localStorage.getItem(KEY)) {
+        if (next === null) localStorage.removeItem(KEY)
+        else localStorage.setItem(KEY, next)
+        this.lastSaved = next
+        return
+      }
     } catch {
       throw new Error('Browser storage is unavailable. Export these examples before leaving this page.')
     }
+    throw new Error(
+      'The saved file is out of sync. Your changes are in this tab only. Export them before reloading.',
+    )
   }
   private async learn() {
     const w = this.world
@@ -178,7 +200,7 @@ export class Lessons {
       const plans = branch
         ? [branch.predicate, branch.yes, ...(branch.no ? [branch.no] : [])]
         : [entry.plan]
-      for (const clause of plans.flatMap(parse)) {
+      for (const clause of plans.flatMap((plan) => parse(plan))) {
         if (clause.routine) checkRoutine(clause.routine, w.kind, w.m.nu)
         const d = await this.base.predict({
           text: clause.routine?.prompt ?? clause.text,
@@ -246,10 +268,8 @@ export class Lessons {
     }
     this.availableForTraining(this.available)
   }
-  private download() {
-    const url = URL.createObjectURL(
-      new Blob([printLessons(this.teacher.lessons)], { type: 'application/x-ndjson' }),
-    )
+  private download(text: string) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/x-ndjson' }))
     const a = document.createElement('a')
     a.href = url
     a.download = 'robot-examples.jsonl'

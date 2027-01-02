@@ -2,8 +2,6 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fdfdfc" />
     <title>Robot · Arena</title>
     <meta
       name="description"
@@ -11,223 +9,201 @@
     />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap header">
-      <a class="wordmark" href="/" aria-label="Robot simulator home">robot</a>
-      <nav aria-label="Main pages">
-        <a href="/">Simulator</a><a href="/arena" aria-current="location">Sports</a
-        ><a href="/research">Experiments</a>
+    <div class="court-mode" id="lab-modes" hidden>
+      <span class="court-model" id="match-title">G1 · MuJoCo</span>
+      <nav aria-label="Basketball mode">
+        <a id="game-link" aria-current="page" href="/arena?mode=game">3v3 game</a>
+        <a id="shot-link" href="/arena?mode=shot">G1 lab</a>
       </nav>
-      <button class="theme" type="button" aria-label="Switch to dark mode"></button>
-    </header>
-    <main id="main" class="wrap arena-main humanoid-arena showcase">
-      <div class="court-heading">
-        <h1 class="visually-hidden">Robot basketball</h1>
-        <nav class="arena-sports" aria-label="Choose sport"></nav>
-        <div class="court-mode" id="lab-modes" hidden>
-          <span class="court-model" id="match-title">G1 · MuJoCo</span>
-          <nav aria-label="Basketball mode">
-            <a id="game-link" aria-current="page" href="/arena?mode=game">3v3 game</a>
-            <a id="shot-link" href="/arena?mode=shot">G1 lab</a>
-          </nav>
+    </div>
+    <section class="gym-stage" id="match" aria-label="Three-on-three basketball">
+      <div class="gym-view">
+        <canvas
+          id="court"
+          tabindex="0"
+          aria-label="Three blue robots against three coral robots. Drag to orbit or zoom."
+        ></canvas>
+        <div class="gym-overlay">
+          <div class="gym-player">
+            <span role="status" id="match-state" data-state="loading">Loading court…</span>
+          </div>
+          <div class="teams" aria-label="Scoreboard">
+            <span>Blue <strong id="blue-score">0</strong></span>
+            <span>Coral <strong id="coral-score">0</strong></span>
+          </div>
+        </div>
+        <button type="button" id="release" aria-label="Time the release" hidden>
+          <span>Release</span><span class="meter"><i></i></span>
+        </button>
+        <div class="gym-bottom">
+          <span class="gym-readings" id="play-readout">First to 11</span>
+          <div aria-label="Game camera" class="gym-camera">
+            <button type="button" aria-pressed="true">Court</button>
+            <button type="button" aria-pressed="false">Orbit</button>
+            <button type="button" aria-pressed="false">Follow</button>
+            <button type="button" aria-pressed="false">Rim</button>
+            <button type="button" aria-pressed="false">Overhead</button>
+          </div>
         </div>
       </div>
-      <section class="gym-stage" id="match" aria-label="Three-on-three basketball">
-        <div class="gym-view">
-          <canvas
-            id="court"
-            tabindex="0"
-            aria-label="Three blue robots against three coral robots. Drag to orbit or zoom."
-          ></canvas>
-          <div class="gym-overlay">
-            <div class="gym-player">
-              <span role="status" id="match-state" data-state="loading">Loading court…</span>
-            </div>
-            <div class="teams" aria-label="Scoreboard">
-              <span>Blue <strong id="blue-score">0</strong></span>
-              <span>Coral <strong id="coral-score">0</strong></span>
-            </div>
-          </div>
-          <button type="button" id="release" aria-label="Time the release" hidden>
-            <span>Release</span><span class="meter"><i></i></span>
-          </button>
-          <div class="gym-bottom">
-            <span class="gym-readings" id="play-readout">First to 11</span>
-            <div aria-label="Game camera" class="gym-camera">
-              <button type="button" aria-pressed="true">Court</button>
-              <button type="button" aria-pressed="false">Orbit</button>
-              <button type="button" aria-pressed="false">Follow</button>
-              <button type="button" aria-pressed="false">Rim</button>
-              <button type="button" aria-pressed="false">Overhead</button>
-            </div>
-          </div>
+      <div class="gym-toolbar">
+        <div class="gym-actions">
+          <select aria-label="Next play" id="play-call">
+            <option value="">Auto plays</option>
+            <option>Drive &amp; kick</option>
+            <option>Jump shot</option>
+            <option>Three-pointer</option>
+            <option>Layup</option>
+            <option>Dunk</option>
+          </select>
+          <button class="button primary" type="button" id="play" disabled>Play</button>
+          <button class="button" type="button" id="new-game" disabled>Reset</button>
         </div>
-        <div class="gym-toolbar">
-          <div class="gym-actions">
-            <select aria-label="Next play" id="play-call">
-              <option value="">Auto plays</option>
-              <option>Drive &amp; kick</option>
-              <option>Jump shot</option>
-              <option>Three-pointer</option>
-              <option>Layup</option>
-              <option>Dunk</option>
-            </select>
-            <button class="button primary" type="button" id="play" disabled>Play</button>
-            <button class="button" type="button" id="new-game" disabled>Reset</button>
-          </div>
-          <div class="gym-options">
-            <button type="button" id="match-replay" class="button slow-replay" disabled>½× replay</button>
-            <label><input type="checkbox" id="local" /> 2 players</label>
-            <label><input type="checkbox" id="slow" /> ½ speed</label>
-            <label><input type="checkbox" id="trace" /> Ball trace</label>
-          </div>
+        <div class="gym-options">
+          <button type="button" id="match-replay" class="button slow-replay" disabled>½× replay</button>
+          <label><input type="checkbox" id="local" /> 2 players</label>
+          <label><input type="checkbox" id="slow" /> ½ speed</label>
+          <label><input type="checkbox" id="trace" /> Ball trace</label>
         </div>
-        <p class="gym-feedback">
-          Try Drive &amp; kick to draw a defender inside and pass to the open shooter.
+      </div>
+    </section>
+    <details id="match-help" class="practice-notes">
+      <summary>How to play</summary>
+      <div>
+        <p>
+          First to 11. Call a play or let the teams choose. Replay pauses the game to review the last
+          shot.
         </p>
-      </section>
-      <details id="match-help" class="practice-notes">
-        <summary>How to play</summary>
-        <div>
-          <p>
-            First to 11. Call a play or let the teams choose. Replay pauses the game to review the last
-            shot.
-          </p>
-          <p>
-            2 players take turns on one screen. Tap Release or press Space in the green zone to aim. Skip
-            it for an automatic shot.
-          </p>
-          <figure class="arena-diagram">
-            <img
-              src="/runtime/diagrams/half-court.svg"
-              width="1000"
-              height="310"
-              alt="Pass to a wing, then shoot from outside the arc for three, or drive for a two-point layup or dunk."
-            />
-          </figure>
-        </div>
-      </details>
-      <section hidden id="contact-lab" class="gym-stage" aria-label="G1 basketball shot in MuJoCo">
-        <div class="gym-view">
-          <canvas
-            id="gym-canvas"
-            tabindex="0"
-            aria-label="Articulated Unitree G1 playing a basketball practice shot. Drag to orbit or zoom, or switch camera."
-          ></canvas>
-          <div class="gym-overlay">
-            <div class="gym-player">
-              <span id="arena-status" role="status" data-state="loading">Loading court…</span>
+        <p>
+          2 players take turns on one screen. Tap Release or press Space in the green zone to aim. Skip it
+          for an automatic shot.
+        </p>
+        <figure class="arena-diagram">
+          <img
+            src="/runtime/diagrams/half-court.svg"
+            width="1000"
+            height="310"
+            alt="Pass to a wing, then shoot from outside the arc for three, or drive for a two-point layup or dunk."
+          />
+        </figure>
+      </div>
+    </details>
+    <section hidden id="contact-lab" class="gym-stage" aria-label="G1 basketball shot in MuJoCo">
+      <div class="gym-view">
+        <canvas
+          id="gym-canvas"
+          tabindex="0"
+          aria-label="Articulated Unitree G1 playing a basketball practice shot. Drag to orbit or zoom, or switch camera."
+        ></canvas>
+        <div class="gym-overlay">
+          <div class="gym-player">
+            <span id="arena-status" role="status" data-state="loading">Loading court…</span>
+          </div>
+          <dl class="gym-score" aria-label="Scoreboard">
+            <div>
+              <dt>Makes</dt>
+              <dd id="gym-makes">0</dd>
             </div>
-            <dl class="gym-score" aria-label="Scoreboard">
-              <div>
-                <dt>Makes</dt>
-                <dd id="gym-makes">0</dd>
-              </div>
-              <div>
-                <dt>Attempts</dt>
-                <dd id="gym-shots">0</dd>
-              </div>
-              <div>
-                <dt>Points</dt>
-                <dd id="gym-points">0</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="gym-bottom">
-            <div class="gym-readings" aria-label="Measured physics">
-              <span id="gym-contact">Hands · —</span><span id="gym-rim">Rim · —</span
-              ><span id="gym-time">0.00 s</span><span id="gym-time-scale">1×</span
-              ><span id="gym-stance">Stance · Ready</span>
+            <div>
+              <dt>Attempts</dt>
+              <dd id="gym-shots">0</dd>
             </div>
-            <div class="gym-camera" aria-label="Gym camera">
-              <button hidden disabled id="gym-camera-wide" type="button" aria-pressed="false">
-                Wide
-              </button>
-              <button disabled id="gym-camera-court" type="button" aria-pressed="true">Court</button
-              ><button disabled id="gym-camera-follow" type="button" aria-pressed="false">Follow</button
-              ><button disabled id="gym-camera-close" type="button" aria-pressed="false">Player</button
-              ><button disabled id="gym-camera-grip" type="button" aria-pressed="false">Grip</button
-              ><button disabled id="gym-camera-rim" type="button" aria-pressed="false">Rim</button
-              ><button hidden disabled id="gym-camera-side" type="button" aria-pressed="false">
-                Side</button
-              ><button hidden disabled id="gym-camera-top" type="button" aria-pressed="false">Top</button>
+            <div>
+              <dt>Points</dt>
+              <dd id="gym-points">0</dd>
             </div>
+          </dl>
+        </div>
+        <div class="gym-bottom">
+          <div class="gym-readings" aria-label="Measured physics">
+            <span id="gym-contact">Hands · —</span><span id="gym-rim">Rim · —</span
+            ><span id="gym-time">0.00 s</span><span id="gym-time-scale">1×</span
+            ><span id="gym-stance">Stance · Ready</span>
+          </div>
+          <div class="gym-camera" aria-label="Gym camera">
+            <button hidden disabled id="gym-camera-wide" type="button" aria-pressed="false">Wide</button>
+            <button disabled id="gym-camera-court" type="button" aria-pressed="true">Court</button
+            ><button disabled id="gym-camera-follow" type="button" aria-pressed="false">Follow</button
+            ><button disabled id="gym-camera-close" type="button" aria-pressed="false">Player</button
+            ><button disabled id="gym-camera-grip" type="button" aria-pressed="false">Grip</button
+            ><button disabled id="gym-camera-rim" type="button" aria-pressed="false">Rim</button
+            ><button hidden disabled id="gym-camera-side" type="button" aria-pressed="false">Side</button
+            ><button hidden disabled id="gym-camera-top" type="button" aria-pressed="false">Top</button>
           </div>
         </div>
-        <div class="gym-toolbar">
-          <div class="gym-actions">
-            <label class="visually-hidden" for="gym-range">Shot distance</label>
-            <select id="gym-range" disabled>
-              <option value="short">1.75 m</option>
-              <option value="long">2.8 m</option>
-            </select>
-            <label class="visually-hidden" for="gym-style">Shot style</label>
-            <select id="gym-style" hidden disabled>
-              <option value="set">Set shot</option>
-              <option value="arc">High arc</option>
-            </select>
-            <button class="button primary" id="gym-shoot" type="button" disabled>Shoot</button>
-            <button class="button" id="gym-pause" type="button" disabled>Pause</button>
-            <button class="button" id="gym-reset" type="button" disabled>Reset</button>
-          </div>
-          <form hidden id="gym-coach" aria-label="Local coach command">
-            <label class="visually-hidden" for="gym-command">Coach instruction</label>
-            <input
-              id="gym-command"
-              autocomplete="off"
-              placeholder="Try “take a shot”"
-              maxlength="90"
-              disabled
-            />
-            <button class="button" id="gym-command-run" type="submit" disabled>Run</button>
-          </form>
-          <div class="gym-options">
-            <button type="button" id="gym-replay" class="button slow-replay" disabled>½× replay</button>
-            <label><input type="checkbox" id="gym-slow" /> ½ speed</label>
-            <label><input type="checkbox" id="gym-trail" disabled /> Ball trace</label>
-          </div>
+      </div>
+      <div class="gym-toolbar">
+        <div class="gym-actions">
+          <label class="visually-hidden" for="gym-range">Shot distance</label>
+          <select id="gym-range" disabled>
+            <option value="short">1.75 m</option>
+            <option value="long">2.8 m</option>
+          </select>
+          <label class="visually-hidden" for="gym-style">Shot style</label>
+          <select id="gym-style" hidden disabled>
+            <option value="set">Set shot</option>
+            <option value="arc">High arc</option>
+          </select>
+          <button class="button primary" id="gym-shoot" type="button" disabled>Shoot</button>
+          <button class="button" id="gym-pause" type="button" disabled>Pause</button>
+          <button class="button" id="gym-reset" type="button" disabled>Reset</button>
         </div>
-        <p id="gym-feedback" class="gym-feedback" role="status"></p>
-        <p id="gym-error" role="alert" hidden></p>
-      </section>
-      <details hidden id="shot-help" class="practice-notes">
-        <summary>How the shot works</summary>
-        <div>
-          <p>
-            Choose a distance. The trained G1 shoots at a 3.05 m rim in MuJoCo. Replay the release from
-            any angle without adding to the score. Compare the
-            <a href="/arena?mode=contact">contact lab</a>.
-          </p>
-          <figure class="arena-diagram">
-            <img
-              src="/runtime/diagrams/trained-shot.svg"
-              width="1000"
-              height="310"
-              alt="The G1 holds the ball in both hands, releases it and recovers as the ball drops toward the rim."
-            />
-          </figure>
-          <nav class="research-breadcrumb" aria-label="Related research">
-            <a href="/research#sports">Sports archive</a>
-          </nav>
+        <form hidden id="gym-coach" aria-label="Local coach command">
+          <label class="visually-hidden" for="gym-command">Coach instruction</label>
+          <input
+            id="gym-command"
+            autocomplete="off"
+            placeholder="Try “take a shot”"
+            maxlength="90"
+            disabled
+          />
+          <button class="button" id="gym-command-run" type="submit" disabled>Run</button>
+        </form>
+        <div class="gym-options">
+          <button type="button" id="gym-replay" class="button slow-replay" disabled>½× replay</button>
+          <label><input type="checkbox" id="gym-slow" /> ½ speed</label>
+          <label><input type="checkbox" id="gym-trail" disabled /> Ball trace</label>
         </div>
-      </details>
-      <details hidden id="lab-help" class="practice-notes">
-        <summary>How the lab works</summary>
-        <div>
-          <p>
-            A real-size G1 pushes a 20 cm ball at a 1.05 m practice hoop in MuJoCo.
-            <a href="/arena?mode=shot">Back to the trained shot</a>
-          </p>
-          <figure class="arena-diagram">
-            <img
-              src="/runtime/diagrams/humanoid-arena-shot.svg"
-              width="1080"
-              height="570"
-              alt="G1 hand contact, release and recovery in MuJoCo."
-            />
-          </figure>
-        </div>
-      </details>
-    </main>
+      </div>
+      <p id="gym-feedback" class="gym-feedback" role="status"></p>
+    </section>
+    <details hidden id="shot-help" class="practice-notes">
+      <summary>How the shot works</summary>
+      <div>
+        <p>
+          Choose a distance. The trained G1 shoots at a 3.05 m rim in MuJoCo. Replay the release from any
+          angle without adding to the score. Compare the
+          <a href="/arena?mode=contact">contact lab</a>.
+        </p>
+        <figure class="arena-diagram">
+          <img
+            src="/runtime/diagrams/trained-shot.svg"
+            width="1000"
+            height="310"
+            alt="The G1 holds the ball in both hands, releases it and recovers as the ball drops toward the rim."
+          />
+        </figure>
+        <nav class="research-breadcrumb" aria-label="Related research">
+          <a href="/research#sports">Sports archive</a>
+        </nav>
+      </div>
+    </details>
+    <details hidden id="lab-help" class="practice-notes">
+      <summary>How the lab works</summary>
+      <div>
+        <p>
+          A real-size G1 pushes a 20 cm ball at a 1.05 m practice hoop in MuJoCo.
+          <a href="/arena?mode=shot">Back to the trained shot</a>
+        </p>
+        <figure class="arena-diagram">
+          <img
+            src="/runtime/diagrams/humanoid-arena-shot.svg"
+            width="1080"
+            height="570"
+            alt="G1 hand contact, release and recovery in MuJoCo."
+          />
+        </figure>
+      </div>
+    </details>
   </body>
 </html>

@@ -269,7 +269,9 @@ for (const link of links)
   link.onclick = (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
     e.preventDefault()
-    history.replaceState(null, '', link.hash)
+    // Preserve the router's current entry. Replacing it with null schedules a
+    // second navigation that can overwrite a newer fragment such as #sports.
+    history.replaceState(history.state, '', link.hash)
     reveal()
   }
 reveal()

@@ -1,4 +1,5 @@
 import { colors } from './types'
+import { measuredForm } from './units'
 
 export type Tracking = {
   mode: 'follow' | 'watch' | 'approach'
@@ -37,7 +38,7 @@ const approach = new RegExp(
 export function tracking(text: string, amount?: string) {
   const timer = text.match(/ for (\d*\.?\d+)\s*(?:s|secs?|seconds?)$/)
   const command = (timer ? text.slice(0, timer.index) : text).replace(/\bthat 1$/, 'that one')
-  const form = amount && !text.includes('#') ? command.replace(amount, '#') : command.replaceAll('#', '?')
+  const form = measuredForm(command, amount)
   const chase = form.match(follow)
   const pivot = form.match(watch)
   const match = chase ?? pivot ?? form.match(stand) ?? form.match(approach)

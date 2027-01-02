@@ -1,4 +1,5 @@
 import type { Engine } from '../../sim/physics'
+import { peakForceExcess, peakForceRatio } from '../../sim/actuator-force'
 import type { MjData, MjModel } from '@mujoco/mujoco'
 import type { CarryPlan } from '../humanoid-carry/world'
 
@@ -146,12 +147,10 @@ export class PairedCarryPhase {
       [...this.feet, ...this.wrists, ...this.footPads.flatMap((s) => [...s])].every((x) => x >= 0),
       'actual feet and wrists',
     )
+    const range = m.actuator_ctrlrange
     for (const q of [this.initialCtrl, ...plan.stages.map((s) => s.target)])
       check(
-        q.every(
-          (v, i) =>
-            v >= m.actuator_ctrlrange[2 * i] - 1e-9 && v <= m.actuator_ctrlrange[2 * i + 1] + 1e-9,
-        ),
+        q.every((v, i) => v >= range[2 * i] - 1e-9 && v <= range[2 * i + 1] + 1e-9),
         'original control bounds',
       )
   }
@@ -164,29 +163,23 @@ export class PairedCarryPhase {
     return slice(this.d.qpos, 72, 75).map((v, i) => v - (a[i] + b[i]) / 2)
   }
   private diagnostics(c: Contact) {
+    const { qpos, actuator_force: force } = this.d
+    const range = this.m.actuator_forcerange
     for (let k = 0; k < 2; k++) {
       const off = 36 * k
-      this.height[k] = Math.min(this.height[k], this.d.qpos[off + 2])
+      this.height[k] = Math.min(this.height[k], qpos[off + 2])
       this.tilt[k] = Math.max(
         this.tilt[k],
-        Math.acos(clamp(1 - 2 * (this.d.qpos[off + 4] ** 2 + this.d.qpos[off + 5] ** 2), -1, 1)),
+        Math.acos(clamp(1 - 2 * (qpos[off + 4] ** 2 + qpos[off + 5] ** 2), -1, 1)),
       )
     }
-    for (let k = 0; k < 58; k++) {
-      const force = this.d.actuator_force[k],
-        lo = this.m.actuator_forcerange[2 * k],
-        hi = this.m.actuator_forcerange[2 * k + 1]
-      this.maxExcess = Math.max(this.maxExcess, force - hi, lo - force)
-      this.peakForceFraction = Math.max(
-        this.peakForceFraction,
-        Math.abs(force) / Math.max(Math.abs(lo), Math.abs(hi)),
-      )
-    }
+    this.maxExcess = peakForceExcess(force, range, this.maxExcess)
+    this.peakForceFraction = peakForceRatio(force, range, this.peakForceFraction)
     this.valid =
       this.valid &&
-      this.d.qpos.every(Number.isFinite) &&
+      qpos.every(Number.isFinite) &&
       this.d.qvel.every(Number.isFinite) &&
-      this.d.actuator_force.every(Number.isFinite)
+      force.every(Number.isFinite)
     this.floorTicks += Number(c.floor)
     this.forbiddenTicks += Number(c.forbidden)
     this.receiverContactTicks += Number(c.anatomical[1])

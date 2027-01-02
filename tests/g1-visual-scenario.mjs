@@ -1,34 +1,17 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { withOfflinePage } from './offline-page.mjs'
 import {
   loadGrounder,
   conservativeLearnedReading,
 } from '../src/embodiments/learned-g1/learned-marker-grounder.ts'
 import { readMarkers } from '../src/embodiments/learned-g1/marker-sensor.ts'
-import { assertAccessible, assertMobile, waitForLearnedState } from './g1-browser-checks.mjs'
-
-const options = {
-  viewport: { width: 1050, height: 850 },
-  reducedMotion: 'reduce',
-  colorScheme: 'light',
-  checkConsole: true,
-  timeout: 180000,
-}
+import { assertAccessible, assertMobile, withLanguagePage } from './g1-browser-checks.mjs'
 
 export async function runVisualScenario(gate) {
-  await withOfflinePage(options, async ({ page, url, errors }) => {
+  await withLanguagePage(async (session) => {
     const observations = []
-    const state = (expected) => waitForLearnedState(page, expected)
-    const time = async () => parseFloat(await page.locator('#learned-time').textContent())
-    const distance = async () => parseFloat(await page.locator('#learned-distance').textContent())
-    const feedback = () => page.locator('#learned-language-feedback').textContent()
-    const sensor = () => page.locator('#learned-scene-reading').textContent()
-    const submit = async (text) => {
-      await page.locator('#learned-language-input').fill(text)
-      await page.locator('#learned-language-run').click()
-    }
+    const { page, errors, state, snap, time, distance, feedback, sensor, submit } = session
     const model = await loadGrounder(
       readFileSync(new URL('../public/policies/visual-grounder/marker-grounder.json', import.meta.url)),
     )
@@ -70,8 +53,6 @@ export async function runVisualScenario(gate) {
       assert.equal(await distance(), 0)
       await state('ready')
     }
-    await page.goto(url + 'g1-locomotion')
-    await state('ready')
     assert.equal(await page.locator('#learned-grounder').inputValue(), 'baseline')
     assert.match(
       await page.locator('#learned-model-status').textContent(),
@@ -84,12 +65,15 @@ export async function runVisualScenario(gate) {
     await page.locator('#learned-grounder').selectOption('learned')
     const learnedPlain = await sample('learned plain', 'learned')
     assert.equal(learnedPlain.sha256, plain.sha256)
-    await reject('walk toward red')
-    await reject('if red is visible, walk forward, otherwise stand')
-    await reject('walk forward for 1 second')
-    await submit('what can you see')
-    assert.match(await feedback(), /^Diagnostic RGB reading only:/)
-    assert.equal(await time(), 0)
+    async function checkReadOnlyQueries() {
+      await reject('walk toward red')
+      await reject('if red is visible, walk forward, otherwise stand')
+      await reject('walk forward for 1 second')
+      await submit('what can you see')
+      assert.match(await feedback(), /^Diagnostic RGB reading only:/)
+      assert.equal(await time(), 0)
+    }
+    await checkReadOnlyQueries()
     await page.locator('#learned-marker-challenge').selectOption('dim')
     const dim = await sample('learned dim', 'learned')
     assert.notEqual(dim.sha256, plain.sha256)
@@ -112,12 +96,7 @@ export async function runVisualScenario(gate) {
       assert.equal(v2clutter.sha256, clutter.sha256)
       assert.ok(v2clutter.v2.uncertain.includes('red'))
       assert.ok(!v2clutter.v2.markers.some((m) => m.color === 'red'))
-      await reject('walk toward red')
-      await reject('if red is visible, walk forward, otherwise stand')
-      await reject('walk forward for 1 second')
-      await submit('what can you see')
-      assert.match(await feedback(), /^Diagnostic RGB reading only:/)
-      assert.equal(await time(), 0)
+      await checkReadOnlyQueries()
       await page.locator('#learned-marker-challenge').selectOption('dim')
       const v2dim = await sample('V2 dim', 'visibility-v2')
       assert.equal(v2dim.sha256, dim.sha256)
@@ -139,8 +118,7 @@ export async function runVisualScenario(gate) {
           )
       await page.locator('#learned-marker-challenge').selectOption('clutter')
     }
-    if (process.env.G1_RGB_SCREENSHOT)
-      await page.locator('.learned-language').screenshot({ path: process.env.G1_RGB_SCREENSHOT })
+    await snap(process.env.G1_RGB_SCREENSHOT, '.learned-language')
     await page.locator('#learned-grounder').selectOption('baseline')
     await sample('baseline clutter', 'baseline')
     await reject('walk forward for 1 second')
