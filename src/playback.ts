@@ -9,7 +9,7 @@ export class Playback {
   private pending?: Pending
   private remainder = 0
   private last = 0
-  private betweenFrames = false
+  private unsyncedSince?: number
   private suspended = false
   speed = 1
   label = ''
@@ -36,8 +36,7 @@ export class Playback {
     return this.queue(frames, false)
   }
   /** Reuse the remaining physics budget when a short asynchronous controller
-   * inference finishes between display frames. The renderer still synchronizes
-   * every time physics advances; no physics tick is skipped. */
+   * inference finishes between display frames. */
   playControl(frames: Frames) {
     return this.queue(frames, true)
   }
@@ -47,8 +46,7 @@ export class Playback {
     return new Promise<void>((resolve, reject) => {
       this.pending = { frames, resolve, reject }
       if (control && !this.paused) {
-        const advanced = this.consume()
-        this.betweenFrames ||= advanced
+        if (this.consume()) this.unsyncedSince ??= this.last
       }
       if (!this.paused) this.requestFrame?.()
     })
@@ -61,8 +59,16 @@ export class Playback {
     this.remainder = 0
   }
   tick(now: number) {
-    const between = this.betweenFrames
-    this.betweenFrames = false
+    const since = this.unsyncedSince
+    const between = since !== undefined
+    // A queued frame's timestamp can predate the first unseen controller update.
+    // If a full 60 Hz interval remains in the budget, let more packets run.
+    // Later packets don't move the first timestamp, so the next frame can draw.
+    if (between && now < since && !this.pending && !this.paused && this.remainder >= this.speed / 60) {
+      this.requestFrame?.()
+      return false
+    }
+    this.unsyncedSince = undefined
     if (!this.pending) return between
     const elapsed = Math.min(0.12, Math.max(0, (now - this.last) / 1000))
     this.last = now
