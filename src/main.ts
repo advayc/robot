@@ -510,6 +510,8 @@ class Lab {
             ...io,
             play: (frames) => {
               io.check?.()
+              // The controller supplies its own label, including the live backend.
+              this.motion = ''
               return this.playback.playControl(frames)
             },
           }),
@@ -645,11 +647,14 @@ class Lab {
         this.inspector.update(now, true)
       }
       const changed = this.playback.tick(now)
-      if (changed) {
-        this.stage.sync()
+      if (changed) this.stage.sync()
+      // A controller can finish between frames. Draw its last pose without
+      // overwriting the completion, cancellation or error already on screen.
+      if (changed && this.running) {
+        const activity = this.motion || this.playback.label
         this.progress(
-          this.motion || this.playback.label,
-          this.phase || (this.playback.label === this.motion ? '' : this.playback.label),
+          activity,
+          this.phase || (this.playback.label === activity ? '' : this.playback.label),
         )
       }
       if (changed || this.stage.dirty || this.running || this.panel === 'inspect')
