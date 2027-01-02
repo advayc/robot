@@ -44,6 +44,8 @@ Choose a sport from the **Unitree G1** menu and give one instruction. A call can
 
 Try “pause”, “resume” or “replay” once play has started. Each court understands a limited set of English requests. The [sports guide](docs/arena.md) describes each game's physics, trained components and programmed assists. The [small Python controllers](tiny/README.md) show how individual plays work.
 
+Badminton opens in two-player mode. The [single-player forehand](https://robots.advay.ca/arena/badminton-return?drill=forehand) downloads a separate controller the first time you use it. If that download fails, select **Retry** or switch back to a game. If a court never opens, use **Reload sport** or pick another sport.
+
 Typed commands and inference stay on the device. The optional microphone on supported browsers needs permission. Your browser may send speech to an online recognition service. A final transcript runs immediately. Tap again to cancel listening.
 
 ## Teach a routine
@@ -82,7 +84,7 @@ CLOUDFLARE_MOBILE_SMOKE=1 npm run test:cloudflare:browser
 
 Upload the **contents** of `dist/`, including `_headers`. The Pages build checks [asset size and file count](https://developers.cloudflare.com/pages/platform/limits/) and makes a smaller 1080p60 copy of the tour. The master stays intact. The browser decompresses the large WebAssembly modules locally.
 
-Set `CLOUDFLARE_TEST_ORIGIN` to the deployed `https://…pages.dev` URL and repeat both browser checks before switching a custom domain. The desktop check plays every sport and the tour. The mobile check opens badminton from the picker, runs a five-point game and starts the [forehand drill](https://robots.advay.ca/arena/badminton-return?drill=forehand) with WebGPU unavailable.
+Set `CLOUDFLARE_TEST_ORIGIN` to the deployed `https://…pages.dev` URL and repeat both browser checks before switching a custom domain. The desktop check plays every sport and the tour. The mobile check opens badminton from the picker, starts and pauses a five-point game, then verifies a full forehand return and recovery with WebGPU unavailable.
 
 ## Work on the simulator
 
@@ -96,6 +98,7 @@ Run `npm test` for model and simulation checks and `npm run test:catalog` to exe
 ```sh
 npm run test:site
 npm run test:startup
+npm run test:runtime
 npm run test:commands
 npm run test:workspace
 npm run test:sports

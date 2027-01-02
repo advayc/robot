@@ -23,6 +23,7 @@
     "test:commands": "node tests/commands-browser.mjs",
     "test:language": "node tests/language-browser.mjs",
     "test:startup": "node tests/startup-browser.mjs",
+    "test:runtime": "node --test --test-concurrency=1 tests/robot-switch-browser.mjs tests/pose-startup-browser.mjs tests/frame-loop-browser.mjs tests/pose-idle-browser.mjs tests/badminton-idle-browser.mjs",
     "test:catalog": "tsx tests/catalog.ts",
     "test:portable": "node tests/portable.mjs",
     "test:site": "node tests/next-site.mjs",
