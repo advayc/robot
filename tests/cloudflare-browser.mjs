@@ -91,10 +91,10 @@ try {
       assert.ok(media.time > 0.15)
     } else {
       const badminton = path.startsWith(court)
+      const forehand = path.includes('drill=forehand')
       const status = badminton ? '#bd-status' : '#match-state'
       await page.waitForSelector(status + '[data-state="ready"]')
       if (badminton) {
-        const forehand = path.includes('drill=forehand')
         await page.waitForSelector('#bd-canvas[data-players="' + (forehand ? '1' : '2') + '"]')
         assert.equal(await page.inputValue('#bd-mode'), forehand ? 'active' : 'game')
       }
@@ -103,13 +103,22 @@ try {
         await page.click('#run')
         assert.equal(await page.inputValue('#bd-mode'), 'quick')
       } else await page.locator(badminton ? '#bd-start' : '#play').click()
-      if (badminton) {
-        await page.waitForFunction(() => parseFloat(document.getElementById('bd-time').textContent) > 0.3)
+      if (forehand) {
+        await page.waitForSelector('#bd-status[data-state="finished"]')
+        assert.equal(await page.getAttribute('#bd-canvas', 'data-scored'), 'true')
+        assert.equal(await page.getAttribute('#bd-canvas', 'data-recovered'), 'true')
+        assert.equal(await page.textContent('#bd-time'), '3.00 s')
       } else {
-        await page.waitForFunction(() => Number(document.getElementById('court').dataset.time) > 0.5)
+        if (badminton) {
+          await page.waitForFunction(
+            () => parseFloat(document.getElementById('bd-time').textContent) > 0.3,
+          )
+        } else {
+          await page.waitForFunction(() => Number(document.getElementById('court').dataset.time) > 0.5)
+        }
+        await page.locator(badminton ? '#bd-pause' : '#play').click()
+        await page.waitForSelector(status + '[data-state="paused"]')
       }
-      await page.locator(badminton ? '#bd-pause' : '#play').click()
-      await page.waitForSelector(status + '[data-state="paused"]')
     }
     await page.close()
     console.log('Hosted export passed:', path)
