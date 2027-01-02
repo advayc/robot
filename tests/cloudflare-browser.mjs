@@ -75,6 +75,12 @@ try {
         })
       })
       await page.waitForFunction(() => document.querySelector('video').currentTime > 0.15)
+      const enableSeeking = page.getByRole('button', { name: 'Load full video to enable seeking' })
+      if (await enableSeeking.isVisible()) await enableSeeking.click()
+      await page.waitForFunction(() => {
+        const { seekable } = document.querySelector('video')
+        return seekable.length && seekable.end(0) >= 16
+      })
       const media = await video.evaluate((v) => {
         v.currentTime = 16
         return { width: v.videoWidth, height: v.videoHeight, duration: v.duration }
