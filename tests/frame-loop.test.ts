@@ -75,3 +75,52 @@ test('controller updates between ticks wake the display and a paused queue can b
   assert.equal(requests(), 2)
   assert.equal(world.steps, 2)
 })
+
+test('a stale frame can coalesce controller packets without delaying the last pose again', async (t) => {
+  let now = 1000
+  t.mock.method(performance, 'now', () => now)
+  const { world, playback, requests } = setup()
+  const samples: number[] = []
+  playback.onStep = () => samples.push(world.steps)
+  const first = playback.playControl(movement(1))
+  assert.equal(playback.tick(1100), true)
+  await first
+
+  now = 1120
+  await playback.playControl(movement(2))
+  const before = requests()
+  assert.equal(playback.tick(1117), false)
+  assert.equal(requests(), before + 1, 'wake even if this was the last packet')
+  now = 1136
+  await playback.playControl(movement(2))
+  assert.deepEqual(samples, [1, 2, 3, 4, 5])
+  assert.equal(playback.tick(1133), true, 'a newer packet cannot move the original deadline')
+  assert.equal(playback.tick(1150), false)
+})
+
+test('controller draws stay immediate at 60 Hz, on pause and on stop', async (t) => {
+  let now = 1000
+  t.mock.method(performance, 'now', () => now)
+  const { playback } = setup()
+  playback.speed = 4
+  const first = playback.playControl(movement(1))
+  assert.equal(playback.tick(1017), true)
+  await first
+  now = 1035
+  await playback.playControl(movement(1))
+  assert.equal(playback.tick(1033), true, 'less than one display interval of budget remains')
+
+  const refill = playback.playControl(movement(5))
+  assert.equal(playback.tick(1135), true)
+  await refill
+  now = 1155
+  await playback.playControl(movement(1))
+  playback.paused = true
+  assert.equal(playback.tick(1152), true)
+  playback.paused = false
+  now = 1172
+  await playback.playControl(movement(1))
+  playback.cancel()
+  assert.equal(playback.tick(1169), true)
+  assert.equal(playback.tick(1186), false)
+})
