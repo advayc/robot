@@ -27,8 +27,9 @@ const quality = byId<HTMLInputElement>('quality')
 const robots = all<HTMLButtonElement>('[data-robot]')
 const panels = all<HTMLButtonElement>('[data-panel]')
 const cameras = all<HTMLButtonElement>('[data-view]')
+type SelectionMode = 'initial' | 'select' | 'tour'
 type Panel = 'library' | 'commands' | 'guide' | 'inspect' | 'teach'
-type State = 'loading' | 'ready' | 'running' | 'paused' | 'done' | 'error' | 'stopped'
+type State = keyof typeof statusText
 class Redirected extends Error {}
 
 const statusText = {
@@ -39,26 +40,22 @@ const statusText = {
   done: 'Complete',
   error: 'Check input',
   stopped: 'Stopped',
+  unavailable: 'Unavailable',
 }
 
 function reportStartup(text: string) {
   byId('loading').hidden = false
   byId('loading').querySelector<HTMLElement>('.loader')!.hidden = true
   byId('load-text').textContent = text
-  byId('status').textContent = 'Unavailable'
+  byId('status').dataset.state = 'unavailable'
+  byId('status').textContent = statusText.unavailable
   message('problem', text, true)
 }
 
 class Lab {
-  stage = new Stage(byId<HTMLCanvasElement>('scene'))
-  inspector = new Inspector(this.stage)
-  model = new Client()
-  lessons = new Lessons(
-    this.stage,
-    this.model,
-    (command) => this.quickRun(command),
-    () => this.inspector.capture(),
-  )
+  private stage!: Stage
+  private inspector!: Inspector
+  private lessons!: Lessons
   private voice = voiceInput((text) => {
     this.edit(text)
     this.submitInstruction()
@@ -72,7 +69,7 @@ class Lab {
   private activeInstruction = ''
   private queuedInstruction?: string
   private recording?: Recording
-  private isLoading = true
+  private isLoading = false
   private panel: Panel = 'commands'
   private robot: Robot = 'biped'
   private activePose?: PoseKind
@@ -80,7 +77,7 @@ class Lab {
   private poseWorkbench?: typeof import('./embodiments/workbench')
   private poseSessions: Partial<Record<PoseKind, PoseSession>> = {}
   private variant: 4 | 6 = 4
-  private loaded = false
+  private languageReady = false
   private library = new CommandLibrary((text) => this.quickRun(text))
   private touring = false
   private motion = ''
@@ -93,23 +90,19 @@ class Lab {
     () => this.available,
     (run) => void this.runControllerTrial(run),
   )
+  private get loaded() {
+    return !!this.world && this.languageReady
+  }
   private get available() {
     return !this.isLoading && !this.running && this.loaded && !this.activePose
   }
 
   async start() {
     this.register()
-    this.state('loading')
-    this.requestFrame()
-    const pose = new URLSearchParams(location.search).get('robot')
-    const first = pose === 'quad' || pose === 'spot' || pose === 'arms' ? pose : 'biped'
-    await Promise.all([this.change(first), this.lessons.initialize()])
-    this.loaded = true
-    // A lesson can prefill an example. Only an explicit Run starts motion.
-    const command = new URLSearchParams(location.search).get('command')
-    if (command?.trim() && command.length <= prompt.maxLength) this.input(command)
-    this.state('ready')
-    if (pose === 'go2' || pose === 'g1') await this.openPose(pose)
+    const robot = new URLSearchParams(location.search).get('robot')
+    if (robot === 'go2' || robot === 'g1') return this.openPose(robot)
+    const first = robot === 'quad' || robot === 'spot' || robot === 'arms' ? robot : 'biped'
+    await this.change(first, 'initial')
   }
 
   private state(status: State) {
@@ -134,16 +127,16 @@ class Lab {
     button('tour').hidden = this.touring
     button('clear').disabled = this.touring || this.controllerTrial
     prompt.readOnly = this.touring || this.controllerTrial
-    for (const id of ['reset', 'shuffle', 'variant']) button(id).disabled = this.isLoading
+    for (const id of ['reset', 'shuffle', 'variant']) button(id).disabled = this.isLoading || !this.loaded
     robots.forEach((el) => (el.disabled = this.isLoading || this.poseStarting))
     for (const kind of ['go2', 'g1'])
       button('select-' + kind).disabled = this.isLoading || this.poseStarting
     panels.forEach((el) => {
-      if (el.closest('#bar') || el.id === 'train') el.disabled = !!this.activePose
+      if (el.closest('#bar') || el.id === 'train') el.disabled = !!this.activePose || !this.loaded
     })
     all<HTMLButtonElement>('.example').forEach((el) => (el.disabled = !this.available))
     button('more').disabled = !this.available
-    this.lessons.availableForTraining(this.available)
+    this.lessons?.availableForTraining(this.available)
     this.controller.refresh()
     setIcon('pause', status === 'paused' ? 'play' : 'pause', status === 'paused' ? 'Resume' : 'Pause')
   }
@@ -169,7 +162,7 @@ class Lab {
     if (this.isLoading || this.poseStarting || (this.activePose === kind && this.poseSessions[kind]))
       return
     this.cancel()
-    this.show('commands', false)
+    if (this.stage) this.show('commands', false)
     const previous = this.activePose
     this.activePose = kind
     this.poseStarting = true
@@ -206,8 +199,10 @@ class Lab {
         retry.textContent = 'Try again'
         this.activePose = previous
         this.selectPoseInUrl(previous)
+        if (!previous && !this.loaded) await this.change('biped', 'initial')
         const id = previous ? previous + '-error' : 'problem'
-        message(id, 'Could not load pose controls. ', true)
+        const problem = previous || this.loaded ? '' : byId(id).textContent + ' '
+        message(id, problem + 'Could not load pose controls. ', true)
         byId(id).append(retry)
         return
       }
@@ -223,14 +218,14 @@ class Lab {
       const loading = byId(kind + '-loading')
       if (loading) loading.hidden = true
       this.poseStarting = false
-      this.state('ready')
+      this.state(this.activePose || this.loaded ? 'ready' : 'unavailable')
       if (matchMedia('(max-width:800px)').matches) window.scrollTo(0, 0)
     }
   }
 
-  private async leavePose(kind: Robot) {
+  private leavePose() {
     const active = this.activePose
-    if (!active || this.poseStarting) return
+    if (!active) return
     this.poseSessions[active]?.suspend()
     this.activePose = undefined
     this.selectPoseInUrl()
@@ -239,42 +234,51 @@ class Lab {
     byId('viewer').hidden = false
     byId('rail').hidden = false
     for (const pose of ['go2', 'g1']) pressed(button('select-' + pose), false)
-    this.stage.resize()
-    await this.change(kind)
+    this.stage?.resize()
   }
 
-  private async change(kind: Robot, tour = false, variant = this.variant) {
-    if (!tour) this.cancel()
+  private async change(kind: Robot, mode: SelectionMode = 'select', variant = this.variant) {
+    this.leavePose()
+    if (!this.stage) this.setupSimulator()
+    if (mode !== 'tour') this.cancel()
     this.isLoading = true
     this.state('loading')
     byId('loading').hidden = false
     message('problem', '')
     byId('progress').hidden = true
 
-    // Keep the previous scene, controls and URL together until the new body is mounted.
-    let w: World
-    try {
-      w = await loadWorld(kind, variant, (world) => this.stage.mount(world))
-    } catch (e) {
-      if (!this.loaded) throw e
-      if (tour) this.cancel()
-      this.isLoading = false
-      byId('loading').hidden = true
-      robots.forEach((el) => pressed(el, el.dataset.robot === this.robot))
+    // Start the worker before mounting the scene. Wait for both before allowing a retry.
+    const retryModel = !this.languageReady && this.world?.kind === kind
+    const [language, scene] = await Promise.allSettled([
+      this.languageReady ? undefined : this.lessons.initialize(),
+      retryModel ? undefined : this.mountRobot(kind, mode, variant),
+    ])
+    this.languageReady = language.status === 'fulfilled'
+    this.isLoading = false
+    byId('loading').hidden = true
+    if (scene.status === 'rejected' || !this.languageReady) {
+      if (mode === 'tour') this.cancel()
+      robots.forEach((el) => pressed(el, el.dataset.robot === this.world?.kind))
       if (document.body.classList.contains('expanded')) this.full()
       this.show('commands', false)
-      this.state('ready')
       const target = kind === 'quad' ? 'Quadruped with ' + variant + ' servos' : names[kind]
-      message('problem', 'Could not load ' + target + '. Check your connection and try again.', true)
-      return
+      const problem = this.languageReady
+        ? 'Could not load ' + target + '. Check your connection and try again.'
+        : 'Could not load the language model. Select a robot to try again.'
+      message('problem', problem, true)
     }
+    this.state(this.loaded ? 'ready' : 'unavailable')
+  }
+
+  private async mountRobot(kind: Robot, mode: SelectionMode, variant: 4 | 6) {
+    const w = await loadWorld(kind, variant, (world) => this.stage.mount(world))
     this.recording = undefined
     this.robot = kind
     this.variant = variant
     const url = new URL(location.href)
-    if (!tour && (this.loaded || url.searchParams.has('robot'))) {
+    if (mode === 'select' || (mode === 'initial' && url.searchParams.has('robot'))) {
       url.searchParams.set('robot', kind)
-      if (this.loaded) url.searchParams.delete('command')
+      if (mode === 'select') url.searchParams.delete('command')
       history.replaceState(history.state, '', url)
     }
     byId('name').textContent = names[kind]
@@ -293,7 +297,9 @@ class Lab {
     this.library.reset(kind, this.variant)
     button('map').toggleAttribute('data-draggable', kind !== 'arms')
     button('map').title = kind === 'arms' ? 'Switch cameras' : 'Drag a marker or click to switch cameras'
-    this.input(startCommands[kind])
+    // A lesson can prefill an example. Only an explicit Run starts motion.
+    const command = mode === 'initial' ? url.searchParams.get('command') : null
+    this.input(command?.trim() && command.length <= prompt.maxLength ? command : startCommands[kind])
     message('answer', '')
     this.world?.dispose()
     this.world = w
@@ -305,13 +311,11 @@ class Lab {
     this.view()
     this.stage.render(performance.now())
     byId('loading').hidden = true
-    this.isLoading = false
-    this.state(this.loaded ? 'ready' : 'loading')
   }
 
   private reset(shuffle: boolean) {
     const w = this.world
-    if (!w || this.isLoading) return
+    if (!w || this.isLoading || !this.languageReady) return
     this.cancel()
     let cubes
     if (shuffle && w.kind === 'arms') {
@@ -618,7 +622,7 @@ class Lab {
     this.show('commands')
     for (const [i, shot] of demos.entries()) {
       this.tourStep = i
-      await this.change(shot.robot, true)
+      await this.change(shot.robot, 'tour')
       if (!this.touring) return
       this.input(shot.prompt)
       byId('film-status').hidden = false
@@ -664,26 +668,19 @@ class Lab {
     this.stage.render(now)
   }
 
-  private register() {
+  private setupSimulator() {
+    this.stage = new Stage(byId<HTMLCanvasElement>('scene'))
+    this.inspector = new Inspector(this.stage)
+    this.lessons = new Lessons(
+      this.stage,
+      new Client(),
+      (command) => this.quickRun(command),
+      () => this.inspector.capture(),
+    )
     this.stage.requestFrame = this.requestFrame
-    setupTheme((dark) => this.stage.setDark(dark))
+    this.stage.setDark(document.documentElement.dataset.theme === 'dark')
     this.stage.onInteract = () => this.view()
     this.stage.onTargetsChanged = () => (this.captureRequested = true)
-    robots.forEach(
-      (el) =>
-        (el.onclick = () => {
-          const kind = el.dataset.robot as Robot
-          if (this.isLoading || this.poseStarting) return
-          if (this.activePose) {
-            void this.leavePose(kind).catch((e) => reportStartup(errorText(e)))
-            return
-          }
-          if (this.robot !== kind || this.touring)
-            void this.change(kind).catch((e) => reportStartup(errorText(e)))
-        }),
-    )
-    for (const kind of ['go2', 'g1'] as const)
-      button('select-' + kind).onclick = () => void this.openPose(kind)
     panels.forEach(
       (el) =>
         (el.onclick = () => {
@@ -693,7 +690,7 @@ class Lab {
     )
     cameras.forEach((el) => (el.onclick = () => this.view(el.dataset.view as View)))
     button('variant').onclick = () => {
-      void this.change('quad', false, this.variant === 4 ? 6 : 4).catch((e) =>
+      void this.change('quad', 'select', this.variant === 4 ? 6 : 4).catch((e) =>
         reportStartup(errorText(e)),
       )
     }
@@ -758,6 +755,26 @@ class Lab {
         if (prompt.value.trim()) this.submitInstruction()
       }
     }
+    byId('scene').addEventListener('webglcontextlost', (event) => {
+      event.preventDefault()
+      this.cancel()
+      reportStartup('The 3D display stopped. Reload the page to reinitialize WebGL.')
+    })
+  }
+
+  private register() {
+    setupTheme((dark) => this.stage?.setDark(dark))
+    robots.forEach(
+      (el) =>
+        (el.onclick = () => {
+          const kind = el.dataset.robot as Robot
+          if (this.isLoading || this.poseStarting) return
+          if (this.activePose || !this.loaded || this.robot !== kind || this.touring)
+            void this.change(kind).catch((e) => reportStartup(errorText(e)))
+        }),
+    )
+    for (const kind of ['go2', 'g1'] as const)
+      button('select-' + kind).onclick = () => void this.openPose(kind)
     window.addEventListener('keydown', (e) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return
       if (this.activePose) {
@@ -773,6 +790,7 @@ class Lab {
         }
         return
       }
+      if (!this.stage) return
       if (this.panel === 'commands') this.library.moveKey(e)
       if (e.key === 'Escape') {
         if (this.voice.listening) return this.voice.cancel()
@@ -789,11 +807,6 @@ class Lab {
       if (e.key.toLowerCase() === 'r') this.reset(false)
       if (['1', '2', '3'].includes(e.key))
         this.view((['orbit', 'top', 'follow'] as const)[Number(e.key) - 1])
-    })
-    byId('scene').addEventListener('webglcontextlost', (event) => {
-      event.preventDefault()
-      this.cancel()
-      reportStartup('The 3D display stopped. Reload the page to reinitialize WebGL.')
     })
   }
 }
