@@ -10,6 +10,13 @@ const options = {
 }
 
 await withOfflinePage(options, async ({ page, url, errors }) => {
+  const actor = '**/velocity.onnx'
+  const wasm = '**/ort-wasm*.wasm*'
+  const requests = []
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname
+    if (path.endsWith('/velocity.onnx') || path.includes('/ort-wasm')) requests.push(path)
+  })
   await page.goto(url + 'arena/badminton-return')
   await page.waitForFunction(() =>
     ['ready', 'error'].includes(document.querySelector('#bd-status')?.dataset.state),
@@ -92,6 +99,13 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
     1,
   )
   assert.ok(Number(await canvas.getAttribute('data-actual-solver-time')) > 5)
+  const mode = page.locator('#bd-mode')
+  const state = (name) => page.waitForSelector(`#bd-status[data-state="${name}"]`)
+  for (const shot of ['serve', 'drive', 'lift', 'backhand', 'clear', 'drop', 'smash', 'net']) {
+    await mode.selectOption(shot)
+    await state('ready')
+  }
+  assert.deepEqual(requests, [], 'games and fixed-grip drills need no forehand model')
   await page.locator('#bd-mode').selectOption('active')
   await page.waitForFunction(() => document.querySelector('#bd-canvas')?.dataset.players === '1')
   assert.equal(await canvas.getAttribute('data-actual-finger-bodies'), '14')
@@ -157,6 +171,56 @@ await withOfflinePage(options, async ({ page, url, errors }) => {
     violations.map((v) => v.id),
     [],
   )
+  assert.equal(requests.length, 2, 'active, passive, replay and feed changes share one session')
+  assert.match(requests[0], /\/velocity\.onnx$/)
+  assert.match(requests[1], /\/ort-wasm.*\.wasm\.gz$/)
+
+  // Hold the deep link's download open while switching back to a playable match.
+  const gate = Promise.withResolvers()
+  await page.route(actor, async (route) => {
+    await gate.promise
+    await route.abort('connectionreset')
+  })
+  const loading = page.waitForRequest(actor)
+  await page.goto(url + 'arena/badminton-return?drill=forehand')
+  await loading
+  assert.equal(await mode.inputValue(), 'active')
+  assert.equal(await page.locator('#bd-status').getAttribute('data-state'), 'loading')
+  assert.ok(await page.locator('#bd-start').isDisabled())
+  assert.ok(await page.locator('#bd-pause').isDisabled())
+  await mode.selectOption('passive')
+  await mode.selectOption('quick')
+  await state('ready')
+  await page.locator('#bd-start').click()
+  await page.waitForFunction(() => Number(document.querySelector('#bd-canvas').dataset.hits) > 0)
+  assert.equal(requests.length, 3, 'switching forehands shares the in-flight request')
+  gate.resolve()
+  await page.locator('#bd-pause').click()
+  await state('paused')
+  await page.locator('#bd-reset').click()
+  await state('ready')
+
+  // A missing actor or failed WASM backend must leave the court and retry usable.
+  await mode.selectOption('passive')
+  await state('error')
+  assert.ok(await mode.isEnabled())
+  assert.ok(await page.locator('#bd-start').isDisabled())
+  await page.unroute(actor)
+  await page.route(wasm, (route) => route.abort('connectionreset'))
+  await page.getByRole('button', { name: 'Retry', exact: true }).click()
+  await state('error')
+  assert.ok(requests.some((path) => path.endsWith('.wasm')))
+  await page.unroute(wasm)
+  await page.context().setOffline(true)
+  await page.getByRole('button', { name: 'Retry', exact: true }).click()
+  await state('error')
+  await mode.selectOption('game')
+  await state('ready')
+  await page.context().setOffline(false)
+  await mode.selectOption('passive')
+  await state('ready')
+  assert.equal(await canvas.getAttribute('data-players'), '1')
+  assert.ok(await page.locator('#bd-start').isEnabled())
   assert.deepEqual(errors, [])
   console.log(
     'G1 side-on badminton browser: actual articulated fingers, exact free racket and shuttle, active legal return, passive control, corrected grip on Lob 06, energy and recovery, honest live timing, offline assets, mobile layout.',

@@ -71,6 +71,7 @@ export type Frame = Pose & {
 export type WorkerReply =
   | { type: 'ready'; meta: RenderMeta; labels: string[] }
   | { type: 'frame'; attempt: number; frame: Frame }
+  | { type: 'forehand-error'; attempt: number; restart: boolean; message: string }
   | {
       type: 'status'
       attempt: number
