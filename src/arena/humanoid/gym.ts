@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import type { MjData, MjModel } from '@mujoco/mujoco'
 import type { Engine } from '../../sim/physics'
+import { courtDownload } from '../download'
 import { canvasTexture, setGeomRotation, geometry, flatLine } from '../view'
 import { maple, courtWalls } from './court'
 import { BasketNet } from './net'
@@ -75,13 +76,21 @@ export async function loadG1Visual(bytes: Uint8Array, spec: G1Visual, part: 'g1'
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   return (await loader.parseAsync(glb, '')).scene
 }
-export async function loadLinks(part: 'g1' | 'g1-hands' = 'g1') {
+export function loadLinks(part: 'g1' | 'g1-hands' = 'g1') {
   const path = '/embodiments/' + part
-  const [json, mesh] = await Promise.all([fetch(path + '.json'), fetch(path + '.glb')])
-  if (!json.ok || !mesh.ok) throw Error('Could not load the Unitree G1 model.')
-  const [manifest, bytes]: [G1Visual, ArrayBuffer] = await Promise.all([json.json(), mesh.arrayBuffer()])
-  const visual = await loadG1Visual(new Uint8Array(bytes), manifest, part)
-  return { part, visual, manifest }
+  return courtDownload(async (options) => {
+    const [json, mesh] = await Promise.all([
+      fetch(path + '.json', options),
+      fetch(path + '.glb', options),
+    ])
+    if (!json.ok || !mesh.ok) throw Error('Could not load the Unitree G1 model.')
+    const [manifest, bytes]: [G1Visual, ArrayBuffer] = await Promise.all([
+      json.json(),
+      mesh.arrayBuffer(),
+    ])
+    const visual = await loadG1Visual(new Uint8Array(bytes), manifest, part)
+    return { part, visual, manifest }
+  })
 }
 
 // The visual export has an open bezel where the sensor module sits.

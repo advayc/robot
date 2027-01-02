@@ -37,10 +37,26 @@ try {
     })
     page.setDefaultTimeout(45000)
     try {
+      const badminton = path.endsWith('badminton-return')
       if (path === '/arena') {
-        await page.route('**/embodiments/g1.glb', (route) => route.abort('connectionreset'), { times: 1 })
+        // Interrupt the first read and its single automatic retry.
+        await page.route('**/embodiments/g1.glb', (route) => route.abort('connectionreset'), { times: 2 })
+      }
+      if (badminton) {
+        await page.route('**/runtime/side-on-badminton.js', (r) => r.abort(), { times: 1 })
+        await page.route('**/rally.xml', (r) => r.fulfill({ body: '<html>stale copy</html>' }), {
+          times: 1,
+        })
+        await page.route('**/g1-hands.glb', (r) => r.abort('connectionreset'), { times: 1 })
       }
       await page.goto(server.resolvedUrls.local[0].slice(0, -1) + path)
+      if (badminton) {
+        // The delayed link is in the export and survives a missing JS module.
+        const wait = page.locator('.court-wait')
+        assert.ok(await wait.isHidden())
+        await wait.evaluate((el) => el.getAnimations().forEach((animation) => animation.finish()))
+        await page.getByRole('link', { name: 'Reload sport' }).click()
+      }
       if (path === '/arena') {
         const retry = page.getByRole('button', { name: 'Reload sport' })
         await retry.waitFor()
@@ -48,10 +64,10 @@ try {
         assert.ok(await page.locator('#sport').isEnabled())
         await retry.click()
       }
-      const badminton = path.endsWith('badminton-return')
       const baseball = path.endsWith('baseball')
       const court = page.locator(badminton ? '#bd-canvas' : '#court')
       await page.waitForSelector((badminton ? '#bd-status' : '#match-state') + '[data-state="ready"]')
+      assert.ok(await page.locator('.court-wait').isHidden())
       const nav = page.getByRole('combobox', { name: 'Choose sport' })
       assert.deepEqual(
         await nav.locator('option').evaluateAll((options) => options.map((o) => o.value)),

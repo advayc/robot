@@ -30,6 +30,13 @@ export default function Court({ sport, children }: { sport: Sport; children: Rea
               ))}
             </select>
           </div>
+          {/* This link also works if the sport's script never arrives. */}
+          <p className="court-wait" role="status">
+            Still loading?{' '}
+            <a className="button" href={url}>
+              Reload sport
+            </a>
+          </p>
           <p
             id={sport === 'side-on-badminton' ? 'bd-error' : 'gym-error'}
             role="alert"

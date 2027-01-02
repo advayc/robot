@@ -48,12 +48,26 @@
 .unitree #sport:hover {
   border-color: var(--muted);
 }
+.coach .court-wait {
+  display: none;
+}
+.unitree.showcase:has(:is(#match-state, #bd-status)[data-state='loading']) .court-wait {
+  display: flex;
+  animation: show-reload 0s 10s backwards;
+}
+@keyframes show-reload {
+  from {
+    visibility: hidden;
+    position: absolute;
+  }
+}
 .coach [data-load-error]:not([hidden]) {
   display: flex;
+}
+.coach :is(.court-wait, [data-load-error]) {
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
-  order: -1;
   overflow-wrap: anywhere;
 }
 .coach section {
@@ -195,6 +209,10 @@
   .unitree:not(.practice-lab) .sport-picker {
     order: -3;
     padding: 10px var(--inset);
+  }
+  .unitree:not(.practice-lab) :is(.court-wait, [data-load-error]) {
+    order: -3;
+    margin: 0 var(--inset) 12px;
   }
   .unitree:not(.practice-lab) .sport-picker h1 {
     font-size: 21px;
