@@ -18,7 +18,7 @@ const outdir = 'public/runtime'
 const options = {
   entryPoints: {
     index: 'src/main.ts',
-    about: 'src/site/shell.ts',
+    about: 'src/site/about.ts',
     site: 'src/site/site.css',
     gym: 'src/arena/humanoid/gym.css',
     coach: 'src/arena/coach.css',

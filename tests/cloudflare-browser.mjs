@@ -1,6 +1,6 @@
 // Verify the same rules on the export, in Wrangler and on a Pages preview.
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { chromium, webkit } from 'playwright'
 import { preview } from '../scripts/preview.mjs'
 import { noWebGPU, webglArgs } from './offline-page.mjs'
 
@@ -9,11 +9,13 @@ const mobile = process.env.CLOUDFLARE_MOBILE_SMOKE === '1'
 const target = process.env.CLOUDFLARE_TEST_ORIGIN
 const server = target ? null : await preview()
 const origin = new URL(target || server.resolvedUrls.local[0]).origin
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  headless: true,
-  args: [...webglArgs, ...(mobile ? noWebGPU : [])],
-})
+const browser = process.argv.includes('--webkit')
+  ? await webkit.launch()
+  : await chromium.launch({
+      executablePath: process.env.CHROMIUM_PATH || undefined,
+      headless: true,
+      args: [...webglArgs, ...(mobile ? noWebGPU : [])],
+    })
 const court = '/arena/badminton-return'
 const paths = [
   '/arena',
@@ -63,32 +65,24 @@ try {
     if (path === '/') {
       await page.waitForSelector('#status[data-state="ready"]')
     } else if (path === '/about') {
-      const media = await page.locator('video').evaluate(async (video) => {
-        video.muted = true
-        await video.play()
-        await new Promise((resolve, reject) => {
-          const started = performance.now()
-          const timer = setInterval(() => {
-            if (video.currentTime > 0.15 || performance.now() - started > 15000) {
-              clearInterval(timer)
-              if (video.currentTime > 0.15) resolve()
-              else reject(new Error('Tour never advanced'))
-            }
-          }, 50)
+      const video = page.locator('video')
+      await video.scrollIntoViewIfNeeded()
+      await video.evaluate((v) => {
+        v.muted = true
+        // Replacing a rejected stream aborts only the first play request.
+        void v.play().catch((error) => {
+          if (error.name !== 'AbortError') throw error
         })
-        const actual = {
-          width: video.videoWidth,
-          height: video.videoHeight,
-          duration: video.duration,
-          time: video.currentTime,
-        }
-        video.pause()
-        return actual
       })
+      await page.waitForFunction(() => document.querySelector('video').currentTime > 0.15)
+      const media = await video.evaluate((v) => {
+        v.currentTime = 16
+        return { width: v.videoWidth, height: v.videoHeight, duration: v.duration }
+      })
+      await page.waitForFunction(() => document.querySelector('video').currentTime > 16.1)
       assert.equal(media.width, 1920)
       assert.equal(media.height, 1080)
       assert.ok(Math.abs(media.duration - 46) < 0.1)
-      assert.ok(media.time > 0.15)
     } else {
       const badminton = path.startsWith(court)
       const forehand = path.includes('drill=forehand')

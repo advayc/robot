@@ -84,7 +84,7 @@ CLOUDFLARE_MOBILE_SMOKE=1 npm run test:cloudflare:browser
 
 Upload the **contents** of `dist/`, including `_headers`. The Pages build checks [asset size and file count](https://developers.cloudflare.com/pages/platform/limits/) and makes a smaller 1080p60 copy of the tour. The master stays intact. The browser decompresses the large WebAssembly modules locally.
 
-Set `CLOUDFLARE_TEST_ORIGIN` to the deployed `https://…pages.dev` URL and repeat both browser checks before switching a custom domain. The desktop check plays every sport and the tour. The mobile check opens badminton from the picker, starts and pauses a five-point game, then verifies a full forehand return and recovery with WebGPU unavailable.
+Set `CLOUDFLARE_TEST_ORIGIN` to the deployed `https://…pages.dev` URL and repeat both browser checks before switching a custom domain. The desktop check plays every sport and seeks through the tour. With Playwright WebKit installed, repeat it using `npm run test:cloudflare:browser -- --webkit` to check playback on servers that send the movie in a single response. The mobile check opens badminton from the picker, starts and pauses a five-point game, then verifies a full forehand return and recovery with WebGPU unavailable.
 
 ## Work on the simulator
 
