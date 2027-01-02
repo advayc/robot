@@ -52,7 +52,6 @@ try {
     // Exercise the sport picker as well as the bookmarked single-player drill.
     if (mobile && path === court) {
       await page.goto(origin + '/arena')
-      await page.waitForSelector('#match-state[data-state="ready"]')
       await page.selectOption('#sport', court)
       await page.waitForURL(origin + court)
     } else await page.goto(origin + path)

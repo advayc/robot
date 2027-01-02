@@ -2,15 +2,6 @@ import { all, button, byId, errorText, field, makeButton, message, mountIcons } 
 import { voiceInput } from '../voice'
 import { instruction, sports, type Play, type Sport } from './instructions'
 
-const picker = byId<HTMLSelectElement>('sport')
-// Each route owns its own renderer and workers. A navigation tears them down
-// and keeps direct links, the back button and the offline export working.
-picker.onchange = () => location.assign(picker.value)
-addEventListener('pageshow', () => {
-  picker.value = sports[byId('main').dataset.sport as Sport].url
-})
-mountIcons()
-
 export function courtFailed(error: unknown) {
   const status = document.querySelector<HTMLElement>('#match-state:not([hidden]), #bd-status, #tt-status')
   if (status) {
@@ -35,6 +26,7 @@ type Controls = {
 
 /** Use the same controls for transcripts, examples, keyboard and the court toolbar. */
 export function mountCoach(sport: Sport, { running, reviewing, call, newSession }: Controls) {
+  mountIcons()
   const badminton = sport === 'side-on-badminton'
   const prompt = field('prompt')
   const play = button(badminton ? 'bd-start' : 'play')

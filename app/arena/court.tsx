@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import SimulatorHeader from '../simulator-header'
+import SportPicker from './sport-picker'
 import { sports, type Sport } from '../../src/arena/instructions'
 
 export default function Court({ sport, children }: { sport: Sport; children: ReactNode }) {
@@ -22,13 +23,13 @@ export default function Court({ sport, children }: { sport: Sport; children: Rea
             <h1>
               Unitree G1<span className="visually-hidden"> · {name}</span>
             </h1>
-            <select id="sport" aria-label="Choose sport" defaultValue={url}>
+            <SportPicker url={url}>
               {Object.values(sports).map(({ name: label, url: path }) => (
                 <option key={path} value={path}>
                   {label}
                 </option>
               ))}
-            </select>
+            </SportPicker>
           </div>
           {/* This link also works if the sport's script never arrives. */}
           <p className="court-wait" role="status">

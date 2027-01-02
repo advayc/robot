@@ -1,4 +1,4 @@
-import { courtDownload } from '../download'
+import { courtDownload } from '../download.ts'
 
 /** Exact measured physical cold setup and immutable research case bank. */
 export const TABLE = {

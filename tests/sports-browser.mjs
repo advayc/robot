@@ -43,14 +43,19 @@ try {
         await page.route('**/embodiments/g1.glb', (route) => route.abort('connectionreset'), { times: 2 })
       }
       if (badminton) {
+        // Select badminton even when basketball's module never arrives.
+        await page.route('**/runtime/arena.js', (r) => r.abort(), { times: 1 })
         await page.route('**/runtime/side-on-badminton.js', (r) => r.abort(), { times: 1 })
         await page.route('**/rally.xml', (r) => r.fulfill({ body: '<html>stale copy</html>' }), {
           times: 1,
         })
         await page.route('**/g1-hands.glb', (r) => r.abort('connectionreset'), { times: 1 })
       }
-      await page.goto(server.resolvedUrls.local[0].slice(0, -1) + path)
+      const origin = new URL(server.resolvedUrls.local[0]).origin
+      await page.goto(origin + (badminton ? '/arena' : path))
       if (badminton) {
+        await page.selectOption('#sport', path)
+        await page.waitForURL(origin + path)
         // The delayed link is in the export and survives a missing JS module.
         const wait = page.locator('.court-wait')
         assert.ok(await wait.isHidden())
