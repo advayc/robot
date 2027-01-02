@@ -11,7 +11,6 @@ import xml.etree.ElementTree as ET
 
 import mujoco as mj
 import numpy as np
-
 from menagerie import BASE, REV, checkout_models, compact, export_visuals, sha, visual_triangles
 from menagerie import UNITREE_DEST as DEST
 from menagerie import UNITREE_REPO as REPO
